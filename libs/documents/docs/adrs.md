@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 28 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **5 architecture decisions, 5 held by the nodes that apply them**
 
@@ -41,7 +41,7 @@ Consequences: The page's program is written by the assembly, like the command li
 
 ### A style sheet writes no value
 
-`StyleThroughVariables` · `src/page.ts:964` · status: **held**
+`StyleThroughVariables` · `src/page.ts:965` · status: **held**
 
 The values of the page's appearance are decisions of the graph: the page writes them as variables before its style sheets, which hold only variables, names and keywords.
 

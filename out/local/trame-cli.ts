@@ -5,13 +5,13 @@
 
 import { frozen } from "../../trame/internal"
 import { CommandWords } from "../../libs/commands/releases/0.5.0/src/commands.ts"
-import { AttributeSelector, ClassSelector, CssDeclaration, CssRule, CssVariable, CustomProperty, Doctype, EscapedText, GlobalAssignment, HtmlAttributes, HtmlBlock, HtmlElement, HtmlEndTag, HtmlHeading, HtmlStartTag, JsonInScript, MediaFeature, MediaRule, NegationSelector, PathData, ScriptElement, SelfClosingTag } from "../../libs/documents/releases/0.5.1/src/html.ts"
-import { Dates, Lists, Punctuation, Units } from "../../libs/documents/releases/0.5.1/src/language.ts"
-import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.5.1/src/markdown.ts"
-import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.5.1/src/mermaid.ts"
-import { Banner, Brand, CompilationState, DatePicker, DocumentHead, DocumentPicker, FigureMarkers, FontLinks, Logo, MainArea, NarrowScreenRule, Navigation, PageDocument, PageScripts, RenderingToggle, Shell, SideBar, StatusStyle, Theme } from "../../libs/documents/releases/0.5.1/src/page.ts"
-import { FileRendering, PageRendering, TerminalRendering } from "../../libs/documents/releases/0.5.1/src/rendering.ts"
-import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.5.1/src/text.ts"
+import { AttributeSelector, ClassSelector, CssDeclaration, CssRule, CssVariable, CustomProperty, Doctype, EscapedText, HtmlAttributes, HtmlBlock, HtmlElement, HtmlEndTag, HtmlHeading, HtmlStartTag, JsonInScript, MediaFeature, MediaRule, NegationSelector, PathData, ScriptElement, SelfClosingTag } from "../../libs/documents/releases/0.5.2/src/html.ts"
+import { Dates, Lists, Punctuation, Units } from "../../libs/documents/releases/0.5.2/src/language.ts"
+import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.5.2/src/markdown.ts"
+import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.5.2/src/mermaid.ts"
+import { Banner, Brand, CompilationState, DatePicker, DocumentHead, DocumentPicker, FigureMarkers, FontLinks, Logo, MainArea, NarrowScreenRule, Navigation, PageDocument, PageScripts, RenderingToggle, Shell, SideBar, StatusStyle, Theme } from "../../libs/documents/releases/0.5.2/src/page.ts"
+import { FileRendering, PageRendering, TerminalRendering } from "../../libs/documents/releases/0.5.2/src/rendering.ts"
+import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.5.2/src/text.ts"
 import { TrameCli } from "../../src/architecture.ts"
 import { DeliveredStyle } from "../../src/delivery.ts"
 import { Asking, ClockAnswers, FilesAnswer, InstallerAnswers, ProgramsAnswer, RegistryAnswers, RunsAnswer, ServerAnswers, TimerAnswers, TreesAnswer } from "../../src/doctor.ts"
@@ -26,14 +26,14 @@ import { SeverityOrder } from "../../src/product.ts"
 import { ShipOnlyWhatHolds } from "../../src/shipping.ts"
 import { LiteralRoles } from "../../src/syntax.ts"
 import { HclAttribute, HclComment, HclString, HclValue, ModuleBlock } from "../../src/terraform.ts"
-import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../src/typescript.ts"
-import { EngineWords } from "../../std/releases/0.33.0/src/engine.ts"
-import { LineWords } from "../../std/releases/0.33.0/src/tooling.ts"
+import { EngineWords } from "../../std/releases/0.34.0/src/engine.ts"
+import { LineWords } from "../../std/releases/0.34.0/src/tooling.ts"
+import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../std/releases/0.34.0/src/typescript.ts"
 import body_nodeTerminal from "../../src/code/platform/terminal.ts"
 import body_nodeCommandLine from "../../src/code/platform/command-line.ts"
-import body_valueTypes from "../../std/releases/0.33.0/src/code/algebra/values.ts"
+import body_valueTypes from "../../std/releases/0.34.0/src/code/algebra/values.ts"
 import body_cycles from "../../src/code/engine/cycles.ts"
-import body_counts from "../../std/releases/0.33.0/src/code/algebra/counts.ts"
+import body_counts from "../../std/releases/0.34.0/src/code/algebra/counts.ts"
 import body_tramePrelude from "../../src/code/platform/prelude.ts"
 import body_tsxLoader from "../../src/code/platform/tsx-loader.ts"
 import body_diskReading from "../../src/code/platform/disk-reading.ts"
@@ -42,8 +42,8 @@ import body_realTypeScript from "../../src/code/platform/typescript.ts"
 import body_resultsInTheProcess from "../../src/code/platform/kept-results.ts"
 import body_project from "../../src/code/engine/project.ts"
 import body_nodeHashing from "../../src/code/platform/hashing.ts"
-import body_sequences from "../../std/releases/0.33.0/src/code/algebra/sequences.ts"
-import body_texts from "../../std/releases/0.33.0/src/code/algebra/texts.ts"
+import body_sequences from "../../std/releases/0.34.0/src/code/algebra/sequences.ts"
+import body_texts from "../../std/releases/0.34.0/src/code/algebra/texts.ts"
 import body_engineFingerprint from "../../src/code/engine/engine-fingerprint.ts"
 import body_runsOnDisk from "../../src/code/platform/runs-on-disk.ts"
 import body_staticAnalysis from "../../src/code/engine/static-analysis.ts"
@@ -71,8 +71,8 @@ import body_compilationApi from "../../src/code/engine/compilation-api.ts"
 import body_laws from "../../src/code/engine/laws.ts"
 import body_views from "../../src/code/engine/views.ts"
 import body_lock from "../../src/code/engine/lock.ts"
-import body_renderingMessages from "../../libs/documents/releases/0.5.1/src/code/rendering/messages.ts"
-import body_common from "../../libs/documents/releases/0.5.1/src/code/rendering/common.ts"
+import body_renderingMessages from "../../libs/documents/releases/0.5.2/src/code/rendering/messages.ts"
+import body_common from "../../libs/documents/releases/0.5.2/src/code/rendering/common.ts"
 import body_nodeProcess from "../../src/code/platform/process.ts"
 import body_systemClock from "../../src/code/platform/system-clock.ts"
 import body_projectCommands from "../../src/code/commands/project-commands.ts"
@@ -96,29 +96,29 @@ import body_assembler from "../../src/code/commands/assembler.ts"
 import body_assemble from "../../src/code/commands/assemble.ts"
 import body_npmReports from "../../src/code/platform/npm-reports.ts"
 import body_audit from "../../src/code/commands/audit.ts"
-import body_rendering from "../../libs/documents/releases/0.5.1/src/code/rendering/document.ts"
-import body_mermaidDiagrams from "../../libs/documents/releases/0.5.1/src/code/rendering/mermaid.ts"
-import body_markdownSyntax from "../../libs/documents/releases/0.5.1/src/code/rendering/markdown.ts"
-import body_textFigures from "../../libs/documents/releases/0.5.1/src/code/rendering/text-figures.ts"
-import body_plainTextSyntax from "../../libs/documents/releases/0.5.1/src/code/rendering/text.ts"
+import body_rendering from "../../libs/documents/releases/0.5.2/src/code/rendering/document.ts"
+import body_mermaidDiagrams from "../../libs/documents/releases/0.5.2/src/code/rendering/mermaid.ts"
+import body_markdownSyntax from "../../libs/documents/releases/0.5.2/src/code/rendering/markdown.ts"
+import body_textFigures from "../../libs/documents/releases/0.5.2/src/code/rendering/text-figures.ts"
+import body_plainTextSyntax from "../../libs/documents/releases/0.5.2/src/code/rendering/text.ts"
 import body_build from "../../src/code/commands/build.ts"
-import body_answersAtATerminal from "../../libs/documents/releases/0.5.1/src/code/rendering/answers-at-a-terminal.ts"
-import body_answersInMarkdown from "../../libs/documents/releases/0.5.1/src/code/rendering/answers-in-markdown.ts"
-import body_answersInJson from "../../std/releases/0.33.0/src/code/tooling/answers-in-json.ts"
+import body_answersAtATerminal from "../../libs/documents/releases/0.5.2/src/code/rendering/answers-at-a-terminal.ts"
+import body_answersInMarkdown from "../../libs/documents/releases/0.5.2/src/code/rendering/answers-in-markdown.ts"
+import body_answersInJson from "../../std/releases/0.34.0/src/code/tooling/answers-in-json.ts"
 import body_viewRefused from "../../libs/commands/releases/0.5.0/src/code/view-refused.ts"
 import body_renderView from "../../src/code/commands/render-view.ts"
 import body_commandOrView from "../../src/code/commands/command-or-view.ts"
 import body_namesLed from "../../src/code/delivery/names-led.ts"
 import body_deliver from "../../src/code/commands/deliver.ts"
-import body_machineTimers from "../../std/releases/0.33.0/src/code/running/machine-timers.ts"
-import body_nodeHttpServing from "../../std/releases/0.33.0/src/code/running/node-http.ts"
+import body_machineTimers from "../../std/releases/0.34.0/src/code/running/machine-timers.ts"
+import body_nodeHttpServing from "../../std/releases/0.34.0/src/code/running/node-http.ts"
 import body_payloadDifferences from "../../libs/commands/releases/0.5.0/src/code/differences.ts"
-import body_sheetsBesideTheLibrary from "../../libs/documents/releases/0.5.1/src/code/page/sheets.ts"
-import body_pageWords from "../../libs/documents/releases/0.5.1/src/code/page/words.ts"
-import body_readByTheEngine from "../../std/releases/0.33.0/src/code/engine/read-by-the-engine.ts"
-import body_page from "../../libs/documents/releases/0.5.1/src/code/page/page.ts"
-import body_svgFigures from "../../libs/documents/releases/0.5.1/src/code/rendering/svg-figures.ts"
-import body_htmlSyntax from "../../libs/documents/releases/0.5.1/src/code/rendering/html.ts"
+import body_sheetsBesideTheLibrary from "../../libs/documents/releases/0.5.2/src/code/page/sheets.ts"
+import body_pageWords from "../../libs/documents/releases/0.5.2/src/code/page/words.ts"
+import body_readByTheEngine from "../../std/releases/0.34.0/src/code/engine/read-by-the-engine.ts"
+import body_page from "../../libs/documents/releases/0.5.2/src/code/page/page.ts"
+import body_svgFigures from "../../libs/documents/releases/0.5.2/src/code/rendering/svg-figures.ts"
+import body_htmlSyntax from "../../libs/documents/releases/0.5.2/src/code/rendering/html.ts"
 import body_devServer from "../../src/code/engine/dev-server.ts"
 import body_dev from "../../src/code/commands/dev.ts"
 import body_npmInstall from "../../src/code/platform/npm-install.ts"
@@ -128,7 +128,7 @@ import body_sameAsToday from "../../libs/commands/releases/0.5.0/src/code/same-a
 import body_emitPayload from "../../src/code/commands/payload.ts"
 import body_exampleRewriting from "../../src/code/commands/example-rewriting.ts"
 import body_examples from "../../src/code/commands/examples.ts"
-import body_gzipInBase64 from "../../libs/documents/releases/0.5.1/src/code/page/gzip.ts"
+import body_gzipInBase64 from "../../libs/documents/releases/0.5.2/src/code/page/gzip.ts"
 import body_export from "../../src/code/commands/export.ts"
 import body_help from "../../src/code/commands/help.ts"
 import body_referencesModule from "../../src/code/commands/references.ts"
@@ -210,7 +210,7 @@ const tsxLoader = await body_tsxLoader({ prelude: frozen.limited(tramePrelude, [
 const diskReading = await body_diskReading({})
 // "Node paths" · implementation, for "Paths"
 const nodePaths = await body_nodePaths({})
-// "The syntax of the programs Trame writes" · standard
+// "The syntax of the programs written in TypeScript" · standard
 const typeScriptSyntax = {"endOfLine":"\n","space":" ","indent":"  ","comma":",","openParenthesis":"(","closeParenthesis":")","openBrace":"{","closeBrace":"}","equals":"=","colon":":","importKeyword":"import","moduleUrl":"import.meta.url","fromKeyword":"from","undefined":"undefined","stringType":"string","numberType":"number","docComment":"/**","commentEnd":"*/"}
 // "Text file" · standard
 const textFile = {"endOfLine":"\n"}
@@ -337,7 +337,7 @@ const optionalAccess = await frozen.body(OptionalAccess)({ mark: "?.", standard:
 // "Call" · syntax element
 const call = await frozen.body(Call)({ standard: typeScriptSyntax })
 // "Waiting" · syntax element
-const typescript_await = await frozen.body(Await)({ keyword: "await", standard: typeScriptSyntax })
+const std_typescript_await = await frozen.body(Await)({ keyword: "await", standard: typeScriptSyntax })
 // "Group" · syntax element
 const parenthesized = await frozen.body(Parenthesized)({ standard: typeScriptSyntax })
 // "Property" · syntax element
@@ -375,7 +375,7 @@ const trameEnvironment = {"today":"TRAME_TODAY","launcher":"TRAME_LAUNCHER"}
 // "ECMAScript reserved words" · vocabulary
 const ecmaScriptReservedWords = ["await","break","case","catch","class","const","continue","debugger","default","delete","do","else","enum","export","extends","false","finally","for","function","if","import","in","instanceof","new","null","return","super","switch","this","throw","true","try","typeof","var","void","while","with","yield","implements","interface","let","package","private","protected","public","static","arguments","eval"]
 // "TypeScript writer" · function
-const typeScriptWriter = await body_typeScriptWriter({ language: typeScript, syntax: typeScriptSyntax, frozen: frozenApi, node: nodeProcessApi, specifiers: nodeModuleSpecifiers, names: programNames, stepNames, references: referenceSyntax, comment: lineComment, text: stringLiteral, member: memberAccess, optional: optionalAccess, call, wait: typescript_await, group: parenthesized, property, object: objectLiteral, array: arrayLiteral, constant: constDeclaration, namedImport, defaultImport, assertion: asExpression, optionalProperty: optionalPropertySignature, objectType, union: unionType, condition: ifStatement, differs: strictInequality, assignment, inline: inlineArray, block: asyncBlockFunction, environment: trameEnvironment, paths: frozen.limited(nodePaths, ["dirname","join","relative","sep"]), prelude: frozen.limited(tramePrelude, ["internal"]), reservedWords: ecmaScriptReservedWords, sequences, texts, dates, messages: driverMessages })
+const typeScriptWriter = await body_typeScriptWriter({ language: typeScript, syntax: typeScriptSyntax, frozen: frozenApi, node: nodeProcessApi, specifiers: nodeModuleSpecifiers, names: programNames, stepNames, references: referenceSyntax, comment: lineComment, text: stringLiteral, member: memberAccess, optional: optionalAccess, call, wait: std_typescript_await, group: parenthesized, property, object: objectLiteral, array: arrayLiteral, constant: constDeclaration, namedImport, defaultImport, assertion: asExpression, optionalProperty: optionalPropertySignature, objectType, union: unionType, condition: ifStatement, differs: strictInequality, assignment, inline: inlineArray, block: asyncBlockFunction, environment: trameEnvironment, paths: frozen.limited(nodePaths, ["dirname","join","relative","sep"]), prelude: frozen.limited(tramePrelude, ["internal"]), reservedWords: ecmaScriptReservedWords, sequences, texts, dates, messages: driverMessages })
 // "Terraform" · language
 const terraform = {"name":"Terraform","tag":"hcl","grammar":{"module":"@tree-sitter-grammars/tree-sitter-hcl/tree-sitter-terraform.wasm"},"extensions":[".tf"],"queries":{"values":"\n(unary_operation \"-\" (literal_value (numeric_lit))) @literal.number\n(numeric_lit) @literal.number\n(string_lit) @literal.text\n(quoted_template) @literal.template","parts":"\n(string_lit (template_literal) @literal.part)\n(quoted_template (template_literal) @literal.part)\n(template_interpolation (expression) @literal.substitution)","keys":"\n((object_elem key: (expression (literal_value (string_lit) @literal.key))) (#not-match? @literal.key \"^\\\"[A-Za-z_][A-Za-z0-9_-]*\\\"$\"))","names":"\n(block (string_lit) @name)\n(object_elem key: (expression (literal_value (string_lit) @name)))","declarations":"\n((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type \"variable\"))\n((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type \"output\"))","roles":"\n(attribute (expression (literal_value) @role.initial))\n(attribute (expression (template_expr) @role.initial))\n(object_elem val: (expression) @role.property)\n(tuple (expression) @role.element)\n(template_interpolation (expression) @role.template)\n(function_call (identifier) @callee (function_arguments (expression) @role.argument))"},"escapes":{"mark":"\\","single":{"n":"\n","r":"\r","t":"\t","\"":"\"","\\":"\\"},"numeric":[{"prefix":"U","radix":16,"digits":8},{"prefix":"u","radix":16,"digits":4}],"literal":{"$${":"${","%%{":"%{"}}}
 // "Terraform modules" · standard
@@ -846,10 +846,8 @@ const narrowScreenRule = await frozen.body(NarrowScreenRule)({ maxWidth: "max-wi
 const fontLinks = await frozen.body(FontLinks)({ link: "link", rel: "rel", href: "href", preconnect: "preconnect", stylesheet: "stylesheet", crossorigin: "crossorigin", standard: html, startTag: htmlStartTag, texts })
 // "JSON in a script" · syntax element
 const jsonInScript = await frozen.body(JsonInScript)({ escape: "\\u003c", standard: html })
-// "A global assigned" · syntax element
-const globalAssignment = await frozen.body(GlobalAssignment)({ dot: ".", equals: " = ", standard: ecmaScript })
 // "Scripts of the page" · syntax element
-const pageScripts = await frozen.body(PageScripts)({ standard: thePage, html, script: scriptElement, json: jsonInScript, assignment: globalAssignment, texts })
+const pageScripts = await frozen.body(PageScripts)({ standard: thePage, html, script: scriptElement, json: jsonInScript, member: memberAccess, assignment, texts })
 // "The language of the library's words" · decision
 const documents_language_wordsLanguage = {"tag":"en-GB"}
 // "Words of the page" · message catalog

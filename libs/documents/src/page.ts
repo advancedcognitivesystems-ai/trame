@@ -20,8 +20,9 @@ import { LanguageReading } from "#std/engine"
 import { Counts, Sequences, Texts } from "#std/algebra"
 import { Html, Aria, Svg, Css } from "#std/html"
 import { HtmlMarkup, CssStyleSheets } from "#std/languages"
+import { MemberAccess, Assignment } from "#std/typescript"
 import {
-  HtmlStartTag, HtmlEndTag, HtmlElement, SelfClosingTag, HtmlBlock, Doctype, ScriptElement, JsonInScript, GlobalAssignment, PathData,
+  HtmlStartTag, HtmlEndTag, HtmlElement, SelfClosingTag, HtmlBlock, Doctype, ScriptElement, JsonInScript, PathData,
   CssDeclaration, CustomProperty, CssVariable, CssRule, MediaRule, MediaFeature, ClassSelector, AttributeSelector, NegationSelector,
 } from "./html"
 
@@ -807,11 +808,11 @@ export const PageScripts = syntax({
   language: HtmlMarkup,
   section: "Scripts",
   constants: {},
-  deps: { html: Html, script: ScriptElement, json: JsonInScript, assignment: GlobalAssignment, texts: Texts },
-  write: ({ standard: { globals }, html, script, json, assignment, texts: { concat, when } }) =>
+  deps: { html: Html, script: ScriptElement, json: JsonInScript, member: MemberAccess, assignment: Assignment, texts: Texts },
+  write: ({ standard: { globals }, html, script, json, member, assignment, texts: { concat, when } }) =>
     (code: string, packed: string | undefined, dev: boolean | undefined) => concat([
-      when(dev, (on) => script(assignment(html.window, globals.dev, JSON.stringify(on)))),
-      when(packed, (graph) => script(assignment(html.window, globals.packedBundle, json(graph)))),
+      when(dev, (on) => script(assignment(member(html.window, globals.dev), JSON.stringify(on)))),
+      when(packed, (graph) => script(assignment(member(html.window, globals.packedBundle), json(graph)))),
       script(code, { [html.type]: html.module }),
     ]),
   examples: [

@@ -8,12 +8,12 @@ import { implementation } from "../kinds/implementation"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, Resources, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace } from "./architecture"
-import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "./typescript"
+import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
 import { PageLoading } from "#std/platform"
 import { PackageSources } from "#std/tooling"
 import { Http } from "#std/web"
-import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, HtmlGrammar, CssGrammar, EsbuildPackage, NpmLockfile } from "./packages"
+import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, EsbuildPackage, NpmLockfile } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
 import { Iso8601 } from "#std/measures"
 import { UnifiedDiff, TextFile } from "#std/text"
@@ -22,7 +22,7 @@ import { PlatformMessages } from "./messages"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { TrameCommands, TrameEnvironment, Layout, LanguageNames, KeptCommands } from "./conventions"
 import { Advancement } from "./generations"
-import { TypeScript } from "./typescript"
+import { TypeScript } from "#std/languages"
 import { Adapter, AbstractFactory, Strategy } from "#std/patterns"
 import { ReplaceableTechnology } from "./product"
 
@@ -113,7 +113,7 @@ export const RealTypeScript = implementation({
 export const WebTreeSitter = implementation({
   owner: "trame", implements: [SyntaxTrees],
   // The grammars of the languages std declares, which the engine reads for every project (since g129).
-  packages: [WebTreeSitterPackage, HtmlGrammar, CssGrammar],
+  packages: [WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar],
   deps: { messages: PlatformMessages },
   body: code.file("./code/platform/web-tree-sitter.ts"),
 })

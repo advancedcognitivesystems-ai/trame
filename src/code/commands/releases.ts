@@ -3,7 +3,7 @@
 // trame release a library's at each version. Pure.
 
 import { EdgeName, KindName, ReleaseEdge, type ProvidedBy } from "../../../trame/kernel"
-import type * as ts from "../../typescript"
+import type * as ts from "#std/typescript"
 import type { Releases } from "../../generations"
 import type { ReferenceSyntax } from "#std/engine"
 import type { GnuPositions } from "#std/text"

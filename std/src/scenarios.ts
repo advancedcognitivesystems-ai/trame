@@ -26,7 +26,7 @@ import { ReadByTheEngine, LanguageReading } from "./engine"
 import { TheClock, Waiting, HttpServing, LinesPrinted, ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, MachineTimers, ScenarioInstant } from "./running"
 import { NodeEvents } from "./system"
 import { Texts } from "./algebra"
-import { HtmlMarkup, CssStyleSheets } from "./languages"
+import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Commands, Effects } from "./effects"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus } from "./system"
@@ -563,9 +563,9 @@ export const LanguagesRead = scenario({
   owner: "trame",
   verifies: [ReadByTheEngine],
   env: Test,
-  deps: { reader: LanguageReading, html: HtmlMarkup, css: CssStyleSheets, counts: Counts, data: ScenarioData, checks: ScenarioChecks },
-  body: ({ reader, html, css, counts, data, checks }) => async (check) => {
-    for (const language of [html, css]) {
+  deps: { reader: LanguageReading, html: HtmlMarkup, css: CssStyleSheets, typescript: TypeScript, counts: Counts, data: ScenarioData, checks: ScenarioChecks },
+  body: ({ reader, html, css, typescript, counts, data, checks }) => async (check) => {
+    for (const language of [html, css, typescript]) {
       const read = await reader.load(language).then(() => counts.isEmpty(reader.aside(language)), () => false)
       check(checks.languageRead(language.name), read)
     }

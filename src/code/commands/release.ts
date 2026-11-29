@@ -23,7 +23,7 @@ import type { Api as ProjectApi } from "../engine/project"
 import type { Api as MachineApi } from "../engine/machine"
 import type { Api as RenderingApi } from "#documents/code/rendering/document"
 import type { Api as DriversApi } from "../languages/drivers"
-import type { StringLiteral } from "../../typescript"
+import type { StringLiteral } from "#std/typescript"
 import type { TrameCommands } from "../../conventions"
 import type { PackageSource } from "#std/tooling"
 

@@ -10,7 +10,7 @@ import type { FileReading, FileWriting, Paths, Process, Terminal } from "../../a
 import type { CommandMessages } from "../../messages"
 import type { TrameCommands } from "../../conventions"
 import type { VersionOrder } from "../../packages"
-import type { StringLiteral } from "../../typescript"
+import type { StringLiteral } from "#std/typescript"
 import type { NodeEncodings, NodeEvents } from "#std/system"
 import type { TextFile } from "#std/text"
 import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"

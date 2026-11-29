@@ -2042,3 +2042,18 @@ export const G137 = release({
   archive: "f9f3c0209197cb7e",
   assembledBy: G136,
 })
+
+/**
+ * Generation 138
+ */
+export const G138 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g138",
+  date: "2026-11-29",
+  what: "TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2)",
+  fingerprint: "1cb6f74526bd7f10",
+  language: "shared",
+  archive: "f9f3c0209197cb7e",
+  assembledBy: G137,
+})

@@ -7,7 +7,7 @@ import { requirement } from "../kinds/requirement"
 import { acceptance } from "../kinds/acceptance"
 import { fn } from "../kinds/function"
 import { ExecutableSpecification } from "./product"
-import { TypeScriptSyntax, DocBlock, ModuleTitle, LineComment, NamedImport, ExportDeclaration, ConstDeclaration, Call, ObjectBlock, Property, StringLiteral, InlineArray } from "./typescript"
+import { TypeScriptSyntax, DocBlock, ModuleTitle, LineComment, NamedImport, ExportDeclaration, ConstDeclaration, Call, ObjectBlock, Property, StringLiteral, InlineArray } from "#std/typescript"
 import { GnuPositions } from "#std/text"
 import { Texts, ValueTypes } from "#std/algebra"
 

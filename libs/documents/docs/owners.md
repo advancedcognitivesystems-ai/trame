@@ -1,6 +1,6 @@
 # Owners
 
-*What each person must decide, settle or watch on 28 November 2026, and what they own.*
+*What each person must decide, settle or watch on 29 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
@@ -56,7 +56,6 @@
 | [Custom property](html.md#CustomProperty) | Syntax element | **held** |
 | [DOCTYPE](html.md#Doctype) | Syntax element | **held** |
 | [Escaped text](html.md#EscapedText) | Syntax element | **held** |
-| [A global assigned](html.md#GlobalAssignment) | Syntax element | **held** |
 | [Attributes](html.md#HtmlAttributes) | Syntax element | **held** |
 | [Element over several lines](html.md#HtmlBlock) | Syntax element | **held** |
 | [HTML element](html.md#HtmlElement) | Syntax element | **held** |
@@ -166,6 +165,7 @@
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
+| [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |

@@ -8,7 +8,7 @@ import { StaticAnalysis, Project, Compiler, Wiring, GraphApi, Laws, Views, Compi
 import { LibraryOfAModule, ReleaseIsSettled, LibraryReleaseNames } from "./libraries"
 import { BodyChecks, SyntaxReader } from "./syntax"
 import { Drivers } from "./languages"
-import { TypeScript } from "./typescript"
+import { TypeScript } from "#std/languages"
 import { Page } from "#documents/page"
 import { Build, Publish, TakeSnapshot, Advance, WriteManifest, Release, Deliver, Ship, RecordEvidence, Init } from "./commands"
 import { ShipOnlyWhatHolds, SdlcEvidence, ShippingRecords } from "./shipping"

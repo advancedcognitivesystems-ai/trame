@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28",
+  "at": "2026-11-29",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -21,10 +21,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "137",
+        "version": "138",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g137"
+        "at": "../../generations/g138"
       }
     },
     {

@@ -512,3 +512,16 @@ export const R0_33_0 = release({
   language: "shared",
   serves: [ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.34.0
+ */
+export const R0_34_0 = release({
+  owner: "trame",
+  version: "0.34.0",
+  date: "2026-11-29",
+  what: "TypeScript, Trame's before: the language of every graph and of the programs assembled from it (its queries, its examples, the globals that reach outside, TypeScript's libraries of types), read through LanguageReading; and module typescript, the syntax elements of a program (Trame's assembly writes with them, a page its scripts)",
+  fingerprint: "827086b849897022",
+  language: "shared",
+  serves: [ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

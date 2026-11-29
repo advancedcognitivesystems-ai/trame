@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 28 November 2026, and what they own.*
+*What each person must decide, settle or watch on 29 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 3 | 0 |
-| trame | 0 | 0 | 7 | 637 |
+| trame | 0 | 0 | 7 | 608 |
 
 <a id="Trame's maintainers"></a>
 
@@ -433,6 +433,7 @@
 | [Generation 135](releases.md#G135) | Release |  |
 | [Generation 136](releases.md#G136) | Release |  |
 | [Generation 137](releases.md#G137) | Release |  |
+| [Generation 138](releases.md#G138) | Release |  |
 | [Generation 14](releases.md#G14) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
@@ -642,35 +643,5 @@
 | [Terraform](terraform.md#Terraform) | Language | **held** |
 | [Terraform modules](terraform.md#TerraformModules) | Standard |  |
 | [Terraform writer](terraform.md#TerraformWriter) | Function | **held** |
-| [List on several lines](typescript.md#ArrayLiteral) | Syntax element | **held** |
-| [Type assertion](typescript.md#AsExpression) | Syntax element | **held** |
-| [Assignment](typescript.md#Assignment) | Syntax element | **held** |
-| [Async function of a block](typescript.md#AsyncBlockFunction) | Syntax element | **held** |
-| [Waiting](typescript.md#Await) | Syntax element | **held** |
-| [Call](typescript.md#Call) | Syntax element | **held** |
-| [Constant](typescript.md#ConstDeclaration) | Syntax element | **held** |
-| [Default import](typescript.md#DefaultImport) | Syntax element | **held** |
-| [Documentation comment](typescript.md#DocBlock) | Syntax element | **held** |
-| [Export](typescript.md#ExportDeclaration) | Syntax element | **held** |
-| [Condition](typescript.md#IfStatement) | Syntax element | **held** |
-| [List on one line](typescript.md#InlineArray) | Syntax element | **held** |
-| [Comment](typescript.md#LineComment) | Syntax element | **held** |
-| [Property access](typescript.md#MemberAccess) | Syntax element | **held** |
-| [Title of a module](typescript.md#ModuleTitle) | Syntax element | **held** |
-| [Import of names](typescript.md#NamedImport) | Syntax element | **held** |
-| [Object on several lines](typescript.md#ObjectBlock) | Syntax element | **held** |
-| [Object](typescript.md#ObjectLiteral) | Syntax element | **held** |
-| [Object type](typescript.md#ObjectType) | Syntax element | **held** |
-| [Optional property access](typescript.md#OptionalAccess) | Syntax element | **held** |
-| [Optional property of a type](typescript.md#OptionalPropertySignature) | Syntax element | **held** |
-| [Group](typescript.md#Parenthesized) | Syntax element | **held** |
 | [Names of a program](typescript.md#ProgramNames) | Decision |  |
-| [Property](typescript.md#Property) | Syntax element | **held** |
-| [Strict inequality](typescript.md#StrictInequality) | Syntax element | **held** |
-| [Text](typescript.md#StringLiteral) | Syntax element | **held** |
-| [TypeScript](typescript.md#TypeScript) | Language | **held** |
-| [TypeScript's libraries of types](typescript.md#TypeScriptLibraries) | Standard |  |
-| [The syntax of the programs Trame writes](typescript.md#TypeScriptSyntax) | Standard |  |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | Function | **held** |
-| [Union type](typescript.md#UnionType) | Syntax element | **held** |
-| [Globals that reach outside](typescript.md#WorldGlobals) | Vocabulary |  |

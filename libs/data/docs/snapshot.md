@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 November 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -99,9 +99,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 137
+- Version: 138
 - How it joins the graph: language
-- Its path: ../../generations/g137
+- Its path: ../../generations/g138
 - Serves: Data described once
 
 ### The people of the repository
@@ -122,9 +122,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.33.0
+- Version: 0.34.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.33.0
+- Its path: ../../std/releases/0.34.0
 - Serves: Data described once
 
 ## Data · Principles

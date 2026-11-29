@@ -136,7 +136,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.33.0", joins: "library", from: "path", at: "std/releases/0.33.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.34.0", joins: "library", from: "path", at: "std/releases/0.34.0", serves: [SingleSource],
 })
 
 /**
@@ -201,6 +201,6 @@ export const GenericCommands = pkg({
  * the one renderer the page gives its syntax: at the version Trame uses, by its path in the repository.
  */
 export const DocumentRenderers = pkg({
-  owner: "trame", packageName: "documents", version: "0.5.1", joins: "library", from: "path", at: "libs/documents/releases/0.5.1",
+  owner: "trame", packageName: "documents", version: "0.5.2", joins: "library", from: "path", at: "libs/documents/releases/0.5.2",
   serves: [SingleSource],
 })

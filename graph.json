@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-11-29",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -575,7 +575,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1354",
+      "source": "src/command-scenarios.ts:1356",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -612,7 +612,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g138 |   ✓ reservations runs g138 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g139 |   ✓ reservations runs g139 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -630,7 +630,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1340",
+      "source": "src/command-scenarios.ts:1342",
       "fields": {
         "owner": "trame",
         "value": {
@@ -646,7 +646,7 @@
       "id": "command-scenarios.AmendmentSamples",
       "kind": "decision",
       "title": "What an amendment is checked with",
-      "source": "src/command-scenarios.ts:374",
+      "source": "src/command-scenarios.ts:376",
       "fields": {
         "owner": "trame",
         "value": {
@@ -677,7 +677,7 @@
       "id": "command-scenarios.AssemblySamples",
       "kind": "decision",
       "title": "What the example is assembled for",
-      "source": "src/command-scenarios.ts:215",
+      "source": "src/command-scenarios.ts:217",
       "fields": {
         "owner": "trame",
         "value": {
@@ -700,14 +700,14 @@
       "id": "command-scenarios.BodiesReadAndChecked",
       "kind": "scenario",
       "title": "A body is read and checked",
-      "source": "src/command-scenarios.ts:73",
+      "source": "src/command-scenarios.ts:75",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "reader": "syntax.SyntaxReader",
           "checks": "syntax.BodyChecks",
-          "typescript": "typescript.TypeScript",
+          "typescript": "std/languages.TypeScript",
           "samples": "command-scenarios.BodySamples",
           "driver": "messages.DriverMessages",
           "gnu": "std/text.GnuPositions",
@@ -744,7 +744,7 @@
       "id": "command-scenarios.BodySamples",
       "kind": "decision",
       "title": "Bodies the reader is given",
-      "source": "src/command-scenarios.ts:50",
+      "source": "src/command-scenarios.ts:52",
       "fields": {
         "owner": "trame",
         "value": {
@@ -777,7 +777,7 @@
       "id": "command-scenarios.BuildPlanned",
       "kind": "scenario",
       "title": "A build planned",
-      "source": "src/command-scenarios.ts:321",
+      "source": "src/command-scenarios.ts:323",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -819,7 +819,7 @@
       "id": "command-scenarios.CommandLineChooses",
       "kind": "scenario",
       "title": "The command line",
-      "source": "src/command-scenarios.ts:860",
+      "source": "src/command-scenarios.ts:862",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -855,7 +855,7 @@
       "id": "command-scenarios.ComponentAssembled",
       "kind": "scenario",
       "title": "A component assembled",
-      "source": "src/command-scenarios.ts:233",
+      "source": "src/command-scenarios.ts:235",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -898,7 +898,7 @@
       "id": "command-scenarios.ComponentRun",
       "kind": "scenario",
       "title": "A component run",
-      "source": "src/command-scenarios.ts:785",
+      "source": "src/command-scenarios.ts:787",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -929,7 +929,7 @@
       "id": "command-scenarios.DeclarationsPublished",
       "kind": "scenario",
       "title": "Declarations published",
-      "source": "src/command-scenarios.ts:427",
+      "source": "src/command-scenarios.ts:429",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -963,7 +963,7 @@
       "id": "command-scenarios.DevFollowsTheGraph",
       "kind": "scenario",
       "title": "trame dev",
-      "source": "src/command-scenarios.ts:817",
+      "source": "src/command-scenarios.ts:819",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1019,7 +1019,7 @@
       "id": "command-scenarios.DevSamples",
       "kind": "decision",
       "title": "What trame dev is shown in a scenario",
-      "source": "src/command-scenarios.ts:806",
+      "source": "src/command-scenarios.ts:808",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1035,7 +1035,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1313",
+      "source": "src/command-scenarios.ts:1315",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1070,7 +1070,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:1068",
+      "source": "src/command-scenarios.ts:1070",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1078,7 +1078,7 @@
           "preparation": "commands.Preparation",
           "line": "conventions.TrameCommands",
           "layout": "conventions.Layout",
-          "typescript": "typescript.TypeScript",
+          "typescript": "std/languages.TypeScript",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -1107,7 +1107,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:985",
+      "source": "src/command-scenarios.ts:987",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1147,7 +1147,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1148",
+      "source": "src/command-scenarios.ts:1150",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1179,7 +1179,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1165",
+      "source": "src/command-scenarios.ts:1167",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1204,7 +1204,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1214",
+      "source": "src/command-scenarios.ts:1216",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1242,7 +1242,7 @@
       "id": "command-scenarios.LawsTested",
       "kind": "scenario",
       "title": "The laws, tested by their command",
-      "source": "src/command-scenarios.ts:268",
+      "source": "src/command-scenarios.ts:270",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1271,7 +1271,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1184",
+      "source": "src/command-scenarios.ts:1186",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1304,7 +1304,7 @@
       "id": "command-scenarios.LibraryReleased",
       "kind": "scenario",
       "title": "A library released",
-      "source": "src/command-scenarios.ts:662",
+      "source": "src/command-scenarios.ts:664",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1320,7 +1320,7 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "text": "typescript.StringLiteral",
+          "text": "std/typescript.StringLiteral",
           "messages": "messages.ScenarioMessages",
           "shipping": "shipping.ShippingRecords"
         },
@@ -1350,7 +1350,7 @@
       "id": "command-scenarios.ManifestWritten",
       "kind": "scenario",
       "title": "The manifest written",
-      "source": "src/command-scenarios.ts:698",
+      "source": "src/command-scenarios.ts:700",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1369,7 +1369,7 @@
           "messages": "messages.ScenarioMessages",
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "texts": "std/algebra.Texts"
         },
         "body": "(function)"
@@ -1394,7 +1394,7 @@
       "id": "command-scenarios.PackagesAudited",
       "kind": "scenario",
       "title": "The packages audited",
-      "source": "src/command-scenarios.ts:638",
+      "source": "src/command-scenarios.ts:640",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1424,7 +1424,7 @@
       "id": "command-scenarios.PackagesUpgraded",
       "kind": "scenario",
       "title": "The packages upgraded",
-      "source": "src/command-scenarios.ts:730",
+      "source": "src/command-scenarios.ts:732",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1456,7 +1456,7 @@
       "id": "command-scenarios.PageDelivered",
       "kind": "scenario",
       "title": "The page delivered",
-      "source": "src/command-scenarios.ts:900",
+      "source": "src/command-scenarios.ts:902",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1486,7 +1486,7 @@
       "id": "command-scenarios.PageExported",
       "kind": "scenario",
       "title": "The page exported",
-      "source": "src/command-scenarios.ts:755",
+      "source": "src/command-scenarios.ts:757",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1524,7 +1524,7 @@
       "id": "command-scenarios.PageOfTheGraph",
       "kind": "scenario",
       "title": "The page of the graph",
-      "source": "src/command-scenarios.ts:188",
+      "source": "src/command-scenarios.ts:190",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1564,7 +1564,7 @@
       "id": "command-scenarios.PayloadOfTheGraph",
       "kind": "scenario",
       "title": "The graph in the intermediate format",
-      "source": "src/command-scenarios.ts:160",
+      "source": "src/command-scenarios.ts:162",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1610,7 +1610,7 @@
       "id": "command-scenarios.PlanSamples",
       "kind": "decision",
       "title": "What a plan is checked with",
-      "source": "src/command-scenarios.ts:309",
+      "source": "src/command-scenarios.ts:311",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1628,7 +1628,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:1026",
+      "source": "src/command-scenarios.ts:1028",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1680,7 +1680,7 @@
       "id": "command-scenarios.ProjectRepaired",
       "kind": "scenario",
       "title": "A project repaired",
-      "source": "src/command-scenarios.ts:611",
+      "source": "src/command-scenarios.ts:613",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1715,7 +1715,7 @@
       "id": "command-scenarios.ProjectSamples",
       "kind": "decision",
       "title": "What the scenarios ask of those projects",
-      "source": "src/command-scenarios.ts:492",
+      "source": "src/command-scenarios.ts:494",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1817,7 +1817,7 @@
       "id": "command-scenarios.ProjectStarted",
       "kind": "scenario",
       "title": "A project started",
-      "source": "src/command-scenarios.ts:571",
+      "source": "src/command-scenarios.ts:573",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1837,7 +1837,7 @@
           "messages": "messages.ScenarioMessages",
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "texts": "std/algebra.Texts"
         },
         "body": "(function)"
@@ -1874,7 +1874,7 @@
       "id": "command-scenarios.PublishedValueChanged",
       "kind": "scenario",
       "title": "A published value changed",
-      "source": "src/command-scenarios.ts:451",
+      "source": "src/command-scenarios.ts:453",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1912,7 +1912,7 @@
       "id": "command-scenarios.RegistryFilled",
       "kind": "scenario",
       "title": "The registry filled",
-      "source": "src/command-scenarios.ts:548",
+      "source": "src/command-scenarios.ts:550",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1924,7 +1924,7 @@
           "exitStatus": "std/system.ExitStatus",
           "messages": "messages.ScenarioMessages",
           "names": "conventions.LanguageNames",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "samples": "command-scenarios.ProjectSamples"
         },
         "body": "(function)"
@@ -1941,7 +1941,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1109",
+      "source": "src/command-scenarios.ts:1111",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1959,7 +1959,7 @@
       "id": "command-scenarios.RunSamples",
       "kind": "decision",
       "title": "What a program run in a scenario answers",
-      "source": "src/command-scenarios.ts:779",
+      "source": "src/command-scenarios.ts:781",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1973,7 +1973,7 @@
       "id": "command-scenarios.ScenarioProjects",
       "kind": "decision",
       "title": "The projects of the repository the scenarios enter",
-      "source": "src/command-scenarios.ts:481",
+      "source": "src/command-scenarios.ts:483",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1989,7 +1989,7 @@
       "id": "command-scenarios.ShipmentsRun",
       "kind": "scenario",
       "title": "Shipments run, evidence given",
-      "source": "src/command-scenarios.ts:926",
+      "source": "src/command-scenarios.ts:928",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2056,7 +2056,7 @@
       "id": "command-scenarios.SnapshotTaken",
       "kind": "scenario",
       "title": "The snapshot, taken by its command",
-      "source": "src/command-scenarios.ts:289",
+      "source": "src/command-scenarios.ts:291",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2085,7 +2085,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1264",
+      "source": "src/command-scenarios.ts:1266",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2133,7 +2133,7 @@
       "id": "command-scenarios.SvgSample",
       "kind": "decision",
       "title": "What an SVG figure opens with",
-      "source": "src/command-scenarios.ts:152",
+      "source": "src/command-scenarios.ts:154",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2146,7 +2146,7 @@
       "id": "command-scenarios.ValueAmended",
       "kind": "scenario",
       "title": "A value amended",
-      "source": "src/command-scenarios.ts:398",
+      "source": "src/command-scenarios.ts:400",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2186,7 +2186,7 @@
       "id": "command-scenarios.ViewSamples",
       "kind": "decision",
       "title": "Views asked of the example",
-      "source": "src/command-scenarios.ts:104",
+      "source": "src/command-scenarios.ts:106",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2208,7 +2208,7 @@
       "id": "command-scenarios.ViewsInTheTerminal",
       "kind": "scenario",
       "title": "A view in the terminal",
-      "source": "src/command-scenarios.ts:119",
+      "source": "src/command-scenarios.ts:121",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2257,7 +2257,7 @@
       "id": "commands.AddOns",
       "kind": "function",
       "title": "The add-ons of a command the engine keeps",
-      "source": "src/commands.ts:59",
+      "source": "src/commands.ts:60",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2277,7 +2277,7 @@
       "id": "commands.Advance",
       "kind": "entry",
       "title": "Advance",
-      "source": "src/commands.ts:128",
+      "source": "src/commands.ts:129",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2296,7 +2296,7 @@
           "example": "platform.ExampleRoot",
           "day": "platform.TestDay",
           "environment": "conventions.TrameEnvironment",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "programs": "architecture.Programs",
           "trees": "architecture.FileTrees",
           "reading": "architecture.FileReading",
@@ -2340,7 +2340,7 @@
       "id": "commands.Amend",
       "kind": "entry",
       "title": "Amend",
-      "source": "src/commands.ts:372",
+      "source": "src/commands.ts:373",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2369,7 +2369,7 @@
       "id": "commands.Amending",
       "kind": "function",
       "title": "An amendment prepared",
-      "source": "src/commands.ts:355",
+      "source": "src/commands.ts:356",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2399,7 +2399,7 @@
       "id": "commands.Assemble",
       "kind": "entry",
       "title": "Assemble a component",
-      "source": "src/commands.ts:459",
+      "source": "src/commands.ts:460",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2427,7 +2427,7 @@
       "id": "commands.Assembler",
       "kind": "function",
       "title": "Assembler",
-      "source": "src/commands.ts:103",
+      "source": "src/commands.ts:104",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2451,7 +2451,7 @@
       "id": "commands.Audit",
       "kind": "entry",
       "title": "Audit the packages",
-      "source": "src/commands.ts:197",
+      "source": "src/commands.ts:198",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2489,7 +2489,7 @@
       "id": "commands.Build",
       "kind": "entry",
       "title": "Build",
-      "source": "src/commands.ts:114",
+      "source": "src/commands.ts:115",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2520,7 +2520,7 @@
       "id": "commands.CommandOrView",
       "kind": "entry",
       "title": "A command of the project, or a view",
-      "source": "src/commands.ts:494",
+      "source": "src/commands.ts:495",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2560,7 +2560,7 @@
       "id": "commands.Deliver",
       "kind": "entry",
       "title": "Deliver",
-      "source": "src/commands.ts:234",
+      "source": "src/commands.ts:235",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2601,7 +2601,7 @@
       "id": "commands.Dev",
       "kind": "entry",
       "title": "Start trame dev",
-      "source": "src/commands.ts:449",
+      "source": "src/commands.ts:450",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2626,7 +2626,7 @@
       "id": "commands.Doctor",
       "kind": "entry",
       "title": "Ask the machine",
-      "source": "src/commands.ts:322",
+      "source": "src/commands.ts:323",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2653,7 +2653,7 @@
       "id": "commands.EmitPayload",
       "kind": "entry",
       "title": "Payload",
-      "source": "src/commands.ts:186",
+      "source": "src/commands.ts:187",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2682,7 +2682,7 @@
       "id": "commands.ExampleRewriting",
       "kind": "function",
       "title": "Rewriting an example",
-      "source": "src/commands.ts:509",
+      "source": "src/commands.ts:510",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2691,7 +2691,7 @@
           "file": "std/text.TextFile",
           "sequences": "std/algebra.Sequences",
           "texts": "std/algebra.Texts",
-          "syntax": "typescript.TypeScriptSyntax",
+          "syntax": "std/typescript.TypeScriptSyntax",
           "values": "std/algebra.ValueTypes"
         },
         "body": {
@@ -2705,7 +2705,7 @@
       "id": "commands.Examples",
       "kind": "entry",
       "title": "Examples",
-      "source": "src/commands.ts:521",
+      "source": "src/commands.ts:522",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2737,7 +2737,7 @@
       "id": "commands.Export",
       "kind": "entry",
       "title": "Export the page",
-      "source": "src/commands.ts:306",
+      "source": "src/commands.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2771,7 +2771,7 @@
       "id": "commands.Help",
       "kind": "entry",
       "title": "Help",
-      "source": "src/commands.ts:536",
+      "source": "src/commands.ts:537",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2802,7 +2802,7 @@
       "id": "commands.Init",
       "kind": "entry",
       "title": "Start a project",
-      "source": "src/commands.ts:432",
+      "source": "src/commands.ts:433",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2824,17 +2824,17 @@
           "encodings": "std/system.NodeEncodings",
           "file": "std/text.TextFile",
           "json": "std/text.JsonFormatting",
-          "language": "typescript.TypeScript",
-          "syntax": "typescript.TypeScriptSyntax",
-          "title": "typescript.ModuleTitle",
-          "doc": "typescript.DocBlock",
-          "exported": "typescript.ExportDeclaration",
-          "constant": "typescript.ConstDeclaration",
-          "call": "typescript.Call",
-          "object": "typescript.ObjectLiteral",
-          "property": "typescript.Property",
-          "text": "typescript.StringLiteral",
-          "imports": "typescript.NamedImport",
+          "language": "std/languages.TypeScript",
+          "syntax": "std/typescript.TypeScriptSyntax",
+          "title": "std/typescript.ModuleTitle",
+          "doc": "std/typescript.DocBlock",
+          "exported": "std/typescript.ExportDeclaration",
+          "constant": "std/typescript.ConstDeclaration",
+          "call": "std/typescript.Call",
+          "object": "std/typescript.ObjectLiteral",
+          "property": "std/typescript.Property",
+          "text": "std/typescript.StringLiteral",
+          "imports": "std/typescript.NamedImport",
           "terminal": "architecture.Terminal",
           "messages": "messages.CommandMessages",
           "currentProcess": "architecture.Process",
@@ -2844,8 +2844,8 @@
           "references": "commands.ReferencesModule",
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "member": "typescript.MemberAccess",
-          "list": "typescript.InlineArray",
+          "member": "std/typescript.MemberAccess",
+          "list": "std/typescript.InlineArray",
           "addOns": "commands.AddOns",
           "projectCommands": "commands.ProjectCommands",
           "values": "std/algebra.ValueTypes",
@@ -2862,7 +2862,7 @@
       "id": "commands.Plan",
       "kind": "entry",
       "title": "Plan a build",
-      "source": "src/commands.ts:338",
+      "source": "src/commands.ts:339",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2894,7 +2894,7 @@
       "id": "commands.Preparation",
       "kind": "function",
       "title": "Preparation",
-      "source": "src/commands.ts:74",
+      "source": "src/commands.ts:75",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2948,7 +2948,7 @@
       "id": "commands.ProjectCommands",
       "kind": "function",
       "title": "The project's commands",
-      "source": "src/commands.ts:47",
+      "source": "src/commands.ts:48",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2968,7 +2968,7 @@
       "id": "commands.Publish",
       "kind": "entry",
       "title": "Publish",
-      "source": "src/commands.ts:172",
+      "source": "src/commands.ts:173",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2999,7 +2999,7 @@
       "id": "commands.RecordEvidence",
       "kind": "entry",
       "title": "Record evidence",
-      "source": "src/commands.ts:273",
+      "source": "src/commands.ts:274",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3031,22 +3031,22 @@
       "id": "commands.ReferencesModule",
       "kind": "function",
       "title": "A module of references",
-      "source": "src/commands.ts:418",
+      "source": "src/commands.ts:419",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
-          "syntax": "typescript.TypeScriptSyntax",
-          "title": "typescript.ModuleTitle",
-          "doc": "typescript.DocBlock",
-          "exported": "typescript.ExportDeclaration",
-          "constant": "typescript.ConstDeclaration",
-          "call": "typescript.Call",
-          "object": "typescript.ObjectLiteral",
-          "property": "typescript.Property",
-          "text": "typescript.StringLiteral",
-          "list": "typescript.InlineArray",
-          "imports": "typescript.NamedImport",
+          "syntax": "std/typescript.TypeScriptSyntax",
+          "title": "std/typescript.ModuleTitle",
+          "doc": "std/typescript.DocBlock",
+          "exported": "std/typescript.ExportDeclaration",
+          "constant": "std/typescript.ConstDeclaration",
+          "call": "std/typescript.Call",
+          "object": "std/typescript.ObjectLiteral",
+          "property": "std/typescript.Property",
+          "text": "std/typescript.StringLiteral",
+          "list": "std/typescript.InlineArray",
+          "imports": "std/typescript.NamedImport",
           "texts": "std/algebra.Texts"
         },
         "body": {
@@ -3060,7 +3060,7 @@
       "id": "commands.Registry",
       "kind": "entry",
       "title": "Fill the registry",
-      "source": "src/commands.ts:403",
+      "source": "src/commands.ts:404",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3092,7 +3092,7 @@
       "id": "commands.Release",
       "kind": "entry",
       "title": "Release a version",
-      "source": "src/commands.ts:289",
+      "source": "src/commands.ts:290",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3122,7 +3122,7 @@
           "sha256": "std/algorithms.Sha256",
           "fingerprint": "engine.Fingerprint",
           "encodings": "std/system.NodeEncodings",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "clock": "architecture.Clock",
           "terminal": "architecture.Terminal",
           "messages": "messages.CommandMessages",
@@ -3130,7 +3130,7 @@
           "sequences": "std/algebra.Sequences",
           "counts": "std/algebra.Counts",
           "drivers": "languages.Drivers",
-          "text": "typescript.StringLiteral",
+          "text": "std/typescript.StringLiteral",
           "ship": "commands.Ship",
           "line": "conventions.TrameCommands"
         },
@@ -3145,7 +3145,7 @@
       "id": "commands.RenderView",
       "kind": "function",
       "title": "Render a view",
-      "source": "src/commands.ts:92",
+      "source": "src/commands.ts:93",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3168,7 +3168,7 @@
       "id": "commands.Run",
       "kind": "entry",
       "title": "Run a component",
-      "source": "src/commands.ts:470",
+      "source": "src/commands.ts:471",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3194,7 +3194,7 @@
       "id": "commands.Ship",
       "kind": "entry",
       "title": "Ship",
-      "source": "src/commands.ts:254",
+      "source": "src/commands.ts:255",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3240,7 +3240,7 @@
       "id": "commands.ShowView",
       "kind": "entry",
       "title": "Show a view",
-      "source": "src/commands.ts:480",
+      "source": "src/commands.ts:481",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3264,7 +3264,7 @@
       "id": "commands.TakeSnapshot",
       "kind": "entry",
       "title": "Take the snapshot",
-      "source": "src/commands.ts:161",
+      "source": "src/commands.ts:162",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3294,7 +3294,7 @@
       "id": "commands.TestKinds",
       "kind": "entry",
       "title": "Test the laws",
-      "source": "src/commands.ts:148",
+      "source": "src/commands.ts:149",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3325,7 +3325,7 @@
       "id": "commands.Upgrade",
       "kind": "entry",
       "title": "Upgrade",
-      "source": "src/commands.ts:387",
+      "source": "src/commands.ts:388",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3340,7 +3340,7 @@
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
           "versions": "packages.VersionOrder",
-          "text": "typescript.StringLiteral",
+          "text": "std/typescript.StringLiteral",
           "file": "std/text.TextFile",
           "encodings": "std/system.NodeEncodings",
           "events": "std/system.NodeEvents",
@@ -3364,7 +3364,7 @@
       "id": "commands.WriteManifest",
       "kind": "entry",
       "title": "Write the manifest",
-      "source": "src/commands.ts:215",
+      "source": "src/commands.ts:216",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3393,7 +3393,7 @@
           "lock": "packages.NpmLockfile",
           "file": "std/text.TextFile",
           "json": "std/text.JsonFormatting",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "terminal": "architecture.Terminal",
           "messages": "messages.CommandMessages",
           "currentProcess": "architecture.Process",
@@ -4399,7 +4399,7 @@
       "id": "engine.Assembly",
       "kind": "function",
       "title": "Assembly",
-      "source": "src/engine.ts:518",
+      "source": "src/engine.ts:519",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4415,7 +4415,7 @@
           "messages": "messages.CompilerMessages",
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "language": "typescript.TypeScript"
+          "language": "std/languages.TypeScript"
         },
         "body": {
           "file": "./code/engine/assembly.ts",
@@ -4428,7 +4428,7 @@
       "id": "engine.CompilationApi",
       "kind": "function",
       "title": "Compilation API",
-      "source": "src/engine.ts:399",
+      "source": "src/engine.ts:400",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4460,7 +4460,7 @@
       "id": "engine.Compiler",
       "kind": "function",
       "title": "Compiler",
-      "source": "src/engine.ts:271",
+      "source": "src/engine.ts:272",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4506,7 +4506,7 @@
       "id": "engine.Cycles",
       "kind": "function",
       "title": "Cycles",
-      "source": "src/engine.ts:123",
+      "source": "src/engine.ts:124",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4524,7 +4524,7 @@
       "id": "engine.DateBundle",
       "kind": "function",
       "title": "Date bundle",
-      "source": "src/engine.ts:469",
+      "source": "src/engine.ts:470",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4549,7 +4549,7 @@
       "id": "engine.DevServer",
       "kind": "function",
       "title": "trame dev server",
-      "source": "src/engine.ts:502",
+      "source": "src/engine.ts:503",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4595,7 +4595,7 @@
       "id": "engine.EditorLeftovers",
       "kind": "decision",
       "title": "Files an editor leaves",
-      "source": "src/engine.ts:481",
+      "source": "src/engine.ts:482",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4612,14 +4612,14 @@
       "id": "engine.EngineFingerprint",
       "kind": "function",
       "title": "The fingerprint of an engine",
-      "source": "src/engine.ts:241",
+      "source": "src/engine.ts:242",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "layout": "conventions.Layout",
           "advancement": "generations.Advancement",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "project": "engine.Project",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
@@ -4644,7 +4644,7 @@
       "id": "engine.Fingerprint",
       "kind": "decision",
       "title": "Length of a fingerprint",
-      "source": "src/engine.ts:216",
+      "source": "src/engine.ts:217",
       "fields": {
         "owner": "trame",
         "value": 16
@@ -4655,7 +4655,7 @@
       "id": "engine.Fingerprints",
       "kind": "function",
       "title": "Fingerprints",
-      "source": "src/engine.ts:146",
+      "source": "src/engine.ts:147",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4690,7 +4690,7 @@
       "id": "engine.Generator",
       "kind": "function",
       "title": "Pseudo-random generator",
-      "source": "src/engine.ts:134",
+      "source": "src/engine.ts:135",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4711,7 +4711,7 @@
       "id": "engine.GraphApi",
       "kind": "function",
       "title": "Graph",
-      "source": "src/engine.ts:162",
+      "source": "src/engine.ts:163",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4734,7 +4734,7 @@
           "generator": "engine.Generator",
           "structureDraws": "product.StructureDraws",
           "layout": "conventions.Layout",
-          "typescript": "typescript.TypeScript",
+          "typescript": "std/languages.TypeScript",
           "versions": "packages.VersionOrder",
           "units": "documents/language.Units",
           "visible": "documents.VisibleText",
@@ -4751,7 +4751,7 @@
       "id": "engine.JudgedHarder",
       "kind": "function",
       "title": "Judged harder",
-      "source": "src/engine.ts:259",
+      "source": "src/engine.ts:260",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4770,7 +4770,7 @@
       "id": "engine.KeptRunsScope",
       "kind": "decision",
       "title": "What tells a project's runs apart",
-      "source": "src/engine.ts:291",
+      "source": "src/engine.ts:292",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4793,7 +4793,7 @@
       "id": "engine.Laws",
       "kind": "function",
       "title": "Laws",
-      "source": "src/engine.ts:319",
+      "source": "src/engine.ts:320",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4840,7 +4840,7 @@
       "id": "engine.LawsAreRequirements",
       "kind": "adr",
       "title": "The laws are requirements",
-      "source": "src/engine.ts:369",
+      "source": "src/engine.ts:370",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4857,7 +4857,7 @@
       "id": "engine.Lock",
       "kind": "function",
       "title": "Lock",
-      "source": "src/engine.ts:427",
+      "source": "src/engine.ts:428",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4884,7 +4884,7 @@
       "id": "engine.MachineOutputs",
       "kind": "function",
       "title": "Machine outputs",
-      "source": "src/engine.ts:414",
+      "source": "src/engine.ts:415",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4907,7 +4907,7 @@
       "id": "engine.PageHistory",
       "kind": "decision",
       "title": "The days of history a page offers",
-      "source": "src/engine.ts:441",
+      "source": "src/engine.ts:442",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4925,7 +4925,7 @@
       "id": "engine.PayloadBuilder",
       "kind": "function",
       "title": "Payload",
-      "source": "src/engine.ts:455",
+      "source": "src/engine.ts:456",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4954,7 +4954,7 @@
       "id": "engine.Positions",
       "kind": "function",
       "title": "Positions",
-      "source": "src/engine.ts:107",
+      "source": "src/engine.ts:108",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4970,7 +4970,7 @@
       "id": "engine.Project",
       "kind": "function",
       "title": "Project",
-      "source": "src/engine.ts:223",
+      "source": "src/engine.ts:224",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4984,7 +4984,7 @@
           "prelude": "architecture.Prelude",
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "language": "typescript.TypeScript"
+          "language": "std/languages.TypeScript"
         },
         "body": {
           "file": "./code/engine/project.ts",
@@ -4997,7 +4997,7 @@
       "id": "engine.ProjectRuns",
       "kind": "function",
       "title": "The runs of a project",
-      "source": "src/engine.ts:306",
+      "source": "src/engine.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5021,7 +5021,7 @@
       "id": "engine.References",
       "kind": "function",
       "title": "References",
-      "source": "src/engine.ts:48",
+      "source": "src/engine.ts:49",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5038,7 +5038,7 @@
       "id": "engine.ShipmentPipeline",
       "kind": "function",
       "title": "A shipment's pipeline",
-      "source": "src/engine.ts:388",
+      "source": "src/engine.ts:389",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5058,13 +5058,13 @@
       "id": "engine.StaticAnalysis",
       "kind": "function",
       "title": "Static reading",
-      "source": "src/engine.ts:186",
+      "source": "src/engine.ts:187",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "syntax": "typescript.TypeScriptSyntax",
+          "syntax": "std/typescript.TypeScriptSyntax",
           "references": "engine.References",
           "file": "std/text.TextFile",
           "options": "engine.TypeScriptOptions",
@@ -5082,7 +5082,7 @@
           "texts": "std/algebra.Texts",
           "messages": "messages.CompilerMessages",
           "textAsCode": "std/ecmascript.TextAsCode",
-          "libraries": "typescript.TypeScriptLibraries",
+          "libraries": "std/languages.TypeScriptLibraries",
           "prelude": "conventions.PreludeApi",
           "running": "architecture.Prelude"
         },
@@ -5103,7 +5103,7 @@
       "id": "engine.TheLanguageReceivesTheGraph",
       "kind": "adr",
       "title": "The language receives the graph's values",
-      "source": "src/engine.ts:351",
+      "source": "src/engine.ts:352",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5120,7 +5120,7 @@
       "id": "engine.TypeScriptOptions",
       "kind": "decision",
       "title": "Options of the static reading",
-      "source": "src/engine.ts:179",
+      "source": "src/engine.ts:180",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5135,7 +5135,7 @@
       "id": "engine.Views",
       "kind": "function",
       "title": "Views",
-      "source": "src/engine.ts:336",
+      "source": "src/engine.ts:337",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5169,7 +5169,7 @@
       "id": "engine.Watching",
       "kind": "function",
       "title": "Watching a project",
-      "source": "src/engine.ts:491",
+      "source": "src/engine.ts:492",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5192,7 +5192,7 @@
       "id": "engine.Wiring",
       "kind": "function",
       "title": "Wiring",
-      "source": "src/engine.ts:205",
+      "source": "src/engine.ts:206",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5349,20 +5349,20 @@
         "owner": "trame",
         "deps": {
           "releases": "generations.Releases",
-          "syntax": "typescript.TypeScriptSyntax",
+          "syntax": "std/typescript.TypeScriptSyntax",
           "references": "std/engine.ReferenceSyntax",
           "positions": "std/text.GnuPositions",
-          "doc": "typescript.DocBlock",
-          "title": "typescript.ModuleTitle",
-          "comment": "typescript.LineComment",
-          "imports": "typescript.NamedImport",
-          "exported": "typescript.ExportDeclaration",
-          "constant": "typescript.ConstDeclaration",
-          "call": "typescript.Call",
-          "object": "typescript.ObjectBlock",
-          "property": "typescript.Property",
-          "text": "typescript.StringLiteral",
-          "list": "typescript.InlineArray",
+          "doc": "std/typescript.DocBlock",
+          "title": "std/typescript.ModuleTitle",
+          "comment": "std/typescript.LineComment",
+          "imports": "std/typescript.NamedImport",
+          "exported": "std/typescript.ExportDeclaration",
+          "constant": "std/typescript.ConstDeclaration",
+          "call": "std/typescript.Call",
+          "object": "std/typescript.ObjectBlock",
+          "property": "std/typescript.Property",
+          "text": "std/typescript.StringLiteral",
+          "list": "std/typescript.InlineArray",
           "texts": "std/algebra.Texts",
           "values": "std/algebra.ValueTypes"
         },
@@ -5397,14 +5397,14 @@
       "id": "languages.Drivers",
       "kind": "function",
       "title": "Drivers",
-      "source": "src/languages.ts:29",
+      "source": "src/languages.ts:30",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "reader": "syntax.SyntaxReader",
           "checks": "syntax.BodyChecks",
-          "graph": "typescript.TypeScript",
+          "graph": "std/languages.TypeScript",
           "sheets": "std/languages.CssStyleSheets",
           "typeScriptWriter": "typescript.TypeScriptWriter",
           "terraform": "terraform.Terraform",
@@ -5428,7 +5428,7 @@
       "id": "languages.ReadBackWhatIsWritten",
       "kind": "adr",
       "title": "What a writer writes is read back before it is written",
-      "source": "src/languages.ts:46",
+      "source": "src/languages.ts:47",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6202,10 +6202,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.5.1",
+        "version": "0.5.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.5.1"
+        "at": "libs/documents/releases/0.5.2"
       },
       "diagnostics": []
     },
@@ -6372,10 +6372,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.33.0",
+        "version": "0.34.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.33.0"
+        "at": "std/releases/0.34.0"
       },
       "diagnostics": []
     },
@@ -6751,16 +6751,16 @@
           "reading": "architecture.FileReading",
           "writing": "architecture.FileWriting",
           "encodings": "std/system.NodeEncodings",
-          "syntax": "typescript.TypeScriptSyntax",
-          "doc": "typescript.DocBlock",
-          "exported": "typescript.ExportDeclaration",
-          "constant": "typescript.ConstDeclaration",
-          "call": "typescript.Call",
-          "object": "typescript.ObjectLiteral",
-          "property": "typescript.Property",
-          "text": "typescript.StringLiteral",
-          "list": "typescript.InlineArray",
-          "imports": "typescript.NamedImport",
+          "syntax": "std/typescript.TypeScriptSyntax",
+          "doc": "std/typescript.DocBlock",
+          "exported": "std/typescript.ExportDeclaration",
+          "constant": "std/typescript.ConstDeclaration",
+          "call": "std/typescript.Call",
+          "object": "std/typescript.ObjectLiteral",
+          "property": "std/typescript.Property",
+          "text": "std/typescript.StringLiteral",
+          "list": "std/typescript.InlineArray",
+          "imports": "std/typescript.NamedImport",
           "values": "std/algebra.ValueTypes",
           "texts": "std/algebra.Texts",
           "counts": "std/algebra.Counts"
@@ -7176,7 +7176,7 @@
           "files": "platform.EngineFiles",
           "layout": "conventions.Layout",
           "advancement": "generations.Advancement",
-          "language": "typescript.TypeScript",
+          "language": "std/languages.TypeScript",
           "specifiers": "std/system.NodeModuleSpecifiers",
           "references": "std/engine.ReferenceSyntax",
           "texts": "std/algebra.Texts",
@@ -7413,7 +7413,7 @@
           "prelude": "architecture.Prelude",
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "language": "typescript.TypeScript"
+          "language": "std/languages.TypeScript"
         },
         "body": {
           "file": "./code/platform/tsx-loader.ts",
@@ -8947,6 +8947,22 @@
         "date": "2026-11-28",
         "what": "The page is libs/documents' (documents 0.5.0): the engine wires the library's page, bundles the program it assembles for Browser from the library's component, makes a page with the engine running; payload, export and dev are libs/commands' (0.5.0), which Trame takes; the engine's own use the library's pieces and std's server and timers; the API says what a project's watch follows and the engine's name; a component whose exposure no environment of its project realizes is offered",
         "fingerprint": "693b28fe1d81a5b9",
+        "language": "shared",
+        "archive": "f9f3c0209197cb7e"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.G138",
+      "kind": "release",
+      "title": "Generation 138",
+      "source": "src/releases.ts:2049",
+      "fields": {
+        "owner": "trame",
+        "version": "g138",
+        "date": "2026-11-29",
+        "what": "TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2)",
+        "fingerprint": "1cb6f74526bd7f10",
         "language": "shared",
         "archive": "f9f3c0209197cb7e"
       },
@@ -11268,7 +11284,7 @@
           "line": "conventions.TrameCommands",
           "advancing": "sdlc.HowAGenerationAdvances",
           "candidate": "sdlc.EngineCandidate",
-          "typescript": "typescript.TypeScript",
+          "typescript": "std/languages.TypeScript",
           "names": "typescript.ProgramNames",
           "say": "sdlc.SdlcWords",
           "posix": "std/system.Posix",
@@ -11425,7 +11441,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "a17f2098"
+        "code": "1e5f7c63"
       },
       "diagnostics": []
     },
@@ -11439,7 +11455,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "cf0eb8d2"
+        "code": "837625a9"
       },
       "diagnostics": []
     },
@@ -11497,7 +11513,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "d861f613"
+        "code": "5f31d18a"
       },
       "diagnostics": []
     },
@@ -11551,7 +11567,7 @@
       },
       "result": {
         "path": "trame-page.html",
-        "code": "df647178"
+        "code": "236948e0"
       },
       "diagnostics": []
     },
@@ -12376,38 +12392,8 @@
           "terraform.Terraform",
           "terraform.TerraformModules",
           "terraform.TerraformWriter",
-          "typescript.ArrayLiteral",
-          "typescript.AsExpression",
-          "typescript.Assignment",
-          "typescript.AsyncBlockFunction",
-          "typescript.Await",
-          "typescript.Call",
-          "typescript.ConstDeclaration",
-          "typescript.DefaultImport",
-          "typescript.DocBlock",
-          "typescript.ExportDeclaration",
-          "typescript.IfStatement",
-          "typescript.InlineArray",
-          "typescript.LineComment",
-          "typescript.MemberAccess",
-          "typescript.ModuleTitle",
-          "typescript.NamedImport",
-          "typescript.ObjectBlock",
-          "typescript.ObjectLiteral",
-          "typescript.ObjectType",
-          "typescript.OptionalAccess",
-          "typescript.OptionalPropertySignature",
-          "typescript.Parenthesized",
           "typescript.ProgramNames",
-          "typescript.Property",
-          "typescript.StrictInequality",
-          "typescript.StringLiteral",
-          "typescript.TypeScript",
-          "typescript.TypeScriptLibraries",
-          "typescript.TypeScriptSyntax",
-          "typescript.TypeScriptWriter",
-          "typescript.UnionType",
-          "typescript.WorldGlobals"
+          "typescript.TypeScriptWriter"
         ]
       },
       "diagnostics": [
@@ -12533,11 +12519,6 @@
             "obligation": "sdlc.ArchitectureApplied"
           },
           {
-            "node": "principles.GraphInTypeScript",
-            "via": "typescript.TypeScript",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
             "node": "principles.LibrariesByName",
             "via": "engine.Project",
             "obligation": "sdlc.ArchitectureApplied"
@@ -12555,6 +12536,11 @@
           {
             "node": "principles.VocabularyLayer",
             "via": "engine.Project",
+            "obligation": "sdlc.ArchitectureApplied"
+          },
+          {
+            "node": "principles.GraphInTypeScript",
+            "via": "conventions.DocComment",
             "obligation": "sdlc.ArchitectureApplied"
           },
           {
@@ -12713,11 +12699,6 @@
             "obligation": "sdlc.CandidateChecked"
           },
           {
-            "node": "packages.TypeScriptGrammar",
-            "via": "typescript.TypeScript",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
             "node": "packages.TsxPackage",
             "via": "platform.TsxLoader",
             "obligation": "sdlc.EnginePackagesSafe"
@@ -12734,6 +12715,11 @@
           },
           {
             "node": "packages.WebTreeSitterPackage",
+            "via": "platform.WebTreeSitter",
+            "obligation": "sdlc.EnginePackagesSafe"
+          },
+          {
+            "node": "packages.TypeScriptGrammar",
             "via": "platform.WebTreeSitter",
             "obligation": "sdlc.EnginePackagesSafe"
           },
@@ -13073,11 +13059,9 @@
           "platform.EngineFiles",
           "platform.TramePrelude",
           "conventions.LanguageNames",
-          "typescript.TypeScript",
           "platform.TsxLoader",
           "platform.DiskReading",
           "platform.NodePaths",
-          "typescript.TypeScriptSyntax",
           "engine.TypeScriptOptions",
           "platform.RealTypeScript",
           "platform.ResultsInTheProcess",
@@ -13093,7 +13077,6 @@
           "messages.Language",
           "documents.OurDocumentLanguage",
           "messages.CompilerMessages",
-          "typescript.TypeScriptLibraries",
           "conventions.PreludeApi",
           "engine.StaticAnalysis",
           "documents.LanguageSettings",
@@ -13115,28 +13098,6 @@
           "syntax.BodyChecks",
           "conventions.FrozenApi",
           "typescript.ProgramNames",
-          "typescript.LineComment",
-          "typescript.StringLiteral",
-          "typescript.MemberAccess",
-          "typescript.OptionalAccess",
-          "typescript.Call",
-          "typescript.Await",
-          "typescript.Parenthesized",
-          "typescript.Property",
-          "typescript.ObjectLiteral",
-          "typescript.ArrayLiteral",
-          "typescript.ConstDeclaration",
-          "typescript.NamedImport",
-          "typescript.DefaultImport",
-          "typescript.AsExpression",
-          "typescript.OptionalPropertySignature",
-          "typescript.ObjectType",
-          "typescript.UnionType",
-          "typescript.IfStatement",
-          "typescript.StrictInequality",
-          "typescript.Assignment",
-          "typescript.InlineArray",
-          "typescript.AsyncBlockFunction",
           "conventions.TrameEnvironment",
           "typescript.TypeScriptWriter",
           "terraform.Terraform",
@@ -13208,10 +13169,6 @@
           "messages.AdvanceMessages",
           "generations.LanguageSharing",
           "generations.Releases",
-          "typescript.DocBlock",
-          "typescript.ModuleTitle",
-          "typescript.ExportDeclaration",
-          "typescript.ObjectBlock",
           "generations.ReleaseRecords",
           "commands.Advance",
           "conventions.AmendmentNaming",
@@ -13437,7 +13394,7 @@
         "deps": {
           "layout": "conventions.Layout",
           "start": "conventions.ProjectStart",
-          "typescript": "typescript.TypeScript",
+          "typescript": "std/languages.TypeScript",
           "posix": "std/system.Posix",
           "texts": "std/algebra.Texts",
           "line": "conventions.TrameCommands",
@@ -13778,7 +13735,6 @@
           "conventions.TrameCommands",
           "sdlc.HowAGenerationAdvances",
           "sdlc.EngineCandidate",
-          "typescript.TypeScript",
           "typescript.ProgramNames",
           "sdlc.SdlcWords",
           "sdlc.AdvanceAGeneration",
@@ -13925,7 +13881,7 @@
       },
       "result": {
         "path": "src",
-        "code": "08319bfd"
+        "code": "0c71fee2"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -15262,1135 +15218,10 @@
       "diagnostics": []
     },
     {
-      "id": "typescript.ArrayLiteral",
-      "kind": "syntax",
-      "title": "List on several lines",
-      "source": "src/typescript.ts:497",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.2.4 Array initializer",
-        "url": "https://tc39.es/ecma262/2024/#sec-array-initializer",
-        "constants": {
-          "open": {
-            "value": "[",
-            "meaning": "Opens the list"
-          },
-          "close": {
-            "value": "]",
-            "meaning": "Closes the list"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "a",
-                "b"
-              ]
-            ],
-            "output": "[\n  a,\n  b,\n]"
-          },
-          {
-            "input": [
-              []
-            ],
-            "output": "[\n]"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "a",
-              "b"
-            ]
-          ],
-          "expected": "[\n  a,\n  b,\n]",
-          "actual": "[\n  a,\n  b,\n]",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            []
-          ],
-          "expected": "[\n]",
-          "actual": "[\n]",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.AsExpression",
-      "kind": "syntax",
-      "title": "Type assertion",
-      "source": "src/typescript.ts:643",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "TypeScript: type assertions",
-        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions",
-        "constants": {
-          "keyword": {
-            "value": "as",
-            "meaning": "Asserts the type of what precedes it"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "(start())",
-              "{ code?: number } | undefined"
-            ],
-            "output": "(start()) as { code?: number } | undefined"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "(start())",
-            "{ code?: number } | undefined"
-          ],
-          "expected": "(start()) as { code?: number } | undefined",
-          "actual": "(start()) as { code?: number } | undefined",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.Assignment",
-      "kind": "syntax",
-      "title": "Assignment",
-      "source": "src/typescript.ts:752",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.15 Assignment operators",
-        "url": "https://tc39.es/ecma262/2024/#sec-assignment-operators",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "process.exitCode",
-              "started.code"
-            ],
-            "output": "process.exitCode = started.code"
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "process.exitCode",
-            "started.code"
-          ],
-          "expected": "process.exitCode = started.code",
-          "actual": "process.exitCode = started.code",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.AsyncBlockFunction",
-      "kind": "syntax",
-      "title": "Async function of a block",
-      "source": "src/typescript.ts:768",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "15.9 Async arrow function definitions",
-        "url": "https://tc39.es/ecma262/2024/#sec-async-arrow-function-definitions",
-        "constants": {
-          "asyncKeyword": {
-            "value": "async",
-            "meaning": "Makes a function that gives a promise, in which await may wait"
-          },
-          "arrow": {
-            "value": "=>",
-            "meaning": "Separates the parameters of an arrow function from its body"
-          },
-          "returnKeyword": {
-            "value": "return",
-            "meaning": "Ends the function with the value it gives (§ 14.10)"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "const a = await f({})"
-              ],
-              "{ a }"
-            ],
-            "output": "async () => {\n  const a = await f({})\n  return { a }\n}"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "const a = await f({})"
-            ],
-            "{ a }"
-          ],
-          "expected": "async () => {\n  const a = await f({})\n  return { a }\n}",
-          "actual": "async () => {\n  const a = await f({})\n  return { a }\n}",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.Await",
-      "kind": "syntax",
-      "title": "Waiting",
-      "source": "src/typescript.ts:390",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "15.8 Async function definitions (AwaitExpression)",
-        "url": "https://tc39.es/ecma262/2024/#sec-async-function-definitions",
-        "constants": {
-          "keyword": {
-            "value": "await",
-            "meaning": "Waits for a promise, and gives its value"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "body_counts({})"
-            ],
-            "output": "await body_counts({})"
-          }
-        ],
-        "fragment": {
-          "before": "async () => ",
-          "after": ""
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "body_counts({})"
-          ],
-          "expected": "await body_counts({})",
-          "actual": "await body_counts({})",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.Call",
-      "kind": "syntax",
-      "title": "Call",
-      "source": "src/typescript.ts:370",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.3.6 Function calls",
-        "url": "https://tc39.es/ecma262/2024/#sec-function-calls",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "frozen.data",
-              [
-                "Rule",
-                "\"m.Rule\"",
-                "{}"
-              ]
-            ],
-            "output": "frozen.data(Rule, \"m.Rule\", {})"
-          },
-          {
-            "input": [
-              "f",
-              []
-            ],
-            "output": "f()"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "frozen.data",
-            [
-              "Rule",
-              "\"m.Rule\"",
-              "{}"
-            ]
-          ],
-          "expected": "frozen.data(Rule, \"m.Rule\", {})",
-          "actual": "frozen.data(Rule, \"m.Rule\", {})",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            "f",
-            []
-          ],
-          "expected": "f()",
-          "actual": "f()",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.ConstDeclaration",
-      "kind": "syntax",
-      "title": "Constant",
-      "source": "src/typescript.ts:592",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "14.3.1 Let and const declarations",
-        "url": "https://tc39.es/ecma262/2024/#sec-let-and-const-declarations",
-        "constants": {
-          "keyword": {
-            "value": "const",
-            "meaning": "Declares a name whose value does not change"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "severityOrder",
-              "frozen.value(SeverityOrder)"
-            ],
-            "output": "const severityOrder = frozen.value(SeverityOrder)"
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "severityOrder",
-            "frozen.value(SeverityOrder)"
-          ],
-          "expected": "const severityOrder = frozen.value(SeverityOrder)",
-          "actual": "const severityOrder = frozen.value(SeverityOrder)",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.DefaultImport",
-      "kind": "syntax",
-      "title": "Default import",
-      "source": "src/typescript.ts:626",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "16.2.2 Imports (ImportedDefaultBinding)",
-        "url": "https://tc39.es/ecma262/2024/#sec-imports",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax",
-          "text": "typescript.StringLiteral"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "body_counts",
-              "../../std/src/code/algebra/counts.ts"
-            ],
-            "output": "import body_counts from \"../../std/src/code/algebra/counts.ts\""
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "body_counts",
-            "../../std/src/code/algebra/counts.ts"
-          ],
-          "expected": "import body_counts from \"../../std/src/code/algebra/counts.ts\"",
-          "actual": "import body_counts from \"../../std/src/code/algebra/counts.ts\"",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.DocBlock",
-      "kind": "syntax",
-      "title": "Documentation comment",
-      "source": "src/typescript.ts:559",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "12.4 Comments (MultiLineComment), as JSDoc writes them",
-        "url": "https://tc39.es/ecma262/2024/#sec-comments",
-        "constants": {
-          "star": {
-            "value": "*",
-            "meaning": "Begins each line inside a documentation comment"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "Generation 38"
-              ]
-            ],
-            "output": "/**\n * Generation 38\n */"
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "Generation 38"
-            ]
-          ],
-          "expected": "/**\n * Generation 38\n */",
-          "actual": "/**\n * Generation 38\n */",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.ExportDeclaration",
-      "kind": "syntax",
-      "title": "Export",
-      "source": "src/typescript.ts:541",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "16.2.3 Exports",
-        "url": "https://tc39.es/ecma262/2024/#sec-exports",
-        "constants": {
-          "keyword": {
-            "value": "export",
-            "meaning": "Makes a declaration part of what the module gives"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "const G38 = 1"
-            ],
-            "output": "export const G38 = 1"
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "const G38 = 1"
-          ],
-          "expected": "export const G38 = 1",
-          "actual": "export const G38 = 1",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.IfStatement",
-      "kind": "syntax",
-      "title": "Condition",
-      "source": "src/typescript.ts:716",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "14.6 The if statement",
-        "url": "https://tc39.es/ecma262/2024/#sec-if-statement",
-        "constants": {
-          "keyword": {
-            "value": "if",
-            "meaning": "Runs a statement only when its condition holds"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "started?.address",
-              "console.log(started.address)"
-            ],
-            "output": "if (started?.address) console.log(started.address)"
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "started?.address",
-            "console.log(started.address)"
-          ],
-          "expected": "if (started?.address) console.log(started.address)",
-          "actual": "if (started?.address) console.log(started.address)",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.InlineArray",
-      "kind": "syntax",
-      "title": "List on one line",
-      "source": "src/typescript.ts:474",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.2.4 Array initializer",
-        "url": "https://tc39.es/ecma262/2024/#sec-array-initializer",
-        "constants": {
-          "open": {
-            "value": "[",
-            "meaning": "Opens the list"
-          },
-          "close": {
-            "value": "]",
-            "meaning": "Closes the list"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "Foundations",
-                "Answers"
-              ]
-            ],
-            "output": "[Foundations, Answers]"
-          },
-          {
-            "input": [
-              []
-            ],
-            "output": "[]"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "Foundations",
-              "Answers"
-            ]
-          ],
-          "expected": "[Foundations, Answers]",
-          "actual": "[Foundations, Answers]",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            []
-          ],
-          "expected": "[]",
-          "actual": "[]",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.LineComment",
-      "kind": "syntax",
-      "title": "Comment",
-      "source": "src/typescript.ts:296",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "12.4 Comments (SingleLineComment)",
-        "url": "https://tc39.es/ecma262/2024/#sec-comments",
-        "constants": {
-          "opener": {
-            "value": "//",
-            "meaning": "Opens a comment that runs to the end of the line"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "Frozen program."
-            ],
-            "output": "// Frozen program."
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "Frozen program."
-          ],
-          "expected": "// Frozen program.",
-          "actual": "// Frozen program.",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.MemberAccess",
-      "kind": "syntax",
-      "title": "Property access",
-      "source": "src/typescript.ts:333",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.3.2 Property accessors",
-        "url": "https://tc39.es/ecma262/2024/#sec-property-accessors",
-        "constants": {
-          "dot": {
-            "value": ".",
-            "meaning": "Separates an object from the name of its property"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "frozen",
-              "value"
-            ],
-            "output": "frozen.value"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "frozen",
-            "value"
-          ],
-          "expected": "frozen.value",
-          "actual": "frozen.value",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.ModuleTitle",
-      "kind": "syntax",
-      "title": "Title of a module",
-      "source": "src/typescript.ts:577",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "12.4 Comments (MultiLineComment), as JSDoc writes them",
-        "url": "https://tc39.es/ecma262/2024/#sec-comments",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "Trame · Releases"
-            ],
-            "output": "/** Trame · Releases */"
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            "Trame · Releases"
-          ],
-          "expected": "/** Trame · Releases */",
-          "actual": "/** Trame · Releases */",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.NamedImport",
-      "kind": "syntax",
-      "title": "Import of names",
-      "source": "src/typescript.ts:609",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "16.2.2 Imports (NamedImports)",
-        "url": "https://tc39.es/ecma262/2024/#sec-imports",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax",
-          "text": "typescript.StringLiteral"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "Positions",
-                "References"
-              ],
-              "../../src/engine.ts"
-            ],
-            "output": "import { Positions, References } from \"../../src/engine.ts\""
-          }
-        ]
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "Positions",
-              "References"
-            ],
-            "../../src/engine.ts"
-          ],
-          "expected": "import { Positions, References } from \"../../src/engine.ts\"",
-          "actual": "import { Positions, References } from \"../../src/engine.ts\"",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.ObjectBlock",
-      "kind": "syntax",
-      "title": "Object on several lines",
-      "source": "src/typescript.ts:521",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.2.5 Object initializer",
-        "url": "https://tc39.es/ecma262/2024/#sec-object-initializer",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "owner: \"trame\"",
-                "version: \"g38\""
-              ]
-            ],
-            "output": "{\n  owner: \"trame\",\n  version: \"g38\",\n}"
-          },
-          {
-            "input": [
-              []
-            ],
-            "output": "{\n}"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "owner: \"trame\"",
-              "version: \"g38\""
-            ]
-          ],
-          "expected": "{\n  owner: \"trame\",\n  version: \"g38\",\n}",
-          "actual": "{\n  owner: \"trame\",\n  version: \"g38\",\n}",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            []
-          ],
-          "expected": "{\n}",
-          "actual": "{\n}",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.ObjectLiteral",
-      "kind": "syntax",
-      "title": "Object",
-      "source": "src/typescript.ts:452",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.2.5 Object initializer",
-        "url": "https://tc39.es/ecma262/2024/#sec-object-initializer",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax",
-          "counts": "std/algebra.Counts"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "exposure: nodeCommandLine"
-              ]
-            ],
-            "output": "{ exposure: nodeCommandLine }"
-          },
-          {
-            "input": [
-              [
-                "a",
-                "b: c"
-              ]
-            ],
-            "output": "{ a, b: c }"
-          },
-          {
-            "input": [
-              []
-            ],
-            "output": "{}"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "exposure: nodeCommandLine"
-            ]
-          ],
-          "expected": "{ exposure: nodeCommandLine }",
-          "actual": "{ exposure: nodeCommandLine }",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            [
-              "a",
-              "b: c"
-            ]
-          ],
-          "expected": "{ a, b: c }",
-          "actual": "{ a, b: c }",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            []
-          ],
-          "expected": "{}",
-          "actual": "{}",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.ObjectType",
-      "kind": "syntax",
-      "title": "Object type",
-      "source": "src/typescript.ts:679",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "TypeScript: object types",
-        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
-        "constants": {
-          "separator": {
-            "value": ";",
-            "meaning": "Separates the properties of an object type"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "address?: string",
-                "code?: number"
-              ]
-            ],
-            "output": "{ address?: string; code?: number }"
-          }
-        ],
-        "fragment": {
-          "before": "type T = ",
-          "after": ""
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "address?: string",
-              "code?: number"
-            ]
-          ],
-          "expected": "{ address?: string; code?: number }",
-          "actual": "{ address?: string; code?: number }",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.OptionalAccess",
-      "kind": "syntax",
-      "title": "Optional property access",
-      "source": "src/typescript.ts:352",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.3.9 Optional chains",
-        "url": "https://tc39.es/ecma262/2024/#sec-optional-chains",
-        "constants": {
-          "mark": {
-            "value": "?.",
-            "meaning": "Reads a property only if the object is there"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "started",
-              "code"
-            ],
-            "output": "started?.code"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "started",
-            "code"
-          ],
-          "expected": "started?.code",
-          "actual": "started?.code",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.OptionalPropertySignature",
-      "kind": "syntax",
-      "title": "Optional property of a type",
-      "source": "src/typescript.ts:661",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "TypeScript: optional properties",
-        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html#optional-properties",
-        "constants": {
-          "question": {
-            "value": "?",
-            "meaning": "Marks a property that may be missing"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "code",
-              "number"
-            ],
-            "output": "code?: number"
-          }
-        ],
-        "fragment": {
-          "before": "type T = { ",
-          "after": " }"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "code",
-            "number"
-          ],
-          "expected": "code?: number",
-          "actual": "code?: number",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.Parenthesized",
-      "kind": "syntax",
-      "title": "Group",
-      "source": "src/typescript.ts:408",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.2.9 The grouping operator",
-        "url": "https://tc39.es/ecma262/2024/#sec-grouping-operator",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "a ?? b"
-            ],
-            "output": "(a ?? b)"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "a ?? b"
-          ],
-          "expected": "(a ?? b)",
-          "actual": "(a ?? b)",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
       "id": "typescript.ProgramNames",
       "kind": "decision",
       "title": "Names of a program",
-      "source": "src/typescript.ts:796",
+      "source": "src/typescript.ts:32",
       "fields": {
         "owner": "trame",
         "value": {
@@ -16407,836 +15238,44 @@
       "diagnostics": []
     },
     {
-      "id": "typescript.Property",
-      "kind": "syntax",
-      "title": "Property",
-      "source": "src/typescript.ts:425",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.2.5 Object initializer (PropertyDefinition)",
-        "url": "https://tc39.es/ecma262/2024/#sec-object-initializer",
-        "constants": {
-          "identifier": {
-            "value": "^[\\p{ID_Start}_$][\\p{ID_Continue}$\\u200C\\u200D]*$",
-            "meaning": "An IdentifierName (§ 12.7): a name that needs no quotes"
-          },
-          "unicode": {
-            "value": "u",
-            "meaning": "The flag that lets the pattern read Unicode properties"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax",
-          "text": "typescript.StringLiteral"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "layout",
-              "layout"
-            ],
-            "output": "layout"
-          },
-          {
-            "input": [
-              "terminal",
-              "nodeTerminal"
-            ],
-            "output": "terminal: nodeTerminal"
-          },
-          {
-            "input": [
-              "content-type",
-              "\"text/html\""
-            ],
-            "output": "\"content-type\": \"text/html\""
-          }
-        ],
-        "fragment": {
-          "before": "({ ",
-          "after": " })"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "layout",
-            "layout"
-          ],
-          "expected": "layout",
-          "actual": "layout",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            "terminal",
-            "nodeTerminal"
-          ],
-          "expected": "terminal: nodeTerminal",
-          "actual": "terminal: nodeTerminal",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            "content-type",
-            "\"text/html\""
-          ],
-          "expected": "\"content-type\": \"text/html\"",
-          "actual": "\"content-type\": \"text/html\"",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.StrictInequality",
-      "kind": "syntax",
-      "title": "Strict inequality",
-      "source": "src/typescript.ts:734",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.11 Equality operators",
-        "url": "https://tc39.es/ecma262/2024/#sec-equality-operators",
-        "constants": {
-          "operator": {
-            "value": "!==",
-            "meaning": "Holds when the two values differ, without converting them"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "started?.code",
-              "undefined"
-            ],
-            "output": "started?.code !== undefined"
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "started?.code",
-            "undefined"
-          ],
-          "expected": "started?.code !== undefined",
-          "actual": "started?.code !== undefined",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.StringLiteral",
-      "kind": "syntax",
-      "title": "Text",
-      "source": "src/typescript.ts:314",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "12.9.4 String literals; 25.5.2 JSON.stringify",
-        "url": "https://tc39.es/ecma262/2024/#sec-literals-string-literals",
-        "constants": {},
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "Build"
-            ],
-            "output": "\"Build\""
-          },
-          {
-            "input": [
-              "\"Trame\" · Local ·"
-            ],
-            "output": "\"\\\"Trame\\\" · Local ·\""
-          }
-        ],
-        "fragment": {
-          "before": "(",
-          "after": ")"
-        }
-      },
-      "result": [
-        {
-          "input": [
-            "Build"
-          ],
-          "expected": "\"Build\"",
-          "actual": "\"Build\"",
-          "parses": true,
-          "held": true
-        },
-        {
-          "input": [
-            "\"Trame\" · Local ·"
-          ],
-          "expected": "\"\\\"Trame\\\" · Local ·\"",
-          "actual": "\"\\\"Trame\\\" · Local ·\"",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.TypeScript",
-      "kind": "language",
-      "title": "TypeScript",
-      "source": "src/typescript.ts:82",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "tag": "typescript",
-        "grammar": {
-          "module": "tree-sitter-typescript/tree-sitter-typescript.wasm"
-        },
-        "extensions": [
-          ".ts"
-        ],
-        "queries": {
-          "values": {
-            "value": "\n(unary_expression operator: \"-\" argument: (number)) @literal.number\n(number) @literal.number\n(string) @literal.text\n(template_string) @literal.template\n(regex) @literal.regex",
-            "meaning": "The values written in the code: a negative number is the minus and its number"
-          },
-          "parts": {
-            "value": "\n(string (string_fragment) @literal.part)\n(template_string (string_fragment) @literal.part)\n(escape_sequence) @literal.escape\n(template_substitution (_) @literal.substitution)",
-            "meaning": "What a text is made of: its fragments, its escape sequences, what a template substitutes"
-          },
-          "keys": {
-            "value": "\n((pair key: (string) @literal.key) (#not-match? @literal.key \"^[\\\"'][A-Za-z_$][A-Za-z0-9_$]*[\\\"']$\"))",
-            "meaning": "A key written as a text that is not an identifier (\"content-type\"): a value disguised as a name"
-          },
-          "names": {
-            "value": "\n(pair key: (string) @name)\n(public_field_definition name: (string) @name)\n(method_definition name: (string) @name)\n(subscript_expression index: (string) @name)\n(export_statement source: (string) @name)\n((expression_statement (string) @name) (#eq? @name \"\\\"use strict\\\"\"))\n(literal_type) @name\n(type_annotation) @name\n(type_arguments) @name\n(type_parameters) @name\n(type_query) @name\n(interface_declaration) @name\n(type_alias_declaration) @name",
-            "meaning": "What is written like a value but names something: a key, a property read by its name, a re-exported module, the directive, the types"
-          },
-          "imports": {
-            "value": "\n(import_statement source: (string) @import.type)\n((import_statement (import_clause (identifier)) source: (string) @import.value) @_import (#not-match? @_import \"^import\\\\s+type\\\\s\"))\n((import_statement (import_clause (namespace_import)) source: (string) @import.value) @_import (#not-match? @_import \"^import\\\\s+type\\\\s\"))\n((import_statement (import_clause (named_imports (import_specifier) @_specifier)) source: (string) @import.value) @_import\n  (#not-match? @_specifier \"^type\\\\s\") (#not-match? @_import \"^import\\\\s+type\\\\s\"))\n((import_statement source: (string) @import.value) @_import (#match? @_import \"^import\\\\s*[\\\"']\"))\n(call_expression function: (import) arguments: (arguments . (string) @import.value))\n((call_expression function: (import) arguments: (arguments . (_) @import.computed)) (#not-match? @import.computed \"^[\\\"']\"))",
-            "meaning": "The modules imported: for their types only, unless a default, a namespace, a name without type, a bare import or a load asks for the value"
-          },
-          "locals": {
-            "value": "\n(variable_declarator name: (identifier) @local.definition)\n(required_parameter pattern: (identifier) @local.definition)\n(optional_parameter pattern: (identifier) @local.definition)\n(function_declaration name: (identifier) @local.definition)\n(catch_clause parameter: (identifier) @local.definition)\n(shorthand_property_identifier_pattern) @local.definition\n(pair_pattern value: (identifier) @local.definition)\n(array_pattern (identifier) @local.definition)\n(assignment_pattern left: (identifier) @local.definition)\n(import_clause (identifier) @local.definition)\n(namespace_import (identifier) @local.definition)\n(import_specifier name: (identifier) @local.definition)\n(import_specifier alias: (identifier) @local.definition)",
-            "meaning": "The names a body defines: variables, parameters, functions, what it imports. They hide a global of the same name"
-          },
-          "globals": {
-            "value": "\n((identifier) @global (#any-of? @global \"fetch\" \"process\" \"require\" \"globalThis\" \"setTimeout\" \"setInterval\" \"setImmediate\" \"crypto\" \"performance\" \"XMLHttpRequest\" \"WebSocket\" \"localStorage\"))\n((shorthand_property_identifier) @global (#any-of? @global \"fetch\" \"process\" \"require\" \"globalThis\" \"setTimeout\" \"setInterval\" \"setImmediate\" \"crypto\" \"performance\" \"XMLHttpRequest\" \"WebSocket\" \"localStorage\"))\n((member_expression object: (identifier) @global.name) @global (#any-of? @global \"Date.now\" \"Math.random\"))\n((new_expression constructor: (identifier) @global.name) @global (#any-of? @global \"new Date()\"))",
-            "meaning": "The globals that reach outside (WorldGlobals): an identifier, a member read, a date made of the current instant"
-          },
-          "entry": {
-            "value": "(export_statement \"default\") @entry",
-            "meaning": "What a body gives: its default export"
-          },
-          "bodies": {
-            "value": "\n(program (_) @declaration)\n(pair key: (property_identifier) @body.name value: (_) @body)",
-            "meaning": "Where an inline body is: the declarations of a module, and the properties of what they declare"
-          },
-          "roles": {
-            "value": "\n(subscript_expression index: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.index)\n(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.arithmetic operator: [\"+\" \"-\" \"*\" \"/\" \"%\" \"**\"])\n(binary_expression operator: [\"+\" \"-\" \"*\" \"/\" \"%\" \"**\"] right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.arithmetic)\n(binary_expression left: [(string) (template_string)] @role.concatenation operator: [\"+\" \"-\" \"*\" \"/\" \"%\" \"**\"])\n(binary_expression operator: [\"+\" \"-\" \"*\" \"/\" \"%\" \"**\"] right: [(string) (template_string)] @role.concatenation)\n(augmented_assignment_expression operator: [\"+=\" \"-=\"] right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.arithmetic)\n(augmented_assignment_expression operator: [\"+=\" \"-=\"] right: [(string) (template_string)] @role.concatenation)\n(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.bitwise operator: [\"&\" \"|\" \"^\" \"<<\" \">>\" \">>>\"])\n(binary_expression operator: [\"&\" \"|\" \"^\" \"<<\" \">>\" \">>>\"] right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.bitwise)\n(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.comparison operator: [\"===\" \"!==\" \"==\" \"!=\" \"<\" \"<=\" \">\" \">=\"])\n(binary_expression operator: [\"===\" \"!==\" \"==\" \"!=\" \"<\" \"<=\" \">\" \">=\"] right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.comparison)\n(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.default operator: [\"??\" \"||\"])\n(binary_expression operator: [\"??\" \"||\"] right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.default)\n(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.condition operator: \"&&\")\n(binary_expression operator: \"&&\" right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.condition)\n(assignment_expression right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.assignment)\n(ternary_expression condition: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.condition)\n(ternary_expression consequence: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.branch)\n(ternary_expression alternative: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.branch)\n(call_expression arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(call_expression function: (identifier) @callee arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(call_expression function: (member_expression property: (_) @callee) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(call_expression function: (await_expression (identifier) @callee) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(call_expression function: (await_expression (member_expression property: (_) @callee)) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(new_expression arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(new_expression constructor: (identifier) @callee arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(new_expression constructor: (member_expression property: (_) @callee) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.argument))\n(variable_declarator value: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.initial)\n(pair key: (string) @role.property)\n(pair value: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.property)\n(return_statement [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.returned)\n(arrow_function body: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.returned)\n(array [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.element)\n(switch_case value: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.case)\n(template_substitution [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.template)\n(required_parameter value: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.default)\n(optional_parameter value: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.default)\n(object_assignment_pattern right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.default)\n(assignment_pattern right: [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.default)\n(spread_element [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.statement)\n(expression_statement [(number) (string) (template_string) (regex) (unary_expression operator: \"-\") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: \"-\")])] @role.statement)",
-            "meaning": "The places that give a literal its role (syntax.LiteralRoles), and the function an argument goes to (the grammar reads await f<T>(x) as a call of await f)"
-          }
-        },
-        "escapes": {
-          "mark": "\\",
-          "single": {
-            "0": "\u0000",
-            "n": "\n",
-            "t": "\t",
-            "r": "\r",
-            "b": "\b",
-            "f": "\f",
-            "v": "\u000b",
-            "\n": "",
-            "\r\n": "",
-            "\r": "",
-            " ": "",
-            " ": ""
-          },
-          "numeric": [
-            {
-              "prefix": "u{",
-              "radix": 16,
-              "close": "}"
-            },
-            {
-              "prefix": "u",
-              "radix": 16,
-              "digits": 4
-            },
-            {
-              "prefix": "x",
-              "radix": 16,
-              "digits": 2
-            }
-          ]
-        },
-        "examples": [
-          {
-            "code": "xs[0]",
-            "literals": [
-              "0"
-            ],
-            "roles": [
-              "index"
-            ],
-            "values": [
-              0
-            ]
-          },
-          {
-            "code": "const o = { owner: \"trame\", \"content-type\": 1 }",
-            "literals": [
-              "\"trame\"",
-              "\"content-type\"",
-              "1"
-            ],
-            "roles": [
-              "property value",
-              "property value",
-              "property value"
-            ]
-          },
-          {
-            "code": "const s = `${a} · ${b}` + \"\\u2192\"",
-            "literals": [
-              "`${…} · ${…}`",
-              "\"\\u2192\""
-            ],
-            "values": [
-              "… · …",
-              "→"
-            ],
-            "roles": [
-              "concatenation",
-              "concatenation"
-            ]
-          },
-          {
-            "code": "const n = -1; f(x, 2); new Map([3]); o.m(4)",
-            "literals": [
-              "-1",
-              "2",
-              "3",
-              "4"
-            ],
-            "roles": [
-              "initial value",
-              "argument of f",
-              "element of a list",
-              "argument of m"
-            ]
-          },
-          {
-            "code": "const r = /ab+/g; const t = `${a} ${b}`; const u = `${`b${c}`}`",
-            "literals": [
-              "/ab+/g",
-              "`${…} ${…}`",
-              "`${…}`",
-              "`b${…}`"
-            ],
-            "roles": [
-              "initial value",
-              "initial value",
-              "initial value",
-              "in a template"
-            ]
-          },
-          {
-            "code": "type K = \"a\" | \"b\"; const x = y as \"c\"; z[\"key\"] = 1; const f = (n: 2) => n",
-            "literals": [
-              "1"
-            ],
-            "roles": [
-              "assignment"
-            ]
-          },
-          {
-            "code": "import type { T } from \"./t\"\nimport { readFileSync } from \"node:fs\"\nimport x, { type U } from \"./x\"\nimport { type V } from \"./v\"\nconst m = await import(name)",
-            "literals": [],
-            "imports": [
-              {
-                "module": "./t",
-                "typeOnly": true
-              },
-              {
-                "module": "node:fs",
-                "typeOnly": false
-              },
-              {
-                "module": "./x",
-                "typeOnly": false
-              },
-              {
-                "module": "./v",
-                "typeOnly": true
-              },
-              {
-                "module": "name",
-                "typeOnly": false
-              }
-            ]
-          },
-          {
-            "code": "function f(process: P) { return process.env }\nfetch(url); Date.now(); new Date(); new Date(t)",
-            "globals": [
-              "fetch",
-              "Date.now",
-              "new Date()"
-            ]
-          },
-          {
-            "code": "export default body",
-            "literals": [],
-            "entry": true
-          },
-          {
-            "code": "interface E {\n  on: T\n  in: Node<\"c\">\n}",
-            "literals": [
-              "\"c\""
-            ],
-            "errors": 2
-          },
-          {
-            "code": "interface E {\n  on: T;\n  in: Node<\"c\">\n}",
-            "literals": []
-          }
-        ]
-      },
-      "result": {
-        "examples": [
-          {
-            "code": "xs[0]",
-            "held": true,
-            "found": {
-              "literals": [
-                "0"
-              ],
-              "roles": [
-                "index"
-              ],
-              "values": [
-                0
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "const o = { owner: \"trame\", \"content-type\": 1 }",
-            "held": true,
-            "found": {
-              "literals": [
-                "\"trame\"",
-                "\"content-type\"",
-                "1"
-              ],
-              "roles": [
-                "property value",
-                "property value",
-                "property value"
-              ],
-              "values": [
-                "trame",
-                "content-type",
-                1
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "const s = `${a} · ${b}` + \"\\u2192\"",
-            "held": true,
-            "found": {
-              "literals": [
-                "`${…} · ${…}`",
-                "\"\\u2192\""
-              ],
-              "roles": [
-                "concatenation",
-                "concatenation"
-              ],
-              "values": [
-                "… · …",
-                "→"
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "const n = -1; f(x, 2); new Map([3]); o.m(4)",
-            "held": true,
-            "found": {
-              "literals": [
-                "-1",
-                "2",
-                "3",
-                "4"
-              ],
-              "roles": [
-                "initial value",
-                "argument of f",
-                "element of a list",
-                "argument of m"
-              ],
-              "values": [
-                -1,
-                2,
-                3,
-                4
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "const r = /ab+/g; const t = `${a} ${b}`; const u = `${`b${c}`}`",
-            "held": true,
-            "found": {
-              "literals": [
-                "/ab+/g",
-                "`${…} ${…}`",
-                "`${…}`",
-                "`b${…}`"
-              ],
-              "roles": [
-                "initial value",
-                "initial value",
-                "initial value",
-                "in a template"
-              ],
-              "values": [
-                "/ab+/g",
-                "… …",
-                "…",
-                "b…"
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "type K = \"a\" | \"b\"; const x = y as \"c\"; z[\"key\"] = 1; const f = (n: 2) => n",
-            "held": true,
-            "found": {
-              "literals": [
-                "1"
-              ],
-              "roles": [
-                "assignment"
-              ],
-              "values": [
-                1
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "import type { T } from \"./t\"\nimport { readFileSync } from \"node:fs\"\nimport x, { type U } from \"./x\"\nimport { type V } from \"./v\"\nconst m = await import(name)",
-            "held": true,
-            "found": {
-              "literals": [],
-              "roles": [],
-              "values": [],
-              "imports": [
-                {
-                  "module": "./t",
-                  "typeOnly": true
-                },
-                {
-                  "module": "node:fs",
-                  "typeOnly": false
-                },
-                {
-                  "module": "./x",
-                  "typeOnly": false
-                },
-                {
-                  "module": "./v",
-                  "typeOnly": true
-                },
-                {
-                  "module": "name",
-                  "typeOnly": false
-                }
-              ],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "function f(process: P) { return process.env }\nfetch(url); Date.now(); new Date(); new Date(t)",
-            "held": true,
-            "found": {
-              "literals": [],
-              "roles": [],
-              "values": [],
-              "imports": [],
-              "globals": [
-                "fetch",
-                "Date.now",
-                "new Date()"
-              ],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "export default body",
-            "held": true,
-            "found": {
-              "literals": [],
-              "roles": [],
-              "values": [],
-              "imports": [],
-              "globals": [],
-              "entry": true,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          },
-          {
-            "code": "interface E {\n  on: T\n  in: Node<\"c\">\n}",
-            "held": true,
-            "found": {
-              "literals": [
-                "\"c\""
-              ],
-              "roles": [
-                "comparison"
-              ],
-              "values": [
-                "c"
-              ],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 2
-            }
-          },
-          {
-            "code": "interface E {\n  on: T;\n  in: Node<\"c\">\n}",
-            "held": true,
-            "found": {
-              "literals": [],
-              "roles": [],
-              "values": [],
-              "imports": [],
-              "globals": [],
-              "entry": false,
-              "parameters": [],
-              "outputs": [],
-              "errors": 0
-            }
-          }
-        ],
-        "aside": []
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.TypeScriptLibraries",
-      "kind": "standard",
-      "title": "TypeScript's libraries of types",
-      "source": "src/typescript.ts:40",
-      "fields": {
-        "owner": "trame",
-        "source": "TypeScript, the lib option and the declaration files under src/lib of the compiler",
-        "url": "https://www.typescriptlang.org/tsconfig/#lib",
-        "constants": {
-          "ecmaScript": {
-            "value": "lib.es",
-            "meaning": "How the file of an ECMAScript library of types starts its name"
-          },
-          "typeRoots": {
-            "value": "@types",
-            "meaning": "Where the packages of types are, under a directory of packages: the roots TypeScript looks in (typeRoots)"
-          }
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.TypeScriptSyntax",
-      "kind": "standard",
-      "title": "The syntax of the programs Trame writes",
-      "source": "src/typescript.ts:259",
-      "fields": {
-        "owner": "trame",
-        "source": "ECMA-262, ECMAScript 2024 (§ 12 lexical grammar, § 13 expressions, § 14 statements, § 16 modules); TypeScript 5.6 handbook (type assertions, object types, union types)",
-        "url": "https://tc39.es/ecma262/2024/",
-        "constants": {
-          "endOfLine": {
-            "value": "\n",
-            "meaning": "Ends each line of a program",
-            "refines": {
-              "node": "std/text.TextFile",
-              "name": "endOfLine"
-            }
-          },
-          "space": {
-            "value": " ",
-            "meaning": "Separates two tokens where the layout wants it (§ 12.2: U+0020)"
-          },
-          "indent": {
-            "value": "  ",
-            "meaning": "Begins an element written on a line of its own: two spaces"
-          },
-          "comma": {
-            "value": ",",
-            "meaning": "Separates the elements of a list: arguments, properties, elements of an array (§ 12.8)"
-          },
-          "openParenthesis": {
-            "value": "(",
-            "meaning": "Opens arguments, a condition, a group (§ 12.8)"
-          },
-          "closeParenthesis": {
-            "value": ")",
-            "meaning": "Closes what ( opened"
-          },
-          "openBrace": {
-            "value": "{",
-            "meaning": "Opens an object, the names of an import, an object type (§ 12.8)"
-          },
-          "closeBrace": {
-            "value": "}",
-            "meaning": "Closes what { opened"
-          },
-          "equals": {
-            "value": "=",
-            "meaning": "Gives a value: the initializer of a declaration, an assignment (§ 12.8)"
-          },
-          "colon": {
-            "value": ":",
-            "meaning": "Separates a property's name from its value or its type (§ 12.8)"
-          },
-          "importKeyword": {
-            "value": "import",
-            "meaning": "Opens an import declaration (§ 16.2.2), or, called, imports a module when the code runs (§ 13.3.10)"
-          },
-          "moduleUrl": {
-            "value": "import.meta.url",
-            "meaning": "The URL of the module itself (§ 13.3.12; the host gives import.meta its url)"
-          },
-          "fromKeyword": {
-            "value": "from",
-            "meaning": "Introduces the module an import reads (§ 16.2.2)"
-          },
-          "undefined": {
-            "value": "undefined",
-            "meaning": "The value of what is not there (§ 19.1.4), and its type"
-          },
-          "stringType": {
-            "value": "string",
-            "meaning": "The type of texts (TypeScript)"
-          },
-          "numberType": {
-            "value": "number",
-            "meaning": "The type of numbers (TypeScript)"
-          },
-          "docComment": {
-            "value": "/**",
-            "meaning": "Opens a documentation comment: a multi-line comment whose first character is an asterisk (JSDoc)"
-          },
-          "commentEnd": {
-            "value": "*/",
-            "meaning": "Closes a multi-line comment (§ 12.4)"
-          }
-        }
-      },
-      "diagnostics": []
-    },
-    {
       "id": "typescript.TypeScriptWriter",
       "kind": "function",
       "title": "TypeScript writer",
-      "source": "src/typescript.ts:810",
+      "source": "src/typescript.ts:46",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
-          "language": "typescript.TypeScript",
-          "syntax": "typescript.TypeScriptSyntax",
+          "language": "std/languages.TypeScript",
+          "syntax": "std/typescript.TypeScriptSyntax",
           "frozen": "conventions.FrozenApi",
           "node": "std/system.NodeProcessApi",
           "specifiers": "std/system.NodeModuleSpecifiers",
           "names": "typescript.ProgramNames",
           "stepNames": "conventions.StepNames",
           "references": "std/engine.ReferenceSyntax",
-          "comment": "typescript.LineComment",
-          "text": "typescript.StringLiteral",
-          "member": "typescript.MemberAccess",
-          "optional": "typescript.OptionalAccess",
-          "call": "typescript.Call",
-          "wait": "typescript.Await",
-          "group": "typescript.Parenthesized",
-          "property": "typescript.Property",
-          "object": "typescript.ObjectLiteral",
-          "array": "typescript.ArrayLiteral",
-          "constant": "typescript.ConstDeclaration",
-          "namedImport": "typescript.NamedImport",
-          "defaultImport": "typescript.DefaultImport",
-          "assertion": "typescript.AsExpression",
-          "optionalProperty": "typescript.OptionalPropertySignature",
-          "objectType": "typescript.ObjectType",
-          "union": "typescript.UnionType",
-          "condition": "typescript.IfStatement",
-          "differs": "typescript.StrictInequality",
-          "assignment": "typescript.Assignment",
-          "inline": "typescript.InlineArray",
-          "block": "typescript.AsyncBlockFunction",
+          "comment": "std/typescript.LineComment",
+          "text": "std/typescript.StringLiteral",
+          "member": "std/typescript.MemberAccess",
+          "optional": "std/typescript.OptionalAccess",
+          "call": "std/typescript.Call",
+          "wait": "std/typescript.Await",
+          "group": "std/typescript.Parenthesized",
+          "property": "std/typescript.Property",
+          "object": "std/typescript.ObjectLiteral",
+          "array": "std/typescript.ArrayLiteral",
+          "constant": "std/typescript.ConstDeclaration",
+          "namedImport": "std/typescript.NamedImport",
+          "defaultImport": "std/typescript.DefaultImport",
+          "assertion": "std/typescript.AsExpression",
+          "optionalProperty": "std/typescript.OptionalPropertySignature",
+          "objectType": "std/typescript.ObjectType",
+          "union": "std/typescript.UnionType",
+          "condition": "std/typescript.IfStatement",
+          "differs": "std/typescript.StrictInequality",
+          "assignment": "std/typescript.Assignment",
+          "inline": "std/typescript.InlineArray",
+          "block": "std/typescript.AsyncBlockFunction",
           "environment": "conventions.TrameEnvironment",
           "paths": "architecture.Paths",
           "prelude": "architecture.Prelude",
@@ -17249,85 +15288,6 @@
         "body": {
           "file": "./code/typescript/writer.ts",
           "language": "typescript"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.UnionType",
-      "kind": "syntax",
-      "title": "Union type",
-      "source": "src/typescript.ts:698",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "TypeScript: union types",
-        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types",
-        "constants": {
-          "bar": {
-            "value": "|",
-            "meaning": "Separates the types of a union"
-          }
-        },
-        "deps": {
-          "standard": "typescript.TypeScriptSyntax"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              [
-                "{ code?: number }",
-                "undefined"
-              ]
-            ],
-            "output": "{ code?: number } | undefined"
-          }
-        ],
-        "fragment": {
-          "before": "type T = ",
-          "after": ""
-        }
-      },
-      "result": [
-        {
-          "input": [
-            [
-              "{ code?: number }",
-              "undefined"
-            ]
-          ],
-          "expected": "{ code?: number } | undefined",
-          "actual": "{ code?: number } | undefined",
-          "parses": true,
-          "held": true
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "typescript.WorldGlobals",
-      "kind": "vocabulary",
-      "title": "Globals that reach outside",
-      "source": "src/typescript.ts:56",
-      "fields": {
-        "owner": "trame",
-        "words": {
-          "fetch": "The network (WHATWG Fetch)",
-          "process": "The running process: its arguments, its environment, its exit",
-          "require": "Loads a module that no import declares",
-          "globalThis": "The global object, and through it everything else",
-          "setTimeout": "The time: runs code later",
-          "setInterval": "The time: runs code again and again",
-          "setImmediate": "The event loop: runs code after the current turn",
-          "crypto": "Randomness, and the platform's cryptography",
-          "performance": "The time, measured by the platform",
-          "XMLHttpRequest": "The network, the older way",
-          "WebSocket": "The network, a connection kept open",
-          "localStorage": "The browser's storage",
-          "Date.now": "The time: the current instant",
-          "Math.random": "Randomness",
-          "new Date()": "The time: a date made of the current instant"
         }
       },
       "diagnostics": []
@@ -17566,7 +15526,7 @@
     },
     {
       "from": "command-scenarios.BodiesReadAndChecked",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -18231,7 +16191,7 @@
     },
     {
       "from": "command-scenarios.EngineApiGiven",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -18636,7 +16596,7 @@
     },
     {
       "from": "command-scenarios.LibraryReleased",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
@@ -18746,7 +16706,7 @@
     },
     {
       "from": "command-scenarios.ManifestWritten",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -19471,7 +17431,7 @@
     },
     {
       "from": "command-scenarios.ProjectStarted",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -19616,7 +17576,7 @@
     },
     {
       "from": "command-scenarios.RegistryFilled",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -20206,7 +18166,7 @@
     },
     {
       "from": "commands.Advance",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -21131,7 +19091,7 @@
     },
     {
       "from": "commands.ExampleRewriting",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
@@ -21436,57 +19396,57 @@
     },
     {
       "from": "commands.Init",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.ModuleTitle",
+      "to": "std/typescript.ModuleTitle",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.DocBlock",
+      "to": "std/typescript.DocBlock",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.ExportDeclaration",
+      "to": "std/typescript.ExportDeclaration",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.ConstDeclaration",
+      "to": "std/typescript.ConstDeclaration",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.Call",
+      "to": "std/typescript.Call",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.ObjectLiteral",
+      "to": "std/typescript.ObjectLiteral",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.Property",
+      "to": "std/typescript.Property",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.NamedImport",
+      "to": "std/typescript.NamedImport",
       "kind": "deps"
     },
     {
@@ -21536,12 +19496,12 @@
     },
     {
       "from": "commands.Init",
-      "to": "typescript.MemberAccess",
+      "to": "std/typescript.MemberAccess",
       "kind": "deps"
     },
     {
       "from": "commands.Init",
-      "to": "typescript.InlineArray",
+      "to": "std/typescript.InlineArray",
       "kind": "deps"
     },
     {
@@ -21986,57 +19946,57 @@
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.ModuleTitle",
+      "to": "std/typescript.ModuleTitle",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.DocBlock",
+      "to": "std/typescript.DocBlock",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.ExportDeclaration",
+      "to": "std/typescript.ExportDeclaration",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.ConstDeclaration",
+      "to": "std/typescript.ConstDeclaration",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.Call",
+      "to": "std/typescript.Call",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.ObjectLiteral",
+      "to": "std/typescript.ObjectLiteral",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.Property",
+      "to": "std/typescript.Property",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.InlineArray",
+      "to": "std/typescript.InlineArray",
       "kind": "deps"
     },
     {
       "from": "commands.ReferencesModule",
-      "to": "typescript.NamedImport",
+      "to": "std/typescript.NamedImport",
       "kind": "deps"
     },
     {
@@ -22236,7 +20196,7 @@
     },
     {
       "from": "commands.Release",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -22276,7 +20236,7 @@
     },
     {
       "from": "commands.Release",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
@@ -22706,7 +20666,7 @@
     },
     {
       "from": "commands.Upgrade",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
@@ -22881,7 +20841,7 @@
     },
     {
       "from": "commands.WriteManifest",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -23516,7 +21476,7 @@
     },
     {
       "from": "engine.Assembly",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -23971,7 +21931,7 @@
     },
     {
       "from": "engine.EngineFingerprint",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -24181,7 +22141,7 @@
     },
     {
       "from": "engine.GraphApi",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -24611,7 +22571,7 @@
     },
     {
       "from": "engine.Project",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -24711,7 +22671,7 @@
     },
     {
       "from": "engine.StaticAnalysis",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
@@ -24801,7 +22761,7 @@
     },
     {
       "from": "engine.StaticAnalysis",
-      "to": "typescript.TypeScriptLibraries",
+      "to": "std/languages.TypeScriptLibraries",
       "kind": "deps"
     },
     {
@@ -25031,7 +22991,7 @@
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
@@ -25046,57 +23006,57 @@
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.DocBlock",
+      "to": "std/typescript.DocBlock",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.ModuleTitle",
+      "to": "std/typescript.ModuleTitle",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.LineComment",
+      "to": "std/typescript.LineComment",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.NamedImport",
+      "to": "std/typescript.NamedImport",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.ExportDeclaration",
+      "to": "std/typescript.ExportDeclaration",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.ConstDeclaration",
+      "to": "std/typescript.ConstDeclaration",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.Call",
+      "to": "std/typescript.Call",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.ObjectBlock",
+      "to": "std/typescript.ObjectBlock",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.Property",
+      "to": "std/typescript.Property",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
       "from": "generations.ReleaseRecords",
-      "to": "typescript.InlineArray",
+      "to": "std/typescript.InlineArray",
       "kind": "deps"
     },
     {
@@ -25126,7 +23086,7 @@
     },
     {
       "from": "languages.Drivers",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -25891,52 +23851,52 @@
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.DocBlock",
+      "to": "std/typescript.DocBlock",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.ExportDeclaration",
+      "to": "std/typescript.ExportDeclaration",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.ConstDeclaration",
+      "to": "std/typescript.ConstDeclaration",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.Call",
+      "to": "std/typescript.Call",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.ObjectLiteral",
+      "to": "std/typescript.ObjectLiteral",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.Property",
+      "to": "std/typescript.Property",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.InlineArray",
+      "to": "std/typescript.InlineArray",
       "kind": "deps"
     },
     {
       "from": "platform.InPlaceSources",
-      "to": "typescript.NamedImport",
+      "to": "std/typescript.NamedImport",
       "kind": "deps"
     },
     {
@@ -26521,7 +24481,7 @@
     },
     {
       "from": "platform.PageResources",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -26766,7 +24726,7 @@
     },
     {
       "from": "platform.TsxLoader",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -26802,6 +24762,11 @@
     {
       "from": "platform.WebTreeSitter",
       "to": "packages.WebTreeSitterPackage",
+      "kind": "packages"
+    },
+    {
+      "from": "platform.WebTreeSitter",
+      "to": "packages.TypeScriptGrammar",
       "kind": "packages"
     },
     {
@@ -27021,7 +24986,7 @@
     },
     {
       "from": "principles.GraphInTypeScript",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "appliedBy"
     },
     {
@@ -28157,6 +26122,16 @@
     {
       "from": "releases.G137",
       "to": "releases.G136",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G138",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G138",
+      "to": "releases.G137",
       "kind": "assembledBy"
     },
     {
@@ -30021,7 +27996,7 @@
     },
     {
       "from": "sdlc.AdvanceAGeneration",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -30916,7 +28891,7 @@
     },
     {
       "from": "sdlc.OurPropagation",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
@@ -32005,443 +29980,18 @@
       "kind": "deps"
     },
     {
-      "from": "typescript.ArrayLiteral",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ArrayLiteral",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ArrayLiteral",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.AsExpression",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.AsExpression",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.AsExpression",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.Assignment",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.Assignment",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.Assignment",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.AsyncBlockFunction",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.AsyncBlockFunction",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.AsyncBlockFunction",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.Await",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.Await",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.Await",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.Call",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.Call",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.Call",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ConstDeclaration",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ConstDeclaration",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ConstDeclaration",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.DefaultImport",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.DefaultImport",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.DefaultImport",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.DefaultImport",
-      "to": "typescript.StringLiteral",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.DocBlock",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.DocBlock",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.DocBlock",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ExportDeclaration",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ExportDeclaration",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ExportDeclaration",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.IfStatement",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.IfStatement",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.IfStatement",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.InlineArray",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.InlineArray",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.InlineArray",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.LineComment",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.LineComment",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.LineComment",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.MemberAccess",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.MemberAccess",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.MemberAccess",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ModuleTitle",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ModuleTitle",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ModuleTitle",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.NamedImport",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.NamedImport",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.NamedImport",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.NamedImport",
-      "to": "typescript.StringLiteral",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ObjectBlock",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ObjectBlock",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ObjectBlock",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ObjectLiteral",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ObjectLiteral",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ObjectLiteral",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ObjectLiteral",
-      "to": "std/algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.ObjectType",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.ObjectType",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.ObjectType",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.OptionalAccess",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.OptionalAccess",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.OptionalAccess",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.OptionalPropertySignature",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.OptionalPropertySignature",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.OptionalPropertySignature",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.Parenthesized",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.Parenthesized",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.Parenthesized",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.Property",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.Property",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.Property",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.Property",
-      "to": "typescript.StringLiteral",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.StrictInequality",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.StrictInequality",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.StrictInequality",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.StringLiteral",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.StringLiteral",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.StringLiteral",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
-      "from": "typescript.TypeScript",
-      "to": "std/ecmascript.EcmaScript",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.TypeScript",
-      "to": "std/languages.TreeSitterQueries",
-      "kind": "queryLanguage"
-    },
-    {
-      "from": "typescript.TypeScript",
-      "to": "syntax.SyntaxReader",
-      "kind": "reader"
-    },
-    {
-      "from": "typescript.TypeScript",
-      "to": "typescript.WorldGlobals",
-      "kind": "globals"
-    },
-    {
-      "from": "typescript.TypeScript",
-      "to": "packages.TypeScriptGrammar",
-      "kind": "packages"
-    },
-    {
-      "from": "typescript.TypeScriptLibraries",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
       "from": "typescript.TypeScriptWriter",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.TypeScript",
+      "to": "std/languages.TypeScript",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.TypeScriptSyntax",
+      "to": "std/typescript.TypeScriptSyntax",
       "kind": "deps"
     },
     {
@@ -32476,112 +30026,112 @@
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.LineComment",
+      "to": "std/typescript.LineComment",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.StringLiteral",
+      "to": "std/typescript.StringLiteral",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.MemberAccess",
+      "to": "std/typescript.MemberAccess",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.OptionalAccess",
+      "to": "std/typescript.OptionalAccess",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.Call",
+      "to": "std/typescript.Call",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.Await",
+      "to": "std/typescript.Await",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.Parenthesized",
+      "to": "std/typescript.Parenthesized",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.Property",
+      "to": "std/typescript.Property",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.ObjectLiteral",
+      "to": "std/typescript.ObjectLiteral",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.ArrayLiteral",
+      "to": "std/typescript.ArrayLiteral",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.ConstDeclaration",
+      "to": "std/typescript.ConstDeclaration",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.NamedImport",
+      "to": "std/typescript.NamedImport",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.DefaultImport",
+      "to": "std/typescript.DefaultImport",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.AsExpression",
+      "to": "std/typescript.AsExpression",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.OptionalPropertySignature",
+      "to": "std/typescript.OptionalPropertySignature",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.ObjectType",
+      "to": "std/typescript.ObjectType",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.UnionType",
+      "to": "std/typescript.UnionType",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.IfStatement",
+      "to": "std/typescript.IfStatement",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.StrictInequality",
+      "to": "std/typescript.StrictInequality",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.Assignment",
+      "to": "std/typescript.Assignment",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.InlineArray",
+      "to": "std/typescript.InlineArray",
       "kind": "deps"
     },
     {
       "from": "typescript.TypeScriptWriter",
-      "to": "typescript.AsyncBlockFunction",
+      "to": "std/typescript.AsyncBlockFunction",
       "kind": "deps"
     },
     {
@@ -32625,21 +30175,6 @@
       "kind": "deps"
     },
     {
-      "from": "typescript.UnionType",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "standard"
-    },
-    {
-      "from": "typescript.UnionType",
-      "to": "typescript.TypeScript",
-      "kind": "language"
-    },
-    {
-      "from": "typescript.UnionType",
-      "to": "typescript.TypeScriptSyntax",
-      "kind": "deps"
-    },
-    {
       "from": "architecture.KnownEffects",
       "to": "std/effects.Effects",
       "kind": "uses",
@@ -32653,12 +30188,6 @@
     },
     {
       "from": "terraform.HclSyntax",
-      "to": "std/text.TextFile",
-      "kind": "refines",
-      "inferred": true
-    },
-    {
-      "from": "typescript.TypeScriptSyntax",
       "to": "std/text.TextFile",
       "kind": "refines",
       "inferred": true

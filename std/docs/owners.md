@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 28 November 2026, and what they own.*
+*What each person must decide, settle or watch on 29 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 306 |
+| trame | 0 | 0 | 6 | 337 |
 
 <a id="trame"></a>
 
@@ -73,6 +73,9 @@
 | [CSS style sheets](languages.md#CssStyleSheets) | Language | **held** |
 | [HTML markup](languages.md#HtmlMarkup) | Language | **held** |
 | [tree-sitter queries](languages.md#TreeSitterQueries) | Standard |  |
+| [TypeScript](languages.md#TypeScript) | Language | **held** |
+| [TypeScript's libraries of types](languages.md#TypeScriptLibraries) | Standard |  |
+| [Globals that reach outside](languages.md#WorldGlobals) | Vocabulary |  |
 | [ISO 8601 dates](measures.md#Iso8601) | Standard |  |
 | [Language tags](measures.md#LanguageTags) | Standard |  |
 | [Ratio](measures.md#Ratio) | Quantity |  |
@@ -173,6 +176,7 @@
 | [Version 0.31.0](releases.md#R0_31_0) | Release |  |
 | [Version 0.32.0](releases.md#R0_32_0) | Release |  |
 | [Version 0.33.0](releases.md#R0_33_0) | Release |  |
+| [Version 0.34.0](releases.md#R0_34_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
@@ -319,6 +323,33 @@
 | [The options of every command](tooling.md#StandardOptions) | Decision |  |
 | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | Architecture decision | **held** |
 | [What the library's tools say](tooling.md#ToolWords) | Message catalog |  |
+| [List on several lines](typescript.md#ArrayLiteral) | Syntax element | **held** |
+| [Type assertion](typescript.md#AsExpression) | Syntax element | **held** |
+| [Assignment](typescript.md#Assignment) | Syntax element | **held** |
+| [Async function of a block](typescript.md#AsyncBlockFunction) | Syntax element | **held** |
+| [Waiting](typescript.md#Await) | Syntax element | **held** |
+| [Call](typescript.md#Call) | Syntax element | **held** |
+| [Constant](typescript.md#ConstDeclaration) | Syntax element | **held** |
+| [Default import](typescript.md#DefaultImport) | Syntax element | **held** |
+| [Documentation comment](typescript.md#DocBlock) | Syntax element | **held** |
+| [Export](typescript.md#ExportDeclaration) | Syntax element | **held** |
+| [Condition](typescript.md#IfStatement) | Syntax element | **held** |
+| [List on one line](typescript.md#InlineArray) | Syntax element | **held** |
+| [Comment](typescript.md#LineComment) | Syntax element | **held** |
+| [Property access](typescript.md#MemberAccess) | Syntax element | **held** |
+| [Title of a module](typescript.md#ModuleTitle) | Syntax element | **held** |
+| [Import of names](typescript.md#NamedImport) | Syntax element | **held** |
+| [Object on several lines](typescript.md#ObjectBlock) | Syntax element | **held** |
+| [Object](typescript.md#ObjectLiteral) | Syntax element | **held** |
+| [Object type](typescript.md#ObjectType) | Syntax element | **held** |
+| [Optional property access](typescript.md#OptionalAccess) | Syntax element | **held** |
+| [Optional property of a type](typescript.md#OptionalPropertySignature) | Syntax element | **held** |
+| [Group](typescript.md#Parenthesized) | Syntax element | **held** |
+| [Property](typescript.md#Property) | Syntax element | **held** |
+| [Strict inequality](typescript.md#StrictInequality) | Syntax element | **held** |
+| [Text](typescript.md#StringLiteral) | Syntax element | **held** |
+| [The syntax of the programs written in TypeScript](typescript.md#TypeScriptSyntax) | Standard |  |
+| [Union type](typescript.md#UnionType) | Syntax element | **held** |
 | [CSSOM View](web.md#CssomView) | Standard |  |
 | [HTTP](web.md#Http) | Standard |  |
 | [Media Queries Level 5](web.md#MediaQueries5) | Standard |  |

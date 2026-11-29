@@ -3,7 +3,7 @@
 // example's language at each promotion.
 
 import { AmendmentField, PackageField, EdgeName, type ProvidedBy } from "../../../trame/kernel"
-import type { ConstDeclaration, Call, ExportDeclaration, DocBlock, ModuleTitle, NamedImport, ObjectLiteral, Property, StringLiteral, InlineArray, TypeScriptSyntax } from "../../typescript"
+import type { ConstDeclaration, Call, ExportDeclaration, DocBlock, ModuleTitle, NamedImport, ObjectLiteral, Property, StringLiteral, InlineArray, TypeScriptSyntax } from "#std/typescript"
 import type { Texts } from "#std/algebra"
 
 /** A package referenced: the name of its node, its title and description, and its fields. */

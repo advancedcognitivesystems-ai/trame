@@ -96,3 +96,16 @@ export const R0_5_1 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.5.2
+ */
+export const R0_5_2 = release({
+  owner: "trame",
+  version: "0.5.2",
+  date: "2026-11-29",
+  what: "The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone",
+  fingerprint: "d47ff3ee887516ca",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})

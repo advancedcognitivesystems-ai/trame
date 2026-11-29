@@ -13,11 +13,8 @@ import type { Sequences, Texts } from "#std/algebra"
 import type { NodeModuleSpecifiers, NodeProcessApi } from "#std/system"
 import type { FrozenApi, StepNames, TrameEnvironment } from "../../conventions"
 import type { ReferenceSyntax } from "#std/engine"
-import type {
-  TypeScriptSyntax, ProgramNames, LineComment, StringLiteral, MemberAccess, OptionalAccess, Call, Await, Parenthesized, Property, ObjectLiteral,
-  ArrayLiteral, ConstDeclaration, NamedImport, DefaultImport, AsExpression, OptionalPropertySignature, ObjectType, UnionType, IfStatement,
-  StrictInequality, Assignment, InlineArray, AsyncBlockFunction,
-} from "../../typescript"
+import type { ProgramNames } from "../../typescript"
+import type { TypeScriptSyntax, LineComment, StringLiteral, MemberAccess, OptionalAccess, Call, Await, Parenthesized, Property, ObjectLiteral, ArrayLiteral, ConstDeclaration, NamedImport, DefaultImport, AsExpression, OptionalPropertySignature, ObjectType, UnionType, IfStatement, StrictInequality, Assignment, InlineArray, AsyncBlockFunction } from "#std/typescript"
 import type { LanguageDescription } from "../../../trame/kernel"
 import type { Assembly, Emitted } from "../engine/assembly"
 import type { Step } from "../engine/wiring"
