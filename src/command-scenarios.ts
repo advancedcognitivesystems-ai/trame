@@ -3,14 +3,14 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Payload, Pipeline } from "../trame/kernel"
-import { AmendmentField, BundleMode, EvidenceSource, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType } from "../trame/kernel"
+import { AmendmentField, BundleMode, EvidenceSource, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, Signatures } from "./architecture"
-import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, DevServer, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns } from "./engine"
+import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns } from "./engine"
 import {
-  ShowView, CommandOrView, RenderView, EmitPayload, Assemble, Assembler, TestKinds, TakeSnapshot, Publish, Audit, Release, WriteManifest, Export, Run, Dev,
-  Deliver, Ship, RecordEvidence, Doctor, Advance, Build, Plan, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
+  CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
+  Deliver, Ship, RecordEvidence, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
   ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
@@ -23,7 +23,6 @@ import { BuildComparison, PayloadDifferences, CommandWords, DevDebounce } from "
 import { ServerKept, Waiting, ServerInMemory, MachineTimers } from "#std/running"
 import { Drivers } from "./languages"
 import { Page, GraphPacking, GzipInBase64, PageWords, SheetsBesideTheLibrary } from "#documents/page"
-import { PageScript } from "./page"
 import { DevService } from "#documents/page"
 import { Doctype } from "#documents/html"
 import { NamesLed } from "./delivery"
@@ -113,104 +112,6 @@ export const ViewSamples = decision<{ project: { view: string; shows: string }; 
 })
 
 /**
- * A view in the terminal
- * trame view writes a view of the example in plain text, its figures drawn as text; the same view asked by its name
- * alone is written alike; asked in JSON, it is the intermediate format; a word that names no command and no view is
- * refused, with the views there are.
- */
-export const ViewsInTheTerminal = scenario({
-  owner: "trame",
-  verifies: [ShowView, CommandOrView, RenderView, TerminalRendering, PlainTextSyntax, TextFigures],
-  env: Test,
-  deps: {
-    show: ShowView, byName: CommandOrView, terminalLog: TerminalLog, line: TrameCommands, exitStatus: ExitStatus, samples: ViewSamples,
-    texts: Texts, counts: Counts, messages: ScenarioMessages, formats: AnswerFormats, media: MediaTypes, long: LongOptions, standard: StandardOptions,
-  },
-  body: ({ show, byName, terminalLog, line, exitStatus, samples, texts, counts, messages, formats, media, long, standard }) => async (check) => {
-    const printed = (from: number) => texts.concat(terminalLog.lines().slice(from))
-    const { project, module } = samples
-    const shown = await show({ params: { command: line.view }, body: { args: [project.view] } })
-    const asView = printed(counts.zero)
-    check(messages.viewWritten(project.view), shown.status === exitStatus.success && asView.includes(project.shows))
-    let from = terminalLog.lines().length
-    await byName({ params: { command: project.view, commands: line.build }, body: { args: [] } })
-    check(messages.viewByItsName(project.view), printed(from) === asView)
-    from = terminalLog.lines().length
-    await show({ params: { command: line.view }, body: { args: [module.view, module.module] } })
-    check(messages.figureDrawnAsText(module.draws), printed(from).includes(module.draws))
-    from = terminalLog.lines().length
-    const inJson = formats.find((f) => f.media === media.json)?.word ?? texts.empty
-    await show({ params: { command: line.view }, body: { args: [project.view, long.prefix + standard.format.name, inJson] } })
-    const json = JSON.parse(printed(from)) as { view?: string }
-    check(messages.viewInJson(), json.view === project.view)
-    const unknown = await byName({ params: { command: samples.unknown, commands: line.build }, body: { args: [] } })
-    check(messages.unknownWordRefused(samples.unknown), unknown.status === exitStatus.failure)
-  },
-})
-
-/**
- * What an SVG figure opens with
- */
-export const SvgSample = decision<{ opening: string }>({ owner: "trame", value: { opening: "<svg" } })
-
-/**
- * The graph in the intermediate format
- * trame payload writes the example compiled at its date: its nodes, its documents, each rendered in Markdown, in text
- * and in HTML (its figures in SVG), the dates where it may change. Two payloads alike differ in nothing; a node removed,
- * a status changed, the difference says so.
- */
-export const PayloadOfTheGraph = scenario({
-  owner: "trame",
-  verifies: [EmitPayload, PayloadBuilder, PageRendering, HtmlSyntax, SvgFigures, PayloadDifferences],
-  env: Test,
-  deps: {
-    payload: EmitPayload, differences: PayloadDifferences, terminalLog: TerminalLog, line: TrameCommands, exitStatus: ExitStatus, output: CommandWords,
-    texts: Texts, counts: Counts, messages: ScenarioMessages, svg: SvgSample,
-  },
-  body: ({ payload, differences, terminalLog, line, exitStatus, output, texts, counts, messages, svg }) => async (check) => {
-    const r = await payload({ params: { command: line.payload }, body: { args: [] } })
-    const p = JSON.parse(texts.concat(terminalLog.lines())) as Payload
-    check(messages.payloadWritten(p.nodes.length, p.documents.length), r.status === exitStatus.success && counts.any(p.nodes) && counts.any(p.documents))
-    const renders = Object.values(p.renders ?? {})
-    check(messages.documentsRenderedThrice(), renders.length === p.documents.length && renders.every((x) => x.markdown && x.text && x.html))
-    check(messages.figuresInSvg(), renders.some((x) => x.html?.includes(svg.opening) === true))
-    check(messages.samePayloadNoChange(), differences.diffPayloads(p, p) === undefined)
-    const [gone, ...kept] = p.nodes
-    const changed = { ...p, nodes: kept }
-    const said = JSON.stringify(differences.diffPayloads(p, changed) ?? null)
-    check(messages.removalSaid(), gone !== undefined && said.includes(JSON.stringify(output.nodeRemoved(gone.title))))
-  },
-})
-
-/**
- * The page of the graph
- * The page is made of the example's payload: its program bundled by esbuild, its style read back in CSS, the page read
- * back in HTML, the graph it carries packed in it, its title the project's.
- */
-export const PageOfTheGraph = scenario({
-  owner: "trame",
-  verifies: [Page, PageScript, SheetsBesideTheLibrary, Esbuild, GzipInBase64, PageResources],
-  env: Test,
-  deps: {
-    payload: EmitPayload, page: Page, script: PageScript, compression: GraphPacking, project: Project, currentProcess: Process, clock: Clock, terminalLog: TerminalLog,
-    line: TrameCommands, output: PageWords, texts: Texts, messages: ScenarioMessages,
-  },
-  body: ({ payload, page, script, compression, project, currentProcess, clock, terminalLog, line, output, texts, messages }) => async (check) => {
-    await payload({ params: { command: line.payload }, body: { args: [] } })
-    const p = JSON.parse(texts.concat(terminalLog.lines())) as Payload
-    const bundle: Bundle = { generatedAt: clock.now().toISOString(), today: p.date, mode: BundleMode.export, dates: [{ date: p.date, payload: p }] }
-    const root = currentProcess.cwd()
-    const title = project.projectDirs(root).title
-    const asked = { script: await script.script(), program: line.program, packed: compression.pack(JSON.stringify(bundle)), project: title }
-    const html = await page.pageHtml({ ...asked, fragment: false })
-    check(messages.pageTitled(output.pageTitle(title)), html.includes(output.pageTitle(title)))
-    check(messages.pageCarriesTheGraph(), html.includes(compression.pack(JSON.stringify(bundle))))
-    const fragment = await page.pageHtml({ ...asked, fragment: true })
-    check(messages.fragmentShorter(), fragment.length < html.length)
-  },
-})
-
-/**
  * What the example is assembled for
  * Its component, an environment where it runs on a machine, and one that provisions its infrastructure.
  */
@@ -281,90 +182,6 @@ export const LawsTested = scenario({
     const r = await testKinds({ params: { command: line.testKinds }, body: { args: [] } })
     const holding = terminalLog.lines().filter((l) => l.endsWith(commands.lawsHold()))
     check(messages.everyKindHolds(kinds.length, views.sortedViews().length), r.status === exitStatus.success && holding.length === kinds.length + views.sortedViews().length)
-  },
-})
-
-/**
- * The snapshot, taken by its command
- * trame snapshot writes the example's snapshot.json as the build of the engine in place wrote it.
- */
-export const SnapshotTaken = scenario({
-  owner: "trame",
-  verifies: [TakeSnapshot],
-  env: Test,
-  deps: {
-    snapshot: TakeSnapshot, writeLog: WriteLog, reading: FileReading, currentProcess: Process, paths: Paths, layout: Layout, line: TrameCommands,
-    encodings: NodeEncodings, messages: ScenarioMessages,
-  },
-  body: ({ snapshot, writeLog, reading, currentProcess, paths, layout, line, encodings, messages }) => async (check) => {
-    const file = paths.join(currentProcess.cwd(), layout.snapshot)
-    const before = String(reading.readFileSync(file, encodings.utf8))
-    await snapshot({ params: { command: line.snapshot }, body: { args: [] } })
-    check(messages.snapshotAsBefore(), writeLog.written().get(file) === before)
-  },
-})
-
-/**
- * What a plan is checked with
- * A node no build wrote, and an issue no build raised: what the scenario adds by hand to graph.json.
- */
-export const PlanSamples = decision<{ invented: { id: string; kind: string; title: string }; issue: string }>({
-  owner: "trame",
-  value: { invented: { id: "imagined.Node", kind: "decision", title: "A node nobody declared" }, issue: "warning: an issue a build had raised" },
-})
-
-/**
- * A build planned
- * trame plan writes nothing. Right after a build, nothing changes. Against the graph.json of that build changed by hand
- * in memory (a node the shipment ships taken out, a status changed, a node invented, an issue added), the plan says
- * the node is added, the status changes back, the invented node is removed, the issue is resolved, and the shipment
- * is touched.
- */
-export const BuildPlanned = scenario({
-  owner: "trame",
-  verifies: [Plan],
-  env: Test,
-  deps: {
-    build: Build, plan: Plan, writeLog: WriteLog, terminalLog: TerminalLog, writing: FileWriting, currentProcess: Process, paths: Paths, layout: Layout,
-    samples: PlanSamples, line: TrameCommands, exitStatus: ExitStatus, counts: Counts, commands: CommandMessages, messages: ScenarioMessages,
-  },
-  body: (d) => async (check) => {
-    const { writeLog, line, samples, messages } = d
-    const file = d.paths.join(d.currentProcess.cwd(), d.layout.graph)
-    await d.build({ params: { command: line.build }, body: { args: [] } })
-    type Written = { id: string; kind: string; title?: string; status?: string; diagnostics?: string[] }
-    type Graph = { nodes: Written[]; edges: { from: string; to: string; kind: string }[] }
-    type Planned = { added: string[]; removed: string[]; statuses: { node: string; from?: string; to?: string }[]; resolved: { node?: string; what: string }[]; shipments: string[] }
-    const built = writeLog.written().get(file) ?? JSON.stringify({ nodes: [], edges: [] })
-    const writes = () => JSON.stringify([...writeLog.written()])
-    const before = writes()
-    const quiet = await d.plan({ params: { command: line.plan }, body: { args: [] } })
-    const nothing = quiet.body as Planned
-    check(messages.planAfterBuild(),
-      quiet.status === d.exitStatus.success && writes() === before && d.terminalLog.lines().includes(d.commands.planNothing())
-      && [nothing.added, nothing.removed, nothing.statuses, nothing.resolved].every((x) => d.counts.isEmpty(x)))
-    const graph = JSON.parse(built) as Graph
-    const shipment = graph.nodes.find((n) => n.kind === KindName.shipment)
-    const shipped = graph.edges.find((e) => e.from === shipment?.id && e.kind === ShipmentEdge.ships)?.to
-    const held = graph.nodes.find((n) => n.status === Status.held && n.id !== shipped)
-    const noted = graph.nodes.find((n) => n.id !== shipped && n.id !== held?.id)
-    const changed: Graph = {
-      ...graph,
-      nodes: [
-        ...graph.nodes
-          .filter((n) => n.id !== shipped)
-          .map((n) => (n.id === held?.id ? { ...n, status: Status.violated } : n))
-          .map((n) => (n.id === noted?.id ? { ...n, diagnostics: [...(n.diagnostics ?? []), samples.issue] } : n)),
-        samples.invented,
-      ],
-    }
-    d.writing.writeFileSync(file, JSON.stringify(changed))
-    const planned = (await d.plan({ params: { command: line.plan }, body: { args: [] } })).body as Planned
-    check(messages.planSaysWhatChanges(),
-      shipped !== undefined && planned.added.includes(shipped) && planned.removed.includes(samples.invented.id)
-      && planned.statuses.some((x) => x.node === held?.id && x.from === Status.violated && x.to === Status.held)
-      && planned.resolved.some((i) => i.node === noted?.id && i.what === samples.issue))
-    check(messages.planTouchesShipments(shipment?.title ?? String(shipment?.id)), shipment !== undefined && planned.shipments.includes(shipment.id))
   },
 })
 
@@ -757,32 +574,6 @@ export const PackagesUpgraded = scenario({
 })
 
 /**
- * The page exported
- * trame export compiles the example at each date where it may change, in a fresh process of the engine (here, one that
- * answers what the payload command printed), and writes the page that carries them all.
- */
-export const PageExported = scenario({
-  owner: "trame",
-  verifies: [Export, DateBundle],
-  env: Test,
-  deps: {
-    payload: EmitPayload, exported: Export, processLog: ProcessLog, writeLog: WriteLog, terminalLog: TerminalLog, project: Project, currentProcess: Process,
-    paths: Paths, layout: Layout, line: TrameCommands, exitStatus: ExitStatus, pageWords: PageWords, texts: Texts, messages: ScenarioMessages,
-  },
-  body: ({ payload, exported, processLog, writeLog, terminalLog, project, currentProcess, paths, layout, line, exitStatus, pageWords, texts, messages }) => async (check) => {
-    await payload({ params: { command: line.payload }, body: { args: [line.all] } })
-    const dates = texts.concat(terminalLog.lines())
-    processLog.answer(dates, exitStatus.success)
-    const r = await exported({ params: { command: line.export }, body: { args: [] } })
-    const root = currentProcess.cwd()
-    const page = writeLog.written().get(paths.resolve(root, layout.page)) ?? texts.empty
-    const [relaunched] = processLog.started()
-    check(messages.datesCompiledApart(), relaunched?.args.includes(line.payload) === true && relaunched.args.includes(line.all))
-    check(messages.pageWritten(layout.page), r.status === exitStatus.success && page.includes(pageWords.pageTitle(project.projectDirs(root).title)))
-  },
-})
-
-/**
  * What a program run in a scenario answers
  */
 export const RunSamples = decision<{ output: string; status: number }>({ owner: "trame", value: { output: "listening", status: 3 } })
@@ -806,60 +597,6 @@ export const ComponentRun = scenario({
     check(messages.statusOfTheProgram(data.status), r.status === data.status)
   },
 })
-
-/**
- * What trame dev is shown in a scenario
- * The file written under the project and its text; how many pauses of the debounce the scenario waits; how many times the
- * engine is relaunched (at the start, then after the change).
- */
-export const DevSamples = decision<{ touched: string; content: string; pauses: number; compilations: number }>({
-  owner: "trame",
-  value: { touched: "touched-by-a-scenario.ts", content: "// touched", pauses: 4, compilations: 2 },
-})
-
-/**
- * trame dev
- * trame dev serves the page of the example and its graph, compiled at each date in a fresh process of the engine, and
- * opens a stream of events; a file written under the project is seen, and after a pause the graph is compiled again
- * and announced on the stream.
- */
-export const DevFollowsTheGraph = scenario({
-  owner: "trame",
-  verifies: [Dev, DevServer, Watching, ServerInMemory, MachineTimers],
-  env: Test,
-  deps: {
-    payload: EmitPayload, dev: Dev, processLog: ProcessLog, serverLog: ServerKept, terminalLog: TerminalLog, writing: FileWriting, timer: Waiting,
-    currentProcess: Process, paths: Paths, layout: Layout, service: DevService, sse: ServerSentEvents, http: Http, debounce: DevDebounce, project: Project,
-    line: TrameCommands, exitStatus: ExitStatus, output: OutputMessages, pageWords: PageWords, texts: Texts, counts: Counts, data: DevSamples, amendment: AmendmentSamples, messages: ScenarioMessages,
-  },
-  body: (d) => async (check) => {
-    const { processLog, serverLog, service, sse, line, texts, messages } = d
-    await d.payload({ params: { command: line.payload }, body: { args: [line.all] } })
-    const dates = texts.concat(d.terminalLog.lines())
-    processLog.answer(dates, d.exitStatus.success)
-    processLog.answer(dates, d.exitStatus.success)
-    await d.dev({ params: { command: line.dev }, body: { args: [] } })
-    const root = d.currentProcess.cwd()
-    const [page] = service.page
-    const html = serverLog.request(page ?? service.bundle)
-    check(messages.devPageServed(), html.status === d.http.ok && html.body().includes(d.pageWords.pageTitle(d.project.projectDirs(root).title)))
-    const bundle = serverLog.request(service.bundle)
-    const served = JSON.parse(bundle.body()) as { dates: unknown[] }
-    check(messages.devBundleServed(), bundle.status === d.http.ok && served.dates.length === (JSON.parse(dates) as unknown[]).length)
-    // The page posts an amendment, previewed: what it would change comes back, and nothing is recorded.
-    const { recorded, why, by } = d.amendment
-    const asked = serverLog.request(service.amend, JSON.stringify({ node: recorded.node, path: recorded.path, value: recorded.value, why, by, dryRun: true }))
-    await asked.ended()
-    const answer = JSON.parse(asked.body()) as { refused?: string; heading?: string; lines: string[] }
-    check(messages.amendmentPreviewedFromThePage(), asked.status === d.http.ok && answer.refused === undefined && answer.heading !== undefined && d.counts.any(answer.lines))
-    const events = serverLog.request(service.events)
-    d.writing.writeFileSync(d.paths.join(root, d.layout.sources, d.data.touched), d.data.content)
-    await new Promise<void>((done) => d.timer.setTimeout(done, d.debounce * d.data.pauses))
-    check(messages.changeAnnounced(), events.body().includes(sse.eventField + service.ready + sse.endOfLine) && processLog.started().length === d.data.compilations)
-    events.close()
-  },
-})
-
 
 /**
  * The command line
@@ -1034,7 +771,7 @@ export const EvidenceForSomeone = scenario({
  */
 export const ProjectCommandRun = scenario({
   owner: "trame",
-  verifies: [CommandOrView, ProjectCommands, Help],
+  verifies: [CommandOrView, ProjectCommands, Help, RenderView],
   env: Test,
   deps: {
     byName: CommandOrView, help: Help, commands: ProjectCommands, preparation: Preparation, processLog: ProcessLog, terminalLog: TerminalLog,
@@ -1059,6 +796,10 @@ export const ProjectCommandRun = scenario({
     const after = d.processLog.started().length
     const kept = await d.byName({ params: { command: line.audit, commands: line.audit, builtIn: line.audit }, body: { args: [] } })
     check(messages.engineCommandKept(line.audit), kept.status === undefined && d.processLog.started().length === after)
+    // A view by its name, which no command of the project takes (since g139: asked after the project's commands).
+    const viewed = d.terminalLog.lines().length
+    const shown = await d.byName({ params: { command: ViewName.summary, commands: line.build }, body: { args: [] } })
+    check(messages.viewByItsName(ViewName.summary), shown.status === exitStatus.success && d.terminalLog.lines().length > viewed)
     // Named like a command the engine keeps, it would never run: an error of the graph.
     const { c } = await d.preparation.prepare(d.preparation.options(name, [], line.build))
     check(messages.hiddenCommandRefused(name), d.commands.hidden(c, [name]).some((x) => x.what === d.said.commandHiddenByEngine(name)))
@@ -1071,13 +812,14 @@ export const ProjectCommandRun = scenario({
  * The engine's API
  * What a command reaches of the engine (since g124): the project as the dispatch prepared it, with what a view receives
  * and the graph as a build writes it; the same project compiled again at a date, as another would be; the engine's
- * reader of languages; a directory that holds no project, refused.
+ * reader of languages; a directory that holds no project, refused; what a page receives of it, and what its build
+ * reads, watched.
  */
 export const EngineApiGiven = scenario({
   owner: "trame",
-  verifies: [Preparation],
+  verifies: [Preparation, PayloadBuilder, DateBundle, Watching],
   env: Test,
-  deps: { preparation: Preparation, line: TrameCommands, layout: Layout, typescript: TypeScript, messages: ScenarioMessages },
+  deps: { preparation: Preparation, line: TrameCommands, layout: Layout, typescript: TypeScript, counts: Counts, messages: ScenarioMessages },
   body: (d) => async (check) => {
     const { preparation, line, messages } = d
     const o = preparation.options(line.build, [], line.build)
@@ -1095,6 +837,13 @@ export const EngineApiGiven = scenario({
     // A directory without a configuration is no project (since g125).
     const refused = await preparation.api().compile(d.layout.documents, o.today).then(() => false, () => true)
     check(messages.apiRefusesWhatIsNoProject(d.layout.documents), refused)
+    // What a page receives of it (since g136; asked of the API only since g139, the engine's own page commands gone):
+    // the graph with its documents, the dates it offers, what its build reads, watched.
+    const documents = await given!.documents({ perNode: false })
+    const payload = await given!.payload(documents.documents)
+    check(messages.apiGivesThePayload(), payload.nodes.length > d.counts.zero && d.counts.any(given!.candidates()))
+    const watched = given!.watch(() => undefined)
+    check(messages.apiWatchesTheSources(), watched.some((dir) => dir.startsWith(d.layout.sources)))
   },
 })
 

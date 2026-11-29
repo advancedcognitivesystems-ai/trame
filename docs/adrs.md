@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 30 October 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **46 architecture decisions, 38 held by the nodes that apply them**
 
@@ -12,7 +12,7 @@
 | [The laws are requirements](engine.md#LawsAreRequirements) | **held** | [Laws](engine.md#Laws), [Views](engine.md#Views) |
 | [What a writer writes is read back before it is written](languages.md#ReadBackWhatIsWritten) | **held** | [Page](../libs/documents/releases/0.6.1/docs/page.md#Page), [Drivers](languages.md#Drivers) |
 | [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.6.1/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of trame dev](messages.md#DevMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
-| [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine), [The page's program, bundled](page.md#PageScript) |
+| [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine) |
 | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.34.0/docs/languages.md#TypeScript) |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project) |
 | [The traversal API is the only way to read the graph](principles.md#OneWayToRead) | **held** | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Compilation API](engine.md#CompilationApi), [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
@@ -20,18 +20,18 @@
 | [A change to a node is a claim](principles.md#ChangesAreClaims) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws) |
 | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | **held** | [Compiler](engine.md#Compiler), [Wiring](engine.md#Wiring) |
 | [Without evidence, a status is unknown](principles.md#UnknownWithoutEvidence) | **held** | [Laws](engine.md#Laws), [The laws of the kinds hold](scenarios.md#KindLaws) |
-| [One output for each reader](principles.md#OneOutputPerReader) | **held** | [Build](commands.md#Build), [Take the snapshot](commands.md#TakeSnapshot), [Page](../libs/documents/releases/0.6.1/docs/page.md#Page), [Assembly](engine.md#Assembly), [Machine outputs](engine.md#MachineOutputs) |
+| [One output for each reader](principles.md#OneOutputPerReader) | **held** | [Page](../libs/documents/releases/0.6.1/docs/page.md#Page), [Assembly](engine.md#Assembly), [Machine outputs](engine.md#MachineOutputs) |
 | [Code holds no hidden decision](principles.md#NoHiddenDecision) | **held** | [Effects come from the vocabulary](architecture.md#KnownEffects), [Only commands write](architecture.md#OnlyCommandsWrite), [Compiler](engine.md#Compiler), [Drivers](languages.md#Drivers), [Checks of a body](syntax.md#BodyChecks) |
 | [A literal in a body is an error](principles.md#EveryLiteralDeclared) | **held** | [Compiler](engine.md#Compiler), [Syntax reader](syntax.md#SyntaxReader) |
 | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | **held** | [Compiler](engine.md#Compiler), [Syntax reader](syntax.md#SyntaxReader) |
 | [A key is made of its parts](principles.md#KeysOfParts) | **held** | [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Payload](engine.md#PayloadBuilder), [Static reading](engine.md#StaticAnalysis) |
-| [Trame builds Trame](principles.md#TrameBuildsTrame) | **held** | [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The described engine compiles the example](scenarios.md#CompileExample), [The laws of the kinds hold](scenarios.md#KindLaws) |
+| [Trame builds Trame](principles.md#TrameBuildsTrame) | **held** | [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The described engine compiles the example](scenarios.md#CompileExample), [The graph as before](scenarios.md#GraphLikeBefore), [The laws of the kinds hold](scenarios.md#KindLaws) |
 | [A technology is chosen in one node](principles.md#TechnologyInOneNode) | **unknown** | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [Abstract Factory](../std/releases/0.34.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.34.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.34.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy) |
 | [The prelude: the runtime of the language](principles.md#PreludeLayer) | **held** | [Prelude](architecture.md#Prelude), [The frozen API](conventions.md#FrozenApi), [The prelude's public API](conventions.md#PreludeApi), [Laws](engine.md#Laws) |
 | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | **held** | [Laws](engine.md#Laws), [Project](engine.md#Project), [Views](engine.md#Views) |
-| [The graph: the description of a product](principles.md#GraphLayer) | **held** | [Build](commands.md#Build), [Compiler](engine.md#Compiler) |
+| [The graph: the description of a product](principles.md#GraphLayer) | **held** | [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler) |
 | [The engine: a graph like any product's](principles.md#EngineLayer) | **held** | [Effects come from the vocabulary](architecture.md#KnownEffects), [Only commands write](architecture.md#OnlyCommandsWrite), [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Trame on the command line](architecture.md#TrameCli) |
-| [Generations: frozen engines](principles.md#GenerationLayer) | **held** | [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Expected differences on the example](scenarios.md#ExpectedDifferences) |
+| [Generations: frozen engines](principles.md#GenerationLayer) | **held** | [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [Expected differences on the example](scenarios.md#ExpectedDifferences), [The graph as before](scenarios.md#GraphLikeBefore) |
 | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | **held** | [Advance](commands.md#Advance), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [Project](engine.md#Project), [References](engine.md#References), [What belongs to a library](libraries.md#LibraryOfAModule) |
 | [A library is imported by its name](principles.md#LibrariesByName) | **held** | [Release a version](commands.md#Release), [Write the manifest](commands.md#WriteManifest), [Laws](engine.md#Laws), [Project](engine.md#Project), [Names of a library's releases](libraries.md#LibraryReleaseNames), [A release is settled](libraries.md#ReleaseIsSettled) |
 | [A package is used by its name](principles.md#PackagesByName) | **held** | [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Write the manifest](commands.md#WriteManifest), [Laws](engine.md#Laws), [Project](engine.md#Project), [Packages by their origin](platform.md#PackagesByOrigin), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin) |
@@ -106,7 +106,7 @@ Consequences: libs/documents' decision of the language the documents are written
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:352` · status: **held**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:351` · status: **held**
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -127,7 +127,7 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:370` · status: **held**
+`LawsAreRequirements` · `src/engine.ts:369` · status: **held**
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -172,7 +172,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:953` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:957` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -195,7 +195,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### The page is the library's
 
-`ThePageIsTheLibrarys` · `src/page.ts:70` · status: **held**
+`ThePageIsTheLibrarys` · `src/page.ts:58` · status: **held**
 
 Trame's page moved into libs/documents (documents 0.5.0), with its program; the engine bundles the program and gives Page what it reads with.
 
@@ -210,7 +210,7 @@ Consequences: Page and the page's program are libs/documents'; the engine bundle
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [The page's program, bundled](page.md#PageScript), [How the engine makes a page](page.md#PageMadeOnTheMachine)
+- Applied by: [How the engine makes a page](page.md#PageMadeOnTheMachine)
 
 ## Trame · Principles
 
@@ -366,7 +366,7 @@ Consequences: One source, several outputs, each from the same compilation: the d
 
 - Decided by: trame
 - Serves: [A single source of truth](product.md#SingleSource)
-- Applied by: [Build](commands.md#Build), [Take the snapshot](commands.md#TakeSnapshot), [Machine outputs](engine.md#MachineOutputs), [Page](../libs/documents/releases/0.6.1/docs/page.md#Page), [Assembly](engine.md#Assembly)
+- Applied by: [Machine outputs](engine.md#MachineOutputs), [Page](../libs/documents/releases/0.6.1/docs/page.md#Page), [Assembly](engine.md#Assembly)
 
 <a id="NoHiddenDecision"></a>
 
@@ -468,7 +468,7 @@ Consequences: A capability exists only once it is written in the graph, and serv
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The described engine compiles the example](scenarios.md#CompileExample), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The laws of the kinds hold](scenarios.md#KindLaws)
+- Applied by: [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The described engine compiles the example](scenarios.md#CompileExample), [The graph as before](scenarios.md#GraphLikeBefore), [The laws of the kinds hold](scenarios.md#KindLaws)
 
 <a id="TechnologyInOneNode"></a>
 
@@ -542,7 +542,7 @@ Consequences: Every build checks the whole graph and says what is undecided, con
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Compiler](engine.md#Compiler), [Build](commands.md#Build)
+- Applied by: [Compiler](engine.md#Compiler), [Compilation API](engine.md#CompilationApi)
 
 <a id="EngineLayer"></a>
 
@@ -574,7 +574,7 @@ Consequences: The language (prelude and kinds) stays shared through links until 
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Expected differences on the example](scenarios.md#ExpectedDifferences)
+- Applied by: [Advance](commands.md#Advance), [Accept a candidate](generations.md#AcceptCandidate), [The graph as before](scenarios.md#GraphLikeBefore), [Expected differences on the example](scenarios.md#ExpectedDifferences)
 
 <a id="LibrariesAreProjects"></a>
 

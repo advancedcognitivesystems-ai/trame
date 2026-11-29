@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 2 of 3 obligations hold.**
+> **The next version does not ship yet: 3 of 4 obligations hold.**
 
 For the target version.
 
@@ -14,8 +14,9 @@ For the target version.
 flowchart TB
   n0["The library of geometry<br/><small>Artefact</small>"]:::unknown
   n1["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
-  n2["The next version<br/><small>Shipment</small>"]:::unknown
-  n2 -->|Ships| n0
+  n2["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  n3["The next version<br/><small>Shipment</small>"]:::unknown
+  n3 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -31,6 +32,7 @@ flowchart TB
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The library of geometry](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 18 November 2026 by claude  |
 | 4 | prove | [A vector is three numbers](vectors.md#VectorsAsTriples) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Angle](angles.md#Angle) | **held** |  |
-| 5 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 18 November 2026 by claude `evidence/shipments/NextVersion-2026-11-18-5c4c6161.json` |
+| 5 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** |  |
+| 6 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 18 November 2026 by claude `evidence/shipments/NextVersion-2026-11-18-5c4c6161.json` |
 
 `trame ship NextVersion --by <name>`

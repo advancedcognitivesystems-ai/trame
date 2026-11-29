@@ -30,7 +30,6 @@ import { Punctuation, Units } from "#documents/language"
 import { CodeSpan } from "#documents/markdown"
 import { CodeLines } from "#documents/text"
 import { Page, DevService } from "#documents/page"
-import { PageScript } from "./page"
 import { PayloadDifferences, DevDebounce } from "#commands/commands"
 import { Waiting, HttpServing } from "#std/running"
 import { PageRendering, DocumentIds } from "#documents/rendering"
@@ -494,22 +493,6 @@ export const Watching = fn({
   serves: [ExecutableSpecification],
   deps: { reading: FileReading, paths: Paths, layout: Layout, project: Project, leftovers: EditorLeftovers, texts: Texts },
   body: code.file<typeof import("./code/engine/watching").default>("./code/engine/watching.ts"),
-})
-
-/**
- * trame dev server
- * Watches the project, recompiles it at each save, pushes the updated page.
- */
-export const DevServer = fn({
-  owner: "trame",
-  serves: [ExecutableSpecification],
-  deps: { service: DevService, uri: Uri, line: TrameCommands, nodeEvents: NodeEvents, layout: Layout,
-    http: Http, mediaTypes: MediaTypes, events: ServerSentEvents,
-    terminal: Terminal, codeLines: CodeLines, file: TextFile, clock: Clock, timer: Waiting, debounce: DevDebounce, httpServer: HttpServing,
-    watching: Watching, paths: Paths, project: Project, bundle: DateBundle, differences: PayloadDifferences, page: Page, script: PageScript, pageRendering: PageRendering,
-    counts: Counts, sequences: Sequences, texts: Texts, dates: Dates, language: Language, messages: DevMessages,
-  },
-  body: code.file<typeof import("./code/engine/dev-server").default>("./code/engine/dev-server.ts"),
 })
 
 /**

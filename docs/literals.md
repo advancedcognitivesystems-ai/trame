@@ -1,8 +1,8 @@
 # Literals
 
-*The values written in code bodies, found by the syntax reader with the queries of each language, on 30 October 2026.*
+*The values written in code bodies, found by the syntax reader with the queries of each language, on 29 November 2026.*
 
-> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 1987 declared by a catalog**
+> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 1990 declared by a catalog**
 
 A literal written in a body is an error of its node: its value belongs in the graph, with its meaning (a standard, a decision, a structure, a catalog), and the body receives it as a parameter. The text of a message catalog is what the catalog declares.
 
@@ -40,8 +40,8 @@ The text written in a message catalog is what the catalog declares: words said t
 |---|---|---|
 | [Words of the kinds](messages.md#KindWords) | 720 | `"en-GB"` `"Acceptance criteria"` `"Accepts"` |
 | [Words of the views](messages.md#ViewWords) | 370 | `"en-GB"` `"Architecture decisions"` `"The graph records no architecture decision."` |
-| [Messages of the commands](messages.md#CommandMessages) | 303 | `` `On ${…}: ${…}` `` `` `written: ${…}` `` `", "` |
-| [Messages of the scenarios](messages.md#ScenarioMessages) | 175 | `"TypeScript accepts the example"` `` `The example has ${…}, ${…} among them` `` `"node"` |
+| [Messages of the commands](messages.md#CommandMessages) | 304 | `` `On ${…}: ${…}` `` `` `written: ${…}` `` `", "` |
+| [Messages of the scenarios](messages.md#ScenarioMessages) | 177 | `"TypeScript accepts the example"` `` `The example has ${…}, ${…} among them` `` `"node"` |
 | [Messages of the compiler](messages.md#CompilerMessages) | 109 | `"error"` `"errors"` `` `${…} without a name: export it` `` |
 | [Messages of an advance](messages.md#AdvanceMessages) | 76 | `` `No generation in ${…}: see its README` `` `` `Generation in place: ${…}` `` `` `1. ${…} builds the library ${…}: the reference` `` |
 | [Words of Trame's views](messages.md#EngineViewWords) | 72 | `"en-GB"` `"Literals"` `"This engine does not record literals."` |

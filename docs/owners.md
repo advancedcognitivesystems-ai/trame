@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 October 2026, and what they own.*
+*What each person must decide, settle or watch on 29 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 6 | 0 |
-| trame | 0 | 0 | 18 | 612 |
+| trame | 0 | 0 | 16 | 594 |
 
 <a id="Trame's maintainers"></a>
 
@@ -18,9 +18,9 @@
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The graph page opens](sdlc.md#GraphPageOpens) | Trame's maintainers |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
 
 <a id="trame"></a>
 
@@ -36,16 +36,14 @@
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate engine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The graph page is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: The page's program is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate plays the laws is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The graph page opens is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The page's program](sdlc.md#PageProgram) | trame |  |
-| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
-| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The engine](sdlc.md#TheEngine) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
 ### Owns
 
@@ -93,13 +91,10 @@
 | [What the example is assembled for](command-scenarios.md#AssemblySamples) | Decision |  |
 | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | Scenario | **held** |
 | [Bodies the reader is given](command-scenarios.md#BodySamples) | Decision |  |
-| [A build planned](command-scenarios.md#BuildPlanned) | Scenario | **held** |
 | [The command line](command-scenarios.md#CommandLineChooses) | Scenario | **held** |
 | [A component assembled](command-scenarios.md#ComponentAssembled) | Scenario | **held** |
 | [A component run](command-scenarios.md#ComponentRun) | Scenario | **held** |
 | [Declarations published](command-scenarios.md#DeclarationsPublished) | Scenario | **held** |
-| [trame dev](command-scenarios.md#DevFollowsTheGraph) | Scenario | **held** |
-| [What trame dev is shown in a scenario](command-scenarios.md#DevSamples) | Decision |  |
 | [The doctor](command-scenarios.md#DoctorAsks) | Scenario | **held** |
 | [The engine's API](command-scenarios.md#EngineApiGiven) | Scenario | **held** |
 | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | Scenario | **held** |
@@ -114,10 +109,6 @@
 | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | Scenario | **held** |
 | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | Scenario | **held** |
 | [The page delivered](command-scenarios.md#PageDelivered) | Scenario | **held** |
-| [The page exported](command-scenarios.md#PageExported) | Scenario | **held** |
-| [The page of the graph](command-scenarios.md#PageOfTheGraph) | Scenario | **held** |
-| [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph) | Scenario | **held** |
-| [What a plan is checked with](command-scenarios.md#PlanSamples) | Decision |  |
 | [A command of the project](command-scenarios.md#ProjectCommandRun) | Scenario | **held** |
 | [A project repaired](command-scenarios.md#ProjectRepaired) | Scenario | **held** |
 | [What the scenarios ask of those projects](command-scenarios.md#ProjectSamples) | Decision |  |
@@ -128,12 +119,9 @@
 | [What a program run in a scenario answers](command-scenarios.md#RunSamples) | Decision |  |
 | [The projects of the repository the scenarios enter](command-scenarios.md#ScenarioProjects) | Decision |  |
 | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | Scenario | **held** |
-| [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken) | Scenario | **held** |
 | [Stages shipped in order](command-scenarios.md#StagesShipped) | Scenario | **held** |
-| [What an SVG figure opens with](command-scenarios.md#SvgSample) | Decision |  |
 | [A value amended](command-scenarios.md#ValueAmended) | Scenario | **held** |
 | [Views asked of the example](command-scenarios.md#ViewSamples) | Decision |  |
-| [A view in the terminal](command-scenarios.md#ViewsInTheTerminal) | Scenario | **held** |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | Function | **held** |
 | [Advance](commands.md#Advance) | Entry point | **held** |
 | [Amend](commands.md#Amend) | Entry point | **held** |
@@ -141,18 +129,13 @@
 | [Assemble a component](commands.md#Assemble) | Entry point | **held** |
 | [Assembler](commands.md#Assembler) | Function | **held** |
 | [Audit the packages](commands.md#Audit) | Entry point | **held** |
-| [Build](commands.md#Build) | Entry point | **held** |
 | [A command of the project, or a view](commands.md#CommandOrView) | Entry point | **held** |
 | [Deliver](commands.md#Deliver) | Entry point | **held** |
-| [Start trame dev](commands.md#Dev) | Entry point | **held** |
 | [Ask the machine](commands.md#Doctor) | Entry point | **held** |
-| [Payload](commands.md#EmitPayload) | Entry point | **held** |
 | [Rewriting an example](commands.md#ExampleRewriting) | Function | **held** |
 | [Examples](commands.md#Examples) | Entry point | **held** |
-| [Export the page](commands.md#Export) | Entry point | **held** |
 | [Help](commands.md#Help) | Entry point | **held** |
 | [Start a project](commands.md#Init) | Entry point | **held** |
-| [Plan a build](commands.md#Plan) | Entry point | **held** |
 | [Preparation](commands.md#Preparation) | Function | **held** |
 | [The project's commands](commands.md#ProjectCommands) | Function | **held** |
 | [The project's page](commands.md#ProjectPage) | Function | **held** |
@@ -164,8 +147,6 @@
 | [Render a view](commands.md#RenderView) | Function | **held** |
 | [Run a component](commands.md#Run) | Entry point | **held** |
 | [Ship](commands.md#Ship) | Entry point | **held** |
-| [Show a view](commands.md#ShowView) | Entry point | **held** |
-| [Take the snapshot](commands.md#TakeSnapshot) | Entry point | **held** |
 | [What a project takes, written](commands.md#Taking) | Function | **held** |
 | [Test the laws](commands.md#TestKinds) | Entry point | **held** |
 | [Upgrade](commands.md#Upgrade) | Entry point | **held** |
@@ -209,7 +190,6 @@
 | [Compiler](engine.md#Compiler) | Function | **held** |
 | [Cycles](engine.md#Cycles) | Function | **held** |
 | [Date bundle](engine.md#DateBundle) | Function | **held** |
-| [trame dev server](engine.md#DevServer) | Function | **held** |
 | [Files an editor leaves](engine.md#EditorLeftovers) | Decision |  |
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | Function | **held** |
 | [Length of a fingerprint](engine.md#Fingerprint) | Decision |  |
@@ -306,7 +286,6 @@
 | [Bundle of the page](page.md#PageBundle) | Decision |  |
 | [How the engine makes a page](page.md#PageMadeOnTheMachine) | Technical choice | **held** |
 | [The page's program](page.md#PageProgram) | Decision |  |
-| [The page's program, bundled](page.md#PageScript) | Function | **held** |
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | Architecture decision | **held** |
 | [Amendments go in the sources](platform.md#AmendmentsInPlace) | Technical choice | **held** |
 | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) | Technical choice | **held** |
@@ -314,9 +293,9 @@
 | [Trees on disk](platform.md#DiskTrees) | Implementation | **unknown** |
 | [System files, for writing](platform.md#DiskWriting) | Implementation | **unknown** |
 | [Where the engine's own files are](platform.md#EngineFiles) | Decision |  |
-| [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) | Technical choice | **held** |
-| [esbuild](platform.md#Esbuild) | Implementation | **held** |
-| [esbuild bundles the page's program](platform.md#EsbuildBundles) | Technical choice | **held** |
+| [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) | Technical choice | **unknown** |
+| [esbuild](platform.md#Esbuild) | Implementation | **unknown** |
+| [esbuild bundles the page's program](platform.md#EsbuildBundles) | Technical choice | **unknown** |
 | [Example process](platform.md#ExampleProcess) | Function | **held** |
 | [Example project](platform.md#ExampleRoot) | Decision |  |
 | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) | Technical choice | **held** |
@@ -343,7 +322,7 @@
 | [npm's reports](platform.md#NpmReports) | Implementation | **unknown** |
 | [Packages by their origin](platform.md#PackagesByOrigin) | Implementation | **held** |
 | [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin) | Technical choice | **held** |
-| [Page resources](platform.md#PageResources) | Implementation | **held** |
+| [Page resources](platform.md#PageResources) | Implementation | **unknown** |
 | [TypeScript compiler](platform.md#RealTypeScript) | Implementation | **held** |
 | [Results kept in the process](platform.md#ResultsInTheProcess) | Implementation | **held** |
 | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) | Technical choice | **held** |
@@ -452,6 +431,7 @@
 | [Generation 136](releases.md#G136) | Release |  |
 | [Generation 137](releases.md#G137) | Release |  |
 | [Generation 138](releases.md#G138) | Release |  |
+| [Generation 139](releases.md#G139) | Release |  |
 | [Generation 14](releases.md#G14) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
@@ -558,7 +538,6 @@
 | [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder) | Scenario | **held** |
 | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | Scenario | **held** |
 | [A day an amendment of a body is in force](scenarios.md#AmendedDay) | Decision |  |
-| [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore) | Scenario | **held** |
 | [The described engine compiles the example](scenarios.md#CompileExample) | Scenario | **held** |
 | [The documents write in the decided language](scenarios.md#DocumentWords) | Scenario | **held** |
 | [How the documents write what they show, checked](scenarios.md#DocumentWordsData) | Decision |  |
@@ -567,6 +546,7 @@
 | [Expected differences on the example](scenarios.md#ExpectedDifferences) | Decision |  |
 | [The names the sample add-ons give, and the order a choice gives them in: the second first.](scenarios.md#ExtensionSamples) | Decision |  |
 | [The first sample add-on](scenarios.md#FirstSampleAddOn) | Function | **held** |
+| [The graph as before](scenarios.md#GraphLikeBefore) | Scenario | **held** |
 | [What the scenario of the judgment answers](scenarios.md#JudgingData) | Decision |  |
 | [A project judges harder, never softer](scenarios.md#JudgingHarder) | Scenario | **held** |
 | [The laws of the kinds hold](scenarios.md#KindLaws) | Scenario | **held** |
@@ -613,7 +593,7 @@
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | Function | **held** |
 | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | Function | **held** |
 | [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios) | Technical choice | **held** |
-| [The page's program](sdlc.md#PageProgram) | Artefact | **unknown** |
+| [The page's program](sdlc.md#PageProgram) | Artefact | **held** |
 | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |

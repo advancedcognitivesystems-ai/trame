@@ -884,7 +884,7 @@ The workflow and the script that run the preview elsewhere, and the workflow tha
 | [The preview's workflow](#PreviewWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-eb75ea54.json`.
+Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-4bd22e86.json`.
 
 - Owner: ghalaax
 - Ships: [The preview's workflow](#PreviewWorkflow), [The preview's script](#PreviewScript), [The pull requests' workflow](#PullRequestWorkflow)

@@ -28,18 +28,6 @@ export const PageBundle = decision<{ format: "esm"; target: string; legalComment
 })
 
 /**
- * The page's program, bundled
- * The page's program as the assembly writes it for the environment Browser, bundled by esbuild once: what a command
- * that writes a page gives Page, and what the engine's API gives a command of a library (since g136).
- */
-export const PageScript = fn({
-  owner: "trame",
-  serves: [ExecutableSpecification],
-  deps: { pageBundle: PageBundle, resources: Resources, bundler: Bundler },
-  body: code.file<typeof import("./code/page/script").default>("./code/page/script.ts"),
-})
-
-/**
  * The page's program
  * The component a project assembles for its page: libs/documents' (since documents 0.5.0), by its reference.
  */
@@ -76,5 +64,5 @@ export const ThePageIsTheLibrarys = adr({
     "The engine writing the whole page through its API": "the page's look would stay out of reach of the projects",
   },
   serves: [ExecutableSpecification],
-  appliedBy: [PageScript, PageMadeOnTheMachine],
+  appliedBy: [PageMadeOnTheMachine],
 })

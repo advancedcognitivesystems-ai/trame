@@ -22,7 +22,7 @@ import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings } from "#std/commands"
 import { ProjectInTheEngine } from "#std/engine"
-import { Plan as PlanWrittenOnce } from "#commands/commands"
+import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession } from "#std/repository"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart } from "./conventions"
@@ -35,7 +35,6 @@ import { ExitStatus } from "#std/system"
 import { BrowserLoading } from "#std/platform"
 import { Counts } from "#std/algebra"
 import { Test, Browser } from "./architecture"
-import { Export } from "./commands"
 import { PageRegions } from "#documents/page"
 import { DocumentMarkup } from "#documents/markup"
 import { AttributeSelector } from "#documents/html"
@@ -261,7 +260,7 @@ export const PageProgram = artifact({ owner: "trame", path: "out/browser/page-ap
  * The page trame export writes of Trame's graph, which a browser opens as it is: it carries the program of the page,
  * assembled for the browser. A generation ships it with its engine.
  */
-export const GraphPage = artifact({ owner: "trame", path: "trame-page.html", media: "text/html; charset=utf-8", producedBy: Export, carries: [PageApp] })
+export const GraphPage = artifact({ owner: "trame", path: "trame-page.html", media: "text/html; charset=utf-8", producedBy: ExportWrittenOnce, carries: [PageApp] })
 
 /**
  * How the graph page is opened

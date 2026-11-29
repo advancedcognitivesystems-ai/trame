@@ -23,7 +23,6 @@ import type { Api as MachineApi } from "../engine/machine"
 import type { Api as PayloadApi } from "../engine/payload"
 import type { Api as DateBundleApi } from "../engine/date-bundle"
 import type { Api as WatchingApi } from "../engine/watching"
-import type { Api as PageApi } from "../page/script"
 import type { Api as ProjectApi } from "../engine/project"
 
 export interface Deps {
@@ -69,12 +68,11 @@ export interface Deps {
   reader: LanguageReader & TextReader
   /** The commands the engine keeps, whatever the project says (since g119): a command of the project never takes their names. */
   kept: readonly string[]
-  /** What the API gives of a project for a page (since g136): what it calls itself, the graph as a page receives it, compiled at each date, watched; the page's program. */
+  /** What the API gives of a project for a page (since g136): what it calls itself, the graph as a page receives it, compiled at each date, watched. */
   project: ProjectApi
   payload: PayloadApi
   dateBundle: DateBundleApi
   watching: WatchingApi
-  page: PageApi
 }
 
 /** What amends the project a command runs for, which the dispatch gives the API (since g136). */
@@ -411,20 +409,14 @@ const body = (deps: Deps) => {
       prepared: () => (prepared === undefined || compiling === undefined ? undefined : project(prepared.o.root, compiling, prepared.ctx, undefined, prepared.amend)),
       compile: (root, today) => elsewhere(root, today, compiling),
       reader: deps.reader,
-      // The project's own page program, as it assembles it (since g139); the engine's, for its own commands.
-      page: () => (prepared?.page ? prepared.page() : deps.page.script()),
+      // The project's own page program, as it assembles it (since g139): none without a project prepared.
+      page: () => (prepared?.page ? prepared.page() : Promise.reject(new Error(messages.pageWithoutProject()))),
       program: line.program,
     }
   }
 
   /** Runs `f` with this engine running, while it compiles a project: what it compiles reaches the API, no project prepared. */
   const running = <T>(compiling: Loaded, f: () => Promise<T>) => withEngine({ offer: () => undefined, api: api(undefined, compiling) }, f)
-
-  /**
-   * Runs `f` with this engine running, for one of its own commands (since g137): what it does through std's ports of the
-   * engine reaches it (the page's reader of languages).
-   */
-  const asTheEngine = <T>(f: () => Promise<T>) => withEngine({ offer: () => undefined, api: api() }, f)
 
   /**
    * The loaded graph compiled at a date with nodes besides its own (an amendment not yet recorded, since g85): what the
@@ -471,7 +463,7 @@ const body = (deps: Deps) => {
     return { locate: located, files: new Map(docs.map((d) => [d.id, d.file])) }
   }
 
-  return { options, printLaws, refuse, prepare, attempt, handOver, at, alsoWith, reread, views, renderingContext, api, asTheEngine }
+  return { options, printLaws, refuse, prepare, attempt, handOver, at, alsoWith, reread, views, renderingContext, api }
 }
 
 export type Api = ReturnType<typeof body>

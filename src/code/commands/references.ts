@@ -14,6 +14,8 @@ export interface Reference {
   name: string
   version: string
   joins: string
+  /** Where it comes from, when the project says (since g139: what init adds as the language comes). */
+  from?: string
   at?: string
 }
 
@@ -41,6 +43,7 @@ const body = (deps: Deps) => {
       deps.exported(deps.constant(r.node, deps.call(facade, [deps.object([
         property(AmendmentField.owner, text(r.owner)), property(PackageField.name, text(r.name)), property(PackageField.version, text(r.version)),
         property(PackageField.joins, text(r.joins)),
+        ...(r.from === undefined ? [] : [property(PackageField.from, text(r.from))]),
         ...(r.at === undefined ? [] : [property(PackageField.at, text(r.at))]),
         ...(served === undefined ? [] : [property(EdgeName.serves, deps.list([served.goal]))]),
       ])]))),

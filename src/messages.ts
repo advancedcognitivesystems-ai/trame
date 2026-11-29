@@ -437,6 +437,8 @@ export const CommandMessages = catalog({
     /** A component of commands not assembled for the environment named with --env (since g119). */
     commandNotAssembledFor: (name: string, component: string, asked: string, environments: string[]) =>
       `${name} runs in ${component}, which is assembled for ${environments.join(", ")}, not for ${asked}`,
+    /** The page's program asked of the engine without a project prepared (since g139). */
+    pageWithoutProject: () => "The page's program is a project's: no project is prepared to assemble it",
     /** The page's program, which no environment of the project assembles (since g139): what each refused, or which they are. */
     pageUnassembled: (component: string, environments: readonly string[]) =>
       `The page's program (${component}) is assembled in none of the project's environments (${environments.join(", ")}): take libs/documents' composition of the page in its environment of a browser (trame init writes it)`,
@@ -736,7 +738,7 @@ export const ScenarioMessages = catalog({
     silentBodyRefused: () => "A file body that exports nothing is refused",
     brokenBodyRefused: () => "A text that does not follow the grammar is refused, with its places",
     viewWritten: (view: string) => `trame view ${view} writes the view in plain text`,
-    viewByItsName: (view: string) => `trame ${view} writes the same`,
+    viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
     figureDrawnAsText: (title: string) => `A figure is drawn as text, ${title} in it`,
     viewInJson: () => "Asked in JSON, the view is the intermediate format",
     unknownWordRefused: (word: string) => `"${word}", neither a command nor a view, is refused`,
@@ -822,6 +824,8 @@ export const ScenarioMessages = catalog({
     startedAgainWritesNothing: () => "Run again, trame init finds everything it writes and writes nothing",
     repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them",
     repairedTakesAlready: () => "It takes the libraries' compositions already: init writes nothing of what it takes",
+    apiGivesThePayload: () => "It gives the graph as a page receives it, with its documents, and the dates a page offers it at",
+    apiWatchesTheSources: () => "It watches what the build reads: the sources among them",
     pageAssembledByTheProject: () => "The example's page: its program assembled from its graph for its environment of a browser, bundled once",
     startedTakes: () => "It takes the commands every project runs and its page, each in an environment of its own, with the decision that adopts the libraries'",
     repairedTwiceWritesNothing: () => "Run a second time there, it writes nothing",

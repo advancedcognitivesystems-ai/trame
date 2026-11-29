@@ -16,7 +16,7 @@ import type { Ctx } from "./preparation"
 import type { ReferenceSyntax } from "#std/engine"
 import type { NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import type { TextFile } from "#std/text"
-import type { Texts, Counts } from "#std/algebra"
+import type { Texts, Counts, ValueTypes } from "#std/algebra"
 import type { LanguageDescription } from "../../../trame/kernel"
 import type { ConstDeclaration, Call, ExportDeclaration, DocBlock, InlineArray, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, Property, StringLiteral, TypeScriptSyntax } from "#std/typescript"
 
@@ -51,6 +51,7 @@ export interface Deps {
   messages: ProvidedBy<typeof CommandMessages>
   texts: ProvidedBy<typeof Texts>
   counts: ProvidedBy<typeof Counts>
+  values: ProvidedBy<typeof ValueTypes>
 }
 
 /** A project as init sees it: where it is, its title, who runs init, its graph when it reads, the language's home. */
@@ -122,6 +123,8 @@ const body = (deps: Deps) => {
     // decision, serve it.
     const [language] = packages.filter((v) => v.field(PackageField.joins) === PackageJoins.language)
     const [goal] = g ? [...(language ? g.from(language).out(EdgeName.serves).nodes() : []), ...g.all(KindName.goal).nodes().filter(own)] : []
+    const origin = language?.field(PackageField.from)
+    const placed = language === undefined || language.field(PackageField.at) !== undefined
     const served = goal === undefined ? undefined : { goal: goal.id, from: specifiers.current + goal.module }
 
     // The module: the kinds, the libraries' nodes, the project's environments, then what it declares.
@@ -150,7 +153,9 @@ const body = (deps: Deps) => {
       texts.empty,
       ...deps.references.declarations(start.packageFacade, declared.map((lib) => ({
         node: lib.name + start.library, doc: [messages.initLibrary(lib.name), messages.initLibraryDoc()], owner: p.owner, name: lib.name,
-        version: lib.version ?? texts.empty, joins: PackageJoins.library, at: relative(p.root, lib.root),
+        version: lib.version ?? texts.empty, joins: PackageJoins.library,
+        // As the language comes: from where it comes, by a path only when the language is.
+        ...(deps.values.isText(origin) ? { from: origin } : {}), ...(placed ? { at: relative(p.root, lib.root) } : {}),
       })), served),
       ...created.flatMap((name) => [
         deps.doc([name, messages.initTakenEnvironment()]),

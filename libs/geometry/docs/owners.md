@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 2 | 18 |
+| ghalaax | 0 | 0 | 2 | 25 |
 
 <a id="ghalaax"></a>
 
@@ -33,6 +33,13 @@
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [The library of geometry](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
+| [Browser](taken.md#Browser) | Environment |  |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [documents](taken.md#documentsLibrary) | Package |  |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [The axes](vectors.md#Axes) | Decision |  |
 | [The tolerance](vectors.md#Tolerance) | Decision |  |
 | [Vectors](vectors.md#Vectors) | Algebraic structure | **held** |

@@ -7,10 +7,10 @@ import { entryPoint, command } from "../kinds/entry-point"
 import { ExecutableSpecification, SingleSource, SeverityOrder } from "./product"
 import { decision } from "../kinds/decision"
 import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler } from "./architecture"
-import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, Watching, DevServer, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
+import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
-import { PageBundle, PageScript, PageProgram } from "./page"
+import { PageBundle, PageProgram } from "./page"
 import { Page, PageDocument, GraphPacking } from "#documents/page"
 import { Html } from "#std/html"
 import { ScriptElement } from "#documents/html"
@@ -81,7 +81,7 @@ export const Preparation = fn({
     layout: TerminalText, columns: TerminalColumns, cell: PaddedCell,
     counts: Counts, sequences: Sequences, texts: Texts, messages: CommandMessages, projectLayout: Layout, uri: Uri, references: References,
     projectCommands: ProjectCommands, kept: KeptCommands, machine: MachineOutputs, paths: Paths, reading: FileReading, specifiers: NodeModuleSpecifiers, reader: SyntaxReader,
-    long: LongOptions, standard: StandardOptions, payload: PayloadBuilder, dateBundle: DateBundle, watching: Watching, page: PageScript, project: Project,
+    long: LongOptions, standard: StandardOptions, payload: PayloadBuilder, dateBundle: DateBundle, watching: Watching, project: Project,
   },
   body: code.file<typeof import("./code/commands/preparation").default>("./code/commands/preparation.ts"),
 })
@@ -122,17 +122,6 @@ export const ProjectPage = fn({
 })
 
 /**
- * Build
- * Checks, writes docs/ in Markdown, graph.json and snapshot.json, shows the summary.
- */
-export const Build = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
-  trigger: command(commandNames.build),
-  deps: { exitStatus: ExitStatus, layout: Layout, preparation: Preparation, machine: MachineOutputs, files: FileRendering, screen: TerminalRendering, writing: FileWriting, paths: Paths, terminal: Terminal, messages: CommandMessages },
-  body: code.file<typeof import("./code/commands/build").default>("./code/commands/build.ts"),
-})
-
-/**
  * Advance
  * The generation in place builds Trame's libraries, the example and Trame's graph, assembles the candidate; the
  * candidate builds them all as it did, reassembles itself to a fixed point, and the laws hold. The requirement "Accept a
@@ -170,16 +159,6 @@ export const TestKinds = entryPoint({
 })
 
 /**
- * Take the snapshot
- */
-export const TakeSnapshot = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [SingleSource],
-  trigger: command(commandNames.snapshot),
-  deps: { exitStatus: ExitStatus, layout: Layout, preparation: Preparation, machine: MachineOutputs, files: FileRendering, writing: FileWriting, paths: Paths, terminal: Terminal, messages: CommandMessages },
-  body: code.file<typeof import("./code/commands/snapshot").default>("./code/commands/snapshot.ts"),
-})
-
-/**
  * Publish
  * The current declarations enter trame.lock and no longer change.
  */
@@ -191,17 +170,6 @@ export const Publish = entryPoint({
     layout: TerminalText, columns: TerminalColumns, cell: PaddedCell, texts: Texts, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/publish").default>("./code/commands/publish.ts"),
-})
-
-/**
- * Payload
- * The compiled graph in the intermediate format, at one date or at all of them.
- */
-export const EmitPayload = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
-  trigger: command(commandNames.payload),
-  deps: { exitStatus: ExitStatus, preparation: Preparation, payload: PayloadBuilder, same: SameAsToday, files: FileRendering, screen: TerminalRendering, pageRendering: PageRendering, terminal: Terminal },
-  body: code.file<typeof import("./code/commands/payload").default>("./code/commands/payload.ts"),
 })
 
 /**
@@ -272,7 +240,7 @@ export const Ship = entryPoint({
     exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, runPlan: ShipmentRunPlan,
     holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
-    sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages,
+    sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
   },
   body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
 })
@@ -315,17 +283,6 @@ export const Release = entryPoint({
 })
 
 /**
- * Export the page
- */
-export const Export = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
-  trigger: command(commandNames.export),
-  deps: { exitStatus: ExitStatus, layout: Layout, preparation: Preparation, bundle: DateBundle, page: Page, script: PageScript, packing: GraphPacking, line: TrameCommands, project: Project, writing: FileWriting, paths: Paths, terminal: Terminal, messages: CommandMessages },
-  body: code.file<typeof import("./code/commands/export").default>("./code/commands/export.ts"),
-})
-
-
-/**
  * Ask the machine
  * trame doctor: does this machine run Trame? It says the day, writes a file and reads it back, copies a directory and
  * compares the copy, runs a program with the engine's loader, keeps a run until a file changes, serves HTTP on a port
@@ -340,23 +297,6 @@ export const Doctor = entryPoint({
     exitStatus: ExitStatus, preparation: Preparation, engine: EngineNeeds, terminal: Terminal, messages: CommandMessages, addOns: AddOns,
   },
   body: code.file<typeof import("./code/commands/doctor").default>("./code/commands/doctor.ts"),
-})
-
-/**
- * Plan a build
- * trame plan: what a build would change, written nowhere. It compiles the graph now (or at --at) and compares it with
- * graph.json, the last build: nodes added and removed, statuses that change, nodes whose fields, result or edges
- * change, issues raised and resolved, and the shipments whose obligations are touched. A person reads it before
- * building, a review before accepting a change.
- */
-export const Plan = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
-  trigger: command(commandNames.plan),
-  deps: {
-    exitStatus: ExitStatus, layout: Layout, text: TerminalText, preparation: Preparation, machine: MachineOutputs, comparison: BuildComparison,
-    reading: FileReading, paths: Paths, encodings: NodeEncodings, terminal: Terminal, messages: CommandMessages,
-  },
-  body: code.file<typeof import("./code/commands/plan").default>("./code/commands/plan.ts"),
 })
 
 /**
@@ -452,6 +392,7 @@ export const Taking = fn({
     reading: FileReading, paths: Paths, encodings: NodeEncodings, file: TextFile, json: JsonFormatting, language: TypeScript,
     syntax: TypeScriptSyntax, title: ModuleTitle, doc: DocBlock, exported: ExportDeclaration, constant: ConstDeclaration, call: Call, object: ObjectLiteral,
     block: ObjectBlock, property: Property, text: StringLiteral, imports: NamedImport, list: InlineArray, messages: CommandMessages, texts: Texts, counts: Counts,
+    values: ValueTypes,
   },
   body: code.file<typeof import("./code/commands/taking").default>("./code/commands/taking.ts"),
 })
@@ -476,16 +417,6 @@ export const Init = entryPoint({
 })
 
 /**
- * Start trame dev
- */
-export const Dev = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
-  trigger: command(commandNames.dev),
-  deps: { preparation: Preparation, devServer: DevServer, amending: Amending, place: AmendmentPlace },
-  body: code.file<typeof import("./code/commands/dev").default>("./code/commands/dev.ts"),
-})
-
-/**
  * Assemble a component
  */
 export const Assemble = entryPoint({
@@ -504,16 +435,6 @@ export const Run = entryPoint({
   trigger: command(commandNames.run),
   deps: { exitStatus: ExitStatus, assemble: Assemble, currentProcess: Process, posix: Posix, events: NodeEvents },
   body: code.file<typeof import("./code/commands/run").default>("./code/commands/run.ts"),
-})
-
-/**
- * Show a view
- */
-export const ShowView = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
-  trigger: command(commandNames.view),
-  deps: { exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView },
-  body: code.file<typeof import("./code/commands/show-view").default>("./code/commands/show-view.ts"),
 })
 
 /**

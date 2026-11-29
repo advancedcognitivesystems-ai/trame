@@ -10,7 +10,7 @@ import { BodyChecks, SyntaxReader } from "./syntax"
 import { Drivers } from "./languages"
 import { TypeScript } from "#std/languages"
 import { Page } from "#documents/page"
-import { Build, Publish, TakeSnapshot, Advance, WriteManifest, Release, Deliver, Ship, RecordEvidence, Init } from "./commands"
+import { Publish, Advance, WriteManifest, Release, Deliver, Ship, RecordEvidence, Init } from "./commands"
 import { ShipOnlyWhatHolds, SdlcEvidence, ShippingRecords } from "./shipping"
 import { NextGeneration, CandidateKeepsTheLaws } from "./sdlc"
 import { DeliveredStyle } from "./delivery"
@@ -35,7 +35,7 @@ import { ToolingAsPorts } from "#std/tooling"
 import { RepositoryThroughItsApi } from "#std/repository"
 import { Strategy, Adapter, Bridge, AbstractFactory, Repository } from "#std/patterns"
 import { DocumentsInMarkdown, FiguresInMermaid, TerminalInText, TerminalFiguresAsText, PageInHtml, PageFiguresDrawn } from "./rendering"
-import { CompileExample, KindLaws, BuildLikeBefore, ExpectedDifferences } from "./scenarios"
+import { CompileExample, KindLaws, GraphLikeBefore, ExpectedDifferences } from "./scenarios"
 import {
   CompilerMessages, DriverMessages, LawMessages, ViewMessages, OutputMessages, DevMessages, CommandMessages, AdvanceMessages, PlatformMessages,
   ScenarioMessages,
@@ -159,7 +159,7 @@ export const OneOutputPerReader = adr({
   context: "People read the history and the reasons; an agent that writes code needs the exact expected state; a machine needs a program.",
   consequences: "One source, several outputs, each from the same compilation: the documents in Markdown, the page, graph.json and snapshot.json, the frozen programs and their infrastructure.",
   serves: [SingleSource],
-  appliedBy: [Build, TakeSnapshot, MachineOutputs, Page, Assembly],
+  appliedBy: [MachineOutputs, Page, Assembly],
 })
 
 /**
@@ -238,7 +238,7 @@ export const TrameBuildsTrame = adr({
   consequences: "A capability exists only once it is written in the graph, and serves from the next generation on. A candidate is accepted only if it builds everything as the generation in place did, reassembles itself to a fixed point, and keeps the laws.",
   rejected: { "Editing the engine by hand": "the graph would describe an engine that does not exist" },
   serves: [ExecutableSpecification],
-  appliedBy: [Advance, AcceptCandidate, CompileExample, BuildLikeBefore, KindLaws],
+  appliedBy: [Advance, AcceptCandidate, CompileExample, GraphLikeBefore, KindLaws],
 })
 
 /**
@@ -299,7 +299,7 @@ export const GraphLayer = adr({
   context: "The description changes every day, live, while the people who decide talk with the LLM that writes it.",
   consequences: "Every build checks the whole graph and says what is undecided, contested, violated or untested, and who must act.",
   serves: [ExecutableSpecification],
-  appliedBy: [Compiler, Build],
+  appliedBy: [Compiler, CompilationApi],
 })
 
 /**
@@ -325,7 +325,7 @@ export const GenerationLayer = adr({
   context: "A described engine needs an engine to build it; the one that builds it must not change while it does.",
   consequences: "The language (prelude and kinds) stays shared through links until a change a generation cannot follow gives it its own copy. A wanted difference on the example is declared in the graph before it is accepted.",
   serves: [ExecutableSpecification],
-  appliedBy: [Advance, AcceptCandidate, BuildLikeBefore, ExpectedDifferences],
+  appliedBy: [Advance, AcceptCandidate, GraphLikeBefore, ExpectedDifferences],
 })
 
 /**
