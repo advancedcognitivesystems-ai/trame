@@ -163,9 +163,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "139",
+        "version": "140",
         "joins": "language",
-        "at": "../../generations/g139"
+        "at": "../../generations/g140"
       },
       "diagnostics": []
     },
@@ -361,7 +361,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5d70d618"
+        "code": "66e69c83"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

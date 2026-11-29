@@ -11,7 +11,7 @@ import { RealizedOnce, VersionsThatHold } from "./product"
  * owner moves it when a version of the library needs a newer language.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "139", joins: "language", from: "path", at: "../generations/g139",
+  owner: "trame", packageName: "trame", version: "140", joins: "language", from: "path", at: "../generations/g140",
   serves: [RealizedOnce],
 })
 

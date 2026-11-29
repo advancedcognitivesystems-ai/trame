@@ -855,10 +855,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 139
+- Version: 140
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g139
+- Its path: ../../generations/g140
 - Serves: Practise yoga on one's own, guided
 
 ### The people of the repository

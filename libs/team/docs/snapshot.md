@@ -22,10 +22,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 139
+- Version: 140
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g139
+- Its path: ../../generations/g140
 - Serves: Who acts is declared once
 
 ## Team · People

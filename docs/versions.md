@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 29 November 2026, newest first. A project runs the release its configuration pins.*
 
-> **139 releases of 1 component; 95 releases on a language of their own**
+> **140 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 140](releases.md#G140) | 29 November 2026 | The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands' | [Generation 139](releases.md#G139) | shared |
 | [Generation 139](releases.md#G139) | 29 November 2026 | Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project | [Generation 138](releases.md#G138) | shared |
 | [Generation 138](releases.md#G138) | 29 November 2026 | TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2) | [Generation 137](releases.md#G137) | shared |
 | [Generation 137](releases.md#G137) | 28 November 2026 | The page is libs/documents' (documents 0.5.0): the engine wires the library's page, bundles the program it assembles for Browser from the library's component, makes a page with the engine running; payload, export and dev are libs/commands' (0.5.0), which Trame takes; the engine's own use the library's pieces and std's server and timers; the API says what a project's watch follows and the engine's name; a component whose exposure no environment of its project realizes is offered | [Generation 136](releases.md#G136) | shared |

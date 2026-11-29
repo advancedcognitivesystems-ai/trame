@@ -458,8 +458,8 @@
     "code": "3b80b5fa",
     "by": "claude",
     "signature": "attribution",
-    "engine": "b0f9e50e56ea4fe1",
-    "seal": "1fb9bf4439db5952fe1d86ab0187ab17115a6402cc7f27742ef788a2083aff27"
+    "engine": "38ce4883eb1505f5",
+    "seal": "f3ba2a559ab77e2dc44d3677c6b9e82deaaf3b8746537a0f7ae4cae1d1a85a2e"
   },
   {
     "node": "sdlc.PullRequestWorkflow",
@@ -493,6 +493,17 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "9b4752686eafcbd97e41cd7e85b7f7024d2aa02d78325208654be6522cd7e88b"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-11-29",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "355ff652",
+    "url": "evidence/shipments/RunnersWritten-2026-11-29-355ff652.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "d40d58feb7d12ffe0e98eb50d45185fa08dec1653e182dedd4ae69265ea5f857"
   },
   {
     "node": "sdlc.TheLibrary",
