@@ -923,10 +923,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 137
+- Version: 138
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g137
+- Its path: ../generations/g138
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1615,6 +1615,18 @@ Release · `R0_33_0`
 - Released on: 2026-11-28
 - What changes: The name a person types to run the engine, which the project at hand gives (TheProject's program): what a page's brand writes
 - Fingerprint: 0b4e2cab36274fac
+- Language: shared
+- Serves: Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.34.0
+
+Release · `R0_34_0`
+
+- Released by: trame
+- Version: 0.34.0
+- Released on: 2026-11-29
+- What changes: TypeScript, Trame's before: the language of every graph and of the programs assembled from it (its queries, its examples, the globals that reach outside, TypeScript's libraries of types), read through LanguageReading; and module typescript, the syntax elements of a program (Trame's assembly writes with them, a page its scripts)
+- Fingerprint: 827086b849897022
 - Language: shared
 - Serves: Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 

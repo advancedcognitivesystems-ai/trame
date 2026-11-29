@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-30",
+  "generated": "2026-11-29",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -543,7 +543,7 @@
       "kind": "adr",
       "title": "Trame's page, assembled",
       "source": "src/browser.ts:37",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -559,7 +559,7 @@
       "kind": "binding",
       "title": "The browser runs the page",
       "source": "src/browser.ts:19",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.",
@@ -612,7 +612,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g138 |   ✓ reservations runs g138 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g139 |   ✓ reservations runs g139 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -6566,7 +6566,7 @@
       "kind": "implementation",
       "title": "System files, for reading",
       "source": "src/platform.ts:75",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6581,7 +6581,7 @@
       "kind": "implementation",
       "title": "Trees on disk",
       "source": "src/platform.ts:204",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6601,7 +6601,7 @@
       "kind": "implementation",
       "title": "System files, for writing",
       "source": "src/platform.ts:176",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6948,7 +6948,7 @@
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
       "source": "src/platform.ts:390",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6995,7 +6995,7 @@
       "kind": "implementation",
       "title": "Node process",
       "source": "src/platform.ts:184",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7018,7 +7018,7 @@
       "kind": "implementation",
       "title": "Node programs",
       "source": "src/platform.ts:194",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7038,7 +7038,7 @@
       "kind": "implementation",
       "title": "Node terminal",
       "source": "src/platform.ts:213",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7091,7 +7091,7 @@
       "kind": "implementation",
       "title": "npm installs",
       "source": "src/platform.ts:134",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7112,7 +7112,7 @@
       "kind": "implementation",
       "title": "npm's reports",
       "source": "src/platform.ts:144",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7271,7 +7271,7 @@
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
       "source": "src/platform.ts:457",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -7287,7 +7287,7 @@
       "kind": "implementation",
       "title": "Runs kept on disk",
       "source": "src/platform.ts:365",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7329,7 +7329,7 @@
       "kind": "implementation",
       "title": "System clock",
       "source": "src/platform.ts:222",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7897,7 +7897,7 @@
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
       "source": "src/principles.ts:510",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -7930,7 +7930,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:431",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7948,7 +7948,7 @@
       "kind": "adr",
       "title": "A technology is chosen in one node",
       "source": "src/principles.ts:249",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -8947,6 +8947,22 @@
         "date": "2026-11-28",
         "what": "The page is libs/documents' (documents 0.5.0): the engine wires the library's page, bundles the program it assembles for Browser from the library's component, makes a page with the engine running; payload, export and dev are libs/commands' (0.5.0), which Trame takes; the engine's own use the library's pieces and std's server and timers; the API says what a project's watch follows and the engine's name; a component whose exposure no environment of its project realizes is offered",
         "fingerprint": "693b28fe1d81a5b9",
+        "language": "shared",
+        "archive": "f9f3c0209197cb7e"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.G138",
+      "kind": "release",
+      "title": "Generation 138",
+      "source": "src/releases.ts:2049",
+      "fields": {
+        "owner": "trame",
+        "version": "g138",
+        "date": "2026-11-29",
+        "what": "TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2)",
+        "fingerprint": "1cb6f74526bd7f10",
         "language": "shared",
         "archive": "f9f3c0209197cb7e"
       },
@@ -11420,32 +11436,28 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:83",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "1e5f7c63"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
       "source": "src/sdlc.ts:152",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "837625a9"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.CommandsOfStd",
@@ -11494,7 +11506,7 @@
       "kind": "artifact",
       "title": "The candidate engine",
       "source": "src/sdlc.ts:77",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -11503,9 +11515,7 @@
         "path": "out/local/trame-cli.ts",
         "code": "5f31d18a"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.EnginePackagesSafe",
@@ -11549,7 +11559,7 @@
       "kind": "artifact",
       "title": "The graph page",
       "source": "src/sdlc.ts:266",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -11559,9 +11569,7 @@
         "path": "trame-page.html",
         "code": "236948e0"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.GraphPageOpening",
@@ -11581,16 +11589,14 @@
       "kind": "check",
       "title": "The graph page opens",
       "source": "src/sdlc.ts:350",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "ce4276e2"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.GraphPageScenarioData",
@@ -12393,8 +12399,7 @@
       "diagnostics": [
         "warning: To ship: The engine is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
-        "warning: To ship: trame plan runs in the engine is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown"
+        "warning: To ship: trame plan runs in the engine is unknown"
       ]
     },
     {
@@ -12421,7 +12426,7 @@
         "code": "1b5a8d9f"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -12491,7 +12496,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:396",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -13244,14 +13249,7 @@
           "sdlc.PageProgram"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The candidate engine is unknown",
-        "warning: To ship: The graph page is unknown",
-        "warning: To ship: The page's program is unknown",
-        "warning: To ship: The candidate plays the laws is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown",
-        "warning: To ship: The graph page opens is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OpeningTheGraphPage",
@@ -13445,7 +13443,7 @@
       "kind": "artifact",
       "title": "The page's program",
       "source": "src/sdlc.ts:259",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/browser/page-app.ts"
@@ -13454,9 +13452,7 @@
         "path": "out/browser/page-app.ts",
         "code": "9b99656e"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PlanRunsInTheEngine",
@@ -13471,7 +13467,7 @@
         "code": "61b95d43"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -13525,7 +13521,7 @@
         "code": "b395be3d"
       },
       "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
     },
     {
@@ -13643,7 +13639,7 @@
         "code": "98c7b2f2"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -13752,8 +13748,7 @@
         ]
       },
       "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown"
+        "warning: To ship: The repository is read from GitHub is unknown"
       ]
     },
     {
@@ -13889,7 +13884,7 @@
         "code": "0c71fee2"
       },
       "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
     },
     {
@@ -26127,6 +26122,16 @@
     {
       "from": "releases.G137",
       "to": "releases.G136",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G138",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G138",
+      "to": "releases.G137",
       "kind": "assembledBy"
     },
     {

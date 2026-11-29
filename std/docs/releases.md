@@ -534,6 +534,22 @@ The name a person types to run the engine, which the project at hand gives (TheP
 - Released by: trame
 - Serves: [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_34_0"></a>
+
+### Version 0.34.0
+
+`R0_34_0` · `src/releases.ts:519`
+
+TypeScript, Trame's before: the language of every graph and of the programs assembled from it (its queries, its examples, the globals that reach outside, TypeScript's libraries of types), read through LanguageReading; and module typescript, the syntax elements of a program (Trame's assembly writes with them, a page its scripts)
+
+- Version: `0.34.0`
+- Released on: 29 November 2026
+- Fingerprint: `827086b849897022`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_4_0"></a>
 
 ### Version 0.4.0

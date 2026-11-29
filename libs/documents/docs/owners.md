@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 218 |
+| trame | 0 | 0 | 2 | 219 |
 
 <a id="trame"></a>
 
@@ -165,6 +165,7 @@
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
+| [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |

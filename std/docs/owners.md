@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 336 |
+| trame | 0 | 0 | 6 | 337 |
 
 <a id="trame"></a>
 
@@ -176,6 +176,7 @@
 | [Version 0.31.0](releases.md#R0_31_0) | Release |  |
 | [Version 0.32.0](releases.md#R0_32_0) | Release |  |
 | [Version 0.33.0](releases.md#R0_33_0) | Release |  |
+| [Version 0.34.0](releases.md#R0_34_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |

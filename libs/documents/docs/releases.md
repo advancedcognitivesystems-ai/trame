@@ -117,3 +117,19 @@ Page loads the languages it reads back in when a page is first asked, and gives 
 
 - Released by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_5_2"></a>
+
+### Version 0.5.2
+
+`R0_5_2` · `src/releases.ts:103`
+
+The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone
+
+- Version: `0.5.2`
+- Released on: 29 November 2026
+- Fingerprint: `d47ff3ee887516ca`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)

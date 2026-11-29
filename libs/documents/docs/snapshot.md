@@ -1060,9 +1060,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 137
+- Version: 138
 - How it joins the graph: language
-- Its path: ../../generations/g137
+- Its path: ../../generations/g138
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1573,6 +1573,18 @@ Release · `R0_5_1`
 - Released on: 2026-11-28
 - What changes: Page loads the languages it reads back in when a page is first asked, and gives the page as a promise: the reader may be the engine running a command, which runs none while a program is wired
 - Fingerprint: c6a3d29f4adf38f8
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.5.2
+
+Release · `R0_5_2`
+
+- Released by: trame
+- Version: 0.5.2
+- Released on: 2026-11-29
+- What changes: The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone
+- Fingerprint: d47ff3ee887516ca
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 

@@ -3863,10 +3863,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "137",
+        "version": "138",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g137"
+        "at": "../generations/g138"
       },
       "diagnostics": []
     },
@@ -4848,6 +4848,21 @@
         "date": "2026-11-28",
         "what": "The name a person types to run the engine, which the project at hand gives (TheProject's program): what a page's brand writes",
         "fingerprint": "0b4e2cab36274fac",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_34_0",
+      "kind": "release",
+      "title": "Version 0.34.0",
+      "source": "src/releases.ts:519",
+      "fields": {
+        "owner": "trame",
+        "version": "0.34.0",
+        "date": "2026-11-29",
+        "what": "TypeScript, Trame's before: the language of every graph and of the programs assembled from it (its queries, its examples, the globals that reach outside, TypeScript's libraries of types), read through LanguageReading; and module typescript, the syntax elements of a program (Trame's assembly writes with them, a page its scripts)",
+        "fingerprint": "827086b849897022",
         "language": "shared"
       },
       "diagnostics": []
@@ -7780,7 +7795,7 @@
       },
       "result": {
         "path": "src",
-        "code": "af670277"
+        "code": "4423310f"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -12652,6 +12667,41 @@
     },
     {
       "from": "releases.R0_33_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_34_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

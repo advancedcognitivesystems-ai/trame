@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 November 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Commands · Commands
 
@@ -175,10 +175,10 @@ Package · `Documents`
 
 - Owner: trame
 - Name: documents
-- Version: 0.5.1
+- Version: 0.5.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../documents/releases/0.5.1
+- Its path: ../documents/releases/0.5.2
 - Serves: Commands every project runs, written once
 
 ### Trame
@@ -187,9 +187,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 137
+- Version: 138
 - How it joins the graph: language
-- Its path: ../../generations/g137
+- Its path: ../../generations/g138
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -210,9 +210,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.33.0
+- Version: 0.34.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.33.0
+- Its path: ../../std/releases/0.34.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product

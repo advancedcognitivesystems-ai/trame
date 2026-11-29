@@ -3372,9 +3372,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "137",
+        "version": "138",
         "joins": "language",
-        "at": "../../generations/g137"
+        "at": "../../generations/g138"
       }
     },
     {
@@ -4800,6 +4800,19 @@
         "date": "2026-11-28",
         "what": "Page loads the languages it reads back in when a page is first asked, and gives the page as a promise: the reader may be the engine running a command, which runs none while a program is wired",
         "fingerprint": "c6a3d29f4adf38f8",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_5_2",
+      "kind": "release",
+      "title": "Version 0.5.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.5.2",
+        "date": "2026-11-29",
+        "what": "The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone",
+        "fingerprint": "d47ff3ee887516ca",
         "language": "shared"
       }
     },
@@ -8238,6 +8251,16 @@
     },
     {
       "from": "releases.R0_5_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_2",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_5_2",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },
