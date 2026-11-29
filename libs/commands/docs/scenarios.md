@@ -98,7 +98,7 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applied by: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [In the language of libs/documents' scenarios](#DocumentsLanguage), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Waiting as a person would](#WaitingOnTheMachine), [The small project, served](#ServedFromTheSmallProject)
+- Applied by: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [In the language libs/documents decided](#DocumentsLanguage), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Waiting as a person would](#WaitingOnTheMachine), [The small project, served](#ServedFromTheSmallProject)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)
 
 ## Function
@@ -229,22 +229,22 @@ Context: A command writes its documents with the renderers of libs/documents, in
 
 <a id="DocumentsLanguage"></a>
 
-### In the language of libs/documents' scenarios
+### In the language libs/documents decided
 
 `DocumentsLanguage` · `src/scenarios.ts:240` · status: **held**
 
-In the library's scenarios, the documents are written in the language libs/documents decided for its own.
+In the library's scenarios, the documents are written in the language libs/documents decides, as in every project.
 
 In [Served](#Served), [Test](#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios) | a function |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | a function |
 
-Context: The documents speak the language of the engine that compiles the graph: in a library's scenarios, a language decided for them.
+Context: The documents speak the views' language, which libs/documents decides (since its 0.6.0): the scenarios write in it as every project does.
 
 - Decided by: trame
-- Chooses: [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios)
+- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage)
 - In: [Test](#Test), [Served](#Served)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
@@ -408,7 +408,7 @@ Where the page's commands are played (export, dev): the small project's page mad
 
 - Owner: trame
 - Scenarios: [trame dev serves the page](#DevServesThePage), [A page exported](#PageExported)
-- Technical choices: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [In the language of libs/documents' scenarios](#DocumentsLanguage), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Played on a small project](#PlayedOnASmallProject), [The small project, served](#ServedFromTheSmallProject), [Waiting as a person would](#WaitingOnTheMachine)
+- Technical choices: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [In the language libs/documents decided](#DocumentsLanguage), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Played on a small project](#PlayedOnASmallProject), [The small project, served](#ServedFromTheSmallProject), [Waiting as a person would](#WaitingOnTheMachine)
 
 <a id="Test"></a>
 
@@ -421,7 +421,7 @@ Where the library's scenarios run: the small project compiled by the engine, the
 - Owner: trame
 - The build evaluates here: true
 - Scenarios: [A build writes the documents and the graph](#BuildWritesTheDocuments), [A payload of the graph](#PayloadOfTheSmallProject), [After a build, nothing changes](#PlanAfterTheSameBuild), [A plan says what a build would change](#PlanSaysWhatChanges), [Without a build, a plan says so](#PlanWithoutABuild), [A snapshot writes the graph in force](#SnapshotTaken), [A view answers its document](#ViewAnswersItsDocument)
-- Technical choices: [Compiled by the engine that plays them](#CompiledByTheEngine), [Files in Markdown, the terminal in text](#DocumentsAsFiles), [In the language of libs/documents' scenarios](#DocumentsLanguage), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Played on a small project](#PlayedOnASmallProject), [Waiting as a person would](#WaitingOnTheMachine)
+- Technical choices: [Compiled by the engine that plays them](#CompiledByTheEngine), [Files in Markdown, the terminal in text](#DocumentsAsFiles), [In the language libs/documents decided](#DocumentsLanguage), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Played on a small project](#PlayedOnASmallProject), [Waiting as a person would](#WaitingOnTheMachine)
 
 ## Scenarios
 
@@ -443,7 +443,7 @@ The small project, built in memory: each document a view writes as a file holds 
 
 <details><summary>The code it runs: 18 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Build](commands.md#Build)
+[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Build](commands.md#Build)
 
 </details>
 
@@ -473,7 +473,7 @@ trame dev on the small project: the page served, titled by the project; the grap
 
 <details><summary>The code it runs: 21 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [What the last change changed](commands.md#PayloadDifferences), [A server in memory](../.trame/std/docs/running.md#ServerInMemory), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Lines kept](../.trame/std/docs/running.md#LinesInMemory), [Dev](commands.md#Dev)
+[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [What the last change changed](commands.md#PayloadDifferences), [A server in memory](../.trame/std/docs/running.md#ServerInMemory), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Lines kept](../.trame/std/docs/running.md#LinesInMemory), [Dev](commands.md#Dev)
 
 </details>
 
@@ -500,7 +500,7 @@ The small project exported: the page written where the layout says, titled by th
 
 <details><summary>The code it runs: 10 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Export](commands.md#Export)
+[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Export](commands.md#Export)
 
 </details>
 
@@ -529,7 +529,7 @@ The small project's payload at its day: each document rendered three times; with
 
 <details><summary>The code it runs: 21 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [A date's documents as today's](commands.md#SameAsToday), [Payload](commands.md#Payload), [What the last change changed](commands.md#PayloadDifferences)
+[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [A date's documents as today's](commands.md#SameAsToday), [Payload](commands.md#Payload), [What the last change changed](commands.md#PayloadDifferences)
 
 </details>
 
@@ -638,7 +638,7 @@ The small project's snapshot, taken in memory: snapshot.json what the engine giv
 
 <details><summary>The code it runs: 15 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [Written in the language of the scenarios](../.trame/documents/docs/scenarios.md#WrittenForTheScenarios), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Snapshot](commands.md#Snapshot)
+[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Snapshot](commands.md#Snapshot)
 
 </details>
 

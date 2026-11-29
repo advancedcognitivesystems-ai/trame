@@ -32,27 +32,35 @@ export interface Deps {
   texts: ProvidedBy<typeof Texts>
 }
 
-const body = (deps: Deps) => ({
-  /** The module's text: its title, the imports of the kind and of the goal served, then each reference. */
-  module(title: string, kind: { from: string; facade: string }, refs: readonly Reference[], served?: { goal: string; from: string }): string {
+const body = (deps: Deps) => {
+  /** Each reference declared: its documentation, then the package node, owned, by the kind's facade. */
+  function declarations(facade: string, refs: readonly Reference[], served?: { goal: string; from: string }): string[] {
     const { property, text, texts } = deps
-    const declaration = (r: Reference) => [
+    return refs.flatMap((r) => [
       deps.doc(r.doc),
-      deps.exported(deps.constant(r.node, deps.call(kind.facade, [deps.object([
+      deps.exported(deps.constant(r.node, deps.call(facade, [deps.object([
         property(AmendmentField.owner, text(r.owner)), property(PackageField.name, text(r.name)), property(PackageField.version, text(r.version)),
         property(PackageField.joins, text(r.joins)),
         ...(r.at === undefined ? [] : [property(PackageField.at, text(r.at))]),
         ...(served === undefined ? [] : [property(EdgeName.serves, deps.list([served.goal]))]),
       ])]))),
       texts.empty,
-    ]
-    return [
-      deps.title(title), texts.empty,
-      deps.imports([kind.facade], kind.from), ...(served === undefined ? [] : [deps.imports([served.goal], served.from)]), texts.empty,
-      ...refs.flatMap(declaration),
-    ].join(deps.syntax.endOfLine)
-  },
-})
+    ])
+  }
+
+  return {
+    declarations,
+    /** The module's text: its title, the imports of the kind and of the goal served, then each reference. */
+    module(title: string, kind: { from: string; facade: string }, refs: readonly Reference[], served?: { goal: string; from: string }): string {
+      const { texts } = deps
+      return [
+        deps.title(title), texts.empty,
+        deps.imports([kind.facade], kind.from), ...(served === undefined ? [] : [deps.imports([served.goal], served.from)]), texts.empty,
+        ...declarations(kind.facade, refs, served),
+      ].join(deps.syntax.endOfLine)
+    },
+  }
+}
 
 export type Api = ReturnType<typeof body>
 export default body

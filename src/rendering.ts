@@ -146,12 +146,13 @@ export const MeaningThenLook = adr({
 /**
  * The formats of a command's documents
  * What a command answers in documents (a view) is written at the terminal as text unless the line names another
- * format: Markdown, with where each card is, or JSON, the intermediate format. The engine's own view writes with them.
+ * format: Markdown, with where each card is, or JSON, the intermediate format. In the scenarios; on a machine, they come
+ * with libs/commands' composition (since commands 0.6.0).
  */
 export const AnswersAsChosen = binding({
   owner: "trame",
   chooses: [AnswersAtATerminal, AnswersInMarkdown, AnswersInJson],
-  environments: [Local, Test],
+  environments: [Test],
   follows: [Plugin],
   serves: [ReplaceableTechnology],
   context: "--format is an option of every command (std's): the project chooses the formats it offers, its default first.",

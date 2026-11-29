@@ -394,6 +394,38 @@
       "diagnostics": []
     },
     {
+      "id": "compositions.CommandsOnAMachine",
+      "kind": "binding",
+      "title": "The commands on a machine",
+      "source": "src/compositions.ts:24",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.",
+        "consequences": "The commands run in the engine's process, which imports their program once; the dispatch asks for no environment when a project takes them in one. trame dev prints as it goes on the standard output and reads the machine's clock.",
+        "rejected": {
+          "The engine's own commands, kept": "they would stay out of reach of every project's choice, and the engine the only one to reach its modules"
+        }
+      },
+      "diagnostics": [
+        "warning: A composition offered that no choice takes: it holds nowhere"
+      ]
+    },
+    {
+      "id": "compositions.TakenWhole",
+      "kind": "adr",
+      "title": "Taken whole",
+      "source": "src/compositions.ts:44",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project chooses the same commands and the same realizations for them: written in each, the list would be copied, and fall out of step with each release.",
+        "consequences": "A project takes the composition by a choice of its own and adopts this decision; trame init writes both. A command added to the library reaches every project with a release.",
+        "rejected": {
+          "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
@@ -416,10 +448,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.5.2",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "../documents/releases/0.5.2"
+        "at": "../documents/releases/0.6.0"
       },
       "diagnostics": []
     },
@@ -691,12 +723,12 @@
     {
       "id": "scenarios.DocumentsLanguage",
       "kind": "binding",
-      "title": "In the language of libs/documents' scenarios",
+      "title": "In the language libs/documents decided",
       "source": "src/scenarios.ts:240",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "The documents speak the language of the engine that compiles the graph: in a library's scenarios, a language decided for them."
+        "context": "The documents speak the views' language, which libs/documents decides (since its 0.6.0): the scenarios write in it as every project does."
       },
       "diagnostics": []
     },
@@ -1218,6 +1250,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "compositions.TakenWhole",
+            "via": "compositions.CommandsOnAMachine",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
             "node": "scenarios.PlayedOnARealGraph",
             "via": "scenarios.CompiledByTheEngine",
             "obligation": "sdlc.DecisionsApplied"
@@ -1248,6 +1285,8 @@
           "commands.View",
           "commands.ViewRefused",
           "commands.WordsLanguage",
+          "compositions.CommandsOnAMachine",
+          "compositions.TakenWhole",
           "packages.ContinuousIntegration",
           "packages.Documents",
           "packages.Language",
@@ -1399,7 +1438,7 @@
       },
       "result": {
         "path": "src",
-        "code": "47bb9f66"
+        "code": "a056cdbb"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1878,6 +1917,176 @@
       "kind": "deps"
     },
     {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.MarkdownSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.MermaidDiagrams",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.PlainTextSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.TextFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.HtmlSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.SvgFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.AnswersAtATerminal",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/rendering.AnswersInMarkdown",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/tooling.AnswersInJson",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/page.SheetsBesideTheLibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/page.GzipInBase64",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Plan",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Build",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Snapshot",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.View",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Payload",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Export",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/tooling.CommandsInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/engine.ProjectInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/tooling.MachineFiles",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/running.MachineClock",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/running.MachineTimers",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/running.NodeHttpServing",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/running.StandardOutput",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/engine.ReadByTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/compositions.DocumentsInTheirSyntaxes",
+      "kind": "takes"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/compositions.AnswersInEveryFormat",
+      "kind": "takes"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "documents/compositions.ThePageOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "std/patterns.Command",
+      "kind": "follows"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.TakenWhole",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.TakenWhole",
+      "to": "compositions.CommandsOnAMachine",
+      "kind": "appliedBy"
+    },
+    {
       "from": "packages.ContinuousIntegration",
       "to": "product.WrittenOnce",
       "kind": "serves"
@@ -2159,7 +2368,7 @@
     },
     {
       "from": "scenarios.DocumentsLanguage",
-      "to": "documents/scenarios.WrittenForTheScenarios",
+      "to": "documents/language.InTheDecidedLanguage",
       "kind": "chooses"
     },
     {

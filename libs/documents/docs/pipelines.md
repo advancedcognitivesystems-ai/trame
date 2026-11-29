@@ -22,7 +22,7 @@ flowchart TB
   n5["The documents, rendered<br/><small>Scenario</small>"]:::held
   n6["The documents in the page<br/><small>Scenario</small>"]:::held
   n7["The page is assembled<br/><small>Architecture decision</small>"]:::held
-  n8["The documents speak the engine's language<br/><small>Architecture decision</small>"]:::held
+  n8["The documents speak the views' language<br/><small>Architecture decision</small>"]:::held
   n9["A style sheet writes no value<br/><small>Architecture decision</small>"]:::held
   n10["One renderer, its syntax a choice<br/><small>Architecture decision</small>"]:::held
   n11["The scenarios render as a project does<br/><small>Architecture decision</small>"]:::held
@@ -49,7 +49,7 @@ flowchart TB
 | 8 | prove | [The documents, rendered](scenarios.md#DocumentsRendered) | — | [Its code verified](sdlc.md#CodeVerified) via [Common rendering](rendering.md#Common) | **held** |  |
 | 9 | prove | [The documents in the page](scenarios.md#DocumentsInThePage) | — | [Its code verified](sdlc.md#CodeVerified) via [HTML writer](rendering.md#HtmlSyntax) | **held** |  |
 | 10 | prove | [The page is assembled](browser.md#ThePageIsAssembled) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Explorer of a graph](browser.md#ExplorerFigures) | **held** |  |
-| 11 | prove | [The documents speak the engine's language](scenarios.md#TheEnginesLanguage) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Dates](language.md#Dates) | **held** |  |
+| 11 | prove | [The documents speak the views' language](language.md#TheViewsLanguage) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Dates](language.md#Dates) | **held** |  |
 | 12 | prove | [A style sheet writes no value](page.md#StyleThroughVariables) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rules of a narrow screen](page.md#NarrowScreenRule) | **held** |  |
 | 13 | prove | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rendering of the files](rendering.md#FileRendering) | **held** |  |
 | 14 | prove | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Figures in Mermaid](scenarios.md#FiguresInMermaid) | **held** |  |

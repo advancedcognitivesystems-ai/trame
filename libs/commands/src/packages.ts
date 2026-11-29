@@ -44,6 +44,6 @@ export const People = pkg({
  * documents a command renders; at the version the library uses, by its path in Trame's repository.
  */
 export const Documents = pkg({
-  owner: "trame", packageName: "documents", version: "0.5.2", joins: "library", from: "path", at: "../documents/releases/0.5.2",
+  owner: "trame", packageName: "documents", version: "0.6.1", joins: "library", from: "path", at: "../documents/releases/0.6.1",
   serves: [WrittenOnce],
 })

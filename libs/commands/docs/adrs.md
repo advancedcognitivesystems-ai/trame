@@ -2,12 +2,35 @@
 
 *The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **2 architecture decisions, 2 held by the nodes that apply them**
+> **3 architecture decisions, 2 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
+| [Taken whole](compositions.md#TakenWhole) | unknown | [The commands on a machine](compositions.md#CommandsOnAMachine) |
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine), [Played on a small project](scenarios.md#PlayedOnASmallProject) |
-| [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language of libs/documents' scenarios](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
+| [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
+
+## Commands · Compositions
+
+<a id="TakenWhole"></a>
+
+### Taken whole
+
+`TakenWhole` · `src/compositions.ts:44`
+
+The commands every project runs, and what they need on a machine, are chosen once, here, with their reasons: a project takes the composition whole in the environment where its commands run, and adopts this decision for the choice that takes it.
+
+Context: Every project chooses the same commands and the same realizations for them: written in each, the list would be copied, and fall out of step with each release.
+
+Consequences: A project takes the composition by a choice of its own and adopts this decision; trame init writes both. A command added to the library reaches every project with a release.
+
+| Rejected | Why |
+|---|---|
+| The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
+
+- Decided by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applied by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 
 ## Commands · Scenarios
 
@@ -50,5 +73,5 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language of libs/documents' scenarios](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject)
+- Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)

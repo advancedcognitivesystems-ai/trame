@@ -10,19 +10,18 @@
 
 ### Language
 
-`Language` · `src/messages.ts:36`
+`Language` · `src/messages.ts:18`
 
-The language Trame speaks to people: British English. Its messages are written in it, its dates follow it ("17 October 2026"), and so does its punctuation: a middle dot (U+00B7) between parts, a comma between items, a leftwards arrow (U+2190) from a name to what gives it, an aside in parentheses, a semicolon between clauses, a colon after a label, an equals sign between a name and its value, an em dash (U+2014) for nothing. The tag is a BCP 47 language tag, as the platform's date formatting reads it. Another language is another value here, and its catalogs.
+The language Trame speaks to people: British English. Its catalogs are written in it, and count by its rules. The documents are written in the language libs/documents decides (since documents 0.6.0), with its dates and its marks: the same tag. The tag is a BCP 47 language tag, as the platform's formatting reads it. Another language is another value here, and its catalogs.
 
 | Case | Value |
 |---|---|
 | tag | en-GB |
-| punctuation | { parts:  · , items: , , givenBy:  ← , opensAside:  (, closesAside: ), clauses: ; , introduces: : , equals:  = , absent: — } |
 
 - Decided by: trame
 - Rejected: French, the language of the first generations; the workspace and its documents moved to English; Several languages at once, nothing asks for it yet: each catalog is written in one language, and a second one would be a second set of catalogs
-- Used by: [The documents in Trame's language](documents.md#OurDocumentLanguage), [trame dev server](engine.md#DevServer), [Payload](engine.md#PayloadBuilder), [Messages of an advance](#AdvanceMessages), [Messages of the commands](#CommandMessages), [Messages of the compiler](#CompilerMessages), [Messages of trame dev](#DevMessages), [Messages of the scenarios](#ScenarioMessages), [Messages of the views](#ViewMessages), [The documents write in the decided language](scenarios.md#DocumentWords), [Open the graph page](sdlc.md#OpenTheGraphPage)
 - Applies: [The punctuation is the language's](documents.md#PunctuationOfTheLanguage)
+- Used by: [trame dev server](engine.md#DevServer), [Payload](engine.md#PayloadBuilder), [Messages of an advance](#AdvanceMessages), [Messages of the commands](#CommandMessages), [Messages of the compiler](#CompilerMessages), [Messages of trame dev](#DevMessages), [Messages of the scenarios](#ScenarioMessages), [Messages of the views](#ViewMessages), [Open the graph page](sdlc.md#OpenTheGraphPage)
 - Language of: [Messages of an advance](#AdvanceMessages), [Messages of the commands](#CommandMessages), [Messages of the compiler](#CompilerMessages), [Messages of trame dev](#DevMessages), [Messages of the drivers](#DriverMessages), [Words of Trame's views](#EngineViewWords), [Words of the kinds](#KindWords), [Messages of the laws](#LawMessages), [Messages of the outputs](#OutputMessages), [Messages of the platform](#PlatformMessages), [Messages of the scenarios](#ScenarioMessages), [Messages of the views](#ViewMessages), [Words of the views](#ViewWords), [What the programs of Trame's SDLC say](sdlc.md#SdlcWords), [Roles of a literal](syntax.md#LiteralRoles)
 
 ## Architecture decision
@@ -31,7 +30,7 @@ The language Trame speaks to people: British English. Its messages are written i
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:961` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:953` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -46,7 +45,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 - Decided by: trame
 - Serves: [A single source of truth](product.md#SingleSource)
-- Applied by: [Messages of the compiler](#CompilerMessages), [Messages of the views](#ViewMessages), [Messages of trame dev](#DevMessages), [Messages of the commands](#CommandMessages), [Messages of the scenarios](#ScenarioMessages), [Messages of an advance](#AdvanceMessages), [Lists](../libs/documents/releases/0.5.2/docs/language.md#Lists)
+- Applied by: [Messages of the compiler](#CompilerMessages), [Messages of the views](#ViewMessages), [Messages of trame dev](#DevMessages), [Messages of the commands](#CommandMessages), [Messages of the scenarios](#ScenarioMessages), [Messages of an advance](#AdvanceMessages), [Lists](../libs/documents/releases/0.6.1/docs/language.md#Lists)
 
 ## Message catalogs
 
@@ -54,7 +53,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:872`
+`AdvanceMessages` · `src/messages.ts:864`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -153,7 +152,7 @@ What trame advance says as it goes, and what a generation says of itself.
 
 ### Messages of the commands
 
-`CommandMessages` · `src/messages.ts:387`
+`CommandMessages` · `src/messages.ts:366`
 
 What the commands print: summaries, usage, refusals.
 
@@ -232,6 +231,17 @@ What the commands print: summaries, usage, refusals.
     /** A component of commands not assembled for the environment named with --env (since g119). */
     commandNotAssembledFor: (name: string, component: string, asked: string, environments: string[]) =>
       `${name} runs in ${component}, which is assembled for ${environments.join(", ")}, not for ${asked}`,
+    /** The page's program, which no environment of the project assembles (since g139): what each refused, or which they are. */
+    pageUnassembled: (component: string, environments: readonly string[]) =>
+      `The page's program (${component}) is assembled in none of the project's environments (${environments.join(", ")}): take libs/documents' composition of the page in its environment of a browser (trame init writes it)`,
+    /** trame init, what a project takes (since g139): the module's title, its nodes' descriptions, the decision's reasons. */
+    initTakenTitle: (title: string) => `${title} · What it takes`,
+    initTakenEnvironment: () => "Where the project runs what it takes from the libraries, written by trame init.",
+    initTakenChoice: (compositions: readonly string[]) => `Takes, whole, what the libraries offer: ${compositions.join(", ")}.`,
+    initTakenDecision: () => "Taken from the libraries",
+    initTakenDecisionDoc: () => "The commands every project runs and its page, as the libraries compose them, taken whole.",
+    initTakenContext: () => "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+    initTakenConsequences: () => "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
     /** A component of commands assembled for no environment. */
     commandWithoutEnvironment: (name: string, component: string) => `${name} runs in ${component}, which names no environment to be assembled for`,
     /** trame help: the commands of the engine, then those of the project, then the views. */
@@ -410,14 +420,14 @@ What the commands print: summaries, usage, refusals.
 - Owner: trame
 - Parameters: `language` ← [Language](#Language)
 - Written in: [Language](#Language)
-- Used by: [A build planned](command-scenarios.md#BuildPlanned), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of the project](command-scenarios.md#ProjectCommandRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [The add-ons of a command the engine keeps](commands.md#AddOns), [Advance](commands.md#Advance), [Amend](commands.md#Amend), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Assembler](commands.md#Assembler), [Audit the packages](commands.md#Audit), [Build](commands.md#Build), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Ask the machine](commands.md#Doctor), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Help](commands.md#Help), [Start a project](commands.md#Init), [Plan a build](commands.md#Plan), [Preparation](commands.md#Preparation), [The project's commands](commands.md#ProjectCommands), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Take the snapshot](commands.md#TakeSnapshot), [Test the laws](commands.md#TestKinds), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Asking](doctor.md#Asking), [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer), [A shipment's pipeline](engine.md#ShipmentPipeline), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore)
+- Used by: [A build planned](command-scenarios.md#BuildPlanned), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of the project](command-scenarios.md#ProjectCommandRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [The add-ons of a command the engine keeps](commands.md#AddOns), [Advance](commands.md#Advance), [Amend](commands.md#Amend), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Assembler](commands.md#Assembler), [Audit the packages](commands.md#Audit), [Build](commands.md#Build), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Ask the machine](commands.md#Doctor), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Help](commands.md#Help), [Start a project](commands.md#Init), [Plan a build](commands.md#Plan), [Preparation](commands.md#Preparation), [The project's commands](commands.md#ProjectCommands), [The project's page](commands.md#ProjectPage), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Take the snapshot](commands.md#TakeSnapshot), [What a project takes, written](commands.md#Taking), [Test the laws](commands.md#TestKinds), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Asking](doctor.md#Asking), [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer), [A shipment's pipeline](engine.md#ShipmentPipeline), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
 
 <a id="CompilerMessages"></a>
 
 ### Messages of the compiler
 
-`CompilerMessages` · `src/messages.ts:56`
+`CompilerMessages` · `src/messages.ts:35`
 
 What the compiler, the wiring and the assembly say: diagnostics on the graph, refusals, errors.
 
@@ -555,7 +565,7 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
 </details>
 
 - Owner: trame
-- Parameters: `language` ← [Language](#Language) · `lists` ← [Lists](../libs/documents/releases/0.5.2/docs/language.md#Lists)
+- Parameters: `language` ← [Language](#Language) · `lists` ← [Lists](../libs/documents/releases/0.6.1/docs/language.md#Lists)
 - Written in: [Language](#Language)
 - Used by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [Graph](engine.md#GraphApi), [Judged harder](engine.md#JudgedHarder), [Static reading](engine.md#StaticAnalysis), [Wiring](engine.md#Wiring)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
@@ -564,7 +574,7 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
 
 ### Messages of trame dev
 
-`DevMessages` · `src/messages.ts:363`
+`DevMessages` · `src/messages.ts:342`
 
 What the dev server prints while it watches the project.
 
@@ -590,7 +600,7 @@ What the dev server prints while it watches the project.
 </details>
 
 - Owner: trame
-- Parameters: `language` ← [Language](#Language) · `lists` ← [Lists](../libs/documents/releases/0.5.2/docs/language.md#Lists)
+- Parameters: `language` ← [Language](#Language) · `lists` ← [Lists](../libs/documents/releases/0.6.1/docs/language.md#Lists)
 - Written in: [Language](#Language)
 - Used by: [trame dev server](engine.md#DevServer)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
@@ -599,7 +609,7 @@ What the dev server prints while it watches the project.
 
 ### Messages of the drivers
 
-`DriverMessages` · `src/messages.ts:192`
+`DriverMessages` · `src/messages.ts:171`
 
 What the drivers say about a body: hidden dependencies, access to the platform, a missing file; and the comments of the programs they write.
 
@@ -658,7 +668,7 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:662`
+`EngineViewWords` · `src/messages.ts:652`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -671,7 +681,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:642`
+`KindWords` · `src/messages.ts:632`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -684,7 +694,7 @@ The messages are written in `../kinds/words.ts`.
 
 ### Messages of the laws
 
-`LawMessages` · `src/messages.ts:240`
+`LawMessages` · `src/messages.ts:219`
 
 What the laws of kinds and views report when one does not hold.
 
@@ -740,7 +750,7 @@ What the laws of kinds and views report when one does not hold.
 
 ### Messages of the outputs
 
-`OutputMessages` · `src/messages.ts:336`
+`OutputMessages` · `src/messages.ts:315`
 
 What the machine outputs, the lock, the payload, the date bundle, the differences and the page say.
 
@@ -778,7 +788,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:672`
+`PlatformMessages` · `src/messages.ts:662`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -817,7 +827,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:700`
+`ScenarioMessages` · `src/messages.ts:690`
 
 The names of the checks that the engine's scenarios make.
 
@@ -954,7 +964,9 @@ The names of the checks that the engine's scenarios make.
     startedManifest: () => "Then a fresh engine writes the manifest",
     addOnsInOrder: () => "The sample extension point gives what both add-ons give, the second first, as the choice orders them",
     startedAgainWritesNothing: () => "Run again, trame init finds everything it writes and writes nothing",
-    repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them",
+    repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them, what it takes from the libraries and the libraries it lacks",
+    startedTakes: () => "It takes the commands every project runs and its page, each in an environment of its own, with the decision that adopts the libraries'",
+    pageWithoutABrowser: () => "In the example, which takes no page, the page's program is assembled nowhere: the engine says so, naming it",
     repairedTwiceWritesNothing: () => "Run a second time there, it writes nothing",
     languageNamed: (specifier: string) => `The language is named too: ${specifier} leads to the generation the application pins`,
     datesCompiledApart: () => "The dates are compiled in a fresh process of the engine",
@@ -993,14 +1005,14 @@ The names of the checks that the engine's scenarios make.
 - Owner: trame
 - Parameters: `language` ← [Language](#Language)
 - Written in: [Language](#Language)
-- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [A build planned](command-scenarios.md#BuildPlanned), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [The page exported](command-scenarios.md#PageExported), [The page of the graph](command-scenarios.md#PageOfTheGraph), [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [A view in the terminal](command-scenarios.md#ViewsInTheTerminal), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
+- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [A build planned](command-scenarios.md#BuildPlanned), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [The page exported](command-scenarios.md#PageExported), [The page of the graph](command-scenarios.md#PageOfTheGraph), [A page without a browser](command-scenarios.md#PageWithoutABrowser), [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [A view in the terminal](command-scenarios.md#ViewsInTheTerminal), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
 
 <a id="ViewMessages"></a>
 
 ### Messages of the views
 
-`ViewMessages` · `src/messages.ts:285`
+`ViewMessages` · `src/messages.ts:264`
 
 What the loading of views and the compilation API say.
 
@@ -1062,7 +1074,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:652`
+`ViewWords` · `src/messages.ts:642`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

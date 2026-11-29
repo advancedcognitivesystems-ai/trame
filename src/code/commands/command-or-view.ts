@@ -4,6 +4,7 @@
 // when the project has none, this answers no status and the engine's runs. A program whose exposure is std's
 // CommandsInTheEngine runs in the engine's process, with the engine's modules; another is started as its own program.
 
+import type { Api as ProjectPageApi } from "../page/project-page"
 import type { ProvidedBy } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
 import type { AmendmentPlace, FileWriting, Paths, Process, Terminal } from "../../architecture"
@@ -41,6 +42,8 @@ export interface Deps {
   /** What amends the project a command runs for, which the engine's API gives it (since g136). */
   amending: AmendingApi
   place: AmendmentPlace
+  /** The page's program as the project assembles it, which the engine's API gives (since g139). */
+  page: ProjectPageApi
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -85,7 +88,8 @@ const body = (deps: Deps): Handler => async (req) => {
   }
   const env = named ?? only
   // A library's command: assembled with the commands of its component the project chose there, and only those.
-  const { files, assembly } = await deps.assembler.assembled(o, ctx, component.ref, env.ref, chosen?.get(env.id))
+  // Refused only by an error of what it reaches (since g139): a build says the others.
+  const { files, assembly } = await deps.assembler.assembled(o, ctx, component.ref, env.ref, chosen?.get(env.id), true)
   for (const f of files) {
     deps.writing.mkdirSync(deps.paths.dirname(f.path), { recursive: true })
     deps.writing.writeFileSync(f.path, f.content)
@@ -106,7 +110,7 @@ const body = (deps: Deps): Handler => async (req) => {
   // dispatch prepared it (since g124).
   if (deps.projectCommands.inTheEngine(ctx.c, assembly)) {
     const program = (files.find((f) => !f.launches) ?? first).path
-    return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({ o, ctx, amend: (asked) => deps.amending.amend(o, asked, deps.place) })), body: undefined }
+    return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({ o, ctx, amend: (asked) => deps.amending.amend(o, asked, deps.place), page: () => deps.page.script(o, ctx, deps.writing) })), body: undefined }
   }
   // As its own program: its launcher, which leads the names of packages first (since g99).
   const program = (files.find((f) => f.launches) ?? first).path

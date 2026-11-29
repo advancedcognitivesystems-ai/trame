@@ -7,7 +7,7 @@
     },
     "documents": {
       "at": ".trame/documents",
-      "version": "0.5.2"
+      "version": "0.6.1"
     },
     "team": {
       "at": ".trame/team",

@@ -155,6 +155,30 @@ Message catalog · `CommandWords`
 - Written in: The language the commands speak
 - Depends on: The language the commands speak
 
+## Commands · Compositions
+
+### Taken whole
+
+Architecture decision · `TakenWhole`
+
+- Decided by: trame
+- Context: Every project chooses the same commands and the same realizations for them: written in each, the list would be copied, and fall out of step with each release.
+- Consequences: A project takes the composition by a choice of its own and adopts this decision; trame init writes both. A command added to the library reaches every project with a release.
+- Rejected: The choices written by each project, the same list everywhere, copied, to keep in step with the library by hand
+- Serves: Commands every project runs, written once
+- Applied by: The commands on a machine
+
+### The commands on a machine
+
+Technical choice · `CommandsOnAMachine`
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Consequences: The commands run in the engine's process, which imports their program once; the dispatch asks for no environment when a project takes them in one. trame dev prints as it goes on the standard output and reads the machine's clock.
+- Rejected: The engine's own commands, kept, they would stay out of reach of every project's choice, and the engine the only one to reach its modules
+- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev
+- Serves: Commands every project runs, written once
+
 ## Commands · Packages
 
 ### The library of continuous integration
@@ -175,10 +199,10 @@ Package · `Documents`
 
 - Owner: trame
 - Name: documents
-- Version: 0.5.2
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../documents/releases/0.5.2
+- Its path: ../documents/releases/0.6.0
 - Serves: Commands every project runs, written once
 
 ### Trame
@@ -352,7 +376,7 @@ Architecture decision · `WrittenAsAProjectDoes` · **held**
 - Consequences: What a build writes is what the engine's build wrote, character for character: the same views, the same renderer, the same places.
 - Rejected: A renderer of the commands' own, the walk and the words of the documents repeated
 - Serves: Commands every project runs, written once
-- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language of libs/documents' scenarios, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served
+- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language libs/documents decided, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served
 
 ### Which project the scenarios compile
 
@@ -396,12 +420,12 @@ Technical choice · `DocumentsAsFiles` · **held**
 - In: Test, Served
 - Serves: Commands every project runs, written once
 
-### In the language of libs/documents' scenarios
+### In the language libs/documents decided
 
 Technical choice · `DocumentsLanguage` · **held**
 
 - Decided by: trame
-- Context: The documents speak the language of the engine that compiles the graph: in a library's scenarios, a language decided for them.
+- Context: The documents speak the views' language, which libs/documents decides (since its 0.6.0): the scenarios write in it as every project does.
 - In: Test, Served
 - Serves: Commands every project runs, written once
 

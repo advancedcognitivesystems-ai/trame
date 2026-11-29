@@ -807,6 +807,7 @@ The graph a page carries, compressed by Node.js's zlib and written in the encodi
 - Parameters: `packing` ← [A page carries its graph compressed](#PackedGraph)
 - Body: `./code/page/gzip.ts` (typescript)
 - Implements: [Packing the graph](#GraphPacking)
+- Chosen by: [The page made on a machine](compositions.md#ThePageOnAMachine)
 
 <a id="SheetsBesideTheLibrary"></a>
 
@@ -820,5 +821,5 @@ The page's style sheets read from the library's files, where its version keeps t
 - Parameters: `files` ← [Where the page's style sheets are](#PageSheetFiles) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings)
 - Body: `./code/page/sheets.ts` (typescript)
 - Implements: [The page's style sheets](#PageSheets)
-- Chosen by: [Style sheets read beside the library](scenarios.md#SheetsRead)
+- Chosen by: [The page made on a machine](compositions.md#ThePageOnAMachine), [Style sheets read beside the library](scenarios.md#SheetsRead)
 - Verified by: [A page made](scenarios.md#ThePageIsMade)

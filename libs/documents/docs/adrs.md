@@ -2,15 +2,16 @@
 
 *The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **5 architecture decisions, 5 held by the nodes that apply them**
+> **6 architecture decisions, 5 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [The page is assembled](browser.md#ThePageIsAssembled) | **held** | [Explorer of a graph](browser.md#ExplorerFigures), [The page in a browser](browser.md#PageApp) |
+| [Taken whole](compositions.md#TakenWhole) | unknown | [Answers in every format](compositions.md#AnswersInEveryFormat), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The page made on a machine](compositions.md#ThePageOnAMachine) |
+| [The documents speak the views' language](language.md#TheViewsLanguage) | **held** | [Dates](language.md#Dates), [In the language decided](language.md#InTheDecidedLanguage), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units) |
 | [A style sheet writes no value](page.md#StyleThroughVariables) | **held** | [Rules of a narrow screen](page.md#NarrowScreenRule), [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Page](page.md#Page), [Style sheet of the page](page.md#PageStyle), [Theme](page.md#Theme) |
 | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | **held** | [Rendering of the files](rendering.md#FileRendering), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Rendering in the page](rendering.md#PageRendering), [Plain text writer](rendering.md#PlainTextSyntax), [The renderer](rendering.md#Rendering), [Figures in SVG](rendering.md#SvgFigures), [Rendering in the terminal](rendering.md#TerminalRendering), [Figures as text](rendering.md#TextFigures) |
-| [The documents speak the engine's language](scenarios.md#TheEnginesLanguage) | **held** | [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units), [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
-| [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Figures in Mermaid](scenarios.md#FiguresInMermaid), [Files in Markdown](scenarios.md#FilesInMarkdown), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [Read by the engine](scenarios.md#LanguagesRead), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [The page in HTML](scenarios.md#PageInHtml), [Style sheets read beside the library](scenarios.md#SheetsRead), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [The terminal in text](scenarios.md#TerminalInText) |
+| [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Figures in Mermaid](scenarios.md#FiguresInMermaid), [Files in Markdown](scenarios.md#FilesInMarkdown), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Read by the engine](scenarios.md#LanguagesRead), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [The page in HTML](scenarios.md#PageInHtml), [Style sheets read beside the library](scenarios.md#SheetsRead), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [The terminal in text](scenarios.md#TerminalInText) |
 
 ## Documents · The page in a browser
 
@@ -34,6 +35,51 @@ Consequences: The page's program is written by the assembly, like the command li
 - Decided by: trame
 - Serves: [A graph shown in a page, for every project](product.md#ShownInAPage)
 - Applied by: [The page in a browser](browser.md#PageApp), [Explorer of a graph](browser.md#ExplorerFigures)
+
+## Documents · Compositions
+
+<a id="TakenWhole"></a>
+
+### Taken whole
+
+`TakenWhole` · `src/compositions.ts:97`
+
+What the library's renderers and its page need is chosen once, here, with its reasons: a project takes each composition whole in its environments, and adopts this decision for the choices that take them.
+
+Context: Every project that writes, answers or shows documents makes the same choices of the library's realizations: written in each, they would be copied, and fall out of step with each release.
+
+Consequences: A project takes a composition by a choice of its own, in its environments, and adopts this decision; what a release of the library adds to a composition reaches it with the release.
+
+| Rejected | Why |
+|---|---|
+| The choices written by each project | the same list everywhere, copied, to keep in step with the library by hand |
+
+- Decided by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+- Applied by: [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [Answers in every format](compositions.md#AnswersInEveryFormat), [The page made on a machine](compositions.md#ThePageOnAMachine), [The page in a browser](compositions.md#ThePageInABrowser)
+
+## Documents · Language
+
+<a id="TheViewsLanguage"></a>
+
+### The documents speak the views' language
+
+`TheViewsLanguage` · `src/language.ts:182` · status: **held**
+
+The views speak one language, the one their words are written in: what renders their documents writes its dates, its lists, its marks and its numbers in it, through a port every project realizes with the library's decision.
+
+Context: A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.
+
+Consequences: The engine's g.lib, the renderers and the page read the same nodes, in every project: the library decides the language once (since 0.6.0), and Trame's own catalogs say the same.
+
+| Rejected | Why |
+|---|---|
+| The library's language, fixed in its code | a decision nobody could amend, outside the graph |
+| Each project's decision of the language | the views' words are written once: a project that decided another would get documents in two languages |
+
+- Decided by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Applied by: [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units), [In the language decided](language.md#InTheDecidedLanguage)
 
 ## Documents · The page
 
@@ -84,31 +130,11 @@ Consequences: The words of a document are said once, by the renderer; a new form
 
 ## Documents · Scenarios
 
-<a id="TheEnginesLanguage"></a>
-
-### The documents speak the engine's language
-
-`TheEnginesLanguage` · `src/scenarios.ts:136` · status: **held**
-
-The views speak the language of the engine that compiles a graph: what renders their documents writes its dates, its lists, its marks and its numbers, through a port each project realizes with its decision of the language (Trame with its own), and the library's scenarios with one decided for them.
-
-Context: A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.
-
-Consequences: The engine's g.lib, the renderers and the page read the same nodes; another language is another realization, with its catalogs.
-
-| Rejected | Why |
-|---|---|
-| The library's own language, fixed | a project whose engine spoke another would get documents in two languages |
-
-- Decided by: trame
-- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Applied by: [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units), [The scenarios' language](scenarios.md#InTheScenariosLanguage)
-
 <a id="HowTheScenariosRender"></a>
 
 ### The scenarios render as a project does
 
-`HowTheScenariosRender` · `src/scenarios.ts:541` · status: **held**
+`HowTheScenariosRender` · `src/scenarios.ts:503` · status: **held**
 
 The renderers are pure: they receive documents in the intermediate format, the contract of the views, and give text. The scenarios render documents written in it, with each syntax and each kind of figures the library offers, chosen as a project chooses them; what its syntax elements write in HTML is read back by the engine that builds the library.
 
@@ -122,5 +148,5 @@ Consequences: A change of the renderers shows in the expected documents, line by
 
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Applied by: [Files in Markdown](scenarios.md#FilesInMarkdown), [Figures in Mermaid](scenarios.md#FiguresInMermaid), [The terminal in text](scenarios.md#TerminalInText), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [Read by the engine](scenarios.md#LanguagesRead), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The page in HTML](scenarios.md#PageInHtml), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [Style sheets read beside the library](scenarios.md#SheetsRead)
+- Applied by: [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Files in Markdown](scenarios.md#FilesInMarkdown), [Figures in Mermaid](scenarios.md#FiguresInMermaid), [The terminal in text](scenarios.md#TerminalInText), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [Read by the engine](scenarios.md#LanguagesRead), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The page in HTML](scenarios.md#PageInHtml), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [Style sheets read beside the library](scenarios.md#SheetsRead)
 - Adopts: [The engine is a provider](../.trame/std/docs/engine.md#EngineAsAProvider)

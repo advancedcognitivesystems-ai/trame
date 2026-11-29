@@ -4,8 +4,8 @@ import { decision } from "../kinds/decision"
 import { fn } from "../kinds/function"
 import { adr } from "../kinds/adr"
 import { binding } from "../kinds/binding"
-import { DocumentLanguage } from "#documents/language"
-import { Strategy } from "#std/patterns"
+import { TheViewsLanguage } from "#documents/language"
+import { DocumentsInTheirLanguage, DocumentsTakenWhole } from "#documents/compositions"
 import { Local, Session, Test, Browser } from "./architecture"
 import { Language } from "./messages"
 import { UnicodeEscape, EcmaScript } from "#std/ecmascript"
@@ -14,27 +14,16 @@ import { Counts, Texts, ValueTypes } from "#std/algebra"
 import { SingleSource } from "./product"
 
 /**
- * The documents in Trame's language
- * The language the documents are written in (libs/documents' port, since g129): Trame's, with its tag and its marks,
- * which the views speak; the dates, the lists, the punctuation and the units of the library write in it.
- */
-export const OurDocumentLanguage = fn({
-  owner: "trame", implements: [DocumentLanguage],
-  deps: { language: Language },
-  body: ({ language }) => language,
-})
-
-/**
- * Documents written in Trame's language
- * Wherever the engine, its commands and its page run, the documents are written in Trame's language.
+ * Documents written in the library's language
+ * Wherever the engine, its commands and its page run, the documents are written in the language libs/documents decides
+ * (since documents 0.6.0), the one the views speak; Trame's Language, the language of its catalogs, says the same tag.
  */
 export const DocumentsInOurLanguage = binding({
   owner: "trame",
-  chooses: [OurDocumentLanguage],
+  takes: [DocumentsInTheirLanguage],
   environments: [Local, Session, Test, Browser],
-  follows: [Strategy],
   serves: [SingleSource],
-  context: "The views speak the engine's language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks.",
+  context: "The views speak one language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks in the language libs/documents decides.",
 })
 
 /**
@@ -45,13 +34,14 @@ export const DocumentsInOurLanguage = binding({
 export const PunctuationOfTheLanguage = adr({
   owner: "trame",
   context: "The marks were a decision of their own, the same whatever the language, and the kinds and the views wrote their own (a comma between items, a middle dot between parts, a dash for nothing, a semicolon between clauses): another language could not change them.",
-  consequences: "The Language decision holds the marks of the language with its tag; Punctuation gives those of the language decided to the renderers, the page and, through the engine, to the kinds and the views. Another language is another value of Language, with its catalogs. A sentence keeps its own punctuation: it is in a catalog, written in its language.",
+  consequences: "libs/documents' decision of the language the documents are written in holds the marks with its tag (since documents 0.6.0, decided 29 November); Punctuation gives them to the renderers, the page and, through the engine, to the kinds and the views. Trame's Language, the language of its catalogs, says the same tag. A sentence keeps its own punctuation: it is in a catalog, written in its language.",
   rejected: {
     "A decision of marks keyed by language tag": "two places to change for one language, and a tag written twice",
     "The marks in every catalog": "the renderers, the page and the views share them: each catalog would repeat them",
   },
   serves: [SingleSource],
-  appliedBy: [OurDocumentLanguage, DocumentsInOurLanguage, Language],
+  adopts: [TheViewsLanguage, DocumentsTakenWhole],
+  appliedBy: [DocumentsInOurLanguage, Language],
 })
 
 /**

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 219 |
+| trame | 0 | 0 | 6 | 225 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,10 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [Answers in every format](compositions.md#AnswersInEveryFormat) | trame |  |
+| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes) | trame |  |
+| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [The page in a browser](compositions.md#ThePageInABrowser) | trame |  |
+| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [The page made on a machine](compositions.md#ThePageOnAMachine) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
 
@@ -47,6 +51,12 @@
 | [Window of the page](browser.md#PageWindow) | Port |  |
 | [Show the graph](browser.md#ShowGraph) | Entry point | **unknown** |
 | [The page is assembled](browser.md#ThePageIsAssembled) | Architecture decision | **held** |
+| [Answers in every format](compositions.md#AnswersInEveryFormat) | Technical choice |  |
+| [In the language decided](compositions.md#DocumentsInTheirLanguage) | Technical choice |  |
+| [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes) | Technical choice |  |
+| [Taken whole](compositions.md#TakenWhole) | Architecture decision |  |
+| [The page in a browser](compositions.md#ThePageInABrowser) | Technical choice |  |
+| [The page made on a machine](compositions.md#ThePageOnAMachine) | Technical choice |  |
 | [Attribute presence](html.md#AttributePresence) | Syntax element | **held** |
 | [Attribute selector](html.md#AttributeSelector) | Syntax element | **held** |
 | [Class selector](html.md#ClassSelector) | Syntax element | **held** |
@@ -72,9 +82,12 @@
 | [Self-closing tag](html.md#SelfClosingTag) | Syntax element | **held** |
 | [Dates](language.md#Dates) | Function | **held** |
 | [The language of the documents](language.md#DocumentLanguage) | Port |  |
+| [The language the documents are written in](language.md#DocumentsWrittenIn) | Decision |  |
+| [In the language decided](language.md#InTheDecidedLanguage) | Function | **held** |
 | [Lists](language.md#Lists) | Function | **held** |
 | [How a number is written](language.md#NumberDisplay) | Decision |  |
 | [Punctuation](language.md#Punctuation) | Function | **held** |
+| [The documents speak the views' language](language.md#TheViewsLanguage) | Architecture decision | **held** |
 | [Values with their units](language.md#Units) | Function | **held** |
 | [The language of the library's words](language.md#WordsLanguage) | Decision |  |
 | [Anchor](markdown.md#Anchor) | Syntax element | **held** |
@@ -208,16 +221,13 @@
 | [A page asked for](scenarios.md#PageAsked) | Decision |  |
 | [The page's figures in SVG](scenarios.md#PageFiguresDrawn) | Technical choice | **held** |
 | [The page in HTML](scenarios.md#PageInHtml) | Technical choice | **held** |
-| [The language of the scenarios](scenarios.md#ScenarioLanguage) | Decision |  |
 | [What the scenarios check](scenarios.md#ScenarioWords) | Message catalog |  |
 | [Style sheets read beside the library](scenarios.md#SheetsRead) | Technical choice | **held** |
 | [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText) | Technical choice | **held** |
 | [The terminal in text](scenarios.md#TerminalInText) | Technical choice | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
-| [The documents speak the engine's language](scenarios.md#TheEnginesLanguage) | Architecture decision | **held** |
 | [The explorer of a large graph](scenarios.md#TheExplorerDraws) | Scenario | **held** |
 | [A page made](scenarios.md#ThePageIsMade) | Scenario | **held** |
-| [Written in the language of the scenarios](scenarios.md#WrittenForTheScenarios) | Function | **held** |
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |

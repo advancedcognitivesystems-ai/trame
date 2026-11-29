@@ -409,13 +409,14 @@ const body = (deps: Deps) => {
    * The engine's API: the project as the dispatch prepared it for the command, when there is one; the project being
    * compiled, by whose packages a project to compile may be named.
    */
-  function api(prepared?: { o: Options; ctx: Ctx; amend?: Amending }, compiling: Loaded | undefined = loaded): EngineApi {
+  function api(prepared?: { o: Options; ctx: Ctx; amend?: Amending; page?: () => Promise<string> }, compiling: Loaded | undefined = loaded): EngineApi {
     return {
       layout: deps.projectLayout,
       prepared: () => (prepared === undefined || compiling === undefined ? undefined : project(prepared.o.root, compiling, prepared.ctx, undefined, prepared.amend)),
       compile: (root, today) => elsewhere(root, today, compiling),
       reader: deps.reader,
-      page: () => deps.page.script(),
+      // The project's own page program, as it assembles it (since g139); the engine's, for its own commands.
+      page: () => (prepared?.page ? prepared.page() : deps.page.script()),
       program: line.program,
     }
   }

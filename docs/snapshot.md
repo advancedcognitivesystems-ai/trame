@@ -244,7 +244,7 @@ Environment · `Test`
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **held**
+Architecture decision · `OurPageAssembled` · **unknown**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -255,12 +255,10 @@ Architecture decision · `OurPageAssembled` · **held**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **held**
+Technical choice · `TheBrowserRunsThePage` · **unknown**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
-- Consequences: The browser's globals appear only in these implementations; the entry point and the explorer are bodies like any other, and their values are the graph's.
-- Rejected: A framework for the page, a dependency, and its own way of writing the page, for a page that writes HTML strings and listens to a few events; Libraries for storage and decompression, every browser the page targets has local storage and gzip
 - In: Browser
 - Serves: A technology is changed in one node
 
@@ -599,6 +597,16 @@ Scenario · `PageOfTheGraph` · **held**
 - In: Test
 - Depends on: Payload, The page's program, bundled, Project, Process, Clock, Terminal log, Trame's commands, Messages of the scenarios
 
+### A page without a browser
+
+Scenario · `PageWithoutABrowser` · **held**
+
+- Owner: trame
+- Parameters: { page: commands.ProjectPage, preparation: commands.Preparation, program: page.PageProgram, writing: architecture.FileWriting, line: conventions.TrameCommands, messages: messages.ScenarioMessages }
+- Verifies: The project's page
+- In: Test
+- Depends on: The project's page, Preparation, The page's program, File writing, Trame's commands, Messages of the scenarios
+
 ### The graph in the intermediate format
 
 Scenario · `PayloadOfTheGraph` · **held**
@@ -624,20 +632,20 @@ Scenario · `ProjectCommandRun` · **held**
 Scenario · `ProjectRepaired` · **held**
 
 - Owner: trame
-- Parameters: { init: commands.Init, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, start: conventions.ProjectStart, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
-- Verifies: Start a project, The add-ons of a command the engine keeps
+- Parameters: { init: commands.Init, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, start: conventions.ProjectStart, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, messages: messages.ScenarioMessages, what: conventions.WhatAProjectTakes, layout: conventions.Layout, language: std/languages.TypeScript }
+- Verifies: Start a project, The add-ons of a command the engine keeps, What a project takes, written
 - In: Test
-- Depends on: Start a project, Process log, Write log, Process, Paths, How a project starts, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+- Depends on: Start a project, Process log, Write log, Process, Paths, How a project starts, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios, What a project takes, Project layout
 
 ### A project started
 
 Scenario · `ProjectStarted` · **held**
 
 - Owner: trame
-- Parameters: { init: commands.Init, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, start: conventions.ProjectStart, pin: generations.EnginePin, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, messages: messages.ScenarioMessages, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, language: std/languages.TypeScript, texts: std/algebra.Texts }
-- Verifies: Start a project, A module of references
+- Parameters: { init: commands.Init, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, start: conventions.ProjectStart, pin: generations.EnginePin, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, messages: messages.ScenarioMessages, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, language: std/languages.TypeScript, texts: std/algebra.Texts, what: conventions.WhatAProjectTakes }
+- Verifies: Start a project, A module of references, What a project takes, written
 - In: Test
-- Depends on: Start a project, Process log, Write log, Process, Paths, Project layout, The projects of the repository the scenarios enter, What the scenarios ask of those projects, How a project starts, The engine a project runs, Trame's commands, Messages of the scenarios, The language's names
+- Depends on: Start a project, Process log, Write log, Process, Paths, Project layout, The projects of the repository the scenarios enter, What the scenarios ask of those projects, How a project starts, The engine a project runs, Trame's commands, Messages of the scenarios, The language's names, What a project takes
 
 ### A published value changed
 
@@ -765,6 +773,15 @@ Function · `ProjectCommands` · **held**
 - Serves: A specification that runs
 - Depends on: Wiring, Messages of the commands
 
+### The project's page
+
+Function · `ProjectPage` · **held**
+
+- Owner: trame
+- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundler, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages }
+- Serves: A specification that runs
+- Depends on: The page's program, Assembler, Assembly, Bundler, The names a bundle is led by, Bundle of the page, Paths, Messages of the commands
+
 ### A module of references
 
 Function · `ReferencesModule` · **held**
@@ -781,6 +798,15 @@ Function · `RenderView` · **held**
 - Parameters: { preparation: commands.Preparation, views: engine.Views, formats: std/tooling.AnswerFormats, refused: commands/commands.ViewRefused, terminal: architecture.Terminal, lineWords: std/tooling.LineWords }
 - Serves: A specification that runs
 - Depends on: Preparation, Views, Terminal
+
+### What a project takes, written
+
+Function · `Taking` · **held**
+
+- Owner: trame
+- Parameters: { what: conventions.WhatAProjectTakes, start: conventions.ProjectStart, layout: conventions.Layout, project: engine.Project, references: commands.ReferencesModule, refs: std/engine.ReferenceSyntax, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, list: std/typescript.InlineArray, messages: messages.CommandMessages, texts: std/algebra.Texts, counts: std/algebra.Counts }
+- Serves: A single source of truth
+- Depends on: What a project takes, How a project starts, Project layout, Project, A module of references, File reading, Paths, Messages of the commands
 
 ### Advance
 
@@ -843,10 +869,10 @@ Entry point · `CommandOrView` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
-- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace }
+- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes
+- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page
 
 ### Deliver
 
@@ -931,10 +957,10 @@ Entry point · `Init` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: init }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, layout: conventions.Layout, project: engine.Project, prelude: architecture.Prelude, start: conventions.ProjectStart, pin: generations.EnginePin, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, references: commands.ReferencesModule, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, member: std/typescript.MemberAccess, list: std/typescript.InlineArray, addOns: commands.AddOns, projectCommands: commands.ProjectCommands, values: std/algebra.ValueTypes, counts: std/algebra.Counts }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, layout: conventions.Layout, project: engine.Project, prelude: architecture.Prelude, start: conventions.ProjectStart, pin: generations.EnginePin, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, references: commands.ReferencesModule, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, member: std/typescript.MemberAccess, list: std/typescript.InlineArray, addOns: commands.AddOns, projectCommands: commands.ProjectCommands, values: std/algebra.ValueTypes, counts: std/algebra.Counts, taking: commands.Taking }
 - Serves: A single source of truth
 - Part of: Trame on the command line
-- Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands
+- Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands, What a project takes, written
 
 ### Plan a build
 
@@ -1166,6 +1192,14 @@ Decision · `ViewGroupOrder`
 - Decided by: trame
 - Value: module, document, figure, summary, node
 
+### What a project takes
+
+Decision · `WhatAProjectTakes`
+
+- Decided by: trame
+- Value: { module: taken, places: { environment: Local, realizes: std/tooling.ProgramCommands, choice: CommandsTaken, takes: commands/compositions.CommandsOnAMachine }, { environment: Browser, realizes: std/platform.PageLoading, choice: PageTaken, takes: documents/compositions.ThePageInABrowser }, decision: TakenFromTheLibraries, adopts: commands/compositions.CommandsTakenWhole, documents/compositions.DocumentsTakenWhole, kinds: { binding: kinds/binding, adr: kinds/adr, environment: kinds/environment } }
+- Rejected: The choices written by init in full, the libraries' compositions say them once: a project takes them; The project's environments chosen by hand, where its commands and its page run, the graph already says: the environment that realizes their exposure
+
 ## Trame · Delivery
 
 ### Style of a delivered page
@@ -1328,18 +1362,10 @@ Architecture decision · `PunctuationOfTheLanguage` · **held**
 
 - Decided by: trame
 - Context: The marks were a decision of their own, the same whatever the language, and the kinds and the views wrote their own (a comma between items, a middle dot between parts, a dash for nothing, a semicolon between clauses): another language could not change them.
-- Consequences: The Language decision holds the marks of the language with its tag; Punctuation gives those of the language decided to the renderers, the page and, through the engine, to the kinds and the views. Another language is another value of Language, with its catalogs. A sentence keeps its own punctuation: it is in a catalog, written in its language.
+- Consequences: libs/documents' decision of the language the documents are written in holds the marks with its tag (since documents 0.6.0, decided 29 November); Punctuation gives them to the renderers, the page and, through the engine, to the kinds and the views. Trame's Language, the language of its catalogs, says the same tag. A sentence keeps its own punctuation: it is in a catalog, written in its language.
 - Rejected: A decision of marks keyed by language tag, two places to change for one language, and a tag written twice; The marks in every catalog, the renderers, the page and the views share them: each catalog would repeat them
 - Serves: A single source of truth
-- Applied by: The documents in Trame's language, Documents written in Trame's language, Language
-
-### The documents in Trame's language
-
-Function · `OurDocumentLanguage` · **held**
-
-- Owner: trame
-- Parameters: { language: messages.Language }
-- Depends on: Language
+- Applied by: Documents written in the library's language, Language
 
 ### Visible text
 
@@ -1349,13 +1375,12 @@ Function · `VisibleText` · **held**
 - Parameters: { escape: std/ecmascript.UnicodeEscape, invisible: std/text.InvisibleCharacters, ecma: std/ecmascript.EcmaScript, texts: std/algebra.Texts }
 - Serves: A single source of truth
 
-### Documents written in Trame's language
+### Documents written in the library's language
 
 Technical choice · `DocumentsInOurLanguage` · **held**
 
 - Decided by: trame
-- Context: The views speak the engine's language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks.
-- Chooses: The documents in Trame's language
+- Context: The views speak one language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks in the language libs/documents decides.
 - In: Local, A session of Claude Code, Test, Browser
 - Serves: A single source of truth
 
@@ -1913,7 +1938,7 @@ Acceptance criteria · `ReleaseIsSettledCriteria` · **held**
 Decision · `Language`
 
 - Decided by: trame
-- Value: { tag: en-GB, punctuation: { parts:  · , items: , , givenBy:  ← , opensAside:  (, closesAside: ), clauses: ; , introduces: : , equals:  = , absent: — } }
+- Value: { tag: en-GB }
 - Rejected: French, the language of the first generations; the workspace and its documents moved to English; Several languages at once, nothing asks for it yet: each catalog is written in one language, and a second one would be a second set of catalogs
 
 ### A catalog counts in its language
@@ -2086,10 +2111,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.5.2
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.5.2
+- Its path: libs/documents/releases/0.6.1
 - Serves: A single source of truth
 
 ### esbuild
@@ -2108,10 +2133,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.5.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.5.0
+- Its path: libs/commands/releases/0.6.1
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2232,6 +2257,13 @@ Decision · `PageBundle`
 
 - Decided by: trame
 - Value: { format: esm, target: es2022, legalComments: none, charset: utf8 }
+
+### The page's program
+
+Decision · `PageProgram`
+
+- Decided by: trame
+- Value: { component: documents/browser.PageApp }
 
 ### The page is the library's
 
@@ -2357,14 +2389,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2372,7 +2404,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2444,7 +2476,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2453,7 +2485,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2462,7 +2494,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2480,7 +2512,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2488,7 +2520,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2535,7 +2567,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2544,7 +2576,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2651,7 +2683,7 @@ Technical choice · `InMemoryScenarios` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2711,7 +2743,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3030,7 +3062,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3052,7 +3084,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -3063,7 +3095,7 @@ Architecture decision · `ShippedThroughTheGraph` · **held**
 
 ### A technology is chosen in one node
 
-Architecture decision · `TechnologyInOneNode` · **held**
+Architecture decision · `TechnologyInOneNode` · **unknown**
 
 - Decided by: trame
 - Context: Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.
@@ -5155,7 +5187,7 @@ Technical choice · `AnswersAsChosen` · **held**
 
 - Decided by: trame
 - Context: --format is an option of every command (std's): the project chooses the formats it offers, its default first.
-- In: Local, Test
+- In: Test
 - Serves: A technology is changed in one node
 
 ### Documents in Markdown
@@ -5355,10 +5387,10 @@ Scenario · `CompileExample` · **held**
 Scenario · `DocumentWords` · **held**
 
 - Owner: trame
-- Parameters: { dates: documents/language.Dates, lists: documents/language.Lists, units: documents/language.Units, visible: documents.VisibleText, punctuation: documents/language.Punctuation, language: messages.Language, versions: packages.VersionOrder, data: scenarios.DocumentWordsData, symbols: std/measures.UnitSymbols, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
-- Verifies: Visible text, Order of versions, The documents in Trame's language
+- Parameters: { dates: documents/language.Dates, lists: documents/language.Lists, units: documents/language.Units, visible: documents.VisibleText, punctuation: documents/language.Punctuation, language: documents/language.DocumentsWrittenIn, versions: packages.VersionOrder, data: scenarios.DocumentWordsData, symbols: std/measures.UnitSymbols, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
+- Verifies: Visible text, Order of versions
 - In: Test
-- Depends on: Visible text, Language, Order of versions, How the documents write what they show, checked, Messages of the scenarios
+- Depends on: Visible text, Order of versions, How the documents write what they show, checked, Messages of the scenarios
 
 ### EngineReckons
 
@@ -5594,8 +5626,7 @@ Technical choice · `CommandsWrittenOnce` · **unknown**
 
 - Decided by: trame
 - Context: The engine's commands reached its modules directly: a project could neither choose them nor specialize them, and a command of its own could not compute what they computed.
-- Consequences: trame plan, build, snapshot, view, payload, export and dev run on a machine and in a session alike, chosen for Local only: the dispatch asks for no environment. trame dev prints as it goes on the standard output and reads the machine's clock. The engine's own stay until the generation that removes the commands every project then runs from the library.
-- Rejected: The engine's own commands, kept, they would stay out of reach of every project's choice, and the engine the only one to reach its modules
+- Consequences: Chosen for Local only: the dispatch asks for no environment. The engine's own commands stay until the generation that removes them.
 - In: Local
 - Serves: A specification that runs
 
@@ -5690,7 +5721,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -5698,7 +5729,7 @@ Artefact · `EngineCandidate` · **held**
 
 ### The graph page
 
-Artefact · `GraphPage` · **held**
+Artefact · `GraphPage` · **unknown**
 
 - Owner: trame
 - Path: trame-page.html
@@ -5707,7 +5738,7 @@ Artefact · `GraphPage` · **held**
 
 ### The page's program
 
-Artefact · `PageProgram` · **held**
+Artefact · `PageProgram` · **unknown**
 
 - Owner: trame
 - Path: out/browser/page-app.ts
@@ -5733,7 +5764,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -5742,7 +5773,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -5752,7 +5783,7 @@ Check · `CandidateRunsOnTheMachine` · **held**
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **held**
+Check · `GraphPageOpens` · **unknown**
 
 - Owner: trame
 - Checks: The graph page
@@ -5796,7 +5827,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

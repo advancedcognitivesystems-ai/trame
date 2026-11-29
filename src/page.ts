@@ -39,6 +39,15 @@ export const PageScript = fn({
 })
 
 /**
+ * The page's program
+ * The component a project assembles for its page: libs/documents' (since documents 0.5.0), by its reference.
+ */
+export const PageProgram = decision<{ component: string }>({
+  owner: "trame",
+  value: { component: "documents/browser.PageApp" },
+})
+
+/**
  * How the engine makes a page
  * On a machine and in the scenarios, Page reads its style sheets beside the library and the graph a page carries is
  * compressed with gzip.

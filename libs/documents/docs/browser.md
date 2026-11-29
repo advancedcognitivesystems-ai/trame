@@ -210,6 +210,7 @@ Posted as JSON to trame dev's address of amendments; the page can amend only whe
 - Parameters: `page` ← [The page](page.md#ThePage) · `service` ← [What trame dev serves](page.md#DevService) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `media` ← [Media types](../.trame/std/docs/web.md#MediaTypes)
 - Body: `./code/browser/amendments.ts` (typescript)
 - Implements: [Amendments from the page](#PageAmendments)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser)
 
 <a id="BrowserDecompression"></a>
 
@@ -223,6 +224,7 @@ DecompressionStream, after base64: what "A page carries its graph compressed" pa
 - Parameters: `packing` ← [A page carries its graph compressed](page.md#PackedGraph) · `ecma` ← [ECMAScript](../.trame/std/docs/ecmascript.md#EcmaScript)
 - Body: `./code/browser/decompression.ts` (typescript)
 - Implements: [Decompression](#Decompression)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser)
 
 <a id="BrowserFeed"></a>
 
@@ -236,6 +238,7 @@ The graph an exported page carries and the mode of trame dev, in the globals the
 - Parameters: `page` ← [The page](page.md#ThePage) · `service` ← [What trame dev serves](page.md#DevService) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
 - Body: `./code/browser/feed.ts` (typescript)
 - Implements: [Feed of the graph](#GraphFeed)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser)
 
 <a id="BrowserMemory"></a>
 
@@ -249,6 +252,7 @@ The person's place, in the storage of the page's origin, under the name the page
 - Parameters: `page` ← [The page](page.md#ThePage)
 - Body: `./code/browser/memory.ts` (typescript)
 - Implements: [Memory of the page](#PageMemory)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser)
 
 <a id="BrowserWindow"></a>
 
@@ -262,3 +266,4 @@ The document of the page, CSS.escape, the media query of reduced motion, the scr
 - Parameters: `motion` ← [Media Queries Level 5](../.trame/std/docs/web.md#MediaQueries5) · `feature` ← [Media feature](html.md#MediaFeature) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/browser/window.ts` (typescript)
 - Implements: [Window of the page](#PageWindow)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser)

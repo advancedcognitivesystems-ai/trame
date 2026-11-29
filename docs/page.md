@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Decision
+## Decisions
 
 <a id="PageBundle"></a>
 
@@ -22,7 +22,22 @@ How esbuild bundles the page's program: a module, since the program waits at its
 | charset | utf8 |
 
 - Decided by: trame
-- Used by: [Deliver](commands.md#Deliver), [The page's program, bundled](#PageScript)
+- Used by: [Deliver](commands.md#Deliver), [The project's page](commands.md#ProjectPage), [The page's program, bundled](#PageScript)
+
+<a id="PageProgram"></a>
+
+### The page's program
+
+`PageProgram` · `src/page.ts:45`
+
+The component a project assembles for its page: libs/documents' (since documents 0.5.0), by its reference.
+
+| Case | Value |
+|---|---|
+| component | documents/browser.PageApp |
+
+- Decided by: trame
+- Used by: [A page without a browser](command-scenarios.md#PageWithoutABrowser), [The project's page](commands.md#ProjectPage)
 
 ## Architecture decision
 
@@ -30,7 +45,7 @@ How esbuild bundles the page's program: a module, since the program waits at its
 
 ### The page is the library's
 
-`ThePageIsTheLibrarys` · `src/page.ts:60` · status: **held**
+`ThePageIsTheLibrarys` · `src/page.ts:69` · status: **held**
 
 Trame's page moved into libs/documents (documents 0.5.0), with its program; the engine bundles the program and gives Page what it reads with.
 
@@ -72,7 +87,7 @@ The page's program as the assembly writes it for the environment Browser, bundle
 
 ### How the engine makes a page
 
-`PageMadeOnTheMachine` · `src/page.ts:46` · status: **held**
+`PageMadeOnTheMachine` · `src/page.ts:55` · status: **held**
 
 On a machine and in the scenarios, Page reads its style sheets beside the library and the graph a page carries is compressed with gzip.
 
@@ -80,13 +95,13 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Packing the graph](../libs/documents/releases/0.5.2/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.5.2/docs/page.md#GzipInBase64) | an implementation |
-| [The page's style sheets](../libs/documents/releases/0.5.2/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.5.2/docs/page.md#SheetsBesideTheLibrary) | an implementation |
+| [Packing the graph](../libs/documents/releases/0.6.1/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64) | an implementation |
+| [The page's style sheets](../libs/documents/releases/0.6.1/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary) | an implementation |
 
 Context: The page's style sheets are files of libs/documents, which its versions carry; the graph a page carries is packed as the browser unpacks it.
 
 - Decided by: trame
-- Chooses: [Style sheets beside the library](../libs/documents/releases/0.5.2/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.5.2/docs/page.md#GzipInBase64)
+- Chooses: [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)

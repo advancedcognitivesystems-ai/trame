@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 68 |
+| trame | 0 | 0 | 3 | 70 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [The commands on a machine](compositions.md#CommandsOnAMachine) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
 
@@ -35,6 +36,8 @@
 | [View](commands.md#View) | Entry point | **held** |
 | [Why a view gives no document, said](commands.md#ViewRefused) | Function | **held** |
 | [The language the commands speak](commands.md#WordsLanguage) | Decision |  |
+| [The commands on a machine](compositions.md#CommandsOnAMachine) | Technical choice |  |
+| [Taken whole](compositions.md#TakenWhole) | Architecture decision |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
 | [The renderers of documents](packages.md#Documents) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
@@ -52,7 +55,7 @@
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |
 | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) | Technical choice | **held** |
-| [In the language of libs/documents' scenarios](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
+| [In the language libs/documents decided](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
 | [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments) | Technical choice | **held** |
 | [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt) | Technical choice | **held** |
 | [A page exported](scenarios.md#PageExported) | Scenario | **held** |

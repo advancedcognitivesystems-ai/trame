@@ -24,7 +24,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Drivers](#Drivers), [Page](../libs/documents/releases/0.5.2/docs/page.md#Page)
+- Applied by: [Drivers](#Drivers), [Page](../libs/documents/releases/0.6.1/docs/page.md#Page)
 
 ## Function
 

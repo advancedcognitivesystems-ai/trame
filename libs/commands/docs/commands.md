@@ -148,6 +148,7 @@ Triggered by `command build`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments)
 - Used by: [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments)
 
@@ -172,6 +173,7 @@ Triggered by `command dev`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [trame dev serves the page](scenarios.md#DevServesThePage)
 - Used by: [trame dev serves the page](scenarios.md#DevServesThePage)
 
@@ -200,6 +202,7 @@ Triggered by `command export`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [A page exported](scenarios.md#PageExported)
 - Used by: [A page exported](scenarios.md#PageExported)
 
@@ -225,6 +228,7 @@ Triggered by `command payload`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [A payload of the graph](scenarios.md#PayloadOfTheSmallProject)
 - Used by: [A payload of the graph](scenarios.md#PayloadOfTheSmallProject)
 
@@ -245,6 +249,7 @@ Triggered by `command plan`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](scenarios.md#PlanWithoutABuild)
 - Used by: [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](scenarios.md#PlanWithoutABuild)
 
@@ -265,6 +270,7 @@ Triggered by `command snapshot`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [A snapshot writes the graph in force](scenarios.md#SnapshotTaken)
 - Used by: [A snapshot writes the graph in force](scenarios.md#SnapshotTaken)
 
@@ -290,6 +296,7 @@ Triggered by `command view`
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
+- Chosen by: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - Verified by: [A view answers its document](scenarios.md#ViewAnswersItsDocument)
 - Used by: [A view answers its document](scenarios.md#ViewAnswersItsDocument)
 

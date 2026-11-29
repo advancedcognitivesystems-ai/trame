@@ -10,7 +10,7 @@ import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Ha
 import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, Watching, DevServer, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
-import { PageBundle, PageScript } from "./page"
+import { PageBundle, PageScript, PageProgram } from "./page"
 import { Page, PageDocument, GraphPacking } from "#documents/page"
 import { Html } from "#std/html"
 import { ScriptElement } from "#documents/html"
@@ -18,7 +18,7 @@ import { DeliveredStyle, NamesLed } from "./delivery"
 import { Common, FileRendering, TerminalRendering } from "#documents/rendering"
 import { PageRendering } from "#documents/rendering"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
-import { Layout, TrameCommands, TrameEnvironment, commandNames, AmendmentNaming, LanguageNames, ProjectStart, KeptCommands } from "./conventions"
+import { Layout, TrameCommands, TrameEnvironment, commandNames, AmendmentNaming, LanguageNames, ProjectStart, KeptCommands, WhatAProjectTakes } from "./conventions"
 import { PackageSources, AnswerFormats, LineWords, LongOptions, StandardOptions } from "#std/tooling"
 import { ExitStatus, NodeEvents, Posix, NodeEncodings, NodeModuleSpecifiers, NpmManifest } from "#std/system"
 import { Sha256 } from "#std/algorithms"
@@ -106,6 +106,19 @@ export const Assembler = fn({
   serves: [ExecutableSpecification],
   deps: { preparation: Preparation, assembly: Assembly, layout: TerminalText, punctuation: Punctuation, texts: Texts, counts: Counts, messages: CommandMessages },
   body: code.file<typeof import("./code/commands/assembler").default>("./code/commands/assembler.ts"),
+})
+
+/**
+ * The project's page
+ * The page's program as the project assembles it, for the first of its environments where it can be (its environment
+ * of a browser, with the realizations it chooses there), bundled as a delivery is: what the engine's API gives a command
+ * that writes a page (since g139).
+ */
+export const ProjectPage = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages },
+  body: code.file<typeof import("./code/page/project-page").default>("./code/page/project-page.ts"),
 })
 
 /**
@@ -426,6 +439,24 @@ export const ReferencesModule = fn({
 })
 
 /**
+ * What a project takes, written
+ * What trame init writes into a project that does not take the libraries' compositions yet (since g139): in a module of
+ * its own, a choice that takes each in the project's environment where it belongs (or a new one), the packages of the
+ * libraries it lacks, and the decision that adopts the libraries' and applies the choices; never over a file.
+ */
+export const Taking = fn({
+  owner: "trame",
+  serves: [SingleSource],
+  deps: {
+    what: WhatAProjectTakes, start: ProjectStart, layout: Layout, project: Project, references: ReferencesModule, refs: ReferenceSyntax, specifiers: NodeModuleSpecifiers,
+    reading: FileReading, paths: Paths, encodings: NodeEncodings, file: TextFile, json: JsonFormatting, language: TypeScript,
+    syntax: TypeScriptSyntax, title: ModuleTitle, doc: DocBlock, exported: ExportDeclaration, constant: ConstDeclaration, call: Call, object: ObjectLiteral,
+    property: Property, text: StringLiteral, imports: NamedImport, list: InlineArray, messages: CommandMessages, texts: Texts, counts: Counts,
+  },
+  body: code.file<typeof import("./code/commands/taking").default>("./code/commands/taking.ts"),
+})
+
+/**
  * Start a project
  * In an empty directory: its configuration (the generation that runs, the libraries the language's home uses), a
  * first module with the goal it serves, the guide for agents and the skill, then its manifest, by a fresh engine.
@@ -439,7 +470,7 @@ export const Init = entryPoint({
     syntax: TypeScriptSyntax, title: ModuleTitle, doc: DocBlock, exported: ExportDeclaration, constant: ConstDeclaration, call: Call, object: ObjectLiteral,
     property: Property, text: StringLiteral, imports: NamedImport, terminal: Terminal, messages: CommandMessages, currentProcess: Process,
     events: NodeEvents, line: TrameCommands, texts: Texts, references: ReferencesModule, names: LanguageNames, specifiers: NodeModuleSpecifiers,
-    member: MemberAccess, list: InlineArray, addOns: AddOns, projectCommands: ProjectCommands, values: ValueTypes, counts: Counts,
+    member: MemberAccess, list: InlineArray, addOns: AddOns, projectCommands: ProjectCommands, values: ValueTypes, counts: Counts, taking: Taking,
   },
   body: code.file<typeof import("./code/commands/init").default>("./code/commands/init.ts"),
 })
@@ -498,7 +529,7 @@ export const CommandOrView = entryPoint({
   deps: {
     line: TrameCommands, exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView, compiler: Compiler, views: Views,
     assembler: Assembler, projectCommands: ProjectCommands, writing: FileWriting, paths: Paths, currentProcess: Process, posix: Posix, events: NodeEvents,
-    terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace,
+    terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace, page: ProjectPage,
   },
   body: code.file<typeof import("./code/commands/command-or-view").default>("./code/commands/command-or-view.ts"),
 })

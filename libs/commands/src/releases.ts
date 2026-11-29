@@ -96,3 +96,29 @@ export const R0_5_0 = release({
   language: "shared",
   serves: [WrittenOnce],
 })
+
+/**
+ * Version 0.6.0
+ */
+export const R0_6_0 = release({
+  owner: "trame",
+  version: "0.6.0",
+  date: "2026-11-29",
+  what: "A composition offered whole: the commands every project runs, with what they need on a machine; documents 0.6.0",
+  fingerprint: "0fddfa2555f5fcd8",
+  language: "shared",
+  serves: [WrittenOnce],
+})
+
+/**
+ * Version 0.6.1
+ */
+export const R0_6_1 = release({
+  owner: "trame",
+  version: "0.6.1",
+  date: "2026-11-29",
+  what: "The commands, taken whole: the decision named apart from the documents'; documents 0.6.1",
+  fingerprint: "c2c8697989e35673",
+  language: "shared",
+  serves: [WrittenOnce],
+})

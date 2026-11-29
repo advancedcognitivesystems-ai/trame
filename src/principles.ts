@@ -30,6 +30,7 @@ import {
 } from "./sdlc"
 import { EngineAsAProvider } from "#std/engine"
 import { CommandsOfALibrary } from "#std/commands"
+import { CommandsTakenWhole } from "#commands/compositions"
 import { ToolingAsPorts } from "#std/tooling"
 import { RepositoryThroughItsApi } from "#std/repository"
 import { Strategy, Adapter, Bridge, AbstractFactory, Repository } from "#std/patterns"
@@ -591,7 +592,7 @@ export const CommandsFromLibraries = adr({
   consequences: "A command a library offers changes with a release of the library; Trame's settings stay Trame's decisions. Chosen in Local, plan asks for no environment.",
   rejected: { "Commands of Trame's own": "any project of a repository opens pull requests and plans a build: written once, chosen by each" },
   serves: [WrittenOnce],
-  adopts: [CommandsOfALibrary],
+  adopts: [CommandsOfALibrary, CommandsTakenWhole],
   appliedBy: [CommandsOfStd, CommandsWrittenOnce],
 })
 

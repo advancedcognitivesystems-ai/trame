@@ -9,36 +9,15 @@ import { SingleSource } from "./product"
 import { Lists } from "#documents/language"
 
 /**
- * The marks a language puts between the parts of a line: what separates parts that are not the items of a list (the
- * facts of a card's head, the counts of a summary), the items of a list, a name from the node that gives it, an aside
- * from what it qualifies, clauses, a label from what it says, a name from its value; and what stands in an empty cell.
- */
-export interface Marks {
-  parts: string
-  items: string
-  givenBy: string
-  opensAside: string
-  closesAside: string
-  clauses: string
-  introduces: string
-  equals: string
-  absent: string
-}
-
-/**
  * Language
- * The language Trame speaks to people: British English. Its messages are written in it, its dates follow it
- * ("17 October 2026"), and so does its punctuation: a middle dot (U+00B7) between parts, a comma between items, a
- * leftwards arrow (U+2190) from a name to what gives it, an aside in parentheses, a semicolon between clauses, a colon
- * after a label, an equals sign between a name and its value, an em dash (U+2014) for nothing. The tag is a BCP 47
- * language tag, as the platform's date formatting reads it. Another language is another value here, and its catalogs.
+ * The language Trame speaks to people: British English. Its catalogs are written in it, and count by its rules. The
+ * documents are written in the language libs/documents decides (since documents 0.6.0), with its dates and its marks:
+ * the same tag. The tag is a BCP 47 language tag, as the platform's formatting reads it. Another language is another
+ * value here, and its catalogs.
  */
-export const Language = decision<{ tag: string; punctuation: Marks }>({
+export const Language = decision<{ tag: string }>({
   owner: "trame",
-  value: {
-    tag: "en-GB",
-    punctuation: { parts: " · ", items: ", ", givenBy: " ← ", opensAside: " (", closesAside: ")", clauses: "; ", introduces: ": ", equals: " = ", absent: "—" },
-  },
+  value: { tag: "en-GB" },
   rejected: {
     "French": "the language of the first generations; the workspace and its documents moved to English",
     "Several languages at once": "nothing asks for it yet: each catalog is written in one language, and a second one would be a second set of catalogs",
@@ -460,6 +439,17 @@ export const CommandMessages = catalog({
     /** A component of commands not assembled for the environment named with --env (since g119). */
     commandNotAssembledFor: (name: string, component: string, asked: string, environments: string[]) =>
       `${name} runs in ${component}, which is assembled for ${environments.join(", ")}, not for ${asked}`,
+    /** The page's program, which no environment of the project assembles (since g139): what each refused, or which they are. */
+    pageUnassembled: (component: string, environments: readonly string[]) =>
+      `The page's program (${component}) is assembled in none of the project's environments (${environments.join(", ")}): take libs/documents' composition of the page in its environment of a browser (trame init writes it)`,
+    /** trame init, what a project takes (since g139): the module's title, its nodes' descriptions, the decision's reasons. */
+    initTakenTitle: (title: string) => `${title} · What it takes`,
+    initTakenEnvironment: () => "Where the project runs what it takes from the libraries, written by trame init.",
+    initTakenChoice: (compositions: readonly string[]) => `Takes, whole, what the libraries offer: ${compositions.join(", ")}.`,
+    initTakenDecision: () => "Taken from the libraries",
+    initTakenDecisionDoc: () => "The commands every project runs and its page, as the libraries compose them, taken whole.",
+    initTakenContext: () => "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+    initTakenConsequences: () => "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
     /** A component of commands assembled for no environment. */
     commandWithoutEnvironment: (name: string, component: string) => `${name} runs in ${component}, which names no environment to be assembled for`,
     /** trame help: the commands of the engine, then those of the project, then the views. */
@@ -831,7 +821,9 @@ export const ScenarioMessages = catalog({
     startedManifest: () => "Then a fresh engine writes the manifest",
     addOnsInOrder: () => "The sample extension point gives what both add-ons give, the second first, as the choice orders them",
     startedAgainWritesNothing: () => "Run again, trame init finds everything it writes and writes nothing",
-    repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them",
+    repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them, what it takes from the libraries and the libraries it lacks",
+    startedTakes: () => "It takes the commands every project runs and its page, each in an environment of its own, with the decision that adopts the libraries'",
+    pageWithoutABrowser: () => "In the example, which takes no page, the page's program is assembled nowhere: the engine says so, naming it",
     repairedTwiceWritesNothing: () => "Run a second time there, it writes nothing",
     languageNamed: (specifier: string) => `The language is named too: ${specifier} leads to the generation the application pins`,
     datesCompiledApart: () => "The dates are compiled in a fresh process of the engine",

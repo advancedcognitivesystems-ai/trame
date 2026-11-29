@@ -61,10 +61,12 @@ const body = (deps: Deps) => {
         return deps.counts.any(environments) ? [{ name, entry, component, environments }] : []
       })
     })
-    // A library's commands, each with the environments of the project's choices that take it.
-    const choices = g.all(KindName.binding).nodes().filter((b) => b.library === undefined && b.active)
+    // A library's commands, each with the environments of the project's choices that take it; in the library that
+    // offers them, its own, which a choice of its own takes too (since g139). A composition offered holds nowhere.
+    const offered = (entry: View) => g.from(entry).out(EdgeName.partOf).nodes().every((p) => !g.from(p).out(EdgeName.environments).exists())
+    const choices = g.all(KindName.binding).nodes().filter((b) => b.library === undefined && b.active && g.from(b).out(EdgeName.environments).exists())
     const taken = choices.flatMap((b) => g.from(b).out(BindingEdge.chooses).nodes()
-      .filter((e) => e.kind === KindName.entry && e.library !== undefined)
+      .filter((e) => e.kind === KindName.entry && (e.library !== undefined || offered(e)))
       .map((entry) => ({ entry, environments: g.from(b).out(EdgeName.environments).nodes() })))
     const library = [...new Set(taken.map((t) => t.entry.ref))].flatMap((ref) => {
       const ofIt = taken.filter((t) => t.entry.ref === ref)

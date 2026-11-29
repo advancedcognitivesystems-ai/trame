@@ -46,9 +46,9 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Local](#Local) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -71,15 +71,15 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Local](#Local) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
 - Owner: trame
 - Effects: read
-- Used by: [Deliver](commands.md#Deliver), [Ship](commands.md#Ship), [The page's program, bundled](page.md#PageScript)
+- Used by: [Deliver](commands.md#Deliver), [The project's page](commands.md#ProjectPage), [Ship](commands.md#Ship), [The page's program, bundled](page.md#PageScript)
 - Implemented by: [esbuild](platform.md#Esbuild)
 
 <a id="Clock"></a>
@@ -94,9 +94,9 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Local](#Local) | [System clock](platform.md#SystemClock) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Stopped clock](platform.md#StoppedClock) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -119,9 +119,9 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Local](#Local) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -142,15 +142,15 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Local](#Local) | [System files, for reading](platform.md#DiskReading) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
 - Owner: trame
 - Effects: read
-- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [The manifest written](command-scenarios.md#ManifestWritten), [A published value changed](command-scenarios.md#PublishedValueChanged), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Advance](commands.md#Advance), [Audit the packages](commands.md#Audit), [Deliver](commands.md#Deliver), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Plan a build](commands.md#Plan), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Drivers](languages.md#Drivers), [Amendments in place](platform.md#InPlaceSources), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader)
+- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [The manifest written](command-scenarios.md#ManifestWritten), [A published value changed](command-scenarios.md#PublishedValueChanged), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Advance](commands.md#Advance), [Audit the packages](commands.md#Audit), [Deliver](commands.md#Deliver), [Examples](commands.md#Examples), [Start a project](commands.md#Init), [Plan a build](commands.md#Plan), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Drivers](languages.md#Drivers), [Amendments in place](platform.md#InPlaceSources), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader)
 - Implemented by: [System files, for reading](platform.md#DiskReading), [Files in memory, over the disk](platform.md#MemoryFiles)
 
 <a id="FileTrees"></a>
@@ -176,9 +176,9 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Local](#Local) | [Trees on disk](platform.md#DiskTrees) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -199,15 +199,15 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Local](#Local) | [System files, for writing](platform.md#DiskWriting) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
 - Owner: trame
 - Effects: write
-- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A build planned](command-scenarios.md#BuildPlanned), [trame dev](command-scenarios.md#DevFollowsTheGraph), [A library carries kinds](command-scenarios.md#KindsCarried), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [Build](commands.md#Build), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Start a project](commands.md#Init), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Take the snapshot](commands.md#TakeSnapshot), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Amendments in place](platform.md#InPlaceSources), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest)
+- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A build planned](command-scenarios.md#BuildPlanned), [trame dev](command-scenarios.md#DevFollowsTheGraph), [A library carries kinds](command-scenarios.md#KindsCarried), [A page without a browser](command-scenarios.md#PageWithoutABrowser), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [Build](commands.md#Build), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Start a project](commands.md#Init), [Publish](commands.md#Publish), [Record evidence](commands.md#RecordEvidence), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Take the snapshot](commands.md#TakeSnapshot), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Amendments in place](platform.md#InPlaceSources), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest)
 - Implemented by: [System files, for writing](platform.md#DiskWriting), [Files in memory, over the disk](platform.md#MemoryFiles)
 
 <a id="Hashing"></a>
@@ -222,9 +222,9 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Local](#Local) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -246,9 +246,9 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Local](#Local) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -270,9 +270,9 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Local](#Local) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -301,9 +301,9 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Local](#Local) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -326,9 +326,9 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Local](#Local) | [npm installs](platform.md#NpmInstall) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [No installer in test](platform.md#NoInstallsInTest) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -351,9 +351,9 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Local](#Local) | [npm's reports](platform.md#NpmReports) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [No registry in test](platform.md#NoReportsInTest) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -376,14 +376,14 @@ Computations on file paths, without touching the files.
 | [Local](#Local) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
 - Owner: trame
-- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A build planned](command-scenarios.md#BuildPlanned), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page exported](command-scenarios.md#PageExported), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [Build](commands.md#Build), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Start a project](commands.md#Init), [Plan a build](commands.md#Plan), [Preparation](commands.md#Preparation), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Take the snapshot](commands.md#TakeSnapshot), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [trame dev server](engine.md#DevServer), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [Drivers](languages.md#Drivers), [Example process](platform.md#ExampleProcess), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Files in memory, over the disk](platform.md#MemoryFiles), [No installer in test](platform.md#NoInstallsInTest), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
+- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A build planned](command-scenarios.md#BuildPlanned), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page exported](command-scenarios.md#PageExported), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Assemble a component](commands.md#Assemble), [Audit the packages](commands.md#Audit), [Build](commands.md#Build), [A command of the project, or a view](commands.md#CommandOrView), [Deliver](commands.md#Deliver), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Start a project](commands.md#Init), [Plan a build](commands.md#Plan), [Preparation](commands.md#Preparation), [The project's page](commands.md#ProjectPage), [Record evidence](commands.md#RecordEvidence), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Take the snapshot](commands.md#TakeSnapshot), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A directory copied is the same as the original](doctor.md#TreesAnswer), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [trame dev server](engine.md#DevServer), [The fingerprint of an engine](engine.md#EngineFingerprint), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Project](engine.md#Project), [The runs of a project](engine.md#ProjectRuns), [Static reading](engine.md#StaticAnalysis), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [Drivers](languages.md#Drivers), [Example process](platform.md#ExampleProcess), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Files in memory, over the disk](platform.md#MemoryFiles), [No installer in test](platform.md#NoInstallsInTest), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
 - Implemented by: [Node paths](platform.md#NodePaths)
 
 <a id="Prelude"></a>
@@ -400,9 +400,9 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Local](#Local) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -438,9 +438,9 @@ The current directory, the environment, and starting other processes.
 | [Local](#Local) | [Node process](platform.md#NodeProcess) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -463,9 +463,9 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -487,9 +487,9 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Local](#Local) | [Node programs](platform.md#NodePrograms) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -510,9 +510,9 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Local](#Local) | [Page resources](platform.md#PageResources) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Page resources](platform.md#PageResources) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -534,9 +534,9 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Local](#Local) | [Runs kept on disk](platform.md#RunsOnDisk) | [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Runs kept in the process](platform.md#RunsInTheProcess) | [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -557,9 +557,9 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Local](#Local) | [Attribution](shipping.md#Attribution) | [Evidence sealed by attribution](shipping.md#SealedByAttribution) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Attribution](shipping.md#Attribution) | [Evidence sealed by attribution](shipping.md#SealedByAttribution) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -581,9 +581,9 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Local](#Local) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -615,9 +615,9 @@ The arguments, the outputs, the exit code.
 | [Local](#Local) | [Node terminal](platform.md#NodeTerminal) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -640,9 +640,9 @@ What the engine printed, when the terminal is simulated.
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -664,9 +664,9 @@ Reads the code of the graph and checks it.
 | [Local](#Local) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -690,9 +690,9 @@ What the engine wrote, when writing is simulated.
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
-| [Served](../libs/commands/releases/0.5.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.5.0/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.5.2/docs/scenarios.md#Test) | none | — |
+| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
+| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
 | [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
 
@@ -778,7 +778,7 @@ Respected everywhere.
 The browser that opens a page Trame wrote: exported to a file, published, or served by trame dev.
 
 - Owner: trame
-- Technical choices: [The browser runs the page](browser.md#TheBrowserRunsThePage), [Documents written in Trame's language](documents.md#DocumentsInOurLanguage)
+- Technical choices: [The browser runs the page](browser.md#TheBrowserRunsThePage), [Documents written in the library's language](documents.md#DocumentsInOurLanguage)
 - Programs assembled here: [The page's program](sdlc.md#PageProgram)
 
 <a id="Local"></a>
@@ -791,7 +791,7 @@ The machine where `trame` is started: real files, real terminal, real clock.
 
 - Owner: trame
 - Deploys: [Trame on the command line](#TrameCli), [Trame's SDLC](sdlc.md#TrameSdlc)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in Trame's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
 - Runs the programs of: [Into the main branch](sdlc.md#IntoMain), [The next generation](sdlc.md#NextGeneration), [The repository as decided](sdlc.md#RepositorySet)
 
 <a id="Session"></a>
@@ -803,7 +803,7 @@ The machine where `trame` is started: real files, real terminal, real clock.
 A machine in Anthropic's cloud where Claude works on Trame's repository: real files and terminal, like Local, but GitHub is reached through a proxy that refuses its GraphQL and offers routes of its own (E3).
 
 - Owner: trame
-- Technical choices: [Documents written in Trame's language](documents.md#DocumentsInOurLanguage), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [What the machine must also have](sdlc.md#WhatTheMachineMustHave)
+- Technical choices: [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [What the machine must also have](sdlc.md#WhatTheMachineMustHave)
 
 <a id="Test"></a>
 
@@ -816,5 +816,5 @@ The scenarios: the engine reads the real files of the example (or of the project
 - Owner: trame
 - The build evaluates here: true
 - Deploys: [Trame on the command line](#TrameCli)
-- Scenarios: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [A build planned](command-scenarios.md#BuildPlanned), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [The page exported](command-scenarios.md#PageExported), [The page of the graph](command-scenarios.md#PageOfTheGraph), [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [A view in the terminal](command-scenarios.md#ViewsInTheTerminal), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in Trame's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Scenarios: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [A build planned](command-scenarios.md#BuildPlanned), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [The page exported](command-scenarios.md#PageExported), [The page of the graph](command-scenarios.md#PageOfTheGraph), [A page without a browser](command-scenarios.md#PageWithoutABrowser), [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [A view in the terminal](command-scenarios.md#ViewsInTheTerminal), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)

@@ -11,7 +11,7 @@ import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBund
 import {
   ShowView, CommandOrView, RenderView, EmitPayload, Assemble, Assembler, TestKinds, TakeSnapshot, Publish, Audit, Release, WriteManifest, Export, Run, Dev,
   Deliver, Ship, RecordEvidence, Doctor, Advance, Build, Plan, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
-  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns,
+  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
 import { SyntaxReader, BodyChecks } from "./syntax"
@@ -23,7 +23,7 @@ import { BuildComparison, PayloadDifferences, CommandWords, DevDebounce } from "
 import { ServerKept, Waiting, ServerInMemory, MachineTimers } from "#std/running"
 import { Drivers } from "./languages"
 import { Page, GraphPacking, GzipInBase64, PageWords, SheetsBesideTheLibrary } from "#documents/page"
-import { PageScript } from "./page"
+import { PageScript, PageProgram } from "./page"
 import { DevService } from "#documents/page"
 import { Doctype } from "#documents/html"
 import { NamesLed } from "./delivery"
@@ -36,7 +36,7 @@ import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, Attribution } from "./s
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
-import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi } from "./conventions"
+import { TrameCommands, Layout, LanguageNames, ProjectStart, FrozenApi, WhatAProjectTakes } from "./conventions"
 import { LocalPaths, PackagesByOrigin, LocalRegistry } from "./platform"
 import { ScenarioMessages, DriverMessages, OutputMessages, CommandMessages, PlatformMessages, AdvanceMessages, CompilerMessages } from "./messages"
 import { GnuPositions, TextFile } from "#std/text"
@@ -572,14 +572,14 @@ export const RegistryFilled = scenario({
  */
 export const ProjectStarted = scenario({
   owner: "trame",
-  verifies: [Init, ReferencesModule],
+  verifies: [Init, ReferencesModule, Taking],
   env: Test,
   deps: {
     init: Init, processLog: ProcessLog, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, projects: ScenarioProjects,
     samples: ProjectSamples, start: ProjectStart, pin: EnginePin, line: TrameCommands, exitStatus: ExitStatus, messages: ScenarioMessages,
-    names: LanguageNames, specifiers: NodeModuleSpecifiers, language: TypeScript, texts: Texts,
+    names: LanguageNames, specifiers: NodeModuleSpecifiers, language: TypeScript, texts: Texts, what: WhatAProjectTakes,
   },
-  body: ({ init, processLog, writeLog, currentProcess, paths, layout, projects, samples, start, pin, line, exitStatus, messages, names, specifiers, language, texts }) =>
+  body: ({ init, processLog, writeLog, currentProcess, paths, layout, projects, samples, start, pin, line, exitStatus, messages, names, specifiers, language, texts, what }) =>
     async (check) => {
       processLog.enter(projects.started)
       processLog.answer(texts.empty, exitStatus.success)
@@ -596,6 +596,9 @@ export const ProjectStarted = scenario({
       check(messages.startedReferences(), references.includes(start.language) && references.includes(names.name))
       const [guide] = start.guides
       check(messages.startedGuide(), written.has(paths.join(home, guide)) && written.has(paths.join(home, start.pointer)))
+      // What it takes from the libraries (since g139): each composition, in an environment of its own.
+      const taken = written.get(paths.join(home, layout.sources, what.module + extension)) ?? texts.empty
+      check(messages.startedTakes(), what.places.every((place) => taken.includes(place.choice) && taken.includes(place.environment)) && taken.includes(what.decision))
       check(messages.startedManifest(), processLog.started().some((s) => s.args.includes(line.manifest)))
       // Run again (since g120): everything is found, nothing written.
       const before = JSON.stringify([...writeLog.written()])
@@ -608,22 +611,25 @@ export const ProjectStarted = scenario({
 /**
  * A project repaired
  * In the example, which has its configuration and its goals, trame init writes only what it lacks (the guide for
- * agents, the skill, the file that points to them), then has the manifest written; run a second time, it writes nothing.
+ * agents, the skill, the file that points to them; what it takes from the libraries, and the libraries it lacks in its
+ * configuration), then has the manifest written; run a second time, it writes nothing.
  */
 export const ProjectRepaired = scenario({
   owner: "trame",
-  verifies: [Init, AddOns],
+  verifies: [Init, AddOns, Taking],
   env: Test,
   deps: {
     init: Init, processLog: ProcessLog, writeLog: WriteLog, currentProcess: Process, paths: Paths, start: ProjectStart, samples: ProjectSamples,
-    line: TrameCommands, exitStatus: ExitStatus, texts: Texts, messages: ScenarioMessages,
+    line: TrameCommands, exitStatus: ExitStatus, texts: Texts, messages: ScenarioMessages, what: WhatAProjectTakes, layout: Layout, language: TypeScript,
   },
-  body: ({ init, processLog, writeLog, currentProcess, paths, start, samples, line, exitStatus, texts, messages }) => async (check) => {
+  body: ({ init, processLog, writeLog, currentProcess, paths, start, samples, line, exitStatus, texts, messages, what, layout, language }) => async (check) => {
     const home = currentProcess.cwd()
     processLog.answer(texts.empty, exitStatus.success)
     const r = await init({ params: { command: line.init }, body: { args: [line.by, samples.handCheck.tester] } })
     const written = [...writeLog.written().keys()].map((p) => paths.relative(home, p)).sort()
-    const lacked = [...start.guides, start.pointer].sort()
+    // What it takes from the libraries (since g139), and the libraries it lacks, named in its configuration.
+    const [extension] = language.extensions
+    const lacked = [...start.guides, start.pointer, paths.join(layout.sources, what.module + extension), layout.configuration].sort()
     check(messages.repairedGuides(), r.status === exitStatus.success && JSON.stringify(written) === JSON.stringify(lacked))
     const before = JSON.stringify([...writeLog.written()])
     processLog.answer(texts.empty, exitStatus.success)
@@ -1089,6 +1095,24 @@ export const EngineApiGiven = scenario({
     // A directory without a configuration is no project (since g125).
     const refused = await preparation.api().compile(d.layout.documents, o.today).then(() => false, () => true)
     check(messages.apiRefusesWhatIsNoProject(d.layout.documents), refused)
+  },
+})
+
+/**
+ * A page without a browser
+ * The example takes no page: libs/documents' program is assembled in none of its environments, and the engine says so,
+ * naming the program, rather than give another's (since g139).
+ */
+export const PageWithoutABrowser = scenario({
+  owner: "trame",
+  verifies: [ProjectPage],
+  env: Test,
+  deps: { page: ProjectPage, preparation: Preparation, program: PageProgram, writing: FileWriting, line: TrameCommands, messages: ScenarioMessages },
+  body: (d) => async (check) => {
+    const o = d.preparation.options(d.line.build, [], d.line.build)
+    const ctx = await d.preparation.prepare(o)
+    const refused = await d.page.script(o, ctx, d.writing).then(() => undefined, (e: Error) => e.message)
+    check(d.messages.pageWithoutABrowser(), refused !== undefined && refused.includes(d.program.component))
   },
 })
 
