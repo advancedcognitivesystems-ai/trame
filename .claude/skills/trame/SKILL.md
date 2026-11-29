@@ -94,6 +94,8 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
   its launcher (`<name>.node.ts`, g99), which leads the names the same way before it runs the program. A reference
   behind the newest version its origin holds is warned: `trame upgrade [package…]` moves it, then runs the manifest,
   which installs the packages when the lockfile disagrees (g100); commit the lockfile, a CI installs with `npm ci`.
+- TypeScript is std's (std 0.34.0): the language in `#std/languages`, its syntax elements in `#std/typescript`;
+  Trame keeps only the writer of its programs. A library writes TypeScript with std's elements, never Trame's.
 - The page is libs/documents' (documents 0.5.0): `Page`, its look, its words and its program `PageApp`, offered (no
   environment): a project assembles it for its browser environment with the browser's realizations the library offers;
   the engine bundles it (`TheProject.page()`). `trame payload`, `export` and `dev` are libs/commands' (0.5.0), on the

@@ -162,7 +162,8 @@ The move took two generations, because the generation that assembles the first E
 of kinds and views; the **libraries** (what belongs to one); the **architecture** (the ports, the effects,
 the environments Local, Test and Browser, the component `TrameCli`, three rules); the **platform** and **the page in a
 browser** (Trame's environment Browser runs libs/documents' page, with its realizations); the **standards**; the
-languages Trame reads and writes (**syntax**, **typescript**, **terraform**, **languages**); the **documents** (the
+languages Trame reads and writes (**syntax**, **typescript** (the writer of its programs: the language and its syntax
+are std's since std 0.34.0), **terraform**, **languages**); the **documents** (the
 language Trame realizes for libs/documents); the **conventions** and the **messages**; the **engine**, the
 **rendering** (which syntaxes Trame chooses) and the **page** (its program bundled); the **commands**; the **generations**, the
 **releases** and the **packages**; the **scenarios**. The structures bodies share, the published standards and the
@@ -845,7 +846,11 @@ evaluates (`TreeSitterQueries`), and it watches every word of its globals vocabu
 literal are a catalog (`LiteralRoles`), its categories and its display decisions (`LiteralCategories`,
 `LiteralDisplay`). The reader's body writes no literal.
 
-Since g32, Trame reads HTML and CSS too (`html.HtmlMarkup`, `html.CssStyleSheets`). In markup, the values are the
+TypeScript is std's since std 0.34.0 (g138): the language (`std/languages.TypeScript`, with `WorldGlobals` and
+`TypeScriptLibraries`) and its syntax elements (`#std/typescript`), which Trame's writer composes its programs with and
+libs/documents' page its scripts; Trame keeps the writer and the names it gives (`ProgramNames`).
+
+Since g32, Trame reads HTML and CSS too (std's since std 0.29.0: `std/languages.HtmlMarkup`, `CssStyleSheets`). In markup, the values are the
 values of attributes and the texts, character references decoded; a class, an id and the attributes that refer to an id
 are names. In a sheet, the values are numbers with their units, colours and texts; a property, a keyword, a variable and
 the value an attribute selector matches are names; a `url()` or an `@import` reaches outside; the variables a sheet

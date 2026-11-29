@@ -286,8 +286,10 @@ says too.
 
 Reading a language is a primitive of the engine too (g128–g129, std 0.29.0): a `language` node's reader may be std's
 port `LanguageReading`, which `ReadByTheEngine` realizes with the engine's reader (`EngineApi.reader`). The languages the
-engine reads for every project are std's (`#std/languages`: `HtmlMarkup`, `CssStyleSheets`, and `TreeSitterQueries`,
-the standard their queries are written in): a syntax element of any library names them, and what it writes is read back
+engine reads for every project are std's (`#std/languages`: `HtmlMarkup`, `CssStyleSheets`, `TypeScript` since std
+0.34.0 (g138) with its `WorldGlobals` and `TypeScriptLibraries`, and `TreeSitterQueries`, the standard their queries are
+written in; the syntax elements of TypeScript are `#std/typescript`, with which Trame's writer composes its programs and
+libs/documents' page its scripts): a syntax element of any library names them, and what it writes is read back
 where the project's build evaluates, once a binding of the project chooses `ReadByTheEngine` there (Trame's
 `StdLanguagesRead`, std's `ReadInTheEngine`). The language the documents are written in is the engine's, which the views
 speak: `libs/documents` declares it as a port, `DocumentLanguage` (its tag and its marks), with `Dates`, `Lists`,
@@ -296,8 +298,8 @@ and the engine's `g.lib`, the renderers and the page read the library's nodes. T
 g131 (documents 0.2.0): `Rendering`, one walk of a document given a syntax; the ports and renderers of files and of the
 terminal (`FileSyntax`, `FileRendering`; `TerminalSyntax`, `TerminalRendering`) with Markdown and Mermaid, and the
 terminal's text; `Common` and the renderers' words (`RenderingMessages`); the format decisions and the `Palette`, which
-a project amends in its graph. Trame's page declares its own ports and gives the library's renderer its HTML
-(`PageRendering`) until the page moves there, with export, dev and payload. Trame's reference syntax (`module.Name`) is
+a project amends in its graph; the page's renderer in HTML too since documents 0.5.0 (`PageRendering`). Trame's
+reference syntax (`module.Name`) is
 std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its lines with the library's
 `TerminalText` (commands 0.2.0).
 
@@ -797,6 +799,9 @@ elements), a port answered differently in several environments is answered as in
 - A body that reads through the running engine (std's `ReadByTheEngine`) cannot do it while a program is wired, nor in
   an engine's own command that runs none: `Page` loads its languages when a page is first asked (documents 0.5.1), and
   the engine's own export and dev run as the engine (`preparation.asTheEngine`).
+- A language moved into a library is read with the reader its node names: std's `TypeScript` names `LanguageReading`,
+  which a project realizes where its build evaluates (Trame: `ReadByTheEngine`, in Test and Local). The engine still
+  reads every body with its own reader and the language's description: the reader of the node only plays its examples.
 - A function cannot depend on a port that writes (Trame's rule "Only commands write"): what records an amendment is
   handed to the function by the command that asks it (`amending.amend(o, asked, place)`).
 - A Markdown link is written from the document it is in (g131: the renderer gives the syntax the document's file,
