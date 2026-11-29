@@ -70,10 +70,10 @@ flowchart TB
     n58["The manifest written<br/><small>Scenario</small>"]:::held
     n59["The packages audited<br/><small>Scenario</small>"]:::held
     n60["The packages upgraded<br/><small>Scenario</small>"]:::held
-    n61["The page delivered<br/><small>Scenario</small>"]:::held
-    n62["The page exported<br/><small>Scenario</small>"]:::held
-    n63["The page of the graph<br/><small>Scenario</small>"]:::held
-    n64["A page without a browser<br/><small>Scenario</small>"]:::held
+    n61["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
+    n62["The page delivered<br/><small>Scenario</small>"]:::held
+    n63["The page exported<br/><small>Scenario</small>"]:::held
+    n64["The page of the graph<br/><small>Scenario</small>"]:::held
     n65["The graph in the intermediate format<br/><small>Scenario</small>"]:::held
     n66["What a plan is checked with<br/><small>Decision</small>"]:::neutral
     n67["A command of the project<br/><small>Scenario</small>"]:::held
@@ -922,48 +922,46 @@ flowchart TB
   n60 -->|Depends on| n75
   n60 -->|Depends on| n129
   n60 -->|Depends on| n231
-  n61 -->|Verifies| n92
-  n61 -->|Verifies| n135
+  n61 -->|Verifies| n104
   n61 -->|In| n30
-  n61 -->|Depends on| n92
-  n61 -->|Depends on| n20
-  n61 -->|Depends on| n33
-  n61 -->|Depends on| n75
-  n61 -->|Depends on| n69
+  n61 -->|Depends on| n104
+  n61 -->|Depends on| n102
   n61 -->|Depends on| n129
   n61 -->|Depends on| n231
-  n62 -->|Verifies| n98
-  n62 -->|Verifies| n157
+  n62 -->|Verifies| n92
+  n62 -->|Verifies| n135
   n62 -->|In| n30
-  n62 -->|Depends on| n95
-  n62 -->|Depends on| n98
+  n62 -->|Depends on| n92
   n62 -->|Depends on| n20
   n62 -->|Depends on| n33
-  n62 -->|Depends on| n29
-  n62 -->|Depends on| n174
-  n62 -->|Depends on| n19
-  n62 -->|Depends on| n17
-  n62 -->|Depends on| n125
+  n62 -->|Depends on| n75
+  n62 -->|Depends on| n69
   n62 -->|Depends on| n129
   n62 -->|Depends on| n231
-  n63 -->|Verifies| n255
-  n63 -->|Verifies| n264
-  n63 -->|Verifies| n292
+  n63 -->|Verifies| n98
+  n63 -->|Verifies| n157
   n63 -->|In| n30
   n63 -->|Depends on| n95
-  n63 -->|Depends on| n255
+  n63 -->|Depends on| n98
+  n63 -->|Depends on| n20
+  n63 -->|Depends on| n33
+  n63 -->|Depends on| n29
   n63 -->|Depends on| n174
   n63 -->|Depends on| n19
-  n63 -->|Depends on| n3
-  n63 -->|Depends on| n29
+  n63 -->|Depends on| n17
+  n63 -->|Depends on| n125
   n63 -->|Depends on| n129
   n63 -->|Depends on| n231
-  n64 -->|Verifies| n104
+  n64 -->|Verifies| n255
+  n64 -->|Verifies| n264
+  n64 -->|Verifies| n292
   n64 -->|In| n30
-  n64 -->|Depends on| n104
-  n64 -->|Depends on| n102
-  n64 -->|Depends on| n254
-  n64 -->|Depends on| n7
+  n64 -->|Depends on| n95
+  n64 -->|Depends on| n255
+  n64 -->|Depends on| n174
+  n64 -->|Depends on| n19
+  n64 -->|Depends on| n3
+  n64 -->|Depends on| n29
   n64 -->|Depends on| n129
   n64 -->|Depends on| n231
   n65 -->|Verifies| n95

@@ -1121,6 +1121,40 @@ Standard · `RouteSyntax`
 - Source: Trame, the trigger of an HTTP entry point (kinds/entry-point.ts, http)
 - Constants: { separator: { value: /, meaning: Separates the segments of a path }, parameter: { value: :, meaning: Begins a segment that is a parameter: what follows is its name } }
 
+## Reservations · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **unknown**
+
+- Decided by: karim
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Cancel without stress
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **unknown**
+
+- Decided by: karim
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: karim
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: karim
+
 ## Still open
 
 - Decide "Legal cap on cancellation fees" · karim

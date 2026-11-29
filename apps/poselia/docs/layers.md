@@ -266,6 +266,13 @@ flowchart TB
     n224["three.js<br/><small>Package</small>"]:::held
     n225["three.js, its types<br/><small>Package</small>"]:::held
   end
+  subgraph taken["Poselia · What it takes"]
+    n226["commands<br/><small>Package</small>"]:::neutral
+    n227["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
+    n228["documents<br/><small>Package</small>"]:::neutral
+    n229["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::unknown
+    n230["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+  end
   n0 -->|Implements| n16
   n0 -->|Depends on| n9
   n0 -->|Depends on| n82
@@ -829,6 +836,13 @@ flowchart TB
   n219 -->|Depends on| n222
   n219 -->|Depends on| n223
   n219 -->|Depends on| n221
+  n226 -->|Serves| n134
+  n227 -->|In| n162
+  n228 -->|Serves| n134
+  n229 -->|In| n13
+  n230 -->|Serves| n134
+  n230 -->|Applied by| n227
+  n230 -->|Applied by| n229
   n23 -.->|Depends on| n24
   n23 -.->|Depends on| n31
   n23 -.->|Depends on| n40

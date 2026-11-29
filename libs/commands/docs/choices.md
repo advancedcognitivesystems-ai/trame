@@ -2,32 +2,38 @@
 
 *What answers each port in each environment on 29 November 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **10 technical choices for 22 ports, in 2 environments**
+> **12 technical choices for 28 ports, in 4 environments**
 
-| Port | Test | Served |
-|---|---|---|
-| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
-| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) |
-| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) |
-| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) |
-| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) |
-| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) |
-| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) |
-| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) |
-| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) |
-| [The project at hand](../.trame/std/docs/engine.md#TheProject) | [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere) | [The small project, served](scenarios.md#TheSmallProjectServed) |
-| [The project of a scenario](../.trame/std/docs/engine.md#ProjectOfTheScenario) | [Which project the scenarios compile](scenarios.md#TheSmallProject) | [Which project the scenarios compile](scenarios.md#TheSmallProject) |
-| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) |
-| [The clock](../.trame/std/docs/running.md#TheClock) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) |
-| [Timers](../.trame/std/docs/running.md#Waiting) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) |
-| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) |
-| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) |
-| [The server asked](../.trame/std/docs/running.md#ServerKept) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) |
-| [The lines printed](../.trame/std/docs/running.md#LinesKept) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) |
-| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | — |
-| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | — |
-| [Project files](../.trame/std/docs/tooling.md#Files) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) |
-| [Files written](../.trame/std/docs/tooling.md#FilesKept) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) |
+| Port | Test | Served | Local | Browser |
+|---|---|---|---|---|
+| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
+| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
+| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
+| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
+| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
+| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
+| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
+| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
+| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
+| [The project at hand](../.trame/std/docs/engine.md#TheProject) | [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere) | [The small project, served](scenarios.md#TheSmallProjectServed) | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
+| [The project of a scenario](../.trame/std/docs/engine.md#ProjectOfTheScenario) | [Which project the scenarios compile](scenarios.md#TheSmallProject) | [Which project the scenarios compile](scenarios.md#TheSmallProject) | — | — |
+| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
+| [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
+| [The clock](../.trame/std/docs/running.md#TheClock) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
+| [Timers](../.trame/std/docs/running.md#Waiting) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
+| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
+| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) | [The standard output](../.trame/std/docs/running.md#StandardOutput) | — |
+| [The server asked](../.trame/std/docs/running.md#ServerKept) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) | [A server in memory](../.trame/std/docs/running.md#ServerInMemory) | — | — |
+| [The lines printed](../.trame/std/docs/running.md#LinesKept) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) | [Lines kept](../.trame/std/docs/running.md#LinesInMemory) | — | — |
+| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
+| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
+| [Project files](../.trame/std/docs/tooling.md#Files) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
+| [Files written](../.trame/std/docs/tooling.md#FilesKept) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | — | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
@@ -93,7 +99,8 @@ Consequences: The commands run in the engine's process, which imports their prog
 - Takes: [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applies: [Taken whole](compositions.md#TakenWhole)
+- Applies: [The commands, taken whole](compositions.md#CommandsTakenWhole)
+- Taken by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 
 ## Commands · Scenarios
 
@@ -316,3 +323,85 @@ Context: A bundle is compiled in a fresh process of the engine on a machine: a s
 - Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applies: [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes)
+
+## Commands · What it takes
+
+<a id="CommandsTaken"></a>
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+`CommandsTaken` · `src/taken.ts:26` · status: **held**
+
+Taken whole in Local, written by trame init.
+
+In [Local](taken.md#Local):
+
+Takes [The commands on a machine](compositions.md#CommandsOnAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command build | [Build](commands.md#Build) | a command of a library |
+| the command dev | [Dev](commands.md#Dev) | a command of a library |
+| the command export | [Export](commands.md#Export) | a command of a library |
+| the command payload | [Payload](commands.md#Payload) | a command of a library |
+| the command plan | [Plan](commands.md#Plan) | a command of a library |
+| the command snapshot | [Snapshot](commands.md#Snapshot) | a command of a library |
+| the command view | [View](commands.md#View) | a command of a library |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | a function |
+| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | an implementation |
+| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | an implementation |
+| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal) | a function |
+| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown) | a function |
+| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | a function |
+| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | a function |
+| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | a function |
+| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | a function |
+| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | a function |
+| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | a function |
+| [The project at hand](../.trame/std/docs/engine.md#TheProject) | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | an implementation |
+| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | an implementation |
+| [The clock](../.trame/std/docs/running.md#TheClock) | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | an implementation |
+| [Timers](../.trame/std/docs/running.md#Waiting) | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | an implementation |
+| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | an implementation |
+| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | [The standard output](../.trame/std/docs/running.md#StandardOutput) | an implementation |
+| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | a function |
+| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | an implementation |
+| [Project files](../.trame/std/docs/tooling.md#Files) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | an implementation |
+
+Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+
+- Decided by: trame
+- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Plan](commands.md#Plan), [Build](commands.md#Build), [Snapshot](commands.md#Snapshot), [View](commands.md#View), [Payload](commands.md#Payload), [Export](commands.md#Export), [Dev](commands.md#Dev), [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [The machine's clock](../.trame/std/docs/running.md#MachineClock), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing), [The standard output](../.trame/std/docs/running.md#StandardOutput), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
+- Takes: [The commands on a machine](compositions.md#CommandsOnAMachine)
+- In: [Local](taken.md#Local)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
+
+<a id="PageTaken"></a>
+
+### What the libraries offer, taken: ThePageInABrowser
+
+`PageTaken` · `src/taken.ts:32` · status: **held**
+
+Taken whole in Browser, written by trame init.
+
+In [Browser](taken.md#Browser):
+
+Takes [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) | an implementation |
+| [Decompression](../.trame/documents/docs/browser.md#Decompression) | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) | an implementation |
+| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) | an implementation |
+| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) | an implementation |
+| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) | an implementation |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | a function |
+| [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) | an implementation |
+
+Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+
+- Decided by: trame
+- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading), [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow), [Local storage](../.trame/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments), [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression)
+- Takes: [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser)
+- In: [Browser](taken.md#Browser)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

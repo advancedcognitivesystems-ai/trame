@@ -10,9 +10,9 @@
 
 ### Bundle of the page
 
-`PageBundle` · `src/page.ts:24`
+`PageBundle` · `src/page.ts:25`
 
-How esbuild bundles the page's program: a module, since the program waits at its top level for what it builds, for browsers that run ES2022, without licence comments, in UTF-8.
+How esbuild bundles the page's program: a module, since the program waits at its top level for what it builds, for browsers that run ES2022, without licence comments, in UTF-8; given as a text, read as TypeScript, what it imports by a relative path found from where it would be written, by a plugin of that name.
 
 | Case | Value |
 |---|---|
@@ -20,6 +20,8 @@ How esbuild bundles the page's program: a module, since the program waits at its
 | target | es2022 |
 | legalComments | none |
 | charset | utf8 |
+| loader | ts |
+| program | { plugin: trame-program, relative: ^\.\.?/ } |
 
 - Decided by: trame
 - Used by: [Deliver](commands.md#Deliver), [The project's page](commands.md#ProjectPage), [The page's program, bundled](#PageScript)
@@ -28,7 +30,7 @@ How esbuild bundles the page's program: a module, since the program waits at its
 
 ### The page's program
 
-`PageProgram` · `src/page.ts:45`
+`PageProgram` · `src/page.ts:46`
 
 The component a project assembles for its page: libs/documents' (since documents 0.5.0), by its reference.
 
@@ -37,7 +39,7 @@ The component a project assembles for its page: libs/documents' (since documents
 | component | documents/browser.PageApp |
 
 - Decided by: trame
-- Used by: [A page without a browser](command-scenarios.md#PageWithoutABrowser), [The project's page](commands.md#ProjectPage)
+- Used by: [The project's page](commands.md#ProjectPage)
 
 ## Architecture decision
 
@@ -45,7 +47,7 @@ The component a project assembles for its page: libs/documents' (since documents
 
 ### The page is the library's
 
-`ThePageIsTheLibrarys` · `src/page.ts:69` · status: **held**
+`ThePageIsTheLibrarys` · `src/page.ts:70` · status: **held**
 
 Trame's page moved into libs/documents (documents 0.5.0), with its program; the engine bundles the program and gives Page what it reads with.
 
@@ -68,7 +70,7 @@ Consequences: Page and the page's program are libs/documents'; the engine bundle
 
 ### The page's program, bundled
 
-`PageScript` · `src/page.ts:34` · status: **held**
+`PageScript` · `src/page.ts:35` · status: **held**
 
 The page's program as the assembly writes it for the environment Browser, bundled by esbuild once: what a command that writes a page gives Page, and what the engine's API gives a command of a library (since g136).
 
@@ -87,7 +89,7 @@ The page's program as the assembly writes it for the environment Browser, bundle
 
 ### How the engine makes a page
 
-`PageMadeOnTheMachine` · `src/page.ts:55` · status: **held**
+`PageMadeOnTheMachine` · `src/page.ts:56` · status: **held**
 
 On a machine and in the scenarios, Page reads its style sheets beside the library and the graph a page carries is compressed with gzip.
 

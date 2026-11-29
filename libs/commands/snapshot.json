@@ -375,9 +375,9 @@
       }
     },
     {
-      "id": "compositions.TakenWhole",
+      "id": "compositions.CommandsTakenWhole",
       "kind": "adr",
-      "title": "Taken whole",
+      "title": "The commands, taken whole",
       "fields": {
         "owner": "trame",
         "context": "Every project chooses the same commands and the same realizations for them: written in each, the list would be copied, and fall out of step with each release.",
@@ -407,10 +407,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "../documents/releases/0.6.0"
+        "at": "../documents/releases/0.6.1"
       }
     },
     {
@@ -546,6 +546,32 @@
         "date": "2026-11-28",
         "what": "The page's commands, the engine's before: payload (the graph at each date a page offers, rendered for files, the terminal and the page), export (libs/documents' page, compiled at each date by the engine in a fresh process, its program the engine's) and dev (the page served, compiled again after each save, amendments prepared by the engine), with what the last change changed, moved here",
         "fingerprint": "fc96f093bda0ffe4",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-11-29",
+        "what": "A composition offered whole: the commands every project runs, with what they need on a machine; documents 0.6.0",
+        "fingerprint": "0fddfa2555f5fcd8",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_1",
+      "kind": "release",
+      "title": "Version 0.6.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.1",
+        "date": "2026-11-29",
+        "what": "The commands, taken whole: the decision named apart from the documents'; documents 0.6.1",
+        "fingerprint": "c2c8697989e35673",
         "language": "shared"
       }
     },
@@ -1070,6 +1096,53 @@
       "fields": {
         "owner": "trame"
       }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      }
     }
   ],
   "edges": [
@@ -1284,12 +1357,12 @@
       "kind": "serves"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.CommandsTakenWhole",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.CommandsTakenWhole",
       "to": "compositions.CommandsOnAMachine",
       "kind": "appliedBy"
     },
@@ -1350,6 +1423,16 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
@@ -1942,6 +2025,71 @@
       "from": "sdlc.VersionMode",
       "to": "sdlc.CallersIdentified",
       "kind": "obligations"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Plan",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Build",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Snapshot",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.View",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Payload",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Export",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "compositions.CommandsOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
     }
   ],
   "open": []

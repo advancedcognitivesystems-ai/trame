@@ -18,7 +18,7 @@ import type { NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import type { TextFile } from "#std/text"
 import type { Texts, Counts } from "#std/algebra"
 import type { LanguageDescription } from "../../../trame/kernel"
-import type { ConstDeclaration, Call, ExportDeclaration, DocBlock, InlineArray, ModuleTitle, NamedImport, ObjectLiteral, Property, StringLiteral, TypeScriptSyntax } from "#std/typescript"
+import type { ConstDeclaration, Call, ExportDeclaration, DocBlock, InlineArray, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, Property, StringLiteral, TypeScriptSyntax } from "#std/typescript"
 
 export interface Deps {
   what: ProvidedBy<typeof WhatAProjectTakes>
@@ -42,6 +42,8 @@ export interface Deps {
   constant: ProvidedBy<typeof ConstDeclaration>
   call: ProvidedBy<typeof Call>
   object: ProvidedBy<typeof ObjectLiteral>
+  /** An object on several lines: the decision's reasons. */
+  block: ProvidedBy<typeof ObjectBlock>
   property: ProvidedBy<typeof Property>
   text: ProvidedBy<typeof StringLiteral>
   imports: ProvidedBy<typeof NamedImport>
@@ -100,7 +102,8 @@ const body = (deps: Deps) => {
     const created = chosen.filter((c) => c.found === undefined).map((c) => c.place.environment)
     const existing = chosen.flatMap((c) => (c.found === undefined ? [] : [c.found]))
 
-    // The libraries named, each one the project does not reference yet (but itself, which leads to its own sources).
+    // The libraries what it takes is written with, each one the project does not reference yet (but itself, which leads
+    // to its own sources).
     const dirs = deps.project.projectDirs(p.root)
     const home = deps.project.projectDirs(p.home)
     // A library's own decision is applied there, not adopted.
@@ -113,8 +116,13 @@ const body = (deps: Deps) => {
       ...packages.filter((v) => v.field(PackageField.joins) === PackageJoins.library).map((v) => String(v.field(PackageField.name))),
       ...dirs.libraries.map((lib) => lib.name),
     ])
-    const missing = home.libraries.filter((lib) => named.some((n) => n.library === lib.name) && !referenced.has(lib.name) && lib.name !== dirs.name)
+    const missing = home.libraries.filter((lib) => what.libraries.includes(lib.name) && !referenced.has(lib.name) && lib.name !== dirs.name)
     const declared = counts.any(packages) ? missing : []
+    // What it serves: what the language it is written in serves, or its first goal; a library it builds on, and the
+    // decision, serve it.
+    const [language] = packages.filter((v) => v.field(PackageField.joins) === PackageJoins.language)
+    const [goal] = g ? [...(language ? g.from(language).out(EdgeName.serves).nodes() : []), ...g.all(KindName.goal).nodes().filter(own)] : []
+    const served = goal === undefined ? undefined : { goal: goal.id, from: specifiers.current + goal.module }
 
     // The module: the kinds, the libraries' nodes, the project's environments, then what it declares.
     const sources = join(p.root, layout.sources)
@@ -137,27 +145,29 @@ const body = (deps: Deps) => {
       deps.imports([KindName.adr], kind(what.kinds.adr)),
       ...(counts.any(created) ? [deps.imports([KindName.environment], kind(what.kinds.environment))] : []),
       ...(counts.any(declared) ? [deps.imports([start.packageFacade], kind(start.packageKind))] : []),
+      ...(served !== undefined ? [deps.imports([served.goal], served.from)] : []),
       ...[...byModule].map(([from, names]) => deps.imports(names, from)),
       texts.empty,
       ...deps.references.declarations(start.packageFacade, declared.map((lib) => ({
         node: lib.name + start.library, doc: [messages.initLibrary(lib.name), messages.initLibraryDoc()], owner: p.owner, name: lib.name,
         version: lib.version ?? texts.empty, joins: PackageJoins.library, at: relative(p.root, lib.root),
-      }))),
+      })), served),
       ...created.flatMap((name) => [
         deps.doc([name, messages.initTakenEnvironment()]),
         deps.exported(deps.constant(name, deps.call(KindName.environment, [deps.object([owner])]))),
         texts.empty,
       ]),
       ...chosen.flatMap((c) => [
-        deps.doc([c.place.choice, messages.initTakenChoice(c.place.takes.map((ref) => parts(ref).name))]),
+        deps.doc([messages.initTakenChoiceTitle(c.place.takes.map((ref) => parts(ref).name)), messages.initTakenChoice(environmentOf(c))]),
         deps.exported(deps.constant(c.place.choice, deps.call(KindName.binding, [deps.object([
           owner, property(BindingEdge.takes, deps.list(c.place.takes.map((ref) => parts(ref).name))), property(EdgeName.environments, deps.list([environmentOf(c)])),
         ])]))),
         texts.empty,
       ]),
       deps.doc([messages.initTakenDecision(), messages.initTakenDecisionDoc()]),
-      deps.exported(deps.constant(what.decision, deps.call(KindName.adr, [deps.object([
+      deps.exported(deps.constant(what.decision, deps.call(KindName.adr, [deps.block([
         owner, property(ReasonField.context, text(messages.initTakenContext())), property(ReasonField.consequences, text(messages.initTakenConsequences())),
+        ...(served === undefined ? [] : [property(EdgeName.serves, deps.list([served.goal]))]),
         ...(counts.any(adopted) ? [property(AdrEdge.adopts, deps.list(adopted.map((n) => n.name)))] : []),
         property(EdgeName.appliedBy, deps.list(chosen.map((c) => c.place.choice))),
       ])]))),

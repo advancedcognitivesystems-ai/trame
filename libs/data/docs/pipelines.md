@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 8 of 9 obligations hold.**
+> **The next version does not ship yet: 9 of 10 obligations hold.**
 
 For the target version.
 
@@ -17,14 +17,15 @@ flowchart TB
   n0["The library of data<br/><small>Artefact</small>"]:::unknown
   n1["An entity is described once<br/><small>Architecture decision</small>"]:::held
   n2["The library's scenarios keep what they write as a product would<br/><small>Architecture decision</small>"]:::held
-  n3["Documents kept in the preferences<br/><small>Scenario</small>"]:::held
-  n4["Records kept in SQL<br/><small>Scenario</small>"]:::held
-  n5["PostgreSQL's statements<br/><small>Scenario</small>"]:::held
-  n6["Records seeded<br/><small>Scenario</small>"]:::held
-  n7["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
-  n8["The next version<br/><small>Shipment</small>"]:::unknown
-  n1 -->|Applied by| n7
-  n8 -->|Ships| n0
+  n3["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  n4["Documents kept in the preferences<br/><small>Scenario</small>"]:::held
+  n5["Records kept in SQL<br/><small>Scenario</small>"]:::held
+  n6["PostgreSQL's statements<br/><small>Scenario</small>"]:::held
+  n7["Records seeded<br/><small>Scenario</small>"]:::held
+  n8["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
+  n9["The next version<br/><small>Shipment</small>"]:::unknown
+  n1 -->|Applied by| n8
+  n9 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -41,12 +42,13 @@ flowchart TB
 | 3 | prove | [The library of data](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 27 November 2026 by claude  |
 | 4 | prove | [An entity is described once](principles.md#DescribedOnce) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
 | 5 | prove | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Documents, in memory](scenarios.md#InMemory) | **held** |  |
-| 6 | prove | [Documents kept in the preferences](scenarios.md#DocumentsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 7 | prove | [Records kept in SQL](scenarios.md#RecordsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 8 | prove | [PostgreSQL's statements](scenarios.md#PostgresStatements) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [PostgreSQL's tables](records.md#PostgresTables) | **held** |  |
-| 9 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
-| 10 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 11 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 27 November 2026 by claude `evidence/shipments/NextVersion-2026-11-27-1741c03f.json` |
+| 6 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** |  |
+| 7 | prove | [Documents kept in the preferences](scenarios.md#DocumentsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 8 | prove | [Records kept in SQL](scenarios.md#RecordsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 9 | prove | [PostgreSQL's statements](scenarios.md#PostgresStatements) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [PostgreSQL's tables](records.md#PostgresTables) | **held** |  |
+| 10 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
+| 11 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 12 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 27 November 2026 by claude `evidence/shipments/NextVersion-2026-11-27-1741c03f.json` |
 
 `trame ship NextVersion --by <name>`
 

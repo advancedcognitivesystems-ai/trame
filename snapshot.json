@@ -1059,6 +1059,23 @@
       }
     },
     {
+      "id": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "kind": "scenario",
+      "title": "The example's page, as it assembles it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "page": "commands.ProjectPage",
+          "preparation": "commands.Preparation",
+          "line": "conventions.TrameCommands",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "command-scenarios.PageDelivered",
       "kind": "scenario",
       "title": "The page delivered",
@@ -1125,24 +1142,6 @@
           "line": "conventions.TrameCommands",
           "output": "documents/page.PageWords",
           "texts": "std/algebra.Texts",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.PageWithoutABrowser",
-      "kind": "scenario",
-      "title": "A page without a browser",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "page": "commands.ProjectPage",
-          "preparation": "commands.Preparation",
-          "program": "page.PageProgram",
-          "writing": "architecture.FileWriting",
-          "line": "conventions.TrameCommands",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -2305,7 +2304,8 @@
           "led": "delivery.NamesLed",
           "pageBundle": "page.PageBundle",
           "paths": "architecture.Paths",
-          "messages": "messages.CommandMessages"
+          "messages": "messages.CommandMessages",
+          "specifiers": "std/system.NodeModuleSpecifiers"
         },
         "body": {
           "file": "./code/page/project-page.ts",
@@ -2647,6 +2647,7 @@
           "constant": "std/typescript.ConstDeclaration",
           "call": "std/typescript.Call",
           "object": "std/typescript.ObjectLiteral",
+          "block": "std/typescript.ObjectBlock",
           "property": "std/typescript.Property",
           "text": "std/typescript.StringLiteral",
           "imports": "std/typescript.NamedImport",
@@ -3276,6 +3277,11 @@
         "owner": "trame",
         "value": {
           "module": "taken",
+          "libraries": [
+            "std",
+            "documents",
+            "commands"
+          ],
           "places": [
             {
               "environment": "Local",
@@ -5348,7 +5354,12 @@
           "format": "esm",
           "target": "es2022",
           "legalComments": "none",
-          "charset": "utf8"
+          "charset": "utf8",
+          "loader": "ts",
+          "program": {
+            "plugin": "trame-program",
+            "relative": "^\\.\\.?/"
+          }
         }
       }
     },
@@ -12631,6 +12642,36 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "commands.ProjectPage",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "commands.ProjectPage",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.PageDelivered",
       "to": "commands.Deliver",
       "kind": "verifies"
@@ -12807,46 +12848,6 @@
     },
     {
       "from": "command-scenarios.PageOfTheGraph",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "commands.ProjectPage",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "commands.ProjectPage",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "commands.Preparation",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "page.PageProgram",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "architecture.FileWriting",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageWithoutABrowser",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

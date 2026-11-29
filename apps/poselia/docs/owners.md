@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
-| ghalaax | 0 | 0 | 14 | 226 |
+| ghalaax | 0 | 0 | 14 | 231 |
 
 <a id="A teacher who practises"></a>
 
@@ -293,3 +293,8 @@
 | [Views of the stage](stage.md#StageViews) | Decision |  |
 | [three.js](stage.md#ThreePackage) | Package | **held** |
 | [three.js, its types](stage.md#ThreeTypes) | Package | **held** |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **unknown** |
+| [documents](taken.md#documentsLibrary) | Package |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **unknown** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |

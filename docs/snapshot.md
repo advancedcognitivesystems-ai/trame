@@ -567,6 +567,16 @@ Scenario · `PackagesUpgraded` · **held**
 - In: Test
 - Depends on: Upgrade, Process log, Write log, Process, Paths, Project layout, The projects of the repository the scenarios enter, Trame's commands, Messages of the scenarios
 
+### The example's page, as it assembles it
+
+Scenario · `PageAsTheProjectAssemblesIt` · **held**
+
+- Owner: trame
+- Parameters: { page: commands.ProjectPage, preparation: commands.Preparation, line: conventions.TrameCommands, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: The project's page
+- In: Test
+- Depends on: The project's page, Preparation, Trame's commands, Messages of the scenarios
+
 ### The page delivered
 
 Scenario · `PageDelivered` · **held**
@@ -596,16 +606,6 @@ Scenario · `PageOfTheGraph` · **held**
 - Verifies: The page's program, bundled, esbuild, Page resources
 - In: Test
 - Depends on: Payload, The page's program, bundled, Project, Process, Clock, Terminal log, Trame's commands, Messages of the scenarios
-
-### A page without a browser
-
-Scenario · `PageWithoutABrowser` · **held**
-
-- Owner: trame
-- Parameters: { page: commands.ProjectPage, preparation: commands.Preparation, program: page.PageProgram, writing: architecture.FileWriting, line: conventions.TrameCommands, messages: messages.ScenarioMessages }
-- Verifies: The project's page
-- In: Test
-- Depends on: The project's page, Preparation, The page's program, File writing, Trame's commands, Messages of the scenarios
 
 ### The graph in the intermediate format
 
@@ -778,7 +778,7 @@ Function · `ProjectCommands` · **held**
 Function · `ProjectPage` · **held**
 
 - Owner: trame
-- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundler, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages }
+- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundler, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages, specifiers: std/system.NodeModuleSpecifiers }
 - Serves: A specification that runs
 - Depends on: The page's program, Assembler, Assembly, Bundler, The names a bundle is led by, Bundle of the page, Paths, Messages of the commands
 
@@ -804,7 +804,7 @@ Function · `RenderView` · **held**
 Function · `Taking` · **held**
 
 - Owner: trame
-- Parameters: { what: conventions.WhatAProjectTakes, start: conventions.ProjectStart, layout: conventions.Layout, project: engine.Project, references: commands.ReferencesModule, refs: std/engine.ReferenceSyntax, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, list: std/typescript.InlineArray, messages: messages.CommandMessages, texts: std/algebra.Texts, counts: std/algebra.Counts }
+- Parameters: { what: conventions.WhatAProjectTakes, start: conventions.ProjectStart, layout: conventions.Layout, project: engine.Project, references: commands.ReferencesModule, refs: std/engine.ReferenceSyntax, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, block: std/typescript.ObjectBlock, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, list: std/typescript.InlineArray, messages: messages.CommandMessages, texts: std/algebra.Texts, counts: std/algebra.Counts }
 - Serves: A single source of truth
 - Depends on: What a project takes, How a project starts, Project layout, Project, A module of references, File reading, Paths, Messages of the commands
 
@@ -1197,7 +1197,7 @@ Decision · `ViewGroupOrder`
 Decision · `WhatAProjectTakes`
 
 - Decided by: trame
-- Value: { module: taken, places: { environment: Local, realizes: std/tooling.ProgramCommands, choice: CommandsTaken, takes: commands/compositions.CommandsOnAMachine }, { environment: Browser, realizes: std/platform.PageLoading, choice: PageTaken, takes: documents/compositions.ThePageInABrowser }, decision: TakenFromTheLibraries, adopts: commands/compositions.CommandsTakenWhole, documents/compositions.DocumentsTakenWhole, kinds: { binding: kinds/binding, adr: kinds/adr, environment: kinds/environment } }
+- Value: { module: taken, libraries: std, documents, commands, places: { environment: Local, realizes: std/tooling.ProgramCommands, choice: CommandsTaken, takes: commands/compositions.CommandsOnAMachine }, { environment: Browser, realizes: std/platform.PageLoading, choice: PageTaken, takes: documents/compositions.ThePageInABrowser }, decision: TakenFromTheLibraries, adopts: commands/compositions.CommandsTakenWhole, documents/compositions.DocumentsTakenWhole, kinds: { binding: kinds/binding, adr: kinds/adr, environment: kinds/environment } }
 - Rejected: The choices written by init in full, the libraries' compositions say them once: a project takes them; The project's environments chosen by hand, where its commands and its page run, the graph already says: the environment that realizes their exposure
 
 ## Trame · Delivery
@@ -2256,7 +2256,7 @@ Package · `WebTreeSitterPackage` · **held**
 Decision · `PageBundle`
 
 - Decided by: trame
-- Value: { format: esm, target: es2022, legalComments: none, charset: utf8 }
+- Value: { format: esm, target: es2022, legalComments: none, charset: utf8, loader: ts, program: { plugin: trame-program, relative: ^\.\.?/ } }
 
 ### The page's program
 

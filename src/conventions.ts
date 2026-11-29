@@ -65,11 +65,13 @@ export const ProjectStart = decision<{
  * when the project does not take them: in the environment where its commands run, the commands every project runs
  * (libs/commands'); in its environment of a browser, its page (libs/documents'); with the decisions of the libraries it
  * adopts. The environment is the project's own where it realizes the port named (its commands' exposure, a page's
- * loading), or the one of that name, or a new one so named. The module's name, the names of the nodes it declares, the
- * kinds they are, each library's node by its reference in the graph that imports it.
+ * loading), or the one of that name, or a new one so named. The libraries what it takes is written with, which a project
+ * that lacks one gets as the language's home uses it. The module's name, the names of the nodes it declares, the kinds
+ * they are, each library's node by its reference in the graph that imports it.
  */
 export const WhatAProjectTakes = decision<{
   module: string
+  libraries: readonly string[]
   places: readonly { environment: string; realizes: string; choice: string; takes: readonly string[] }[]
   decision: string
   adopts: readonly string[]
@@ -78,6 +80,7 @@ export const WhatAProjectTakes = decision<{
   owner: "trame",
   value: {
     module: "taken",
+    libraries: ["std", "documents", "commands"],
     places: [
       { environment: "Local", realizes: "std/tooling.ProgramCommands", choice: "CommandsTaken", takes: ["commands/compositions.CommandsOnAMachine"] },
       { environment: "Browser", realizes: "std/platform.PageLoading", choice: "PageTaken", takes: ["documents/compositions.ThePageInABrowser"] },

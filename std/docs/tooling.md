@@ -147,14 +147,19 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown) | [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers) |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Documents in JSON](#AnswersInJson) | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Extension point: true
 - Effects: asynchronous
-- Implemented by: [Documents in JSON](#AnswersInJson)
-- Used by: [Commands, their lines read and their answers written](#CommandLines)
+- Implemented by: [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson)
+- Used by: [Answers written in their formats](../.trame/documents/docs/scenarios.md#AnswersWritten), [Commands, their lines read and their answers written](#CommandLines)
 
 <a id="BrowserScripted"></a>
 
@@ -166,8 +171,13 @@ The pages the browser kept in memory shows, as a scenario writes them, and what 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A browser kept in memory](#BrowserInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [The tooling, in memory](scenarios.md#ToolingInMemory)
@@ -192,12 +202,17 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: read, write
-- Used by: [Propagate](commands.md#Propagate), [A version carried across the projects](scenarios.md#PropagatedInOrder), [The tooling, in memory](scenarios.md#ToolingInMemory), [Programs run in memory](#ProgramRunsInMemory)
+- Used by: [Propagate](commands.md#Propagate), [Build](../.trame/commands/docs/commands.md#Build), [Export](../.trame/commands/docs/commands.md#Export), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A version carried across the projects](scenarios.md#PropagatedInOrder), [The tooling, in memory](scenarios.md#ToolingInMemory), [Programs run in memory](#ProgramRunsInMemory)
 - Implemented by: [Files kept in memory](#FilesInMemory), [The machine's files](#MachineFiles)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -211,11 +226,16 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Used by: [The tooling, in memory](scenarios.md#ToolingInMemory)
+- Used by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [The tooling, in memory](scenarios.md#ToolingInMemory)
 - Implemented by: [Files kept in memory](#FilesInMemory)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -229,8 +249,13 @@ Opens a page the project delivered, without a screen, and answers what it shows.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A browser kept in memory](#BrowserInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, display, network, process, time
@@ -254,8 +279,13 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
@@ -279,8 +309,13 @@ A project uses packages (the language of the generation it pins, its libraries) 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -296,12 +331,17 @@ A program of the SDLC (a check, a deployment), run by a person or by trame ship:
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [Commands run in the engine](#CommandsInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: asynchronous, terminal
-- Used by: [The library's commands](commands.md#LibraryCommands)
+- Used by: [The library's commands](commands.md#LibraryCommands), [The library's commands](../.trame/commands/docs/commands.md#Commands)
 - Implemented by: [Commands run in the engine](#CommandsInTheEngine), [Node's command line](#NodeProgramCommands)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -319,8 +359,13 @@ The programs a command of the library runs for a project, one after the other: t
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Programs run in memory](#ProgramRunsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, process, read, terminal, write
@@ -341,8 +386,13 @@ The programs a command of the library runs for a project, one after the other: t
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Programs run in memory](#ProgramRunsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: write
@@ -365,8 +415,13 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
@@ -392,7 +447,7 @@ A format of an answer: the documents as the intermediate format gives them, in J
 - Body: `./code/tooling/answers-in-json.ts` (typescript)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Formats of an answer](#AnswerFormats)
-- Chosen by: [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten)
 
 <a id="BrowserInMemory"></a>
@@ -454,7 +509,7 @@ In a scenario, the project's files are kept in memory, empty at first; a fingerp
 - Parameters: `draws` ← [Seeded draws](algorithms.md#SeededDraws) · `texts` ← [Texts](algebra.md#Texts)
 - Body: inline, in the declaration
 - Implements: [Project files](#Files), [Files written](#FilesKept)
-- Chosen by: [In memory](scenarios.md#InMemory)
+- Chosen by: [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [In memory](scenarios.md#InMemory)
 - Verified by: [The tooling, in memory](scenarios.md#ToolingInMemory)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -536,6 +591,7 @@ The program's commands are offered to the engine that imports it, in its own pro
 - Body: `./code/tooling/engine-commands.ts` (typescript)
 - Effects: asynchronous
 - Implements: [Commands of a program](#ProgramCommands)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
 <a id="MachineFiles"></a>
@@ -550,6 +606,7 @@ The files of the project on the machine, from the directory the program runs in;
 - Parameters: `sha` ← [SHA-256](algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings)
 - Body: `./code/tooling/machine-files.ts` (typescript)
 - Implements: [Project files](#Files)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
 <a id="NodeProgramCommands"></a>

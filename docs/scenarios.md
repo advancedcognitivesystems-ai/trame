@@ -291,8 +291,8 @@ trame build, run by the described engine on the example, writes character for ch
 | The build succeeds | passed |
 | The summary is shown | passed |
 | graph.json and snapshot.json are written as the engine in place wrote them | passed |
-| 30 documents in Markdown, figures included, as the engine in place wrote them | passed |
-| 32 files written, identical to those of the engine in place | passed |
+| 31 documents in Markdown, figures included, as the engine in place wrote them | passed |
+| 33 files written, identical to those of the engine in place | passed |
 
 <details><summary>The code it runs: 64 nodes</summary>
 
@@ -321,7 +321,7 @@ The compiler assembled from this graph loads the reservations project (its files
 | Criterion | Result |
 |---|---|
 | TypeScript accepts the example | passed |
-| The example has 132 nodes, 6 scenarios among them | passed |
+| The example has 136 nodes, 6 scenarios among them | passed |
 | No error in the example | passed |
 | The scenarios of the example hold | passed |
 | Loaded again, the example reads the same: what the compiler of TypeScript read is kept | passed |

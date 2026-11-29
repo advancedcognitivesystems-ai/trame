@@ -429,8 +429,6 @@ export const CommandMessages = catalog({
     // The commands of a project (E3, since g116).
     /** A command of the project named like one the engine keeps, which the engine answers first (since g119). */
     commandHiddenByEngine: (name: string) => `The engine keeps the command ${name}: this one would never run. Name it otherwise`,
-    /** A command of the project that a view answers first. */
-    commandHiddenByView: (name: string) => `A view is named ${name}: this command would never run. Name it otherwise`,
     /** Two commands of the project with the same name. */
     commandTwice: (name: string, where: string[]) => `Several commands of the project are named ${name} (${where.join(", ")}): name them otherwise`,
     /** A component of commands assembled for several environments, none named. */
@@ -445,7 +443,8 @@ export const CommandMessages = catalog({
     /** trame init, what a project takes (since g139): the module's title, its nodes' descriptions, the decision's reasons. */
     initTakenTitle: (title: string) => `${title} · What it takes`,
     initTakenEnvironment: () => "Where the project runs what it takes from the libraries, written by trame init.",
-    initTakenChoice: (compositions: readonly string[]) => `Takes, whole, what the libraries offer: ${compositions.join(", ")}.`,
+    initTakenChoiceTitle: (compositions: readonly string[]) => `What the libraries offer, taken: ${compositions.join(", ")}`,
+    initTakenChoice: (environment: string) => `Taken whole in ${environment}, written by trame init.`,
     initTakenDecision: () => "Taken from the libraries",
     initTakenDecisionDoc: () => "The commands every project runs and its page, as the libraries compose them, taken whole.",
     initTakenContext: () => "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
@@ -809,7 +808,7 @@ export const ScenarioMessages = catalog({
     libraryCommandRun: (name: string) => `trame ${name} runs the library's command the example chose: its component assembled with that command alone, its program run in the engine's process with the rest of the line`,
     helpListsTheLibrary: (name: string) => `trame help lists ${name}, with the library's component that runs it`,
     hiddenCommandRefused: (name: string) => `Were ${name} a command the engine keeps, the project's would never run: an error of the graph`,
-    commandBeforeView: (name: string) => `Were ${name} also the name of a view, the project's command named like the engine's would still be asked first; named like no command of the engine, it would never run`,
+    commandBeforeView: (name: string) => `Were ${name} also the name of a view, the project's command would be asked first: only a command the engine keeps hides it`,
     /** A command of the engine the project replaces (since g119). */
     engineCommandReplaced: (name: string) => `Were ${name} also a command of the engine, the project's would run instead, the engine's not`,
     /** A command of the engine the project has none of (since g119). */
@@ -821,9 +820,10 @@ export const ScenarioMessages = catalog({
     startedManifest: () => "Then a fresh engine writes the manifest",
     addOnsInOrder: () => "The sample extension point gives what both add-ons give, the second first, as the choice orders them",
     startedAgainWritesNothing: () => "Run again, trame init finds everything it writes and writes nothing",
-    repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them, what it takes from the libraries and the libraries it lacks",
+    repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them",
+    repairedTakesAlready: () => "It takes the libraries' compositions already: init writes nothing of what it takes",
+    pageAssembledByTheProject: () => "The example's page: its program assembled from its graph for its environment of a browser, bundled once",
     startedTakes: () => "It takes the commands every project runs and its page, each in an environment of its own, with the decision that adopts the libraries'",
-    pageWithoutABrowser: () => "In the example, which takes no page, the page's program is assembled nowhere: the engine says so, naming it",
     repairedTwiceWritesNothing: () => "Run a second time there, it writes nothing",
     languageNamed: (specifier: string) => `The language is named too: ${specifier} leads to the generation the application pins`,
     datesCompiledApart: () => "The dates are compiled in a fresh process of the engine",

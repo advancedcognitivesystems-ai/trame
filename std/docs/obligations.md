@@ -27,7 +27,7 @@ Each ADR that a node the shipment reaches applies is to prove.
 
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
-- Applied by the obligation: [Its decisions applied](sdlc.md#DecisionsApplied)
+- Applied by the obligation: [Its decisions applied](../.trame/commands/docs/sdlc.md#DecisionsApplied), [Its decisions applied](../.trame/documents/docs/sdlc.md#DecisionsApplied), [Its decisions applied](sdlc.md#DecisionsApplied)
 
 <a id="AppliedCriteria"></a>
 
@@ -102,7 +102,7 @@ Each entry point the shipment reaches names its audience; an audience whose call
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
 - Applies: [An entry point says who may call it](access.md#SaysItsAudience)
-- Applied by the obligation: [Its callers identified](sdlc.md#CallersIdentified)
+- Applied by the obligation: [Its callers identified](../.trame/commands/docs/sdlc.md#CallersIdentified), [Its callers identified](sdlc.md#CallersIdentified)
 
 <a id="IdentifiedCriteria"></a>
 
@@ -270,7 +270,7 @@ Each package a node the shipment reaches uses is to prove: installed at its vers
 
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
-- Applied by the obligation: [Its packages safe](sdlc.md#PackagesSafe)
+- Applied by the obligation: [Its packages safe](../.trame/commands/docs/sdlc.md#PackagesSafe), [Its packages safe](../.trame/documents/docs/sdlc.md#PackagesSafe), [Its packages safe](sdlc.md#PackagesSafe)
 
 <a id="SafeCriteria"></a>
 
@@ -324,7 +324,7 @@ From what the shipment reaches, what it serves; from the requirements served, up
 
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
-- Applied by the obligation: [Its requirements held](sdlc.md#RequirementsServed)
+- Applied by the obligation: [Its requirements held](../.trame/commands/docs/sdlc.md#RequirementsServed), [Its requirements held](../.trame/documents/docs/sdlc.md#RequirementsServed), [Its requirements held](sdlc.md#RequirementsServed)
 
 <a id="ServedCriteria"></a>
 
@@ -357,7 +357,7 @@ Each scenario that verifies a node the shipment reaches, and each check whose pr
 - Owner: trame
 - Parameters: `counts` ← [Counts](algebra.md#Counts)
 - Refines: [Rules applied, not written again](product.md#SharedRules)
-- Applied by the obligation: [Its functions verified](sdlc.md#FunctionsVerified)
+- Applied by the obligation: [Its code verified](../.trame/commands/docs/sdlc.md#CodeVerified), [Its code verified](../.trame/documents/docs/sdlc.md#CodeVerified), [Its functions verified](sdlc.md#FunctionsVerified)
 
 <a id="VerifiedCriteria"></a>
 

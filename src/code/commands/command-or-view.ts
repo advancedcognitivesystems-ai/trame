@@ -56,18 +56,19 @@ const body = (deps: Deps): Handler => async (req) => {
   await deps.compiler.loadKinds(o.root)
   await deps.views.loadViews(o.root)
   const views = deps.views.sortedViews().map((v) => v.name)
-  if (!builtIn && views.includes(o.command)) {
-    const [target] = o.args
-    await deps.renderView.view(o, o.command, target)
-    return { status: exitStatus.success, body: undefined }
-  }
 
   // A command of the project: its graph says which entry point it is, in which component, assembled for where. Before
-  // a command of the engine, a project that cannot be read has none: the engine's says what is wrong.
+  // a command of the engine, a project that cannot be read has none: the engine's says what is wrong. Asked before a
+  // view of that name (since g139: trame view asks a view).
   const ctx = builtIn ? await preparation.attempt(o) : await preparation.prepare(o)
   if (!ctx) return declined
   const own = deps.projectCommands.of(ctx.c)
   const found = own.find((x) => x.name === o.command)
+  if (!found && !builtIn && views.includes(o.command)) {
+    const [target] = o.args
+    await deps.renderView.view(o, o.command, target)
+    return { status: exitStatus.success, body: undefined }
+  }
   if (!found && builtIn) {
     preparation.handOver(o, ctx)
     return declined
@@ -110,7 +111,7 @@ const body = (deps: Deps): Handler => async (req) => {
   // dispatch prepared it (since g124).
   if (deps.projectCommands.inTheEngine(ctx.c, assembly)) {
     const program = (files.find((f) => !f.launches) ?? first).path
-    return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({ o, ctx, amend: (asked) => deps.amending.amend(o, asked, deps.place), page: () => deps.page.script(o, ctx, deps.writing) })), body: undefined }
+    return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({ o, ctx, amend: (asked) => deps.amending.amend(o, asked, deps.place), page: () => deps.page.script(o, ctx) })), body: undefined }
   }
   // As its own program: its launcher, which leads the names of packages first (since g99).
   const program = (files.find((f) => f.launches) ?? first).path

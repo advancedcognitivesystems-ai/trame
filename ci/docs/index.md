@@ -4,16 +4,17 @@
 
 > **2 points to watch**
 
-| Module | Goals | Standards | Vocabularies | Syntax elements | Decisions | Releases | Packages | Artefacts | Shipments | Open issues |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [Continuous integration · GitHub Actions](github.md) | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| [Continuous integration · npm](npm.md) | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Continuous integration · Packages](packages.md) | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
-| [Continuous integration · Product](product.md) | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Continuous integration · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
-| [Continuous integration · SDLC](sdlc.md) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 2 | 2 |
-| [Continuous integration · Shell](shell.md) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Continuous integration · YAML](yaml.md) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Module | Goals | Standards | Vocabularies | Syntax elements | Decisions | Architecture decisions | Releases | Packages | Technical choices | Environments | Artefacts | Shipments | Open issues |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Continuous integration · GitHub Actions](github.md) | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Continuous integration · npm](npm.md) | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Continuous integration · Packages](packages.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| [Continuous integration · Product](product.md) | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Continuous integration · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Continuous integration · SDLC](sdlc.md) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 |
+| [Continuous integration · Shell](shell.md) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Continuous integration · What it takes](taken.md) | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 3 | 2 | 2 | 0 | 0 | 0 |
+| [Continuous integration · YAML](yaml.md) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Libraries
 
@@ -21,6 +22,9 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Library | Modules | Nodes | Open issues |
 |---|---|---|---|
+| [commands 0.6.1](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Packages, Commands · Product, Commands · Releases, Commands · Scenarios, Commands · SDLC | 71 | 4 points to watch |
+| [documents 0.6.1](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · Packages, Documents · The page, Documents · Product, Documents · Releases, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · SDLC, Documents · Terminal text | 226 | 4 points to watch |
+| [std 0.34.0](../.trame/std/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · Effects, Standard library · The engine, Standard library · HTML and CSS, Standard library · Judgment, Standard library · Languages, Standard library · Measures, Standard library · Obligations, Standard library · Packages, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Releases, Standard library · Repositories on GitHub, Standard library · Rules, Standard library · Running, Standard library · Scenarios, Standard library · SDLC, Standard library · System, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 336 | 8 points to watch |
 | [team 0.1.0](../.trame/team/docs/index.md) | Team · Packages, Team · People, Team · Product, Team · SDLC | 12 | 4 points to watch |
 
 ## Open issues

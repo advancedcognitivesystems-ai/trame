@@ -2,7 +2,7 @@ import {
   defineKind, field, optional, edge, optionalEdge, hole, keysOf, Stage, Status, KindName, EdgeName, CoveredEffects,
   type AnyNode, type Node, type Provides, type HasDeps, type Provided, type ProvidedBy, type RealizedBy, type FileBody, type Signature, type View, type Reach, HoleCode,
 } from "../trame/kernel"
-import { choicesOf } from "./binding"
+import { choicesOf, onlyTaken } from "./binding"
 import { verifiedStatus } from "./scenario"
 import words from "./words"
 
@@ -40,6 +40,9 @@ const kind = defineKind({
   status: (self, g) => {
     // Offered here and chosen nowhere (a library's adapter, which the projects that choose it verify): nothing to prove.
     if (!g.lib.counts.any(choicesOf(g, self)) && !g.from(self).out(E.environments).exists()) return undefined
+    // Chosen here only through compositions taken, and verified by nothing here (since g139): the composition's, judged
+    // where something verifies it (the language's home, which runs it).
+    if (!g.from(self).out(E.environments).exists() && onlyTaken(g, self) && !g.from(self).in(EdgeName.verifies).exists()) return undefined
     // A package of a library frozen at a version is proven by its release, not here.
     const frozen = (p: View) => p.library !== undefined && g.libraryVersion?.(p.library) !== undefined
     const all = [verifiedStatus(self, g), ...g.from(self).out(E.packages).where((p) => !frozen(p)).nodes().map((p) => p.status)]

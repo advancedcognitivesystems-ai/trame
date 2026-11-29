@@ -10,7 +10,9 @@
     "team": {
       "path": "../../libs/team",
       "version": "0.1.0"
-    }
+    },
+    "commands": "../../libs/commands",
+    "documents": "../../libs/documents"
   },
   "engine": "../../generations/g138"
 }

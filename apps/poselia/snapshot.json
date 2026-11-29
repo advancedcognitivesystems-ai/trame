@@ -5740,6 +5740,61 @@
         "version": "0.186.0",
         "url": "https://www.npmjs.com/package/@types/three"
       }
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "ghalaax",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../../libs/commands/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "ghalaax",
+        "packageName": "documents",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../../libs/documents/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      }
     }
   ],
   "edges": [
@@ -8557,6 +8612,41 @@
       "from": "stage.BrowserStage",
       "to": "stage.MarkStyle",
       "kind": "deps"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "sdlc.Machine",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.documentsLibrary",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "architecture.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
     },
     {
       "from": "body.BodyAtCriteria",

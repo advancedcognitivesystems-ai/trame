@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 225 |
+| trame | 0 | 0 | 2 | 233 |
 
 <a id="trame"></a>
 
@@ -12,10 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [Answers in every format](compositions.md#AnswersInEveryFormat) | trame |  |
-| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes) | trame |  |
-| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [The page in a browser](compositions.md#ThePageInABrowser) | trame |  |
-| warning | `composition-untaken` | A composition offered that no choice takes: it holds nowhere | [The page made on a machine](compositions.md#ThePageOnAMachine) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
 
@@ -54,7 +50,7 @@
 | [Answers in every format](compositions.md#AnswersInEveryFormat) | Technical choice |  |
 | [In the language decided](compositions.md#DocumentsInTheirLanguage) | Technical choice |  |
 | [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes) | Technical choice |  |
-| [Taken whole](compositions.md#TakenWhole) | Architecture decision |  |
+| [The documents' choices, taken whole](compositions.md#DocumentsTakenWhole) | Architecture decision |  |
 | [The page in a browser](compositions.md#ThePageInABrowser) | Technical choice |  |
 | [The page made on a machine](compositions.md#ThePageOnAMachine) | Technical choice |  |
 | [Attribute presence](html.md#AttributePresence) | Syntax element | **held** |
@@ -143,7 +139,7 @@
 | [Arrowheads of the figures](page.md#FigureMarkers) | Syntax element | **held** |
 | [Fonts](page.md#FontLinks) | Syntax element | **held** |
 | [Packing the graph](page.md#GraphPacking) | Port |  |
-| [gzip, in base64](page.md#GzipInBase64) | Implementation |  |
+| [gzip, in base64](page.md#GzipInBase64) | Implementation | **held** |
 | [Logo](page.md#Logo) | Syntax element | **held** |
 | [Files for tools in the page](page.md#MachineHighlighting) | Decision |  |
 | [Main area](page.md#MainArea) | Syntax element | **held** |
@@ -179,6 +175,8 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
+| [Version 0.6.0](releases.md#R0_6_0) | Release |  |
+| [Version 0.6.1](releases.md#R0_6_1) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |
@@ -238,6 +236,12 @@
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The renderers of documents](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
+| [Browser](taken.md#Browser) | Environment |  |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [Box drawing](text.md#BoxDrawing) | Standard |  |
 | [Code lines](text.md#CodeLines) | Syntax element | **held** |
 | [Columns](text.md#Columns) | Syntax element | **held** |

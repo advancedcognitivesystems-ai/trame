@@ -823,9 +823,7 @@
         "owner": "trame",
         "context": "--format is an option of every command (std's): a project offers the formats, its default first."
       },
-      "diagnostics": [
-        "warning: A composition offered that no choice takes: it holds nowhere"
-      ]
+      "diagnostics": []
     },
     {
       "id": "compositions.DocumentsInTheirLanguage",
@@ -850,14 +848,12 @@
           "Another syntax for files": "Markdown is what a repository shows, and Mermaid what it draws, without a tool of their own"
         }
       },
-      "diagnostics": [
-        "warning: A composition offered that no choice takes: it holds nowhere"
-      ]
+      "diagnostics": []
     },
     {
-      "id": "compositions.TakenWhole",
+      "id": "compositions.DocumentsTakenWhole",
       "kind": "adr",
-      "title": "Taken whole",
+      "title": "The documents' choices, taken whole",
       "source": "src/compositions.ts:97",
       "fields": {
         "owner": "trame",
@@ -883,9 +879,7 @@
           "Libraries for storage and decompression": "every browser the page targets has local storage and gzip"
         }
       },
-      "diagnostics": [
-        "warning: A composition offered that no choice takes: it holds nowhere"
-      ]
+      "diagnostics": []
     },
     {
       "id": "compositions.ThePageOnAMachine",
@@ -896,9 +890,7 @@
         "owner": "trame",
         "context": "The page's style sheets are files of the library; the graph a page carries is packed as every browser unpacks it."
       },
-      "diagnostics": [
-        "warning: A composition offered that no choice takes: it holds nowhere"
-      ]
+      "diagnostics": []
     },
     {
       "id": "html.AttributePresence",
@@ -5311,6 +5303,7 @@
       "kind": "implementation",
       "title": "gzip, in base64",
       "source": "src/page.ts:207",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6832,6 +6825,36 @@
         "date": "2026-11-29",
         "what": "The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone",
         "fingerprint": "d47ff3ee887516ca",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-11-29",
+        "what": "The language the documents are written in decided by the library; compositions offered whole: the language, the syntaxes, the formats of an answer, the page on a machine and in a browser",
+        "fingerprint": "9217bf9a3d495434",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_1",
+      "kind": "release",
+      "title": "Version 0.6.1",
+      "source": "src/releases.ts:129",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.1",
+        "date": "2026-11-29",
+        "what": "The documents' choices, taken whole: the decision named apart from the commands'",
+        "fingerprint": "ad3d7e0eae9154bb",
         "language": "shared"
       },
       "diagnostics": []
@@ -8387,8 +8410,18 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "commands/scenarios.PageExported",
+            "via": "page.GzipInBase64",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "scenarios.ThePageIsMade",
             "via": "page.Page",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "commands/scenarios.DevServesThePage",
+            "via": "page.SheetsBesideTheLibrary",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -8402,6 +8435,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "commands/scenarios.PayloadOfTheSmallProject",
+            "via": "rendering.HtmlSyntax",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "scenarios.DocumentsInThePage",
             "via": "rendering.HtmlSyntax",
             "obligation": "sdlc.CodeVerified"
@@ -8412,7 +8450,7 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
-            "node": "compositions.TakenWhole",
+            "node": "compositions.DocumentsTakenWhole",
             "via": "compositions.AnswersInEveryFormat",
             "obligation": "sdlc.DecisionsApplied"
           },
@@ -8434,6 +8472,11 @@
           {
             "node": "scenarios.HowTheScenariosRender",
             "via": "scenarios.FiguresInMermaid",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "taken.TakenFromTheLibraries",
+            "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
           }
         ],
@@ -8472,7 +8515,7 @@
           "compositions.AnswersInEveryFormat",
           "compositions.DocumentsInTheirLanguage",
           "compositions.DocumentsInTheirSyntaxes",
-          "compositions.TakenWhole",
+          "compositions.DocumentsTakenWhole",
           "compositions.ThePageInABrowser",
           "compositions.ThePageOnAMachine",
           "html.AttributePresence",
@@ -8647,6 +8690,12 @@
           "sdlc.RequirementsServed",
           "sdlc.RunnersWritten",
           "sdlc.VersionMode",
+          "taken.Browser",
+          "taken.commandsLibrary",
+          "taken.CommandsTaken",
+          "taken.Local",
+          "taken.PageTaken",
+          "taken.TakenFromTheLibraries",
           "text.BoxDrawing",
           "text.CodeLines",
           "text.Columns",
@@ -8764,7 +8813,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d9a1e80b"
+        "code": "20a95894"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8777,6 +8826,77 @@
       "source": "src/sdlc.ts:54",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "source": "src/taken.ts:27",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "source": "src/taken.ts:15",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../commands/releases/0.6.1"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "source": "src/taken.ts:33",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "source": "src/taken.ts:21",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "source": "src/taken.ts:39",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "source": "src/taken.ts:45",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
       "diagnostics": []
     },
@@ -9830,37 +9950,37 @@
       "kind": "serves"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "product.RenderedOnce",
       "kind": "serves"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "compositions.DocumentsInTheirLanguage",
       "kind": "appliedBy"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "compositions.DocumentsInTheirSyntaxes",
       "kind": "appliedBy"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "compositions.AnswersInEveryFormat",
       "kind": "appliedBy"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "compositions.ThePageOnAMachine",
       "kind": "appliedBy"
     },
     {
-      "from": "compositions.TakenWhole",
+      "from": "compositions.DocumentsTakenWhole",
       "to": "compositions.ThePageInABrowser",
       "kind": "appliedBy"
     },
@@ -12080,6 +12200,26 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_6_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
       "from": "rendering.AnswersAtATerminal",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -13533,6 +13673,221 @@
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
       "kind": "obligations"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.MarkdownSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.MermaidDiagrams",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.PlainTextSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.TextFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.HtmlSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.SvgFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.AnswersAtATerminal",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.AnswersInMarkdown",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.AnswersInJson",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "page.SheetsBesideTheLibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "page.GzipInBase64",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Plan",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Build",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Snapshot",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.View",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Payload",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Export",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.CommandsInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/engine.ProjectInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.MachineFiles",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.MachineClock",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.MachineTimers",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.NodeHttpServing",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.StandardOutput",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/engine.ReadByTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/compositions.CommandsOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "std/platform.BrowserLoading",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserWindow",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserFeed",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserDecompression",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "compositions.ThePageInABrowser",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "commands/compositions.CommandsTakenWhole",
+      "kind": "adopts"
     },
     {
       "from": "text.CodeLines",

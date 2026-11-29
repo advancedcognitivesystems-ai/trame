@@ -262,8 +262,13 @@ How GitHub is asked to merge a pull request once it holds: by its command line w
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, network, process
@@ -287,8 +292,13 @@ The branch a person works on in the repository: which it is, pushed, and what it
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Branches kept in memory](#BranchesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, network, process, write
@@ -303,8 +313,13 @@ The branch a person works on in the repository: which it is, pushed, and what it
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Branches kept in memory](#BranchesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [Branches kept in memory](#BranchesInMemory)
@@ -330,8 +345,13 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Pull requests kept in memory](#PullRequestsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, network, process
@@ -346,8 +366,13 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Pull requests kept in memory](#PullRequestsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [Pull requests kept in memory](#PullRequestsInMemory)
@@ -368,8 +393,13 @@ Applies a project's settings to a repository and reads them back, with the right
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A repository kept in memory](#RepositoryInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, network, process
@@ -387,8 +417,13 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A repository kept in memory](#RepositoryInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [A repository kept in memory](#RepositoryInMemory)

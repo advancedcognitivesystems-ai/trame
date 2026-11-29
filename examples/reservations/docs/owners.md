@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
-| karim | 1 | 0 | 17 | 119 |
+| karim | 1 | 0 | 17 | 123 |
 | lea | 0 | 0 | 1 | 13 |
 
 <a id="The operators"></a>
@@ -174,6 +174,10 @@
 | [API of the payment provider](standards.md#PaymentProviderApi) | Standard |  |
 | [Paths of entry points](standards.md#RouteSyntax) | Standard |  |
 | [Ultra period requested by support](support.md#SupportUltraPeriod) | Amendment | in force |
+| [Browser](taken.md#Browser) | Environment |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **unknown** |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
 
 <a id="lea"></a>
 

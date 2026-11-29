@@ -1123,6 +1123,7 @@
       "id": "engine.ProjectCompiledHere",
       "kind": "implementation",
       "title": "A project compiled by the engine that plays the scenario",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -2979,6 +2980,7 @@
       "id": "patterns.Bridge",
       "kind": "pattern",
       "title": "Bridge",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "source": "Gamma et al., Design Patterns (1994), Bridge",
@@ -2991,6 +2993,7 @@
       "id": "patterns.Command",
       "kind": "pattern",
       "title": "Command",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "source": "Gamma et al., Design Patterns (1994), Command",
@@ -6095,6 +6098,77 @@
             "meaning": "Writing to a pipe that nobody reads any more (the output piped into head, say)"
           }
         }
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../libs/commands/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "trame",
+        "packageName": "documents",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../libs/documents/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       }
     },
     {
@@ -11913,6 +11987,91 @@
       "from": "system.Posix",
       "to": "product.CitedNotCopied",
       "kind": "serves"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "tooling.AnswersInJson",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "tooling.CommandsInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "engine.ProjectInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "tooling.MachineFiles",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "running.MachineClock",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "running.MachineTimers",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "running.NodeHttpServing",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "running.StandardOutput",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "engine.ReadByTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.documentsLibrary",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "platform.BrowserLoading",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
     },
     {
       "from": "text.GnuPositions",

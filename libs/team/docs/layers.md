@@ -27,6 +27,16 @@ flowchart TB
     n11["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n12["The people of the repository<br/><small>Artefact</small>"]:::unknown
   end
+  subgraph taken["Team · What it takes"]
+    n13["Browser<br/><small>Environment</small>"]:::neutral
+    n14["commands<br/><small>Package</small>"]:::neutral
+    n15["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n16["documents<br/><small>Package</small>"]:::neutral
+    n17["Local<br/><small>Environment</small>"]:::neutral
+    n18["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n19["std<br/><small>Package</small>"]:::neutral
+    n20["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  end
   n0 -->|Serves| n6
   n1 -->|Serves| n6
   n2 -->|Serves| n6
@@ -40,6 +50,14 @@ flowchart TB
   n10 -->|Runs elsewhere| n8
   n10 -->|Its writer's settings| n9
   n11 -->|Ships| n10
+  n14 -->|Serves| n6
+  n15 -->|In| n17
+  n16 -->|Serves| n6
+  n18 -->|In| n13
+  n19 -->|Serves| n6
+  n20 -->|Serves| n6
+  n20 -->|Applied by| n15
+  n20 -->|Applied by| n18
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

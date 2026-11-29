@@ -53,14 +53,19 @@ A server that answers the requests of a browser on a port of the machine.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A server in memory](#ServerInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [A server of Node.js](#NodeHttpServing) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: network
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [A server of Node.js](#NodeHttpServing), [A server in memory](#ServerInMemory)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Used by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="LinesKept"></a>
 
@@ -72,12 +77,17 @@ In a scenario: what a command printed as it went.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Lines kept](#LinesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
+- Used by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [Lines kept](#LinesInMemory)
-- Used by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="LinesPrinted"></a>
 
@@ -89,14 +99,19 @@ A line on the terminal while a command runs, rather than once it ends (a server,
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [Lines kept](#LinesInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Lines kept](#LinesInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [The standard output](#StandardOutput) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: terminal
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [Lines kept](#LinesInMemory), [The standard output](#StandardOutput)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Used by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="ServerKept"></a>
 
@@ -108,12 +123,17 @@ In a scenario: asks the server started in memory for a path, as a browser would.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [A server in memory](#ServerInMemory) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A server in memory](#ServerInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
+- Used by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [A server in memory](#ServerInMemory)
-- Used by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="TheClock"></a>
 
@@ -125,14 +145,19 @@ The instant it is: when a compilation starts and ends, the time a person reads.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [A clock stopped](#ClockStopped) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [A clock stopped](#ClockStopped) | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A clock stopped](#ClockStopped) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [The machine's clock](#MachineClock) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: time
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [A clock stopped](#ClockStopped), [The machine's clock](#MachineClock)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Used by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="Waiting"></a>
 
@@ -144,14 +169,19 @@ A function called once a time has passed, unless the wait is given up first.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [The machine's timers](#MachineTimers) | [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [The machine's timers](#MachineTimers) | [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine) |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [The machine's timers](#MachineTimers) | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [The machine's timers](#MachineTimers) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: time
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [The machine's timers](#MachineTimers)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Used by: [Running, in memory](scenarios.md#RunningInMemory)
 
 ## Functions
 
@@ -168,9 +198,9 @@ In a scenario, the clock shows one instant, always.
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [The clock](#TheClock)
+- Verified by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
+- Chosen by: [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [In memory](scenarios.md#InMemory)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="LinesInMemory"></a>
 
@@ -184,9 +214,9 @@ In a scenario, each line a command prints as it goes is kept, in order.
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Printing as it goes](#LinesPrinted), [The lines printed](#LinesKept)
+- Verified by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
+- Chosen by: [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [In memory](scenarios.md#InMemory)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [Running, in memory](scenarios.md#RunningInMemory)
 
 <a id="ServerInMemory"></a>
 
@@ -201,9 +231,9 @@ A command starts it as it would a server of Node.js; the scenario asks it for a 
 - Body: `./code/running/server-in-memory.ts` (typescript)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Serving HTTP](#HttpServing), [The server asked](#ServerKept)
+- Verified by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
+- Chosen by: [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [In memory](scenarios.md#InMemory)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [Running, in memory](scenarios.md#RunningInMemory)
 
 ## Message catalog
 
@@ -238,6 +268,7 @@ A command starts it as it would a server of Node.js; the scenario asks it for a 
 - Owner: trame
 - Body: `./code/running/machine-clock.ts` (typescript)
 - Implements: [The clock](#TheClock)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
 
 <a id="MachineTimers"></a>
@@ -251,9 +282,9 @@ Node.js's: a scenario waits with them too.
 - Owner: trame
 - Body: `./code/running/machine-timers.ts` (typescript)
 - Implements: [Timers](#Waiting)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Verified by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Running, in memory](scenarios.md#RunningInMemory)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
-- Verified by: [Running, in memory](scenarios.md#RunningInMemory)
-- Chosen by: [Waiting on the machine](scenarios.md#WaitingAsAPersonWould)
 
 <a id="NodeHttpServing"></a>
 
@@ -264,6 +295,7 @@ Node.js's: a scenario waits with them too.
 - Owner: trame
 - Body: `./code/running/node-http.ts` (typescript)
 - Implements: [Serving HTTP](#HttpServing)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
 
 <a id="StandardOutput"></a>
@@ -277,4 +309,5 @@ Each line printed at once, on the terminal the command runs in.
 - Owner: trame
 - Body: `./code/running/standard-output.ts` (typescript)
 - Implements: [Printing as it goes](#LinesPrinted)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)

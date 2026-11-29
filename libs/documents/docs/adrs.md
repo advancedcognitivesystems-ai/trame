@@ -2,16 +2,17 @@
 
 *The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **6 architecture decisions, 5 held by the nodes that apply them**
+> **7 architecture decisions, 6 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [The page is assembled](browser.md#ThePageIsAssembled) | **held** | [Explorer of a graph](browser.md#ExplorerFigures), [The page in a browser](browser.md#PageApp) |
-| [Taken whole](compositions.md#TakenWhole) | unknown | [Answers in every format](compositions.md#AnswersInEveryFormat), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The page made on a machine](compositions.md#ThePageOnAMachine) |
+| [The documents' choices, taken whole](compositions.md#DocumentsTakenWhole) | unknown | [Answers in every format](compositions.md#AnswersInEveryFormat), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The page made on a machine](compositions.md#ThePageOnAMachine) |
 | [The documents speak the views' language](language.md#TheViewsLanguage) | **held** | [Dates](language.md#Dates), [In the language decided](language.md#InTheDecidedLanguage), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units) |
 | [A style sheet writes no value](page.md#StyleThroughVariables) | **held** | [Rules of a narrow screen](page.md#NarrowScreenRule), [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Page](page.md#Page), [Style sheet of the page](page.md#PageStyle), [Theme](page.md#Theme) |
 | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | **held** | [Rendering of the files](rendering.md#FileRendering), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Rendering in the page](rendering.md#PageRendering), [Plain text writer](rendering.md#PlainTextSyntax), [The renderer](rendering.md#Rendering), [Figures in SVG](rendering.md#SvgFigures), [Rendering in the terminal](rendering.md#TerminalRendering), [Figures as text](rendering.md#TextFigures) |
 | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Figures in Mermaid](scenarios.md#FiguresInMermaid), [Files in Markdown](scenarios.md#FilesInMarkdown), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Read by the engine](scenarios.md#LanguagesRead), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [The page in HTML](scenarios.md#PageInHtml), [Style sheets read beside the library](scenarios.md#SheetsRead), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [The terminal in text](scenarios.md#TerminalInText) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Documents · The page in a browser
 
@@ -38,11 +39,11 @@ Consequences: The page's program is written by the assembly, like the command li
 
 ## Documents · Compositions
 
-<a id="TakenWhole"></a>
+<a id="DocumentsTakenWhole"></a>
 
-### Taken whole
+### The documents' choices, taken whole
 
-`TakenWhole` · `src/compositions.ts:97`
+`DocumentsTakenWhole` · `src/compositions.ts:97`
 
 What the library's renderers and its page need is chosen once, here, with its reasons: a project takes each composition whole in its environments, and adopts this decision for the choices that take them.
 
@@ -127,6 +128,7 @@ Consequences: The words of a document are said once, by the renderer; a new form
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
 - Applied by: [The renderer](rendering.md#Rendering), [Rendering of the files](rendering.md#FileRendering), [Rendering in the terminal](rendering.md#TerminalRendering), [Rendering in the page](rendering.md#PageRendering), [Markdown writer](rendering.md#MarkdownSyntax), [Plain text writer](rendering.md#PlainTextSyntax), [HTML writer](rendering.md#HtmlSyntax), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Figures as text](rendering.md#TextFigures), [Figures in SVG](rendering.md#SvgFigures)
+- Adopted by: [A command writes documents as a project does](../.trame/commands/docs/scenarios.md#WrittenAsAProjectDoes)
 
 ## Documents · Scenarios
 
@@ -150,3 +152,22 @@ Consequences: A change of the renderers shows in the expected documents, line by
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
 - Applied by: [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Files in Markdown](scenarios.md#FilesInMarkdown), [Figures in Mermaid](scenarios.md#FiguresInMermaid), [The terminal in text](scenarios.md#TerminalInText), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [Read by the engine](scenarios.md#LanguagesRead), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The page in HTML](scenarios.md#PageInHtml), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [Style sheets read beside the library](scenarios.md#SheetsRead)
 - Adopts: [The engine is a provider](../.trame/std/docs/engine.md#EngineAsAProvider)
+
+## Documents · What it takes
+
+<a id="TakenFromTheLibraries"></a>
+
+### Taken from the libraries
+
+`TakenFromTheLibraries` · `src/taken.ts:45` · status: **held**
+
+The commands every project runs and its page, as the libraries compose them, taken whole.
+
+Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+
+Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+
+- Decided by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole)

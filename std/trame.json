@@ -9,6 +9,14 @@
     "team": {
       "at": ".trame/team",
       "version": "0.1.0"
+    },
+    "commands": {
+      "at": ".trame/commands",
+      "version": "0.6.1"
+    },
+    "documents": {
+      "at": ".trame/documents",
+      "version": "0.6.1"
     }
   }
 }

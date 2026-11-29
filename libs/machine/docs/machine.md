@@ -66,8 +66,13 @@ The settings of the questions: what the project requires of its machine, which a
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [Node, recent enough](#NodeRecentEnough), [The system, one the project runs on](#SystemSupported)

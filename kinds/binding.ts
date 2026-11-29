@@ -46,6 +46,13 @@ export const commandOf = (g: Graph, entry: View): string | undefined => {
 export const holdsIn = (g: Graph, binding: View, env: View | undefined) =>
   !offered(g, binding) && (!env || g.from(binding).out(E.environments).nodes().some((e) => e.node === env.node))
 
+/**
+ * Is this realization chosen here only through compositions taken (since g139)? Then it is the composition's: judged
+ * where something verifies it, offered here otherwise.
+ */
+export const onlyTaken = (g: Graph, realization: View): boolean =>
+  choicesOf(g, realization).every((b) => !ownChoices(g, b).some((r) => r.ref === realization.ref))
+
 /** Is this command the project's own, run without being chosen? Its component names environments of the project. */
 const runsOnItsOwn = (g: Graph, entry: View): boolean =>
   entry.library === undefined && g.from(entry).out(EdgeName.partOf).nodes().some((c) => g.from(c).out(EdgeName.environments).exists())
@@ -139,6 +146,8 @@ const kind = defineKind({
     const all = chosenBy(g, self).map((v) => v.status).filter((s): s is Status => s !== undefined)
     if (all.includes(Status.violated)) return Status.violated
     if (all.includes(Status.blocked)) return Status.blocked
+    // What it takes whole, and nothing here proves, is judged where the composition is proven (since g139).
+    if (g.lib.counts.isEmpty(all) && g.lib.counts.isEmpty(ownChoices(g, self))) return undefined
     return g.lib.counts.any(all) && all.every((s) => s === Status.held) ? Status.held : Status.unknown
   },
 

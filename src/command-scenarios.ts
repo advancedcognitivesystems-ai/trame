@@ -23,7 +23,7 @@ import { BuildComparison, PayloadDifferences, CommandWords, DevDebounce } from "
 import { ServerKept, Waiting, ServerInMemory, MachineTimers } from "#std/running"
 import { Drivers } from "./languages"
 import { Page, GraphPacking, GzipInBase64, PageWords, SheetsBesideTheLibrary } from "#documents/page"
-import { PageScript, PageProgram } from "./page"
+import { PageScript } from "./page"
 import { DevService } from "#documents/page"
 import { Doctype } from "#documents/html"
 import { NamesLed } from "./delivery"
@@ -611,8 +611,8 @@ export const ProjectStarted = scenario({
 /**
  * A project repaired
  * In the example, which has its configuration and its goals, trame init writes only what it lacks (the guide for
- * agents, the skill, the file that points to them; what it takes from the libraries, and the libraries it lacks in its
- * configuration), then has the manifest written; run a second time, it writes nothing.
+ * agents, the skill, the file that points to them: it takes the libraries' compositions already), then has the
+ * manifest written; run a second time, it writes nothing.
  */
 export const ProjectRepaired = scenario({
   owner: "trame",
@@ -627,9 +627,10 @@ export const ProjectRepaired = scenario({
     processLog.answer(texts.empty, exitStatus.success)
     const r = await init({ params: { command: line.init }, body: { args: [line.by, samples.handCheck.tester] } })
     const written = [...writeLog.written().keys()].map((p) => paths.relative(home, p)).sort()
-    // What it takes from the libraries (since g139), and the libraries it lacks, named in its configuration.
+    // What it takes from the libraries, it takes already (since g139): init writes nothing of it.
     const [extension] = language.extensions
-    const lacked = [...start.guides, start.pointer, paths.join(layout.sources, what.module + extension), layout.configuration].sort()
+    const lacked = [...start.guides, start.pointer].sort()
+    check(messages.repairedTakesAlready(), !written.includes(paths.join(layout.sources, what.module + extension)))
     check(messages.repairedGuides(), r.status === exitStatus.success && JSON.stringify(written) === JSON.stringify(lacked))
     const before = JSON.stringify([...writeLog.written()])
     processLog.answer(texts.empty, exitStatus.success)
@@ -1060,10 +1061,9 @@ export const ProjectCommandRun = scenario({
     check(messages.engineCommandKept(line.audit), kept.status === undefined && d.processLog.started().length === after)
     // Named like a command the engine keeps, it would never run: an error of the graph.
     const { c } = await d.preparation.prepare(d.preparation.options(name, [], line.build))
-    check(messages.hiddenCommandRefused(name), d.commands.hidden(c, [name], [], []).some((x) => x.what === d.said.commandHiddenByEngine(name)))
-    check(messages.commandBeforeView(name),
-      d.commands.hidden(c, [], [name], [name]).every((x) => x.what !== d.said.commandHiddenByView(name)) &&
-      d.commands.hidden(c, [], [name], []).some((x) => x.what === d.said.commandHiddenByView(name)))
+    check(messages.hiddenCommandRefused(name), d.commands.hidden(c, [name]).some((x) => x.what === d.said.commandHiddenByEngine(name)))
+    // Named like a view, it is asked first (since g139): nothing hides it but a command the engine keeps.
+    check(messages.commandBeforeView(name), d.commands.hidden(c, []).every((x) => x.what !== d.said.commandHiddenByEngine(name)))
   },
 })
 
@@ -1099,20 +1099,21 @@ export const EngineApiGiven = scenario({
 })
 
 /**
- * A page without a browser
- * The example takes no page: libs/documents' program is assembled in none of its environments, and the engine says so,
- * naming the program, rather than give another's (since g139).
+ * The example's page, as it assembles it
+ * The example takes libs/documents' page in its environment of a browser: the page's program is assembled from its
+ * graph there and bundled, once in a process (since g139).
  */
-export const PageWithoutABrowser = scenario({
+export const PageAsTheProjectAssemblesIt = scenario({
   owner: "trame",
   verifies: [ProjectPage],
   env: Test,
-  deps: { page: ProjectPage, preparation: Preparation, program: PageProgram, writing: FileWriting, line: TrameCommands, messages: ScenarioMessages },
+  deps: { page: ProjectPage, preparation: Preparation, line: TrameCommands, counts: Counts, messages: ScenarioMessages },
   body: (d) => async (check) => {
     const o = d.preparation.options(d.line.build, [], d.line.build)
     const ctx = await d.preparation.prepare(o)
-    const refused = await d.page.script(o, ctx, d.writing).then(() => undefined, (e: Error) => e.message)
-    check(d.messages.pageWithoutABrowser(), refused !== undefined && refused.includes(d.program.component))
+    const script = await d.page.script(o, ctx)
+    const again = await d.page.script(o, ctx)
+    check(d.messages.pageAssembledByTheProject(), script.length > d.counts.zero && again === script)
   },
 })
 

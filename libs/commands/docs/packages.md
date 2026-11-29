@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 What writes for people what a command computes (E3): the terminal's text, its lines and their indentation, then the documents a command renders; at the version the library uses, by its path in Trame's repository.
 
 - Name: `documents`
-- Version: `0.6.0`
+- Version: `0.6.1`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../documents/releases/0.6.0`
+- Its path: `../documents/releases/0.6.1`
 
 - Owner: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)

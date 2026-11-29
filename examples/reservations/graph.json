@@ -2076,7 +2076,11 @@
           "sdlc.RunnersWritten",
           "standards.PaymentProviderApi",
           "standards.RouteSyntax",
-          "support.SupportUltraPeriod"
+          "support.SupportUltraPeriod",
+          "taken.Browser",
+          "taken.CommandsTaken",
+          "taken.PageTaken",
+          "taken.TakenFromTheLibraries"
         ]
       },
       "diagnostics": [
@@ -2224,6 +2228,21 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "documents/scenarios.LanguageWritten",
+            "via": "documents/language.InTheDecidedLanguage",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "documents/scenarios.DocumentsRendered",
+            "via": "documents/rendering.Common",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "documents/scenarios.AnswersWritten",
+            "via": "documents/rendering.AnswersAtATerminal",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "data.KeptRefund",
             "via": "data.KeptRefund",
             "obligation": "sdlc.KeptMigrates"
@@ -2320,6 +2339,83 @@
           "std/ecmascript.EcmaScript",
           "std/algebra.Sequences",
           "std/tooling.CommandLineRead",
+          "std/engine.ReferenceSyntax",
+          "documents/rendering.SentenceSlots",
+          "documents/language.DocumentsWrittenIn",
+          "documents/language.InTheDecidedLanguage",
+          "documents/language.Dates",
+          "documents/language.Lists",
+          "std/algebra.Texts",
+          "documents/rendering.RenderingMessages",
+          "documents/language.NumberDisplay",
+          "documents/language.Units",
+          "documents/rendering.Common",
+          "documents/rendering.Rendering",
+          "documents/text.TerminalColumns",
+          "documents/language.Punctuation",
+          "documents/text.TerminalText",
+          "documents/text.PaddedCell",
+          "documents/text.Columns",
+          "documents/text.BoxDrawing",
+          "documents/text.TreeBranch",
+          "documents/text.PathStep",
+          "documents/rendering.TextFigures",
+          "documents/text.ItemLine",
+          "std/text.TextFile",
+          "documents/text.CodeLines",
+          "documents/text.TerminalLines",
+          "documents/rendering.PlainTextSyntax",
+          "documents/rendering.TerminalRendering",
+          "documents/rendering.AnswersAtATerminal",
+          "documents/mermaid.Mermaid",
+          "documents/rendering.MermaidFigures",
+          "documents/appearance.Palette",
+          "std/html.Html",
+          "documents/html.HtmlAttributes",
+          "documents/html.HtmlStartTag",
+          "documents/html.HtmlEndTag",
+          "documents/html.HtmlElement",
+          "documents/markdown.Small",
+          "documents/mermaid.Flowchart",
+          "documents/mermaid.MermaidLabel",
+          "documents/mermaid.MermaidNode",
+          "documents/mermaid.Subgraph",
+          "documents/mermaid.MermaidLink",
+          "documents/mermaid.StyleProperties",
+          "documents/mermaid.ClassDefinition",
+          "documents/mermaid.NodeStyle",
+          "documents/mermaid.Gantt",
+          "documents/mermaid.GanttName",
+          "documents/mermaid.GanttSection",
+          "documents/mermaid.GanttTask",
+          "documents/mermaid.Milestone",
+          "documents/rendering.MermaidDiagrams",
+          "documents/rendering.TextRendering",
+          "documents/markdown.CommonMark",
+          "documents/markdown.BlankLine",
+          "documents/markdown.Blocks",
+          "documents/markdown.Heading",
+          "documents/markdown.ListItem",
+          "documents/markdown.BlockQuote",
+          "documents/markdown.BacktickString",
+          "documents/markdown.CodeBlock",
+          "documents/markdown.Emphasis",
+          "documents/markdown.StrongEmphasis",
+          "documents/markdown.CodeSpan",
+          "documents/markdown.Link",
+          "documents/markdown.RelativeReference",
+          "documents/markdown.Gfm",
+          "documents/markdown.TableCell",
+          "documents/markdown.TableRow",
+          "documents/markdown.TableDelimiterRow",
+          "documents/markdown.Table",
+          "documents/markdown.Anchor",
+          "documents/markdown.Details",
+          "documents/rendering.MarkdownSyntax",
+          "documents/rendering.FileRendering",
+          "documents/rendering.AnswersInMarkdown",
+          "std/text.JsonFormatting",
+          "std/tooling.AnswersInJson",
           "std/tooling.AnswerFormats",
           "std/tooling.LineWords",
           "std/tooling.CommandLines",
@@ -2752,7 +2848,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e5deaf29"
+        "code": "4a05d7ac"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -2819,6 +2915,53 @@
       "diagnostics": [
         "warning: Awaits the approval of lea, who answers for “Free cancellation period”"
       ]
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "source": "src/taken.ts:15",
+      "fields": {
+        "owner": "karim"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "source": "src/taken.ts:21",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "source": "src/taken.ts:27",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "source": "src/taken.ts:33",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      },
+      "diagnostics": []
     }
   ],
   "edges": [
@@ -4488,6 +4631,221 @@
       "from": "support.SupportUltraPeriod",
       "to": "cancellation.FreeCancellationPeriod",
       "kind": "amends"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.MarkdownSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.MermaidDiagrams",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.PlainTextSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.TextFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.HtmlSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.SvgFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.AnswersAtATerminal",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.AnswersInMarkdown",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.AnswersInJson",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/page.SheetsBesideTheLibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/page.GzipInBase64",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Plan",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Build",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Snapshot",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.View",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Payload",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Export",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.CommandsInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/engine.ProjectInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.MachineFiles",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.MachineClock",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.MachineTimers",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.NodeHttpServing",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.StandardOutput",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/engine.ReadByTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/compositions.CommandsOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "std/platform.BrowserLoading",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserWindow",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserFeed",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserDecompression",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/compositions.ThePageInABrowser",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "commands/compositions.CommandsTakenWhole",
+      "kind": "adopts"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "documents/compositions.DocumentsTakenWhole",
+      "kind": "adopts"
     },
     {
       "from": "cancellation.RefundCriteria",

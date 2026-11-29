@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 4 |
-| trame | 0 | 0 | 2 | 9 |
+| trame | 0 | 0 | 2 | 17 |
 
 <a id="ghalaax"></a>
 
@@ -44,3 +44,11 @@ Nothing to decide or watch.
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The people of the repository](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [Browser](taken.md#Browser) | Environment |  |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [documents](taken.md#documentsLibrary) | Package |  |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [std](taken.md#stdLibrary) | Package |  |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |

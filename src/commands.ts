@@ -31,7 +31,7 @@ import { CommandMessages, AdvanceMessages, OutputMessages } from "./messages"
 import { TerminalText, TerminalColumns, PaddedCell, Columns } from "#documents/text"
 import { ExampleRoot, TestDay } from "./platform"
 import { TypeScript } from "#std/languages"
-import { StringLiteral, TypeScriptSyntax, ModuleTitle, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, NamedImport, InlineArray, MemberAccess } from "#std/typescript"
+import { StringLiteral, TypeScriptSyntax, ModuleTitle, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, ObjectBlock, Property, NamedImport, InlineArray, MemberAccess } from "#std/typescript"
 import { Drivers } from "./languages"
 import { Advancement, AcceptCandidate, EnginePin, LanguageSharing, Releases, ReleaseRecords } from "./generations"
 import { Punctuation } from "#documents/language"
@@ -117,7 +117,7 @@ export const Assembler = fn({
 export const ProjectPage = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages },
+  deps: { program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages, specifiers: NodeModuleSpecifiers },
   body: code.file<typeof import("./code/page/project-page").default>("./code/page/project-page.ts"),
 })
 
@@ -451,7 +451,7 @@ export const Taking = fn({
     what: WhatAProjectTakes, start: ProjectStart, layout: Layout, project: Project, references: ReferencesModule, refs: ReferenceSyntax, specifiers: NodeModuleSpecifiers,
     reading: FileReading, paths: Paths, encodings: NodeEncodings, file: TextFile, json: JsonFormatting, language: TypeScript,
     syntax: TypeScriptSyntax, title: ModuleTitle, doc: DocBlock, exported: ExportDeclaration, constant: ConstDeclaration, call: Call, object: ObjectLiteral,
-    property: Property, text: StringLiteral, imports: NamedImport, list: InlineArray, messages: CommandMessages, texts: Texts, counts: Counts,
+    block: ObjectBlock, property: Property, text: StringLiteral, imports: NamedImport, list: InlineArray, messages: CommandMessages, texts: Texts, counts: Counts,
   },
   body: code.file<typeof import("./code/commands/taking").default>("./code/commands/taking.ts"),
 })

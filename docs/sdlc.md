@@ -1285,7 +1285,7 @@ A pull request into main: it merges once it holds, as the repository's settings 
 | [A project started](command-scenarios.md#ProjectStarted) | **held** | [The engine is verified](#EngineVerified), for [Start a project](commands.md#Init) |
 | [A build planned](command-scenarios.md#BuildPlanned) | **held** | [The engine is verified](#EngineVerified), for [Plan a build](commands.md#Plan) |
 | [The engine's API](command-scenarios.md#EngineApiGiven) | **held** | [The engine is verified](#EngineVerified), for [Preparation](commands.md#Preparation) |
-| [A page without a browser](command-scenarios.md#PageWithoutABrowser) | **held** | [The engine is verified](#EngineVerified), for [The project's page](commands.md#ProjectPage) |
+| [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | **held** | [The engine is verified](#EngineVerified), for [The project's page](commands.md#ProjectPage) |
 | [Declarations published](command-scenarios.md#DeclarationsPublished) | **held** | [The engine is verified](#EngineVerified), for [Publish](commands.md#Publish) |
 | [A published value changed](command-scenarios.md#PublishedValueChanged) | **held** | [The engine is verified](#EngineVerified), for [Publish](commands.md#Publish) |
 | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | **held** | [The engine is verified](#EngineVerified), for [Record evidence](commands.md#RecordEvidence) |
@@ -1418,7 +1418,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The packages audited](command-scenarios.md#PackagesAudited) | **held** | [The engine is verified](#EngineVerified), for [Audit the packages](commands.md#Audit) |
 | [A view in the terminal](command-scenarios.md#ViewsInTheTerminal) | **held** | [The engine is verified](#EngineVerified), for [Render a view](commands.md#RenderView) |
 | [The page delivered](command-scenarios.md#PageDelivered) | **held** | [The engine is verified](#EngineVerified), for [The names a bundle is led by](delivery.md#NamesLed) |
-| [A page without a browser](command-scenarios.md#PageWithoutABrowser) | **held** | [The engine is verified](#EngineVerified), for [The project's page](commands.md#ProjectPage) |
+| [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | **held** | [The engine is verified](#EngineVerified), for [The project's page](commands.md#ProjectPage) |
 | [A project repaired](command-scenarios.md#ProjectRepaired) | **held** | [The engine is verified](#EngineVerified), for [The add-ons of a command the engine keeps](commands.md#AddOns) |
 | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | **held** | [The engine is verified](#EngineVerified), for [Rewriting an example](commands.md#ExampleRewriting) |
 | [The examples of a project, met](command-scenarios.md#ExamplesMet) | **held** | [The engine is verified](#EngineVerified), for [Examples](commands.md#Examples) |

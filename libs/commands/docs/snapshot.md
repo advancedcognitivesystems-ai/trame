@@ -157,9 +157,9 @@ Message catalog · `CommandWords`
 
 ## Commands · Compositions
 
-### Taken whole
+### The commands, taken whole
 
-Architecture decision · `TakenWhole`
+Architecture decision · `CommandsTakenWhole`
 
 - Decided by: trame
 - Context: Every project chooses the same commands and the same realizations for them: written in each, the list would be copied, and fall out of step with each release.
@@ -199,10 +199,10 @@ Package · `Documents`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.0
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../documents/releases/0.6.0
+- Its path: ../documents/releases/0.6.1
 - Serves: Commands every project runs, written once
 
 ### Trame
@@ -330,6 +330,30 @@ Release · `R0_5_0`
 - Released on: 2026-11-28
 - What changes: The page's commands, the engine's before: payload (the graph at each date a page offers, rendered for files, the terminal and the page), export (libs/documents' page, compiled at each date by the engine in a fresh process, its program the engine's) and dev (the page served, compiled again after each save, amendments prepared by the engine), with what the last change changed, moved here
 - Fingerprint: fc96f093bda0ffe4
+- Language: shared
+- Serves: Commands every project runs, written once
+
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-11-29
+- What changes: A composition offered whole: the commands every project runs, with what they need on a machine; documents 0.6.0
+- Fingerprint: 0fddfa2555f5fcd8
+- Language: shared
+- Serves: Commands every project runs, written once
+
+### Version 0.6.1
+
+Release · `R0_6_1`
+
+- Released by: trame
+- Version: 0.6.1
+- Released on: 2026-11-29
+- What changes: The commands, taken whole: the decision named apart from the documents'; documents 0.6.1
+- Fingerprint: c2c8697989e35673
 - Language: shared
 - Serves: Commands every project runs, written once
 
@@ -676,3 +700,45 @@ Policy · `VersionMode`
 
 - Owner: trame
 - Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, Its callers identified
+
+## Commands · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **held**
+
+- Decided by: trame
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Commands every project runs, written once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev
+- Takes: The commands on a machine
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: trame
+
+### Local
+
+Environment · `Local`
+
+- Owner: trame

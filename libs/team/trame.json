@@ -4,6 +4,18 @@
     "ci": {
       "at": ".trame/ci",
       "version": "0.8.0"
+    },
+    "commands": {
+      "at": ".trame/commands",
+      "version": "0.6.1"
+    },
+    "documents": {
+      "at": ".trame/documents",
+      "version": "0.6.1"
+    },
+    "std": {
+      "at": ".trame/std",
+      "version": "0.34.0"
     }
   },
   "engine": ".trame/trame"

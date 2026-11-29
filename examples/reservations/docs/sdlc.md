@@ -338,6 +338,9 @@ The service on a developer's machine, the way of this machine: the program for a
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | **held** | [The code is verified](#CodeVerified), for [Refund on cancellation](cancellation.md#Refund) |
 | [The storage is prepared](scenarios.md#StoragePrepared) | **held** | [The code is verified](#CodeVerified), for [Prepare the storage](#PrepareStorage) |
 | [A command's line read, its answer written](../../../std/docs/scenarios.md#LinesReadAnswersWritten) | **held** | [The code is verified](#CodeVerified), for [A command's line, read](../../../std/docs/tooling.md#CommandLineRead) |
+| [The language of the documents, written](../../../libs/documents/docs/scenarios.md#LanguageWritten) | **held** | [The code is verified](#CodeVerified), for [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) |
+| [The documents, rendered](../../../libs/documents/docs/scenarios.md#DocumentsRendered) | **held** | [The code is verified](#CodeVerified), for [Common rendering](../../../libs/documents/docs/rendering.md#Common) |
+| [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | **held** | [The code is verified](#CodeVerified), for [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) |
 | [The refund of a cancelled reservation](data.md#KeptRefund) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [A reservation](data.md#KeptReservation) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [A read writes nothing](architecture.md#ReadWithoutWrite) | **held** | [The rules hold](#RulesHeld) |

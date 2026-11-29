@@ -34,7 +34,7 @@
 
 ### How the page is opened
 
-`PageOpening` · `src/sdlc.ts:128` · published
+`PageOpening` · `src/sdlc.ts:129` · published
 
 How long the page settles once opened, then how long a sequence plays before its landmarks are looked for, in seconds.
 
@@ -50,7 +50,7 @@ How long the page settles once opened, then how long a sequence plays before its
 
 ### When the preview runs on GitHub, and what it keeps there
 
-`PreviewOnGitHub` · `src/sdlc.ts:375` · published
+`PreviewOnGitHub` · `src/sdlc.ts:376` · published
 
 By hand from GitHub, and at each push on main; on GitHub's Ubuntu 24.04 machine, with Node.js 22, the version Trame runs on here (its types are those of Node 22). What it publishes (the page, as its workflow says) GitHub keeps thirty days: a preview is looked at, then replaced. The evidence is kept too, ninety days, whatever the preview answered: a refused preview says why, and someone reads it later.
 
@@ -69,7 +69,7 @@ By hand from GitHub, and at each push on main; on GitHub's Ubuntu 24.04 machine,
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:446` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:447` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named poselia, is a check the repository requires; it writes in it the review of the branch (what its declarations not yet published add to those published), and keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -90,7 +90,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### What the scenarios of the SDLC write
 
-`SdlcScenarioData` · `src/sdlc.ts:535` · published
+`SdlcScenarioData` · `src/sdlc.ts:536` · published
 
 The error a page raises in a scenario, and the text of a page built in memory.
 
@@ -106,7 +106,7 @@ The error a page raises in a scenario, and the text of a page built in memory.
 
 ### Where the page is served
 
-`ServedPage` · `src/sdlc.ts:117` · published
+`ServedPage` · `src/sdlc.ts:118` · published
 
 The file a web server serves Poselia from, in the project: the page is placed there when a version ships.
 
@@ -124,7 +124,7 @@ The file a web server serves Poselia from, in the project: the page is placed th
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:516` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:517` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -166,7 +166,7 @@ The programs that check and deploy Poselia, run by trame ship (or by a person): 
 
 ### Each decision of architecture serves the product
 
-`AdrsServeTheProduct` · `src/sdlc.ts:504` · status: **held**
+`AdrsServeTheProduct` · `src/sdlc.ts:505` · status: **held**
 
 An ADR names at least one goal or requirement it serves.
 
@@ -187,7 +187,7 @@ Respected everywhere.
 
 ### Code serves the product
 
-`CodeServesTheProduct` · `src/sdlc.ts:490` · status: **held**
+`CodeServesTheProduct` · `src/sdlc.ts:491` · status: **held**
 
 Every function and entry point of the app that implements no port serves a goal of the product, through what it serves and what that refines.
 
@@ -214,7 +214,7 @@ Respected everywhere.
 
 ### What the page is asked
 
-`PageSelectors` · `src/sdlc.ts:135` · status: **held** · published
+`PageSelectors` · `src/sdlc.ts:136` · status: **held** · published
 
 The selectors of what a person sees on the page, from the names its screen gives its parts: the poses listed, the sequences, the button that plays the first one, the player, the landmarks it lists.
 
@@ -231,7 +231,7 @@ The selectors of what a person sees on the page, from the names its screen gives
 
 ### Open the page
 
-`OpenThePage` · `src/sdlc.ts:176` · status: **held**
+`OpenThePage` · `src/sdlc.ts:177` · status: **held**
 
 Opens the page delivered in Chromium without a screen, in each language offered: the poses are listed, the sequences shown, the first one plays and lists its landmarks, and the page raises no error. What it found is said; it fails when anything is missing, and at once when the page is not where its delivery writes it.
 
@@ -253,7 +253,7 @@ Triggered by `command open-page`
 
 ### Place the page
 
-`PlaceThePage` · `src/sdlc.ts:193` · status: **held**
+`PlaceThePage` · `src/sdlc.ts:194` · status: **held**
 
 Copies the page built to where it is served.
 
@@ -277,7 +277,7 @@ Triggered by `command place-page`
 
 ### What the scenarios of the SDLC check
 
-`SdlcChecks` · `src/sdlc.ts:543` · published
+`SdlcChecks` · `src/sdlc.ts:544` · published
 
 <details><summary>The messages, in code</summary>
 
@@ -301,7 +301,7 @@ Triggered by `command place-page`
 
 ### What the programs of the SDLC say
 
-`SdlcWords` · `src/sdlc.ts:155` · published
+`SdlcWords` · `src/sdlc.ts:156` · published
 
 <details><summary>The messages, in code</summary>
 
@@ -330,22 +330,22 @@ Triggered by `command place-page`
 
 ### On the machine
 
-`OnTheMachine` · `src/sdlc.ts:87` · status: **unknown**
+`OnTheMachine` · `src/sdlc.ts:88` · status: **unknown**
 
-On a machine, the programs of the SDLC read their commands from Node's command line, the project's files from the disk, and open the page in Chromium driven by Playwright, as the standard library realizes them.
+On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands every project runs), read the project's files from the disk, and open the page in Chromium driven by Playwright, as the standard library realizes them.
 
 In [A machine](#Machine):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | an implementation |
 | [Project files](../.trame/std/docs/tooling.md#Files) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | an implementation |
-| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Node's command line](../.trame/std/docs/tooling.md#NodeProgramCommands) | an implementation |
 | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser) | an implementation |
 
 Context: A check must open the page a person opens: the file delivered, in a real browser.
 
 - Decided by: ghalaax
-- Chooses: [Node's command line](../.trame/std/docs/tooling.md#NodeProgramCommands), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser)
+- Chooses: [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser)
 - In: [A machine](#Machine)
 - Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
 - Applies: [The SDLC is in the graph](#SdlcInTheGraph)
@@ -354,7 +354,7 @@ Context: A check must open the page a person opens: the file delivered, in a rea
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:99` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:100` · status: **held**
 
 In the scenarios, the files are kept in memory and the browser shows the page a scenario writes.
 
@@ -384,7 +384,7 @@ Context: A program of the SDLC is code like the app's: its scenarios play it bef
 Where the programs of the SDLC run: the project's files on disk, Chromium driven by Playwright.
 
 - Owner: ghalaax
-- Technical choices: [On the machine](#OnTheMachine)
+- Technical choices: [On the machine](#OnTheMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Deploys: [Poselia's SDLC](#PoseliaSdlc)
 - Runs the programs of: [A preview](#Preview), [A public version](#PublicVersion)
 
@@ -394,7 +394,7 @@ Where the programs of the SDLC run: the project's files on disk, Chromium driven
 
 ### The page is opened as a person would
 
-`OpeningThePage` · `src/sdlc.ts:561` · status: **held**
+`OpeningThePage` · `src/sdlc.ts:562` · status: **held**
 
 In memory, without the page delivered, the check fails and says where it should be; once it is written, the browser shows a page with its poses, sequences, player and landmarks: the check passes and says so; the same page raising an error, or without landmarks, fails and says why.
 
@@ -423,7 +423,7 @@ In memory, without the page delivered, the check fails and says where it should 
 
 ### The page is placed where it is served
 
-`PlacingThePage` · `src/sdlc.ts:591` · status: **held**
+`PlacingThePage` · `src/sdlc.ts:592` · status: **held**
 
 In memory, a page built is copied where it is served; without a page built, nothing is placed and it fails.
 
@@ -482,7 +482,7 @@ Who reviews the poses and the sequences the app carries, in each language: someo
 
 ### Poselia's page
 
-`PageFile` · `src/sdlc.ts:111` · status: **unknown**
+`PageFile` · `src/sdlc.ts:112` · status: **unknown**
 
 The page its delivery writes, which a browser opens as it is: what every version of Poselia ships.
 
@@ -528,7 +528,7 @@ Shipped by [A preview](#Preview) 19 November 2026, fingerprint `98e4555892199b51
 
 ### The preview's script
 
-`PreviewScript` · `src/sdlc.ts:407` · status: **held**
+`PreviewScript` · `src/sdlc.ts:408` · status: **held**
 
 The script that ships a preview from another machine, written from its pipeline: the person who ships gives their name, it prepares what the plan says, then runs trame ship.
 
@@ -575,7 +575,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, 
 
 ### The preview's workflow
 
-`PreviewWorkflow` · `src/sdlc.ts:392` · status: **held**
+`PreviewWorkflow` · `src/sdlc.ts:393` · status: **held**
 
 The workflow that ships a preview on GitHub, written from its pipeline: it prepares the machine as the plan says, runs trame ship with the person who started it, then publishes the page as an artefact of GitHub (its deployment there) and records where; it keeps the evidence as its settings say.
 
@@ -624,7 +624,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, 
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:464` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:465` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, writes the review of the branch in the pull request, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -661,7 +661,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, 
 
 ### Poselia
 
-`ThePoseliaApp` · `src/sdlc.ts:419` · status: **unknown**
+`ThePoseliaApp` · `src/sdlc.ts:420` · status: **unknown**
 
 The app as its people write it: what a pull request brings into the main branch, all its code.
 
@@ -681,7 +681,7 @@ Shipped by [Into the main branch](#IntoMain) 19 November 2026, fingerprint `1bc7
 
 ### On a phone
 
-`OnAPhone` · `src/sdlc.ts:222` · status: **unknown**
+`OnAPhone` · `src/sdlc.ts:223` · status: **unknown**
 
 What only a person on a phone can check, signed by one of the people who try it.
 
@@ -700,7 +700,7 @@ What only a person on a phone can check, signed by one of the people who try it.
 
 ### The page opens
 
-`PageOpens` · `src/sdlc.ts:211` · status: **unknown**
+`PageOpens` · `src/sdlc.ts:212` · status: **unknown**
 
 The page delivered, opened in a browser without a screen in each language: a program of the SDLC checks it.
 
@@ -709,7 +709,7 @@ Passed 19 November 2026 by claude.
 - Owner: ghalaax
 - Checks: [Poselia's page](#PageFile)
 - Run by: [Open the page](#OpenThePage)
-- Verifies: [The browser's screen](app.md#BrowserScreen), [The browser's stage](stage.md#BrowserStage), [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading), [The browser's languages](../.trame/std/docs/platform.md#BrowserLanguages), [The browser keeps the preferences](../.trame/std/docs/platform.md#BrowserPreferences), [The browser's frames](../.trame/std/docs/platform.md#BrowserFrames), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser), [Node's command line](../.trame/std/docs/tooling.md#NodeProgramCommands), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles)
+- Verifies: [The browser's screen](app.md#BrowserScreen), [The browser's stage](stage.md#BrowserStage), [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading), [The browser's languages](../.trame/std/docs/platform.md#BrowserLanguages), [The browser keeps the preferences](../.trame/std/docs/platform.md#BrowserPreferences), [The browser's frames](../.trame/std/docs/platform.md#BrowserFrames), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser), [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles)
 - Applies: [A page first, the phones after](principles.md#PageFirst), [The SDLC is in the graph](#SdlcInTheGraph)
 
 ## Review
@@ -718,7 +718,7 @@ Passed 19 November 2026 by claude.
 
 ### The content, reviewed
 
-`ContentReviewed` · `src/sdlc.ts:239` · status: **unknown**
+`ContentReviewed` · `src/sdlc.ts:240` · status: **unknown**
 
 Each pose and each sequence the app carries, in each language, approved by a teacher who practises, as it is now.
 
@@ -735,7 +735,7 @@ Each pose and each sequence the app carries, in each language, approved by a tea
 
 ### Into the main branch
 
-`IntoMain` · `src/sdlc.ts:438` · status: **unknown**
+`IntoMain` · `src/sdlc.ts:439` · status: **unknown**
 
 A pull request into main: it merges once it holds, as the repository's settings say (D1).
 
@@ -756,7 +756,7 @@ Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/IntoMain-20
 
 ### A preview
 
-`Preview` · `src/sdlc.ts:320` · status: **unknown**
+`Preview` · `src/sdlc.ts:321` · status: **unknown**
 
 The page as it is, for its author and the few people they show it to, the way of a preview. Placed where it is served.
 
@@ -796,7 +796,7 @@ Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/Preview-202
 
 ### A public version
 
-`PublicVersion` · `src/sdlc.ts:359` · status: **unknown**
+`PublicVersion` · `src/sdlc.ts:360` · status: **unknown**
 
 The page for anyone, the way of a public version: the page the preview shipped first, promoted as it is, never built again; the checks on a phone, the content reviewed by a teacher, the product's requirements held. Placed where it is served.
 
@@ -872,7 +872,7 @@ Not shipped yet.
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:479` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:480` · status: **held**
 
 The workflow and the script that run the preview elsewhere, and the workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub and a person find them; shipped again when the pipeline one runs changes.
 
@@ -896,7 +896,7 @@ Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWrit
 
 ### After the preview
 
-`AfterThePreview` · `src/sdlc.ts:334`
+`AfterThePreview` · `src/sdlc.ts:335`
 
 The page goes public only as the preview shipped it first: the same file, which people saw. An artefact the preview does not ship keeps the public version.
 
@@ -920,7 +920,7 @@ A gap it finds is an error of the graph.
 
 ### The page is checked, by hand too
 
-`AllChecks` · `src/sdlc.ts:287`
+`AllChecks` · `src/sdlc.ts:288`
 
 Every check of the page, those made on a phone by a person too.
 
@@ -941,7 +941,7 @@ Every check of the page, those made on a phone by a person too.
 
 ### The code shown is verified
 
-`CodeVerified` · `src/sdlc.ts:255`
+`CodeVerified` · `src/sdlc.ts:256`
 
 Every scenario that verifies code the page or the programs reach is played; an entry point or a function they reach that no scenario verifies keeps a public version.
 
@@ -964,7 +964,7 @@ A gap it finds is an error of the graph.
 
 ### The code shown is verified, a gap said
 
-`CodeVerifiedSaid` · `src/sdlc.ts:246`
+`CodeVerifiedSaid` · `src/sdlc.ts:247`
 
 Every scenario that verifies code the page or the programs reach is played; an entry point or a function they reach that no scenario verifies is said, not blocking: a preview is for its author.
 
@@ -987,7 +987,7 @@ A gap it finds is a warning.
 
 ### The content is reviewed by a teacher
 
-`ContentSeen` · `src/sdlc.ts:275`
+`ContentSeen` · `src/sdlc.ts:276`
 
 Every review of the content the page carries; content nothing reviews keeps a public version.
 
@@ -1002,7 +1002,7 @@ A gap it finds is an error of the graph.
 
 ### The decisions hold
 
-`DecisionsApplied` · `src/sdlc.ts:269`
+`DecisionsApplied` · `src/sdlc.ts:270`
 
 Every ADR the page or the programs apply holds.
 
@@ -1015,7 +1015,7 @@ Every ADR the page or the programs apply holds.
 
 ### What the device keeps, migrated
 
-`KeptMigrates` · `src/sdlc.ts:306`
+`KeptMigrates` · `src/sdlc.ts:307`
 
 What the page keeps on the device (the person's breath) migrates from every version a deployment kept: a step its owner has not decided keeps the shipment, since a person's breath would be lost.
 
@@ -1030,7 +1030,7 @@ A gap it finds is an error of the graph.
 
 ### The packages are safe
 
-`PackagesSafe` · `src/sdlc.ts:299`
+`PackagesSafe` · `src/sdlc.ts:300`
 
 Every package the page and the programs use is installed at its version, without a known vulnerability.
 
@@ -1043,7 +1043,7 @@ Every package the page and the programs use is installed at its version, without
 
 ### The product holds
 
-`ProductServed` · `src/sdlc.ts:263`
+`ProductServed` · `src/sdlc.ts:264`
 
 Every requirement of the goals the page serves holds, at any depth: what a person practising relies on.
 
@@ -1056,7 +1056,7 @@ Every requirement of the goals the page serves holds, at any depth: what a perso
 
 ### The page is checked by programs
 
-`ProgramChecks` · `src/sdlc.ts:281`
+`ProgramChecks` · `src/sdlc.ts:282`
 
 Every check of the page a program runs: what a machine proves alone.
 
@@ -1077,7 +1077,7 @@ Every check of the page a program runs: what a machine proves alone.
 
 ### What people decided, published
 
-`PublishedBeforeMerging` · `src/sdlc.ts:426`
+`PublishedBeforeMerging` · `src/sdlc.ts:427`
 
 Each part of a declaration people decide (a value, a rule, a statement, the content's rows) is published in trame.lock before it merges: what the pull request changes of it is then its review.
 
@@ -1092,7 +1092,7 @@ A gap it finds is an error of the graph.
 
 ### The rules of the app hold
 
-`RulesHeld` · `src/sdlc.ts:293`
+`RulesHeld` · `src/sdlc.ts:294`
 
 Every rule of Poselia's graph holds.
 
@@ -1107,7 +1107,7 @@ Every rule of Poselia's graph holds.
 
 ### How a change merges
 
-`MergeMode` · `src/sdlc.ts:432`
+`MergeMode` · `src/sdlc.ts:433`
 
 The way Poselia takes a change into its main branch: what people decided is published; and the foundations, as always.
 
@@ -1121,7 +1121,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a preview
 
-`PreviewMode` · `src/sdlc.ts:313`
+`PreviewMode` · `src/sdlc.ts:314`
 
 For its author and the few people they show it to: the code verified (a gap said), the page checked by programs, the rules held, the packages safe, what the device keeps migrated; and the foundations, as always.
 
@@ -1135,7 +1135,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a public version
 
-`PublicMode` · `src/sdlc.ts:348`
+`PublicMode` · `src/sdlc.ts:349`
 
 For anyone: the page the preview shipped first, the code verified (a gap keeps it), the product's requirements held, the decisions held, the content reviewed by a teacher, the page checked by programs and on a phone, the rules held, the packages safe.
 

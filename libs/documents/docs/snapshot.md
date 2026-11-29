@@ -225,9 +225,9 @@ Implementation · `BrowserWindow`
 
 ## Documents · Compositions
 
-### Taken whole
+### The documents' choices, taken whole
 
-Architecture decision · `TakenWhole`
+Architecture decision · `DocumentsTakenWhole`
 
 - Decided by: trame
 - Context: Every project that writes, answers or shows documents makes the same choices of the library's realizations: written in each, they would be copied, and fall out of step with each release.
@@ -1552,7 +1552,7 @@ Message catalog · `PageWords`
 
 ### gzip, in base64
 
-Implementation · `GzipInBase64`
+Implementation · `GzipInBase64` · **held**
 
 - Owner: trame
 - Parameters: { packing: page.PackedGraph }
@@ -1677,6 +1677,30 @@ Release · `R0_5_2`
 - Released on: 2026-11-29
 - What changes: The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone
 - Fingerprint: d47ff3ee887516ca
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-11-29
+- What changes: The language the documents are written in decided by the library; compositions offered whole: the language, the syntaxes, the formats of an answer, the page on a machine and in a browser
+- Fingerprint: 9217bf9a3d495434
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.6.1
+
+Release · `R0_6_1`
+
+- Released by: trame
+- Version: 0.6.1
+- Released on: 2026-11-29
+- What changes: The documents' choices, taken whole: the decision named apart from the commands'
+- Fingerprint: ad3d7e0eae9154bb
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
@@ -2200,6 +2224,60 @@ Policy · `VersionMode`
 
 - Owner: trame
 - Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+
+## Documents · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **held**
+
+- Decided by: trame
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Documents rendered once, for every project
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### commands
+
+Package · `commandsLibrary`
+
+- Owner: trame
+- Name: commands
+- Version: 0.6.1
+- How it joins the graph: library
+- Its path: ../commands/releases/0.6.1
+- Serves: Documents rendered once, for every project
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Chooses: In the language decided, Markdown writer, Mermaid diagrams, Plain text writer, Figures as text, HTML writer, Figures in SVG, Documents at a terminal, Documents in Markdown, Style sheets beside the library, gzip, in base64
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, The browser's gzip
+- Takes: The page in a browser
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: trame
+
+### Local
+
+Environment · `Local`
+
+- Owner: trame
 
 ## Documents · Terminal text
 

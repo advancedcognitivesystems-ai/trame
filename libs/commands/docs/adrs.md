@@ -2,21 +2,22 @@
 
 *The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **3 architecture decisions, 2 held by the nodes that apply them**
+> **4 architecture decisions, 3 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
-| [Taken whole](compositions.md#TakenWhole) | unknown | [The commands on a machine](compositions.md#CommandsOnAMachine) |
+| [The commands, taken whole](compositions.md#CommandsTakenWhole) | unknown | [The commands on a machine](compositions.md#CommandsOnAMachine) |
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine), [Played on a small project](scenarios.md#PlayedOnASmallProject) |
 | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Commands · Compositions
 
-<a id="TakenWhole"></a>
+<a id="CommandsTakenWhole"></a>
 
-### Taken whole
+### The commands, taken whole
 
-`TakenWhole` · `src/compositions.ts:44`
+`CommandsTakenWhole` · `src/compositions.ts:44`
 
 The commands every project runs, and what they need on a machine, are chosen once, here, with their reasons: a project takes the composition whole in the environment where its commands run, and adopts this decision for the choice that takes it.
 
@@ -75,3 +76,22 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)
+
+## Commands · What it takes
+
+<a id="TakenFromTheLibraries"></a>
+
+### Taken from the libraries
+
+`TakenFromTheLibraries` · `src/taken.ts:38` · status: **held**
+
+The commands every project runs and its page, as the libraries compose them, taken whole.
+
+Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+
+Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+
+- Decided by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Adopts: [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)

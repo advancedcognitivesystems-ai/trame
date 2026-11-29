@@ -37,11 +37,16 @@ The records a table holds when it is created (a service's first reservations, in
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](scenarios.md#SeededTables) | [The records its entity starts with](#SeedOfTheEntity) | [Tables seeded, in memory](scenarios.md#SeededForScenarios) |
 | [Test](scenarios.md#Test) | [No records to start with](#StartEmpty) | [Documents, in memory](scenarios.md#InMemory) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [Records in SQL](#RecordsInSql)
@@ -66,11 +71,16 @@ Where the entities a product keeps as many live: a reservation found by its key,
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](scenarios.md#SeededTables) | [Records in SQL](#RecordsInSql) | [Tables seeded, in memory](scenarios.md#SeededForScenarios) |
 | [Test](scenarios.md#Test) | [Records in SQL](#RecordsInSql) | [Documents, in memory](scenarios.md#InMemory) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -93,11 +103,16 @@ Where the tables of the entities live.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](scenarios.md#SeededTables) | [SQLite in memory](#SqliteInMemory) | [SQLite, in memory](scenarios.md#SqliteForScenarios) |
 | [Test](scenarios.md#Test) | [SQLite in memory](#SqliteInMemory) | [SQLite, in memory](scenarios.md#SqliteForScenarios) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -114,11 +129,16 @@ The statements a table of an entity needs, written for one database.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | [PostgreSQL's tables](#PostgresTables) | [PostgreSQL's dialect, read](scenarios.md#PostgresForScenarios) |
 | [Seeded tables](scenarios.md#SeededTables) | [SQLite's tables](#SqliteTables) | [Tables seeded, in memory](scenarios.md#SeededForScenarios) |
 | [Test](scenarios.md#Test) | [SQLite's tables](#SqliteTables) | [Documents, in memory](scenarios.md#InMemory) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [PostgreSQL's tables](#PostgresTables), [SQLite's tables](#SqliteTables)

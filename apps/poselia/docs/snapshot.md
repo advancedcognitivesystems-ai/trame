@@ -1915,3 +1915,53 @@ Package · `ThreeTypes` · **held**
 - Name: @types/three
 - Version: 0.186.0
 - In the registry: https://www.npmjs.com/package/@types/three
+
+## Poselia · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **unknown**
+
+- Decided by: ghalaax
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Practise yoga on one's own, guided
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### commands
+
+Package · `commandsLibrary`
+
+- Owner: ghalaax
+- Name: commands
+- Version: 0.6.1
+- How it joins the graph: library
+- Its path: ../../libs/commands/releases/0.6.1
+- Serves: Practise yoga on one's own, guided
+
+### documents
+
+Package · `documentsLibrary`
+
+- Owner: ghalaax
+- Name: documents
+- Version: 0.6.1
+- How it joins the graph: library
+- Its path: ../../libs/documents/releases/0.6.1
+- Serves: Practise yoga on one's own, guided
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **unknown**
+
+- Decided by: ghalaax
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: A machine
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **unknown**
+
+- Decided by: ghalaax
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- In: Browser

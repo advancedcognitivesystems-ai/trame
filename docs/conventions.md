@@ -10,7 +10,7 @@
 
 ### The frozen API
 
-`FrozenApi` · `src/conventions.ts:113`
+`FrozenApi` · `src/conventions.ts:116`
 
 What an assembled program calls in the prelude (trame/internal.ts, frozen): the value of a node read from its declaration, the body of an inline node, a body as its amendments make it, the data a rule reads, the periods of a graph that changes at known dates and the entry points that answer by the day, the start of the component with its entry points; and what the start gives back.
 
@@ -43,7 +43,7 @@ Source: Trame, the prelude (trame/internal.ts: frozen)
 
 ### Trame's commands
 
-`TrameCommands` · `src/conventions.ts:156`
+`TrameCommands` · `src/conventions.ts:159`
 
 How a person calls Trame in a terminal: the program, its commands, its options, the formats a view is written in. A word that names no command goes to the fallback command (in Trame: the name of a view); with no command, or an option first, Trame builds.
 
@@ -105,13 +105,13 @@ Source: Trame, its command line (the entry points of commands, in the module com
 | `separator` | `" "` | Separates the words of a command, and the names of a list given as one parameter |
 
 - Maintained by: trame
-- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A build planned](command-scenarios.md#BuildPlanned), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [The examples of a project, met](command-scenarios.md#ExamplesMet), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The page delivered](command-scenarios.md#PageDelivered), [The page exported](command-scenarios.md#PageExported), [The page of the graph](command-scenarios.md#PageOfTheGraph), [A page without a browser](command-scenarios.md#PageWithoutABrowser), [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [A view in the terminal](command-scenarios.md#ViewsInTheTerminal), [Advance](commands.md#Advance), [A command of the project, or a view](commands.md#CommandOrView), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Record evidence](commands.md#RecordEvidence), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Date bundle](engine.md#DateBundle), [trame dev server](engine.md#DevServer), [Example process](platform.md#ExampleProcess), [Command line](platform.md#NodeCommandLine), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan)
+- Used by: [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A build planned](command-scenarios.md#BuildPlanned), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [trame dev](command-scenarios.md#DevFollowsTheGraph), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [The examples of a project, met](command-scenarios.md#ExamplesMet), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [The page exported](command-scenarios.md#PageExported), [The page of the graph](command-scenarios.md#PageOfTheGraph), [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [The snapshot, taken by its command](command-scenarios.md#SnapshotTaken), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [A view in the terminal](command-scenarios.md#ViewsInTheTerminal), [Advance](commands.md#Advance), [A command of the project, or a view](commands.md#CommandOrView), [Examples](commands.md#Examples), [Export the page](commands.md#Export), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Record evidence](commands.md#RecordEvidence), [Release a version](commands.md#Release), [Ship](commands.md#Ship), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Date bundle](engine.md#DateBundle), [trame dev server](engine.md#DevServer), [Example process](platform.md#ExampleProcess), [Command line](platform.md#NodeCommandLine), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan)
 
 <a id="TrameEnvironment"></a>
 
 ### Trame's environment
 
-`TrameEnvironment` · `src/conventions.ts:236`
+`TrameEnvironment` · `src/conventions.ts:239`
 
 The variables of the environment Trame reads.
 
@@ -131,7 +131,7 @@ Source: Trame, the variables of the environment it reads
 
 ### How an amendment is named
 
-`AmendmentNaming` · `src/conventions.ts:141`
+`AmendmentNaming` · `src/conventions.ts:144`
 
 The name of the node it amends, then this word, then a number from the second one on: LateFeeAmendment, LateFeeAmendment2.
 
@@ -147,7 +147,7 @@ The name of the node it amends, then this word, then a number from the second on
 
 ### Default rank
 
-`DefaultRank` · `src/conventions.ts:256`
+`DefaultRank` · `src/conventions.ts:259`
 
 The place of a kind or a view that does not declare one, in documents and lists.
 
@@ -160,7 +160,7 @@ The place of a kind or a view that does not declare one, in documents and lists.
 
 ### Documentation comment
 
-`DocComment` · `src/conventions.ts:263`
+`DocComment` · `src/conventions.ts:266`
 
 What the comment before a declaration says: its first lines are the node's title, the following ones its description. The lines of each are joined into one text, by a space.
 
@@ -177,7 +177,7 @@ What the comment before a declaration says: its first lines are the node's title
 
 ### The commands the engine keeps
 
-`KeptCommands` · `src/conventions.ts:222`
+`KeptCommands` · `src/conventions.ts:225`
 
 The commands that run before a graph exists or can be read, which the engine answers itself whatever the project says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the manifest that lets a graph load. Every other command is the project's to compose: one it has, chosen from a library or its own, replaces the engine's of the same name; a command named like one of these never runs.
 
@@ -196,7 +196,7 @@ The commands that run before a graph exists or can be read, which the engine ans
 
 ### The language's names
 
-`LanguageNames` · `src/conventions.ts:101`
+`LanguageNames` · `src/conventions.ts:104`
 
 How a project names the language it is written in, as a package (since g87): the prelude's public API and the kinds, each module by a name its import map leads to the generation it pins (#trame/kernel, #trame/kinds/decision). Only the language's own repository reaches them where they are: it is their home.
 
@@ -303,7 +303,7 @@ What trame init writes: the module that holds the goal the project serves (its n
 
 ### Names of steps
 
-`StepNames` · `src/conventions.ts:250`
+`StepNames` · `src/conventions.ts:253`
 
 When two steps of a wiring plan would take the same name, or a step a name that is taken, the second takes its module as a prefix, with this joint.
 
@@ -318,7 +318,7 @@ When two steps of a wiring plan would take the same name, or a step a name that 
 
 ### Order of the view groups
 
-`ViewGroupOrder` · `src/conventions.ts:270`
+`ViewGroupOrder` · `src/conventions.ts:273`
 
 Where the views of each group come in the list of documents: the documents of the modules first, then the other documents, the figures, the summary, and last the views of a node.
 
@@ -337,13 +337,14 @@ Where the views of each group come in the list of documents: the documents of th
 
 ### What a project takes
 
-`WhatAProjectTakes` · `src/conventions.ts:71`
+`WhatAProjectTakes` · `src/conventions.ts:72`
 
-The compositions every project takes from the libraries (since g139), which trame init writes in a module of its own when the project does not take them: in the environment where its commands run, the commands every project runs (libs/commands'); in its environment of a browser, its page (libs/documents'); with the decisions of the libraries it adopts. The environment is the project's own where it realizes the port named (its commands' exposure, a page's loading), or the one of that name, or a new one so named. The module's name, the names of the nodes it declares, the kinds they are, each library's node by its reference in the graph that imports it.
+The compositions every project takes from the libraries (since g139), which trame init writes in a module of its own when the project does not take them: in the environment where its commands run, the commands every project runs (libs/commands'); in its environment of a browser, its page (libs/documents'); with the decisions of the libraries it adopts. The environment is the project's own where it realizes the port named (its commands' exposure, a page's loading), or the one of that name, or a new one so named. The libraries what it takes is written with, which a project that lacks one gets as the language's home uses it. The module's name, the names of the nodes it declares, the kinds they are, each library's node by its reference in the graph that imports it.
 
 | Case | Value |
 |---|---|
 | module | taken |
+| libraries | std, documents, commands |
 | places | { environment: Local, realizes: std/tooling.ProgramCommands, choice: CommandsTaken, takes: commands/compositions.CommandsOnAMachine }, { environment: Browser, realizes: std/platform.PageLoading, choice: PageTaken, takes: documents/compositions.ThePageInABrowser } |
 | decision | TakenFromTheLibraries |
 | adopts | commands/compositions.CommandsTakenWhole, documents/compositions.DocumentsTakenWhole |

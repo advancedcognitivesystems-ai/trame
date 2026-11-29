@@ -112,10 +112,10 @@
 | [The manifest written](command-scenarios.md#ManifestWritten) | Scenario | **held** |
 | [The packages audited](command-scenarios.md#PackagesAudited) | Scenario | **held** |
 | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | Scenario | **held** |
+| [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | Scenario | **held** |
 | [The page delivered](command-scenarios.md#PageDelivered) | Scenario | **held** |
 | [The page exported](command-scenarios.md#PageExported) | Scenario | **held** |
 | [The page of the graph](command-scenarios.md#PageOfTheGraph) | Scenario | **held** |
-| [A page without a browser](command-scenarios.md#PageWithoutABrowser) | Scenario | **held** |
 | [The graph in the intermediate format](command-scenarios.md#PayloadOfTheGraph) | Scenario | **held** |
 | [What a plan is checked with](command-scenarios.md#PlanSamples) | Decision |  |
 | [A command of the project](command-scenarios.md#ProjectCommandRun) | Scenario | **held** |

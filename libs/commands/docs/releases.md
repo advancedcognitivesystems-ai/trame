@@ -117,3 +117,35 @@ The page's commands, the engine's before: payload (the graph at each date a page
 
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
+<a id="R0_6_0"></a>
+
+### Version 0.6.0
+
+`R0_6_0` · `src/releases.ts:103`
+
+A composition offered whole: the commands every project runs, with what they need on a machine; documents 0.6.0
+
+- Version: `0.6.0`
+- Released on: 29 November 2026
+- Fingerprint: `0fddfa2555f5fcd8`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
+<a id="R0_6_1"></a>
+
+### Version 0.6.1
+
+`R0_6_1` · `src/releases.ts:116`
+
+The commands, taken whole: the decision named apart from the documents'; documents 0.6.1
+
+- Version: `0.6.1`
+- Released on: 29 November 2026
+- Fingerprint: `c2c8697989e35673`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)

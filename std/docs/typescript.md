@@ -115,6 +115,7 @@ Section: 13.15 Assignment operators · `https://tc39.es/ecma262/2024/#sec-assign
 - Body: inline, in the declaration
 - Defined by: [The syntax of the programs written in TypeScript](#TypeScriptSyntax)
 - Read in: [TypeScript](languages.md#TypeScript)
+- Used by: [Scripts of the page](../.trame/documents/docs/page.md#PageScripts)
 
 <a id="AsyncBlockFunction"></a>
 
@@ -381,6 +382,7 @@ Section: 13.3.2 Property accessors · `https://tc39.es/ecma262/2024/#sec-propert
 - Read as: { before: (, after: ) }
 - Defined by: [The syntax of the programs written in TypeScript](#TypeScriptSyntax)
 - Read in: [TypeScript](languages.md#TypeScript)
+- Used by: [Scripts of the page](../.trame/documents/docs/page.md#PageScripts)
 
 <a id="ModuleTitle"></a>
 

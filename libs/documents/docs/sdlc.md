@@ -73,7 +73,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 29 November 2026 by claude, fingerprint `0a2ee0df2fb66854f657a292d9f131fdd2dd9b813becb752b2b7a515c6551a17`.
+Built 29 November 2026 by claude, fingerprint `9d4f5c62830fa87311aaae3ed083111a78fec6f8363fbf3d7b76102e2c5911ba`.
 
 Shipped by [The next version](#NextVersion) 26 November 2026, fingerprint `c129edb86a12dca60dd21dfcf77b504ac47a7e649c124520e962fb790a76c725`.
 
@@ -90,6 +90,10 @@ Shipped by [The next version](#NextVersion) 28 November 2026, fingerprint `b7312
 Shipped by [The next version](#NextVersion) 28 November 2026, fingerprint `d654c06cdf64b236ca45d99bf2b93e856902327da19349b385e2357b75f9f742`.
 
 Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `0a2ee0df2fb66854f657a292d9f131fdd2dd9b813becb752b2b7a515c6551a17`.
+
+Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `376803878661d8f5c9b0836bae8c7080533b052bfac11fa1932bc2a94c3a1924`.
+
+Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `9d4f5c62830fa87311aaae3ed083111a78fec6f8363fbf3d7b76102e2c5911ba`.
 
 - Owner: trame
 - A version of the project: true
@@ -112,17 +116,21 @@ A version of the renderers, for the projects that import it: shipped by trame re
 | [The renderers of documents](#TheLibrary) | **unknown** | shipped |
 | [The explorer of a large graph](scenarios.md#TheExplorerDraws) | **held** | [Its code verified](#CodeVerified), for [Explorer of a graph](browser.md#ExplorerFigures) |
 | [The language of the documents, written](scenarios.md#LanguageWritten) | **held** | [Its code verified](#CodeVerified), for [Dates](language.md#Dates) |
+| [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | **held** | [Its code verified](#CodeVerified), for [gzip, in base64](page.md#GzipInBase64) |
 | [A page made](scenarios.md#ThePageIsMade) | **held** | [Its code verified](#CodeVerified), for [Page](page.md#Page) |
+| [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | **held** | [Its code verified](#CodeVerified), for [Style sheets beside the library](page.md#SheetsBesideTheLibrary) |
 | [Answers written in their formats](scenarios.md#AnswersWritten) | **held** | [Its code verified](#CodeVerified), for [Documents at a terminal](rendering.md#AnswersAtATerminal) |
 | [The documents, rendered](scenarios.md#DocumentsRendered) | **held** | [Its code verified](#CodeVerified), for [Common rendering](rendering.md#Common) |
+| [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject) | **held** | [Its code verified](#CodeVerified), for [HTML writer](rendering.md#HtmlSyntax) |
 | [The documents in the page](scenarios.md#DocumentsInThePage) | **held** | [Its code verified](#CodeVerified), for [HTML writer](rendering.md#HtmlSyntax) |
 | [The page is assembled](browser.md#ThePageIsAssembled) | **held** | [Its decisions applied](#DecisionsApplied), for [Explorer of a graph](browser.md#ExplorerFigures) |
 | [The documents speak the views' language](language.md#TheViewsLanguage) | **held** | [Its decisions applied](#DecisionsApplied), for [Dates](language.md#Dates) |
 | [A style sheet writes no value](page.md#StyleThroughVariables) | **held** | [Its decisions applied](#DecisionsApplied), for [Rules of a narrow screen](page.md#NarrowScreenRule) |
 | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | **held** | [Its decisions applied](#DecisionsApplied), for [Rendering of the files](rendering.md#FileRendering) |
 | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Its decisions applied](#DecisionsApplied), for [Figures in Mermaid](scenarios.md#FiguresInMermaid) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-29-bf38b3e2.json`.
+Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-29-1d5fc61a.json`.
 
 - Owner: trame
 - Ships: [The renderers of documents](#TheLibrary)

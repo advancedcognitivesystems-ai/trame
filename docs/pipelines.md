@@ -44,7 +44,7 @@ flowchart TB
   n27["A project started<br/><small>Scenario</small>"]:::held
   n28["A build planned<br/><small>Scenario</small>"]:::held
   n29["The engine's API<br/><small>Scenario</small>"]:::held
-  n30["A page without a browser<br/><small>Scenario</small>"]:::held
+  n30["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
   n31["Declarations published<br/><small>Scenario</small>"]:::held
   n32["A published value changed<br/><small>Scenario</small>"]:::held
   n33["Evidence given for someone<br/><small>Scenario</small>"]:::held
@@ -125,7 +125,7 @@ flowchart TB
 | 29 | prove | [A project started](command-scenarios.md#ProjectStarted) | — | [The engine is verified](sdlc.md#EngineVerified) via [Start a project](commands.md#Init) | **held** |  |
 | 30 | prove | [A build planned](command-scenarios.md#BuildPlanned) | — | [The engine is verified](sdlc.md#EngineVerified) via [Plan a build](commands.md#Plan) | **held** |  |
 | 31 | prove | [The engine's API](command-scenarios.md#EngineApiGiven) | — | [The engine is verified](sdlc.md#EngineVerified) via [Preparation](commands.md#Preparation) | **held** |  |
-| 32 | prove | [A page without a browser](command-scenarios.md#PageWithoutABrowser) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
+| 32 | prove | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
 | 33 | prove | [Declarations published](command-scenarios.md#DeclarationsPublished) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
 | 34 | prove | [A published value changed](command-scenarios.md#PublishedValueChanged) | — | [The engine is verified](sdlc.md#EngineVerified) via [Publish](commands.md#Publish) | **held** |  |
 | 35 | prove | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | — | [The engine is verified](sdlc.md#EngineVerified) via [Record evidence](commands.md#RecordEvidence) | **held** |  |
@@ -256,7 +256,7 @@ flowchart TB
   n85["The packages audited<br/><small>Scenario</small>"]:::held
   n86["A view in the terminal<br/><small>Scenario</small>"]:::held
   n87["The page delivered<br/><small>Scenario</small>"]:::held
-  n88["A page without a browser<br/><small>Scenario</small>"]:::held
+  n88["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
   n89["A project repaired<br/><small>Scenario</small>"]:::held
   n90["An example's output written again<br/><small>Scenario</small>"]:::held
   n91["The examples of a project, met<br/><small>Scenario</small>"]:::held
@@ -440,7 +440,7 @@ flowchart TB
 | 87 | prove | [The packages audited](command-scenarios.md#PackagesAudited) | — | [The engine is verified](sdlc.md#EngineVerified) via [Audit the packages](commands.md#Audit) | **held** |  |
 | 88 | prove | [A view in the terminal](command-scenarios.md#ViewsInTheTerminal) | — | [The engine is verified](sdlc.md#EngineVerified) via [Render a view](commands.md#RenderView) | **held** |  |
 | 89 | prove | [The page delivered](command-scenarios.md#PageDelivered) | — | [The engine is verified](sdlc.md#EngineVerified) via [The names a bundle is led by](delivery.md#NamesLed) | **held** |  |
-| 90 | prove | [A page without a browser](command-scenarios.md#PageWithoutABrowser) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
+| 90 | prove | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | — | [The engine is verified](sdlc.md#EngineVerified) via [The project's page](commands.md#ProjectPage) | **held** |  |
 | 91 | prove | [A project repaired](command-scenarios.md#ProjectRepaired) | — | [The engine is verified](sdlc.md#EngineVerified) via [The add-ons of a command the engine keeps](commands.md#AddOns) | **held** |  |
 | 92 | prove | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | — | [The engine is verified](sdlc.md#EngineVerified) via [Rewriting an example](commands.md#ExampleRewriting) | **held** |  |
 | 93 | prove | [The examples of a project, met](command-scenarios.md#ExamplesMet) | — | [The engine is verified](sdlc.md#EngineVerified) via [Examples](commands.md#Examples) | **held** |  |

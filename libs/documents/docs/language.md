@@ -91,12 +91,16 @@ The language the documents are written in, which the views speak: its tag and it
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
 | [Test](scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
-- Used by: [Show the graph](browser.md#ShowGraph), [Dates](#Dates), [Lists](#Lists), [Punctuation](#Punctuation), [Page](page.md#Page)
+- Used by: [Show the graph](browser.md#ShowGraph), [Dev](../.trame/commands/docs/commands.md#Dev), [Dates](#Dates), [Lists](#Lists), [Punctuation](#Punctuation), [Page](page.md#Page)
 - Implemented by: [In the language decided](#InTheDecidedLanguage)
 
 ## Functions
@@ -113,8 +117,8 @@ Writes a date of the graph (an ISO day, "2026-10-17") as people read it in the l
 - Parameters: `language` ← [The language of the documents](#DocumentLanguage)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Common rendering](rendering.md#Common), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
 - Applies: [The documents speak the views' language](#TheViewsLanguage)
-- Used by: [Common rendering](rendering.md#Common), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
 
 <a id="InTheDecidedLanguage"></a>
@@ -130,7 +134,7 @@ The language of the documents, as the library decided it: what every project cho
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
 - Implements: [The language of the documents](#DocumentLanguage)
-- Chosen by: [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The scenarios' language](scenarios.md#InTheScenariosLanguage)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
 
@@ -146,8 +150,8 @@ Joins the items of a list as people write it in the language of the documents: "
 - Parameters: `language` ← [The language of the documents](#DocumentLanguage)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Common rendering](rendering.md#Common), [The language of the documents, written](scenarios.md#LanguageWritten)
 - Applies: [The documents speak the views' language](#TheViewsLanguage)
-- Used by: [Common rendering](rendering.md#Common), [The language of the documents, written](scenarios.md#LanguageWritten)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
 
 <a id="Punctuation"></a>
@@ -162,7 +166,7 @@ The marks of the language of the documents that separate the parts of a line, th
 - Parameters: `language` ← [The language of the documents](#DocumentLanguage)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Plain text writer](rendering.md#PlainTextSyntax), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [What the last change changed](../.trame/commands/docs/commands.md#PayloadDifferences), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Plain text writer](rendering.md#PlainTextSyntax), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
 - Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
 
