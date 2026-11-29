@@ -31,11 +31,11 @@ Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/` or `src/releas
 Run from the project's directory, through the pinned generation:
 
 ```
-./trame.sh build                       # compile, check, write docs/ (the summary lists the open issues; in Trame, libs/commands' since g133)
-./trame.sh plan [--at <date>]          # what a build would change against graph.json, written nowhere (g73; in Trame, libs/commands' since g124)
+./trame.sh build                       # compile, check, write docs/ (the summary lists the open issues; libs/commands', in every project since g140)
+./trame.sh plan [--at <date>]          # what a build would change against graph.json, written nowhere (g73; libs/commands' since g140)
 ./trame.sh build --at 2026-10-27        # the graph as it was that day: evidence counts from the day it was given (g75)
 ./trame.sh test-kinds                  # the laws of the kinds and views
-./trame.sh view <view> [node|module] [--format text|md|json]   # one view: impact, why, history, assembly take a node (in Trame, libs/commands' since g135)
+./trame.sh view <view> [node|module] [--format text|md|json]   # one view: impact, why, history, assembly take a node (libs/commands' since g140)
 ./trame.sh help [command]              # what may be typed here: the engine's commands, the project's, the views (g116); a command's arguments and options (g135)
 ./trame.sh explain <node>              # everything the graph says of a node: what it is, why, what was decided, what holds it, what depends on it
 ./trame.sh <command> [args] [--env <e>] # a command of the project (E3, g116): its component assembled, its program run, in the engine's process when it is std's CommandsInTheEngine (g119); named like a command of the engine, it replaces it
@@ -43,13 +43,13 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh merge [number] --env Local|Session   # std's command Trame takes (std 0.23.0): merges a pull request once its checks passed, then checks the base out
 ./trame.sh propagate --by <name> --env Local|Session   # std's command Trame takes (g117): each project of the repository upgraded, its workflow written again, built
 ./trame.sh examples [--accept]         # the examples of the syntax elements not met; written again in their declarations with --accept (g118)
-./trame.sh dev [--port <port>]         # the page, recompiled at each change (in Trame, libs/commands' since g137)
+./trame.sh dev [--port <port>]         # the page, recompiled at each change (libs/commands' since g140)
 ./trame.sh export [page.html] [--fragment]   # the page, standalone: the dates the graph changes at, and the last days of its history (libs/commands')
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
-../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120)
+../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
 ./trame.sh release <version> "what" --by <name>   # in a library: ships its version, then freezes it, with its documents (g101)
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
@@ -237,7 +237,12 @@ project lies under `src/`, and keeps its runs beside the library (g126). The eng
 command runs; the API grows with a generation when a command needs more. The commands every project runs are written
 once in `libs/commands` (`#commands/*`; `plan` so far): a project takes one by a binding in the environment of its
 machine (`follows: [Command]`, with `ProjectInTheEngine`), and its `trame plan` runs the library's, in the engine's
-process. A check may run such a command (`runs: Plan`, g127: `trame ship` assembles the library's component with the
+process. Since g139 a project takes them whole: libs/commands' composition `CommandsOnAMachine` (the commands, with what
+they need on a machine: the engine's project, the files, the clock, the output, the server, libs/documents' syntaxes,
+formats and page files), taken by a choice of its own in the environment where its commands run (`takes`), which
+`trame init` writes in `src/taken.ts` with the decision that adopts the library's; since g140 the engine keeps none of
+plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'. A command of the project named
+like a view is asked before it (g139); `trame view <name>` asks the view. A check may run such a command (`runs: Plan`, g127: `trame ship` assembles the library's component with the
 commands chosen there): Trame's `PlanRunsInTheEngine` proves `ProjectInTheEngine` in each merge into main. Code leaves
 the engine by a move, never a copy: the engine's own `plan` and `amend` compare two builds with libs/commands'
 `BuildComparison` (g130), the one comparison, until the commands themselves leave. Since g132 a compiled project gives
@@ -252,7 +257,9 @@ the engine it does not keep is asked before a view of that name (g134: `snapshot
 
 **The page is libs/documents'** (g136–g137, documents 0.5.0, commands 0.5.0, std 0.32.0–0.33.0). Its HTML, CSS and
 SVG, its look (decisions a project amends: `Typography`, the measures, the drawings), its words (`PageWords`), `Page`
-(given the program by the command, which the engine bundles, the program's name, the graph packed by `GraphPacking`;
+(given the program by the command, which the engine bundles from the project's own assembly since g139, `ProjectPage`:
+the project's environment of a browser where it takes libs/documents' composition `ThePageInABrowser`; the program's
+name, the graph packed by `GraphPacking`;
 what it writes read back by std's `LanguageReading`, which reads a text too since std 0.32.0: `readText`), and its
 program, the component `PageApp` (`documents/browser.PageApp`), which names no environment: each project assembles it
 for its own environment of a browser with the realizations it chooses (the library offers the browser's), and the
@@ -369,6 +376,16 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   imported by its package): its reasons become the project's, and the project's ADR still applies its own bindings. A
   project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`). Every project of the
   repository backs each of its choices; the example's and Poselia's are published.
+- **A composition is taken whole** (since g139): a library offers a choice that names no environment (a composition),
+  with its patterns and its reasons; a project takes it by a choice of its own, `binding({ owner, takes: [X],
+  environments: [Local] })`, which chooses what the composition chooses there, and an ADR of the project that adopts
+  the library's decision (`adopts`). Its patterns judge what it chooses itself; each composition is judged on itself,
+  and what a project receives only through one is judged where something verifies it (Trame's checks). A component that
+  names no environment is assembled where its exposure is realized. `trame init` writes what a project takes
+  (`src/taken.ts`): libs/commands' `CommandsOnAMachine` where its commands run, libs/documents' `ThePageInABrowser`
+  where its page runs (the environment that realizes the exposure, or one of that name, or a new one), the libraries
+  they need, and the decision (Trame's decision `WhatAProjectTakes` names them). The language the
+  documents are written in is libs/documents' decision (`DocumentsWrittenIn`, documents 0.6.0), which Trame takes too.
 - **An extension point takes add-ons** (since g120): a port declared with `extensionPoint<C>({ … })` is answered by every
   realization one choice makes in an environment, in the order that choice writes them (pattern `Plugin`); what depends
   on it receives the list (`readonly C[]`), none when nothing is chosen, each add-on whole, with every effect its
@@ -802,6 +819,20 @@ elements), a port answered differently in several environments is answered as in
 - A language moved into a library is read with the reader its node names: std's `TypeScript` names `LanguageReading`,
   which a project realizes where its build evaluates (Trame: `ReadByTheEngine`, in Test and Local). The engine still
   reads every body with its own reader and the language's description: the reader of the node only plays its examples.
+- esbuild cannot start from a directory that does not exist: the project's page is bundled from the program's text, what
+  it imports by a relative path found through the directory of what it imports (`ProjectPage`'s plugin, g139).
+- Trame's scenarios compile the example in Trame's process: a library the example read at the same released version as
+  Trame would be loaded once and shared, its nodes missing from the example's graph. The example reads commands and
+  documents by their working trees, as std and data.
+- A project that publishes (the example, Poselia) publishes what `trame init` writes: `trame publish` (the example at
+  `TRAME_TODAY=2026-10-30`), or every shipment's foundations refuse it. A rule of the project may ask more of it
+  (Poselia: each ADR serves the product; init gives it the goal its language serves).
+- `trame init` in a project of the repository writes the guides there too: the repository's root carries them, remove
+  them. It writes the first module only where the graph reads (g139).
+- Before g139 a project with an error anywhere could not run the library's build (the assembly refused it); since g139
+  only an error of what the command reaches refuses it.
+- In a project run from the registry (geometry) init finds no libraries in the published generation: reference them by
+  hand, `from: "registry"`, as geometry does.
 - A function cannot depend on a port that writes (Trame's rule "Only commands write"): what records an amendment is
   handed to the function by the command that asks it (`amending.amend(o, asked, place)`).
 - A Markdown link is written from the document it is in (g131: the renderer gives the syntax the document's file,

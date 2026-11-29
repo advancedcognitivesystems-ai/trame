@@ -103,8 +103,12 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
 - A command declares its line in its trigger (`command("view", { help, arguments, options })`): std reads it, hands
   the body `arguments` and `options` by name, and writes an answer of documents (`{ documents, places? }`) in the format
   `--format` names (std's option of every command, formats chosen on `AnswerFormats`). Never declare `--format` again.
-- `trame build` and `trame snapshot` are libs/commands' where a project chooses them (Trame does): they write the
-  documents the engine's API gives (`compiled.documents()`) with libs/documents' renderers.
+- `trame plan`, `build`, `snapshot`, `view`, `payload`, `export`, `dev` are libs/commands' in every project (since g140,
+  the engine keeps none): a project takes the library's composition `CommandsOnAMachine` by a choice of its own,
+  `binding({ owner, takes: [CommandsOnAMachine], environments: [Local] })`, and libs/documents' `ThePageInABrowser` in
+  its environment of a browser, with an ADR that adopts the libraries' decisions; `trame init` writes them
+  (`src/taken.ts`). A composition is a choice that names no environment: what it chooses is judged on it. A command of
+  the project named like a view is asked first; `trame view <name>` asks the view.
 - What renders documents is libs/documents' (`#documents/rendering`: `FileRendering`, `TerminalRendering`, `Common`,
   the Markdown, Mermaid and terminal syntax elements, the `Palette`): a command of a project renders with it; a new
   audience is a port of the project given to the library's `Rendering`.
@@ -203,7 +207,7 @@ How a version becomes available is declared in the graph, with the kinds `role`,
 - The engine is a provider (g124): a command reaches it through std's ports (`#std/engine`: `TheProject`), realized by
   `ProjectInTheEngine` (the API the language defines, `runningEngine().api`) and, in a scenario, `ProjectCompiledHere`
   (a project the library carries under `src/`, named by its package: `#commands/samples/small`). The commands every
-  project runs live in `libs/commands` (`plan` so far), taken by a binding in Local only (`follows: [Command]`); a check
+  project runs live in `libs/commands`, taken whole (`takes: [CommandsOnAMachine]`, in one environment); a check
   may run one (`runs: Plan`, g127).
 - Reading a language is the engine's (g128): a `language` node's reader may be std's port `LanguageReading`
   (`ReadByTheEngine`, chosen where the build evaluates). HTML and CSS are std's (`#std/languages`). The documents'
