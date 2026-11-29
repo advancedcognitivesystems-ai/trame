@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 28 November 2026, and what they own.*
+*What each person must decide, settle or watch on 29 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 219 |
+| trame | 0 | 0 | 2 | 218 |
 
 <a id="trame"></a>
 
@@ -56,7 +56,6 @@
 | [Custom property](html.md#CustomProperty) | Syntax element | **held** |
 | [DOCTYPE](html.md#Doctype) | Syntax element | **held** |
 | [Escaped text](html.md#EscapedText) | Syntax element | **held** |
-| [A global assigned](html.md#GlobalAssignment) | Syntax element | **held** |
 | [Attributes](html.md#HtmlAttributes) | Syntax element | **held** |
 | [Element over several lines](html.md#HtmlBlock) | Syntax element | **held** |
 | [HTML element](html.md#HtmlElement) | Syntax element | **held** |

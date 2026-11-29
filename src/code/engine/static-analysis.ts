@@ -11,7 +11,7 @@ import type { Counts, Sequences, Texts } from "#std/algebra"
 import type { NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import type { TextAsCode } from "#std/ecmascript"
 import type { TextFile } from "#std/text"
-import type { TypeScriptSyntax } from "../../typescript"
+import type { TypeScriptSyntax } from "#std/typescript"
 import type { References } from "../../engine"
 
 export interface Analysis {

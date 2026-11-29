@@ -3,15 +3,15 @@
 import { syntax } from "#trame/kinds/syntax"
 import { HtmlMarkup, CssStyleSheets } from "#std/languages"
 import { Html, Aria, Svg, Css } from "#std/html"
-import { EcmaScript } from "#std/ecmascript"
+import { TypeScript } from "#std/languages"
 import { Texts } from "#std/algebra"
 
 // The elements of HTML the documents write (anchors and collapsible blocks in Markdown, the documents of the page), and
 // the HTML, the SVG and the CSS the page is written in (since 0.5.0), with the names of the standard library's
 // standards (module html). Each construct is a syntax element of the spec that defines it, in std's languages
 // HtmlMarkup and CssStyleSheets, read back by the engine with their tree-sitter grammars; a style sheet is a body like
-// any other, where a value written is a literal. A value a script reads is JSON in it, and a global it assigns a line
-// of ECMAScript: neither is read back (the library reads no language of scripts).
+// any other, where a value written is a literal. A value a script reads is JSON in it, read back as TypeScript reads an
+// expression (0.5.2: std's TypeScript, since std 0.34.0); the global a script assigns is std's syntax of TypeScript.
 
 /**
  * Attributes
@@ -264,6 +264,8 @@ export const JsonInScript = syntax({
   standard: Html,
   section: "4.12.1.3 Restrictions for contents of script elements",
   url: "https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements",
+  language: TypeScript,
+  fragment: { before: "x = ", after: "" },
   constants: {
     escape: { value: "\\u003c", meaning: "The less-than sign, as a JSON escape (RFC 8259, § 7)" },
   },
@@ -471,24 +473,4 @@ export const NegationSelector = syntax({
   write: ({ standard: { openParenthesis, closeParenthesis }, pseudoClass }) => (selector: string) =>
     pseudoClass + openParenthesis + selector + closeParenthesis,
   examples: [{ input: ["[data-theme=\"light\"]"], output: ":not([data-theme=\"light\"])" }],
-})
-
-// ECMAScript ------------------------------------------------------------------------------
-
-/**
- * A global assigned
- * A property of an object, a dot between them, an equals sign between spaces, then the value it receives: what a
- * script writes before the page's program, which reads it.
- */
-export const GlobalAssignment = syntax({
-  owner: "trame",
-  standard: EcmaScript,
-  section: "13.3.2 Property accessors; 13.15 Assignment operators",
-  url: "https://tc39.es/ecma262/2024/#sec-assignment-operators",
-  constants: {
-    dot: { value: ".", meaning: "Separates an object from the name of its property" },
-    equals: { value: " = ", meaning: "The assignment operator, between spaces" },
-  },
-  write: ({ dot, equals }) => (object: string, property: string, value: string) => object + dot + property + equals + value,
-  examples: [{ input: ["window", "TRAME_DEV", "true"], output: "window.TRAME_DEV = true" }],
 })

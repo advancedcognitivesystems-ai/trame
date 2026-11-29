@@ -28,7 +28,7 @@ import {
 } from "#commands/commands"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession } from "#std/repository"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart } from "./conventions"
-import { TypeScript } from "./typescript"
+import { TypeScript } from "#std/languages"
 import { Posix, NodeEvents } from "#std/system"
 import { Texts, Sequences } from "#std/algebra"
 import { TestDay } from "./platform"

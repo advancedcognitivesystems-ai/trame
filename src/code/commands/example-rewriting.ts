@@ -9,7 +9,7 @@ import type { TypeScriptCompiler } from "../../architecture"
 import type { Expression, Node, PropertyAssignment, SourceFile } from "typescript"
 import type { TextFile } from "#std/text"
 import type { Sequences, Texts, ValueTypes } from "#std/algebra"
-import type { TypeScriptSyntax } from "../../typescript"
+import type { TypeScriptSyntax } from "#std/typescript"
 
 export interface Deps {
   ts: TypeScriptCompiler

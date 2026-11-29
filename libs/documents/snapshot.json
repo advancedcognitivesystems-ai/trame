@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28",
+  "at": "2026-11-29",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -1089,41 +1089,6 @@
       }
     },
     {
-      "id": "html.GlobalAssignment",
-      "kind": "syntax",
-      "title": "A global assigned",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "section": "13.3.2 Property accessors; 13.15 Assignment operators",
-        "url": "https://tc39.es/ecma262/2024/#sec-assignment-operators",
-        "constants": {
-          "dot": {
-            "value": ".",
-            "meaning": "Separates an object from the name of its property"
-          },
-          "equals": {
-            "value": " = ",
-            "meaning": "The assignment operator, between spaces"
-          }
-        },
-        "deps": {
-          "standard": "std/ecmascript.EcmaScript"
-        },
-        "write": "(function)",
-        "examples": [
-          {
-            "input": [
-              "window",
-              "TRAME_DEV",
-              "true"
-            ],
-            "output": "window.TRAME_DEV = true"
-          }
-        ]
-      }
-    },
-    {
       "id": "html.HtmlAttributes",
       "kind": "syntax",
       "title": "Attributes",
@@ -1360,7 +1325,11 @@
             ],
             "output": "{\"title\":\"\\u003c/script>\"}"
           }
-        ]
+        ],
+        "fragment": {
+          "before": "x = ",
+          "after": ""
+        }
       }
     },
     {
@@ -3428,9 +3397,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.33.0",
+        "version": "0.34.0",
         "joins": "library",
-        "at": "../../std/releases/0.33.0"
+        "at": "../../std/releases/0.34.0"
       }
     },
     {
@@ -4238,7 +4207,8 @@
           "html": "std/html.Html",
           "script": "html.ScriptElement",
           "json": "html.JsonInScript",
-          "assignment": "html.GlobalAssignment",
+          "member": "std/typescript.MemberAccess",
+          "assignment": "std/typescript.Assignment",
           "texts": "std/algebra.Texts"
         },
         "write": "(function)",
@@ -7949,11 +7919,6 @@
     {
       "from": "page.PageScripts",
       "to": "html.JsonInScript",
-      "kind": "deps"
-    },
-    {
-      "from": "page.PageScripts",
-      "to": "html.GlobalAssignment",
       "kind": "deps"
     },
     {

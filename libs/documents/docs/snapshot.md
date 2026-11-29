@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 November 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -332,17 +332,6 @@ Syntax element · `EscapedText` · **held**
 - Examples: { input: a < b & "c" > d, output: a &lt; b &amp; &quot;c&quot; &gt; d }, { input: &lt;, output: &amp;lt; }
 - Read as: { before: <p title=", after: "></p> }
 
-### A global assigned
-
-Syntax element · `GlobalAssignment` · **held**
-
-- Owner: trame
-- Section: 13.3.2 Property accessors; 13.15 Assignment operators
-- Address: https://tc39.es/ecma262/2024/#sec-assignment-operators
-- Marks: { dot: { value: ., meaning: Separates an object from the name of its property }, equals: { value:  = , meaning: The assignment operator, between spaces } }
-- Parameters: { standard: std/ecmascript.EcmaScript }
-- Examples: { input: window, TRAME_DEV, true, output: window.TRAME_DEV = true }
-
 ### Attributes
 
 Syntax element · `HtmlAttributes` · **held**
@@ -425,6 +414,7 @@ Syntax element · `JsonInScript` · **held**
 - Marks: { escape: { value: \u003c, meaning: The less-than sign, as a JSON escape (RFC 8259, § 7) } }
 - Parameters: { standard: std/html.Html }
 - Examples: { input: { title: </script> }, output: {"title":"\u003c/script>"} }
+- Read as: { before: x = , after:  }
 
 ### Media feature
 
@@ -1093,9 +1083,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.33.0
+- Version: 0.34.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.33.0
+- Its path: ../../std/releases/0.34.0
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -1293,10 +1283,10 @@ Syntax element · `PageScripts` · **held**
 - Owner: trame
 - Section: Scripts
 - Marks: {  }
-- Parameters: { standard: page.ThePage, html: std/html.Html, script: html.ScriptElement, json: html.JsonInScript, assignment: html.GlobalAssignment, texts: std/algebra.Texts }
+- Parameters: { standard: page.ThePage, html: std/html.Html, script: html.ScriptElement, json: html.JsonInScript, member: std/typescript.MemberAccess, assignment: std/typescript.Assignment, texts: std/algebra.Texts }
 - Examples: { input: start(), H4sIAAAA, true, output: <script>window.TRAME_DEV = true</script><script>window.TRAME_BUNDLE_GZIP = "H4sIAAAA"</script><script type="module">start()</script> }, { input: start(), none, none, output: <script type="module">start()</script> }
 - Defined by: The page
-- Depends on: The page, Script, JSON in a script, A global assigned
+- Depends on: The page, Script, JSON in a script
 
 ### Choice of rendering
 

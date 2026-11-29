@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 28 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 29 November 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -462,6 +462,23 @@ Standard · `TreeSitterQueries`
 - Named in code blocks: scheme
 - Constants: { eq: { value: #eq?, meaning: The capture's text equals a string, or another capture's text }, notEq: { value: #not-eq?, meaning: The capture's text differs from a string, or from another capture's text }, anyEq: { value: #any-eq?, meaning: One of the quantified capture's nodes equals the string }, anyNotEq: { value: #any-not-eq?, meaning: One of the quantified capture's nodes differs from the string }, match: { value: #match?, meaning: The capture's text matches a regular expression }, notMatch: { value: #not-match?, meaning: The capture's text does not match a regular expression }, anyMatch: { value: #any-match?, meaning: One of the quantified capture's nodes matches the regular expression }, anyNotMatch: { value: #any-not-match?, meaning: One of the quantified capture's nodes does not match the regular expression }, anyOf: { value: #any-of?, meaning: The capture's text is one of the strings that follow }, notAnyOf: { value: #not-any-of?, meaning: The capture's text is none of the strings that follow }, is: { value: #is?, meaning: Asserts a property of the match (kept aside for the reader) }, isNot: { value: #is-not?, meaning: Refutes a property of the match (kept aside for the reader) }, set: { value: #set!, meaning: Sets a property on the match: a directive, not a filter } }
 
+### TypeScript's libraries of types
+
+Standard · `TypeScriptLibraries`
+
+- Maintained by: trame
+- Source: TypeScript, the lib option and the declaration files under src/lib of the compiler
+- Address: https://www.typescriptlang.org/tsconfig/#lib
+- Constants: { ecmaScript: { value: lib.es, meaning: How the file of an ECMAScript library of types starts its name }, typeRoots: { value: @types, meaning: Where the packages of types are, under a directory of packages: the roots TypeScript looks in (typeRoots) } }
+- Serves: A published value is cited, not copied
+
+### Globals that reach outside
+
+Vocabulary · `WorldGlobals`
+
+- Owner: trame
+- Words: { fetch: The network (WHATWG Fetch), process: The running process: its arguments, its environment, its exit, require: Loads a module that no import declares, globalThis: The global object, and through it everything else, setTimeout: The time: runs code later, setInterval: The time: runs code again and again, setImmediate: The event loop: runs code after the current turn, crypto: Randomness, and the platform's cryptography, performance: The time, measured by the platform, XMLHttpRequest: The network, the older way, WebSocket: The network, a connection kept open, localStorage: The browser's storage, Date.now: The time: the current instant, Math.random: Randomness, new Date(): The time: a date made of the current instant }
+
 ### CSS style sheets
 
 Language · `CssStyleSheets` · **held**
@@ -528,6 +545,127 @@ Language · `HtmlMarkup` · **held**
 - Defined by: HTML
 - Queries written in: tree-sitter queries
 - Read by: Reading a language
+
+### TypeScript
+
+Language · `TypeScript` · **held**
+
+- Owner: trame
+- Named in bodies: typescript
+- Grammar: { module: tree-sitter-typescript/tree-sitter-typescript.wasm }
+- Extensions: .ts
+- Queries: { values: { value: 
+(unary_expression operator: "-" argument: (number)) @literal.number
+(number) @literal.number
+(string) @literal.text
+(template_string) @literal.template
+(regex) @literal.regex, meaning: The values written in the code: a negative number is the minus and its number }, parts: { value: 
+(string (string_fragment) @literal.part)
+(template_string (string_fragment) @literal.part)
+(escape_sequence) @literal.escape
+(template_substitution (_) @literal.substitution), meaning: What a text is made of: its fragments, its escape sequences, what a template substitutes }, keys: { value: 
+((pair key: (string) @literal.key) (#not-match? @literal.key "^[\"'][A-Za-z_$][A-Za-z0-9_$]*[\"']$")), meaning: A key written as a text that is not an identifier ("content-type"): a value disguised as a name }, names: { value: 
+(pair key: (string) @name)
+(public_field_definition name: (string) @name)
+(method_definition name: (string) @name)
+(subscript_expression index: (string) @name)
+(export_statement source: (string) @name)
+((expression_statement (string) @name) (#eq? @name "\"use strict\""))
+(literal_type) @name
+(type_annotation) @name
+(type_arguments) @name
+(type_parameters) @name
+(type_query) @name
+(interface_declaration) @name
+(type_alias_declaration) @name, meaning: What is written like a value but names something: a key, a property read by its name, a re-exported module, the directive, the types }, imports: { value: 
+(import_statement source: (string) @import.type)
+((import_statement (import_clause (identifier)) source: (string) @import.value) @_import (#not-match? @_import "^import\\s+type\\s"))
+((import_statement (import_clause (namespace_import)) source: (string) @import.value) @_import (#not-match? @_import "^import\\s+type\\s"))
+((import_statement (import_clause (named_imports (import_specifier) @_specifier)) source: (string) @import.value) @_import
+  (#not-match? @_specifier "^type\\s") (#not-match? @_import "^import\\s+type\\s"))
+((import_statement source: (string) @import.value) @_import (#match? @_import "^import\\s*[\"']"))
+(call_expression function: (import) arguments: (arguments . (string) @import.value))
+((call_expression function: (import) arguments: (arguments . (_) @import.computed)) (#not-match? @import.computed "^[\"']")), meaning: The modules imported: for their types only, unless a default, a namespace, a name without type, a bare import or a load asks for the value }, locals: { value: 
+(variable_declarator name: (identifier) @local.definition)
+(required_parameter pattern: (identifier) @local.definition)
+(optional_parameter pattern: (identifier) @local.definition)
+(function_declaration name: (identifier) @local.definition)
+(catch_clause parameter: (identifier) @local.definition)
+(shorthand_property_identifier_pattern) @local.definition
+(pair_pattern value: (identifier) @local.definition)
+(array_pattern (identifier) @local.definition)
+(assignment_pattern left: (identifier) @local.definition)
+(import_clause (identifier) @local.definition)
+(namespace_import (identifier) @local.definition)
+(import_specifier name: (identifier) @local.definition)
+(import_specifier alias: (identifier) @local.definition), meaning: The names a body defines: variables, parameters, functions, what it imports. They hide a global of the same name }, globals: { value: 
+((identifier) @global (#any-of? @global "fetch" "process" "require" "globalThis" "setTimeout" "setInterval" "setImmediate" "crypto" "performance" "XMLHttpRequest" "WebSocket" "localStorage"))
+((shorthand_property_identifier) @global (#any-of? @global "fetch" "process" "require" "globalThis" "setTimeout" "setInterval" "setImmediate" "crypto" "performance" "XMLHttpRequest" "WebSocket" "localStorage"))
+((member_expression object: (identifier) @global.name) @global (#any-of? @global "Date.now" "Math.random"))
+((new_expression constructor: (identifier) @global.name) @global (#any-of? @global "new Date()")), meaning: The globals that reach outside (WorldGlobals): an identifier, a member read, a date made of the current instant }, entry: { value: (export_statement "default") @entry, meaning: What a body gives: its default export }, bodies: { value: 
+(program (_) @declaration)
+(pair key: (property_identifier) @body.name value: (_) @body), meaning: Where an inline body is: the declarations of a module, and the properties of what they declare }, roles: { value: 
+(subscript_expression index: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.index)
+(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.arithmetic operator: ["+" "-" "*" "/" "%" "**"])
+(binary_expression operator: ["+" "-" "*" "/" "%" "**"] right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.arithmetic)
+(binary_expression left: [(string) (template_string)] @role.concatenation operator: ["+" "-" "*" "/" "%" "**"])
+(binary_expression operator: ["+" "-" "*" "/" "%" "**"] right: [(string) (template_string)] @role.concatenation)
+(augmented_assignment_expression operator: ["+=" "-="] right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.arithmetic)
+(augmented_assignment_expression operator: ["+=" "-="] right: [(string) (template_string)] @role.concatenation)
+(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.bitwise operator: ["&" "|" "^" "<<" ">>" ">>>"])
+(binary_expression operator: ["&" "|" "^" "<<" ">>" ">>>"] right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.bitwise)
+(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.comparison operator: ["===" "!==" "==" "!=" "<" "<=" ">" ">="])
+(binary_expression operator: ["===" "!==" "==" "!=" "<" "<=" ">" ">="] right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.comparison)
+(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.default operator: ["??" "||"])
+(binary_expression operator: ["??" "||"] right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.default)
+(binary_expression left: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.condition operator: "&&")
+(binary_expression operator: "&&" right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.condition)
+(assignment_expression right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.assignment)
+(ternary_expression condition: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.condition)
+(ternary_expression consequence: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.branch)
+(ternary_expression alternative: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.branch)
+(call_expression arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(call_expression function: (identifier) @callee arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(call_expression function: (member_expression property: (_) @callee) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(call_expression function: (await_expression (identifier) @callee) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(call_expression function: (await_expression (member_expression property: (_) @callee)) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(new_expression arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(new_expression constructor: (identifier) @callee arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(new_expression constructor: (member_expression property: (_) @callee) arguments: (arguments [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.argument))
+(variable_declarator value: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.initial)
+(pair key: (string) @role.property)
+(pair value: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.property)
+(return_statement [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.returned)
+(arrow_function body: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.returned)
+(array [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.element)
+(switch_case value: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.case)
+(template_substitution [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.template)
+(required_parameter value: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.default)
+(optional_parameter value: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.default)
+(object_assignment_pattern right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.default)
+(assignment_pattern right: [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.default)
+(spread_element [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.statement)
+(expression_statement [(number) (string) (template_string) (regex) (unary_expression operator: "-") (parenthesized_expression [(number) (string) (template_string) (regex) (unary_expression operator: "-")])] @role.statement), meaning: The places that give a literal its role (the engine names each role in its words), and the function an argument goes to (the grammar reads await f<T>(x) as a call of await f) } }
+- Escape sequences: { mark: \, single: { 0:  , n: 
+, t: 	, r: , b: , f: , v: , 
+: , 
+: , : ,  : ,  :  }, numeric: { prefix: u{, radix: 16, close: } }, { prefix: u, radix: 16, digits: 4 }, { prefix: x, radix: 16, digits: 2 } }
+- Examples: { code: xs[0], literals: 0, roles: index, values: 0 }, { code: const o = { owner: "trame", "content-type": 1 }, literals: "trame", "content-type", 1, roles: property value, property value, property value }, { code: const s = `${a} · ${b}` + "\u2192", literals: `${…} · ${…}`, "\u2192", values: … · …, →, roles: concatenation, concatenation }, { code: const n = -1; f(x, 2); new Map([3]); o.m(4), literals: -1, 2, 3, 4, roles: initial value, argument of f, element of a list, argument of m }, { code: const r = /ab+/g; const t = `${a} ${b}`; const u = `${`b${c}`}`, literals: /ab+/g, `${…} ${…}`, `${…}`, `b${…}`, roles: initial value, initial value, initial value, in a template }, { code: type K = "a" | "b"; const x = y as "c"; z["key"] = 1; const f = (n: 2) => n, literals: 1, roles: assignment }, { code: import type { T } from "./t"
+import { readFileSync } from "node:fs"
+import x, { type U } from "./x"
+import { type V } from "./v"
+const m = await import(name), literals: , imports: { module: ./t, typeOnly: true }, { module: node:fs, typeOnly: false }, { module: ./x, typeOnly: false }, { module: ./v, typeOnly: true }, { module: name, typeOnly: false } }, { code: function f(process: P) { return process.env }
+fetch(url); Date.now(); new Date(); new Date(t), globals: fetch, Date.now, new Date() }, { code: export default body, literals: , entry: true }, { code: interface E {
+  on: T
+  in: Node<"c">
+}, literals: "c", errors: 2 }, { code: interface E {
+  on: T;
+  in: Node<"c">
+}, literals:  }
+- Defined by: ECMAScript
+- Queries written in: tree-sitter queries
+- Read by: Reading a language
+- Watches the globals: Globals that reach outside
 
 ## Standard library · Measures
 
@@ -2169,10 +2307,10 @@ Scenario · `JudgedStrictly` · **held**
 Scenario · `LanguagesRead` · **held**
 
 - Owner: trame
-- Parameters: { reader: engine.LanguageReading, html: languages.HtmlMarkup, css: languages.CssStyleSheets, counts: algebra.Counts, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
+- Parameters: { reader: engine.LanguageReading, html: languages.HtmlMarkup, css: languages.CssStyleSheets, typescript: languages.TypeScript, counts: algebra.Counts, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
 - Verifies: Read by the engine
 - In: Test
-- Depends on: Reading a language, HTML markup, CSS style sheets, Counts, What the library's scenarios are given, What the library's scenarios check
+- Depends on: Reading a language, HTML markup, CSS style sheets, TypeScript, Counts, What the library's scenarios are given, What the library's scenarios check
 
 ### A command's line read, its answer written
 
@@ -2787,6 +2925,413 @@ Package · `PlaywrightPackage` · **held**
 - In the registry: https://www.npmjs.com/package/playwright
 - Once installed: npx playwright install --with-deps chromium
 - What it may do: process, display, network, time, asynchronous
+
+## Standard library · TypeScript
+
+### The syntax of the programs written in TypeScript
+
+Standard · `TypeScriptSyntax`
+
+- Maintained by: trame
+- Source: ECMA-262, ECMAScript 2024 (§ 12 lexical grammar, § 13 expressions, § 14 statements, § 16 modules); TypeScript 5.6 handbook (type assertions, object types, union types)
+- Address: https://tc39.es/ecma262/2024/
+- Constants: { endOfLine: { value: 
+, meaning: Ends each line of a program, refines: { node: text.TextFile, name: endOfLine } }, space: { value:  , meaning: Separates two tokens where the layout wants it (§ 12.2: U+0020) }, indent: { value:   , meaning: Begins an element written on a line of its own: two spaces }, comma: { value: ,, meaning: Separates the elements of a list: arguments, properties, elements of an array (§ 12.8) }, openParenthesis: { value: (, meaning: Opens arguments, a condition, a group (§ 12.8) }, closeParenthesis: { value: ), meaning: Closes what ( opened }, openBrace: { value: {, meaning: Opens an object, the names of an import, an object type (§ 12.8) }, closeBrace: { value: }, meaning: Closes what { opened }, equals: { value: =, meaning: Gives a value: the initializer of a declaration, an assignment (§ 12.8) }, colon: { value: :, meaning: Separates a property's name from its value or its type (§ 12.8) }, importKeyword: { value: import, meaning: Opens an import declaration (§ 16.2.2), or, called, imports a module when the code runs (§ 13.3.10) }, moduleUrl: { value: import.meta.url, meaning: The URL of the module itself (§ 13.3.12; the host gives import.meta its url) }, fromKeyword: { value: from, meaning: Introduces the module an import reads (§ 16.2.2) }, undefined: { value: undefined, meaning: The value of what is not there (§ 19.1.4), and its type }, stringType: { value: string, meaning: The type of texts (TypeScript) }, numberType: { value: number, meaning: The type of numbers (TypeScript) }, docComment: { value: /**, meaning: Opens a documentation comment: a multi-line comment whose first character is an asterisk (JSDoc) }, commentEnd: { value: */, meaning: Closes a multi-line comment (§ 12.4) } }
+- Refines: Text file
+
+### List on several lines
+
+Syntax element · `ArrayLiteral` · **held**
+
+- Owner: trame
+- Section: 13.2.4 Array initializer
+- Address: https://tc39.es/ecma262/2024/#sec-array-initializer
+- Marks: { open: { value: [, meaning: Opens the list }, close: { value: ], meaning: Closes the list } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: a, b, output: [
+  a,
+  b,
+] }, { input: , output: [
+] }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Type assertion
+
+Syntax element · `AsExpression` · **held**
+
+- Owner: trame
+- Section: TypeScript: type assertions
+- Address: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions
+- Marks: { keyword: { value: as, meaning: Asserts the type of what precedes it } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: (start()), { code?: number } | undefined, output: (start()) as { code?: number } | undefined }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Assignment
+
+Syntax element · `Assignment` · **held**
+
+- Owner: trame
+- Section: 13.15 Assignment operators
+- Address: https://tc39.es/ecma262/2024/#sec-assignment-operators
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: process.exitCode, started.code, output: process.exitCode = started.code }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Async function of a block
+
+Syntax element · `AsyncBlockFunction` · **held**
+
+- Owner: trame
+- Section: 15.9 Async arrow function definitions
+- Address: https://tc39.es/ecma262/2024/#sec-async-arrow-function-definitions
+- Marks: { asyncKeyword: { value: async, meaning: Makes a function that gives a promise, in which await may wait }, arrow: { value: =>, meaning: Separates the parameters of an arrow function from its body }, returnKeyword: { value: return, meaning: Ends the function with the value it gives (§ 14.10) } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: const a = await f({}), { a }, output: async () => {
+  const a = await f({})
+  return { a }
+} }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Waiting
+
+Syntax element · `Await` · **held**
+
+- Owner: trame
+- Section: 15.8 Async function definitions (AwaitExpression)
+- Address: https://tc39.es/ecma262/2024/#sec-async-function-definitions
+- Marks: { keyword: { value: await, meaning: Waits for a promise, and gives its value } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: body_counts({}), output: await body_counts({}) }
+- Read as: { before: async () => , after:  }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Call
+
+Syntax element · `Call` · **held**
+
+- Owner: trame
+- Section: 13.3.6 Function calls
+- Address: https://tc39.es/ecma262/2024/#sec-function-calls
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: frozen.data, Rule, "m.Rule", {}, output: frozen.data(Rule, "m.Rule", {}) }, { input: f, , output: f() }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Constant
+
+Syntax element · `ConstDeclaration` · **held**
+
+- Owner: trame
+- Section: 14.3.1 Let and const declarations
+- Address: https://tc39.es/ecma262/2024/#sec-let-and-const-declarations
+- Marks: { keyword: { value: const, meaning: Declares a name whose value does not change } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: severityOrder, frozen.value(SeverityOrder), output: const severityOrder = frozen.value(SeverityOrder) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Default import
+
+Syntax element · `DefaultImport` · **held**
+
+- Owner: trame
+- Section: 16.2.2 Imports (ImportedDefaultBinding)
+- Address: https://tc39.es/ecma262/2024/#sec-imports
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax, text: typescript.StringLiteral }
+- Examples: { input: body_counts, ../../std/src/code/algebra/counts.ts, output: import body_counts from "../../std/src/code/algebra/counts.ts" }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript, Text
+
+### Documentation comment
+
+Syntax element · `DocBlock` · **held**
+
+- Owner: trame
+- Section: 12.4 Comments (MultiLineComment), as JSDoc writes them
+- Address: https://tc39.es/ecma262/2024/#sec-comments
+- Marks: { star: { value: *, meaning: Begins each line inside a documentation comment } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: Generation 38, output: /**
+ * Generation 38
+ */ }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Export
+
+Syntax element · `ExportDeclaration` · **held**
+
+- Owner: trame
+- Section: 16.2.3 Exports
+- Address: https://tc39.es/ecma262/2024/#sec-exports
+- Marks: { keyword: { value: export, meaning: Makes a declaration part of what the module gives } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: const G38 = 1, output: export const G38 = 1 }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Condition
+
+Syntax element · `IfStatement` · **held**
+
+- Owner: trame
+- Section: 14.6 The if statement
+- Address: https://tc39.es/ecma262/2024/#sec-if-statement
+- Marks: { keyword: { value: if, meaning: Runs a statement only when its condition holds } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: started?.address, console.log(started.address), output: if (started?.address) console.log(started.address) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### List on one line
+
+Syntax element · `InlineArray` · **held**
+
+- Owner: trame
+- Section: 13.2.4 Array initializer
+- Address: https://tc39.es/ecma262/2024/#sec-array-initializer
+- Marks: { open: { value: [, meaning: Opens the list }, close: { value: ], meaning: Closes the list } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: Foundations, Answers, output: [Foundations, Answers] }, { input: , output: [] }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Comment
+
+Syntax element · `LineComment` · **held**
+
+- Owner: trame
+- Section: 12.4 Comments (SingleLineComment)
+- Address: https://tc39.es/ecma262/2024/#sec-comments
+- Marks: { opener: { value: //, meaning: Opens a comment that runs to the end of the line } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: Frozen program., output: // Frozen program. }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Property access
+
+Syntax element · `MemberAccess` · **held**
+
+- Owner: trame
+- Section: 13.3.2 Property accessors
+- Address: https://tc39.es/ecma262/2024/#sec-property-accessors
+- Marks: { dot: { value: ., meaning: Separates an object from the name of its property } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: frozen, value, output: frozen.value }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Title of a module
+
+Syntax element · `ModuleTitle` · **held**
+
+- Owner: trame
+- Section: 12.4 Comments (MultiLineComment), as JSDoc writes them
+- Address: https://tc39.es/ecma262/2024/#sec-comments
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: Trame · Releases, output: /** Trame · Releases */ }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Import of names
+
+Syntax element · `NamedImport` · **held**
+
+- Owner: trame
+- Section: 16.2.2 Imports (NamedImports)
+- Address: https://tc39.es/ecma262/2024/#sec-imports
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax, text: typescript.StringLiteral }
+- Examples: { input: Positions, References, ../../src/engine.ts, output: import { Positions, References } from "../../src/engine.ts" }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript, Text
+
+### Object on several lines
+
+Syntax element · `ObjectBlock` · **held**
+
+- Owner: trame
+- Section: 13.2.5 Object initializer
+- Address: https://tc39.es/ecma262/2024/#sec-object-initializer
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: owner: "trame", version: "g38", output: {
+  owner: "trame",
+  version: "g38",
+} }, { input: , output: {
+} }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Object
+
+Syntax element · `ObjectLiteral` · **held**
+
+- Owner: trame
+- Section: 13.2.5 Object initializer
+- Address: https://tc39.es/ecma262/2024/#sec-object-initializer
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax, counts: algebra.Counts }
+- Examples: { input: exposure: nodeCommandLine, output: { exposure: nodeCommandLine } }, { input: a, b: c, output: { a, b: c } }, { input: , output: {} }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript, Counts
+
+### Object type
+
+Syntax element · `ObjectType` · **held**
+
+- Owner: trame
+- Section: TypeScript: object types
+- Address: https://www.typescriptlang.org/docs/handbook/2/objects.html
+- Marks: { separator: { value: ;, meaning: Separates the properties of an object type } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: address?: string, code?: number, output: { address?: string; code?: number } }
+- Read as: { before: type T = , after:  }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Optional property access
+
+Syntax element · `OptionalAccess` · **held**
+
+- Owner: trame
+- Section: 13.3.9 Optional chains
+- Address: https://tc39.es/ecma262/2024/#sec-optional-chains
+- Marks: { mark: { value: ?., meaning: Reads a property only if the object is there } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: started, code, output: started?.code }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Optional property of a type
+
+Syntax element · `OptionalPropertySignature` · **held**
+
+- Owner: trame
+- Section: TypeScript: optional properties
+- Address: https://www.typescriptlang.org/docs/handbook/2/objects.html#optional-properties
+- Marks: { question: { value: ?, meaning: Marks a property that may be missing } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: code, number, output: code?: number }
+- Read as: { before: type T = { , after:  } }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Group
+
+Syntax element · `Parenthesized` · **held**
+
+- Owner: trame
+- Section: 13.2.9 The grouping operator
+- Address: https://tc39.es/ecma262/2024/#sec-grouping-operator
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: a ?? b, output: (a ?? b) }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Property
+
+Syntax element · `Property` · **held**
+
+- Owner: trame
+- Section: 13.2.5 Object initializer (PropertyDefinition)
+- Address: https://tc39.es/ecma262/2024/#sec-object-initializer
+- Marks: { identifier: { value: ^[\p{ID_Start}_$][\p{ID_Continue}$\u200C\u200D]*$, meaning: An IdentifierName (§ 12.7): a name that needs no quotes }, unicode: { value: u, meaning: The flag that lets the pattern read Unicode properties } }
+- Parameters: { standard: typescript.TypeScriptSyntax, text: typescript.StringLiteral }
+- Examples: { input: layout, layout, output: layout }, { input: terminal, nodeTerminal, output: terminal: nodeTerminal }, { input: content-type, "text/html", output: "content-type": "text/html" }
+- Read as: { before: ({ , after:  }) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript, Text
+
+### Strict inequality
+
+Syntax element · `StrictInequality` · **held**
+
+- Owner: trame
+- Section: 13.11 Equality operators
+- Address: https://tc39.es/ecma262/2024/#sec-equality-operators
+- Marks: { operator: { value: !==, meaning: Holds when the two values differ, without converting them } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: started?.code, undefined, output: started?.code !== undefined }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Text
+
+Syntax element · `StringLiteral` · **held**
+
+- Owner: trame
+- Section: 12.9.4 String literals; 25.5.2 JSON.stringify
+- Address: https://tc39.es/ecma262/2024/#sec-literals-string-literals
+- Marks: {  }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: Build, output: "Build" }, { input: "Trame" · Local ·, output: "\"Trame\" · Local ·" }
+- Read as: { before: (, after: ) }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
+
+### Union type
+
+Syntax element · `UnionType` · **held**
+
+- Owner: trame
+- Section: TypeScript: union types
+- Address: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types
+- Marks: { bar: { value: |, meaning: Separates the types of a union } }
+- Parameters: { standard: typescript.TypeScriptSyntax }
+- Examples: { input: { code?: number }, undefined, output: { code?: number } | undefined }
+- Read as: { before: type T = , after:  }
+- Defined by: The syntax of the programs written in TypeScript
+- Read in: TypeScript
+- Depends on: The syntax of the programs written in TypeScript
 
 ## Standard library · Web
 
