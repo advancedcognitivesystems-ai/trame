@@ -244,16 +244,15 @@ formats and page files), taken by a choice of its own in the environment where i
 plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'. A command of the project named
 like a view is asked before it (g139); `trame view <name>` asks the view. A check may run such a command (`runs: Plan`, g127: `trame ship` assembles the library's component with the
 commands chosen there): Trame's `PlanRunsInTheEngine` proves `ProjectInTheEngine` in each merge into main. Code leaves
-the engine by a move, never a copy: the engine's own `plan` and `amend` compare two builds with libs/commands'
-`BuildComparison` (g130), the one comparison, until the commands themselves leave. Since g132 a compiled project gives
+the engine by a move, never a copy: the engine's `amend` compares two builds with libs/commands' `BuildComparison`
+(g130), the one comparison. Since g132 a compiled project gives
 the documents of its views (`documents()`: each view's, those of each node too, with `places`, where each card is,
 a library's node in the library's documents) and one view's (`view(name, arg)`: its document, or a word of the
-prelude's `ViewRefusal` with what was asked and what is known, which the command says in its own words); the
-engine's own `view` answers through it. libs/commands 0.3.0 holds `build` and `snapshot`, which write what the views
+prelude's `ViewRefusal` with what was asked and what is known, which the command says in its own words). libs/commands 0.3.0 holds `build` and `snapshot`, which write what the views
 give with libs/documents' renderers, character for character what the engine's wrote; Trame takes plan, build and
-snapshot (`CommandsWrittenOnce`). A component that names no environment is offered to other projects (g133): in the
-library that declares it, the engine's command of that name answers. A project's command named like a command of
-the engine it does not keep is asked before a view of that name (g134: `snapshot` is both).
+snapshot (`CommandsWrittenOnce`). A component that names no environment is offered to other projects (g133): the
+library that declares it takes its own composition too (g139), and a choice of a project may take its own offered
+commands.
 
 **The page is libs/documents'** (g136–g137, documents 0.5.0, commands 0.5.0, std 0.32.0–0.33.0). Its HTML, CSS and
 SVG, its look (decisions a project amends: `Typography`, the measures, the drawings), its words (`PageWords`), `Page`
@@ -265,15 +264,15 @@ program, the component `PageApp` (`documents/browser.PageApp`), which names no e
 for its own environment of a browser with the realizations it chooses (the library offers the browser's), and the
 engine bundles it (`TheProject.page()`). A component whose exposure no environment of its project realizes is offered
 so (the component kind, g137), as a library's commands are. Trame chooses the browser's realizations in Browser
-(`TheBrowserRunsThePage`), the sheets beside the library and gzip on the machine (`PageMadeOnTheMachine`), and std's
-reader in Local too: the engine's own export and dev make a page with the engine running (`asTheEngine`). The page's
+(`TheBrowserRunsThePage`, which takes `ThePageInABrowser`), the sheets beside the library and gzip on the machine
+(`PageMadeOnTheMachine`), and std's reader in Local too. The page's
 commands are libs/commands': `payload`, `export`, `dev`, on the engine's API (g136: `documents({ perNode })`,
 `payload(documents)`, `candidates(history)`, `at(date)`, `title`, `bundle(mode)` in a fresh process, `watch(changed)`,
 which says what it watches since g137, `amend(asked)` on the project a command runs for; `page()` and `program` on the
 API) and on std's module `running` (`TheClock`, `Waiting`, `HttpServing`, `LinesPrinted`, realized on a machine by
 Node.js, kept in memory in a scenario); what the last change changed (`PayloadDifferences`), a date's documents as
-today's (`SameAsToday`), trame dev's port and pause (`DevPort`, `DevDebounce`) moved there, and the engine's own payload
-and dev use them, with std's server and timers. Trame takes the three commands (`CommandsWrittenOnce`).
+today's (`SameAsToday`), trame dev's port and pause (`DevPort`, `DevDebounce`) moved there. Trame takes the three
+commands (`CommandsWrittenOnce`); the engine's own are gone since g140.
 
 **A command declares its line** (g135, std 0.31.0). Its trigger says its help, its arguments in their order and its
 options: `command("view", { help, arguments: [{ name, meaning, optional }], options: [{ name, meaning, takes }] })`;
@@ -286,10 +285,9 @@ declared again by a command): `--format`, the format the documents a command ans
 answers documents returns `{ documents, places? }` (std's `DocumentsAnswer`; `places` computed only when a format
 links) and the exposure writes them in the format the line names, among those the project chose on std's extension
 point `AnswerFormats`, the first when it names none: libs/documents' `AnswersAtATerminal` (`text`) and
-`AnswersInMarkdown` (`md`), std's `AnswersInJson` (`json`). Trame chooses the three (`AnswersAsChosen`), and the
-engine's own view writes with them. The engine leaves `--env` and `--at` out of the line it forwards to a project's
-command. libs/commands 0.4.0 holds `view`, which Trame takes, and the words of a refused view, which the engine's view
-says too.
+`AnswersInMarkdown` (`md`), std's `AnswersInJson` (`json`): libs/documents' composition `AnswersInEveryFormat`, which
+`CommandsOnAMachine` takes. The engine leaves `--env` and `--at` out of the line it forwards to a project's command.
+libs/commands 0.4.0 holds `view`, which every project takes, and the words of a refused view.
 
 Reading a language is a primitive of the engine too (g128–g129, std 0.29.0): a `language` node's reader may be std's
 port `LanguageReading`, which `ReadByTheEngine` realizes with the engine's reader (`EngineApi.reader`). The languages the
@@ -298,10 +296,11 @@ engine reads for every project are std's (`#std/languages`: `HtmlMarkup`, `CssSt
 written in; the syntax elements of TypeScript are `#std/typescript`, with which Trame's writer composes its programs and
 libs/documents' page its scripts): a syntax element of any library names them, and what it writes is read back
 where the project's build evaluates, once a binding of the project chooses `ReadByTheEngine` there (Trame's
-`StdLanguagesRead`, std's `ReadInTheEngine`). The language the documents are written in is the engine's, which the views
-speak: `libs/documents` declares it as a port, `DocumentLanguage` (its tag and its marks), with `Dates`, `Lists`,
-`Punctuation` and `Units` over it; Trame realizes it with its `Language` (`OurDocumentLanguage`, in every environment),
-and the engine's `g.lib`, the renderers and the page read the library's nodes. The renderers are the library's since
+`StdLanguagesRead`, std's `ReadInTheEngine`). The language the documents are written in is the one the views speak:
+`libs/documents` declares it as a port, `DocumentLanguage` (its tag and its marks), with `Dates`, `Lists`,
+`Punctuation` and `Units` over it, and decides it since documents 0.6.0 (`DocumentsWrittenIn`, realized by
+`InTheDecidedLanguage`, which every project takes: `DocumentsInTheirLanguage`); Trame's `Language` keeps the tag of its
+catalogs; the engine's `g.lib`, the renderers and the page read the library's nodes. The renderers are the library's since
 g131 (documents 0.2.0): `Rendering`, one walk of a document given a syntax; the ports and renderers of files and of the
 terminal (`FileSyntax`, `FileRendering`; `TerminalSyntax`, `TerminalRendering`) with Markdown and Mermaid, and the
 terminal's text; `Common` and the renderers' words (`RenderingMessages`); the format decisions and the `Palette`, which
@@ -814,8 +813,7 @@ elements), a port answered differently in several environments is answered as in
 - A build leaves the documents of a module that is gone: delete them with the module (`docs/html.md`,
   `docs/markup.md`, `docs/appearance.md` went with the page).
 - A body that reads through the running engine (std's `ReadByTheEngine`) cannot do it while a program is wired, nor in
-  an engine's own command that runs none: `Page` loads its languages when a page is first asked (documents 0.5.1), and
-  the engine's own export and dev run as the engine (`preparation.asTheEngine`).
+  an engine's own command that runs none: `Page` loads its languages when a page is first asked (documents 0.5.1).
 - A language moved into a library is read with the reader its node names: std's `TypeScript` names `LanguageReading`,
   which a project realizes where its build evaluates (Trame: `ReadByTheEngine`, in Test and Local). The engine still
   reads every body with its own reader and the language's description: the reader of the node only plays its examples.
