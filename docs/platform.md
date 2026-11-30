@@ -148,7 +148,7 @@ Keeps each line. Exiting throws an error instead of stopping the process. The sc
 - Parameters: `kept` ← [Lines shown on an exit in test](#LinesOnExit) · `sequences` ← [Sequences](../std/releases/0.34.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
 - Body: `./code/platform/memory-terminal.ts` (typescript)
 - Implements: [Terminal](architecture.md#Terminal), [Terminal log](architecture.md#TerminalLog)
-- Verified by: [The command line](command-scenarios.md#CommandLineChooses), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore)
+- Verified by: [The command line](command-scenarios.md#CommandLineChooses)
 - Chosen by: [Scenarios run in memory](#InMemoryScenarios)
 
 <a id="NoReportsInTest"></a>
@@ -175,7 +175,7 @@ The scenarios ask no registry: no package is reported on.
 - Parameters: `day` ← [Day of the scenarios](#TestDay) · `time` ← [Time of the scenarios](#TestTime) · `iso` ← [ISO 8601 dates](../std/releases/0.34.0/docs/measures.md#Iso8601)
 - Body: `./code/platform/stopped-clock.ts` (typescript)
 - Implements: [Clock](architecture.md#Clock)
-- Verified by: [A component assembled](command-scenarios.md#ComponentAssembled), [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore)
+- Verified by: [A component assembled](command-scenarios.md#ComponentAssembled), [The graph as before](scenarios.md#GraphLikeBefore)
 - Chosen by: [Scenarios run in memory](#InMemoryScenarios)
 
 ## Implementations
@@ -223,13 +223,12 @@ Copies, links and removes with Node's file system; compares with GNU diff.
 
 ### esbuild
 
-`Esbuild` · `src/platform.ts:153` · status: **held**
+`Esbuild` · `src/platform.ts:153` · status: **unknown**
 
 - Owner: trame
 - Body: `./code/platform/esbuild.ts` (typescript)
 - Implements: [Bundler](architecture.md#Bundler)
 - Uses: [esbuild](packages.md#EsbuildPackage)
-- Verified by: [The page of the graph](command-scenarios.md#PageOfTheGraph)
 - Chosen by: [esbuild bundles the page's program](#EsbuildBundles)
 
 <a id="InPlaceSources"></a>
@@ -293,7 +292,7 @@ What the engine writes stays in memory and is read back first; the disk undernea
 - Body: `./code/platform/memory-files.ts` (typescript)
 - Implements: [File reading](architecture.md#FileReading), [File writing](architecture.md#FileWriting), [File trees](architecture.md#FileTrees), [Write log](architecture.md#WriteLog)
 - Chosen by: [Scenarios write in memory, over the disk](#FilesInMemoryOverTheDisk)
-- Verified by: [The build writes the same documents as the engine in place](scenarios.md#BuildLikeBefore), [The described engine compiles the example](scenarios.md#CompileExample)
+- Verified by: [The described engine compiles the example](scenarios.md#CompileExample)
 
 <a id="NodeCommandLine"></a>
 
@@ -416,7 +415,7 @@ The packages a project's manifest names, installed by npm's command line in the 
 The registry's reports on the packages a project installs, asked of npm's command line.
 
 - Owner: trame
-- Parameters: `npm` ← [npm's command line](../std/releases/0.34.0/docs/system.md#NpmCli) · `values` ← [Types of values](../std/releases/0.34.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.34.0/docs/algebra.md#Counts) · `punctuation` ← [Punctuation](../libs/documents/releases/0.5.2/docs/language.md#Punctuation)
+- Parameters: `npm` ← [npm's command line](../std/releases/0.34.0/docs/system.md#NpmCli) · `values` ← [Types of values](../std/releases/0.34.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.34.0/docs/algebra.md#Counts) · `punctuation` ← [Punctuation](../libs/documents/releases/0.6.1/docs/language.md#Punctuation)
 - Body: `./code/platform/npm-reports.ts` (typescript)
 - Implements: [Reports on packages](architecture.md#PackageReports)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -443,13 +442,12 @@ Each reference says where its package comes from (by its path, from the registry
 
 ### Page resources
 
-`PageResources` · `src/platform.ts:162` · status: **held**
+`PageResources` · `src/platform.ts:162` · status: **unknown**
 
 - Owner: trame
 - Parameters: `files` ← [Where the engine's own files are](#EngineFiles) · `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `language` ← [TypeScript](../std/releases/0.34.0/docs/languages.md#TypeScript) · `specifiers` ← [Node.js module specifiers](../std/releases/0.34.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.34.0/docs/engine.md#ReferenceSyntax) · `texts` ← [Texts](../std/releases/0.34.0/docs/algebra.md#Texts) · `sequences` ← [Sequences](../std/releases/0.34.0/docs/algebra.md#Sequences)
 - Body: `./code/platform/page-resources.ts` (typescript)
 - Implements: [Page resources](architecture.md#Resources)
-- Verified by: [The page of the graph](command-scenarios.md#PageOfTheGraph)
 - Chosen by: [The engine's own files sit beside its code](#EngineFilesBesideCode)
 
 <a id="RealTypeScript"></a>
@@ -628,7 +626,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:549` · status: **held**
+`EngineFilesBesideCode` · `src/platform.ts:549` · status: **unknown**
 
 The prelude and the page's program and style sheets are found from the code of the platform, wherever the engine is.
 
@@ -656,7 +654,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:485` · status: **held**
+`EsbuildBundles` · `src/platform.ts:485` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 

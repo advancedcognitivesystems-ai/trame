@@ -2,7 +2,7 @@ import {
   defineKind, field, optionalEdge, edge, hole, doc, keysOf, Status, KindName, EdgeName, BindingEdge, EntryField, TriggerType, HoleCode, PortField, isCommandsExposure,
   type Block, type Graph, type Inline, type Node, type View,
 } from "../trame/kernel"
-import { chosenBy, portsOf, requiresOf, requiresSaid, shapeOf, unmet } from "./pattern"
+import { chosenBy, ownChoices, portsOf, requiresOf, requiresSaid, shapeOf, unmet } from "./pattern"
 import { reasonFields, reasonsOf, reasonsShown } from "./adr"
 import words from "./words"
 
@@ -10,7 +10,10 @@ const say = words()
 
 const edges = {
   [BindingEdge.chooses]: edge.many([KindName.implementation, KindName.function, KindName.entry], { label: say.bindingChooses(), inverse: say.bindingChosenBy() }),
-  [EdgeName.environments]: edge.many([KindName.environment], { label: say.bindingIn(), inverse: say.bindingTechnicalChoices() }),
+  // A composition a library offers, taken whole (since g139): what it chooses, the choice chooses, where it holds.
+  [BindingEdge.takes]: optionalEdge(edge.many([KindName.binding], { label: say.bindingTakes(), inverse: say.bindingTakenBy() })),
+  // None: a composition offered to other projects, which holds nowhere until a choice takes it (since g139).
+  [EdgeName.environments]: optionalEdge(edge.many([KindName.environment], { label: say.bindingIn(), inverse: say.bindingTechnicalChoices() })),
   follows: optionalEdge(edge.many([KindName.pattern], { label: say.bindingFollows(), inverse: say.bindingFollowedBy() })),
   [EdgeName.serves]: optionalEdge(edge.many([KindName.goal], { label: say.adrServes(), inverse: say.adrServedBy() })),
 }
@@ -18,8 +21,15 @@ const E = keysOf(edges)
 /** The names of a technical choice's edges: the kinds and views that follow one name them by these. */
 export const bindingEdges = E
 
-/** The choices in force that choose this realization. */
-export const choicesOf = (g: Graph, realization: View): View[] => g.from(realization).in(E.chooses).where((v) => v.active).nodes()
+/**
+ * Is this choice a composition offered (since g139)? It names no environment: a library's way of choosing what its
+ * component needs, with its reasons, which a project takes whole in its own environments. It holds nowhere itself.
+ */
+export const offered = (g: Graph, binding: View): boolean => !g.from(binding).out(E.environments).exists()
+
+/** The choices in force that choose this realization (a composition offered chooses nothing anywhere). */
+export const choicesOf = (g: Graph, realization: View): View[] =>
+  g.from(realization).in(E.chooses).where((v) => v.active && !offered(g, v)).nodes()
 
 /**
  * The command an entry point is (E3, since g117): the word a command triggers it by, in a component that std's
@@ -32,9 +42,20 @@ export const commandOf = (g: Graph, entry: View): string | undefined => {
   return exposed ? trigger.name : undefined
 }
 
-/** Does a choice hold in this environment (in every environment, without one)? */
+/** Does a choice hold in this environment (in every environment, without one)? A composition offered holds nowhere. */
 export const holdsIn = (g: Graph, binding: View, env: View | undefined) =>
-  !env || g.from(binding).out(E.environments).nodes().some((e) => e.node === env.node)
+  !offered(g, binding) && (!env || g.from(binding).out(E.environments).nodes().some((e) => e.node === env.node))
+
+/**
+ * Is this realization chosen here only through compositions taken (since g139)? Then it is the composition's: judged
+ * where something verifies it, offered here otherwise.
+ */
+export const onlyTaken = (g: Graph, realization: View): boolean =>
+  choicesOf(g, realization).every((b) => !ownChoices(g, b).some((r) => r.ref === realization.ref))
+
+/** Is this command the project's own, run without being chosen? Its component names environments of the project. */
+const runsOnItsOwn = (g: Graph, entry: View): boolean =>
+  entry.library === undefined && g.from(entry).out(EdgeName.partOf).nodes().some((c) => g.from(c).out(EdgeName.environments).exists())
 
 /**
  * A technical choice: in some environments, the realizations that answer some ports (an implementation if it touches
@@ -44,7 +65,9 @@ export const holdsIn = (g: Graph, binding: View, env: View | undefined) =>
  * (context), what follows, and what was rejected; it names the patterns it follows, and its shape is checked against
  * them. A realization it chooses is reached through its port, never directly. It is code: the decision behind it is an
  * architecture decision of its project that applies it (E3), without which it is warned. Its status is that of its realizations:
- * violated if one is, held when each one that has a status holds, unknown while one does not (evidence awaited).
+ * violated if one is, held when each one that has a status holds, unknown while one does not (evidence awaited). One that
+ * names no environment is a composition offered (since g139): a library's way of choosing what its component needs,
+ * with its reasons, which a project takes whole in its own environments (`takes`); it has no status of its own.
  */
 const kind = defineKind({
   name: KindName.binding,
@@ -58,8 +81,11 @@ const kind = defineKind({
     const chosen = chosenBy(g, self)
     const out = []
     if (counts.isEmpty(chosen)) out.push(hole.error(HoleCode.bindingChoosesNothing, say.bindingChoosesNothing(), self.owner))
-    if (!g.from(self).out(E.environments).exists()) out.push(hole.error(HoleCode.bindingInNoEnvironment, say.bindingHoldsInNoEnvironment(), self.owner))
-    if (!g.from(self).out(E.follows).exists()) out.push(hole.warning(HoleCode.bindingWithoutPattern, say.bindingFollowsNoPatternTheShapeOf(), self.owner))
+    // A composition offered (since g139) is taken by a choice that holds somewhere, its own project's included.
+    if (offered(g, self) && !g.from(self).in(E.takes).where((v) => v.active).exists()) out.push(hole.warning(HoleCode.compositionUntaken, say.bindingUntaken(), self.owner))
+    for (const t of g.from(self).out(E.takes).nodes().filter((t) => !offered(g, t))) out.push(hole.error(HoleCode.takenNotOffered, say.bindingTakesAChoice(t.title), self.owner))
+    // What it takes follows the patterns of each composition taken; what it chooses itself, its own.
+    if (counts.any(ownChoices(g, self)) && !g.from(self).out(E.follows).exists()) out.push(hole.warning(HoleCode.bindingWithoutPattern, say.bindingFollowsNoPatternTheShapeOf(), self.owner))
     // The law of choices (E3): a choice is code, free to change; the decision behind it is an architecture decision of
     // its project, stated, which applies it (its own reasons, or a library's it adopts).
     if (!g.from(self).in(EdgeName.appliedBy).where((v) => v.kind === KindName.adr).exists()) out.push(hole.warning(HoleCode.choiceUnbacked, say.bindingUnbacked(), self.owner))
@@ -68,7 +94,7 @@ const kind = defineKind({
     for (const r of chosen.filter((v) => v.kind === KindName.entry)) {
       const name = commandOf(g, r)
       if (name === undefined) out.push(hole.error(HoleCode.bindingChoosesNoCommand, say.bindingNotACommand(r.title), self.owner))
-      else if (r.library === undefined) out.push(hole.error(HoleCode.bindingChoosesOwnCommand, say.bindingOwnCommand(r.title), self.owner))
+      else if (runsOnItsOwn(g, r)) out.push(hole.error(HoleCode.bindingChoosesOwnCommand, say.bindingOwnCommand(r.title), self.owner))
       const other = name === undefined ? undefined : named.get(name)
       if (other && name !== undefined) out.push(hole.error(HoleCode.bindingChoosesTwice, say.bindingCommandTwice(name, other.title, r.title), self.owner))
       else if (name !== undefined) named.set(name, r)
@@ -115,9 +141,13 @@ const kind = defineKind({
   },
 
   status(self, g) {
+    // A composition offered is judged where a project takes it (since g139).
+    if (offered(g, self)) return undefined
     const all = chosenBy(g, self).map((v) => v.status).filter((s): s is Status => s !== undefined)
     if (all.includes(Status.violated)) return Status.violated
     if (all.includes(Status.blocked)) return Status.blocked
+    // What it takes whole, and nothing here proves, is judged where the composition is proven (since g139).
+    if (g.lib.counts.isEmpty(all) && g.lib.counts.isEmpty(ownChoices(g, self))) return undefined
     return g.lib.counts.any(all) && all.every((s) => s === Status.held) ? Status.held : Status.unknown
   },
 
@@ -129,8 +159,10 @@ const kind = defineKind({
       return name === undefined ? refs(portsOf(g, r)) : [say.bindingCommand(name)]
     }
     const rows = chosenBy(g, self).map((r): Inline[][] => [answered(r), [doc.ref(r)], [which(r)]])
+    const taken = g.from(self).out(E.takes).nodes()
     const blocks: Block[] = [
-      doc.para(...say.bindingInEnvironments(refs(g.from(self).out(E.environments).nodes()))),
+      offered(g, self) ? doc.para(say.bindingOffered()) : doc.para(...say.bindingInEnvironments(refs(g.from(self).out(E.environments).nodes()))),
+      ...(g.lib.counts.any(taken) ? [doc.para(...say.bindingTaking(refs(taken)))] : []),
       doc.table([say.bindingPort(), say.bindingAnsweredBy(), say.bindingWhichIs()], rows),
       ...reasonsOf(self, g.lib),
     ]
@@ -138,26 +170,49 @@ const kind = defineKind({
   },
 })
 
+type Chosen = Node<"implementation" | "function" | typeof KindName.entry>
+
 interface BindingInput {
   owner: string
   /**
    * What it chooses: implementations (they may touch the platform) or functions (they touch nothing); or a library's
    * commands, which then run in the project (E3), with what answers the ports of their settings.
    */
-  chooses: readonly Node<"implementation" | "function" | typeof KindName.entry>[]
-  /** Where the choice holds. */
-  environments: readonly Node<"environment">[]
+  chooses?: readonly Chosen[]
+  /**
+   * The compositions it takes whole (since g139): what each chooses, this choice chooses, before what it chooses itself;
+   * each follows its own patterns, judged on it; without a context of its own, the first one's.
+   */
+  takes?: readonly Node<"binding">[]
+  /** Where the choice holds; none, for a composition offered to other projects (since g139). */
+  environments?: readonly Node<"environment">[]
   /** The patterns it follows: its shape is checked against what each requires. */
   follows?: readonly Node<"pattern">[]
-  context: string
+  context?: string
   consequences?: string
   rejected?: Record<string, string>
   serves?: readonly Node<"goal">[]
 }
 
-/** `binding({ owner, chooses: [Esbuild], environments: [Local, Test], follows: [Adapter], context, rejected })` */
+/** What a composition taken gives the choice that takes it, read from its declaration. */
+interface Taken {
+  chooses?: readonly Chosen[]
+  context?: string
+}
+
+/**
+ * `binding({ owner, chooses: [Esbuild], environments: [Local, Test], follows: [Adapter], context, rejected })`; a
+ * composition offered names no environment; a project takes it: `binding({ owner, takes: [CommandsOnAMachine],
+ * environments: [Local] })`.
+ */
 export function binding(input: BindingInput): Node<"binding"> {
-  return kind(input as never) as never
+  const taken = (input.takes ?? []) as readonly Taken[]
+  const [first] = taken
+  return kind({
+    ...input,
+    chooses: [...new Set([...taken.flatMap((t) => t.chooses ?? []), ...(input.chooses ?? [])])],
+    context: input.context ?? first?.context,
+  } as never) as never
 }
 
 export const bindingKind = kind

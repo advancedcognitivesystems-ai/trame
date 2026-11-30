@@ -58,8 +58,13 @@ The settings of the command propagate: the project at the repository's root answ
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [Propagate](#Propagate)
@@ -75,8 +80,13 @@ The settings of the command pull-request: a project answers it with its own deci
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Used by: [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest)

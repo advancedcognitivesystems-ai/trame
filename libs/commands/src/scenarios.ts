@@ -20,7 +20,7 @@ import { DocumentName, ViewGroup, ViewName } from "#trame/kernel"
 import type { Places } from "#trame/kernel"
 import { MarkdownSyntax, MermaidDiagrams, PlainTextSyntax, TextFigures, HtmlSyntax, SvgFigures, FileRendering, TerminalRendering, OneRendererManySyntaxes } from "#documents/rendering"
 import { SheetsBesideTheLibrary, GzipInBase64, DevService, PageWords } from "#documents/page"
-import { WrittenForTheScenarios } from "#documents/scenarios"
+import { InTheDecidedLanguage } from "#documents/language"
 import { WrittenOnce } from "./product"
 import { Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday } from "./commands"
 import type { Payload as Compiled, Bundle } from "#trame/kernel"
@@ -234,16 +234,16 @@ export const FiguresOfTheDocuments = binding({
 })
 
 /**
- * In the language of libs/documents' scenarios
- * In the library's scenarios, the documents are written in the language libs/documents decided for its own.
+ * In the language libs/documents decided
+ * In the library's scenarios, the documents are written in the language libs/documents decides, as in every project.
  */
 export const DocumentsLanguage = binding({
   owner: "trame",
-  chooses: [WrittenForTheScenarios],
+  chooses: [InTheDecidedLanguage],
   environments: [Test, Served],
   follows: [Strategy],
   serves: [WrittenOnce],
-  context: "The documents speak the language of the engine that compiles the graph: in a library's scenarios, a language decided for them.",
+  context: "The documents speak the views' language, which libs/documents decides (since its 0.6.0): the scenarios write in it as every project does.",
 })
 
 // The page's commands, played (0.5.0) -------------------------------------------------------------------------------

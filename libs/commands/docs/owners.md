@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 68 |
+| trame | 0 | 0 | 2 | 77 |
 
 <a id="trame"></a>
 
@@ -35,6 +35,8 @@
 | [View](commands.md#View) | Entry point | **held** |
 | [Why a view gives no document, said](commands.md#ViewRefused) | Function | **held** |
 | [The language the commands speak](commands.md#WordsLanguage) | Decision |  |
+| [The commands on a machine](compositions.md#CommandsOnAMachine) | Technical choice |  |
+| [The commands, taken whole](compositions.md#CommandsTakenWhole) | Architecture decision |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
 | [The renderers of documents](packages.md#Documents) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
@@ -48,11 +50,13 @@
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
+| [Version 0.6.0](releases.md#R0_6_0) | Release |  |
+| [Version 0.6.1](releases.md#R0_6_1) | Release |  |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | Scenario | **held** |
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |
 | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) | Technical choice | **held** |
-| [In the language of libs/documents' scenarios](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
+| [In the language libs/documents decided](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
 | [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments) | Technical choice | **held** |
 | [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt) | Technical choice | **held** |
 | [A page exported](scenarios.md#PageExported) | Scenario | **held** |
@@ -87,3 +91,8 @@
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The commands of every project](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
+| [Browser](taken.md#Browser) | Environment |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |

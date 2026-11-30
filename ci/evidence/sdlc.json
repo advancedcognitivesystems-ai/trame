@@ -795,6 +795,29 @@
     "seal": "8c3dedff51e75d24214f85639d8febd1f5868e7a0686b5949cf267d4b25d10c9"
   },
   {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-11-29",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "8bb6276874b37e8ac039e45d1a6a7b2cff5f7a807930ad6365790a4bdd236d27",
+    "code": "9606f6f1",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "38ce4883eb1505f5",
+    "seal": "38ae19770dfee77b92480e2bd407e043c3e4f33a425e95d793f16688840a6204"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-11-29",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "8bb6276874b37e8ac039e45d1a6a7b2cff5f7a807930ad6365790a4bdd236d27",
+    "subject": "sdlc.RunnersWritten",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "5d4ccc1f65db91f11455b727d3e030e4bb222e783457f45b1edc1fbd192ba0d4"
+  },
+  {
     "node": "sdlc.RunnersWritten",
     "at": "2026-11-29",
     "source": "shipped",
@@ -804,5 +827,27 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "33512f8a70ea9204178b5cfcf3d01a1296e1d95174ee01cf5c85c797c8b86526"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-11-29",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "6c22e50c",
+    "url": "evidence/shipments/RunnersWritten-2026-11-29-6c22e50c.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "9f53ea5c789d2ea61d12a7a8a959700a98d1e8b90bd476522b99539a824b664d"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-11-29",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "1aa0b9bd",
+    "url": "evidence/shipments/RunnersWritten-2026-11-29-1aa0b9bd.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "8dbc49e3a261c2f09d0901b94a21706719ec5bcf3707ee718d9e46b8880420ec"
   }
 ]

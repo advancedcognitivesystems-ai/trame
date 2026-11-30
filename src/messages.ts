@@ -9,36 +9,15 @@ import { SingleSource } from "./product"
 import { Lists } from "#documents/language"
 
 /**
- * The marks a language puts between the parts of a line: what separates parts that are not the items of a list (the
- * facts of a card's head, the counts of a summary), the items of a list, a name from the node that gives it, an aside
- * from what it qualifies, clauses, a label from what it says, a name from its value; and what stands in an empty cell.
- */
-export interface Marks {
-  parts: string
-  items: string
-  givenBy: string
-  opensAside: string
-  closesAside: string
-  clauses: string
-  introduces: string
-  equals: string
-  absent: string
-}
-
-/**
  * Language
- * The language Trame speaks to people: British English. Its messages are written in it, its dates follow it
- * ("17 October 2026"), and so does its punctuation: a middle dot (U+00B7) between parts, a comma between items, a
- * leftwards arrow (U+2190) from a name to what gives it, an aside in parentheses, a semicolon between clauses, a colon
- * after a label, an equals sign between a name and its value, an em dash (U+2014) for nothing. The tag is a BCP 47
- * language tag, as the platform's date formatting reads it. Another language is another value here, and its catalogs.
+ * The language Trame speaks to people: British English. Its catalogs are written in it, and count by its rules. The
+ * documents are written in the language libs/documents decides (since documents 0.6.0), with its dates and its marks:
+ * the same tag. The tag is a BCP 47 language tag, as the platform's formatting reads it. Another language is another
+ * value here, and its catalogs.
  */
-export const Language = decision<{ tag: string; punctuation: Marks }>({
+export const Language = decision<{ tag: string }>({
   owner: "trame",
-  value: {
-    tag: "en-GB",
-    punctuation: { parts: " · ", items: ", ", givenBy: " ← ", opensAside: " (", closesAside: ")", clauses: "; ", introduces: ": ", equals: " = ", absent: "—" },
-  },
+  value: { tag: "en-GB" },
   rejected: {
     "French": "the language of the first generations; the workspace and its documents moved to English",
     "Several languages at once": "nothing asks for it yet: each catalog is written in one language, and a second one would be a second set of catalogs",
@@ -450,8 +429,6 @@ export const CommandMessages = catalog({
     // The commands of a project (E3, since g116).
     /** A command of the project named like one the engine keeps, which the engine answers first (since g119). */
     commandHiddenByEngine: (name: string) => `The engine keeps the command ${name}: this one would never run. Name it otherwise`,
-    /** A command of the project that a view answers first. */
-    commandHiddenByView: (name: string) => `A view is named ${name}: this command would never run. Name it otherwise`,
     /** Two commands of the project with the same name. */
     commandTwice: (name: string, where: string[]) => `Several commands of the project are named ${name} (${where.join(", ")}): name them otherwise`,
     /** A component of commands assembled for several environments, none named. */
@@ -460,6 +437,20 @@ export const CommandMessages = catalog({
     /** A component of commands not assembled for the environment named with --env (since g119). */
     commandNotAssembledFor: (name: string, component: string, asked: string, environments: string[]) =>
       `${name} runs in ${component}, which is assembled for ${environments.join(", ")}, not for ${asked}`,
+    /** The page's program asked of the engine without a project prepared (since g139). */
+    pageWithoutProject: () => "The page's program is a project's: no project is prepared to assemble it",
+    /** The page's program, which no environment of the project assembles (since g139): what each refused, or which they are. */
+    pageUnassembled: (component: string, environments: readonly string[]) =>
+      `The page's program (${component}) is assembled in none of the project's environments (${environments.join(", ")}): take libs/documents' composition of the page in its environment of a browser (trame init writes it)`,
+    /** trame init, what a project takes (since g139): the module's title, its nodes' descriptions, the decision's reasons. */
+    initTakenTitle: (title: string) => `${title} · What it takes`,
+    initTakenEnvironment: () => "Where the project runs what it takes from the libraries, written by trame init.",
+    initTakenChoiceTitle: (compositions: readonly string[]) => `What the libraries offer, taken: ${compositions.join(", ")}`,
+    initTakenChoice: (environment: string) => `Taken whole in ${environment}, written by trame init.`,
+    initTakenDecision: () => "Taken from the libraries",
+    initTakenDecisionDoc: () => "The commands every project runs and its page, as the libraries compose them, taken whole.",
+    initTakenContext: () => "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+    initTakenConsequences: () => "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.",
     /** A component of commands assembled for no environment. */
     commandWithoutEnvironment: (name: string, component: string) => `${name} runs in ${component}, which names no environment to be assembled for`,
     /** trame help: the commands of the engine, then those of the project, then the views. */
@@ -747,7 +738,7 @@ export const ScenarioMessages = catalog({
     silentBodyRefused: () => "A file body that exports nothing is refused",
     brokenBodyRefused: () => "A text that does not follow the grammar is refused, with its places",
     viewWritten: (view: string) => `trame view ${view} writes the view in plain text`,
-    viewByItsName: (view: string) => `trame ${view} writes the same`,
+    viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
     figureDrawnAsText: (title: string) => `A figure is drawn as text, ${title} in it`,
     viewInJson: () => "Asked in JSON, the view is the intermediate format",
     unknownWordRefused: (word: string) => `"${word}", neither a command nor a view, is refused`,
@@ -819,7 +810,7 @@ export const ScenarioMessages = catalog({
     libraryCommandRun: (name: string) => `trame ${name} runs the library's command the example chose: its component assembled with that command alone, its program run in the engine's process with the rest of the line`,
     helpListsTheLibrary: (name: string) => `trame help lists ${name}, with the library's component that runs it`,
     hiddenCommandRefused: (name: string) => `Were ${name} a command the engine keeps, the project's would never run: an error of the graph`,
-    commandBeforeView: (name: string) => `Were ${name} also the name of a view, the project's command named like the engine's would still be asked first; named like no command of the engine, it would never run`,
+    commandBeforeView: (name: string) => `Were ${name} also the name of a view, the project's command would be asked first: only a command the engine keeps hides it`,
     /** A command of the engine the project replaces (since g119). */
     engineCommandReplaced: (name: string) => `Were ${name} also a command of the engine, the project's would run instead, the engine's not`,
     /** A command of the engine the project has none of (since g119). */
@@ -832,6 +823,11 @@ export const ScenarioMessages = catalog({
     addOnsInOrder: () => "The sample extension point gives what both add-ons give, the second first, as the choice orders them",
     startedAgainWritesNothing: () => "Run again, trame init finds everything it writes and writes nothing",
     repairedGuides: () => "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them",
+    repairedTakesAlready: () => "It takes the libraries' compositions already: init writes nothing of what it takes",
+    apiGivesThePayload: () => "It gives the graph as a page receives it, with its documents, and the dates a page offers it at",
+    apiWatchesTheSources: () => "It watches what the build reads: the sources among them",
+    pageAssembledByTheProject: () => "The example's page: its program assembled from its graph for its environment of a browser, bundled once",
+    startedTakes: () => "It takes the commands every project runs and its page, each in an environment of its own, with the decision that adopts the libraries'",
     repairedTwiceWritesNothing: () => "Run a second time there, it writes nothing",
     languageNamed: (specifier: string) => `The language is named too: ${specifier} leads to the generation the application pins`,
     datesCompiledApart: () => "The dates are compiled in a fresh process of the engine",

@@ -5,8 +5,9 @@
 // project already there, it writes only what lacks (the configuration and its references go together; the first module
 // when the graph has no goal of its own; each guide that is not there), never over a file, and the add-ons the project
 // chooses for it (std's ProjectRepairs) repair the rest; run twice, it writes nothing. A fresh engine then writes the
-// manifest: where the language's names and the libraries' lead. Refused without a title (the configuration gives it in
-// a project) or an owner.
+// manifest: where the language's names and the libraries' lead. What the project takes from the libraries (since g139):
+// the commands every project runs and its page, in its environments, unless it takes them already. Refused without a
+// title (the configuration gives it in a project) or an owner.
 import { ActorField, ActorSort, EdgeName, KindName, KeptCommandPoints, PackageJoins, type ProjectRepair, type ProvidedBy } from "../../../trame/kernel"
 import type { Api as ReferencesApi } from "./references"
 import type { LanguageNames } from "../../conventions"
@@ -25,6 +26,7 @@ import type { Api as PreparationApi } from "./preparation"
 import type { Api as ProjectApi } from "../engine/project"
 import type { Api as AddOnsApi } from "./add-ons"
 import type { Api as ProjectCommandsApi } from "./project-commands"
+import type { Api as TakingApi } from "./taking"
 import type { Counts, ValueTypes } from "#std/algebra"
 
 export interface Deps {
@@ -73,6 +75,8 @@ export interface Deps {
   projectCommands: ProjectCommandsApi
   values: ProvidedBy<typeof ValueTypes>
   counts: ProvidedBy<typeof Counts>
+  /** What a project takes from the libraries, written when it does not take it yet (since g139). */
+  taking: TakingApi
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -129,10 +133,11 @@ const body = (deps: Deps): Handler => async (req) => {
     ], { goal: start.goal, from: specifiers.current + start.module })
     write(join(layout.sources, start.references + extension), references)
   }
-  // The first module: the goal the project serves, for its owner to describe; none when the graph has a goal of its own.
+  // The first module: the goal the project serves, for its owner to describe; none when the graph has a goal of its own,
+  // nor in a project whose graph does not read (since g139: what it says is unknown).
   const first = join(layout.sources, start.module + extension)
   const goals = ctx ? ctx.c.graph.all(KindName.goal).nodes().filter((v) => v.library === undefined) : []
-  if (existsSync(join(o.root, first)) || deps.counts.any(goals)) found.push(first)
+  if (existsSync(join(o.root, first)) || deps.counts.any(goals) || (configured && !ctx)) found.push(first)
   else {
     const module = [
       deps.title(messages.initModuleTitle(title)),
@@ -161,6 +166,8 @@ const body = (deps: Deps): Handler => async (req) => {
   }
   if (existsSync(join(o.root, start.pointer))) found.push(start.pointer)
   else write(start.pointer, start.pointerText + deps.file.endOfLine)
+  // What it takes from the libraries (since g139): the commands every project runs and its page, unless it takes them.
+  wrote.push(...deps.taking.take({ root: o.root, title, owner, ctx, home }, deps.writing))
   // What the project chooses to repair it besides (since g120): each add-on, whatever the others did.
   let repairsFailed = false
   if (ctx) {

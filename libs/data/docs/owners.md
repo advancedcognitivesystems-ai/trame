@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 79 |
+| trame | 0 | 0 | 2 | 86 |
 
 <a id="trame"></a>
 
@@ -97,4 +97,11 @@
 | [SQLite's dialect](sql.md#SqliteSql) | Standard |  |
 | [List](sql.md#SqlList) | Syntax element | **held** |
 | [Update](sql.md#UpdateRows) | Syntax element | **held** |
+| [Browser](taken.md#Browser) | Environment |  |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [documents](taken.md#documentsLibrary) | Package |  |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [Words of the kinds of data](words.md#DataKindWords) | Message catalog |  |

@@ -53,6 +53,7 @@ A version of the library of geometry, for the projects that import it: shipped b
 |---|---|---|
 | [The library of geometry](#TheLibrary) | **unknown** | shipped |
 | [A vector is three numbers](vectors.md#VectorsAsTriples) | **held** | [Its decisions applied](#DecisionsApplied), for [Angle](angles.md#Angle) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 Shipped 18 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-18-5c4c6161.json`.
 

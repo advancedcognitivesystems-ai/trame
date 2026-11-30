@@ -223,6 +223,69 @@ Implementation · `BrowserWindow`
 - Implements: Window of the page
 - Depends on: Media feature
 
+## Documents · Compositions
+
+### The documents' choices, taken whole
+
+Architecture decision · `DocumentsTakenWhole`
+
+- Decided by: trame
+- Context: Every project that writes, answers or shows documents makes the same choices of the library's realizations: written in each, they would be copied, and fall out of step with each release.
+- Consequences: A project takes a composition by a choice of its own, in its environments, and adopts this decision; what a release of the library adds to a composition reaches it with the release.
+- Rejected: The choices written by each project, the same list everywhere, copied, to keep in step with the library by hand
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+- Applied by: In the language decided, Documents in their syntaxes, Answers in every format, The page made on a machine, The page in a browser
+
+### Answers in every format
+
+Technical choice · `AnswersInEveryFormat`
+
+- Decided by: trame
+- Context: --format is an option of every command (std's): a project offers the formats, its default first.
+- Chooses: Documents at a terminal, Documents in Markdown
+- Serves: Documents rendered once, for every project
+
+### In the language decided
+
+Technical choice · `DocumentsInTheirLanguage`
+
+- Decided by: trame
+- Context: The views speak one language, which the library decides: every project writes and shows its documents in it.
+- Chooses: In the language decided
+- Serves: Documents rendered once, for every project
+
+### Documents in their syntaxes
+
+Technical choice · `DocumentsInTheirSyntaxes`
+
+- Decided by: trame
+- Context: A document is read in a file, at a terminal and in a page: one renderer writes it in the syntax of each place, which a project chooses.
+- Rejected: Another syntax for files, Markdown is what a repository shows, and Mermaid what it draws, without a tool of their own
+- Chooses: In the language decided, Markdown writer, Mermaid diagrams, Plain text writer, Figures as text, HTML writer, Figures in SVG
+- Takes: In the language decided
+- Serves: Documents rendered once, for every project
+
+### The page in a browser
+
+Technical choice · `ThePageInABrowser`
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- Consequences: The browser's globals appear only in these implementations.
+- Rejected: A framework for the page, a dependency, and its own way of writing the page, for a page that writes HTML strings and listens to a few events; Libraries for storage and decompression, every browser the page targets has local storage and gzip
+- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, The browser's gzip
+- Takes: In the language decided
+- Serves: A graph shown in a page, for every project
+
+### The page made on a machine
+
+Technical choice · `ThePageOnAMachine`
+
+- Decided by: trame
+- Context: The page's style sheets are files of the library; the graph a page carries is packed as every browser unpacks it.
+- Chooses: Style sheets beside the library, gzip, in base64
+- Serves: A graph shown in a page, for every project
+
 ## Documents · HTML
 
 ### Attribute presence
@@ -500,6 +563,14 @@ Syntax element · `SelfClosingTag` · **held**
 
 ## Documents · Language
 
+### The language the documents are written in
+
+Decision · `DocumentsWrittenIn`
+
+- Decided by: trame
+- Value: { tag: en-GB, punctuation: { parts:  · , items: , , givenBy:  ← , opensAside:  (, closesAside: ), clauses: ; , introduces: : , equals:  = , absent: — } }
+- Rejected: Given by the engine, a value the page would have to carry in the graph it holds, and read at its start; Each project's own, the views speak one language: a project's documents would mix two
+
 ### How a number is written
 
 Decision · `NumberDisplay`
@@ -514,6 +585,17 @@ Decision · `WordsLanguage`
 - Decided by: trame
 - Value: { tag: en-GB }
 - Rejected: std's language of its commands, a choice of std's, which may change for std's reasons
+
+### The documents speak the views' language
+
+Architecture decision · `TheViewsLanguage` · **held**
+
+- Decided by: trame
+- Context: A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.
+- Consequences: The engine's g.lib, the renderers and the page read the same nodes, in every project: the library decides the language once (since 0.6.0), and Trame's own catalogs say the same.
+- Rejected: The library's language, fixed in its code, a decision nobody could amend, outside the graph; Each project's decision of the language, the views' words are written once: a project that decided another would get documents in two languages
+- Serves: Documents rendered once, for every project
+- Applied by: Dates, Lists, Punctuation, Values with their units, In the language decided
 
 ### The language of the documents
 
@@ -530,6 +612,16 @@ Function · `Dates` · **held**
 - Parameters: { language: language.DocumentLanguage }
 - Serves: Documents rendered once, for every project
 - Depends on: The language of the documents
+
+### In the language decided
+
+Function · `InTheDecidedLanguage` · **held**
+
+- Owner: trame
+- Parameters: { language: language.DocumentsWrittenIn }
+- Serves: Documents rendered once, for every project
+- Implements: The language of the documents
+- Depends on: The language the documents are written in
 
 ### Lists
 
@@ -1060,9 +1152,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 138
+- Version: 140
 - How it joins the graph: language
-- Its path: ../../generations/g138
+- Its path: ../../generations/g140
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1460,7 +1552,7 @@ Message catalog · `PageWords`
 
 ### gzip, in base64
 
-Implementation · `GzipInBase64`
+Implementation · `GzipInBase64` · **held**
 
 - Owner: trame
 - Parameters: { packing: page.PackedGraph }
@@ -1585,6 +1677,30 @@ Release · `R0_5_2`
 - Released on: 2026-11-29
 - What changes: The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone
 - Fingerprint: d47ff3ee887516ca
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-11-29
+- What changes: The language the documents are written in decided by the library; compositions offered whole: the language, the syntaxes, the formats of an answer, the page on a machine and in a browser
+- Fingerprint: 9217bf9a3d495434
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.6.1
+
+Release · `R0_6_1`
+
+- Released by: trame
+- Version: 0.6.1
+- Released on: 2026-11-29
+- What changes: The documents' choices, taken whole: the decision named apart from the commands'
+- Fingerprint: ad3d7e0eae9154bb
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
@@ -1844,13 +1960,6 @@ Decision · `PageAsked`
 - Decided by: trame
 - Value: { script: start(), program: trame, project: Small, packed: H4sIAAAA }
 
-### The language of the scenarios
-
-Decision · `ScenarioLanguage`
-
-- Decided by: trame
-- Value: { tag: en-GB, punctuation: { parts:  · , items: , , givenBy:  ← , opensAside:  (, closesAside: ), clauses: ; , introduces: : , equals:  = , absent: — } }
-
 ### The scenarios render as a project does
 
 Architecture decision · `HowTheScenariosRender` · **held**
@@ -1860,27 +1969,7 @@ Architecture decision · `HowTheScenariosRender` · **held**
 - Consequences: A change of the renderers shows in the expected documents, line by line, as a review of the documents of a project would show it.
 - Rejected: A project compiled and its documents rendered, the views would be played again here, and the API gives no documents yet
 - Serves: Documents rendered once, for every project
-- Applied by: Files in Markdown, Figures in Mermaid, The terminal in text, Figures at a terminal, as text, Read by the engine, The formats of the answers, The page in HTML, The page's figures in SVG, Style sheets read beside the library
-
-### The documents speak the engine's language
-
-Architecture decision · `TheEnginesLanguage` · **held**
-
-- Decided by: trame
-- Context: A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.
-- Consequences: The engine's g.lib, the renderers and the page read the same nodes; another language is another realization, with its catalogs.
-- Rejected: The library's own language, fixed, a project whose engine spoke another would get documents in two languages
-- Serves: Documents rendered once, for every project
-- Applied by: Dates, Lists, Punctuation, Values with their units, The scenarios' language
-
-### Written in the language of the scenarios
-
-Function · `WrittenForTheScenarios` · **held**
-
-- Owner: trame
-- Parameters: { language: scenarios.ScenarioLanguage }
-- Implements: The language of the documents
-- Depends on: The language of the scenarios
+- Applied by: The scenarios' language, Files in Markdown, Figures in Mermaid, The terminal in text, Figures at a terminal, as text, Read by the engine, The formats of the answers, The page in HTML, The page's figures in SVG, Style sheets read beside the library
 
 ### What the scenarios check
 
@@ -1924,8 +2013,8 @@ Technical choice · `FormatsOfTheAnswers` · **held**
 Technical choice · `InTheScenariosLanguage` · **held**
 
 - Decided by: trame
-- Context: A project writes its documents in the language its engine speaks: the library's scenarios decide one of their own, the one Trame speaks.
-- Chooses: Written in the language of the scenarios
+- Context: The documents speak the views' language, which the library decides: its scenarios write in it as every project does.
+- Chooses: In the language decided
 - In: Test
 - Serves: Documents rendered once, for every project
 
@@ -2030,10 +2119,10 @@ Scenario · `DocumentsRendered` · **held**
 Scenario · `LanguageWritten` · **held**
 
 - Owner: trame
-- Parameters: { dates: language.Dates, lists: language.Lists, punctuation: language.Punctuation, units: language.Units, language: scenarios.ScenarioLanguage, expected: scenarios.Expected, checks: scenarios.ScenarioWords }
-- Verifies: Dates, Lists, Punctuation, Values with their units, Written in the language of the scenarios
+- Parameters: { dates: language.Dates, lists: language.Lists, punctuation: language.Punctuation, units: language.Units, language: language.DocumentsWrittenIn, expected: scenarios.Expected, checks: scenarios.ScenarioWords }
+- Verifies: Dates, Lists, Punctuation, Values with their units, In the language decided
 - In: Test
-- Depends on: Dates, Lists, Punctuation, Values with their units, The language of the scenarios, What the scenarios read and expect, What the scenarios check
+- Depends on: Dates, Lists, Punctuation, Values with their units, The language the documents are written in, What the scenarios read and expect, What the scenarios check
 
 ### The explorer of a large graph
 
@@ -2135,6 +2224,60 @@ Policy · `VersionMode`
 
 - Owner: trame
 - Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
+
+## Documents · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **held**
+
+- Decided by: trame
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Documents rendered once, for every project
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### commands
+
+Package · `commandsLibrary`
+
+- Owner: trame
+- Name: commands
+- Version: 0.6.1
+- How it joins the graph: library
+- Its path: ../commands/releases/0.6.1
+- Serves: Documents rendered once, for every project
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Chooses: In the language decided, Markdown writer, Mermaid diagrams, Plain text writer, Figures as text, HTML writer, Figures in SVG, Documents at a terminal, Documents in Markdown, Style sheets beside the library, gzip, in base64
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, The browser's gzip
+- Takes: The page in a browser
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: trame
+
+### Local
+
+Environment · `Local`
+
+- Owner: trame
 
 ## Documents · Terminal text
 

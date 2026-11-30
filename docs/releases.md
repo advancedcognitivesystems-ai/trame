@@ -926,6 +926,28 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 137](#G137)
+- Assembled: [Generation 139](#G139)
+
+<a id="G139"></a>
+
+### Generation 139
+
+`G139` · `src/releases.ts:2064`
+
+Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 138](#G138).
+
+- Version: `g139`
+- Released on: 29 November 2026
+- Fingerprint: `65a071ec122ba4b6`
+- Language: the repository's, shared
+- Language archived: `74f7f96426e79144`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 138](#G138)
+- Assembled: [Generation 140](#G140)
 
 <a id="G14"></a>
 
@@ -947,6 +969,26 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 13](#G13)
 - Assembled: [Generation 15](#G15)
+
+<a id="G140"></a>
+
+### Generation 140
+
+`G140` · `src/releases.ts:2079`
+
+The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 139](#G139).
+
+- Version: `g140`
+- Released on: 29 November 2026
+- Fingerprint: `9fc8f53a75fb7780`
+- Language: the repository's, shared
+- Language archived: `74f7f96426e79144`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 139](#G139)
 
 <a id="G15"></a>
 

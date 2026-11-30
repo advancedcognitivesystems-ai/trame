@@ -10,7 +10,7 @@
 
 ### Settings of the documents
 
-`LanguageSettings` · `src/documents.ts:66`
+`LanguageSettings` · `src/documents.ts:56`
 
 How far the timeline reaches before the first date it shows and after the last one, in days; how many examples, most frequent values and repeated values the catalogue of literals shows, and the categories it leaves out of the repeated values (a separator repeats by nature); how many days before it expires an assumption warns, and before its end an amendment warns its owner, so they prolong it or let it end knowingly; the percentiles a service level objective may hold (below the median, an objective would say that most measures may miss it). The kinds and the views receive them from the engine.
 
@@ -31,13 +31,13 @@ How far the timeline reaches before the first date it shows and after the last o
 
 ### The punctuation is the language's
 
-`PunctuationOfTheLanguage` · `src/documents.ts:45` · status: **held**
+`PunctuationOfTheLanguage` · `src/documents.ts:34` · status: **held**
 
 The marks between the parts of a line are written in the decided language, with its tag; the renderers, the page, the kinds and the views receive those of the language decided.
 
 Context: The marks were a decision of their own, the same whatever the language, and the kinds and the views wrote their own (a comma between items, a middle dot between parts, a dash for nothing, a semicolon between clauses): another language could not change them.
 
-Consequences: The Language decision holds the marks of the language with its tag; Punctuation gives those of the language decided to the renderers, the page and, through the engine, to the kinds and the views. Another language is another value of Language, with its catalogs. A sentence keeps its own punctuation: it is in a catalog, written in its language.
+Consequences: libs/documents' decision of the language the documents are written in holds the marks with its tag (since documents 0.6.0, decided 29 November); Punctuation gives them to the renderers, the page and, through the engine, to the kinds and the views. Trame's Language, the language of its catalogs, says the same tag. A sentence keeps its own punctuation: it is in a catalog, written in its language.
 
 | Rejected | Why |
 |---|---|
@@ -46,31 +46,16 @@ Consequences: The Language decision holds the marks of the language with its tag
 
 - Decided by: trame
 - Serves: [A single source of truth](product.md#SingleSource)
-- Applied by: [The documents in Trame's language](#OurDocumentLanguage), [Documents written in Trame's language](#DocumentsInOurLanguage), [Language](messages.md#Language)
+- Applied by: [Documents written in the library's language](#DocumentsInOurLanguage), [Language](messages.md#Language)
+- Adopts: [The documents speak the views' language](../libs/documents/releases/0.6.1/docs/language.md#TheViewsLanguage), [The documents' choices, taken whole](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsTakenWhole)
 
-## Functions
-
-<a id="OurDocumentLanguage"></a>
-
-### The documents in Trame's language
-
-`OurDocumentLanguage` · `src/documents.ts:21` · status: **held**
-
-The language the documents are written in (libs/documents' port, since g129): Trame's, with its tag and its marks, which the views speak; the dates, the lists, the punctuation and the units of the library write in it.
-
-- Owner: trame
-- Parameters: `language` ← [Language](messages.md#Language)
-- Body: inline, in the declaration
-- Implements: [The language of the documents](../libs/documents/releases/0.5.2/docs/language.md#DocumentLanguage)
-- Chosen by: [Documents written in Trame's language](#DocumentsInOurLanguage)
-- Applies: [The punctuation is the language's](#PunctuationOfTheLanguage)
-- Verified by: [The documents write in the decided language](scenarios.md#DocumentWords)
+## Function
 
 <a id="VisibleText"></a>
 
 ### Visible text
 
-`VisibleText` · `src/documents.ts:88` · status: **held**
+`VisibleText` · `src/documents.ts:78` · status: **held**
 
 A text shown so that every character can be seen: in quotes as JSON writes it, the characters JSON leaves as they are written as escapes; or as it is, when nothing in it hides.
 
@@ -85,23 +70,25 @@ A text shown so that every character can be seen: in quotes as JSON writes it, t
 
 <a id="DocumentsInOurLanguage"></a>
 
-### Documents written in Trame's language
+### Documents written in the library's language
 
-`DocumentsInOurLanguage` · `src/documents.ts:31` · status: **held**
+`DocumentsInOurLanguage` · `src/documents.ts:21` · status: **held**
 
-Wherever the engine, its commands and its page run, the documents are written in Trame's language.
+Wherever the engine, its commands and its page run, the documents are written in the language libs/documents decides (since documents 0.6.0), the one the views speak; Trame's Language, the language of its catalogs, says the same tag.
 
 In [Browser](architecture.md#Browser), [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session), [Test](architecture.md#Test):
 
+Takes [In the language decided](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsInTheirLanguage), and what it chooses:
+
 | Port | Answered by | Which is |
 |---|---|---|
-| [The language of the documents](../libs/documents/releases/0.5.2/docs/language.md#DocumentLanguage) | [The documents in Trame's language](#OurDocumentLanguage) | a function |
+| [The language of the documents](../libs/documents/releases/0.6.1/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | a function |
 
-Context: The views speak the engine's language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks.
+Context: The views speak one language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks in the language libs/documents decides.
 
 - Decided by: trame
-- Chooses: [The documents in Trame's language](#OurDocumentLanguage)
+- Chooses: [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage)
+- Takes: [In the language decided](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsInTheirLanguage)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session), [Test](architecture.md#Test), [Browser](architecture.md#Browser)
-- Follows: [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A single source of truth](product.md#SingleSource)
 - Applies: [The punctuation is the language's](#PunctuationOfTheLanguage)

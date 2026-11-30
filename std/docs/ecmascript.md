@@ -24,7 +24,7 @@ Source: ECMA-262, ECMAScript 2024: § 23.1 Array (indices, indexOf), § 13.9.3 u
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Sequences](algebra.md#Sequences), [Seeded draws](algorithms.md#SeededDraws)
+- Used by: [Sequences](algebra.md#Sequences), [Seeded draws](algorithms.md#SeededDraws), [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression)
 - Defines the language: [TypeScript](languages.md#TypeScript)
 
 <a id="EcmaScriptTypes"></a>

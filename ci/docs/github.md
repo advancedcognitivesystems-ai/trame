@@ -78,7 +78,7 @@ Once the checks a repository requires hold, a pull request is merged as the proj
 
 - Owner: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace)
-- Used by: [A workflow of GitHub Actions](#GitHubWorkflow)
+- Used by: [A workflow of GitHub Actions](#GitHubWorkflow), [Open a pull request](../.trame/std/docs/commands.md#OpenPullRequest)
 
 ## Syntax element
 
@@ -133,8 +133,8 @@ Section: Workflow syntax: on, permissions, jobs.<job_id>.runs-on, jobs.<job_id>.
 - Parameters: `standard` ← [GitHub Actions](#GitHubActions) · `yaml` ← [A YAML document](yaml.md#YamlDocument) · `npm` ← [npm](npm.md#Npm) · `actions` ← [The actions a workflow uses](#PinnedActions) · `ways` ← [How a pull request is merged](#MergeWays)
 - Body: inline, in the declaration
 - Defined by: [GitHub Actions](#GitHubActions)
+- Produces: [The pull requests' workflow](../.trame/commands/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/documents/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/std/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/team/docs/sdlc.md#PullRequestWorkflow)
 - Required by: [The next version](sdlc.md#NextVersion)
-- Produces: [The pull requests' workflow](sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/team/docs/sdlc.md#PullRequestWorkflow)
 
 ## Decision
 

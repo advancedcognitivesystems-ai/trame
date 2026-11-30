@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **8 architecture decisions, 4 held by the nodes that apply them**
+> **9 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -14,6 +14,7 @@
 | [The app is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [The app in memory](scenarios.md#InMemory) |
 | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | **held** | [Kept in the preferences of the device](settings.md#KeptOnTheDevice) |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | **unknown** | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct), [Code serves the product](sdlc.md#CodeServesTheProduct), [The content, reviewed](sdlc.md#ContentReviewed), [On a phone](sdlc.md#OnAPhone), [On the machine](sdlc.md#OnTheMachine), [Open the page](sdlc.md#OpenThePage), [The page opens](sdlc.md#PageOpens), [Place the page](sdlc.md#PlaceThePage), [A preview](sdlc.md#Preview), [The preview's script](sdlc.md#PreviewScript), [The preview's workflow](sdlc.md#PreviewWorkflow), [A public version](sdlc.md#PublicVersion), [The files that run it elsewhere](sdlc.md#RunnersWritten), [The SDLC in memory](sdlc.md#SdlcInMemory) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Poselia · Principles
 
@@ -165,7 +166,7 @@ Consequences: A version that changes what is kept migrates it as the entity says
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:516` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:517` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -181,3 +182,22 @@ Consequences: trame ship refuses a version while a check, a review or a scenario
 - Decided by: ghalaax
 - Serves: [Content checked by people who practise](product.md#CheckedContent), [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Applied by: [A preview](sdlc.md#Preview), [A public version](sdlc.md#PublicVersion), [The page opens](sdlc.md#PageOpens), [On a phone](sdlc.md#OnAPhone), [The content, reviewed](sdlc.md#ContentReviewed), [Open the page](sdlc.md#OpenThePage), [Place the page](sdlc.md#PlaceThePage), [Code serves the product](sdlc.md#CodeServesTheProduct), [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct), [The preview's workflow](sdlc.md#PreviewWorkflow), [The preview's script](sdlc.md#PreviewScript), [The files that run it elsewhere](sdlc.md#RunnersWritten), [On the machine](sdlc.md#OnTheMachine), [The SDLC in memory](sdlc.md#SdlcInMemory)
+
+## Poselia · What it takes
+
+<a id="TakenFromTheLibraries"></a>
+
+### Taken from the libraries
+
+`TakenFromTheLibraries` · `src/taken.ts:40` · status: **unknown** · published
+
+The commands every project runs and its page, as the libraries compose them, taken whole.
+
+Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+
+Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+
+- Decided by: ghalaax
+- Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)

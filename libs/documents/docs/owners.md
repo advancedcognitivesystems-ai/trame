@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 219 |
+| trame | 0 | 0 | 2 | 233 |
 
 <a id="trame"></a>
 
@@ -47,6 +47,12 @@
 | [Window of the page](browser.md#PageWindow) | Port |  |
 | [Show the graph](browser.md#ShowGraph) | Entry point | **unknown** |
 | [The page is assembled](browser.md#ThePageIsAssembled) | Architecture decision | **held** |
+| [Answers in every format](compositions.md#AnswersInEveryFormat) | Technical choice |  |
+| [In the language decided](compositions.md#DocumentsInTheirLanguage) | Technical choice |  |
+| [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes) | Technical choice |  |
+| [The documents' choices, taken whole](compositions.md#DocumentsTakenWhole) | Architecture decision |  |
+| [The page in a browser](compositions.md#ThePageInABrowser) | Technical choice |  |
+| [The page made on a machine](compositions.md#ThePageOnAMachine) | Technical choice |  |
 | [Attribute presence](html.md#AttributePresence) | Syntax element | **held** |
 | [Attribute selector](html.md#AttributeSelector) | Syntax element | **held** |
 | [Class selector](html.md#ClassSelector) | Syntax element | **held** |
@@ -72,9 +78,12 @@
 | [Self-closing tag](html.md#SelfClosingTag) | Syntax element | **held** |
 | [Dates](language.md#Dates) | Function | **held** |
 | [The language of the documents](language.md#DocumentLanguage) | Port |  |
+| [The language the documents are written in](language.md#DocumentsWrittenIn) | Decision |  |
+| [In the language decided](language.md#InTheDecidedLanguage) | Function | **held** |
 | [Lists](language.md#Lists) | Function | **held** |
 | [How a number is written](language.md#NumberDisplay) | Decision |  |
 | [Punctuation](language.md#Punctuation) | Function | **held** |
+| [The documents speak the views' language](language.md#TheViewsLanguage) | Architecture decision | **held** |
 | [Values with their units](language.md#Units) | Function | **held** |
 | [The language of the library's words](language.md#WordsLanguage) | Decision |  |
 | [Anchor](markdown.md#Anchor) | Syntax element | **held** |
@@ -130,7 +139,7 @@
 | [Arrowheads of the figures](page.md#FigureMarkers) | Syntax element | **held** |
 | [Fonts](page.md#FontLinks) | Syntax element | **held** |
 | [Packing the graph](page.md#GraphPacking) | Port |  |
-| [gzip, in base64](page.md#GzipInBase64) | Implementation |  |
+| [gzip, in base64](page.md#GzipInBase64) | Implementation | **held** |
 | [Logo](page.md#Logo) | Syntax element | **held** |
 | [Files for tools in the page](page.md#MachineHighlighting) | Decision |  |
 | [Main area](page.md#MainArea) | Syntax element | **held** |
@@ -166,6 +175,8 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
+| [Version 0.6.0](releases.md#R0_6_0) | Release |  |
+| [Version 0.6.1](releases.md#R0_6_1) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |
@@ -208,16 +219,13 @@
 | [A page asked for](scenarios.md#PageAsked) | Decision |  |
 | [The page's figures in SVG](scenarios.md#PageFiguresDrawn) | Technical choice | **held** |
 | [The page in HTML](scenarios.md#PageInHtml) | Technical choice | **held** |
-| [The language of the scenarios](scenarios.md#ScenarioLanguage) | Decision |  |
 | [What the scenarios check](scenarios.md#ScenarioWords) | Message catalog |  |
 | [Style sheets read beside the library](scenarios.md#SheetsRead) | Technical choice | **held** |
 | [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText) | Technical choice | **held** |
 | [The terminal in text](scenarios.md#TerminalInText) | Technical choice | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
-| [The documents speak the engine's language](scenarios.md#TheEnginesLanguage) | Architecture decision | **held** |
 | [The explorer of a large graph](scenarios.md#TheExplorerDraws) | Scenario | **held** |
 | [A page made](scenarios.md#ThePageIsMade) | Scenario | **held** |
-| [Written in the language of the scenarios](scenarios.md#WrittenForTheScenarios) | Function | **held** |
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
@@ -228,6 +236,12 @@
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The renderers of documents](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
+| [Browser](taken.md#Browser) | Environment |  |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [Box drawing](text.md#BoxDrawing) | Standard |  |
 | [Code lines](text.md#CodeLines) | Syntax element | **held** |
 | [Columns](text.md#Columns) | Syntax element | **held** |

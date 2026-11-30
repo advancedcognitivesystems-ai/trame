@@ -34,6 +34,15 @@ flowchart TB
     n18["The questions of the machine<br/><small>Artefact</small>"]:::unknown
     n19["How a version is made<br/><small>Policy</small>"]:::neutral
   end
+  subgraph taken["Machine · What it takes"]
+    n20["Browser<br/><small>Environment</small>"]:::neutral
+    n21["commands<br/><small>Package</small>"]:::neutral
+    n22["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n23["documents<br/><small>Package</small>"]:::neutral
+    n24["Local<br/><small>Environment</small>"]:::neutral
+    n25["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n26["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  end
   n0 -->|Depends on| n2
   n2 -->|Written in| n1
   n3 -->|Serves| n11
@@ -53,6 +62,13 @@ flowchart TB
   n16 -->|Its writer's settings| n15
   n17 -->|Ships| n16
   n19 -->|Its obligations| n14
+  n21 -->|Serves| n11
+  n22 -->|In| n24
+  n23 -->|Serves| n11
+  n25 -->|In| n20
+  n26 -->|Serves| n11
+  n26 -->|Applied by| n22
+  n26 -->|Applied by| n25
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

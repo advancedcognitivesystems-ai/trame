@@ -104,8 +104,17 @@ flowchart TB
     n76["List<br/><small>Syntax element</small>"]:::held
     n77["Update<br/><small>Syntax element</small>"]:::held
   end
+  subgraph taken["Data · What it takes"]
+    n78["Browser<br/><small>Environment</small>"]:::neutral
+    n79["commands<br/><small>Package</small>"]:::neutral
+    n80["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n81["documents<br/><small>Package</small>"]:::neutral
+    n82["Local<br/><small>Environment</small>"]:::neutral
+    n83["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n84["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  end
   subgraph words["Data · Words"]
-    n78["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
+    n85["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
   end
   n0 -->|Serves| n14
   n3 -->|Serves| n14
@@ -293,6 +302,13 @@ flowchart TB
   n77 -->|Defined by| n72
   n77 -->|Depends on| n72
   n77 -->|Depends on| n76
+  n79 -->|Serves| n14
+  n80 -->|In| n82
+  n81 -->|Serves| n14
+  n83 -->|In| n78
+  n84 -->|Serves| n14
+  n84 -->|Applied by| n80
+  n84 -->|Applied by| n83
   n57 -.->|Depends on| n58
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a

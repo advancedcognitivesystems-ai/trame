@@ -4416,10 +4416,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "138",
+        "version": "140",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g138"
+        "at": "../../generations/g140"
       },
       "diagnostics": []
     },
@@ -5594,7 +5594,7 @@
       "id": "sdlc.AdrsServeTheProduct",
       "kind": "rule",
       "title": "Each decision of architecture serves the product",
-      "source": "src/sdlc.ts:504",
+      "source": "src/sdlc.ts:505",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5615,7 +5615,7 @@
       "id": "sdlc.AfterThePreview",
       "kind": "obligation",
       "title": "After the preview",
-      "source": "src/sdlc.ts:334",
+      "source": "src/sdlc.ts:335",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5631,7 +5631,7 @@
       "id": "sdlc.AllChecks",
       "kind": "obligation",
       "title": "The page is checked, by hand too",
-      "source": "src/sdlc.ts:287",
+      "source": "src/sdlc.ts:288",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5644,7 +5644,7 @@
       "id": "sdlc.CodeServesTheProduct",
       "kind": "rule",
       "title": "Code serves the product",
-      "source": "src/sdlc.ts:490",
+      "source": "src/sdlc.ts:491",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5676,7 +5676,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "The code shown is verified",
-      "source": "src/sdlc.ts:255",
+      "source": "src/sdlc.ts:256",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5693,7 +5693,7 @@
       "id": "sdlc.CodeVerifiedSaid",
       "kind": "obligation",
       "title": "The code shown is verified, a gap said",
-      "source": "src/sdlc.ts:246",
+      "source": "src/sdlc.ts:247",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5710,7 +5710,7 @@
       "id": "sdlc.ContentReviewed",
       "kind": "review",
       "title": "The content, reviewed",
-      "source": "src/sdlc.ts:239",
+      "source": "src/sdlc.ts:240",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
@@ -5726,7 +5726,7 @@
       "id": "sdlc.ContentSeen",
       "kind": "obligation",
       "title": "The content is reviewed by a teacher",
-      "source": "src/sdlc.ts:275",
+      "source": "src/sdlc.ts:276",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -5737,7 +5737,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "The decisions hold",
-      "source": "src/sdlc.ts:269",
+      "source": "src/sdlc.ts:270",
       "fields": {
         "owner": "ghalaax"
       },
@@ -5747,7 +5747,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "source": "src/sdlc.ts:438",
+      "source": "src/sdlc.ts:439",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -5983,7 +5983,12 @@
           "stage.StageLight",
           "stage.StageViews",
           "stage.ThreePackage",
-          "stage.ThreeTypes"
+          "stage.ThreeTypes",
+          "taken.commandsLibrary",
+          "taken.CommandsTaken",
+          "taken.documentsLibrary",
+          "taken.PageTaken",
+          "taken.TakenFromTheLibraries"
         ]
       },
       "diagnostics": [
@@ -5994,7 +5999,7 @@
       "id": "sdlc.KeptMigrates",
       "kind": "obligation",
       "title": "What the device keeps, migrated",
-      "source": "src/sdlc.ts:306",
+      "source": "src/sdlc.ts:307",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -6015,7 +6020,7 @@
       "id": "sdlc.MergeMode",
       "kind": "policy",
       "title": "How a change merges",
-      "source": "src/sdlc.ts:432",
+      "source": "src/sdlc.ts:433",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6025,7 +6030,7 @@
       "id": "sdlc.OnAPhone",
       "kind": "check",
       "title": "On a phone",
-      "source": "src/sdlc.ts:222",
+      "source": "src/sdlc.ts:223",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6044,7 +6049,7 @@
       "id": "sdlc.OnTheMachine",
       "kind": "binding",
       "title": "On the machine",
-      "source": "src/sdlc.ts:87",
+      "source": "src/sdlc.ts:88",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6056,7 +6061,7 @@
       "id": "sdlc.OpeningThePage",
       "kind": "scenario",
       "title": "The page is opened as a person would",
-      "source": "src/sdlc.ts:561",
+      "source": "src/sdlc.ts:562",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6095,7 +6100,7 @@
       "id": "sdlc.OpenThePage",
       "kind": "entry",
       "title": "Open the page",
-      "source": "src/sdlc.ts:176",
+      "source": "src/sdlc.ts:177",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6125,7 +6130,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "The packages are safe",
-      "source": "src/sdlc.ts:299",
+      "source": "src/sdlc.ts:300",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6135,7 +6140,7 @@
       "id": "sdlc.PageFile",
       "kind": "artifact",
       "title": "Poselia's page",
-      "source": "src/sdlc.ts:111",
+      "source": "src/sdlc.ts:112",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6153,7 +6158,7 @@
       "id": "sdlc.PageOpening",
       "kind": "decision",
       "title": "How the page is opened",
-      "source": "src/sdlc.ts:128",
+      "source": "src/sdlc.ts:129",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6167,13 +6172,13 @@
       "id": "sdlc.PageOpens",
       "kind": "check",
       "title": "The page opens",
-      "source": "src/sdlc.ts:211",
+      "source": "src/sdlc.ts:212",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
       },
       "result": {
-        "code": "ac319147"
+        "code": "68a93d83"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -6183,7 +6188,7 @@
       "id": "sdlc.PageSelectors",
       "kind": "function",
       "title": "What the page is asked",
-      "source": "src/sdlc.ts:135",
+      "source": "src/sdlc.ts:136",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6215,7 +6220,7 @@
       "id": "sdlc.PlaceThePage",
       "kind": "entry",
       "title": "Place the page",
-      "source": "src/sdlc.ts:193",
+      "source": "src/sdlc.ts:194",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6238,7 +6243,7 @@
       "id": "sdlc.PlacingThePage",
       "kind": "scenario",
       "title": "The page is placed where it is served",
-      "source": "src/sdlc.ts:591",
+      "source": "src/sdlc.ts:592",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6284,7 +6289,7 @@
       "id": "sdlc.Preview",
       "kind": "shipment",
       "title": "A preview",
-      "source": "src/sdlc.ts:320",
+      "source": "src/sdlc.ts:321",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6482,7 +6487,7 @@
       "id": "sdlc.PreviewMode",
       "kind": "policy",
       "title": "The way of a preview",
-      "source": "src/sdlc.ts:313",
+      "source": "src/sdlc.ts:314",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6492,7 +6497,7 @@
       "id": "sdlc.PreviewOnGitHub",
       "kind": "decision",
       "title": "When the preview runs on GitHub, and what it keeps there",
-      "source": "src/sdlc.ts:375",
+      "source": "src/sdlc.ts:376",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6524,7 +6529,7 @@
       "id": "sdlc.PreviewScript",
       "kind": "artifact",
       "title": "The preview's script",
-      "source": "src/sdlc.ts:407",
+      "source": "src/sdlc.ts:408",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6541,7 +6546,7 @@
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
-      "source": "src/sdlc.ts:392",
+      "source": "src/sdlc.ts:393",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6558,7 +6563,7 @@
       "id": "sdlc.ProductServed",
       "kind": "obligation",
       "title": "The product holds",
-      "source": "src/sdlc.ts:263",
+      "source": "src/sdlc.ts:264",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6568,7 +6573,7 @@
       "id": "sdlc.ProgramChecks",
       "kind": "obligation",
       "title": "The page is checked by programs",
-      "source": "src/sdlc.ts:281",
+      "source": "src/sdlc.ts:282",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6581,7 +6586,7 @@
       "id": "sdlc.PublicMode",
       "kind": "policy",
       "title": "The way of a public version",
-      "source": "src/sdlc.ts:348",
+      "source": "src/sdlc.ts:349",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6591,7 +6596,7 @@
       "id": "sdlc.PublicVersion",
       "kind": "shipment",
       "title": "A public version",
-      "source": "src/sdlc.ts:359",
+      "source": "src/sdlc.ts:360",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6995,7 +7000,7 @@
       "id": "sdlc.PublishedBeforeMerging",
       "kind": "obligation",
       "title": "What people decided, published",
-      "source": "src/sdlc.ts:426",
+      "source": "src/sdlc.ts:427",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -7006,7 +7011,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:446",
+      "source": "src/sdlc.ts:447",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7037,7 +7042,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:464",
+      "source": "src/sdlc.ts:465",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7054,7 +7059,7 @@
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "The rules of the app hold",
-      "source": "src/sdlc.ts:293",
+      "source": "src/sdlc.ts:294",
       "fields": {
         "owner": "ghalaax"
       },
@@ -7064,7 +7069,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:479",
+      "source": "src/sdlc.ts:480",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7086,7 +7091,7 @@
       "id": "sdlc.SdlcChecks",
       "kind": "catalog",
       "title": "What the scenarios of the SDLC check",
-      "source": "src/sdlc.ts:543",
+      "source": "src/sdlc.ts:544",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -7097,7 +7102,7 @@
       "id": "sdlc.SdlcInMemory",
       "kind": "binding",
       "title": "The SDLC in memory",
-      "source": "src/sdlc.ts:99",
+      "source": "src/sdlc.ts:100",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7109,7 +7114,7 @@
       "id": "sdlc.SdlcInTheGraph",
       "kind": "adr",
       "title": "The SDLC is in the graph",
-      "source": "src/sdlc.ts:516",
+      "source": "src/sdlc.ts:517",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7126,7 +7131,7 @@
       "id": "sdlc.SdlcScenarioData",
       "kind": "decision",
       "title": "What the scenarios of the SDLC write",
-      "source": "src/sdlc.ts:535",
+      "source": "src/sdlc.ts:536",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7140,7 +7145,7 @@
       "id": "sdlc.SdlcWords",
       "kind": "catalog",
       "title": "What the programs of the SDLC say",
-      "source": "src/sdlc.ts:155",
+      "source": "src/sdlc.ts:156",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -7151,7 +7156,7 @@
       "id": "sdlc.ServedPage",
       "kind": "decision",
       "title": "Where the page is served",
-      "source": "src/sdlc.ts:117",
+      "source": "src/sdlc.ts:118",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7181,7 +7186,7 @@
       "id": "sdlc.ThePoseliaApp",
       "kind": "artifact",
       "title": "Poselia",
-      "source": "src/sdlc.ts:419",
+      "source": "src/sdlc.ts:420",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7190,7 +7195,7 @@
       },
       "result": {
         "path": "src",
-        "code": "49a0408f"
+        "code": "adc0cd21"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -7941,6 +7946,71 @@
         "packageName": "@types/three",
         "version": "0.186.0",
         "url": "https://www.npmjs.com/package/@types/three"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "source": "src/taken.ts:16",
+      "fields": {
+        "owner": "ghalaax",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../../libs/commands/releases/0.6.1"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "source": "src/taken.ts:28",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "source": "src/taken.ts:22",
+      "fields": {
+        "owner": "ghalaax",
+        "packageName": "documents",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../../libs/documents/releases/0.6.1"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "source": "src/taken.ts:34",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "source": "src/taken.ts:40",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
       "diagnostics": []
     }
@@ -10633,7 +10703,7 @@
     },
     {
       "from": "sdlc.OnTheMachine",
-      "to": "std/tooling.NodeProgramCommands",
+      "to": "std/tooling.CommandsInTheEngine",
       "kind": "chooses"
     },
     {
@@ -10858,7 +10928,7 @@
     },
     {
       "from": "sdlc.PageOpens",
-      "to": "std/tooling.NodeProgramCommands",
+      "to": "std/tooling.CommandsInTheEngine",
       "kind": "verifies"
     },
     {
@@ -11595,6 +11665,231 @@
       "from": "stage.BrowserStage",
       "to": "std/html.Html",
       "kind": "deps"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.MarkdownSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.MermaidDiagrams",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.PlainTextSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.TextFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.HtmlSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.SvgFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.AnswersAtATerminal",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/rendering.AnswersInMarkdown",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.AnswersInJson",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/page.SheetsBesideTheLibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "documents/page.GzipInBase64",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Plan",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Build",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Snapshot",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.View",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Payload",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Export",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.CommandsInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/engine.ProjectInTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/tooling.MachineFiles",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.MachineClock",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.MachineTimers",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.NodeHttpServing",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/running.StandardOutput",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "std/engine.ReadByTheEngine",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/compositions.CommandsOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "sdlc.Machine",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.documentsLibrary",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "std/platform.BrowserLoading",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserWindow",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserFeed",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserDecompression",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/compositions.ThePageInABrowser",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "architecture.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "commands/compositions.CommandsTakenWhole",
+      "kind": "adopts"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "documents/compositions.DocumentsTakenWhole",
+      "kind": "adopts"
     },
     {
       "from": "body.BodyAtCriteria",

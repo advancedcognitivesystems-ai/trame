@@ -60,6 +60,42 @@ export const ProjectStart = decision<{
 })
 
 /**
+ * What a project takes
+ * The compositions every project takes from the libraries (since g139), which trame init writes in a module of its own
+ * when the project does not take them: in the environment where its commands run, the commands every project runs
+ * (libs/commands'); in its environment of a browser, its page (libs/documents'); with the decisions of the libraries it
+ * adopts. The environment is the project's own where it realizes the port named (its commands' exposure, a page's
+ * loading), or the one of that name, or a new one so named. The libraries what it takes is written with, which a project
+ * that lacks one gets as the language's home uses it. The module's name, the names of the nodes it declares, the kinds
+ * they are, each library's node by its reference in the graph that imports it.
+ */
+export const WhatAProjectTakes = decision<{
+  module: string
+  libraries: readonly string[]
+  places: readonly { environment: string; realizes: string; choice: string; takes: readonly string[] }[]
+  decision: string
+  adopts: readonly string[]
+  kinds: { binding: string; adr: string; environment: string }
+}>({
+  owner: "trame",
+  value: {
+    module: "taken",
+    libraries: ["std", "documents", "commands"],
+    places: [
+      { environment: "Local", realizes: "std/tooling.ProgramCommands", choice: "CommandsTaken", takes: ["commands/compositions.CommandsOnAMachine"] },
+      { environment: "Browser", realizes: "std/platform.PageLoading", choice: "PageTaken", takes: ["documents/compositions.ThePageInABrowser"] },
+    ],
+    decision: "TakenFromTheLibraries",
+    adopts: ["commands/compositions.CommandsTakenWhole", "documents/compositions.DocumentsTakenWhole"],
+    kinds: { binding: "kinds/binding", adr: "kinds/adr", environment: "kinds/environment" },
+  },
+  rejected: {
+    "The choices written by init in full": "the libraries' compositions say them once: a project takes them",
+    "The project's environments chosen by hand": "where its commands and its page run, the graph already says: the environment that realizes their exposure",
+  },
+})
+
+/**
  * The language's names
  * How a project names the language it is written in, as a package (since g87): the prelude's public API and the kinds,
  * each module by a name its import map leads to the generation it pins (#trame/kernel, #trame/kinds/decision). Only the

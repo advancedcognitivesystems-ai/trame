@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 12 of 13 obligations hold.**
+> **The next version does not ship yet: 13 of 14 obligations hold.**
 
 For the target version.
 
@@ -26,8 +26,9 @@ flowchart TB
   n9["A view answers its document<br/><small>Scenario</small>"]:::held
   n10["A command is played on a real graph<br/><small>Architecture decision</small>"]:::held
   n11["A command writes documents as a project does<br/><small>Architecture decision</small>"]:::held
-  n12["The next version<br/><small>Shipment</small>"]:::unknown
-  n12 -->|Ships| n0
+  n12["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  n13["The next version<br/><small>Shipment</small>"]:::unknown
+  n13 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -39,9 +40,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The commands of every project](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 28 November 2026 by claude  |
+| 1 | produce | [The commands of every project](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 29 November 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The commands of every project](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 28 November 2026 by claude  |
+| 3 | prove | [The commands of every project](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 29 November 2026 by claude  |
 | 4 | prove | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | — | [Its code verified](sdlc.md#CodeVerified) via [Build](commands.md#Build) | **held** |  |
 | 5 | prove | [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild) | — | [Its code verified](sdlc.md#CodeVerified) via [Two builds compared](commands.md#BuildComparison) | **held** |  |
 | 6 | prove | [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges) | — | [Its code verified](sdlc.md#CodeVerified) via [Two builds compared](commands.md#BuildComparison) | **held** |  |
@@ -53,7 +54,8 @@ flowchart TB
 | 12 | prove | [A view answers its document](scenarios.md#ViewAnswersItsDocument) | — | [Its code verified](sdlc.md#CodeVerified) via [View](commands.md#View) | **held** |  |
 | 13 | prove | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | **held** |  |
 | 14 | prove | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) | **held** |  |
-| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 28 November 2026 by claude `evidence/shipments/NextVersion-2026-11-28-ae235c12.json` |
+| 15 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** |  |
+| 16 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 29 November 2026 by claude `evidence/shipments/NextVersion-2026-11-29-bf61e6e8.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -86,6 +88,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/commands-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 29 November 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 November 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 November 2026 by claude `evidence/shipments/RunnersWritten-2026-11-29-76169ebe.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 November 2026 by claude `evidence/shipments/RunnersWritten-2026-11-29-355ff652.json` |
 
 `trame ship RunnersWritten --by <name>`

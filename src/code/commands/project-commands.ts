@@ -61,10 +61,12 @@ const body = (deps: Deps) => {
         return deps.counts.any(environments) ? [{ name, entry, component, environments }] : []
       })
     })
-    // A library's commands, each with the environments of the project's choices that take it.
-    const choices = g.all(KindName.binding).nodes().filter((b) => b.library === undefined && b.active)
+    // A library's commands, each with the environments of the project's choices that take it; in the library that
+    // offers them, its own, which a choice of its own takes too (since g139). A composition offered holds nowhere.
+    const offered = (entry: View) => g.from(entry).out(EdgeName.partOf).nodes().every((p) => !g.from(p).out(EdgeName.environments).exists())
+    const choices = g.all(KindName.binding).nodes().filter((b) => b.library === undefined && b.active && g.from(b).out(EdgeName.environments).exists())
     const taken = choices.flatMap((b) => g.from(b).out(BindingEdge.chooses).nodes()
-      .filter((e) => e.kind === KindName.entry && e.library !== undefined)
+      .filter((e) => e.kind === KindName.entry && (e.library !== undefined || offered(e)))
       .map((entry) => ({ entry, environments: g.from(b).out(EdgeName.environments).nodes() })))
     const library = [...new Set(taken.map((t) => t.entry.ref))].flatMap((ref) => {
       const ofIt = taken.filter((t) => t.entry.ref === ref)
@@ -84,23 +86,19 @@ const body = (deps: Deps) => {
   }
 
   /**
-   * Each command of the project that never runs: a command the engine keeps or a view answers its name first, or
-   * another command of the project has it. One named like another command of the engine replaces it (since g119), and
-   * is asked before the views (since g134).
+   * Each command of the project that never runs: a command the engine keeps answers its name first, or another command
+   * of the project has it. One named like another command of the engine replaces it (since g119); one named like a view
+   * is asked before it (since g139: a view is asked by trame view).
    */
-  function hidden(c: Compiled, kept: readonly string[], views: readonly string[], engine: readonly string[]): Diag[] {
+  function hidden(c: Compiled, kept: readonly string[]): Diag[] {
     const commands = of(c)
     return commands.flatMap(({ name, entry }): Diag[] => {
       const same = commands.filter((x) => x.name === name)
-      // Named like a command of the engine it does not keep, it is asked first, before any view (since g134: trame
-      // snapshot, a command of the engine and the name of a view, is libs/commands' where a project chose it).
       const what = kept.includes(name)
         ? messages.commandHiddenByEngine(name)
-        : views.includes(name) && !engine.includes(name)
-          ? messages.commandHiddenByView(name)
-          : same.length > deps.counts.one
-            ? messages.commandTwice(name, same.map((x) => x.entry.ref))
-            : undefined
+        : same.length > deps.counts.one
+          ? messages.commandTwice(name, same.map((x) => x.entry.ref))
+          : undefined
       return what === undefined ? [] : [{ severity: Severity.error, code: HoleCode.commandHidden, origin: Origin.graph, node: entry.node, what, owner: entry.owner }]
     })
   }

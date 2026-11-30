@@ -29,6 +29,7 @@ Source: ISO 8601-1:2019, calendar dates in the extended format (§ 5.2.2), in th
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures)
 
 <a id="LanguageTags"></a>
 

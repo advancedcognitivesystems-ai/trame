@@ -10,7 +10,7 @@
 
 ### What the scenarios read and expect
 
-`Expected` · `src/scenarios.ts:72`
+`Expected` · `src/scenarios.ts:49`
 
 A day and how it is written, long and short; three items and how a conjunction joins them; numbers and how they are written, alone and in a quantity's units (a minute, sixty seconds).
 
@@ -38,7 +38,7 @@ A day and how it is written, long and short; three items and how a conjunction j
 
 ### What the scenarios expect
 
-`ExpectedDocuments` · `src/scenarios.ts:216`
+`ExpectedDocuments` · `src/scenarios.ts:178`
 
 Each sample document as it reads written as a file, and printed at a terminal.
 
@@ -54,7 +54,7 @@ Each sample document as it reads written as a file, and printed at a terminal.
 
 ### What the page expects
 
-`ExpectedPage` · `src/scenarios.ts:462`
+`ExpectedPage` · `src/scenarios.ts:424`
 
 Each sample document as the page shows it, written in HTML.
 
@@ -70,7 +70,7 @@ Each sample document as the page shows it, written in HTML.
 
 ### A page asked for
 
-`PageAsked` · `src/scenarios.ts:489`
+`PageAsked` · `src/scenarios.ts:451`
 
 What a command gives Page to make a page: a program, bundled; the name of the program that writes it; the project it shows; the graph, packed.
 
@@ -84,29 +84,13 @@ What a command gives Page to make a page: a program, bundled; the name of the pr
 - Decided by: trame
 - Used by: [A page made](#ThePageIsMade)
 
-<a id="ScenarioLanguage"></a>
-
-### The language of the scenarios
-
-`ScenarioLanguage` · `src/scenarios.ts:36`
-
-British English, with the marks Trame writes its documents with.
-
-| Case | Value |
-|---|---|
-| tag | en-GB |
-| punctuation | { parts:  · , items: , , givenBy:  ← , opensAside:  (, closesAside: ), clauses: ; , introduces: : , equals:  = , absent: — } |
-
-- Decided by: trame
-- Used by: [The language of the documents, written](#LanguageWritten), [Written in the language of the scenarios](#WrittenForTheScenarios)
-
-## Architecture decisions
+## Architecture decision
 
 <a id="HowTheScenariosRender"></a>
 
 ### The scenarios render as a project does
 
-`HowTheScenariosRender` · `src/scenarios.ts:541` · status: **held**
+`HowTheScenariosRender` · `src/scenarios.ts:503` · status: **held**
 
 The renderers are pure: they receive documents in the intermediate format, the contract of the views, and give text. The scenarios render documents written in it, with each syntax and each kind of figures the library offers, chosen as a project chooses them; what its syntax elements write in HTML is read back by the engine that builds the library.
 
@@ -120,45 +104,8 @@ Consequences: A change of the renderers shows in the expected documents, line by
 
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Applied by: [Files in Markdown](#FilesInMarkdown), [Figures in Mermaid](#FiguresInMermaid), [The terminal in text](#TerminalInText), [Figures at a terminal, as text](#TerminalFiguresAsText), [Read by the engine](#LanguagesRead), [The formats of the answers](#FormatsOfTheAnswers), [The page in HTML](#PageInHtml), [The page's figures in SVG](#PageFiguresDrawn), [Style sheets read beside the library](#SheetsRead)
+- Applied by: [The scenarios' language](#InTheScenariosLanguage), [Files in Markdown](#FilesInMarkdown), [Figures in Mermaid](#FiguresInMermaid), [The terminal in text](#TerminalInText), [Figures at a terminal, as text](#TerminalFiguresAsText), [Read by the engine](#LanguagesRead), [The formats of the answers](#FormatsOfTheAnswers), [The page in HTML](#PageInHtml), [The page's figures in SVG](#PageFiguresDrawn), [Style sheets read beside the library](#SheetsRead)
 - Adopts: [The engine is a provider](../.trame/std/docs/engine.md#EngineAsAProvider)
-
-<a id="TheEnginesLanguage"></a>
-
-### The documents speak the engine's language
-
-`TheEnginesLanguage` · `src/scenarios.ts:136` · status: **held**
-
-The views speak the language of the engine that compiles a graph: what renders their documents writes its dates, its lists, its marks and its numbers, through a port each project realizes with its decision of the language (Trame with its own), and the library's scenarios with one decided for them.
-
-Context: A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.
-
-Consequences: The engine's g.lib, the renderers and the page read the same nodes; another language is another realization, with its catalogs.
-
-| Rejected | Why |
-|---|---|
-| The library's own language, fixed | a project whose engine spoke another would get documents in two languages |
-
-- Decided by: trame
-- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Applied by: [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units), [The scenarios' language](#InTheScenariosLanguage)
-
-## Function
-
-<a id="WrittenForTheScenarios"></a>
-
-### Written in the language of the scenarios
-
-`WrittenForTheScenarios` · `src/scenarios.ts:48` · status: **held**
-
-The language of the documents, in the library's scenarios: the one decided for them.
-
-- Owner: trame
-- Parameters: `language` ← [The language of the scenarios](#ScenarioLanguage)
-- Body: inline, in the declaration
-- Implements: [The language of the documents](language.md#DocumentLanguage)
-- Chosen by: [The scenarios' language](#InTheScenariosLanguage)
-- Verified by: [The language of the documents, written](#LanguageWritten)
 
 ## Message catalog
 
@@ -166,7 +113,7 @@ The language of the documents, in the library's scenarios: the one decided for t
 
 ### What the scenarios check
 
-`ScenarioWords` · `src/scenarios.ts:90`
+`ScenarioWords` · `src/scenarios.ts:67`
 
 <details><summary>The messages, in code</summary>
 
@@ -200,7 +147,7 @@ The language of the documents, in the library's scenarios: the one decided for t
 
 ### Figures in Mermaid
 
-`FiguresInMermaid` · `src/scenarios.ts:164` · status: **held**
+`FiguresInMermaid` · `src/scenarios.ts:126` · status: **held**
 
 In the library's scenarios, the figures of the files are Mermaid diagrams.
 
@@ -223,7 +170,7 @@ Context: The scenarios play the figures of files the library offers.
 
 ### Files in Markdown
 
-`FilesInMarkdown` · `src/scenarios.ts:151` · status: **held**
+`FilesInMarkdown` · `src/scenarios.ts:113` · status: **held**
 
 In the library's scenarios, the documents written as files are in Markdown, as a project chooses them.
 
@@ -246,7 +193,7 @@ Context: The scenarios play the syntax of files the library offers.
 
 ### The formats of the answers
 
-`FormatsOfTheAnswers` · `src/scenarios.ts:388` · status: **held**
+`FormatsOfTheAnswers` · `src/scenarios.ts:350` · status: **held**
 
 In the library's scenarios, the documents a command answers are printed as text first, written in Markdown on demand.
 
@@ -270,30 +217,30 @@ Context: The scenarios play the formats of std's answers the library offers, in 
 
 ### The scenarios' language
 
-`InTheScenariosLanguage` · `src/scenarios.ts:58` · status: **held**
+`InTheScenariosLanguage` · `src/scenarios.ts:35` · status: **held**
 
-In the library's scenarios, the documents are written in the language decided for them.
+In the library's scenarios, the documents are written in the language the library decided, as in every project.
 
 In [Test](#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [The language of the documents](language.md#DocumentLanguage) | [Written in the language of the scenarios](#WrittenForTheScenarios) | a function |
+| [The language of the documents](language.md#DocumentLanguage) | [In the language decided](language.md#InTheDecidedLanguage) | a function |
 
-Context: A project writes its documents in the language its engine speaks: the library's scenarios decide one of their own, the one Trame speaks.
+Context: The documents speak the views' language, which the library decides: its scenarios write in it as every project does.
 
 - Decided by: trame
-- Chooses: [Written in the language of the scenarios](#WrittenForTheScenarios)
+- Chooses: [In the language decided](language.md#InTheDecidedLanguage)
 - In: [Test](#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Applies: [The documents speak the engine's language](#TheEnginesLanguage)
+- Applies: [The scenarios render as a project does](#HowTheScenariosRender)
 
 <a id="LanguagesRead"></a>
 
 ### Read by the engine
 
-`LanguagesRead` · `src/scenarios.ts:203` · status: **held**
+`LanguagesRead` · `src/scenarios.ts:165` · status: **held**
 
 Where the library's build evaluates, the HTML its syntax elements write is read back by the engine that builds it.
 
@@ -316,7 +263,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The page's figures in SVG
 
-`PageFiguresDrawn` · `src/scenarios.ts:436` · status: **held**
+`PageFiguresDrawn` · `src/scenarios.ts:398` · status: **held**
 
 In the library's scenarios, a figure in the page is drawn in SVG.
 
@@ -339,7 +286,7 @@ Context: The scenarios play the figures of the page the library offers.
 
 ### The page in HTML
 
-`PageInHtml` · `src/scenarios.ts:423` · status: **held**
+`PageInHtml` · `src/scenarios.ts:385` · status: **held**
 
 In the library's scenarios, a document in the page is written in HTML, as a project chooses it.
 
@@ -362,7 +309,7 @@ Context: The scenarios play the syntax of the page the library offers.
 
 ### Style sheets read beside the library
 
-`SheetsRead` · `src/scenarios.ts:449` · status: **held**
+`SheetsRead` · `src/scenarios.ts:411` · status: **held**
 
 In the library's scenarios, the page's style sheets are read where the library's sources keep them.
 
@@ -385,7 +332,7 @@ Context: The style sheets are files of the library, which its versions carry.
 
 ### Figures at a terminal, as text
 
-`TerminalFiguresAsText` · `src/scenarios.ts:190` · status: **held**
+`TerminalFiguresAsText` · `src/scenarios.ts:152` · status: **held**
 
 In the library's scenarios, a figure printed at a terminal is drawn in lines of text.
 
@@ -408,7 +355,7 @@ Context: The scenarios play the figures of the terminal the library offers.
 
 ### The terminal in text
 
-`TerminalInText` · `src/scenarios.ts:177` · status: **held**
+`TerminalInText` · `src/scenarios.ts:139` · status: **held**
 
 In the library's scenarios, what a terminal prints is plain text.
 
@@ -433,7 +380,7 @@ Context: The scenarios play the syntax of the terminal the library offers.
 
 ### Test
 
-`Test` · `src/scenarios.ts:30`
+`Test` · `src/scenarios.ts:29`
 
 Where the library's scenarios run: the documents written in British English.
 
@@ -448,7 +395,7 @@ Where the library's scenarios run: the documents written in British English.
 
 ### Answers written in their formats
 
-`AnswersWritten` · `src/scenarios.ts:402` · status: **held**
+`AnswersWritten` · `src/scenarios.ts:364` · status: **held**
 
 The sample documents answered by a command: printed at a terminal, then written in Markdown with where each card is, each as the renderer of its syntax gives it.
 
@@ -461,7 +408,7 @@ The sample documents answered by a command: printed at a terminal, then written 
 
 <details><summary>The code it runs: 15 nodes</summary>
 
-[Written in the language of the scenarios](#WrittenForTheScenarios), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [The renderer](rendering.md#Rendering), [Punctuation](language.md#Punctuation), [Figures as text](rendering.md#TextFigures), [Plain text writer](rendering.md#PlainTextSyntax), [Rendering in the terminal](rendering.md#TerminalRendering), [Documents at a terminal](rendering.md#AnswersAtATerminal), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Markdown writer](rendering.md#MarkdownSyntax), [Rendering of the files](rendering.md#FileRendering), [Documents in Markdown](rendering.md#AnswersInMarkdown)
+[In the language decided](language.md#InTheDecidedLanguage), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [The renderer](rendering.md#Rendering), [Punctuation](language.md#Punctuation), [Figures as text](rendering.md#TextFigures), [Plain text writer](rendering.md#PlainTextSyntax), [Rendering in the terminal](rendering.md#TerminalRendering), [Documents at a terminal](rendering.md#AnswersAtATerminal), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Markdown writer](rendering.md#MarkdownSyntax), [Rendering of the files](rendering.md#FileRendering), [Documents in Markdown](rendering.md#AnswersInMarkdown)
 
 </details>
 
@@ -476,7 +423,7 @@ The sample documents answered by a command: printed at a terminal, then written 
 
 ### The documents in the page
 
-`DocumentsInThePage` · `src/scenarios.ts:474` · status: **held**
+`DocumentsInThePage` · `src/scenarios.ts:436` · status: **held**
 
 The sample documents written for the page, their figures drawn in SVG: each one as expected.
 
@@ -489,7 +436,7 @@ The sample documents written for the page, their figures drawn in SVG: each one 
 
 <details><summary>The code it runs: 10 nodes</summary>
 
-[Written in the language of the scenarios](#WrittenForTheScenarios), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [The renderer](rendering.md#Rendering), [Punctuation](language.md#Punctuation), [Figures in SVG](rendering.md#SvgFigures), [HTML writer](rendering.md#HtmlSyntax), [Rendering in the page](rendering.md#PageRendering)
+[In the language decided](language.md#InTheDecidedLanguage), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [The renderer](rendering.md#Rendering), [Punctuation](language.md#Punctuation), [Figures in SVG](rendering.md#SvgFigures), [HTML writer](rendering.md#HtmlSyntax), [Rendering in the page](rendering.md#PageRendering)
 
 </details>
 
@@ -503,7 +450,7 @@ The sample documents written for the page, their figures drawn in SVG: each one 
 
 ### The documents, rendered
 
-`DocumentsRendered` · `src/scenarios.ts:370` · status: **held**
+`DocumentsRendered` · `src/scenarios.ts:332` · status: **held**
 
 The sample documents written as files, with references from one to the other and to a file of the project, and printed at a terminal: each one as expected, line by line.
 
@@ -518,7 +465,7 @@ The sample documents written as files, with references from one to the other and
 
 <details><summary>The code it runs: 13 nodes</summary>
 
-[Written in the language of the scenarios](#WrittenForTheScenarios), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [The renderer](rendering.md#Rendering), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Punctuation](language.md#Punctuation), [Markdown writer](rendering.md#MarkdownSyntax), [Rendering of the files](rendering.md#FileRendering), [Figures as text](rendering.md#TextFigures), [Plain text writer](rendering.md#PlainTextSyntax), [Rendering in the terminal](rendering.md#TerminalRendering)
+[In the language decided](language.md#InTheDecidedLanguage), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [The renderer](rendering.md#Rendering), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Punctuation](language.md#Punctuation), [Markdown writer](rendering.md#MarkdownSyntax), [Rendering of the files](rendering.md#FileRendering), [Figures as text](rendering.md#TextFigures), [Plain text writer](rendering.md#PlainTextSyntax), [Rendering in the terminal](rendering.md#TerminalRendering)
 
 </details>
 
@@ -532,7 +479,7 @@ The sample documents written as files, with references from one to the other and
 
 ### The language of the documents, written
 
-`LanguageWritten` · `src/scenarios.ts:115` · status: **held**
+`LanguageWritten` · `src/scenarios.ts:92` · status: **held**
 
 Dates as people read them, lists joined, the marks of the language and numbers in their units: what the renderers write in every place a document is read.
 
@@ -547,21 +494,21 @@ Dates as people read them, lists joined, the marks of the language and numbers i
 
 <details><summary>The code it runs: 5 nodes</summary>
 
-[Written in the language of the scenarios](#WrittenForTheScenarios), [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units)
+[In the language decided](language.md#InTheDecidedLanguage), [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units)
 
 </details>
 
 - Owner: trame
-- Parameters: `dates` ← [Dates](language.md#Dates) · `lists` ← [Lists](language.md#Lists) · `punctuation` ← [Punctuation](language.md#Punctuation) · `units` ← [Values with their units](language.md#Units) · `language` ← [The language of the scenarios](#ScenarioLanguage) · `expected` ← [What the scenarios read and expect](#Expected) · `checks` ← [What the scenarios check](#ScenarioWords)
+- Parameters: `dates` ← [Dates](language.md#Dates) · `lists` ← [Lists](language.md#Lists) · `punctuation` ← [Punctuation](language.md#Punctuation) · `units` ← [Values with their units](language.md#Units) · `language` ← [The language the documents are written in](language.md#DocumentsWrittenIn) · `expected` ← [What the scenarios read and expect](#Expected) · `checks` ← [What the scenarios check](#ScenarioWords)
 - Body: inline, in the declaration
-- Verifies: [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units), [Written in the language of the scenarios](#WrittenForTheScenarios)
+- Verifies: [Dates](language.md#Dates), [Lists](language.md#Lists), [Punctuation](language.md#Punctuation), [Values with their units](language.md#Units), [In the language decided](language.md#InTheDecidedLanguage)
 - In: [Test](#Test)
 
 <a id="TheExplorerDraws"></a>
 
 ### The explorer of a large graph
 
-`TheExplorerDraws` · `src/scenarios.ts:517` · status: **held**
+`TheExplorerDraws` · `src/scenarios.ts:479` · status: **held**
 
 The sample graph explored: the map of its layers, then its first node in focus with its neighbours.
 
@@ -574,7 +521,7 @@ The sample graph explored: the map of its layers, then its first node in focus w
 
 <details><summary>The code it runs: 7 nodes</summary>
 
-[Written in the language of the scenarios](#WrittenForTheScenarios), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [Punctuation](language.md#Punctuation), [Explorer of a graph](browser.md#ExplorerFigures)
+[In the language decided](language.md#InTheDecidedLanguage), [Dates](language.md#Dates), [Lists](language.md#Lists), [Values with their units](language.md#Units), [Common rendering](rendering.md#Common), [Punctuation](language.md#Punctuation), [Explorer of a graph](browser.md#ExplorerFigures)
 
 </details>
 
@@ -588,7 +535,7 @@ The sample graph explored: the map of its layers, then its first node in focus w
 
 ### A page made
 
-`ThePageIsMade` · `src/scenarios.ts:499` · status: **held**
+`ThePageIsMade` · `src/scenarios.ts:461` · status: **held**
 
 The page a command asks for, standalone then hosted: its DOCTYPE first, or none; its title naming the project; its program and the graph in its scripts; its style and its markup read back by the engine, each in its language.
 
@@ -601,7 +548,7 @@ The page a command asks for, standalone then hosted: its DOCTYPE first, or none;
 
 <details><summary>The code it runs: 4 nodes</summary>
 
-[Style sheets beside the library](page.md#SheetsBesideTheLibrary), [Written in the language of the scenarios](#WrittenForTheScenarios), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](page.md#Page)
+[Style sheets beside the library](page.md#SheetsBesideTheLibrary), [In the language decided](language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](page.md#Page)
 
 </details>
 

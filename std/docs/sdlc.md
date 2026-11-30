@@ -164,17 +164,27 @@ A version of the standard library, for the projects that import it: shipped by t
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [Its decisions applied](#DecisionsApplied), for [GitHub's command line](repository.md#GitHubCliRepository) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A clock stopped](running.md#ClockStopped) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Its decisions applied](#DecisionsApplied), for [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A browser kept in memory](tooling.md#BrowserInMemory) |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | **held** | [Its functions verified](#FunctionsVerified), for [Seeded draws](algorithms.md#SeededDraws) |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | **held** | [Its functions verified](#FunctionsVerified), for [Merge a pull request](commands.md#MergePullRequest) |
 | [A pull request opened](scenarios.md#PullRequestOpened) | **held** | [Its functions verified](#FunctionsVerified), for [Open a pull request](commands.md#OpenPullRequest) |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | **held** | [Its functions verified](#FunctionsVerified), for [Propagate](commands.md#Propagate) |
 | [Commands are made for each effect](scenarios.md#CommandsMade) | **held** | [Its functions verified](#FunctionsVerified), for [Commands](effects.md#Commands) |
+| [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument) | **held** | [Its functions verified](#FunctionsVerified), for [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) |
+| [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | **held** | [Its functions verified](#FunctionsVerified), for [As the language says](judgment.md#AsTheLanguageSays) |
 | [Judged strictly](scenarios.md#JudgedStrictly) | **held** | [Its functions verified](#FunctionsVerified), for [Every warning an error](judgment.md#EveryWarning) |
 | [The device, in memory](scenarios.md#DeviceInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [The screen kept awake, in memory](platform.md#AwakeInMemory) |
 | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | **held** | [Its functions verified](#FunctionsVerified), for [A repository compared with its settings](repository.md#RepositoryCompared) |
+| [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
 | [Running, in memory](scenarios.md#RunningInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | **held** | [Its functions verified](#FunctionsVerified), for [Documents in JSON](tooling.md#AnswersInJson) |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A browser kept in memory](tooling.md#BrowserInMemory) |
@@ -216,7 +226,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-45105d52.json`.
+Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-22e3e559.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

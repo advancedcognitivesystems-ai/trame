@@ -759,6 +759,72 @@
       }
     },
     {
+      "id": "compositions.AnswersInEveryFormat",
+      "kind": "binding",
+      "title": "Answers in every format",
+      "fields": {
+        "owner": "trame",
+        "context": "--format is an option of every command (std's): a project offers the formats, its default first."
+      }
+    },
+    {
+      "id": "compositions.DocumentsInTheirLanguage",
+      "kind": "binding",
+      "title": "In the language decided",
+      "fields": {
+        "owner": "trame",
+        "context": "The views speak one language, which the library decides: every project writes and shows its documents in it."
+      }
+    },
+    {
+      "id": "compositions.DocumentsInTheirSyntaxes",
+      "kind": "binding",
+      "title": "Documents in their syntaxes",
+      "fields": {
+        "owner": "trame",
+        "context": "A document is read in a file, at a terminal and in a page: one renderer writes it in the syntax of each place, which a project chooses.",
+        "rejected": {
+          "Another syntax for files": "Markdown is what a repository shows, and Mermaid what it draws, without a tool of their own"
+        }
+      }
+    },
+    {
+      "id": "compositions.DocumentsTakenWhole",
+      "kind": "adr",
+      "title": "The documents' choices, taken whole",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project that writes, answers or shows documents makes the same choices of the library's realizations: written in each, they would be copied, and fall out of step with each release.",
+        "consequences": "A project takes a composition by a choice of its own, in its environments, and adopts this decision; what a release of the library adds to a composition reaches it with the release.",
+        "rejected": {
+          "The choices written by each project": "the same list everywhere, copied, to keep in step with the library by hand"
+        }
+      }
+    },
+    {
+      "id": "compositions.ThePageInABrowser",
+      "kind": "binding",
+      "title": "The page in a browser",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.",
+        "consequences": "The browser's globals appear only in these implementations.",
+        "rejected": {
+          "A framework for the page": "a dependency, and its own way of writing the page, for a page that writes HTML strings and listens to a few events",
+          "Libraries for storage and decompression": "every browser the page targets has local storage and gzip"
+        }
+      }
+    },
+    {
+      "id": "compositions.ThePageOnAMachine",
+      "kind": "binding",
+      "title": "The page made on a machine",
+      "fields": {
+        "owner": "trame",
+        "context": "The page's style sheets are files of the library; the graph a page carries is packed as every browser unpacks it."
+      }
+    },
+    {
       "id": "html.AttributePresence",
       "kind": "syntax",
       "title": "Attribute presence",
@@ -1656,6 +1722,45 @@
       }
     },
     {
+      "id": "language.DocumentsWrittenIn",
+      "kind": "decision",
+      "title": "The language the documents are written in",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "tag": "en-GB",
+          "punctuation": {
+            "parts": " · ",
+            "items": ", ",
+            "givenBy": " ← ",
+            "opensAside": " (",
+            "closesAside": ")",
+            "clauses": "; ",
+            "introduces": ": ",
+            "equals": " = ",
+            "absent": "—"
+          }
+        },
+        "rejected": {
+          "Given by the engine": "a value the page would have to carry in the graph it holds, and read at its start",
+          "Each project's own": "the views speak one language: a project's documents would mix two"
+        }
+      }
+    },
+    {
+      "id": "language.InTheDecidedLanguage",
+      "kind": "function",
+      "title": "In the language decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "language": "language.DocumentsWrittenIn"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "language.Lists",
       "kind": "function",
       "title": "Lists",
@@ -1691,6 +1796,21 @@
           "language": "language.DocumentLanguage"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "language.TheViewsLanguage",
+      "kind": "adr",
+      "title": "The documents speak the views' language",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.",
+        "consequences": "The engine's g.lib, the renderers and the page read the same nodes, in every project: the library decides the language once (since 0.6.0), and Trame's own catalogs say the same.",
+        "rejected": {
+          "The library's language, fixed in its code": "a decision nobody could amend, outside the graph",
+          "Each project's decision of the language": "the views' words are written once: a project that decided another would get documents in two languages"
+        }
       }
     },
     {
@@ -3372,9 +3492,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "138",
+        "version": "140",
         "joins": "language",
-        "at": "../../generations/g138"
+        "at": "../../generations/g140"
       }
     },
     {
@@ -3770,6 +3890,7 @@
       "id": "page.GzipInBase64",
       "kind": "implementation",
       "title": "gzip, in base64",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4813,6 +4934,32 @@
         "date": "2026-11-29",
         "what": "The page's scripts in std's TypeScript (std 0.34.0): the global they assign written by its property access and assignment, the JSON they carry read back as an expression; GlobalAssignment is gone",
         "fingerprint": "d47ff3ee887516ca",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-11-29",
+        "what": "The language the documents are written in decided by the library; compositions offered whole: the language, the syntaxes, the formats of an answer, the page on a machine and in a browser",
+        "fingerprint": "9217bf9a3d495434",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_1",
+      "kind": "release",
+      "title": "Version 0.6.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.1",
+        "date": "2026-11-29",
+        "what": "The documents' choices, taken whole: the decision named apart from the commands'",
+        "fingerprint": "ad3d7e0eae9154bb",
         "language": "shared"
       }
     },
@@ -5995,7 +6142,7 @@
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "A project writes its documents in the language its engine speaks: the library's scenarios decide one of their own, the one Trame speaks."
+        "context": "The documents speak the views' language, which the library decides: its scenarios write in it as every project does."
       }
     },
     {
@@ -6020,7 +6167,7 @@
           "lists": "language.Lists",
           "punctuation": "language.Punctuation",
           "units": "language.Units",
-          "language": "scenarios.ScenarioLanguage",
+          "language": "language.DocumentsWrittenIn",
           "expected": "scenarios.Expected",
           "checks": "scenarios.ScenarioWords"
         },
@@ -6059,28 +6206,6 @@
       "fields": {
         "owner": "trame",
         "context": "The scenarios play the syntax of the page the library offers."
-      }
-    },
-    {
-      "id": "scenarios.ScenarioLanguage",
-      "kind": "decision",
-      "title": "The language of the scenarios",
-      "fields": {
-        "owner": "trame",
-        "value": {
-          "tag": "en-GB",
-          "punctuation": {
-            "parts": " · ",
-            "items": ", ",
-            "givenBy": " ← ",
-            "opensAside": " (",
-            "closesAside": ")",
-            "clauses": "; ",
-            "introduces": ": ",
-            "equals": " = ",
-            "absent": "—"
-          }
-        }
       }
     },
     {
@@ -6132,20 +6257,6 @@
       }
     },
     {
-      "id": "scenarios.TheEnginesLanguage",
-      "kind": "adr",
-      "title": "The documents speak the engine's language",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.",
-        "consequences": "The engine's g.lib, the renderers and the page read the same nodes; another language is another realization, with its catalogs.",
-        "rejected": {
-          "The library's own language, fixed": "a project whose engine spoke another would get documents in two languages"
-        }
-      }
-    },
-    {
       "id": "scenarios.TheExplorerDraws",
       "kind": "scenario",
       "title": "The explorer of a large graph",
@@ -6176,19 +6287,6 @@
           "doctype": "html.Doctype",
           "words": "page.PageWords",
           "checks": "scenarios.ScenarioWords"
-        },
-        "body": "(function)"
-      }
-    },
-    {
-      "id": "scenarios.WrittenForTheScenarios",
-      "kind": "function",
-      "title": "Written in the language of the scenarios",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "language": "scenarios.ScenarioLanguage"
         },
         "body": "(function)"
       }
@@ -6308,6 +6406,65 @@
       "title": "How a version is made",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../commands/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       }
     },
     {
@@ -6945,6 +7102,166 @@
       "kind": "appliedBy"
     },
     {
+      "from": "compositions.AnswersInEveryFormat",
+      "to": "rendering.AnswersAtATerminal",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.AnswersInEveryFormat",
+      "to": "rendering.AnswersInMarkdown",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.AnswersInEveryFormat",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.DocumentsInTheirLanguage",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirLanguage",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "rendering.MarkdownSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "rendering.MermaidDiagrams",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "rendering.PlainTextSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "rendering.TextFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "rendering.HtmlSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "rendering.SvgFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "compositions.DocumentsInTheirLanguage",
+      "kind": "takes"
+    },
+    {
+      "from": "compositions.DocumentsInTheirSyntaxes",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "compositions.DocumentsInTheirLanguage",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "compositions.DocumentsInTheirSyntaxes",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "compositions.AnswersInEveryFormat",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "compositions.ThePageOnAMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "compositions.DocumentsTakenWhole",
+      "to": "compositions.ThePageInABrowser",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserWindow",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserFeed",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserDecompression",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "compositions.DocumentsInTheirLanguage",
+      "kind": "takes"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "compositions.ThePageOnAMachine",
+      "to": "page.SheetsBesideTheLibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageOnAMachine",
+      "to": "page.GzipInBase64",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageOnAMachine",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
       "from": "html.CustomProperty",
       "to": "html.CssDeclaration",
       "kind": "deps"
@@ -7000,6 +7317,21 @@
       "kind": "deps"
     },
     {
+      "from": "language.InTheDecidedLanguage",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "language.InTheDecidedLanguage",
+      "to": "language.DocumentLanguage",
+      "kind": "implements"
+    },
+    {
+      "from": "language.InTheDecidedLanguage",
+      "to": "language.DocumentsWrittenIn",
+      "kind": "deps"
+    },
+    {
       "from": "language.Lists",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -7018,6 +7350,36 @@
       "from": "language.Punctuation",
       "to": "language.DocumentLanguage",
       "kind": "deps"
+    },
+    {
+      "from": "language.TheViewsLanguage",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "language.TheViewsLanguage",
+      "to": "language.Dates",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "language.TheViewsLanguage",
+      "to": "language.Lists",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "language.TheViewsLanguage",
+      "to": "language.Punctuation",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "language.TheViewsLanguage",
+      "to": "language.Units",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "language.TheViewsLanguage",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "appliedBy"
     },
     {
       "from": "language.Units",
@@ -8265,6 +8627,26 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_6_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
       "from": "rendering.AnswersAtATerminal",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -9096,6 +9478,11 @@
     },
     {
       "from": "scenarios.HowTheScenariosRender",
+      "to": "scenarios.InTheScenariosLanguage",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRender",
       "to": "scenarios.FilesInMarkdown",
       "kind": "appliedBy"
     },
@@ -9141,7 +9528,7 @@
     },
     {
       "from": "scenarios.InTheScenariosLanguage",
-      "to": "scenarios.WrittenForTheScenarios",
+      "to": "language.InTheDecidedLanguage",
       "kind": "chooses"
     },
     {
@@ -9186,7 +9573,7 @@
     },
     {
       "from": "scenarios.LanguageWritten",
-      "to": "scenarios.WrittenForTheScenarios",
+      "to": "language.InTheDecidedLanguage",
       "kind": "verifies"
     },
     {
@@ -9216,7 +9603,7 @@
     },
     {
       "from": "scenarios.LanguageWritten",
-      "to": "scenarios.ScenarioLanguage",
+      "to": "language.DocumentsWrittenIn",
       "kind": "deps"
     },
     {
@@ -9310,36 +9697,6 @@
       "kind": "serves"
     },
     {
-      "from": "scenarios.TheEnginesLanguage",
-      "to": "product.RenderedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "scenarios.TheEnginesLanguage",
-      "to": "language.Dates",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.TheEnginesLanguage",
-      "to": "language.Lists",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.TheEnginesLanguage",
-      "to": "language.Punctuation",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.TheEnginesLanguage",
-      "to": "language.Units",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.TheEnginesLanguage",
-      "to": "scenarios.InTheScenariosLanguage",
-      "kind": "appliedBy"
-    },
-    {
       "from": "scenarios.TheExplorerDraws",
       "to": "browser.ExplorerFigures",
       "kind": "verifies"
@@ -9420,16 +9777,6 @@
       "kind": "deps"
     },
     {
-      "from": "scenarios.WrittenForTheScenarios",
-      "to": "language.DocumentLanguage",
-      "kind": "implements"
-    },
-    {
-      "from": "scenarios.WrittenForTheScenarios",
-      "to": "scenarios.ScenarioLanguage",
-      "kind": "deps"
-    },
-    {
       "from": "sdlc.CodeVerified",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -9493,6 +9840,126 @@
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
       "kind": "obligations"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.MarkdownSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.MermaidDiagrams",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.PlainTextSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.TextFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.HtmlSyntax",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.SvgFigures",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.AnswersAtATerminal",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "rendering.AnswersInMarkdown",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "page.SheetsBesideTheLibrary",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "page.GzipInBase64",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "language.InTheDecidedLanguage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserWindow",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserFeed",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserDecompression",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "compositions.ThePageInABrowser",
+      "kind": "takes"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
     },
     {
       "from": "text.CodeLines",

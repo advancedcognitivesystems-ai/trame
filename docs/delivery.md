@@ -26,7 +26,7 @@ Section: Delivered page
 | `[], ["body { margin: 0; }"]` | `"body { margin: 0; }"` | held, read as CSS style sheets |
 
 - Owner: trame
-- Parameters: `standard` ← [CSS](../std/releases/0.34.0/docs/html.md#Css) · `rule` ← [Rule](../libs/documents/releases/0.5.2/docs/html.md#CssRule) · `property` ← [Custom property](../libs/documents/releases/0.5.2/docs/html.md#CustomProperty) · `file` ← [Text file](../std/releases/0.34.0/docs/text.md#TextFile) · `counts` ← [Counts](../std/releases/0.34.0/docs/algebra.md#Counts)
+- Parameters: `standard` ← [CSS](../std/releases/0.34.0/docs/html.md#Css) · `rule` ← [Rule](../libs/documents/releases/0.6.1/docs/html.md#CssRule) · `property` ← [Custom property](../libs/documents/releases/0.6.1/docs/html.md#CustomProperty) · `file` ← [Text file](../std/releases/0.34.0/docs/text.md#TextFile) · `counts` ← [Counts](../std/releases/0.34.0/docs/algebra.md#Counts)
 - Body: inline, in the declaration
 - Defined by: [CSS](../std/releases/0.34.0/docs/html.md#Css)
 - Read in: [CSS style sheets](../std/releases/0.34.0/docs/languages.md#CssStyleSheets)
@@ -67,4 +67,4 @@ What a bundler is given so that it leads the names of packages as the engine lea
 - Body: `./code/delivery/names-led.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [The page delivered](command-scenarios.md#PageDelivered)
-- Used by: [Deliver](commands.md#Deliver), [Ship](commands.md#Ship)
+- Used by: [Deliver](commands.md#Deliver), [The project's page](commands.md#ProjectPage), [Ship](commands.md#Ship)

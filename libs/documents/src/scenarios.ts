@@ -6,14 +6,13 @@ import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
 import { scenario } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
-import { fn } from "#trame/kinds/function"
 import { Adapter, Bridge, Strategy, Plugin } from "#std/patterns"
 import { AnswerFormats } from "#std/tooling"
 import { ReadByTheEngine, EngineAsAProvider } from "#std/engine"
 import { TextFile } from "#std/text"
 import { RenderedOnce, ShownInAPage } from "./product"
 import { BlockType, FigureType } from "#trame/kernel"
-import { DocumentLanguage, Dates, Lists, Punctuation, Units, WordsLanguage, type WrittenLanguage } from "./language"
+import { Dates, Lists, Punctuation, Units, WordsLanguage, DocumentsWrittenIn, InTheDecidedLanguage } from "./language"
 import {
   Common, Rendering, FileRendering, TerminalRendering, PageRendering, MarkdownSyntax, PlainTextSyntax, HtmlSyntax, MermaidDiagrams, TextFigures, SvgFigures,
   AnswersAtATerminal, AnswersInMarkdown,
@@ -30,38 +29,16 @@ import { SampleDocuments } from "./samples"
 export const Test = environment({ owner: "trame", evaluates: true })
 
 /**
- * The language of the scenarios
- * British English, with the marks Trame writes its documents with.
- */
-export const ScenarioLanguage = decision<WrittenLanguage>({
-  owner: "trame",
-  value: {
-    tag: "en-GB",
-    punctuation: { parts: " · ", items: ", ", givenBy: " ← ", opensAside: " (", closesAside: ")", clauses: "; ", introduces: ": ", equals: " = ", absent: "—" },
-  },
-})
-
-/**
- * Written in the language of the scenarios
- * The language of the documents, in the library's scenarios: the one decided for them.
- */
-export const WrittenForTheScenarios = fn({
-  owner: "trame", implements: [DocumentLanguage],
-  deps: { language: ScenarioLanguage },
-  body: ({ language }) => language,
-})
-
-/**
  * The scenarios' language
- * In the library's scenarios, the documents are written in the language decided for them.
+ * In the library's scenarios, the documents are written in the language the library decided, as in every project.
  */
 export const InTheScenariosLanguage = binding({
   owner: "trame",
-  chooses: [WrittenForTheScenarios],
+  chooses: [InTheDecidedLanguage],
   environments: [Test],
   follows: [Strategy],
   serves: [RenderedOnce],
-  context: "A project writes its documents in the language its engine speaks: the library's scenarios decide one of their own, the one Trame speaks.",
+  context: "The documents speak the views' language, which the library decides: its scenarios write in it as every project does.",
 })
 
 /**
@@ -114,9 +91,9 @@ export const ScenarioWords = catalog({
  */
 export const LanguageWritten = scenario({
   owner: "trame",
-  verifies: [Dates, Lists, Punctuation, Units, WrittenForTheScenarios],
+  verifies: [Dates, Lists, Punctuation, Units, InTheDecidedLanguage],
   env: Test,
-  deps: { dates: Dates, lists: Lists, punctuation: Punctuation, units: Units, language: ScenarioLanguage, expected: Expected, checks: ScenarioWords },
+  deps: { dates: Dates, lists: Lists, punctuation: Punctuation, units: Units, language: DocumentsWrittenIn, expected: Expected, checks: ScenarioWords },
   body: ({ dates, lists, punctuation, units, language, expected: x, checks }) => async (check) => {
     check(checks.datesWritten(x.day),
       dates.format(x.day) === x.long && dates.formatShort(x.day) === x.short && dates.formatShort(x.day, true) === x.shortWithYear && dates.month(x.day) === x.month)
@@ -125,21 +102,6 @@ export const LanguageWritten = scenario({
     check(checks.numbersWritten(),
       units.format(x.number) === x.written && units.inUnits(x.whole, x.units, {}) === x.inLarger && units.inUnits(x.notWhole, x.units, {}) === x.inSmaller)
   },
-})
-
-/**
- * The documents speak the engine's language
- * The views speak the language of the engine that compiles a graph: what renders their documents writes its dates, its
- * lists, its marks and its numbers, through a port each project realizes with its decision of the language (Trame with
- * its own), and the library's scenarios with one decided for them.
- */
-export const TheEnginesLanguage = adr({
-  owner: "trame",
-  context: "A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.",
-  consequences: "The engine's g.lib, the renderers and the page read the same nodes; another language is another realization, with its catalogs.",
-  rejected: { "The library's own language, fixed": "a project whose engine spoke another would get documents in two languages" },
-  serves: [RenderedOnce],
-  appliedBy: [Dates, Lists, Punctuation, Units, InTheScenariosLanguage],
 })
 
 // The renderers, played ---------------------------------------------------------------------------------------------
@@ -545,5 +507,5 @@ export const HowTheScenariosRender = adr({
   rejected: { "A project compiled and its documents rendered": "the views would be played again here, and the API gives no documents yet" },
   serves: [RenderedOnce],
   adopts: [EngineAsAProvider],
-  appliedBy: [FilesInMarkdown, FiguresInMermaid, TerminalInText, TerminalFiguresAsText, LanguagesRead, FormatsOfTheAnswers, PageInHtml, PageFiguresDrawn, SheetsRead],
+  appliedBy: [InTheScenariosLanguage, FilesInMarkdown, FiguresInMermaid, TerminalInText, TerminalFiguresAsText, LanguagesRead, FormatsOfTheAnswers, PageInHtml, PageFiguresDrawn, SheetsRead],
 })

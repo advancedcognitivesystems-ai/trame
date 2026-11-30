@@ -109,3 +109,29 @@ export const R0_5_2 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.6.0
+ */
+export const R0_6_0 = release({
+  owner: "trame",
+  version: "0.6.0",
+  date: "2026-11-29",
+  what: "The language the documents are written in decided by the library; compositions offered whole: the language, the syntaxes, the formats of an answer, the page on a machine and in a browser",
+  fingerprint: "9217bf9a3d495434",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})
+
+/**
+ * Version 0.6.1
+ */
+export const R0_6_1 = release({
+  owner: "trame",
+  version: "0.6.1",
+  date: "2026-11-29",
+  what: "The documents' choices, taken whole: the decision named apart from the commands'",
+  fingerprint: "ad3d7e0eae9154bb",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})

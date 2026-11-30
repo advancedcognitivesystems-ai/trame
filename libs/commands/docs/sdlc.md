@@ -73,7 +73,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 28 November 2026 by claude, fingerprint `499f401869755262dd693c8247ababdc8f3d43906fc7f31de9d6d01f70022053`.
+Built 29 November 2026 by claude, fingerprint `da8ab1776da522147522d0bbaaf52c1fd06636e243382f48c8e5fae27a0e3c54`.
 
 Shipped by [The next version](#NextVersion) 26 November 2026, fingerprint `440585b54dad37fd83f2a6a529523e8b4bd6eff94a1fc4bd17f7b483ba28d312`.
 
@@ -88,6 +88,10 @@ Shipped by [The next version](#NextVersion) 27 November 2026, fingerprint `d586d
 Shipped by [The next version](#NextVersion) 28 November 2026, fingerprint `a6a26f8a30102e2b1810a09f81fb937520968a4f006c8885611bdfadfd4808d2`.
 
 Shipped by [The next version](#NextVersion) 28 November 2026, fingerprint `499f401869755262dd693c8247ababdc8f3d43906fc7f31de9d6d01f70022053`.
+
+Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `018eb052530825f1f8f8bdb290451fd84ca26668f5c6e52db4d80c5037a86e11`.
+
+Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `da8ab1776da522147522d0bbaaf52c1fd06636e243382f48c8e5fae27a0e3c54`.
 
 - Owner: trame
 - A version of the project: true
@@ -119,8 +123,9 @@ A version of the commands, for the projects that import it: shipped by trame rel
 | [A view answers its document](scenarios.md#ViewAnswersItsDocument) | **held** | [Its code verified](#CodeVerified), for [View](commands.md#View) |
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Its decisions applied](#DecisionsApplied), for [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) |
 | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Its decisions applied](#DecisionsApplied), for [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Shipped 28 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-28-ae235c12.json`.
+Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-29-bf61e6e8.json`.
 
 - Owner: trame
 - Ships: [The commands of every project](#TheLibrary)
@@ -141,7 +146,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-76169ebe.json`.
+Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-355ff652.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

@@ -39,9 +39,12 @@ The bowl that marks a practice: struck, it rings and fades.
 |---|---|---|
 | [Browser](#Browser) | [The browser's bowl](sound.md#BrowserBowl) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | [A bowl that counts](scenarios.md#RecordedBowl) | [The app in memory](scenarios.md#InMemory) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -63,9 +66,12 @@ How many times the bowl rang, for a scenario to read: realized together with the
 |---|---|---|
 | [Browser](#Browser) | none | — |
 | [Test](#Test) | [A bowl that counts](scenarios.md#RecordedBowl) | [The app in memory](scenarios.md#InMemory) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -86,9 +92,12 @@ Where the app reads its content: the poses, then the sequences and the exercises
 |---|---|---|
 | [Browser](#Browser) | [The content the app carries](app.md#CarriedContent) | [Content carried by the app](app.md#ContentCarried) |
 | [Test](#Test) | [The content the app carries](app.md#CarriedContent) | [Content carried by the app](app.md#ContentCarried) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -111,9 +120,12 @@ Shows a view to the person, in the page, and hears what they do on it; what move
 |---|---|---|
 | [Browser](#Browser) | [The browser's screen](app.md#BrowserScreen) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | [A screen that records](scenarios.md#RecordedScreen) | [The app in memory](scenarios.md#InMemory) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -135,9 +147,12 @@ Draws the body in three dimensions, again at each frame of the screen, and turns
 |---|---|---|
 | [Browser](#Browser) | [The browser's stage](stage.md#BrowserStage) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -159,9 +174,12 @@ What the screen showed, for a scenario to read: realized together with the scree
 |---|---|---|
 | [Browser](#Browser) | none | — |
 | [Test](#Test) | [A screen that records](scenarios.md#RecordedScreen) | [The app in memory](scenarios.md#InMemory) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
 | [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
 | [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [A machine](sdlc.md#Machine) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -181,7 +199,7 @@ What the screen showed, for a scenario to read: realized together with the scree
 A browser that opens Poselia's page: the page delivered as a file, before the phones.
 
 - Owner: ghalaax
-- Technical choices: [Content carried by the app](app.md#ContentCarried), [The browser's realizations](app.md#InTheBrowser), [Kept in the preferences of the device](settings.md#KeptOnTheDevice)
+- Technical choices: [Content carried by the app](app.md#ContentCarried), [The browser's realizations](app.md#InTheBrowser), [Kept in the preferences of the device](settings.md#KeptOnTheDevice), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Delivery for: [Poselia's page](app.md#PoseliaPage)
 - Deploys: [Poselia in a browser](#PoseliaApp)
 

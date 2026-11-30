@@ -616,7 +616,14 @@ offers, which each project assembles for its environment of a browser (Trame for
 realizations the library offers). Its commands followed into `libs/commands` (0.5.0): `payload`, `export` and `dev`, on
 what the engine's API grew to give (g136: the project's payload, the dates a page offers, the project at another date,
 compiled at each date in a fresh process, watched, amended; the page's program, bundled) and on what std offers a
-command that keeps running (module `running`: the clock, timers, a server of HTTP, lines printed as it goes). Governance is rules too: a `rule` applies a requirement of
+command that keeps running (module `running`: the clock, timers, a server of HTTP, lines printed as it goes). Then each
+project takes them whole (g139): a library offers a composition, a choice that names no environment, with its patterns
+and its reasons (libs/commands' `CommandsOnAMachine`, libs/documents' `ThePageInABrowser` and the compositions of its
+language, syntaxes, formats and page files), and a project takes it by a choice of its own in its environments
+(`takes`), with an ADR that adopts the library's decision; `trame init` writes it (`src/taken.ts`), and the page's
+program is assembled from each project's graph. The language the documents are written in is libs/documents' decision.
+Since g140 the engine keeps none of plan, build, snapshot, view, payload, export and dev: it compiles, dispatches, and
+keeps `init`, `doctor`, `help` and `manifest`, with the commands of the SDLC that are its own. Governance is rules too: a `rule` applies a requirement of
 `#std/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with its parameters, and says why
 through what it serves or the ADR that applies it, instead of hiding a function.
 

@@ -2057,3 +2057,33 @@ export const G138 = release({
   archive: "f9f3c0209197cb7e",
   assembledBy: G137,
 })
+
+/**
+ * Generation 139
+ */
+export const G139 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g139",
+  date: "2026-11-29",
+  what: "Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project",
+  fingerprint: "65a071ec122ba4b6",
+  language: "shared",
+  archive: "74f7f96426e79144",
+  assembledBy: G138,
+})
+
+/**
+ * Generation 140
+ */
+export const G140 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g140",
+  date: "2026-11-29",
+  what: "The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'",
+  fingerprint: "9fc8f53a75fb7780",
+  language: "shared",
+  archive: "74f7f96426e79144",
+  assembledBy: G139,
+})

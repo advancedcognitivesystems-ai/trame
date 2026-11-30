@@ -19,7 +19,7 @@ import { rule } from "#trame/kinds/rule"
 import { adr } from "#trame/kinds/adr"
 import { scenario } from "#trame/kinds/scenario"
 import {
-  ProgramCommands, NodeProgramCommands, Files, FilesKept, MachineFiles, FilesInMemory, HeadlessBrowser, PlaywrightBrowser, BrowserScripted, BrowserInMemory,
+  ProgramCommands, CommandsInTheEngine, Files, FilesKept, MachineFiles, FilesInMemory, HeadlessBrowser, PlaywrightBrowser, BrowserScripted, BrowserInMemory,
 } from "#std/tooling"
 import { Reaches, Linked } from "#std/rules"
 import { Migrated } from "#data/obligations"
@@ -81,12 +81,13 @@ export const PoseliaSdlc = component({
 
 /**
  * On the machine
- * On a machine, the programs of the SDLC read their commands from Node's command line, the project's files from the disk,
- * and open the page in Chromium driven by Playwright, as the standard library realizes them.
+ * On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands
+ * every project runs), read the project's files from the disk, and open the page in Chromium driven by Playwright, as
+ * the standard library realizes them.
  */
 export const OnTheMachine = binding({
   owner: "ghalaax",
-  chooses: [NodeProgramCommands, MachineFiles, PlaywrightBrowser],
+  chooses: [CommandsInTheEngine, MachineFiles, PlaywrightBrowser],
   environments: [Machine],
   follows: [Adapter],
   context: "A check must open the page a person opens: the file delivered, in a real browser.",
@@ -212,7 +213,7 @@ export const PageOpens = check({
   owner: "ghalaax",
   on: [PageFile],
   runs: OpenThePage,
-  verifies: [BrowserScreen, BrowserStage, BrowserLoading, BrowserLanguages, BrowserPreferences, BrowserFrames, PlaywrightBrowser, NodeProgramCommands, MachineFiles],
+  verifies: [BrowserScreen, BrowserStage, BrowserLoading, BrowserLanguages, BrowserPreferences, BrowserFrames, PlaywrightBrowser, CommandsInTheEngine, MachineFiles],
 })
 
 /**

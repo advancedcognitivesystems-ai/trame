@@ -34,20 +34,20 @@
 | [Process log](architecture.md#ProcessLog) | — | — | [Example process](platform.md#ExampleProcess) | — |
 | [What the engine needs of the machine](doctor.md#EngineNeeds) | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — |
 | [A sample extension point](scenarios.md#SampleAddOns) | — | — | [The first sample add-on](scenarios.md#FirstSampleAddOn), [The second sample add-on](scenarios.md#SecondSampleAddOn) | — |
-| [Window of the page](../libs/documents/releases/0.5.2/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../libs/documents/releases/0.5.2/docs/browser.md#BrowserWindow) |
-| [Memory of the page](../libs/documents/releases/0.5.2/docs/browser.md#PageMemory) | — | — | — | [Local storage](../libs/documents/releases/0.5.2/docs/browser.md#BrowserMemory) |
-| [Feed of the graph](../libs/documents/releases/0.5.2/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../libs/documents/releases/0.5.2/docs/browser.md#BrowserFeed) |
-| [Amendments from the page](../libs/documents/releases/0.5.2/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../libs/documents/releases/0.5.2/docs/browser.md#BrowserAmendments) |
-| [Decompression](../libs/documents/releases/0.5.2/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../libs/documents/releases/0.5.2/docs/browser.md#BrowserDecompression) |
-| [The language of the documents](../libs/documents/releases/0.5.2/docs/language.md#DocumentLanguage) | [The documents in Trame's language](documents.md#OurDocumentLanguage) | [The documents in Trame's language](documents.md#OurDocumentLanguage) | [The documents in Trame's language](documents.md#OurDocumentLanguage) | [The documents in Trame's language](documents.md#OurDocumentLanguage) |
-| [Packing the graph](../libs/documents/releases/0.5.2/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.5.2/docs/page.md#GzipInBase64) | — | [gzip, in base64](../libs/documents/releases/0.5.2/docs/page.md#GzipInBase64) | — |
-| [The page's style sheets](../libs/documents/releases/0.5.2/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.5.2/docs/page.md#SheetsBesideTheLibrary) | — | [Style sheets beside the library](../libs/documents/releases/0.5.2/docs/page.md#SheetsBesideTheLibrary) | — |
-| [Syntax of the documents written as files](../libs/documents/releases/0.5.2/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.5.2/docs/rendering.md#MarkdownSyntax) | — | [Markdown writer](../libs/documents/releases/0.5.2/docs/rendering.md#MarkdownSyntax) | — |
-| [Syntax of the terminal](../libs/documents/releases/0.5.2/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.5.2/docs/rendering.md#PlainTextSyntax) | — | [Plain text writer](../libs/documents/releases/0.5.2/docs/rendering.md#PlainTextSyntax) | — |
-| [Figures of the documents written as files](../libs/documents/releases/0.5.2/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.5.2/docs/rendering.md#MermaidDiagrams) | — | [Mermaid diagrams](../libs/documents/releases/0.5.2/docs/rendering.md#MermaidDiagrams) | — |
-| [Figures of the terminal](../libs/documents/releases/0.5.2/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.5.2/docs/rendering.md#TextFigures) | — | [Figures as text](../libs/documents/releases/0.5.2/docs/rendering.md#TextFigures) | — |
-| [Syntax of the page](../libs/documents/releases/0.5.2/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.5.2/docs/rendering.md#HtmlSyntax) | — | [HTML writer](../libs/documents/releases/0.5.2/docs/rendering.md#HtmlSyntax) | — |
-| [Figures of the page](../libs/documents/releases/0.5.2/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.5.2/docs/rendering.md#SvgFigures) | — | [Figures in SVG](../libs/documents/releases/0.5.2/docs/rendering.md#SvgFigures) | — |
+| [Window of the page](../libs/documents/releases/0.6.1/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../libs/documents/releases/0.6.1/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../libs/documents/releases/0.6.1/docs/browser.md#PageMemory) | — | — | — | [Local storage](../libs/documents/releases/0.6.1/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../libs/documents/releases/0.6.1/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../libs/documents/releases/0.6.1/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../libs/documents/releases/0.6.1/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../libs/documents/releases/0.6.1/docs/browser.md#BrowserAmendments) |
+| [Decompression](../libs/documents/releases/0.6.1/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../libs/documents/releases/0.6.1/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../libs/documents/releases/0.6.1/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../libs/documents/releases/0.6.1/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64) | — | [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64) | — |
+| [The page's style sheets](../libs/documents/releases/0.6.1/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary) | — | [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary) | — |
+| [Syntax of the documents written as files](../libs/documents/releases/0.6.1/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.6.1/docs/rendering.md#MarkdownSyntax) | — | [Markdown writer](../libs/documents/releases/0.6.1/docs/rendering.md#MarkdownSyntax) | — |
+| [Syntax of the terminal](../libs/documents/releases/0.6.1/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.6.1/docs/rendering.md#PlainTextSyntax) | — | [Plain text writer](../libs/documents/releases/0.6.1/docs/rendering.md#PlainTextSyntax) | — |
+| [Figures of the documents written as files](../libs/documents/releases/0.6.1/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.6.1/docs/rendering.md#MermaidDiagrams) | — | [Mermaid diagrams](../libs/documents/releases/0.6.1/docs/rendering.md#MermaidDiagrams) | — |
+| [Figures of the terminal](../libs/documents/releases/0.6.1/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.6.1/docs/rendering.md#TextFigures) | — | [Figures as text](../libs/documents/releases/0.6.1/docs/rendering.md#TextFigures) | — |
+| [Syntax of the page](../libs/documents/releases/0.6.1/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.6.1/docs/rendering.md#HtmlSyntax) | — | [HTML writer](../libs/documents/releases/0.6.1/docs/rendering.md#HtmlSyntax) | — |
+| [Figures of the page](../libs/documents/releases/0.6.1/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.6.1/docs/rendering.md#SvgFigures) | — | [Figures in SVG](../libs/documents/releases/0.6.1/docs/rendering.md#SvgFigures) | — |
 | [What the machine runs](../libs/machine/releases/0.1.0/docs/machine.md#WhatTheMachineRuns) | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | — | — |
 | [How pull requests are opened](../std/releases/0.34.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | — |
 | [How a version is carried](../std/releases/0.34.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | — |
@@ -65,7 +65,7 @@
 | [Printing as it goes](../std/releases/0.34.0/docs/running.md#LinesPrinted) | [The standard output](../std/releases/0.34.0/docs/running.md#StandardOutput) | — | — | — |
 | [The server asked](../std/releases/0.34.0/docs/running.md#ServerKept) | — | — | [A server in memory](../std/releases/0.34.0/docs/running.md#ServerInMemory) | — |
 | [Commands of a program](../std/releases/0.34.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.34.0/docs/tooling.md#CommandsInTheEngine) | [Commands run in the engine](../std/releases/0.34.0/docs/tooling.md#CommandsInTheEngine) | — | — |
-| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson) | — | [Documents at a terminal](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson) | — |
+| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson) | — | [Documents at a terminal](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson) | — |
 | [What the machine must also have](../std/releases/0.34.0/docs/tooling.md#MachineNeeds) | [Git, installed](../libs/machine/releases/0.1.0/docs/machine.md#GitInstalled), [Node, recent enough](../libs/machine/releases/0.1.0/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../libs/machine/releases/0.1.0/docs/machine.md#SystemSupported), [Playwright's browser, installed](../std/releases/0.34.0/docs/tooling.md#PlaywrightBrowserInstalled) | [Git, installed](../libs/machine/releases/0.1.0/docs/machine.md#GitInstalled), [Node, recent enough](../libs/machine/releases/0.1.0/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../libs/machine/releases/0.1.0/docs/machine.md#SystemSupported), [Playwright's browser, installed](../std/releases/0.34.0/docs/tooling.md#PlaywrightBrowserInstalled) | — | — |
 | [Project files](../std/releases/0.34.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.34.0/docs/tooling.md#MachineFiles) | [The machine's files](../std/releases/0.34.0/docs/tooling.md#MachineFiles) | [Files kept in memory](../std/releases/0.34.0/docs/tooling.md#FilesInMemory) | — |
 | [Files written](../std/releases/0.34.0/docs/tooling.md#FilesKept) | — | — | [Files kept in memory](../std/releases/0.34.0/docs/tooling.md#FilesInMemory) | — |
@@ -77,12 +77,12 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy) | **held** | [Documents written in Trame's language](documents.md#DocumentsInOurLanguage), [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [Played on a small project](../libs/commands/releases/0.5.0/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.5.0/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.5.0/docs/scenarios.md#FiguresOfTheDocuments), [In the language of libs/documents' scenarios](../libs/commands/releases/0.5.0/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.5.0/docs/scenarios.md#PageAsAProjectMakesIt), [The scenarios' language](../libs/documents/releases/0.5.2/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.5.2/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.5.2/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.5.2/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.5.2/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.5.2/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.5.2/docs/scenarios.md#PageFiguresDrawn), [In memory](../std/releases/0.34.0/docs/scenarios.md#InMemory), [Judged as the language says](../std/releases/0.34.0/docs/scenarios.md#LanguageJudgment), [Judged strictly](../std/releases/0.34.0/docs/scenarios.md#StrictJudgment), [The scenarios' settings](../std/releases/0.34.0/docs/scenarios.md#ScenarioSettings) |
-| [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter) | **held** | [The browser runs the page](browser.md#TheBrowserRunsThePage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [std's languages, read by the engine](syntax.md#StdLanguagesRead), [Compiled by the engine that plays them](../libs/commands/releases/0.5.0/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../libs/commands/releases/0.5.0/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../libs/commands/releases/0.5.0/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../libs/commands/releases/0.5.0/docs/scenarios.md#ServedFromTheSmallProject), [Read by the engine](../libs/documents/releases/0.5.2/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../libs/documents/releases/0.5.2/docs/scenarios.md#SheetsRead), [Waiting on the machine](../std/releases/0.34.0/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../std/releases/0.34.0/docs/scenarios.md#ReadInTheEngine) |
-| [Bridge](../std/releases/0.34.0/docs/patterns.md#Bridge) | **held** | [Documents in Markdown](rendering.md#DocumentsInMarkdown), [The terminal in plain text](rendering.md#TerminalInText), [The page in HTML](rendering.md#PageInHtml), [Files in Markdown, the terminal in text](../libs/commands/releases/0.5.0/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../libs/documents/releases/0.5.2/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../libs/documents/releases/0.5.2/docs/scenarios.md#TerminalInText), [The page in HTML](../libs/documents/releases/0.5.2/docs/scenarios.md#PageInHtml) |
+| [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy) | **held** | [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [Played on a small project](../libs/commands/releases/0.6.1/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.6.1/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.6.1/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../libs/commands/releases/0.6.1/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.6.1/docs/scenarios.md#PageAsAProjectMakesIt), [In the language decided](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../libs/documents/releases/0.6.1/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.6.1/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.6.1/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.6.1/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.6.1/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.6.1/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.6.1/docs/scenarios.md#PageFiguresDrawn), [In memory](../std/releases/0.34.0/docs/scenarios.md#InMemory), [Judged as the language says](../std/releases/0.34.0/docs/scenarios.md#LanguageJudgment), [Judged strictly](../std/releases/0.34.0/docs/scenarios.md#StrictJudgment), [The scenarios' settings](../std/releases/0.34.0/docs/scenarios.md#ScenarioSettings) |
+| [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine), [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [std's languages, read by the engine](syntax.md#StdLanguagesRead), [Compiled by the engine that plays them](../libs/commands/releases/0.6.1/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../libs/commands/releases/0.6.1/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../libs/commands/releases/0.6.1/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../libs/commands/releases/0.6.1/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../libs/documents/releases/0.6.1/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../libs/documents/releases/0.6.1/docs/compositions.md#ThePageInABrowser), [Read by the engine](../libs/documents/releases/0.6.1/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../libs/documents/releases/0.6.1/docs/scenarios.md#SheetsRead), [Waiting on the machine](../std/releases/0.34.0/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../std/releases/0.34.0/docs/scenarios.md#ReadInTheEngine) |
+| [Bridge](../std/releases/0.34.0/docs/patterns.md#Bridge) | **held** | [Documents in Markdown](rendering.md#DocumentsInMarkdown), [The terminal in plain text](rendering.md#TerminalInText), [The page in HTML](rendering.md#PageInHtml), [Files in Markdown, the terminal in text](../libs/commands/releases/0.6.1/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../libs/documents/releases/0.6.1/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../libs/documents/releases/0.6.1/docs/scenarios.md#TerminalInText), [The page in HTML](../libs/documents/releases/0.6.1/docs/scenarios.md#PageInHtml) |
 | [Abstract Factory](../std/releases/0.34.0/docs/patterns.md#AbstractFactory) | **held** | [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios) |
-| [Command](../std/releases/0.34.0/docs/patterns.md#Command) | **held** | [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) |
-| [Plugin](../std/releases/0.34.0/docs/patterns.md#Plugin) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [The formats of a command's documents](rendering.md#AnswersAsChosen), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [The formats of the answers](../libs/documents/releases/0.5.2/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../std/releases/0.34.0/docs/scenarios.md#FormatsOfTheScenarios) |
+| [Command](../std/releases/0.34.0/docs/patterns.md#Command) | **held** | [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands on a machine](../libs/commands/releases/0.6.1/docs/compositions.md#CommandsOnAMachine) |
+| [Plugin](../std/releases/0.34.0/docs/patterns.md#Plugin) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [The formats of a command's documents](rendering.md#AnswersAsChosen), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Answers in every format](../libs/documents/releases/0.6.1/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../libs/documents/releases/0.6.1/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../std/releases/0.34.0/docs/scenarios.md#FormatsOfTheScenarios) |
 
 ## Trame · The page in a browser
 
@@ -90,34 +90,30 @@
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:19` · status: **held**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
 
-In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: the DOM, local storage, fetch and server-sent events, DecompressionStream.
+In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
 In [Browser](architecture.md#Browser):
 
+Takes [The page in a browser](../libs/documents/releases/0.6.1/docs/compositions.md#ThePageInABrowser), and what it chooses:
+
 | Port | Answered by | Which is |
 |---|---|---|
-| [Amendments from the page](../libs/documents/releases/0.5.2/docs/browser.md#PageAmendments) | [Amendments sent to trame dev](../libs/documents/releases/0.5.2/docs/browser.md#BrowserAmendments) | an implementation |
-| [Decompression](../libs/documents/releases/0.5.2/docs/browser.md#Decompression) | [The browser's gzip](../libs/documents/releases/0.5.2/docs/browser.md#BrowserDecompression) | an implementation |
-| [Feed of the graph](../libs/documents/releases/0.5.2/docs/browser.md#GraphFeed) | [The globals of the page, and trame dev](../libs/documents/releases/0.5.2/docs/browser.md#BrowserFeed) | an implementation |
-| [Memory of the page](../libs/documents/releases/0.5.2/docs/browser.md#PageMemory) | [Local storage](../libs/documents/releases/0.5.2/docs/browser.md#BrowserMemory) | an implementation |
-| [Window of the page](../libs/documents/releases/0.5.2/docs/browser.md#PageWindow) | [The browser's window](../libs/documents/releases/0.5.2/docs/browser.md#BrowserWindow) | an implementation |
+| [Amendments from the page](../libs/documents/releases/0.6.1/docs/browser.md#PageAmendments) | [Amendments sent to trame dev](../libs/documents/releases/0.6.1/docs/browser.md#BrowserAmendments) | an implementation |
+| [Decompression](../libs/documents/releases/0.6.1/docs/browser.md#Decompression) | [The browser's gzip](../libs/documents/releases/0.6.1/docs/browser.md#BrowserDecompression) | an implementation |
+| [Feed of the graph](../libs/documents/releases/0.6.1/docs/browser.md#GraphFeed) | [The globals of the page, and trame dev](../libs/documents/releases/0.6.1/docs/browser.md#BrowserFeed) | an implementation |
+| [Memory of the page](../libs/documents/releases/0.6.1/docs/browser.md#PageMemory) | [Local storage](../libs/documents/releases/0.6.1/docs/browser.md#BrowserMemory) | an implementation |
+| [Window of the page](../libs/documents/releases/0.6.1/docs/browser.md#PageWindow) | [The browser's window](../libs/documents/releases/0.6.1/docs/browser.md#BrowserWindow) | an implementation |
+| [The language of the documents](../libs/documents/releases/0.6.1/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | a function |
 | [Loading of a page](../std/releases/0.34.0/docs/platform.md#PageLoading) | [The browser loads the page](../std/releases/0.34.0/docs/platform.md#BrowserLoading) | an implementation |
 
 Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
 
-Consequences: The browser's globals appear only in these implementations; the entry point and the explorer are bodies like any other, and their values are the graph's.
-
-| Rejected | Why |
-|---|---|
-| A framework for the page | a dependency, and its own way of writing the page, for a page that writes HTML strings and listens to a few events |
-| Libraries for storage and decompression | every browser the page targets has local storage and gzip |
-
 - Decided by: trame
-- Chooses: [The browser loads the page](../std/releases/0.34.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.5.2/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.5.2/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.5.2/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.5.2/docs/browser.md#BrowserAmendments), [The browser's gzip](../libs/documents/releases/0.5.2/docs/browser.md#BrowserDecompression)
+- Chooses: [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../std/releases/0.34.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.6.1/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.6.1/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.6.1/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.6.1/docs/browser.md#BrowserAmendments), [The browser's gzip](../libs/documents/releases/0.6.1/docs/browser.md#BrowserDecompression)
+- Takes: [The page in a browser](../libs/documents/releases/0.6.1/docs/compositions.md#ThePageInABrowser)
 - In: [Browser](architecture.md#Browser)
-- Follows: [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [Trame's page, assembled](browser.md#OurPageAssembled)
 
@@ -157,24 +153,26 @@ Context: trame doctor answers in an empty directory and in a project whose graph
 
 <a id="DocumentsInOurLanguage"></a>
 
-### Documents written in Trame's language
+### Documents written in the library's language
 
-`DocumentsInOurLanguage` · `src/documents.ts:31` · status: **held**
+`DocumentsInOurLanguage` · `src/documents.ts:21` · status: **held**
 
-Wherever the engine, its commands and its page run, the documents are written in Trame's language.
+Wherever the engine, its commands and its page run, the documents are written in the language libs/documents decides (since documents 0.6.0), the one the views speak; Trame's Language, the language of its catalogs, says the same tag.
 
 In [Browser](architecture.md#Browser), [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session), [Test](architecture.md#Test):
 
+Takes [In the language decided](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsInTheirLanguage), and what it chooses:
+
 | Port | Answered by | Which is |
 |---|---|---|
-| [The language of the documents](../libs/documents/releases/0.5.2/docs/language.md#DocumentLanguage) | [The documents in Trame's language](documents.md#OurDocumentLanguage) | a function |
+| [The language of the documents](../libs/documents/releases/0.6.1/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | a function |
 
-Context: The views speak the engine's language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks.
+Context: The views speak one language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks in the language libs/documents decides.
 
 - Decided by: trame
-- Chooses: [The documents in Trame's language](documents.md#OurDocumentLanguage)
+- Chooses: [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage)
+- Takes: [In the language decided](../libs/documents/releases/0.6.1/docs/compositions.md#DocumentsInTheirLanguage)
 - In: [Local](architecture.md#Local), [A session of Claude Code](architecture.md#Session), [Test](architecture.md#Test), [Browser](architecture.md#Browser)
-- Follows: [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A single source of truth](product.md#SingleSource)
 - Applies: [The punctuation is the language's](documents.md#PunctuationOfTheLanguage)
 
@@ -184,7 +182,7 @@ Context: The views speak the engine's language: what renders their documents, on
 
 ### How the engine makes a page
 
-`PageMadeOnTheMachine` · `src/page.ts:46` · status: **held**
+`PageMadeOnTheMachine` · `src/page.ts:44` · status: **held**
 
 On a machine and in the scenarios, Page reads its style sheets beside the library and the graph a page carries is compressed with gzip.
 
@@ -192,13 +190,13 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Packing the graph](../libs/documents/releases/0.5.2/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.5.2/docs/page.md#GzipInBase64) | an implementation |
-| [The page's style sheets](../libs/documents/releases/0.5.2/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.5.2/docs/page.md#SheetsBesideTheLibrary) | an implementation |
+| [Packing the graph](../libs/documents/releases/0.6.1/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64) | an implementation |
+| [The page's style sheets](../libs/documents/releases/0.6.1/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary) | an implementation |
 
 Context: The page's style sheets are files of libs/documents, which its versions carry; the graph a page carries is packed as the browser unpacks it.
 
 - Decided by: trame
-- Chooses: [Style sheets beside the library](../libs/documents/releases/0.5.2/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.5.2/docs/page.md#GzipInBase64)
+- Chooses: [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -428,7 +426,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:485` · status: **held**
+`EsbuildBundles` · `src/platform.ts:485` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -534,7 +532,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:549` · status: **held**
+`EngineFilesBesideCode` · `src/platform.ts:549` · status: **unknown**
 
 The prelude and the page's program and style sheets are found from the code of the platform, wherever the engine is.
 
@@ -631,7 +629,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Syntax of the documents written as files](../libs/documents/releases/0.5.2/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.5.2/docs/rendering.md#MarkdownSyntax) | a function |
+| [Syntax of the documents written as files](../libs/documents/releases/0.6.1/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.6.1/docs/rendering.md#MarkdownSyntax) | a function |
 
 Context: The documents are read in reviews, in editors, on forges, and compared line by line by the advance: their syntax must be text that every one of them displays.
 
@@ -644,7 +642,7 @@ Consequences: Another syntax for the files is a realization of "Syntax of the do
 | Plain text | no links, no tables, no figures |
 
 - Decided by: trame
-- Chooses: [Markdown writer](../libs/documents/releases/0.5.2/docs/rendering.md#MarkdownSyntax)
+- Chooses: [Markdown writer](../libs/documents/releases/0.6.1/docs/rendering.md#MarkdownSyntax)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Bridge](../std/releases/0.34.0/docs/patterns.md#Bridge), [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -662,7 +660,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Figures of the documents written as files](../libs/documents/releases/0.5.2/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.5.2/docs/rendering.md#MermaidDiagrams) | a function |
+| [Figures of the documents written as files](../libs/documents/releases/0.6.1/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.6.1/docs/rendering.md#MermaidDiagrams) | a function |
 
 Context: A figure of a document must be drawn by the forges and editors that display the document, and stay text that a review compares.
 
@@ -675,7 +673,7 @@ Consequences: The Markdown writer puts the lines of a figure in a code block, in
 | PlantUML | needs a rendering server |
 
 - Decided by: trame
-- Chooses: [Mermaid diagrams](../libs/documents/releases/0.5.2/docs/rendering.md#MermaidDiagrams)
+- Chooses: [Mermaid diagrams](../libs/documents/releases/0.6.1/docs/rendering.md#MermaidDiagrams)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -693,7 +691,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Syntax of the terminal](../libs/documents/releases/0.5.2/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.5.2/docs/rendering.md#PlainTextSyntax) | a function |
+| [Syntax of the terminal](../libs/documents/releases/0.6.1/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.6.1/docs/rendering.md#PlainTextSyntax) | a function |
 
 Context: A terminal shows characters: marks of a syntax (asterisks, pipes, tags) would be noise there.
 
@@ -705,7 +703,7 @@ Consequences: A view printed in Markdown is the --format md option, which render
 | ANSI colours | lost in logs and pipes, and the scenarios compare text |
 
 - Decided by: trame
-- Chooses: [Plain text writer](../libs/documents/releases/0.5.2/docs/rendering.md#PlainTextSyntax)
+- Chooses: [Plain text writer](../libs/documents/releases/0.6.1/docs/rendering.md#PlainTextSyntax)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Bridge](../std/releases/0.34.0/docs/patterns.md#Bridge), [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -723,7 +721,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Figures of the terminal](../libs/documents/releases/0.5.2/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.5.2/docs/rendering.md#TextFigures) | a function |
+| [Figures of the terminal](../libs/documents/releases/0.6.1/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.6.1/docs/rendering.md#TextFigures) | a function |
 
 Context: A terminal draws no diagram: a figure must read as lines.
 
@@ -734,7 +732,7 @@ Consequences: The terminal syntax indents the lines of a figure like any other c
 | Mermaid in the terminal | its source does not read as a figure |
 
 - Decided by: trame
-- Chooses: [Figures as text](../libs/documents/releases/0.5.2/docs/rendering.md#TextFigures)
+- Chooses: [Figures as text](../libs/documents/releases/0.6.1/docs/rendering.md#TextFigures)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -752,7 +750,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Syntax of the page](../libs/documents/releases/0.5.2/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.5.2/docs/rendering.md#HtmlSyntax) | a function |
+| [Syntax of the page](../libs/documents/releases/0.6.1/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.6.1/docs/rendering.md#HtmlSyntax) | a function |
 
 Context: The page wrote its own HTML from the intermediate format, in its script: a second renderer, outside the graph, whose words and layout could drift from the documents'.
 
@@ -764,7 +762,7 @@ Consequences: The payload holds each document in Markdown, in text and in HTML; 
 | Markdown converted to HTML in the browser | a library in the page, and what Markdown cannot say (statuses, the views of a card) lost |
 
 - Decided by: trame
-- Chooses: [HTML writer](../libs/documents/releases/0.5.2/docs/rendering.md#HtmlSyntax)
+- Chooses: [HTML writer](../libs/documents/releases/0.6.1/docs/rendering.md#HtmlSyntax)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Bridge](../std/releases/0.34.0/docs/patterns.md#Bridge), [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -782,7 +780,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Figures of the page](../libs/documents/releases/0.5.2/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.5.2/docs/rendering.md#SvgFigures) | a function |
+| [Figures of the page](../libs/documents/releases/0.6.1/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.6.1/docs/rendering.md#SvgFigures) | a function |
 
 Context: The page's script drew the figures, outside the graph, with its own geometry and its own words; only the exploration of a large graph needs the browser, where it follows the reader's clicks.
 
@@ -794,7 +792,7 @@ Consequences: Graphs, legends and timelines are written by the engine, with the 
 | Everything drawn by the page's script | a renderer outside the graph, whose numbers no decision holds |
 
 - Decided by: trame
-- Chooses: [Figures in SVG](../libs/documents/releases/0.5.2/docs/rendering.md#SvgFigures)
+- Chooses: [Figures in SVG](../libs/documents/releases/0.6.1/docs/rendering.md#SvgFigures)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Strategy](../std/releases/0.34.0/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -804,23 +802,23 @@ Consequences: Graphs, legends and timelines are written by the engine, with the 
 
 ### The formats of a command's documents
 
-`AnswersAsChosen` · `src/rendering.ts:151` · status: **held**
+`AnswersAsChosen` · `src/rendering.ts:152` · status: **held**
 
-What a command answers in documents (a view) is written at the terminal as text unless the line names another format: Markdown, with where each card is, or JSON, the intermediate format. The engine's own view writes with them.
+What a command answers in documents (a view) is written at the terminal as text unless the line names another format: Markdown, with where each card is, or JSON, the intermediate format. In the scenarios; on a machine, they come with libs/commands' composition (since commands 0.6.0).
 
-In [Local](architecture.md#Local), [Test](architecture.md#Test):
+In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersAtATerminal) | a function |
-| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersInMarkdown) | a function |
+| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersAtATerminal) | a function |
+| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersInMarkdown) | a function |
 | [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson) | a function |
 
 Context: --format is an option of every command (std's): the project chooses the formats it offers, its default first.
 
 - Decided by: trame
-- Chooses: [Documents at a terminal](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.5.2/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson)
-- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
+- Chooses: [Documents at a terminal](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson)
+- In: [Test](architecture.md#Test)
 - Follows: [Plugin](../std/releases/0.34.0/docs/patterns.md#Plugin)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary)
@@ -831,7 +829,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:403` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:387` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 
@@ -856,7 +854,7 @@ Context: An extension point is answered by every realization one choice makes, i
 
 ### The SDLC on the machine
 
-`SdlcOnTheMachine` · `src/sdlc.ts:175` · status: **unknown**
+`SdlcOnTheMachine` · `src/sdlc.ts:172` · status: **unknown**
 
 On the machine, the programs of the SDLC offer their commands to the engine that runs them, in its own process (since g119), open pages in Chromium driven by Playwright, and set the repository on GitHub by its command line, as the standard library realizes them.
 
@@ -880,7 +878,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:213` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:210` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
@@ -906,7 +904,7 @@ Context: On 17 November a machine whose browsers had moved refused the check of 
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:246` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:243` · status: **held**
 
 In the scenarios, the browser shows the page a scenario writes, and the repository is kept in memory.
 
@@ -931,7 +929,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:686` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:683` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -962,37 +960,52 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:702` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:699` · status: **unknown**
 
-What a build would change (trame plan) is the library's command, run in the engine's process on the project the engine prepared for it (std's ProjectInTheEngine), in place of the engine's own (g119): the commands of every project, written once on std's ports of the engine.
+The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
 In [Local](architecture.md#Local):
 
+Takes [The commands on a machine](../libs/commands/releases/0.6.1/docs/compositions.md#CommandsOnAMachine), and what it chooses:
+
 | Port | Answered by | Which is |
 |---|---|---|
-| the command build | [Build](../libs/commands/releases/0.5.0/docs/commands.md#Build) | a command of a library |
-| the command dev | [Dev](../libs/commands/releases/0.5.0/docs/commands.md#Dev) | a command of a library |
-| the command export | [Export](../libs/commands/releases/0.5.0/docs/commands.md#Export) | a command of a library |
-| the command payload | [Payload](../libs/commands/releases/0.5.0/docs/commands.md#Payload) | a command of a library |
-| the command plan | [Plan](../libs/commands/releases/0.5.0/docs/commands.md#Plan) | a command of a library |
-| the command snapshot | [Snapshot](../libs/commands/releases/0.5.0/docs/commands.md#Snapshot) | a command of a library |
-| the command view | [View](../libs/commands/releases/0.5.0/docs/commands.md#View) | a command of a library |
+| the command build | [Build](../libs/commands/releases/0.6.1/docs/commands.md#Build) | a command of a library |
+| the command dev | [Dev](../libs/commands/releases/0.6.1/docs/commands.md#Dev) | a command of a library |
+| the command export | [Export](../libs/commands/releases/0.6.1/docs/commands.md#Export) | a command of a library |
+| the command payload | [Payload](../libs/commands/releases/0.6.1/docs/commands.md#Payload) | a command of a library |
+| the command plan | [Plan](../libs/commands/releases/0.6.1/docs/commands.md#Plan) | a command of a library |
+| the command snapshot | [Snapshot](../libs/commands/releases/0.6.1/docs/commands.md#Snapshot) | a command of a library |
+| the command view | [View](../libs/commands/releases/0.6.1/docs/commands.md#View) | a command of a library |
+| [The language of the documents](../libs/documents/releases/0.6.1/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage) | a function |
+| [Packing the graph](../libs/documents/releases/0.6.1/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64) | an implementation |
+| [The page's style sheets](../libs/documents/releases/0.6.1/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary) | an implementation |
+| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersAtATerminal) | a function |
+| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersInMarkdown) | a function |
+| [Syntax of the page](../libs/documents/releases/0.6.1/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.6.1/docs/rendering.md#HtmlSyntax) | a function |
+| [Syntax of the documents written as files](../libs/documents/releases/0.6.1/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.6.1/docs/rendering.md#MarkdownSyntax) | a function |
+| [Figures of the documents written as files](../libs/documents/releases/0.6.1/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.6.1/docs/rendering.md#MermaidDiagrams) | a function |
+| [Syntax of the terminal](../libs/documents/releases/0.6.1/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.6.1/docs/rendering.md#PlainTextSyntax) | a function |
+| [Figures of the page](../libs/documents/releases/0.6.1/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.6.1/docs/rendering.md#SvgFigures) | a function |
+| [Figures of the terminal](../libs/documents/releases/0.6.1/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.6.1/docs/rendering.md#TextFigures) | a function |
 | [The project at hand](../std/releases/0.34.0/docs/engine.md#TheProject) | [The project the engine prepared](../std/releases/0.34.0/docs/engine.md#ProjectInTheEngine) | an implementation |
+| [Reading a language](../std/releases/0.34.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.34.0/docs/engine.md#ReadByTheEngine) | an implementation |
 | [The clock](../std/releases/0.34.0/docs/running.md#TheClock) | [The machine's clock](../std/releases/0.34.0/docs/running.md#MachineClock) | an implementation |
+| [Timers](../std/releases/0.34.0/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.34.0/docs/running.md#MachineTimers) | an implementation |
+| [Serving HTTP](../std/releases/0.34.0/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.34.0/docs/running.md#NodeHttpServing) | an implementation |
 | [Printing as it goes](../std/releases/0.34.0/docs/running.md#LinesPrinted) | [The standard output](../std/releases/0.34.0/docs/running.md#StandardOutput) | an implementation |
+| [Formats of an answer](../std/releases/0.34.0/docs/tooling.md#AnswerFormats) | [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson) | a function |
+| [Commands of a program](../std/releases/0.34.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.34.0/docs/tooling.md#CommandsInTheEngine) | an implementation |
+| [Project files](../std/releases/0.34.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.34.0/docs/tooling.md#MachineFiles) | an implementation |
 
 Context: The engine's commands reached its modules directly: a project could neither choose them nor specialize them, and a command of its own could not compute what they computed.
 
-Consequences: trame plan, build, snapshot, view, payload, export and dev run on a machine and in a session alike, chosen for Local only: the dispatch asks for no environment. trame dev prints as it goes on the standard output and reads the machine's clock. The engine's own stay until the generation that removes the commands every project then runs from the library.
-
-| Rejected | Why |
-|---|---|
-| The engine's own commands, kept | they would stay out of reach of every project's choice, and the engine the only one to reach its modules |
+Consequences: Chosen for Local only: the dispatch asks for no environment. The engine's own commands stay until the generation that removes them.
 
 - Decided by: trame
-- Chooses: [Plan](../libs/commands/releases/0.5.0/docs/commands.md#Plan), [Build](../libs/commands/releases/0.5.0/docs/commands.md#Build), [Snapshot](../libs/commands/releases/0.5.0/docs/commands.md#Snapshot), [View](../libs/commands/releases/0.5.0/docs/commands.md#View), [Payload](../libs/commands/releases/0.5.0/docs/commands.md#Payload), [Export](../libs/commands/releases/0.5.0/docs/commands.md#Export), [Dev](../libs/commands/releases/0.5.0/docs/commands.md#Dev), [The project the engine prepared](../std/releases/0.34.0/docs/engine.md#ProjectInTheEngine), [The machine's clock](../std/releases/0.34.0/docs/running.md#MachineClock), [The standard output](../std/releases/0.34.0/docs/running.md#StandardOutput)
+- Chooses: [In the language decided](../libs/documents/releases/0.6.1/docs/language.md#InTheDecidedLanguage), [Markdown writer](../libs/documents/releases/0.6.1/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../libs/documents/releases/0.6.1/docs/rendering.md#MermaidDiagrams), [Plain text writer](../libs/documents/releases/0.6.1/docs/rendering.md#PlainTextSyntax), [Figures as text](../libs/documents/releases/0.6.1/docs/rendering.md#TextFigures), [HTML writer](../libs/documents/releases/0.6.1/docs/rendering.md#HtmlSyntax), [Figures in SVG](../libs/documents/releases/0.6.1/docs/rendering.md#SvgFigures), [Documents at a terminal](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.6.1/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.34.0/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../libs/documents/releases/0.6.1/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.6.1/docs/page.md#GzipInBase64), [Plan](../libs/commands/releases/0.6.1/docs/commands.md#Plan), [Build](../libs/commands/releases/0.6.1/docs/commands.md#Build), [Snapshot](../libs/commands/releases/0.6.1/docs/commands.md#Snapshot), [View](../libs/commands/releases/0.6.1/docs/commands.md#View), [Payload](../libs/commands/releases/0.6.1/docs/commands.md#Payload), [Export](../libs/commands/releases/0.6.1/docs/commands.md#Export), [Dev](../libs/commands/releases/0.6.1/docs/commands.md#Dev), [Commands run in the engine](../std/releases/0.34.0/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../std/releases/0.34.0/docs/engine.md#ProjectInTheEngine), [The machine's files](../std/releases/0.34.0/docs/tooling.md#MachineFiles), [The machine's clock](../std/releases/0.34.0/docs/running.md#MachineClock), [The machine's timers](../std/releases/0.34.0/docs/running.md#MachineTimers), [A server of Node.js](../std/releases/0.34.0/docs/running.md#NodeHttpServing), [The standard output](../std/releases/0.34.0/docs/running.md#StandardOutput), [Read by the engine](../std/releases/0.34.0/docs/engine.md#ReadByTheEngine)
+- Takes: [The commands on a machine](../libs/commands/releases/0.6.1/docs/compositions.md#CommandsOnAMachine)
 - In: [Local](architecture.md#Local)
-- Follows: [Command](../std/releases/0.34.0/docs/patterns.md#Command)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries), [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame)
 
@@ -1000,7 +1013,7 @@ Consequences: trame plan, build, snapshot, view, payload, export and dev run on 
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:718` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:713` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1025,7 +1038,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:730` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:725` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1047,7 +1060,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:742` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:737` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1069,7 +1082,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:754` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:749` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 

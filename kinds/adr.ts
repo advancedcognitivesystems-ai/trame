@@ -1,13 +1,13 @@
-import { defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, AnyTarget, Status, KindName, EdgeName, ChangeWay, type Block, type Lib, type Node, type View, HoleCode } from "../trame/kernel"
+import { defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, AnyTarget, Status, KindName, EdgeName, ChangeWay, ReasonField, AdrEdge, type Block, type Lib, type Node, type View, HoleCode } from "../trame/kernel"
 import words from "./words"
 
 const say = words()
 
 /** What a choice says of itself: why the question arose, what follows from it, what was rejected and why. */
 export const reasonFields = {
-  context: field.text(say.adrContext()),
-  consequences: optional(field.text(say.adrConsequences())),
-  rejected: optional(field.map(say.adrRejected())),
+  [ReasonField.context]: field.text(say.adrContext()),
+  [ReasonField.consequences]: optional(field.text(say.adrConsequences())),
+  [ReasonField.rejected]: optional(field.map(say.adrRejected())),
 }
 const F = keysOf(reasonFields)
 /** The reasons a choice renders itself. */
@@ -19,12 +19,12 @@ const edges = {
   [EdgeName.serves]: optionalEdge(edge.many([KindName.goal], { label: say.adrServes(), inverse: say.adrServedBy() })),
   [EdgeName.appliedBy]: optionalEdge(edge.many([AnyTarget], { label: say.adrAppliedBy(), inverse: say.adrApplies() })),
   /** The architecture decisions of a library this one takes as its own (E3): their reasons are the project's too. */
-  adopts: optionalEdge(edge.many([KindName.adr], { label: say.adrAdopts(), inverse: say.adrAdoptedBy() })),
+  [AdrEdge.adopts]: optionalEdge(edge.many([KindName.adr], { label: say.adrAdopts(), inverse: say.adrAdoptedBy() })),
 }
 const E = keysOf(edges)
 
-/** Offered here and chosen nowhere: a realization or a pattern without a status, judged where it is chosen. */
-const offered = (v: View) => v.status === undefined && (v.kind === KindName.implementation || v.kind === KindName.pattern)
+/** Offered here and chosen nowhere: a realization, a pattern or a composition (since g139) without a status, judged where it is chosen. */
+const offered = (v: View) => v.status === undefined && (v.kind === KindName.implementation || v.kind === KindName.pattern || v.kind === KindName.binding)
 
 /** A text field, or nothing. */
 const textOf = (lib: Lib, x: unknown): string => (lib.values.isText(x) ? x : lib.texts.empty)

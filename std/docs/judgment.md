@@ -64,8 +64,13 @@ How a project judges the problems the language raises: the severity it gives eac
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | [Every warning an error](#EveryWarning) | [Judged strictly](scenarios.md#StrictJudgment) |
 | [Test](scenarios.md#Test) | [As the language says](#AsTheLanguageSays) | [Judged as the language says](scenarios.md#LanguageJudgment) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [As the language says](#AsTheLanguageSays), [Every warning an error](#EveryWarning)

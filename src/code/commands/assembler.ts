@@ -63,16 +63,27 @@ const body = (deps: Deps) => {
 
   /**
    * A component assembled for an environment from the graph as compiled, refused while the graph has an error: the
-   * command assemble, and a command of the project, which trame runs from its program (since g116).
+   * command assemble. A command of the project, which trame runs from its program (since g116), is refused only by an
+   * error of what it reaches, a node of its plan or the module of one (since g139): a graph with errors elsewhere still
+   * dispatches, so that its build says them.
    */
-  async function assembled(o: Options, ctx: Ctx, componentRef: string, envRef: string, only?: readonly string[]): Promise<{ files: Emitted[]; steps: number; assembly: Assembly }> {
+  async function assembled(o: Options, ctx: Ctx, componentRef: string, envRef: string, only?: readonly string[], dispatched?: boolean): Promise<{ files: Emitted[]; steps: number; assembly: Assembly }> {
     const { c } = ctx
-    const errors = c.diags.filter((d) => d.severity === Severity.error)
-    if (errors.length) {
-      refuse(o, [messages.assemblyRefusedForErrors(errors.length), ...errors.map((d) => concat([indent, d.node ? c.graph.view(d.node).ref : optional(d.module), parts, d.what]))])
+    const all = c.diags.filter((d) => d.severity === Severity.error)
+    const refusing = (errors: typeof all) => {
+      if (errors.length) {
+        refuse(o, [messages.assemblyRefusedForErrors(errors.length), ...errors.map((d) => concat([indent, d.node ? c.graph.view(d.node).ref : optional(d.module), parts, d.what]))])
+      }
     }
+    if (!dispatched) refusing(all)
     const { assembly: a, errors: refused } = await prepared(o, ctx, componentRef, envRef, only)
     if (!a) return refuse(o, [messages.assemblyRefused(), ...refused.map((e) => indent + e)])
+    if (dispatched) {
+      const reached = a.plan.steps.map((step) => c.graph.view(step.node))
+      const refs = new Set(reached.map((v) => v.ref))
+      const modules = new Set(reached.map((v) => v.module))
+      refusing(all.filter((d) => (d.node ? refs.has(c.graph.view(d.node).ref) : d.module !== undefined && modules.has(d.module))))
+    }
     const { files, errors: emitErrors } = emitAssembly(a)
     if (emitErrors.length) refuse(o, emitErrors)
     return { files, steps: a.plan.steps.length, assembly: a }

@@ -19,23 +19,21 @@ import { SheetsBesideTheLibrary, GzipInBase64 } from "#documents/page"
 /**
  * Bundle of the page
  * How esbuild bundles the page's program: a module, since the program waits at its top level for what it builds, for
- * browsers that run ES2022, without licence comments, in UTF-8.
+ * browsers that run ES2022, without licence comments, in UTF-8; given as a text, read as TypeScript, what it imports by a
+ * relative path found from where it would be written, by a plugin of that name.
  */
-export const PageBundle = decision<{ format: "esm"; target: string; legalComments: "none"; charset: "utf8" }>({
+export const PageBundle = decision<{ format: "esm"; target: string; legalComments: "none"; charset: "utf8"; loader: "ts"; program: { plugin: string; relative: string } }>({
   owner: "trame",
-  value: { format: "esm", target: "es2022", legalComments: "none", charset: "utf8" },
+  value: { format: "esm", target: "es2022", legalComments: "none", charset: "utf8", loader: "ts", program: { plugin: "trame-program", relative: "^\\.\\.?/" } },
 })
 
 /**
- * The page's program, bundled
- * The page's program as the assembly writes it for the environment Browser, bundled by esbuild once: what a command
- * that writes a page gives Page, and what the engine's API gives a command of a library (since g136).
+ * The page's program
+ * The component a project assembles for its page: libs/documents' (since documents 0.5.0), by its reference.
  */
-export const PageScript = fn({
+export const PageProgram = decision<{ component: string }>({
   owner: "trame",
-  serves: [ExecutableSpecification],
-  deps: { pageBundle: PageBundle, resources: Resources, bundler: Bundler },
-  body: code.file<typeof import("./code/page/script").default>("./code/page/script.ts"),
+  value: { component: "documents/browser.PageApp" },
 })
 
 /**
@@ -66,5 +64,5 @@ export const ThePageIsTheLibrarys = adr({
     "The engine writing the whole page through its API": "the page's look would stay out of reach of the projects",
   },
   serves: [ExecutableSpecification],
-  appliedBy: [PageScript, PageMadeOnTheMachine],
+  appliedBy: [PageMadeOnTheMachine],
 })

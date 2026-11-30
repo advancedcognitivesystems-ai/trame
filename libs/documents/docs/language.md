@@ -6,11 +6,28 @@
 
 ## Decisions
 
+<a id="DocumentsWrittenIn"></a>
+
+### The language the documents are written in
+
+`DocumentsWrittenIn` · `src/language.ts:51`
+
+British English, the language the views speak (their words, written in Trame's engine), with the marks Trame writes its documents with.
+
+| Case | Value |
+|---|---|
+| tag | en-GB |
+| punctuation | { parts:  · , items: , , givenBy:  ← , opensAside:  (, closesAside: ), clauses: ; , introduces: : , equals:  = , absent: — } |
+
+- Decided by: trame
+- Rejected: Given by the engine, a value the page would have to carry in the graph it holds, and read at its start; Each project's own, the views speak one language: a project's documents would mix two
+- Used by: [In the language decided](#InTheDecidedLanguage), [The language of the documents, written](scenarios.md#LanguageWritten)
+
 <a id="NumberDisplay"></a>
 
 ### How a number is written
 
-`NumberDisplay` · `src/language.ts:96`
+`NumberDisplay` · `src/language.ts:126`
 
 A value of the graph is written in decimal digits, with at most two decimals.
 
@@ -26,7 +43,7 @@ A value of the graph is written in decimal digits, with at most two decimals.
 
 ### The language of the library's words
 
-`WordsLanguage` · `src/language.ts:141`
+`WordsLanguage` · `src/language.ts:171`
 
 British English: the library's catalogs are written in it, the language Trame's engine speaks; a project that speaks another translates them, a catalog for each language.
 
@@ -39,25 +56,52 @@ British English: the library's catalogs are written in it, the language Trame's 
 - Language of: [Words of the page](page.md#PageWords), [Words of the renderers](rendering.md#RenderingMessages), [What the scenarios check](scenarios.md#ScenarioWords)
 - Used by: [Words of the page](page.md#PageWords)
 
+## Architecture decision
+
+<a id="TheViewsLanguage"></a>
+
+### The documents speak the views' language
+
+`TheViewsLanguage` · `src/language.ts:182` · status: **held**
+
+The views speak one language, the one their words are written in: what renders their documents writes its dates, its lists, its marks and its numbers in it, through a port every project realizes with the library's decision.
+
+Context: A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.
+
+Consequences: The engine's g.lib, the renderers and the page read the same nodes, in every project: the library decides the language once (since 0.6.0), and Trame's own catalogs say the same.
+
+| Rejected | Why |
+|---|---|
+| The library's language, fixed in its code | a decision nobody could amend, outside the graph |
+| Each project's decision of the language | the views' words are written once: a project that decided another would get documents in two languages |
+
+- Decided by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Applied by: [Dates](#Dates), [Lists](#Lists), [Punctuation](#Punctuation), [Values with their units](#Units), [In the language decided](#InTheDecidedLanguage)
+
 ## Port
 
 <a id="DocumentLanguage"></a>
 
 ### The language of the documents
 
-`DocumentLanguage` · `src/language.ts:43`
+`DocumentLanguage` · `src/language.ts:44`
 
-The language the documents are written in, which the views speak: its tag and its punctuation. A project realizes it with its decision of the language; another language is another realization, with its catalogs.
+The language the documents are written in, which the views speak: its tag and its punctuation. Every project realizes it with the library's decision; another language would be another decision, with the views' catalogs.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
-| [Test](scenarios.md#Test) | [Written in the language of the scenarios](scenarios.md#WrittenForTheScenarios) | [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage) |
+| [Test](scenarios.md#Test) | [In the language decided](#InTheDecidedLanguage) | [The scenarios' language](scenarios.md#InTheScenariosLanguage) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
-- Used by: [Show the graph](browser.md#ShowGraph), [Dates](#Dates), [Lists](#Lists), [Punctuation](#Punctuation), [Page](page.md#Page)
-- Implemented by: [Written in the language of the scenarios](scenarios.md#WrittenForTheScenarios)
+- Used by: [Show the graph](browser.md#ShowGraph), [Dev](../.trame/commands/docs/commands.md#Dev), [Dates](#Dates), [Lists](#Lists), [Punctuation](#Punctuation), [Page](page.md#Page)
+- Implemented by: [In the language decided](#InTheDecidedLanguage)
 
 ## Functions
 
@@ -65,7 +109,7 @@ The language the documents are written in, which the views speak: its tag and it
 
 ### Dates
 
-`Dates` · `src/language.ts:49` · status: **held**
+`Dates` · `src/language.ts:79` · status: **held**
 
 Writes a date of the graph (an ISO day, "2026-10-17") as people read it in the language of the documents.
 
@@ -73,15 +117,32 @@ Writes a date of the graph (an ISO day, "2026-10-17") as people read it in the l
 - Parameters: `language` ← [The language of the documents](#DocumentLanguage)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Used by: [Common rendering](rendering.md#Common), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Common rendering](rendering.md#Common), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
-- Applies: [The documents speak the engine's language](scenarios.md#TheEnginesLanguage)
+
+<a id="InTheDecidedLanguage"></a>
+
+### In the language decided
+
+`InTheDecidedLanguage` · `src/language.ts:68` · status: **held**
+
+The language of the documents, as the library decided it: what every project chooses, in every environment where its documents are written or shown.
+
+- Owner: trame
+- Parameters: `language` ← [The language the documents are written in](#DocumentsWrittenIn)
+- Body: inline, in the declaration
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Implements: [The language of the documents](#DocumentLanguage)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [The page in a browser](compositions.md#ThePageInABrowser), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Applies: [The documents speak the views' language](#TheViewsLanguage)
+- Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
 
 <a id="Lists"></a>
 
 ### Lists
 
-`Lists` · `src/language.ts:68` · status: **held**
+`Lists` · `src/language.ts:98` · status: **held**
 
 Joins the items of a list as people write it in the language of the documents: "A, B and C". The items stay as they are (a reference stays a reference); only the words between them are added.
 
@@ -89,15 +150,15 @@ Joins the items of a list as people write it in the language of the documents: "
 - Parameters: `language` ← [The language of the documents](#DocumentLanguage)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Used by: [Common rendering](rendering.md#Common), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Common rendering](rendering.md#Common), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
-- Applies: [The documents speak the engine's language](scenarios.md#TheEnginesLanguage)
 
 <a id="Punctuation"></a>
 
 ### Punctuation
 
-`Punctuation` · `src/language.ts:85` · status: **held**
+`Punctuation` · `src/language.ts:115` · status: **held**
 
 The marks of the language of the documents that separate the parts of a line, the same in every rendering (the terminal, Markdown, the page). How a value reads (a list, a map, a record) is said by a catalog.
 
@@ -105,15 +166,15 @@ The marks of the language of the documents that separate the parts of a line, th
 - Parameters: `language` ← [The language of the documents](#DocumentLanguage)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Plain text writer](rendering.md#PlainTextSyntax), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [What the last change changed](../.trame/commands/docs/commands.md#PayloadDifferences), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Plain text writer](rendering.md#PlainTextSyntax), [Figures in SVG](rendering.md#SvgFigures), [Figures as text](rendering.md#TextFigures), [The language of the documents, written](scenarios.md#LanguageWritten)
+- Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
-- Applies: [The documents speak the engine's language](scenarios.md#TheEnginesLanguage)
 
 <a id="Units"></a>
 
 ### Values with their units
 
-`Units` · `src/language.ts:106` · status: **held**
+`Units` · `src/language.ts:136` · status: **held**
 
 A number written in decimal digits; a value of a quantity of the graph in the largest of its units it makes a whole number of, in the words of that unit. A number of no quantity has no unit.
 
@@ -121,6 +182,6 @@ A number written in decimal digits; a value of a quantity of the graph in the la
 - Parameters: `display` ← [How a number is written](#NumberDisplay) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Applies: [The documents speak the views' language](#TheViewsLanguage)
 - Used by: [Common rendering](rendering.md#Common), [The language of the documents, written](scenarios.md#LanguageWritten)
 - Verified by: [The language of the documents, written](scenarios.md#LanguageWritten)
-- Applies: [The documents speak the engine's language](scenarios.md#TheEnginesLanguage)

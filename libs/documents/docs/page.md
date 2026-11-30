@@ -544,7 +544,7 @@ The paths the page is asked at, the bundle of the graph, the stream of its chang
 | host | localhost |
 
 - Decided by: trame
-- Used by: [Amendments sent to trame dev](browser.md#BrowserAmendments), [The globals of the page, and trame dev](browser.md#BrowserFeed)
+- Used by: [Amendments sent to trame dev](browser.md#BrowserAmendments), [The globals of the page, and trame dev](browser.md#BrowserFeed), [Dev](../.trame/commands/docs/commands.md#Dev), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage)
 
 <a id="MachineHighlighting"></a>
 
@@ -700,11 +700,16 @@ What a command that exports a page does to the graph it carries: compressed as t
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [gzip, in base64](#GzipInBase64) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [gzip, in base64](#GzipInBase64) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [gzip, in base64](#GzipInBase64) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
+- Used by: [Export](../.trame/commands/docs/commands.md#Export)
 - Implemented by: [gzip, in base64](#GzipInBase64)
 
 <a id="PageSheets"></a>
@@ -717,9 +722,13 @@ The text of the page's style sheet and of the rules of a narrow screen, as they 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine) |
 | [Test](scenarios.md#Test) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [Style sheets read beside the library](scenarios.md#SheetsRead) |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
 - Owner: trame
 - Effects: read
@@ -741,10 +750,10 @@ The page put together: its shell, its theme and the style of a standalone docume
 - Body: `./code/page/page.ts` (typescript)
 - Effects: asynchronous, read
 - Serves: [A graph shown in a page, for every project](product.md#ShownInAPage)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [A page made](scenarios.md#ThePageIsMade)
 - Styled by: [Style sheet of a narrow screen](#NarrowScreenStyle), [Style sheet of the page](#PageStyle)
 - Applies: [A style sheet writes no value](#StyleThroughVariables)
 - Verified by: [A page made](scenarios.md#ThePageIsMade)
-- Used by: [A page made](scenarios.md#ThePageIsMade)
 
 ## Style sheets
 
@@ -791,7 +800,7 @@ The messages are written in `./code/page/words.ts`.
 - Owner: trame
 - Parameters: `language` ← [The language of the library's words](language.md#WordsLanguage)
 - Written in: [The language of the library's words](language.md#WordsLanguage)
-- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [Page](#Page), [Figures in SVG](rendering.md#SvgFigures), [The explorer of a large graph](scenarios.md#TheExplorerDraws), [A page made](scenarios.md#ThePageIsMade)
+- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [Page](#Page), [Figures in SVG](rendering.md#SvgFigures), [The explorer of a large graph](scenarios.md#TheExplorerDraws), [A page made](scenarios.md#ThePageIsMade)
 
 ## Implementations
 
@@ -799,7 +808,7 @@ The messages are written in `./code/page/words.ts`.
 
 ### gzip, in base64
 
-`GzipInBase64` · `src/page.ts:207`
+`GzipInBase64` · `src/page.ts:207` · status: **held**
 
 The graph a page carries, compressed by Node.js's zlib and written in the encoding "A page carries its graph compressed" names: what the browser's DecompressionStream makes whole again.
 
@@ -807,6 +816,8 @@ The graph a page carries, compressed by Node.js's zlib and written in the encodi
 - Parameters: `packing` ← [A page carries its graph compressed](#PackedGraph)
 - Body: `./code/page/gzip.ts` (typescript)
 - Implements: [Packing the graph](#GraphPacking)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [The page made on a machine](compositions.md#ThePageOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Verified by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported)
 
 <a id="SheetsBesideTheLibrary"></a>
 
@@ -820,5 +831,5 @@ The page's style sheets read from the library's files, where its version keeps t
 - Parameters: `files` ← [Where the page's style sheets are](#PageSheetFiles) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings)
 - Body: `./code/page/sheets.ts` (typescript)
 - Implements: [The page's style sheets](#PageSheets)
-- Chosen by: [Style sheets read beside the library](scenarios.md#SheetsRead)
-- Verified by: [A page made](scenarios.md#ThePageIsMade)
+- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [The page made on a machine](compositions.md#ThePageOnAMachine), [Style sheets read beside the library](scenarios.md#SheetsRead), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Verified by: [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [A page made](scenarios.md#ThePageIsMade)

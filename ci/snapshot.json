@@ -549,10 +549,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "138",
+        "version": "140",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g138"
+        "at": "../generations/g140"
       }
     },
     {
@@ -945,6 +945,89 @@
             "output": "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/../../..\"\n(cd \".\" && npm ci)\n(cd \"std\" && npm ci)\n(cd \"apps/poselia\" && npm ci)\n(cd \"std\" && npx playwright install --with-deps chromium)\ncd \"apps/poselia\"\n../../trame.sh ship Preview --by \"$by\"\n"
           }
         ]
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../libs/commands/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "trame",
+        "packageName": "documents",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../libs/documents/releases/0.6.1"
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.stdLibrary",
+      "kind": "package",
+      "title": "std",
+      "fields": {
+        "owner": "trame",
+        "packageName": "std",
+        "version": "0.34.0",
+        "joins": "library",
+        "at": "../std/releases/0.34.0"
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       }
     },
     {
@@ -1344,6 +1427,46 @@
       "from": "shell.ShellScript",
       "to": "npm.Npm",
       "kind": "deps"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.documentsLibrary",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.stdLibrary",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
     },
     {
       "from": "yaml.Yaml",

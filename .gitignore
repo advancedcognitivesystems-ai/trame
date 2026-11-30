@@ -2,6 +2,12 @@ node_modules/
 **/.trame/runs/
 **/.data/
 examples/reservations/out/
+std/out/
+ci/out/
+libs/*/out/
+apps/poselia/out/*/commands.ts
+apps/poselia/out/*/commands.node.ts
+examples/*/out/*/commands.ts
 out/session/
 out/local/trame-sdlc.ts
 out/local/trame-sdlc.node.ts

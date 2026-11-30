@@ -28,11 +28,20 @@ flowchart TB
     n12["The library of geometry<br/><small>Artefact</small>"]:::unknown
     n13["How a version is made<br/><small>Policy</small>"]:::neutral
   end
+  subgraph taken["Geometry · What it takes"]
+    n14["Browser<br/><small>Environment</small>"]:::neutral
+    n15["commands<br/><small>Package</small>"]:::neutral
+    n16["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n17["documents<br/><small>Package</small>"]:::neutral
+    n18["Local<br/><small>Environment</small>"]:::neutral
+    n19["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n20["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  end
   subgraph vectors["Geometry · Vectors"]
-    n14["The axes<br/><small>Decision</small>"]:::neutral
-    n15["The tolerance<br/><small>Decision</small>"]:::neutral
-    n16["Vectors<br/><small>Algebraic structure</small>"]:::held
-    n17["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
+    n21["The axes<br/><small>Decision</small>"]:::neutral
+    n22["The tolerance<br/><small>Decision</small>"]:::neutral
+    n23["Vectors<br/><small>Algebraic structure</small>"]:::held
+    n24["A vector is three numbers<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Written with| n1
   n0 -->|Serves| n6
@@ -48,13 +57,20 @@ flowchart TB
   n11 -->|Serves| n6
   n13 -->|Its obligations| n9
   n13 -->|Its obligations| n11
-  n16 -->|Serves| n6
-  n16 -->|Depends on| n14
-  n16 -->|Depends on| n15
-  n16 -->|Depends on| n0
+  n15 -->|Serves| n6
+  n16 -->|In| n18
   n17 -->|Serves| n6
-  n17 -->|Applied by| n16
-  n17 -->|Applied by| n0
+  n19 -->|In| n14
+  n20 -->|Serves| n6
+  n20 -->|Applied by| n16
+  n20 -->|Applied by| n19
+  n23 -->|Serves| n6
+  n23 -->|Depends on| n21
+  n23 -->|Depends on| n22
+  n23 -->|Depends on| n0
+  n24 -->|Serves| n6
+  n24 -->|Applied by| n23
+  n24 -->|Applied by| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

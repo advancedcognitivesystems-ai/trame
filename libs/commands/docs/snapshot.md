@@ -155,6 +155,30 @@ Message catalog · `CommandWords`
 - Written in: The language the commands speak
 - Depends on: The language the commands speak
 
+## Commands · Compositions
+
+### The commands, taken whole
+
+Architecture decision · `CommandsTakenWhole`
+
+- Decided by: trame
+- Context: Every project chooses the same commands and the same realizations for them: written in each, the list would be copied, and fall out of step with each release.
+- Consequences: A project takes the composition by a choice of its own and adopts this decision; trame init writes both. A command added to the library reaches every project with a release.
+- Rejected: The choices written by each project, the same list everywhere, copied, to keep in step with the library by hand
+- Serves: Commands every project runs, written once
+- Applied by: The commands on a machine
+
+### The commands on a machine
+
+Technical choice · `CommandsOnAMachine`
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Consequences: The commands run in the engine's process, which imports their program once; the dispatch asks for no environment when a project takes them in one. trame dev prints as it goes on the standard output and reads the machine's clock.
+- Rejected: The engine's own commands, kept, they would stay out of reach of every project's choice, and the engine the only one to reach its modules
+- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev
+- Serves: Commands every project runs, written once
+
 ## Commands · Packages
 
 ### The library of continuous integration
@@ -175,10 +199,10 @@ Package · `Documents`
 
 - Owner: trame
 - Name: documents
-- Version: 0.5.2
+- Version: 0.6.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../documents/releases/0.5.2
+- Its path: ../documents/releases/0.6.1
 - Serves: Commands every project runs, written once
 
 ### Trame
@@ -187,9 +211,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 138
+- Version: 140
 - How it joins the graph: language
-- Its path: ../../generations/g138
+- Its path: ../../generations/g140
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -309,6 +333,30 @@ Release · `R0_5_0`
 - Language: shared
 - Serves: Commands every project runs, written once
 
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-11-29
+- What changes: A composition offered whole: the commands every project runs, with what they need on a machine; documents 0.6.0
+- Fingerprint: 0fddfa2555f5fcd8
+- Language: shared
+- Serves: Commands every project runs, written once
+
+### Version 0.6.1
+
+Release · `R0_6_1`
+
+- Released by: trame
+- Version: 0.6.1
+- Released on: 2026-11-29
+- What changes: The commands, taken whole: the decision named apart from the documents'; documents 0.6.1
+- Fingerprint: c2c8697989e35673
+- Language: shared
+- Serves: Commands every project runs, written once
+
 ## Commands · Scenarios
 
 ### The small project's page
@@ -352,7 +400,7 @@ Architecture decision · `WrittenAsAProjectDoes` · **held**
 - Consequences: What a build writes is what the engine's build wrote, character for character: the same views, the same renderer, the same places.
 - Rejected: A renderer of the commands' own, the walk and the words of the documents repeated
 - Serves: Commands every project runs, written once
-- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language of libs/documents' scenarios, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served
+- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language libs/documents decided, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served
 
 ### Which project the scenarios compile
 
@@ -396,12 +444,12 @@ Technical choice · `DocumentsAsFiles` · **held**
 - In: Test, Served
 - Serves: Commands every project runs, written once
 
-### In the language of libs/documents' scenarios
+### In the language libs/documents decided
 
 Technical choice · `DocumentsLanguage` · **held**
 
 - Decided by: trame
-- Context: The documents speak the language of the engine that compiles the graph: in a library's scenarios, a language decided for them.
+- Context: The documents speak the views' language, which libs/documents decides (since its 0.6.0): the scenarios write in it as every project does.
 - In: Test, Served
 - Serves: Commands every project runs, written once
 
@@ -652,3 +700,45 @@ Policy · `VersionMode`
 
 - Owner: trame
 - Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe, Its callers identified
+
+## Commands · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **held**
+
+- Decided by: trame
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Commands every project runs, written once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev
+- Takes: The commands on a machine
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: trame
+
+### Local
+
+Environment · `Local`
+
+- Owner: trame

@@ -2,12 +2,13 @@
 
 *The choices that shape the product without being values, in force on 29 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **2 architecture decisions, 2 held by the nodes that apply them**
+> **3 architecture decisions, 3 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [An entity is described once](principles.md#DescribedOnce) | **held** | [A value of the description it is of](documents.md#Conforms), [Documents kept in the preferences](documents.md#DocumentsInPreferences), [A value migrated](documents.md#Migrate), [What a shipment stores migrates](obligations.md#Migrated), [Records in SQL](records.md#RecordsInSql) |
 | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | **held** | [Documents, in memory](scenarios.md#InMemory), [PostgreSQL's dialect, read](scenarios.md#PostgresForScenarios), [Tables seeded, in memory](scenarios.md#SeededForScenarios), [SQLite, in memory](scenarios.md#SqliteForScenarios) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Data · Principles
 
@@ -55,3 +56,22 @@ Consequences: SQLite runs in the scenarios' process; PostgreSQL is only read, it
 - Decided by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
 - Applied by: [Documents, in memory](scenarios.md#InMemory), [SQLite, in memory](scenarios.md#SqliteForScenarios), [Tables seeded, in memory](scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](scenarios.md#PostgresForScenarios)
+
+## Data · What it takes
+
+<a id="TakenFromTheLibraries"></a>
+
+### Taken from the libraries
+
+`TakenFromTheLibraries` · `src/taken.ts:51` · status: **held**
+
+The commands every project runs and its page, as the libraries compose them, taken whole.
+
+Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+
+Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+
+- Decided by: trame
+- Serves: [Data described once](product.md#DataDescribedOnce)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Adopts: [The commands, taken whole](../.trame/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../.trame/documents/docs/compositions.md#DocumentsTakenWhole)

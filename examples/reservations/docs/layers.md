@@ -170,6 +170,12 @@ flowchart TB
   subgraph support["Support requests"]
     n131["Ultra period requested by support<br/><small>Amendment</small>"]:::neutral
   end
+  subgraph taken["Reservations · What it takes"]
+    n132["Browser<br/><small>Environment</small>"]:::neutral
+    n133["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::unknown
+    n134["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n135["Taken from the libraries<br/><small>Architecture decision</small>"]:::unknown
+  end
   n0 -->|Serves| n19
   n1 -->|Serves| n24
   n1 -->|Part of| n15
@@ -415,6 +421,11 @@ flowchart TB
   n126 -->|Serves| n19
   n127 -->|Ships| n122
   n131 -->|Amends| n20
+  n133 -->|In| n49
+  n134 -->|In| n132
+  n135 -->|Serves| n19
+  n135 -->|Applied by| n133
+  n135 -->|Applied by| n134
   n25 -.->|Depends on| n20
   n34 -.->|Depends on| n35
   n34 -.->|Depends on| n26

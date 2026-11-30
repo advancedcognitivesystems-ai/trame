@@ -4,29 +4,28 @@
 // It does not compile the graph at startup. No dated change of the graph after its date reaches it.
 
 import { frozen } from "../../trame/internal"
-import { CommandWords } from "../../libs/commands/releases/0.5.0/src/commands.ts"
-import { AttributeSelector, ClassSelector, CssDeclaration, CssRule, CssVariable, CustomProperty, Doctype, EscapedText, HtmlAttributes, HtmlBlock, HtmlElement, HtmlEndTag, HtmlHeading, HtmlStartTag, JsonInScript, MediaFeature, MediaRule, NegationSelector, PathData, ScriptElement, SelfClosingTag } from "../../libs/documents/releases/0.5.2/src/html.ts"
-import { Dates, Lists, Punctuation, Units } from "../../libs/documents/releases/0.5.2/src/language.ts"
-import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.5.2/src/markdown.ts"
-import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.5.2/src/mermaid.ts"
-import { Banner, Brand, CompilationState, DatePicker, DocumentHead, DocumentPicker, FigureMarkers, FontLinks, Logo, MainArea, NarrowScreenRule, Navigation, PageDocument, PageScripts, RenderingToggle, Shell, SideBar, StatusStyle, Theme } from "../../libs/documents/releases/0.5.2/src/page.ts"
-import { FileRendering, PageRendering, TerminalRendering } from "../../libs/documents/releases/0.5.2/src/rendering.ts"
-import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.5.2/src/text.ts"
+import { CommandWords } from "../../libs/commands/releases/0.6.1/src/commands.ts"
+import { CssDeclaration, CssRule, CustomProperty, Doctype, HtmlAttributes, HtmlElement, HtmlEndTag, HtmlStartTag, ScriptElement } from "../../libs/documents/releases/0.6.1/src/html.ts"
+import { Dates, InTheDecidedLanguage, Lists, Punctuation, Units } from "../../libs/documents/releases/0.6.1/src/language.ts"
+import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.6.1/src/markdown.ts"
+import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.6.1/src/mermaid.ts"
+import { PageDocument } from "../../libs/documents/releases/0.6.1/src/page.ts"
+import { FileRendering, TerminalRendering } from "../../libs/documents/releases/0.6.1/src/rendering.ts"
+import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.6.1/src/text.ts"
 import { TrameCli } from "../../src/architecture.ts"
 import { DeliveredStyle } from "../../src/delivery.ts"
 import { Asking, ClockAnswers, FilesAnswer, InstallerAnswers, ProgramsAnswer, RegistryAnswers, RunsAnswer, ServerAnswers, TimerAnswers, TreesAnswer } from "../../src/doctor.ts"
-import { OurDocumentLanguage, VisibleText } from "../../src/documents.ts"
+import { VisibleText } from "../../src/documents.ts"
 import { Positions, References } from "../../src/engine.ts"
 import { AcceptCandidate } from "../../src/generations.ts"
 import { AnswersWithoutCrashing, BlockingHoleHasOwner, ClosedResolution, CompleteDeclaration, CompleteViewDeclaration, HoleHasCode, IntermediateFormatOnly, OrderFree, SameInputSameAnswer, UnknownWithoutEvidence } from "../../src/laws.ts"
 import { LibraryOfAModule, ReleaseIsSettled } from "../../src/libraries.ts"
-import { AdvanceMessages, CommandMessages, CompilerMessages, DevMessages, DriverMessages, LawMessages, OutputMessages, PlatformMessages, ViewMessages } from "../../src/messages.ts"
+import { AdvanceMessages, CommandMessages, CompilerMessages, DriverMessages, LawMessages, OutputMessages, PlatformMessages, ViewMessages } from "../../src/messages.ts"
 import { VersionOrder } from "../../src/packages.ts"
 import { SeverityOrder } from "../../src/product.ts"
 import { ShipOnlyWhatHolds } from "../../src/shipping.ts"
 import { LiteralRoles } from "../../src/syntax.ts"
 import { HclAttribute, HclComment, HclString, HclValue, ModuleBlock } from "../../src/terraform.ts"
-import { EngineWords } from "../../std/releases/0.34.0/src/engine.ts"
 import { LineWords } from "../../std/releases/0.34.0/src/tooling.ts"
 import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../std/releases/0.34.0/src/typescript.ts"
 import body_nodeTerminal from "../../src/code/platform/terminal.ts"
@@ -71,8 +70,8 @@ import body_compilationApi from "../../src/code/engine/compilation-api.ts"
 import body_laws from "../../src/code/engine/laws.ts"
 import body_views from "../../src/code/engine/views.ts"
 import body_lock from "../../src/code/engine/lock.ts"
-import body_renderingMessages from "../../libs/documents/releases/0.5.2/src/code/rendering/messages.ts"
-import body_common from "../../libs/documents/releases/0.5.2/src/code/rendering/common.ts"
+import body_renderingMessages from "../../libs/documents/releases/0.6.1/src/code/rendering/messages.ts"
+import body_common from "../../libs/documents/releases/0.6.1/src/code/rendering/common.ts"
 import body_nodeProcess from "../../src/code/platform/process.ts"
 import body_systemClock from "../../src/code/platform/system-clock.ts"
 import body_projectCommands from "../../src/code/commands/project-commands.ts"
@@ -80,14 +79,11 @@ import body_machineOutputs from "../../src/code/engine/machine.ts"
 import body_payloadBuilder from "../../src/code/engine/payload.ts"
 import body_dateBundle from "../../src/code/engine/date-bundle.ts"
 import body_watching from "../../src/code/engine/watching.ts"
-import body_pageResources from "../../src/code/platform/page-resources.ts"
-import body_esbuild from "../../src/code/platform/esbuild.ts"
-import body_pageScript from "../../src/code/page/script.ts"
 import body_preparation from "../../src/code/commands/preparation.ts"
 import body_nodePrograms from "../../src/code/platform/programs.ts"
 import body_releaseRecords from "../../src/code/commands/releases.ts"
 import body_advance from "../../src/code/commands/advance.ts"
-import body_buildComparison from "../../libs/commands/releases/0.5.0/src/code/comparison.ts"
+import body_buildComparison from "../../libs/commands/releases/0.6.1/src/code/comparison.ts"
 import body_amending from "../../src/code/commands/amending.ts"
 import body_inPlaceSources from "../../src/code/platform/in-place-sources.ts"
 import body_amend from "../../src/code/commands/amend.ts"
@@ -96,44 +92,32 @@ import body_assembler from "../../src/code/commands/assembler.ts"
 import body_assemble from "../../src/code/commands/assemble.ts"
 import body_npmReports from "../../src/code/platform/npm-reports.ts"
 import body_audit from "../../src/code/commands/audit.ts"
-import body_rendering from "../../libs/documents/releases/0.5.2/src/code/rendering/document.ts"
-import body_mermaidDiagrams from "../../libs/documents/releases/0.5.2/src/code/rendering/mermaid.ts"
-import body_markdownSyntax from "../../libs/documents/releases/0.5.2/src/code/rendering/markdown.ts"
-import body_textFigures from "../../libs/documents/releases/0.5.2/src/code/rendering/text-figures.ts"
-import body_plainTextSyntax from "../../libs/documents/releases/0.5.2/src/code/rendering/text.ts"
-import body_build from "../../src/code/commands/build.ts"
-import body_answersAtATerminal from "../../libs/documents/releases/0.5.2/src/code/rendering/answers-at-a-terminal.ts"
-import body_answersInMarkdown from "../../libs/documents/releases/0.5.2/src/code/rendering/answers-in-markdown.ts"
+import body_rendering from "../../libs/documents/releases/0.6.1/src/code/rendering/document.ts"
+import body_textFigures from "../../libs/documents/releases/0.6.1/src/code/rendering/text-figures.ts"
+import body_plainTextSyntax from "../../libs/documents/releases/0.6.1/src/code/rendering/text.ts"
+import body_answersAtATerminal from "../../libs/documents/releases/0.6.1/src/code/rendering/answers-at-a-terminal.ts"
+import body_mermaidDiagrams from "../../libs/documents/releases/0.6.1/src/code/rendering/mermaid.ts"
+import body_markdownSyntax from "../../libs/documents/releases/0.6.1/src/code/rendering/markdown.ts"
+import body_answersInMarkdown from "../../libs/documents/releases/0.6.1/src/code/rendering/answers-in-markdown.ts"
 import body_answersInJson from "../../std/releases/0.34.0/src/code/tooling/answers-in-json.ts"
-import body_viewRefused from "../../libs/commands/releases/0.5.0/src/code/view-refused.ts"
+import body_viewRefused from "../../libs/commands/releases/0.6.1/src/code/view-refused.ts"
 import body_renderView from "../../src/code/commands/render-view.ts"
-import body_commandOrView from "../../src/code/commands/command-or-view.ts"
+import body_esbuild from "../../src/code/platform/esbuild.ts"
 import body_namesLed from "../../src/code/delivery/names-led.ts"
+import body_projectPage from "../../src/code/page/project-page.ts"
+import body_commandOrView from "../../src/code/commands/command-or-view.ts"
 import body_deliver from "../../src/code/commands/deliver.ts"
-import body_machineTimers from "../../std/releases/0.34.0/src/code/running/machine-timers.ts"
 import body_nodeHttpServing from "../../std/releases/0.34.0/src/code/running/node-http.ts"
-import body_payloadDifferences from "../../libs/commands/releases/0.5.0/src/code/differences.ts"
-import body_sheetsBesideTheLibrary from "../../libs/documents/releases/0.5.2/src/code/page/sheets.ts"
-import body_pageWords from "../../libs/documents/releases/0.5.2/src/code/page/words.ts"
-import body_readByTheEngine from "../../std/releases/0.34.0/src/code/engine/read-by-the-engine.ts"
-import body_page from "../../libs/documents/releases/0.5.2/src/code/page/page.ts"
-import body_svgFigures from "../../libs/documents/releases/0.5.2/src/code/rendering/svg-figures.ts"
-import body_htmlSyntax from "../../libs/documents/releases/0.5.2/src/code/rendering/html.ts"
-import body_devServer from "../../src/code/engine/dev-server.ts"
-import body_dev from "../../src/code/commands/dev.ts"
+import body_machineTimers from "../../std/releases/0.34.0/src/code/running/machine-timers.ts"
 import body_npmInstall from "../../src/code/platform/npm-install.ts"
 import body_addOns from "../../src/code/commands/add-ons.ts"
 import body_doctor from "../../src/code/commands/doctor.ts"
-import body_sameAsToday from "../../libs/commands/releases/0.5.0/src/code/same-as-today.ts"
-import body_emitPayload from "../../src/code/commands/payload.ts"
 import body_exampleRewriting from "../../src/code/commands/example-rewriting.ts"
 import body_examples from "../../src/code/commands/examples.ts"
-import body_gzipInBase64 from "../../libs/documents/releases/0.5.2/src/code/page/gzip.ts"
-import body_export from "../../src/code/commands/export.ts"
 import body_help from "../../src/code/commands/help.ts"
 import body_referencesModule from "../../src/code/commands/references.ts"
+import body_taking from "../../src/code/commands/taking.ts"
 import body_init from "../../src/code/commands/init.ts"
-import body_plan from "../../src/code/commands/plan.ts"
 import body_publish from "../../src/code/commands/publish.ts"
 import body_sdlcEvidence from "../../src/code/commands/sdlc-evidence.ts"
 import body_recordEvidence from "../../src/code/commands/evidence.ts"
@@ -142,8 +126,6 @@ import body_shipmentRunPlan from "../../src/code/commands/run-plan.ts"
 import body_ship from "../../src/code/commands/ship.ts"
 import body_release from "../../src/code/commands/release.ts"
 import body_run from "../../src/code/commands/run.ts"
-import body_showView from "../../src/code/commands/show-view.ts"
-import body_takeSnapshot from "../../src/code/commands/snapshot.ts"
 import body_testKinds from "../../src/code/commands/test-kinds.ts"
 import body_upgrade from "../../src/code/commands/upgrade.ts"
 import body_writeManifest from "../../src/code/commands/manifest.ts"
@@ -249,11 +231,13 @@ const runsOnDisk = await body_runsOnDisk({ layout, files: engineFiles, engines: 
 // "Documentation comment" · decision
 const docComment = {"titleLines":1,"joint":" "}
 // "Language" · decision
-const language = {"tag":"en-GB","punctuation":{"parts":" · ","items":", ","givenBy":" ← ","opensAside":" (","closesAside":")","clauses":"; ","introduces":": ","equals":" = ","absent":"—"}}
-// "The documents in Trame's language" · function, for "The language of the documents"
-const ourDocumentLanguage = await frozen.body(OurDocumentLanguage)({ language })
+const language = {"tag":"en-GB"}
+// "The language the documents are written in" · decision
+const documentsWrittenIn = {"tag":"en-GB","punctuation":{"parts":" · ","items":", ","givenBy":" ← ","opensAside":" (","closesAside":")","clauses":"; ","introduces":": ","equals":" = ","absent":"—"}}
+// "In the language decided" · function, for "The language of the documents"
+const inTheDecidedLanguage = await frozen.body(InTheDecidedLanguage)({ language: documentsWrittenIn })
 // "Lists" · function
-const lists = await frozen.body(Lists)({ language: frozen.limited(ourDocumentLanguage, ["tag"]) })
+const lists = await frozen.body(Lists)({ language: frozen.limited(inTheDecidedLanguage, ["tag"]) })
 // "Messages of the compiler" · message catalog
 const compilerMessages = await frozen.body(CompilerMessages)({ language, lists })
 // "Text run as code" · vocabulary
@@ -265,9 +249,9 @@ const preludeApi = {"directory":"/trame/","endings":["/trame/kernel","/trame/ker
 // "Static reading" · function
 const staticAnalysis = await body_staticAnalysis({ commandDepth: 3, specifiers: nodeModuleSpecifiers, syntax: typeScriptSyntax, references, file: textFile, options: typeScriptOptions, ts: frozen.limited(realTypeScript, ["tokenToString","getPositionOfLineAndCharacter","getLineAndCharacterOfPosition","isWhiteSpaceLike","isWhiteSpaceSingleLine","isLineBreak","couldStartTrivia","forEachLeadingCommentRange","forEachTrailingCommentRange","reduceEachLeadingCommentRange","reduceEachTrailingCommentRange","getLeadingCommentRanges","getTrailingCommentRanges","getShebang","isIdentifierStart","isIdentifierPart","createScanner","isExternalModuleNameRelative","sortAndDeduplicateDiagnostics","getDefaultLibFileName","textSpanEnd","textSpanIsEmpty","textSpanContainsPosition","textSpanContainsTextSpan","textSpanOverlapsWith","textSpanOverlap","textSpanIntersectsWithTextSpan","textSpanIntersectsWith","decodedTextSpanIntersectsWith","textSpanIntersectsWithPosition","textSpanIntersection","createTextSpan","createTextSpanFromBounds","textChangeRangeNewSpan","textChangeRangeIsUnchanged","createTextChangeRange","collapseTextChangeRangesAcrossMultipleVersions","getTypeParameterOwner","isParameterPropertyDeclaration","isEmptyBindingPattern","isEmptyBindingElement","walkUpBindingElementsAndPatterns","getCombinedModifierFlags","getCombinedNodeFlags","validateLocaleAndSetLanguage","getOriginalNode","findAncestor","isParseTreeNode","getParseTreeNode","escapeLeadingUnderscores","unescapeLeadingUnderscores","idText","identifierToKeywordKind","symbolName","getNameOfJSDocTypedef","getNameOfDeclaration","getDecorators","getModifiers","getJSDocParameterTags","getJSDocTypeParameterTags","hasJSDocParameterTags","getJSDocAugmentsTag","getJSDocImplementsTags","getJSDocClassTag","getJSDocPublicTag","getJSDocPrivateTag","getJSDocProtectedTag","getJSDocReadonlyTag","getJSDocOverrideTagNoCache","getJSDocDeprecatedTag","getJSDocEnumTag","getJSDocThisTag","getJSDocReturnTag","getJSDocTemplateTag","getJSDocSatisfiesTag","getJSDocTypeTag","getJSDocType","getJSDocReturnType","getJSDocTags","getAllJSDocTags","getAllJSDocTagsOfKind","getTextOfJSDocComment","getEffectiveTypeParameterDeclarations","getEffectiveConstraintOfTypeParameter","isMemberName","isPropertyAccessChain","isElementAccessChain","isCallChain","isOptionalChain","isNullishCoalesce","isConstTypeReference","skipPartiallyEmittedExpressions","isNonNullChain","isBreakOrContinueStatement","isNamedExportBindings","isJSDocPropertyLikeTag","isTokenKind","isToken","isLiteralExpression","isTemplateLiteralToken","isTemplateMiddleOrTemplateTail","isImportOrExportSpecifier","isTypeOnlyImportDeclaration","isTypeOnlyExportDeclaration","isTypeOnlyImportOrExportDeclaration","isPartOfTypeOnlyImportOrExportDeclaration","isStringTextContainingNode","isImportAttributeName","isModifier","isEntityName","isPropertyName","isBindingName","isFunctionLike","isClassElement","isClassLike","isAccessor","isAutoAccessorPropertyDeclaration","isModifierLike","isTypeElement","isClassOrTypeElement","isObjectLiteralElementLike","isTypeNode","isFunctionOrConstructorTypeNode","isArrayBindingElement","isPropertyAccessOrQualifiedName","isCallLikeExpression","isCallOrNewExpression","isTemplateLiteral","isLeftHandSideExpression","isLiteralTypeLiteral","isExpression","isAssertionExpression","isIterationStatement","isConciseBody","isForInitializer","isModuleBody","isNamedImportBindings","isDeclarationStatement","isStatement","isModuleReference","isJsxTagNameExpression","isJsxChild","isJsxAttributeLike","isStringLiteralOrJsxExpression","isJsxOpeningLikeElement","isJsxCallLike","isCaseOrDefaultClause","isJSDocCommentContainingNode","isSetAccessor","isGetAccessor","hasOnlyExpressionInitializer","isObjectLiteralElement","isStringLiteralLike","isJSDocLinkLike","hasRestParameter","isRestParameter","isInternalDeclaration","isPartOfTypeNode","getJSDocCommentsAndTags","createSourceMapSource","setOriginalNode","disposeEmitNodes","setEmitFlags","getSourceMapRange","setSourceMapRange","getTokenSourceMapRange","setTokenSourceMapRange","getCommentRange","setCommentRange","getSyntheticLeadingComments","setSyntheticLeadingComments","addSyntheticLeadingComment","getSyntheticTrailingComments","setSyntheticTrailingComments","addSyntheticTrailingComment","moveSyntheticComments","getConstantValue","setConstantValue","addEmitHelper","addEmitHelpers","removeEmitHelper","getEmitHelpers","moveEmitHelpers","isNumericLiteral","isBigIntLiteral","isStringLiteral","isJsxText","isRegularExpressionLiteral","isNoSubstitutionTemplateLiteral","isTemplateHead","isTemplateMiddle","isTemplateTail","isDotDotDotToken","isPlusToken","isMinusToken","isAsteriskToken","isExclamationToken","isQuestionToken","isColonToken","isQuestionDotToken","isEqualsGreaterThanToken","isIdentifier","isPrivateIdentifier","isAssertsKeyword","isAwaitKeyword","isQualifiedName","isComputedPropertyName","isTypeParameterDeclaration","isParameter","isDecorator","isPropertySignature","isPropertyDeclaration","isMethodSignature","isMethodDeclaration","isClassStaticBlockDeclaration","isConstructorDeclaration","isGetAccessorDeclaration","isSetAccessorDeclaration","isCallSignatureDeclaration","isConstructSignatureDeclaration","isIndexSignatureDeclaration","isTypePredicateNode","isTypeReferenceNode","isFunctionTypeNode","isConstructorTypeNode","isTypeQueryNode","isTypeLiteralNode","isArrayTypeNode","isTupleTypeNode","isNamedTupleMember","isOptionalTypeNode","isRestTypeNode","isUnionTypeNode","isIntersectionTypeNode","isConditionalTypeNode","isInferTypeNode","isParenthesizedTypeNode","isThisTypeNode","isTypeOperatorNode","isIndexedAccessTypeNode","isMappedTypeNode","isLiteralTypeNode","isImportTypeNode","isTemplateLiteralTypeSpan","isTemplateLiteralTypeNode","isObjectBindingPattern","isArrayBindingPattern","isBindingElement","isArrayLiteralExpression","isObjectLiteralExpression","isPropertyAccessExpression","isElementAccessExpression","isCallExpression","isNewExpression","isTaggedTemplateExpression","isTypeAssertionExpression","isParenthesizedExpression","isFunctionExpression","isArrowFunction","isDeleteExpression","isTypeOfExpression","isVoidExpression","isAwaitExpression","isPrefixUnaryExpression","isPostfixUnaryExpression","isBinaryExpression","isConditionalExpression","isTemplateExpression","isYieldExpression","isSpreadElement","isClassExpression","isOmittedExpression","isExpressionWithTypeArguments","isAsExpression","isSatisfiesExpression","isNonNullExpression","isMetaProperty","isSyntheticExpression","isPartiallyEmittedExpression","isCommaListExpression","isTemplateSpan","isSemicolonClassElement","isBlock","isVariableStatement","isEmptyStatement","isExpressionStatement","isIfStatement","isDoStatement","isWhileStatement","isForStatement","isForInStatement","isForOfStatement","isContinueStatement","isBreakStatement","isReturnStatement","isWithStatement","isSwitchStatement","isLabeledStatement","isThrowStatement","isTryStatement","isDebuggerStatement","isVariableDeclaration","isVariableDeclarationList","isFunctionDeclaration","isClassDeclaration","isInterfaceDeclaration","isTypeAliasDeclaration","isEnumDeclaration","isModuleDeclaration","isModuleBlock","isCaseBlock","isNamespaceExportDeclaration","isImportEqualsDeclaration","isImportDeclaration","isImportClause","isImportTypeAssertionContainer","isAssertClause","isAssertEntry","isImportAttributes","isImportAttribute","isNamespaceImport","isNamespaceExport","isNamedImports","isImportSpecifier","isExportAssignment","isExportDeclaration","isNamedExports","isExportSpecifier","isModuleExportName","isMissingDeclaration","isNotEmittedStatement","isExternalModuleReference","isJsxElement","isJsxSelfClosingElement","isJsxOpeningElement","isJsxClosingElement","isJsxFragment","isJsxOpeningFragment","isJsxClosingFragment","isJsxAttribute","isJsxAttributes","isJsxSpreadAttribute","isJsxExpression","isJsxNamespacedName","isCaseClause","isDefaultClause","isHeritageClause","isCatchClause","isPropertyAssignment","isShorthandPropertyAssignment","isSpreadAssignment","isEnumMember","isSourceFile","isBundle","isJSDocTypeExpression","isJSDocNameReference","isJSDocMemberName","isJSDocLink","isJSDocLinkCode","isJSDocLinkPlain","isJSDocAllType","isJSDocUnknownType","isJSDocNullableType","isJSDocNonNullableType","isJSDocOptionalType","isJSDocFunctionType","isJSDocVariadicType","isJSDocNamepathType","isJSDoc","isJSDocTypeLiteral","isJSDocSignature","isJSDocAugmentsTag","isJSDocAuthorTag","isJSDocClassTag","isJSDocCallbackTag","isJSDocPublicTag","isJSDocPrivateTag","isJSDocProtectedTag","isJSDocReadonlyTag","isJSDocOverrideTag","isJSDocOverloadTag","isJSDocDeprecatedTag","isJSDocSeeTag","isJSDocEnumTag","isJSDocParameterTag","isJSDocReturnTag","isJSDocThisTag","isJSDocTypeTag","isJSDocTemplateTag","isJSDocTypedefTag","isJSDocUnknownTag","isJSDocPropertyTag","isJSDocImplementsTag","isJSDocSatisfiesTag","isJSDocThrowsTag","isJSDocImportTag","isQuestionOrExclamationToken","isIdentifierOrThisTypeNode","isReadonlyKeywordOrPlusOrMinusToken","isQuestionOrPlusOrMinusToken","isModuleName","isBinaryOperatorToken","setTextRange","canHaveModifiers","canHaveDecorators","forEachChild","createSourceFile","parseIsolatedEntityName","parseJsonText","isExternalModule","updateSourceFile","parseCommandLine","parseBuildCommand","getParsedCommandLineOfConfigFile","readConfigFile","parseConfigFileTextToJson","readJsonConfigFile","convertToObject","parseJsonConfigFileContent","parseJsonSourceFileConfigFileContent","convertCompilerOptionsFromJson","convertTypeAcquisitionFromJson","getEffectiveTypeRoots","resolveTypeReferenceDirective","getAutomaticTypeDirectiveNames","createModuleResolutionCache","createTypeReferenceDirectiveResolutionCache","resolveModuleNameFromCache","resolveModuleName","bundlerModuleNameResolver","nodeModuleNameResolver","classicNameResolver","visitNode","visitNodes","visitLexicalEnvironment","visitParameterList","visitFunctionBody","visitIterationBody","visitCommaListElements","visitEachChild","getTsBuildInfoEmitOutputFilePath","getOutputFileNames","createPrinter","findConfigFile","resolveTripleslashReference","createCompilerHost","getPreEmitDiagnostics","formatDiagnostics","formatDiagnostic","formatDiagnosticsWithColorAndContext","flattenDiagnosticMessageText","getModeForFileReference","getModeForResolutionAtIndex","getModeForUsageLocation","getConfigFileParsingDiagnostics","getImpliedNodeFormatForFile","createProgram","resolveProjectReferencePath","createSemanticDiagnosticsBuilderProgram","createEmitAndSemanticDiagnosticsBuilderProgram","createAbstractBuilder","readBuilderProgram","createIncrementalCompilerHost","createIncrementalProgram","createWatchCompilerHost","createWatchProgram","createBuilderStatusReporter","createSolutionBuilderHost","createSolutionBuilderWithWatchHost","createSolutionBuilder","createSolutionBuilderWithWatch","isBuildCommand","getDefaultFormatCodeSettings","createClassifier","createDocumentRegistry","preProcessFile","transpileModule","transpileDeclaration","transpile","toEditorSettings","displayPartsToString","getDefaultCompilerOptions","getSupportedCodeFixes","createLanguageServiceSourceFile","updateLanguageServiceSourceFile","createLanguageService","getDefaultLibFilePath","transform","server","versionMajorMinor","version","SyntaxKind","NodeFlags","ModifierFlags","JsxFlags","GeneratedIdentifierFlags","TokenFlags","OperationCanceledException","ExitStatus","NodeBuilderFlags","TypeFormatFlags","SymbolFormatFlags","TypePredicateKind","SymbolFlags","InternalSymbolName","TypeFlags","ObjectFlags","ElementFlags","SignatureKind","IndexKind","InferencePriority","DiagnosticCategory","ModuleResolutionKind","ModuleDetectionKind","WatchFileKind","WatchDirectoryKind","PollingWatchKind","ModuleKind","JsxEmit","ImportsNotUsedAsValues","NewLineKind","ScriptKind","ScriptTarget","LanguageVariant","WatchDirectoryFlags","Extension","EmitFlags","EmitHint","OuterExpressionKinds","ListFormat","JSDocParsingMode","FileWatcherEventKind","sys","unchangedTextChangeRange","factory","ProgramUpdateLevel","InvalidatedProjectKind","ScriptSnapshot","LanguageServiceMode","SemanticClassificationFormat","OrganizeImportsMode","CompletionTriggerKind","InlayHintKind","HighlightSpanKind","IndentStyle","SemicolonPreference","SymbolDisplayPartKind","CompletionInfoFlags","OutliningSpanKind","OutputFileType","EndOfLineState","TokenClass","ScriptElementKind","ScriptElementKindModifier","ClassificationTypeNames","ClassificationType","servicesVersion"]), kept: frozen.limited(resultsInTheProcess, ["get","set"]), runs: frozen.limited(runsOnDisk, ["at"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, encodings: nodeEncodings, paths: frozen.limited(nodePaths, ["dirname","join","relative","resolve","sep"]), positions, docComment, counts, sequences, texts, messages: compilerMessages, textAsCode, libraries: typeScriptLibraries, prelude: preludeApi, running: frozen.limited(tramePrelude, ["engine"]) })
 // "Dates" · function
-const dates = await frozen.body(Dates)({ language: frozen.limited(ourDocumentLanguage, ["tag"]) })
+const dates = await frozen.body(Dates)({ language: frozen.limited(inTheDecidedLanguage, ["tag"]) })
 // "Punctuation" · function
-const punctuation = await frozen.body(Punctuation)({ language: frozen.limited(ourDocumentLanguage, ["punctuation"]) })
+const punctuation = await frozen.body(Punctuation)({ language: frozen.limited(inTheDecidedLanguage, ["punctuation"]) })
 // "ISO 8601 dates" · standard
 const iso8601 = {"dateLength":10,"yearLength":4,"calendarDate":"^\\d{4}-\\d{2}-\\d{2}$","firstMonth":1,"lastMonth":12,"firstDay":1,"shortestMonth":28,"timeDesignator":"T"}
 // "Settings of the documents" · decision
@@ -526,16 +510,8 @@ const dateBundle = await body_dateBundle({ line: trameCommands, encodings: nodeE
 const editorLeftovers = {"endings":["~",".swp",".tmp"]}
 // "Watching a project" · function
 const watching = await body_watching({ reading: frozen.limited(diskReading, ["existsSync","watch"]), paths: frozen.limited(nodePaths, ["join","relative","sep"]), layout, project, leftovers: editorLeftovers, texts })
-// "Bundle of the page" · decision
-const pageBundle = {"format":"esm","target":"es2022","legalComments":"none","charset":"utf8"}
-// "Page resources" · implementation, for "Page resources"
-const pageResources = await body_pageResources({ files: engineFiles, layout, advancement, language: typeScript, specifiers: nodeModuleSpecifiers, references: referenceSyntax, texts, sequences })
-// "esbuild" · implementation, for "Bundler"
-const esbuild = await body_esbuild({})
-// "The page's program, bundled" · function
-const pageScript = await body_pageScript({ pageBundle, resources: frozen.limited(pageResources, ["script"]), bundler: frozen.limited(esbuild, ["build"]) })
 // "Preparation" · function
-const preparation = await body_preparation({ line: trameCommands, compiler, compilationApi, laws, views, lock, common, terminal: frozen.limited(nodeTerminal, ["error","exit","write"]), currentProcess: frozen.limited(nodeProcess, ["cwd"]), clock: frozen.limited(systemClock, ["today"]), severityOrder, devPort, exitStatus, layout: terminalText, columns: terminalColumns, cell: paddedCell, counts, sequences, texts, messages: commandMessages, projectLayout: layout, uri, references, projectCommands, kept: keptCommands, machine: machineOutputs, paths: frozen.limited(nodePaths, ["basename","join","resolve"]), reading: frozen.limited(diskReading, ["existsSync"]), specifiers: nodeModuleSpecifiers, reader: syntaxReader, long: longOptions, standard: standardOptions, payload: payloadBuilder, dateBundle, watching, page: pageScript, project })
+const preparation = await body_preparation({ line: trameCommands, compiler, compilationApi, laws, views, lock, common, terminal: frozen.limited(nodeTerminal, ["error","exit","write"]), currentProcess: frozen.limited(nodeProcess, ["cwd"]), clock: frozen.limited(systemClock, ["today"]), severityOrder, devPort, exitStatus, layout: terminalText, columns: terminalColumns, cell: paddedCell, counts, sequences, texts, messages: commandMessages, projectLayout: layout, uri, references, projectCommands, kept: keptCommands, machine: machineOutputs, paths: frozen.limited(nodePaths, ["basename","join","resolve"]), reading: frozen.limited(diskReading, ["existsSync"]), specifiers: nodeModuleSpecifiers, reader: syntaxReader, long: longOptions, standard: standardOptions, payload: payloadBuilder, dateBundle, watching, project })
 // "Accept a candidate" · requirement
 const acceptCandidate = await frozen.body(AcceptCandidate)({})
 // "Example project" · decision
@@ -594,6 +570,28 @@ const packageAudit = {"evidence":"packages","counted":["moderate","high","critic
 const audit = await body_audit({ exitStatus, preparation, reports: frozen.limited(npmReports, ["audit","outdated"]), audit: packageAudit, layout, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["join"]), versions: versionOrder, encodings: nodeEncodings, json: jsonFormatting, terminal: frozen.limited(nodeTerminal, ["write"]), table: columns, columns: terminalText, counts, values: valueTypes, messages: commandMessages })
 // "The renderer" · function
 const rendering = await body_rendering({ common, values: valueTypes, texts, counts, messages: renderingMessages })
+// "Box drawing" · standard
+const boxDrawing = {"vertical":"│","verticalAndRight":"├","upAndRight":"└"}
+// "Tree branch" · syntax element
+const treeBranch = await frozen.body(TreeBranch)({ standard: terminalText, box: boxDrawing })
+// "Path step" · syntax element
+const pathStep = await frozen.body(PathStep)({ shift: "   ", standard: terminalText, box: boxDrawing })
+// "Figures as text" · function, for "Figures of the terminal"
+const textFigures = await body_textFigures({ common, columns: terminalColumns, punctuation, cell: paddedCell, table: columns, branch: treeBranch, step: pathStep, dates, counts, sequences, texts, messages: renderingMessages })
+// "Item line" · syntax element
+const itemLine = await frozen.body(ItemLine)({ bullet: "-", standard: terminalText })
+// "Code lines" · syntax element
+const codeLines = await frozen.body(CodeLines)({ margin: "    ", standard: terminalText, file: textFile })
+// "Lines of the terminal" · syntax element
+const terminalLines = await frozen.body(TerminalLines)({ standard: terminalText, file: textFile, counts })
+// "Plain text writer" · function, for "Syntax of the terminal"
+const plainTextSyntax = await body_plainTextSyntax({ figures: frozen.limited(textFigures, ["figure"]), layout: terminalText, columns: terminalColumns, punctuation, cell: paddedCell, table: columns, item: itemLine, code: codeLines, lines: terminalLines, counts, texts, messages: renderingMessages })
+// "Rendering in the terminal" · function
+const terminalRendering = await frozen.body(TerminalRendering)({ rendering, syntax: frozen.limited(plainTextSyntax, ["text","value","ref","doc","file","status","severity","date","person","ident","start","within","paragraph","facts","list","table","code","checks","validity","details","section","summary","issues","resolution","card","figure","document","join"]) })
+// "Media types" · standard
+const mediaTypes = {"html":"text/html; charset=utf-8","json":"application/json","jsonUtf8":"application/json; charset=utf-8","eventStream":"text/event-stream","markdown":"text/markdown; charset=utf-8","plain":"text/plain; charset=utf-8"}
+// "Documents at a terminal" · function, for "Formats of an answer"
+const answersAtATerminal = await body_answersAtATerminal({ word: "text", printed: terminalRendering, media: mediaTypes })
 // "Mermaid" · standard
 const mermaid = {"indent":"  ","space":" ","quote":"\"","language":"mermaid"}
 // "How Mermaid figures are drawn" · decision
@@ -680,30 +678,6 @@ const details = await frozen.body(Details)({ tag: "details", summary: "summary",
 const markdownSyntax = await body_markdownSyntax({ figures: frozen.limited(mermaidDiagrams, ["figure"]), textRendering, punctuation, blocks, heading, listItem, blockQuote, codeBlock, emphasis, strong: strongEmphasis, codeSpan, link, relativeReference, tableCell, table, anchor, details, counts, texts, messages: renderingMessages })
 // "Rendering of the files" · function
 const fileRendering = await frozen.body(FileRendering)({ rendering, syntax: frozen.limited(markdownSyntax, ["text","value","ref","doc","file","status","severity","date","person","ident","start","within","paragraph","facts","list","table","code","checks","validity","details","section","summary","issues","resolution","card","figure","document","join"]) })
-// "Box drawing" · standard
-const boxDrawing = {"vertical":"│","verticalAndRight":"├","upAndRight":"└"}
-// "Tree branch" · syntax element
-const treeBranch = await frozen.body(TreeBranch)({ standard: terminalText, box: boxDrawing })
-// "Path step" · syntax element
-const pathStep = await frozen.body(PathStep)({ shift: "   ", standard: terminalText, box: boxDrawing })
-// "Figures as text" · function, for "Figures of the terminal"
-const textFigures = await body_textFigures({ common, columns: terminalColumns, punctuation, cell: paddedCell, table: columns, branch: treeBranch, step: pathStep, dates, counts, sequences, texts, messages: renderingMessages })
-// "Item line" · syntax element
-const itemLine = await frozen.body(ItemLine)({ bullet: "-", standard: terminalText })
-// "Code lines" · syntax element
-const codeLines = await frozen.body(CodeLines)({ margin: "    ", standard: terminalText, file: textFile })
-// "Lines of the terminal" · syntax element
-const terminalLines = await frozen.body(TerminalLines)({ standard: terminalText, file: textFile, counts })
-// "Plain text writer" · function, for "Syntax of the terminal"
-const plainTextSyntax = await body_plainTextSyntax({ figures: frozen.limited(textFigures, ["figure"]), layout: terminalText, columns: terminalColumns, punctuation, cell: paddedCell, table: columns, item: itemLine, code: codeLines, lines: terminalLines, counts, texts, messages: renderingMessages })
-// "Rendering in the terminal" · function
-const terminalRendering = await frozen.body(TerminalRendering)({ rendering, syntax: frozen.limited(plainTextSyntax, ["text","value","ref","doc","file","status","severity","date","person","ident","start","within","paragraph","facts","list","table","code","checks","validity","details","section","summary","issues","resolution","card","figure","document","join"]) })
-// "Build" · entry point
-const build = await body_build({ exitStatus, layout, preparation, machine: machineOutputs, files: fileRendering, screen: terminalRendering, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["join"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
-// "Media types" · standard
-const mediaTypes = {"html":"text/html; charset=utf-8","json":"application/json","jsonUtf8":"application/json; charset=utf-8","eventStream":"text/event-stream","markdown":"text/markdown; charset=utf-8","plain":"text/plain; charset=utf-8"}
-// "Documents at a terminal" · function, for "Formats of an answer"
-const answersAtATerminal = await body_answersAtATerminal({ word: "text", printed: terminalRendering, media: mediaTypes })
 // "Documents in Markdown" · function, for "Formats of an answer"
 const answersInMarkdown = await body_answersInMarkdown({ word: "md", written: fileRendering, media: mediaTypes })
 // "Documents in JSON" · function, for "Formats of an answer"
@@ -716,12 +690,20 @@ const viewRefused = await body_viewRefused({ say: commandWords, texts })
 const lineWords = await frozen.body(LineWords)({})
 // "Render a view" · function
 const renderView = await body_renderView({ preparation, views, formats: frozen.limited(answerFormats, ["word","media","write"]), refused: viewRefused, terminal: frozen.limited(nodeTerminal, ["write"]), lineWords })
-// "A command of the project, or a view" · entry point
-const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname"]), currentProcess: frozen.limited(nodeProcess, ["onSignal","runHere","runTs"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["error"]), counts, sequences, messages: commandMessages, amending, place: frozen.limited(inPlaceSources, ["record"]) })
+// "The page's program" · decision
+const pageProgram = {"component":"documents/browser.PageApp"}
+// "esbuild" · implementation, for "Bundler"
+const esbuild = await body_esbuild({})
 // "How a bundle is led" · decision
 const bundlerLeading = {"plugin":"trame-names","names":"^#"}
 // "The names a bundle is led by" · function
 const namesLed = await body_namesLed({ loader: frozen.limited(tsxLoader, ["resolve"]), leading: bundlerLeading })
+// "Bundle of the page" · decision
+const pageBundle = {"format":"esm","target":"es2022","legalComments":"none","charset":"utf8","loader":"ts","program":{"plugin":"trame-program","relative":"^\\.\\.?/"}}
+// "The project's page" · function
+const projectPage = await body_projectPage({ program: pageProgram, assembler, assembly, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, pageBundle, paths: frozen.limited(nodePaths, ["basename","dirname","join","resolve"]), messages: commandMessages, specifiers: nodeModuleSpecifiers })
+// "A command of the project, or a view" · entry point
+const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname"]), currentProcess: frozen.limited(nodeProcess, ["onSignal","runHere","runTs"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["error"]), counts, sequences, messages: commandMessages, amending, place: frozen.limited(inPlaceSources, ["record"]), page: projectPage })
 // "The page" · decision
 const thePage = {"label":"label","themeAttribute":"data-theme","themes":{"light":"light","dark":"dark"},"statusClass":"st-","globals":{"packedBundle":"TRAME_BUNDLE_GZIP","dev":"TRAME_DEV"},"memory":"trame-page","machine":"machine","nodeView":"impact","prompt":"$ "}
 // "DOCTYPE" · syntax element
@@ -742,146 +724,6 @@ const customProperty = await frozen.body(CustomProperty)({ dashes: "--", standar
 const deliveredStyle = await frozen.body(DeliveredStyle)({ root: ":root", standard: css, rule: cssRule, property: customProperty, file: textFile, counts })
 // "Deliver" · entry point
 const deliver = await body_deliver({ exitStatus, preparation, assembly, assembler, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, bundle: pageBundle, document: pageDocument, html, script: scriptElement, style: deliveredStyle, reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname","join","relative"]), encodings: nodeEncodings, terminal: frozen.limited(nodeTerminal, ["write"]), sequences, texts, values: valueTypes, messages: commandMessages })
-// "What trame dev serves" · decision
-const devService = {"page":["/","/index.html"],"bundle":"/bundle.json","events":"/events","amend":"/amend","compiling":"compiling","ready":"bundle","host":"localhost"}
-// "HTTP" · standard
-const http = {"scheme":"http","ok":200,"noContent":204,"notFound":404,"serverError":500,"unavailable":503,"post":"POST","contentType":"content-type","cacheControl":"cache-control","connection":"connection","authorization":"authorization","bearer":"Bearer ","noCache":"no-cache","keepAlive":"keep-alive"}
-// "Server-sent events" · standard
-const serverSentEvents = {"eventField":"event: ","dataField":"data: ","endOfLine":"\n","comment":": ","endOfMessage":"\n\n"}
-// "The machine's timers" · implementation, for "Timers"
-const machineTimers = await body_machineTimers({})
-// "Debouncing of saves" · decision
-const devDebounce = 150
-// "A server of Node.js" · implementation, for "Serving HTTP"
-const nodeHttpServing = await body_nodeHttpServing({})
-// "What the last change changed" · function
-const payloadDifferences = await body_payloadDifferences({ punctuation, say: commandWords })
-// "Style of the standalone document" · decision
-const standaloneStyle = {":root":{"padding-top":"env(safe-area-inset-top,0px)","padding-bottom":"env(safe-area-inset-bottom,0px)"},"body":{"margin":"0"},"[hidden]":{"display":"none!important"},"img":{"max-width":"100%"}}
-// "Typography" · decision
-const typography = {"fonts":{"font-doc":"\"Literata\", \"Iowan Old Style\", Georgia, serif","font-ui":"\"Instrument Sans\", \"Segoe UI\", system-ui, sans-serif","font-mono":"\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace"},"loading":["https://fonts.googleapis.com","https://fonts.gstatic.com","https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"]}
-// "Narrow screen" · decision
-const narrowScreen = "920px"
-// "Spacing" · decision
-const spacing = {"space-none":"0","space-hairline":"1px","space-3xs":"2px","space-2xs":"4px","space-xs":"6px","space-sm":"8px","space-md":"10px","space-lg":"12px","space-xl":"14px","space-2xl":"16px","space-3xl":"18px","space-4xl":"20px","space-5xl":"40px","inset-toggle":"3px","stack-list-item":"3px","inset-control-block":"7px","inset-control-inline":"9px","inset-cell-block":"7px","inset-pill-inline":"7px","stack-h4":"22px","offset-anchor":"24px","page-inset-top":"28px","page-inset-bottom":"64px","page-inset-bottom-narrow":"48px","safe-area-default":"0px"}
-// "Radii" · decision
-const radii = {"radius-2xs":"3px","radius-xs":"4px","radius-sm":"5px","radius-md":"6px","radius-lg":"7px","radius-xl":"8px","radius-2xl":"10px","radius-3xl":"14px","radius-round":"50%"}
-// "Type scale" · decision
-const typeScale = {"text-2xs":"11px","text-xs":"11.5px","text-sm":"12px","text-md":"12.5px","text-lg":"13px","text-xl":"13.5px","text-2xl":"14px","text-3xl":"15px","text-date-mark":"10px","text-edge":"10.5px","text-doc":"16px","text-code":"0.82em","text-h1":"2rem","text-h1-narrow":"1.6rem","text-h3":"1.28rem","weight-regular":"400","weight-medium":"500","weight-semibold":"600","leading-h1":"1.15","leading-date":"1.2","leading-h3":"1.25","leading-table":"1.4","leading-ui":"1.5","leading-code":"1.55","leading-pre":"1.6","leading-doc":"1.62","tracking-tight":"-0.01em","tracking-xs":"0.02em","tracking-sm":"0.03em","tracking-md":"0.06em","tracking-lg":"0.08em","tracking-xl":"0.09em"}
-// "Opacities" · decision
-const opacities = {"opacity-full":"1","opacity-strong":"0.85","opacity-medium":"0.6","opacity-muted":"0.45","opacity-faint":"0.35","opacity-faintest":"0.3","opacity-link":"0.1","opacity-link-dimmed":"0"}
-// "Strokes" · decision
-const strokes = {"line-width":"1px","focus-width":"2px","focus-offset":"2px","underline-offset":"2px","stroke-grid":"1","stroke-box":"1.2","stroke-edge":"1.3","stroke-today":"1.4","stroke-open":"1.5","stroke-strong":"2","stroke-winner":"2.2","stroke-focus":"2.4","stroke-halo":"4px","dash-history":"5 3","dash-inferred":"2 3","dash-computed":"6 4","dash-discarded":"5 4","dash-today":"4 3"}
-// "Motion" · decision
-const motion = {"duration-pulse":"1s","duration-flash":"1.6s"}
-// "Page layout" · decision
-const pageLayout = {"side-width":"300px","page-width":"1320px","measure":"80ch","date-min":"62px","dot-size":"8px","badge-min":"20px","screen-height":"100vh","full":"100%","fraction":"1fr","track-fill":"minmax(0, 1fr)","indent-compact":"1.1em","indent-doc":"1.2em","date-mark-line":"1.2em"}
-// "Where the page's style sheets are" · decision
-const pageSheetFiles = {"style":"./page.css","narrow":"./narrow.css"}
-// "Style sheets beside the library" · implementation, for "The page's style sheets"
-const sheetsBesideTheLibrary = await body_sheetsBesideTheLibrary({ files: pageSheetFiles, encodings: nodeEncodings })
-// "Element over several lines" · syntax element
-const htmlBlock = await frozen.body(HtmlBlock)({ indent: "  ", standard: html, startTag: htmlStartTag, endTag: htmlEndTag })
-// "SVG" · standard
-const svg = {"svg":"svg","group":"g","rect":"rect","path":"path","width":"width","height":"height","viewBox":"viewBox","x":"x","y":"y","rx":"rx","d":"d","fill":"fill","stroke":"stroke","strokeWidth":"stroke-width","strokeLinecap":"stroke-linecap","round":"round","none":"none","separator":" ","text":"text","line":"line","circle":"circle","title":"title","defs":"defs","marker":"marker","cx":"cx","cy":"cy","r":"r","x1":"x1","y1":"y1","x2":"x2","y2":"y2","transform":"transform","translate":"translate","textAnchor":"text-anchor","middle":"middle","markerEnd":"marker-end","refX":"refX","refY":"refY","markerWidth":"markerWidth","markerHeight":"markerHeight","orient":"orient","autoStartReverse":"auto-start-reverse","strokeDasharray":"stroke-dasharray","opacity":"opacity","reference":"url(#","referenceEnd":")","openArguments":"(","closeArguments":")","comma":",","namespace":"http://www.w3.org/2000/svg"}
-// "WAI-ARIA" · standard
-const aria = {"role":"role","group":"group","label":"aria-label","labelledBy":"aria-labelledby","pressed":"aria-pressed","hidden":"aria-hidden","link":"link","img":"img","current":"aria-current","page":"page","expanded":"aria-expanded","button":"button"}
-// "Self-closing tag" · syntax element
-const selfClosingTag = await frozen.body(SelfClosingTag)({ slash: "/", standard: html, attributes: htmlAttributes })
-// "Variable" · syntax element
-const cssVariable = await frozen.body(CssVariable)({ notation: "var", dashes: "--", standard: css })
-// "Logo" · syntax element
-const logo = await frozen.body(Logo)({ size: 26, radius: 6, thread: 2.2, warp: "M7 5v16M13 5v16M19 5v16", weft: "M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3", background: "accent-soft", warpColour: "accent", standard: thePage, svg, aria, palette, counts, block: htmlBlock, element: htmlElement, empty: selfClosingTag, variable: cssVariable })
-// "Brand" · syntax element
-const brand = await frozen.body(Brand)({ brand: "brand", name: "brand-name", standard: thePage, html, logo, block: htmlBlock, element: htmlElement })
-// "Regions of the page" · decision
-const pageRegions = {"status":"status","dates":"dates","dateNote":"date-note","nav":"nav","documents":"doc-select","nodes":"node-select","banner":"banner","bannerClose":"banner-close","toggle":"toggle","rendering":"view-","path":"doc-path","doc":"doc"}
-// "State of the compilation" · syntax element
-const compilationState = await frozen.body(CompilationState)({ standard: thePage, regions: pageRegions, html, element: htmlElement, texts })
-// "Dates" · syntax element
-const datePicker = await frozen.body(DatePicker)({ paragraph: "p", labelId: "dates-label", standard: thePage, regions: pageRegions, html, aria, block: htmlBlock, element: htmlElement, texts })
-// "Navigation" · syntax element
-const navigation = await frozen.body(Navigation)({ tag: "nav", standard: thePage, regions: pageRegions, html, aria, element: htmlElement, texts })
-// "Document picker" · syntax element
-const documentPicker = await frozen.body(DocumentPicker)({ picker: "mobile-pick", labelTag: "label", for: "for", select: "select", standard: thePage, regions: pageRegions, html, block: htmlBlock, element: htmlElement, texts })
-// "Side bar" · syntax element
-const sideBar = await frozen.body(SideBar)({ tag: "aside", side: "side", standard: thePage, html, block: htmlBlock, brand, state: compilationState, dates: datePicker, navigation, picker: documentPicker })
-// "Banner" · syntax element
-const banner = await frozen.body(Banner)({ standard: thePage, regions: pageRegions, html, element: htmlElement, texts })
-// "The renderings of a document" · vocabulary
-const renderingModes = ["rendered","markdown","text"]
-// "Choice of rendering" · syntax element
-const renderingToggle = await frozen.body(RenderingToggle)({ standard: thePage, modes: renderingModes, regions: pageRegions, html, aria, block: htmlBlock, element: htmlElement, sequences })
-// "Head of the document" · syntax element
-const documentHead = await frozen.body(DocumentHead)({ tag: "header", head: "doc-head", path: "path", standard: thePage, regions: pageRegions, html, block: htmlBlock, element: htmlElement, toggle: renderingToggle, texts })
-// "Main area" · syntax element
-const mainArea = await frozen.body(MainArea)({ tag: "main", article: "article", standard: thePage, regions: pageRegions, html, block: htmlBlock, element: htmlElement, banner, head: documentHead, texts })
-// "Figures in the page" · decision
-const figureMarkup = {"edge":"fe","node":"fn","nature":"n-","role":"r-","inactive":"inactive","history":"hist","focus":"focus","box":"box","kind":"kind","open":"open","arrows":{"base":"arrow","accent":"arrow-accent","bad":"arrow-bad","warn":"arrow-warn"},"markers":{"base":"arrow-base","accent":"arrow-to-accent","bad":"arrow-to-bad","warn":"arrow-to-warn"},"defs":"figure-defs","legend":"legend","samples":{"base":"lg-base","accent":"lg-accent","bad":"lg-bad","box":"lg-box","open":"lg-open"},"timeline":"tl","grid":"grid","tick":"tick","period":"period","review":"review","mark":"mark","lane":"lane-label","muted":"muted","today":"today"}
-// "Drawing of a graph" · decision
-const graphDrawing = {"box":{"width":178,"height":60,"radius":7,"inset":10,"firstLine":19,"lineHeight":15,"kindBottom":9},"open":{"radius":5,"inset":10},"gaps":{"across":22,"down":62},"margin":10,"head":30,"title":{"chars":24,"lines":2,"cut":2},"kind":{"chars":27},"passes":8,"arch":{"rise":34,"label":26},"labelBaseline":4,"narrowest":0.62,"marker":{"box":10,"tip":9,"size":7},"explored":40}
-// "Path data" · syntax element
-const pathData = await frozen.body(PathData)({ moveTo: "M", curveTo: "C", lineTo: "L", close: "z", standard: svg })
-// "Arrowheads of the figures" · syntax element
-const figureMarkers = await frozen.body(FigureMarkers)({ standard: thePage, svg, aria, html, figures: figureMarkup, drawing: graphDrawing, counts, texts, block: htmlBlock, element: htmlElement, empty: selfClosingTag, path: pathData })
-// "Shell" · syntax element
-const shell = await frozen.body(Shell)({ app: "app", standard: thePage, html, block: htmlBlock, side: sideBar, main: mainArea, markers: figureMarkers })
-// "Media rule" · syntax element
-const mediaRule = await frozen.body(MediaRule)({ keyword: "@media", standard: css })
-// "Media feature" · syntax element
-const mediaFeature = await frozen.body(MediaFeature)({ standard: css })
-// "Attribute selector" · syntax element
-const attributeSelector = await frozen.body(AttributeSelector)({ openBracket: "[", closeBracket: "]", equals: "=", quote: "\"", standard: css })
-// "Negation" · syntax element
-const negationSelector = await frozen.body(NegationSelector)({ pseudoClass: ":not", standard: css })
-// "Theme" · syntax element
-const theme = await frozen.body(Theme)({ root: ":root", colorScheme: "color-scheme", preference: "prefers-color-scheme", dark: "dark", standard: thePage, rule: cssRule, media: mediaRule, feature: mediaFeature, attribute: attributeSelector, negation: negationSelector, property: customProperty, declaration: cssDeclaration })
-// "Class selector" · syntax element
-const classSelector = await frozen.body(ClassSelector)({ dot: ".", standard: css })
-// "Colours of a status" · syntax element
-const statusStyle = await frozen.body(StatusStyle)({ background: "background", color: "color", figureNode: "fn", box: "box", standard: thePage, css, svg, rule: cssRule, declaration: cssDeclaration, variable: cssVariable, selector: classSelector })
-// "Rules of a narrow screen" · syntax element
-const narrowScreenRule = await frozen.body(NarrowScreenRule)({ maxWidth: "max-width", standard: thePage, media: mediaRule, feature: mediaFeature })
-// "Fonts" · syntax element
-const fontLinks = await frozen.body(FontLinks)({ link: "link", rel: "rel", href: "href", preconnect: "preconnect", stylesheet: "stylesheet", crossorigin: "crossorigin", standard: html, startTag: htmlStartTag, texts })
-// "JSON in a script" · syntax element
-const jsonInScript = await frozen.body(JsonInScript)({ escape: "\\u003c", standard: html })
-// "Scripts of the page" · syntax element
-const pageScripts = await frozen.body(PageScripts)({ standard: thePage, html, script: scriptElement, json: jsonInScript, member: memberAccess, assignment, texts })
-// "The language of the library's words" · decision
-const documents_language_wordsLanguage = {"tag":"en-GB"}
-// "Words of the page" · message catalog
-const pageWords = await body_pageWords({ language: documents_language_wordsLanguage })
-// "What the engine's adapters say" · message catalog
-const engineWords = await frozen.body(EngineWords)({})
-// "Read by the engine" · implementation, for "Reading a language"
-const readByTheEngine = await body_readByTheEngine({ say: engineWords })
-// "HTML markup" · language
-const htmlMarkup = {"name":"HtmlMarkup","tag":"html","grammar":{"module":"tree-sitter-html/tree-sitter-html.wasm"},"extensions":[".html"],"queries":{"values":"\n(quoted_attribute_value) @literal.text\n(attribute (attribute_value) @literal.text)\n(text) @literal.text\n(entity) @literal.text","parts":"\n(attribute_value) @literal.part\n(text) @literal.part\n(entity) @literal.escape","names":"\n((attribute (attribute_name) @_name) @name (#any-of? @_name \"class\" \"id\" \"for\" \"aria-labelledby\" \"aria-describedby\" \"aria-controls\"))","roles":"\n(attribute (quoted_attribute_value) @role.attribute)\n(attribute (attribute_value) @role.attribute)\n(element (text) @role.content)\n(element (entity) @role.content)"},"escapes":{"mark":"&","single":{"amp;":"&","lt;":"<","gt;":">","quot;":"\"","apos;":"'","nbsp;":" "},"numeric":[{"prefix":"#x","radix":16,"close":";"},{"prefix":"#X","radix":16,"close":";"},{"prefix":"#","radix":10,"close":";"}],"keepUnknown":true}}
-// "Page" · function
-const page = await body_page({ standalone: standaloneStyle, file: textFile, palette, typography, narrowScreen, spacing, radii, typeScale, opacities, strokes, motion, pageLayout, sheets: frozen.limited(sheetsBesideTheLibrary, ["narrow","style"]), shell, theme, statusStyle, narrow: narrowScreenRule, fonts: fontLinks, scripts: pageScripts, document: pageDocument, rule: cssRule, declaration: cssDeclaration, words: pageWords, language: frozen.limited(ourDocumentLanguage, ["tag"]), reading: frozen.limited(readByTheEngine, ["load","readText"]), markup: htmlMarkup, css: cssStyleSheets, gnu: gnuPositions })
-// "Documents in the page" · decision
-const documentMarkup = {"classes":{"reference":"ref","open":"open","rule":"rule","pill":"pill","published":"pub","severity":"sev","person":"person","card":"card","history":"history","repealed":"repealed","meta":"meta","views":"views","viewButton":"chip-btn","nature":"nature","inactive":"inactive","facts":"facts","resolution":"resolution","child":"child","tableWrap":"table-wrap","code":"code","codeSource":"code-source","checksTitle":"checks-title","validity":"validity","summary":"summary","intro":"intro","figure":"figure","figureScroll":"figure-scroll","amendButton":"amend-btn"},"prefixes":{"outcome":"oc-","validity":"va-","severity":"sev-"},"attributes":{"reference":"data-ref","doc":"data-doc","view":"data-view","node":"data-node","figure":"data-figure","amend":"data-amend","value":"data-value","way":"data-way","units":"data-units"},"headings":{"title":1,"section":2,"card":3,"nested":4}}
-// "Drawing of a timeline" · decision
-const timelineDrawing = {"width":920,"label":240,"row":36,"top":40,"pad":18,"narrowest":640,"titleChars":32,"period":{"y":10,"height":12,"radius":6,"shortest":4},"mark":{"centre":16,"top":8,"bottom":24,"half":7,"radius":5},"grid":{"above":8},"tick":{"x":4,"above":12},"lane":{"title":15,"kind":29},"today":{"above":26,"below":4,"label":5},"bottom":12,"shortestSpan":1}
-// "Legend of a graph" · decision
-const legendDrawing = {"line":{"width":26,"height":8,"stroke":2},"box":{"width":18,"height":12,"inset":1,"radius":2,"faded":"0.45"},"dot":{"size":12,"radius":5},"dashes":{"inferred":"2 3","computed":"6 4","discarded":"5 4","history":"3 2"}}
-// "Escaped text" · syntax element
-const escapedText = await frozen.body(EscapedText)({ ampersand: "&", quotationMark: "\"", amp: "&amp;", lt: "&lt;", gt: "&gt;", quot: "&quot;", standard: html })
-// "Figures in SVG" · function, for "Figures of the page"
-const svgFigures = await body_svgFigures({ html, svg, aria, css, markup: documentMarkup, figures: figureMarkup, page: thePage, graph: graphDrawing, timeline: timelineDrawing, legend: legendDrawing, element: htmlElement, empty: selfClosingTag, path: pathData, declaration: cssDeclaration, escape: escapedText, common, dates, words: pageWords, messages: renderingMessages, punctuation, iso: iso8601, counts, sequences, texts })
-// "Heading of a rank" · syntax element
-const htmlHeading = await frozen.body(HtmlHeading)({ prefix: "h", standard: html, element: htmlElement })
-// "HTML writer" · function, for "Syntax of the page"
-const htmlSyntax = await body_htmlSyntax({ figures: frozen.limited(svgFigures, ["figure"]), html, markup: documentMarkup, page: thePage, element: htmlElement, heading: htmlHeading, escape: escapedText, punctuation, slots: sentenceSlots, counts, texts, messages: renderingMessages })
-// "Rendering in the page" · function
-const pageRendering = await frozen.body(PageRendering)({ rendering, syntax: frozen.limited(htmlSyntax, ["text","value","ref","doc","file","status","severity","date","person","ident","start","within","paragraph","facts","list","table","code","checks","validity","details","section","summary","issues","resolution","card","figure","document","join"]) })
-// "Messages of trame dev" · message catalog
-const devMessages = await frozen.body(DevMessages)({ language, lists })
-// "trame dev server" · function
-const devServer = await body_devServer({ service: devService, uri, line: trameCommands, nodeEvents, layout, http, mediaTypes, events: serverSentEvents, terminal: frozen.limited(nodeTerminal, ["write"]), codeLines, file: textFile, clock: frozen.limited(systemClock, ["now"]), timer: frozen.limited(machineTimers, ["clearTimeout","setTimeout"]), debounce: devDebounce, httpServer: frozen.limited(nodeHttpServing, ["createServer"]), watching, paths: frozen.limited(nodePaths, ["sep"]), project, bundle: dateBundle, differences: payloadDifferences, page, script: pageScript, pageRendering, counts, sequences, texts, dates, language, messages: devMessages })
-// "Start trame dev" · entry point
-const dev = await body_dev({ preparation, devServer, amending, place: frozen.limited(inPlaceSources, ["record"]) })
 // "Asking" · function
 const asking = await frozen.body(Asking)({ messages: commandMessages })
 // "The clock gives the day" · implementation, for "What the engine needs of the machine"
@@ -896,8 +738,12 @@ const treesAnswer = await frozen.body(TreesAnswer)({ trees: frozen.limited(diskT
 const programsAnswer = await frozen.body(ProgramsAnswer)({ trees: frozen.limited(diskTrees, ["remove","temporary"]), writing: frozen.limited(diskWriting, ["writeFileSync"]), programs: frozen.limited(nodePrograms, ["run"]), paths: frozen.limited(nodePaths, ["join"]), probe: doctorProbe, exitStatus, asking, messages: commandMessages })
 // "A run is kept, and given back until a file it read changes" · implementation, for "What the engine needs of the machine"
 const runsAnswer = await frozen.body(RunsAnswer)({ trees: frozen.limited(diskTrees, ["remove","temporary"]), writing: frozen.limited(diskWriting, ["writeFileSync"]), runs: frozen.limited(projectRuns, ["open"]), paths: frozen.limited(nodePaths, ["join"]), probe: doctorProbe, asking, messages: commandMessages })
+// "A server of Node.js" · implementation, for "Serving HTTP"
+const nodeHttpServing = await body_nodeHttpServing({})
 // "A server listens on a port the system gives" · implementation, for "What the engine needs of the machine"
 const serverAnswers = await frozen.body(ServerAnswers)({ httpServer: frozen.limited(nodeHttpServing, ["createServer"]), counts, asking, messages: commandMessages })
+// "The machine's timers" · implementation, for "Timers"
+const machineTimers = await body_machineTimers({})
 // "The time passes" · implementation, for "What the engine needs of the machine"
 const timerAnswers = await frozen.body(TimerAnswers)({ clock: frozen.limited(systemClock, ["now"]), timer: frozen.limited(machineTimers, ["setTimeout"]), probe: doctorProbe, asking, messages: commandMessages })
 // "The registry answers about the packages" · implementation, for "What the engine needs of the machine"
@@ -912,30 +758,22 @@ const engineNeeds = [clockAnswers, filesAnswer, treesAnswer, programsAnswer, run
 const addOns = await body_addOns({ wiring, counts, messages: commandMessages })
 // "Ask the machine" · entry point
 const doctor = await body_doctor({ exitStatus, preparation, engine: frozen.limited(engineNeeds, ["ask"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages, addOns })
-// "A date's documents as today's" · function
-const sameAsToday = await body_sameAsToday({})
-// "Payload" · entry point
-const emitPayload = await body_emitPayload({ exitStatus, preparation, payload: payloadBuilder, same: sameAsToday, files: fileRendering, screen: terminalRendering, pageRendering, terminal: frozen.limited(nodeTerminal, ["args","write","writeRaw","error","exit"]) })
 // "Rewriting an example" · function
 const exampleRewriting = await body_exampleRewriting({ ts: frozen.limited(realTypeScript, ["ScriptTarget","createSourceFile","forEachChild","isArrayLiteralExpression","isCallExpression","isIdentifier","isObjectLiteralExpression","isPropertyAccessExpression","isPropertyAssignment","isStringLiteral","isVariableDeclaration"]), file: textFile, sequences, texts, syntax: typeScriptSyntax, values: valueTypes })
 // "Examples" · entry point
 const examples = await body_examples({ exitStatus, preparation, rewriting: exampleRewriting, reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["writeFileSync"]), paths: frozen.limited(nodePaths, ["relative","resolve"]), terminal: frozen.limited(nodeTerminal, ["error","write"]), line: trameCommands, encodings: nodeEncodings, counts, messages: commandMessages })
-// "A page carries its graph compressed" · decision
-const packedGraph = {"format":"gzip","encoding":"base64"}
-// "gzip, in base64" · implementation, for "Packing the graph"
-const gzipInBase64 = await body_gzipInBase64({ packing: packedGraph })
-// "Export the page" · entry point
-const commands_export = await body_export({ exitStatus, layout, preparation, bundle: dateBundle, page, script: pageScript, packing: frozen.limited(gzipInBase64, ["pack"]), line: trameCommands, project, writing: frozen.limited(diskWriting, ["writeFileSync"]), paths: frozen.limited(nodePaths, ["resolve"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
 // "Help" · entry point
 const help = await body_help({ exitStatus, preparation, projectCommands, views, terminal: frozen.limited(nodeTerminal, ["write"]), cell: paddedCell, columns: terminalColumns, messages: commandMessages, long: longOptions, standard: standardOptions })
 // "How a project starts" · decision
 const projectStart = {"module":"product","goal":"Purpose","goalKind":"kinds/goal","owner":"owner","actor":"Owner","actorKind":"kinds/actor","kernel":"kernel","actorSorts":"ActorSort","references":"packages","packageKind":"kinds/package","packageFacade":"pkg","language":"Language","library":"Library","guides":["AGENTS.md",".claude/skills/trame/SKILL.md"],"pointer":"CLAUDE.md","pointerText":"@AGENTS.md"}
 // "A module of references" · function
 const referencesModule = await body_referencesModule({ syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, property, text: stringLiteral, list: inlineArray, imports: namedImport, texts })
+// "What a project takes" · decision
+const whatAProjectTakes = {"module":"taken","libraries":["std","documents","commands"],"places":[{"environment":"Local","realizes":"std/tooling.ProgramCommands","choice":"CommandsTaken","takes":["commands/compositions.CommandsOnAMachine"]},{"environment":"Browser","realizes":"std/platform.PageLoading","choice":"PageTaken","takes":["documents/compositions.ThePageInABrowser"]}],"decision":"TakenFromTheLibraries","adopts":["commands/compositions.CommandsTakenWhole","documents/compositions.DocumentsTakenWhole"],"kinds":{"binding":"kinds/binding","adr":"kinds/adr","environment":"kinds/environment"}}
+// "What a project takes, written" · function
+const taking = await body_taking({ what: whatAProjectTakes, start: projectStart, layout, project, references: referencesModule, refs: referenceSyntax, specifiers: nodeModuleSpecifiers, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), paths: frozen.limited(nodePaths, ["join","relative"]), encodings: nodeEncodings, file: textFile, json: jsonFormatting, language: typeScript, syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, block: objectBlock, property, text: stringLiteral, imports: namedImport, list: inlineArray, messages: commandMessages, texts, counts, values: valueTypes })
 // "Start a project" · entry point
-const init = await body_init({ exitStatus, preparation, layout, project, prelude: frozen.limited(tramePrelude, ["engine","root"]), start: projectStart, pin: enginePin, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, file: textFile, json: jsonFormatting, language: typeScript, syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, property, text: stringLiteral, imports: namedImport, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), messages: commandMessages, currentProcess: frozen.limited(nodeProcess, ["restart"]), events: nodeEvents, line: trameCommands, texts, references: referencesModule, names: languageNames, specifiers: nodeModuleSpecifiers, member: memberAccess, list: inlineArray, addOns, projectCommands, values: valueTypes, counts })
-// "Plan a build" · entry point
-const plan = await body_plan({ exitStatus, layout, text: terminalText, preparation, machine: machineOutputs, comparison: buildComparison, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), paths: frozen.limited(nodePaths, ["join"]), encodings: nodeEncodings, terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
+const init = await body_init({ exitStatus, preparation, layout, project, prelude: frozen.limited(tramePrelude, ["engine","root"]), start: projectStart, pin: enginePin, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["writeFileSync","mkdirSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, file: textFile, json: jsonFormatting, language: typeScript, syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, property, text: stringLiteral, imports: namedImport, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), messages: commandMessages, currentProcess: frozen.limited(nodeProcess, ["restart"]), events: nodeEvents, line: trameCommands, texts, references: referencesModule, names: languageNames, specifiers: nodeModuleSpecifiers, member: memberAccess, list: inlineArray, addOns, projectCommands, values: valueTypes, counts, taking })
 // "Publish" · entry point
 const publish = await body_publish({ exitStatus, preparation, lock, writing: frozen.limited(diskWriting, ["writeFileSync"]), terminal: frozen.limited(nodeTerminal, ["write"]), layout: terminalText, columns: terminalColumns, cell: paddedCell, texts, messages: commandMessages })
 // "Where the SDLC's evidence is kept" · decision
@@ -957,15 +795,11 @@ const shipOnlyWhatHolds = await frozen.body(ShipOnlyWhatHolds)({ counts })
 // "The fingerprint of a program" · decision
 const programBundle = {"platform":"node","format":"esm","packages":"external","source":"ts"}
 // "Ship" · entry point
-const ship = await body_ship({ exitStatus, line: trameCommands, preparation, deliver, assembly, assembler, sdlc: sdlcEvidence, runPlan: shipmentRunPlan, holds: shipOnlyWhatHolds, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, programBundle, currentProcess: frozen.limited(nodeProcess, ["program","relaunch","runHere","runTs"]), projectCommands, events: nodeEvents, reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), sequences, counts, values: valueTypes, engines: engineFingerprint, messages: commandMessages })
+const ship = await body_ship({ exitStatus, line: trameCommands, preparation, deliver, assembly, assembler, sdlc: sdlcEvidence, runPlan: shipmentRunPlan, holds: shipOnlyWhatHolds, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, programBundle, currentProcess: frozen.limited(nodeProcess, ["program","relaunch","runHere","runTs"]), projectCommands, events: nodeEvents, reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), sequences, counts, values: valueTypes, engines: engineFingerprint, messages: commandMessages, page: projectPage })
 // "Release a version" · entry point
 const release = await body_release({ packages: frozen.limited(packagesByOrigin, ["publish"]), exitStatus, preparation, layout, project, machine: machineOutputs, files: fileRendering, settled: releaseIsSettled, names: libraryReleaseNames, releases, records: releaseRecords, versions: semanticVersioning, specifiers: nodeModuleSpecifiers, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), trees: frozen.limited(diskTrees, ["copy","files"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative","resolve","sep"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, fingerprint, encodings: nodeEncodings, language: typeScript, clock: frozen.limited(systemClock, ["today"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages, advance: advanceMessages, sequences, counts, drivers, text: stringLiteral, ship, line: trameCommands })
 // "Run a component" · entry point
 const run = await body_run({ exitStatus, assemble, currentProcess: frozen.limited(nodeProcess, ["onSignal","runTs"]), posix, events: nodeEvents })
-// "Show a view" · entry point
-const showView = await body_showView({ exitStatus, preparation, renderView })
-// "Take the snapshot" · entry point
-const takeSnapshot = await body_takeSnapshot({ exitStatus, layout, preparation, machine: machineOutputs, files: fileRendering, writing: frozen.limited(diskWriting, ["writeFileSync"]), paths: frozen.limited(nodePaths, ["join"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
 // "Test the laws" · entry point
 const testKinds = await body_testKinds({ exitStatus, preparation, compiler, views, laws, terminal: frozen.limited(nodeTerminal, ["write"]), layout: terminalText, columns: terminalColumns, cell: paddedCell, messages: commandMessages })
 // "Upgrade" · entry point
@@ -980,25 +814,18 @@ const started = (await frozen.start(TrameCli, { exposure: nodeCommandLine }, [
   { title: "Amend", fields: {"trigger":{"type":"command","name":"amend"}}, value: amend },
   { title: "Assemble a component", fields: {"trigger":{"type":"command","name":"assemble"}}, value: assemble },
   { title: "Audit the packages", fields: {"trigger":{"type":"command","name":"audit"}}, value: audit },
-  { title: "Build", fields: {"trigger":{"type":"command","name":"build"}}, value: build },
   { title: "A command of the project, or a view", fields: {"trigger":{"type":"command","name":"*"}}, value: commandOrView },
   { title: "Deliver", fields: {"trigger":{"type":"command","name":"deliver"}}, value: deliver },
-  { title: "Start trame dev", fields: {"trigger":{"type":"command","name":"dev"}}, value: dev },
   { title: "Ask the machine", fields: {"trigger":{"type":"command","name":"doctor"}}, value: doctor },
-  { title: "Payload", fields: {"trigger":{"type":"command","name":"payload"}}, value: emitPayload },
   { title: "Examples", fields: {"trigger":{"type":"command","name":"examples"}}, value: examples },
-  { title: "Export the page", fields: {"trigger":{"type":"command","name":"export"}}, value: commands_export },
   { title: "Help", fields: {"trigger":{"type":"command","name":"help"}}, value: help },
   { title: "Start a project", fields: {"trigger":{"type":"command","name":"init"}}, value: init },
-  { title: "Plan a build", fields: {"trigger":{"type":"command","name":"plan"}}, value: plan },
   { title: "Publish", fields: {"trigger":{"type":"command","name":"publish"}}, value: publish },
   { title: "Record evidence", fields: {"trigger":{"type":"command","name":"evidence"}}, value: recordEvidence },
   { title: "Fill the registry", fields: {"trigger":{"type":"command","name":"registry"}}, value: registry },
   { title: "Release a version", fields: {"trigger":{"type":"command","name":"release"}}, value: release },
   { title: "Run a component", fields: {"trigger":{"type":"command","name":"run"}}, value: run },
   { title: "Ship", fields: {"trigger":{"type":"command","name":"ship"}}, value: ship },
-  { title: "Show a view", fields: {"trigger":{"type":"command","name":"view"}}, value: showView },
-  { title: "Take the snapshot", fields: {"trigger":{"type":"command","name":"snapshot"}}, value: takeSnapshot },
   { title: "Test the laws", fields: {"trigger":{"type":"command","name":"test-kinds"}}, value: testKinds },
   { title: "Upgrade", fields: {"trigger":{"type":"command","name":"upgrade"}}, value: upgrade },
   { title: "Write the manifest", fields: {"trigger":{"type":"command","name":"manifest"}}, value: writeManifest },

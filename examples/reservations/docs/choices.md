@@ -2,34 +2,57 @@
 
 *What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **15 technical choices for 16 ports, in 3 environments**
+> **17 technical choices for 39 ports, in 4 environments**
 
-| Port | Test | Local | Production |
-|---|---|---|---|
-| [Reservation reading](architecture.md#ReservationReading) | [Reservations as records](infra.md#ReservationRecords) | [Reservations as records](infra.md#ReservationRecords) | [Reservations as records](infra.md#ReservationRecords) |
-| [Cancellation records](architecture.md#Cancellations) | [Cancellations as records](infra.md#CancellationRecords) | [Cancellations as records](infra.md#CancellationRecords) | [Cancellations as records](infra.md#CancellationRecords) |
-| [Payment provider](architecture.md#Payment) | [Simulated payment provider](infra.md#SimulatedPayment) | [Simulated payment provider](infra.md#SimulatedPayment) | [Real payment provider](infra.md#HttpPayment) |
-| [Payment log](architecture.md#PaymentLog) | [Simulated payment provider](infra.md#SimulatedPayment) | [Simulated payment provider](infra.md#SimulatedPayment) | — |
-| [Clock](architecture.md#Clock) | [Stopped clock](infra.md#StoppedClock) | [System clock](infra.md#SystemClock) | [System clock](infra.md#SystemClock) |
-| [HTTP exposure](architecture.md#HttpExposure) | [Node HTTP server](infra.md#NodeServer) | [Node HTTP server](infra.md#NodeServer) | [Node HTTP server](infra.md#NodeServer) |
-| [A database of SQL](../../../libs/data/docs/records.md#SqlDatabase) | [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory) | [Local SQLite database](infra.md#FileDatabase) | [Production Postgres database](infra.md#PostgresDatabase) |
-| [A dialect of SQL, for tables](../../../libs/data/docs/records.md#TableDialect) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) |
-| [What a new table starts with](../../../libs/data/docs/records.md#InitialRecords) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [No records to start with](../../../libs/data/docs/records.md#StartEmpty) |
-| [Records](../../../libs/data/docs/records.md#Records) | [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) |
-| [How pull requests are opened](../../../std/docs/commands.md#PullRequestSettings) | — | [Our pull requests](sdlc.md#OurPullRequests) | — |
-| [Hardening](../../../std/docs/judgment.md#Hardening) | [Judged our way](judgment.md#OurJudgment) | — | — |
-| [The branches](../../../std/docs/repository.md#Branches) | — | [Git's branches](../../../std/docs/repository.md#GitCliBranches) | — |
-| [Pull requests](../../../std/docs/repository.md#PullRequests) | — | [GitHub's pull requests, by its command line](../../../std/docs/repository.md#GitHubCliPullRequests) | — |
-| [The automatic merge](../../../std/docs/repository.md#AutoMerge) | — | [The automatic merge, by GitHub's command line](../../../std/docs/repository.md#AutoMergeByGitHubCli) | — |
-| [Commands of a program](../../../std/docs/tooling.md#ProgramCommands) | — | [Commands run in the engine](../../../std/docs/tooling.md#CommandsInTheEngine) | — |
+| Port | Test | Local | Production | Browser |
+|---|---|---|---|---|
+| [Reservation reading](architecture.md#ReservationReading) | [Reservations as records](infra.md#ReservationRecords) | [Reservations as records](infra.md#ReservationRecords) | [Reservations as records](infra.md#ReservationRecords) | — |
+| [Cancellation records](architecture.md#Cancellations) | [Cancellations as records](infra.md#CancellationRecords) | [Cancellations as records](infra.md#CancellationRecords) | [Cancellations as records](infra.md#CancellationRecords) | — |
+| [Payment provider](architecture.md#Payment) | [Simulated payment provider](infra.md#SimulatedPayment) | [Simulated payment provider](infra.md#SimulatedPayment) | [Real payment provider](infra.md#HttpPayment) | — |
+| [Payment log](architecture.md#PaymentLog) | [Simulated payment provider](infra.md#SimulatedPayment) | [Simulated payment provider](infra.md#SimulatedPayment) | — | — |
+| [Clock](architecture.md#Clock) | [Stopped clock](infra.md#StoppedClock) | [System clock](infra.md#SystemClock) | [System clock](infra.md#SystemClock) | — |
+| [HTTP exposure](architecture.md#HttpExposure) | [Node HTTP server](infra.md#NodeServer) | [Node HTTP server](infra.md#NodeServer) | [Node HTTP server](infra.md#NodeServer) | — |
+| [A database of SQL](../../../libs/data/docs/records.md#SqlDatabase) | [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory) | [Local SQLite database](infra.md#FileDatabase) | [Production Postgres database](infra.md#PostgresDatabase) | — |
+| [A dialect of SQL, for tables](../../../libs/data/docs/records.md#TableDialect) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) | — |
+| [What a new table starts with](../../../libs/data/docs/records.md#InitialRecords) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [No records to start with](../../../libs/data/docs/records.md#StartEmpty) | — |
+| [Records](../../../libs/data/docs/records.md#Records) | [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | — |
+| [Window of the page](../../../libs/documents/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../../../libs/documents/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../../../libs/documents/docs/browser.md#PageMemory) | — | — | — | [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../../../libs/documents/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../../../libs/documents/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments) |
+| [Decompression](../../../libs/documents/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../../../libs/documents/docs/language.md#DocumentLanguage) | — | [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | — | [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../../../libs/documents/docs/page.md#GraphPacking) | — | [gzip, in base64](../../../libs/documents/docs/page.md#GzipInBase64) | — | — |
+| [The page's style sheets](../../../libs/documents/docs/page.md#PageSheets) | — | [Style sheets beside the library](../../../libs/documents/docs/page.md#SheetsBesideTheLibrary) | — | — |
+| [Syntax of the documents written as files](../../../libs/documents/docs/rendering.md#FileSyntax) | — | [Markdown writer](../../../libs/documents/docs/rendering.md#MarkdownSyntax) | — | — |
+| [Syntax of the terminal](../../../libs/documents/docs/rendering.md#TerminalSyntax) | — | [Plain text writer](../../../libs/documents/docs/rendering.md#PlainTextSyntax) | — | — |
+| [Figures of the documents written as files](../../../libs/documents/docs/rendering.md#FileFigures) | — | [Mermaid diagrams](../../../libs/documents/docs/rendering.md#MermaidDiagrams) | — | — |
+| [Figures of the terminal](../../../libs/documents/docs/rendering.md#TerminalFigures) | — | [Figures as text](../../../libs/documents/docs/rendering.md#TextFigures) | — | — |
+| [Syntax of the page](../../../libs/documents/docs/rendering.md#PageSyntax) | — | [HTML writer](../../../libs/documents/docs/rendering.md#HtmlSyntax) | — | — |
+| [Figures of the page](../../../libs/documents/docs/rendering.md#PageFigures) | — | [Figures in SVG](../../../libs/documents/docs/rendering.md#SvgFigures) | — | — |
+| [How pull requests are opened](../../../std/docs/commands.md#PullRequestSettings) | — | [Our pull requests](sdlc.md#OurPullRequests) | — | — |
+| [The project at hand](../../../std/docs/engine.md#TheProject) | — | [The project the engine prepared](../../../std/docs/engine.md#ProjectInTheEngine) | — | — |
+| [Reading a language](../../../std/docs/engine.md#LanguageReading) | — | [Read by the engine](../../../std/docs/engine.md#ReadByTheEngine) | — | — |
+| [Hardening](../../../std/docs/judgment.md#Hardening) | [Judged our way](judgment.md#OurJudgment) | — | — | — |
+| [Loading of a page](../../../std/docs/platform.md#PageLoading) | — | — | — | [The browser loads the page](../../../std/docs/platform.md#BrowserLoading) |
+| [The branches](../../../std/docs/repository.md#Branches) | — | [Git's branches](../../../std/docs/repository.md#GitCliBranches) | — | — |
+| [Pull requests](../../../std/docs/repository.md#PullRequests) | — | [GitHub's pull requests, by its command line](../../../std/docs/repository.md#GitHubCliPullRequests) | — | — |
+| [The automatic merge](../../../std/docs/repository.md#AutoMerge) | — | [The automatic merge, by GitHub's command line](../../../std/docs/repository.md#AutoMergeByGitHubCli) | — | — |
+| [The clock](../../../std/docs/running.md#TheClock) | — | [The machine's clock](../../../std/docs/running.md#MachineClock) | — | — |
+| [Timers](../../../std/docs/running.md#Waiting) | — | [The machine's timers](../../../std/docs/running.md#MachineTimers) | — | — |
+| [Serving HTTP](../../../std/docs/running.md#HttpServing) | — | [A server of Node.js](../../../std/docs/running.md#NodeHttpServing) | — | — |
+| [Printing as it goes](../../../std/docs/running.md#LinesPrinted) | — | [The standard output](../../../std/docs/running.md#StandardOutput) | — | — |
+| [Commands of a program](../../../std/docs/tooling.md#ProgramCommands) | — | [Commands run in the engine](../../../std/docs/tooling.md#CommandsInTheEngine) | — | — |
+| [Formats of an answer](../../../std/docs/tooling.md#AnswerFormats) | — | [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../../../libs/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../../../std/docs/tooling.md#AnswersInJson) | — | — |
+| [Project files](../../../std/docs/tooling.md#Files) | — | [The machine's files](../../../std/docs/tooling.md#MachineFiles) | — | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [How the service is judged](judgment.md#JudgedOurWay), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../std/docs/scenarios.md#StrictJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
-| [Adapter](../../../std/docs/patterns.md#Adapter) | **held** | [The provider's API in production](infra.md#ProviderApi), [Node's HTTP server](infra.md#HttpServerChoice), [The system clock elsewhere](infra.md#RealClock), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [SQLite, in memory](../../../libs/data/docs/scenarios.md#SqliteForScenarios), [Waiting on the machine](../../../std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../../../std/docs/scenarios.md#ReadInTheEngine) |
+| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [How the service is judged](judgment.md#JudgedOurWay), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../std/docs/scenarios.md#StrictJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
+| [Adapter](../../../std/docs/patterns.md#Adapter) | **held** | [The provider's API in production](infra.md#ProviderApi), [Node's HTTP server](infra.md#HttpServerChoice), [The system clock elsewhere](infra.md#RealClock), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Compiled by the engine that plays them](../../../libs/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../../../libs/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../../../libs/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../../../libs/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../../../libs/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../../../libs/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../../../libs/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../../../libs/documents/docs/scenarios.md#SheetsRead), [Waiting on the machine](../../../std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../../../std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../../../std/docs/patterns.md#AbstractFactory) | **held** | [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase), [A SQLite file on the developer's machine](infra.md#LocalDatabase), [Postgres in production](infra.md#ProductionDatabase) |
 | [Repository](../../../std/docs/patterns.md#Repository) | **held** | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
-| [Command](../../../std/docs/patterns.md#Command) | **held** | [Pull requests opened by the library](sdlc.md#PullRequestsOpened) |
+| [Command](../../../std/docs/patterns.md#Command) | **held** | [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [The commands on a machine](../../../libs/commands/docs/compositions.md#CommandsOnAMachine) |
 
 ## Reservations · Infrastructure
 
@@ -392,3 +415,85 @@ Context: Opening a pull request is the same for every project of a repository on
 - In: [Local](infra.md#Local)
 - Follows: [Command](../../../std/docs/patterns.md#Command)
 - Applies: [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd)
+
+## Reservations · What it takes
+
+<a id="CommandsTaken"></a>
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+`CommandsTaken` · `src/taken.ts:21` · status: **unknown**
+
+Taken whole in Local, written by trame init.
+
+In [Local](infra.md#Local):
+
+Takes [The commands on a machine](../../../libs/commands/docs/compositions.md#CommandsOnAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command build | [Build](../../../libs/commands/docs/commands.md#Build) | a command of a library |
+| the command dev | [Dev](../../../libs/commands/docs/commands.md#Dev) | a command of a library |
+| the command export | [Export](../../../libs/commands/docs/commands.md#Export) | a command of a library |
+| the command payload | [Payload](../../../libs/commands/docs/commands.md#Payload) | a command of a library |
+| the command plan | [Plan](../../../libs/commands/docs/commands.md#Plan) | a command of a library |
+| the command snapshot | [Snapshot](../../../libs/commands/docs/commands.md#Snapshot) | a command of a library |
+| the command view | [View](../../../libs/commands/docs/commands.md#View) | a command of a library |
+| [The language of the documents](../../../libs/documents/docs/language.md#DocumentLanguage) | [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | a function |
+| [Packing the graph](../../../libs/documents/docs/page.md#GraphPacking) | [gzip, in base64](../../../libs/documents/docs/page.md#GzipInBase64) | an implementation |
+| [The page's style sheets](../../../libs/documents/docs/page.md#PageSheets) | [Style sheets beside the library](../../../libs/documents/docs/page.md#SheetsBesideTheLibrary) | an implementation |
+| [Formats of an answer](../../../std/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) | a function |
+| [Formats of an answer](../../../std/docs/tooling.md#AnswerFormats) | [Documents in Markdown](../../../libs/documents/docs/rendering.md#AnswersInMarkdown) | a function |
+| [Syntax of the page](../../../libs/documents/docs/rendering.md#PageSyntax) | [HTML writer](../../../libs/documents/docs/rendering.md#HtmlSyntax) | a function |
+| [Syntax of the documents written as files](../../../libs/documents/docs/rendering.md#FileSyntax) | [Markdown writer](../../../libs/documents/docs/rendering.md#MarkdownSyntax) | a function |
+| [Figures of the documents written as files](../../../libs/documents/docs/rendering.md#FileFigures) | [Mermaid diagrams](../../../libs/documents/docs/rendering.md#MermaidDiagrams) | a function |
+| [Syntax of the terminal](../../../libs/documents/docs/rendering.md#TerminalSyntax) | [Plain text writer](../../../libs/documents/docs/rendering.md#PlainTextSyntax) | a function |
+| [Figures of the page](../../../libs/documents/docs/rendering.md#PageFigures) | [Figures in SVG](../../../libs/documents/docs/rendering.md#SvgFigures) | a function |
+| [Figures of the terminal](../../../libs/documents/docs/rendering.md#TerminalFigures) | [Figures as text](../../../libs/documents/docs/rendering.md#TextFigures) | a function |
+| [The project at hand](../../../std/docs/engine.md#TheProject) | [The project the engine prepared](../../../std/docs/engine.md#ProjectInTheEngine) | an implementation |
+| [Reading a language](../../../std/docs/engine.md#LanguageReading) | [Read by the engine](../../../std/docs/engine.md#ReadByTheEngine) | an implementation |
+| [The clock](../../../std/docs/running.md#TheClock) | [The machine's clock](../../../std/docs/running.md#MachineClock) | an implementation |
+| [Timers](../../../std/docs/running.md#Waiting) | [The machine's timers](../../../std/docs/running.md#MachineTimers) | an implementation |
+| [Serving HTTP](../../../std/docs/running.md#HttpServing) | [A server of Node.js](../../../std/docs/running.md#NodeHttpServing) | an implementation |
+| [Printing as it goes](../../../std/docs/running.md#LinesPrinted) | [The standard output](../../../std/docs/running.md#StandardOutput) | an implementation |
+| [Formats of an answer](../../../std/docs/tooling.md#AnswerFormats) | [Documents in JSON](../../../std/docs/tooling.md#AnswersInJson) | a function |
+| [Commands of a program](../../../std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../../../std/docs/tooling.md#CommandsInTheEngine) | an implementation |
+| [Project files](../../../std/docs/tooling.md#Files) | [The machine's files](../../../std/docs/tooling.md#MachineFiles) | an implementation |
+
+Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+
+- Decided by: karim
+- Chooses: [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage), [Markdown writer](../../../libs/documents/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../../../libs/documents/docs/rendering.md#MermaidDiagrams), [Plain text writer](../../../libs/documents/docs/rendering.md#PlainTextSyntax), [Figures as text](../../../libs/documents/docs/rendering.md#TextFigures), [HTML writer](../../../libs/documents/docs/rendering.md#HtmlSyntax), [Figures in SVG](../../../libs/documents/docs/rendering.md#SvgFigures), [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../../../libs/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../../../std/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../../../libs/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../../../libs/documents/docs/page.md#GzipInBase64), [Plan](../../../libs/commands/docs/commands.md#Plan), [Build](../../../libs/commands/docs/commands.md#Build), [Snapshot](../../../libs/commands/docs/commands.md#Snapshot), [View](../../../libs/commands/docs/commands.md#View), [Payload](../../../libs/commands/docs/commands.md#Payload), [Export](../../../libs/commands/docs/commands.md#Export), [Dev](../../../libs/commands/docs/commands.md#Dev), [Commands run in the engine](../../../std/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../../../std/docs/engine.md#ProjectInTheEngine), [The machine's files](../../../std/docs/tooling.md#MachineFiles), [The machine's clock](../../../std/docs/running.md#MachineClock), [The machine's timers](../../../std/docs/running.md#MachineTimers), [A server of Node.js](../../../std/docs/running.md#NodeHttpServing), [The standard output](../../../std/docs/running.md#StandardOutput), [Read by the engine](../../../std/docs/engine.md#ReadByTheEngine)
+- Takes: [The commands on a machine](../../../libs/commands/docs/compositions.md#CommandsOnAMachine)
+- In: [Local](infra.md#Local)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
+
+<a id="PageTaken"></a>
+
+### What the libraries offer, taken: ThePageInABrowser
+
+`PageTaken` · `src/taken.ts:27` · status: **held**
+
+Taken whole in Browser, written by trame init.
+
+In [Browser](taken.md#Browser):
+
+Takes [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Amendments from the page](../../../libs/documents/docs/browser.md#PageAmendments) | [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments) | an implementation |
+| [Decompression](../../../libs/documents/docs/browser.md#Decompression) | [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression) | an implementation |
+| [Feed of the graph](../../../libs/documents/docs/browser.md#GraphFeed) | [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed) | an implementation |
+| [Memory of the page](../../../libs/documents/docs/browser.md#PageMemory) | [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory) | an implementation |
+| [Window of the page](../../../libs/documents/docs/browser.md#PageWindow) | [The browser's window](../../../libs/documents/docs/browser.md#BrowserWindow) | an implementation |
+| [The language of the documents](../../../libs/documents/docs/language.md#DocumentLanguage) | [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | a function |
+| [Loading of a page](../../../std/docs/platform.md#PageLoading) | [The browser loads the page](../../../std/docs/platform.md#BrowserLoading) | an implementation |
+
+Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+
+- Decided by: karim
+- Chooses: [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../../../std/docs/platform.md#BrowserLoading), [The browser's window](../../../libs/documents/docs/browser.md#BrowserWindow), [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments), [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression)
+- Takes: [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser)
+- In: [Browser](taken.md#Browser)
+- Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

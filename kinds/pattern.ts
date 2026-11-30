@@ -47,8 +47,17 @@ const fields = {
 }
 const F = keysOf(fields)
 
-/** The realizations a choice makes, in force. */
+/** The realizations a choice makes, in force: its own, and those of the compositions it takes (since g139). */
 export const chosenBy = (g: Graph, binding: View): View[] => g.from(binding).out(bindingEdges.chooses).where((v) => v.active).nodes()
+
+/**
+ * The realizations a choice makes itself, without those of the compositions it takes (since g139): what its patterns
+ * judge. Each composition taken follows its own patterns, judged on it.
+ */
+export const ownChoices = (g: Graph, binding: View): View[] => {
+  const taken = new Set(g.from(binding).out(bindingEdges.takes).nodes().flatMap((t) => chosenBy(g, t).map((r) => r.ref)))
+  return chosenBy(g, binding).filter((r) => !taken.has(r.ref))
+}
 
 /** The ports a realization answers. */
 export const portsOf = (g: Graph, realization: View): View[] => g.from(realization).out(EdgeName.implements).nodes()
@@ -59,7 +68,7 @@ const reachesPort = (r: View) => r.dependencies.some((d) => d.stage === Stage.ex
 /** The shape of a choice, read from the graph. */
 export function shapeOf(g: Graph, binding: View): Shape {
   const { counts } = g.lib
-  const chosen = chosenBy(g, binding)
+  const chosen = ownChoices(g, binding)
   const ports = new Set(chosen.flatMap((r) => portsOf(g, r).map((p) => p.ref)))
   return {
     family: counts.several(ports),

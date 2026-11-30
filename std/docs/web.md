@@ -24,6 +24,7 @@ Source: W3C, CSSOM View Module: § 5 the ScrollIntoViewOptions dictionary and th
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Show the graph](../.trame/documents/docs/browser.md#ShowGraph)
 
 <a id="Http"></a>
 
@@ -54,7 +55,7 @@ Source: RFC 9110 (semantics), RFC 9111 (caching), RFC 9112 (connections), RFC 67
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [A server in memory](running.md#ServerInMemory)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments), [A server in memory](running.md#ServerInMemory)
 
 <a id="MediaQueries5"></a>
 
@@ -73,6 +74,7 @@ Source: W3C, Media Queries Level 5: § 12.1 prefers-reduced-motion · `https://w
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow)
 
 <a id="MediaTypes"></a>
 
@@ -95,7 +97,7 @@ Source: IANA media types registry; RFC 6838; RFC 8259, § 11 (application/json);
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Documents in JSON](tooling.md#AnswersInJson)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments), [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](tooling.md#AnswersInJson)
 
 <a id="ScreenWakeLockApi"></a>
 
@@ -135,6 +137,7 @@ Source: WHATWG HTML, § Server-sent events · `https://html.spec.whatwg.org/mult
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev)
 
 <a id="UiEvents"></a>
 
@@ -164,7 +167,7 @@ Source: W3C, UI Events (§ 3.4 mouse events, § 3.3 focus events, § 3.6 keyboar
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [The browser loads the page](platform.md#BrowserLoading)
+- Used by: [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [The browser loads the page](platform.md#BrowserLoading)
 
 <a id="Uri"></a>
 
@@ -187,6 +190,8 @@ Source: RFC 3986, § 3 Syntax components and § 4.2 Relative reference; RFC 6761
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Relative reference](../.trame/documents/docs/markdown.md#RelativeReference)
+- Defines: [Relative reference](../.trame/documents/docs/markdown.md#RelativeReference)
 
 <a id="WebAudioApi"></a>
 

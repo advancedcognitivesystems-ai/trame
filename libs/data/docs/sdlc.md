@@ -126,6 +126,7 @@ A version of the library of data, for the projects that import it: shipped by tr
 | [The library of data](#TheLibrary) | **unknown** | shipped |
 | [An entity is described once](principles.md#DescribedOnce) | **held** | [Its decisions applied](#DecisionsApplied), for [A value of the description it is of](documents.md#Conforms) |
 | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | **held** | [Its decisions applied](#DecisionsApplied), for [Documents, in memory](scenarios.md#InMemory) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 | [Documents kept in the preferences](scenarios.md#DocumentsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [Records kept in SQL](scenarios.md#RecordsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [PostgreSQL's statements](scenarios.md#PostgresStatements) | **held** | [Its functions verified](#FunctionsVerified), for [PostgreSQL's tables](records.md#PostgresTables) |
@@ -153,7 +154,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-aa5ad92b.json`.
+Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-29-f81c3afc.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

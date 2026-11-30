@@ -488,12 +488,7 @@
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.",
-        "consequences": "The browser's globals appear only in these implementations; the entry point and the explorer are bodies like any other, and their values are the graph's.",
-        "rejected": {
-          "A framework for the page": "a dependency, and its own way of writing the page, for a page that writes HTML strings and listens to a few events",
-          "Libraries for storage and decompression": "every browser the page targets has local storage and gzip"
-        }
+        "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
       }
     },
     {
@@ -643,32 +638,6 @@
       }
     },
     {
-      "id": "command-scenarios.BuildPlanned",
-      "kind": "scenario",
-      "title": "A build planned",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "build": "commands.Build",
-          "plan": "commands.Plan",
-          "writeLog": "architecture.WriteLog",
-          "terminalLog": "architecture.TerminalLog",
-          "writing": "architecture.FileWriting",
-          "currentProcess": "architecture.Process",
-          "paths": "architecture.Paths",
-          "layout": "conventions.Layout",
-          "samples": "command-scenarios.PlanSamples",
-          "line": "conventions.TrameCommands",
-          "exitStatus": "std/system.ExitStatus",
-          "counts": "std/algebra.Counts",
-          "commands": "messages.CommandMessages",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "command-scenarios.CommandLineChooses",
       "kind": "scenario",
       "title": "The command line",
@@ -753,56 +722,6 @@
       }
     },
     {
-      "id": "command-scenarios.DevFollowsTheGraph",
-      "kind": "scenario",
-      "title": "trame dev",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "payload": "commands.EmitPayload",
-          "dev": "commands.Dev",
-          "processLog": "architecture.ProcessLog",
-          "serverLog": "std/running.ServerKept",
-          "terminalLog": "architecture.TerminalLog",
-          "writing": "architecture.FileWriting",
-          "timer": "std/running.Waiting",
-          "currentProcess": "architecture.Process",
-          "paths": "architecture.Paths",
-          "layout": "conventions.Layout",
-          "service": "documents/page.DevService",
-          "sse": "std/web.ServerSentEvents",
-          "http": "std/web.Http",
-          "debounce": "commands/commands.DevDebounce",
-          "project": "engine.Project",
-          "line": "conventions.TrameCommands",
-          "exitStatus": "std/system.ExitStatus",
-          "output": "messages.OutputMessages",
-          "pageWords": "documents/page.PageWords",
-          "texts": "std/algebra.Texts",
-          "counts": "std/algebra.Counts",
-          "data": "command-scenarios.DevSamples",
-          "amendment": "command-scenarios.AmendmentSamples",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.DevSamples",
-      "kind": "decision",
-      "title": "What trame dev is shown in a scenario",
-      "fields": {
-        "owner": "trame",
-        "value": {
-          "touched": "touched-by-a-scenario.ts",
-          "content": "// touched",
-          "pauses": 4,
-          "compilations": 2
-        }
-      }
-    },
-    {
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
@@ -837,6 +756,7 @@
           "line": "conventions.TrameCommands",
           "layout": "conventions.Layout",
           "typescript": "std/languages.TypeScript",
+          "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -1064,6 +984,23 @@
       }
     },
     {
+      "id": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "kind": "scenario",
+      "title": "The example's page, as it assembles it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "page": "commands.ProjectPage",
+          "preparation": "commands.Preparation",
+          "line": "conventions.TrameCommands",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "command-scenarios.PageDelivered",
       "kind": "scenario",
       "title": "The page delivered",
@@ -1083,94 +1020,6 @@
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.PageExported",
-      "kind": "scenario",
-      "title": "The page exported",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "payload": "commands.EmitPayload",
-          "exported": "commands.Export",
-          "processLog": "architecture.ProcessLog",
-          "writeLog": "architecture.WriteLog",
-          "terminalLog": "architecture.TerminalLog",
-          "project": "engine.Project",
-          "currentProcess": "architecture.Process",
-          "paths": "architecture.Paths",
-          "layout": "conventions.Layout",
-          "line": "conventions.TrameCommands",
-          "exitStatus": "std/system.ExitStatus",
-          "pageWords": "documents/page.PageWords",
-          "texts": "std/algebra.Texts",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.PageOfTheGraph",
-      "kind": "scenario",
-      "title": "The page of the graph",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "payload": "commands.EmitPayload",
-          "page": "documents/page.Page",
-          "script": "page.PageScript",
-          "compression": "documents/page.GraphPacking",
-          "project": "engine.Project",
-          "currentProcess": "architecture.Process",
-          "clock": "architecture.Clock",
-          "terminalLog": "architecture.TerminalLog",
-          "line": "conventions.TrameCommands",
-          "output": "documents/page.PageWords",
-          "texts": "std/algebra.Texts",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.PayloadOfTheGraph",
-      "kind": "scenario",
-      "title": "The graph in the intermediate format",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "payload": "commands.EmitPayload",
-          "differences": "commands/commands.PayloadDifferences",
-          "terminalLog": "architecture.TerminalLog",
-          "line": "conventions.TrameCommands",
-          "exitStatus": "std/system.ExitStatus",
-          "output": "commands/commands.CommandWords",
-          "texts": "std/algebra.Texts",
-          "counts": "std/algebra.Counts",
-          "messages": "messages.ScenarioMessages",
-          "svg": "command-scenarios.SvgSample"
-        },
-        "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.PlanSamples",
-      "kind": "decision",
-      "title": "What a plan is checked with",
-      "fields": {
-        "owner": "trame",
-        "value": {
-          "invented": {
-            "id": "imagined.Node",
-            "kind": "decision",
-            "title": "A node nobody declared"
-          },
-          "issue": "warning: an issue a build had raised"
-        }
       }
     },
     {
@@ -1215,7 +1064,10 @@
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
           "texts": "std/algebra.Texts",
-          "messages": "messages.ScenarioMessages"
+          "messages": "messages.ScenarioMessages",
+          "what": "conventions.WhatAProjectTakes",
+          "layout": "conventions.Layout",
+          "language": "std/languages.TypeScript"
         },
         "body": "(function)"
       }
@@ -1344,7 +1196,8 @@
           "names": "conventions.LanguageNames",
           "specifiers": "std/system.NodeModuleSpecifiers",
           "language": "std/languages.TypeScript",
-          "texts": "std/algebra.Texts"
+          "texts": "std/algebra.Texts",
+          "what": "conventions.WhatAProjectTakes"
         },
         "body": "(function)"
       }
@@ -1474,27 +1327,6 @@
       }
     },
     {
-      "id": "command-scenarios.SnapshotTaken",
-      "kind": "scenario",
-      "title": "The snapshot, taken by its command",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "snapshot": "commands.TakeSnapshot",
-          "writeLog": "architecture.WriteLog",
-          "reading": "architecture.FileReading",
-          "currentProcess": "architecture.Process",
-          "paths": "architecture.Paths",
-          "layout": "conventions.Layout",
-          "line": "conventions.TrameCommands",
-          "encodings": "std/system.NodeEncodings",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
@@ -1524,17 +1356,6 @@
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
-      }
-    },
-    {
-      "id": "command-scenarios.SvgSample",
-      "kind": "decision",
-      "title": "What an SVG figure opens with",
-      "fields": {
-        "owner": "trame",
-        "value": {
-          "opening": "<svg"
-        }
       }
     },
     {
@@ -1575,31 +1396,6 @@
           },
           "unknown": "nothing-named-so"
         }
-      }
-    },
-    {
-      "id": "command-scenarios.ViewsInTheTerminal",
-      "kind": "scenario",
-      "title": "A view in the terminal",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "show": "commands.ShowView",
-          "byName": "commands.CommandOrView",
-          "terminalLog": "architecture.TerminalLog",
-          "line": "conventions.TrameCommands",
-          "exitStatus": "std/system.ExitStatus",
-          "samples": "command-scenarios.ViewSamples",
-          "texts": "std/algebra.Texts",
-          "counts": "std/algebra.Counts",
-          "messages": "messages.ScenarioMessages",
-          "formats": "std/tooling.AnswerFormats",
-          "media": "std/web.MediaTypes",
-          "long": "std/tooling.LongOptions",
-          "standard": "std/tooling.StandardOptions"
-        },
-        "body": "(function)"
       }
     },
     {
@@ -1821,35 +1617,6 @@
       }
     },
     {
-      "id": "commands.Build",
-      "kind": "entry",
-      "title": "Build",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "build"
-        },
-        "deps": {
-          "exitStatus": "std/system.ExitStatus",
-          "layout": "conventions.Layout",
-          "preparation": "commands.Preparation",
-          "machine": "engine.MachineOutputs",
-          "files": "documents/rendering.FileRendering",
-          "screen": "documents/rendering.TerminalRendering",
-          "writing": "architecture.FileWriting",
-          "paths": "architecture.Paths",
-          "terminal": "architecture.Terminal",
-          "messages": "messages.CommandMessages"
-        },
-        "body": {
-          "file": "./code/commands/build.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
       "id": "commands.CommandOrView",
       "kind": "entry",
       "title": "A command of the project, or a view",
@@ -1879,7 +1646,8 @@
           "sequences": "std/algebra.Sequences",
           "messages": "messages.CommandMessages",
           "amending": "commands.Amending",
-          "place": "architecture.AmendmentPlace"
+          "place": "architecture.AmendmentPlace",
+          "page": "commands.ProjectPage"
         },
         "body": {
           "file": "./code/commands/command-or-view.ts",
@@ -1927,29 +1695,6 @@
       }
     },
     {
-      "id": "commands.Dev",
-      "kind": "entry",
-      "title": "Start trame dev",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "dev"
-        },
-        "deps": {
-          "preparation": "commands.Preparation",
-          "devServer": "engine.DevServer",
-          "amending": "commands.Amending",
-          "place": "architecture.AmendmentPlace"
-        },
-        "body": {
-          "file": "./code/commands/dev.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
       "id": "commands.Doctor",
       "kind": "entry",
       "title": "Ask the machine",
@@ -1970,33 +1715,6 @@
         },
         "body": {
           "file": "./code/commands/doctor.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
-      "id": "commands.EmitPayload",
-      "kind": "entry",
-      "title": "Payload",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "payload"
-        },
-        "deps": {
-          "exitStatus": "std/system.ExitStatus",
-          "preparation": "commands.Preparation",
-          "payload": "engine.PayloadBuilder",
-          "same": "commands/commands.SameAsToday",
-          "files": "documents/rendering.FileRendering",
-          "screen": "documents/rendering.TerminalRendering",
-          "pageRendering": "documents/rendering.PageRendering",
-          "terminal": "architecture.Terminal"
-        },
-        "body": {
-          "file": "./code/commands/payload.ts",
           "language": "typescript"
         }
       }
@@ -2048,38 +1766,6 @@
         },
         "body": {
           "file": "./code/commands/examples.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
-      "id": "commands.Export",
-      "kind": "entry",
-      "title": "Export the page",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "export"
-        },
-        "deps": {
-          "exitStatus": "std/system.ExitStatus",
-          "layout": "conventions.Layout",
-          "preparation": "commands.Preparation",
-          "bundle": "engine.DateBundle",
-          "page": "documents/page.Page",
-          "script": "page.PageScript",
-          "packing": "documents/page.GraphPacking",
-          "line": "conventions.TrameCommands",
-          "project": "engine.Project",
-          "writing": "architecture.FileWriting",
-          "paths": "architecture.Paths",
-          "terminal": "architecture.Terminal",
-          "messages": "messages.CommandMessages"
-        },
-        "body": {
-          "file": "./code/commands/export.ts",
           "language": "typescript"
         }
       }
@@ -2163,40 +1849,11 @@
           "addOns": "commands.AddOns",
           "projectCommands": "commands.ProjectCommands",
           "values": "std/algebra.ValueTypes",
-          "counts": "std/algebra.Counts"
+          "counts": "std/algebra.Counts",
+          "taking": "commands.Taking"
         },
         "body": {
           "file": "./code/commands/init.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
-      "id": "commands.Plan",
-      "kind": "entry",
-      "title": "Plan a build",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "plan"
-        },
-        "deps": {
-          "exitStatus": "std/system.ExitStatus",
-          "layout": "conventions.Layout",
-          "text": "documents/text.TerminalText",
-          "preparation": "commands.Preparation",
-          "machine": "engine.MachineOutputs",
-          "comparison": "commands/commands.BuildComparison",
-          "reading": "architecture.FileReading",
-          "paths": "architecture.Paths",
-          "encodings": "std/system.NodeEncodings",
-          "terminal": "architecture.Terminal",
-          "messages": "messages.CommandMessages"
-        },
-        "body": {
-          "file": "./code/commands/plan.ts",
           "language": "typescript"
         }
       }
@@ -2244,7 +1901,6 @@
           "payload": "engine.PayloadBuilder",
           "dateBundle": "engine.DateBundle",
           "watching": "engine.Watching",
-          "page": "page.PageScript",
           "project": "engine.Project"
         },
         "body": {
@@ -2267,6 +1923,30 @@
         },
         "body": {
           "file": "./code/commands/project-commands.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.ProjectPage",
+      "kind": "function",
+      "title": "The project's page",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "program": "page.PageProgram",
+          "assembler": "commands.Assembler",
+          "assembly": "engine.Assembly",
+          "bundler": "architecture.Bundler",
+          "led": "delivery.NamesLed",
+          "pageBundle": "page.PageBundle",
+          "paths": "architecture.Paths",
+          "messages": "messages.CommandMessages",
+          "specifiers": "std/system.NodeModuleSpecifiers"
+        },
+        "body": {
+          "file": "./code/page/project-page.ts",
           "language": "typescript"
         }
       }
@@ -2519,7 +2199,8 @@
           "counts": "std/algebra.Counts",
           "values": "std/algebra.ValueTypes",
           "engines": "engine.EngineFingerprint",
-          "messages": "messages.CommandMessages"
+          "messages": "messages.CommandMessages",
+          "page": "commands.ProjectPage"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -2528,51 +2209,45 @@
       }
     },
     {
-      "id": "commands.ShowView",
-      "kind": "entry",
-      "title": "Show a view",
+      "id": "commands.Taking",
+      "kind": "function",
+      "title": "What a project takes, written",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "view"
-        },
         "deps": {
-          "exitStatus": "std/system.ExitStatus",
-          "preparation": "commands.Preparation",
-          "renderView": "commands.RenderView"
-        },
-        "body": {
-          "file": "./code/commands/show-view.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
-      "id": "commands.TakeSnapshot",
-      "kind": "entry",
-      "title": "Take the snapshot",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "trigger": {
-          "type": "command",
-          "name": "snapshot"
-        },
-        "deps": {
-          "exitStatus": "std/system.ExitStatus",
+          "what": "conventions.WhatAProjectTakes",
+          "start": "conventions.ProjectStart",
           "layout": "conventions.Layout",
-          "preparation": "commands.Preparation",
-          "machine": "engine.MachineOutputs",
-          "files": "documents/rendering.FileRendering",
-          "writing": "architecture.FileWriting",
+          "project": "engine.Project",
+          "references": "commands.ReferencesModule",
+          "refs": "std/engine.ReferenceSyntax",
+          "specifiers": "std/system.NodeModuleSpecifiers",
+          "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
-          "terminal": "architecture.Terminal",
-          "messages": "messages.CommandMessages"
+          "encodings": "std/system.NodeEncodings",
+          "file": "std/text.TextFile",
+          "json": "std/text.JsonFormatting",
+          "language": "std/languages.TypeScript",
+          "syntax": "std/typescript.TypeScriptSyntax",
+          "title": "std/typescript.ModuleTitle",
+          "doc": "std/typescript.DocBlock",
+          "exported": "std/typescript.ExportDeclaration",
+          "constant": "std/typescript.ConstDeclaration",
+          "call": "std/typescript.Call",
+          "object": "std/typescript.ObjectLiteral",
+          "block": "std/typescript.ObjectBlock",
+          "property": "std/typescript.Property",
+          "text": "std/typescript.StringLiteral",
+          "imports": "std/typescript.NamedImport",
+          "list": "std/typescript.InlineArray",
+          "messages": "messages.CommandMessages",
+          "texts": "std/algebra.Texts",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes"
         },
         "body": {
-          "file": "./code/commands/snapshot.ts",
+          "file": "./code/commands/taking.ts",
           "language": "typescript"
         }
       }
@@ -3185,6 +2860,54 @@
       }
     },
     {
+      "id": "conventions.WhatAProjectTakes",
+      "kind": "decision",
+      "title": "What a project takes",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "module": "taken",
+          "libraries": [
+            "std",
+            "documents",
+            "commands"
+          ],
+          "places": [
+            {
+              "environment": "Local",
+              "realizes": "std/tooling.ProgramCommands",
+              "choice": "CommandsTaken",
+              "takes": [
+                "commands/compositions.CommandsOnAMachine"
+              ]
+            },
+            {
+              "environment": "Browser",
+              "realizes": "std/platform.PageLoading",
+              "choice": "PageTaken",
+              "takes": [
+                "documents/compositions.ThePageInABrowser"
+              ]
+            }
+          ],
+          "decision": "TakenFromTheLibraries",
+          "adopts": [
+            "commands/compositions.CommandsTakenWhole",
+            "documents/compositions.DocumentsTakenWhole"
+          ],
+          "kinds": {
+            "binding": "kinds/binding",
+            "adr": "kinds/adr",
+            "environment": "kinds/environment"
+          }
+        },
+        "rejected": {
+          "The choices written by init in full": "the libraries' compositions say them once: a project takes them",
+          "The project's environments chosen by hand": "where its commands and its page run, the graph already says: the environment that realizes their exposure"
+        }
+      }
+    },
+    {
       "id": "delivery.BundlerLeading",
       "kind": "decision",
       "title": "How a bundle is led",
@@ -3492,11 +3215,11 @@
     {
       "id": "documents.DocumentsInOurLanguage",
       "kind": "binding",
-      "title": "Documents written in Trame's language",
+      "title": "Documents written in the library's language",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "The views speak the engine's language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks."
+        "context": "The views speak one language: what renders their documents, on a machine, in the scenarios or in the page, writes its dates, lists and marks in the language libs/documents decides."
       }
     },
     {
@@ -3534,19 +3257,6 @@
       }
     },
     {
-      "id": "documents.OurDocumentLanguage",
-      "kind": "function",
-      "title": "The documents in Trame's language",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "language": "messages.Language"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "documents.PunctuationOfTheLanguage",
       "kind": "adr",
       "title": "The punctuation is the language's",
@@ -3554,7 +3264,7 @@
       "fields": {
         "owner": "trame",
         "context": "The marks were a decision of their own, the same whatever the language, and the kinds and the views wrote their own (a comma between items, a middle dot between parts, a dash for nothing, a semicolon between clauses): another language could not change them.",
-        "consequences": "The Language decision holds the marks of the language with its tag; Punctuation gives those of the language decided to the renderers, the page and, through the engine, to the kinds and the views. Another language is another value of Language, with its catalogs. A sentence keeps its own punctuation: it is in a catalog, written in its language.",
+        "consequences": "libs/documents' decision of the language the documents are written in holds the marks with its tag (since documents 0.6.0, decided 29 November); Punctuation gives them to the renderers, the page and, through the engine, to the kinds and the views. Trame's Language, the language of its catalogs, says the same tag. A sentence keeps its own punctuation: it is in a catalog, written in its language.",
         "rejected": {
           "A decision of marks keyed by language tag": "two places to change for one language, and a tag written twice",
           "The marks in every catalog": "the renderers, the page and the views share them: each catalog would repeat them"
@@ -3713,50 +3423,6 @@
         },
         "body": {
           "file": "./code/engine/date-bundle.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
-      "id": "engine.DevServer",
-      "kind": "function",
-      "title": "trame dev server",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "service": "documents/page.DevService",
-          "uri": "std/web.Uri",
-          "line": "conventions.TrameCommands",
-          "nodeEvents": "std/system.NodeEvents",
-          "layout": "conventions.Layout",
-          "http": "std/web.Http",
-          "mediaTypes": "std/web.MediaTypes",
-          "events": "std/web.ServerSentEvents",
-          "terminal": "architecture.Terminal",
-          "codeLines": "documents/text.CodeLines",
-          "file": "std/text.TextFile",
-          "clock": "architecture.Clock",
-          "timer": "std/running.Waiting",
-          "debounce": "commands/commands.DevDebounce",
-          "httpServer": "std/running.HttpServing",
-          "watching": "engine.Watching",
-          "paths": "architecture.Paths",
-          "project": "engine.Project",
-          "bundle": "engine.DateBundle",
-          "differences": "commands/commands.PayloadDifferences",
-          "page": "documents/page.Page",
-          "script": "page.PageScript",
-          "pageRendering": "documents/rendering.PageRendering",
-          "counts": "std/algebra.Counts",
-          "sequences": "std/algebra.Sequences",
-          "texts": "std/algebra.Texts",
-          "dates": "documents/language.Dates",
-          "language": "messages.Language",
-          "messages": "messages.DevMessages"
-        },
-        "body": {
-          "file": "./code/engine/dev-server.ts",
           "language": "typescript"
         }
       }
@@ -4888,18 +4554,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "tag": "en-GB",
-          "punctuation": {
-            "parts": " · ",
-            "items": ", ",
-            "givenBy": " ← ",
-            "opensAside": " (",
-            "closesAside": ")",
-            "clauses": "; ",
-            "introduces": ": ",
-            "equals": " = ",
-            "absent": "—"
-          }
+          "tag": "en-GB"
         },
         "rejected": {
           "French": "the language of the first generations; the workspace and its documents moved to English",
@@ -5003,10 +4658,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.5.2",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.5.2"
+        "at": "libs/documents/releases/0.6.1"
       }
     },
     {
@@ -5033,10 +4688,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.5.0",
+        "version": "0.6.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.5.0"
+        "at": "libs/commands/releases/0.6.1"
       }
     },
     {
@@ -5245,7 +4900,12 @@
           "format": "esm",
           "target": "es2022",
           "legalComments": "none",
-          "charset": "utf8"
+          "charset": "utf8",
+          "loader": "ts",
+          "program": {
+            "plugin": "trame-program",
+            "relative": "^\\.\\.?/"
+          }
         }
       }
     },
@@ -5260,20 +4920,13 @@
       }
     },
     {
-      "id": "page.PageScript",
-      "kind": "function",
-      "title": "The page's program, bundled",
-      "status": "held",
+      "id": "page.PageProgram",
+      "kind": "decision",
+      "title": "The page's program",
       "fields": {
         "owner": "trame",
-        "deps": {
-          "pageBundle": "page.PageBundle",
-          "resources": "architecture.Resources",
-          "bundler": "architecture.Bundler"
-        },
-        "body": {
-          "file": "./code/page/script.ts",
-          "language": "typescript"
+        "value": {
+          "component": "documents/browser.PageApp"
         }
       }
     },
@@ -5380,7 +5033,7 @@
       "id": "platform.EngineFilesBesideCode",
       "kind": "binding",
       "title": "The engine's own files sit beside its code",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A frozen generation runs from its own directory, and reaches the shared language through links.",
@@ -5393,7 +5046,7 @@
       "id": "platform.Esbuild",
       "kind": "implementation",
       "title": "esbuild",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5406,7 +5059,7 @@
       "id": "platform.EsbuildBundles",
       "kind": "binding",
       "title": "esbuild bundles the page's program",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is TypeScript in several modules, the graph's among them; a standalone page needs it as one script, built when the page is asked for.",
@@ -5860,7 +5513,7 @@
       "id": "platform.PageResources",
       "kind": "implementation",
       "title": "Page resources",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6545,7 +6198,7 @@
       "id": "principles.TechnologyInOneNode",
       "kind": "adr",
       "title": "A technology is chosen in one node",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -7433,6 +7086,20 @@
       }
     },
     {
+      "id": "releases.G139",
+      "kind": "release",
+      "title": "Generation 139",
+      "fields": {
+        "owner": "trame",
+        "version": "g139",
+        "date": "2026-11-29",
+        "what": "Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project",
+        "fingerprint": "65a071ec122ba4b6",
+        "language": "shared",
+        "archive": "74f7f96426e79144"
+      }
+    },
+    {
       "id": "releases.G14",
       "kind": "release",
       "title": "Generation 14",
@@ -7444,6 +7111,20 @@
         "fingerprint": "513aee60abaff3ed",
         "language": "own",
         "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G140",
+      "kind": "release",
+      "title": "Generation 140",
+      "fields": {
+        "owner": "trame",
+        "version": "g140",
+        "date": "2026-11-29",
+        "what": "The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'",
+        "fingerprint": "9fc8f53a75fb7780",
+        "language": "shared",
+        "archive": "74f7f96426e79144"
       }
     },
     {
@@ -8917,32 +8598,6 @@
       }
     },
     {
-      "id": "scenarios.BuildLikeBefore",
-      "kind": "scenario",
-      "title": "The build writes the same documents as the engine in place",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "build": "commands.Build",
-          "exitStatus": "std/system.ExitStatus",
-          "expected": "scenarios.ExpectedDifferences",
-          "writeLog": "architecture.WriteLog",
-          "terminalLog": "architecture.TerminalLog",
-          "layout": "conventions.Layout",
-          "reading": "architecture.FileReading",
-          "paths": "architecture.Paths",
-          "currentProcess": "architecture.Process",
-          "encodings": "std/system.NodeEncodings",
-          "line": "conventions.TrameCommands",
-          "counts": "std/algebra.Counts",
-          "commandMessages": "messages.CommandMessages",
-          "messages": "messages.ScenarioMessages"
-        },
-        "body": "(function)"
-      }
-    },
-    {
       "id": "scenarios.CompileExample",
       "kind": "scenario",
       "title": "The described engine compiles the example",
@@ -8973,7 +8628,7 @@
           "units": "documents/language.Units",
           "visible": "documents.VisibleText",
           "punctuation": "documents/language.Punctuation",
-          "language": "messages.Language",
+          "language": "documents/language.DocumentsWrittenIn",
           "versions": "packages.VersionOrder",
           "data": "scenarios.DocumentWordsData",
           "symbols": "std/measures.UnitSymbols",
@@ -9131,6 +8786,27 @@
         "owner": "trame",
         "deps": {
           "samples": "scenarios.ExtensionSamples"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.GraphLikeBefore",
+      "kind": "scenario",
+      "title": "The graph as before",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "preparation": "commands.Preparation",
+          "expected": "scenarios.ExpectedDifferences",
+          "layout": "conventions.Layout",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "currentProcess": "architecture.Process",
+          "encodings": "std/system.NodeEncodings",
+          "line": "conventions.TrameCommands",
+          "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
       }
@@ -9510,10 +9186,7 @@
       "fields": {
         "owner": "trame",
         "context": "The engine's commands reached its modules directly: a project could neither choose them nor specialize them, and a command of its own could not compute what they computed.",
-        "consequences": "trame plan, build, snapshot, view, payload, export and dev run on a machine and in a session alike, chosen for Local only: the dispatch asks for no environment. trame dev prints as it goes on the standard output and reads the machine's clock. The engine's own stay until the generation that removes the commands every project then runs from the library.",
-        "rejected": {
-          "The engine's own commands, kept": "they would stay out of reach of every project's choice, and the engine the only one to reach its modules"
-        }
+        "consequences": "Chosen for Local only: the dispatch asks for no environment. The engine's own commands stay until the generation that removes them."
       }
     },
     {
@@ -11430,76 +11103,6 @@
       "kind": "deps"
     },
     {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "commands.Plan",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "commands.Build",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "commands.Plan",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "architecture.WriteLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "architecture.FileWriting",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "architecture.Process",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "command-scenarios.PlanSamples",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "messages.CommandMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.BuildPlanned",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
       "from": "command-scenarios.CommandLineChooses",
       "to": "platform.NodeCommandLine",
       "kind": "verifies"
@@ -11730,96 +11333,6 @@
       "kind": "deps"
     },
     {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "commands.Dev",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "engine.DevServer",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "engine.Watching",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "commands.EmitPayload",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "commands.Dev",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "architecture.ProcessLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "architecture.FileWriting",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "architecture.Process",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "engine.Project",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "messages.OutputMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "command-scenarios.DevSamples",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "command-scenarios.AmendmentSamples",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.DevFollowsTheGraph",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
       "from": "command-scenarios.DoctorAsks",
       "to": "commands.Doctor",
       "kind": "verifies"
@@ -11927,6 +11440,21 @@
     {
       "from": "command-scenarios.EngineApiGiven",
       "to": "commands.Preparation",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EngineApiGiven",
+      "to": "engine.PayloadBuilder",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EngineApiGiven",
+      "to": "engine.DateBundle",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EngineApiGiven",
+      "to": "engine.Watching",
       "kind": "verifies"
     },
     {
@@ -12520,6 +12048,36 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "commands.ProjectPage",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "commands.ProjectPage",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PageAsTheProjectAssemblesIt",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.PageDelivered",
       "to": "commands.Deliver",
       "kind": "verifies"
@@ -12570,176 +12128,6 @@
       "kind": "deps"
     },
     {
-      "from": "command-scenarios.PageExported",
-      "to": "commands.Export",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "engine.DateBundle",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "commands.EmitPayload",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "commands.Export",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "architecture.ProcessLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "architecture.WriteLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "engine.Project",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "architecture.Process",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageExported",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "page.PageScript",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "platform.Esbuild",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "platform.PageResources",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "commands.EmitPayload",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "page.PageScript",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "engine.Project",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "architecture.Process",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "architecture.Clock",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PageOfTheGraph",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "commands.EmitPayload",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "engine.PayloadBuilder",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "commands.EmitPayload",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.PayloadOfTheGraph",
-      "to": "command-scenarios.SvgSample",
-      "kind": "deps"
-    },
-    {
       "from": "command-scenarios.ProjectCommandRun",
       "to": "commands.CommandOrView",
       "kind": "verifies"
@@ -12752,6 +12140,11 @@
     {
       "from": "command-scenarios.ProjectCommandRun",
       "to": "commands.Help",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ProjectCommandRun",
+      "to": "commands.RenderView",
       "kind": "verifies"
     },
     {
@@ -12821,6 +12214,11 @@
     },
     {
       "from": "command-scenarios.ProjectRepaired",
+      "to": "commands.Taking",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ProjectRepaired",
       "to": "architecture.Test",
       "kind": "env"
     },
@@ -12870,6 +12268,16 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.ProjectRepaired",
+      "to": "conventions.WhatAProjectTakes",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProjectRepaired",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.ProjectStarted",
       "to": "commands.Init",
       "kind": "verifies"
@@ -12877,6 +12285,11 @@
     {
       "from": "command-scenarios.ProjectStarted",
       "to": "commands.ReferencesModule",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ProjectStarted",
+      "to": "commands.Taking",
       "kind": "verifies"
     },
     {
@@ -12947,6 +12360,11 @@
     {
       "from": "command-scenarios.ProjectStarted",
       "to": "conventions.LanguageNames",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProjectStarted",
+      "to": "conventions.WhatAProjectTakes",
       "kind": "deps"
     },
     {
@@ -13215,56 +12633,6 @@
       "kind": "deps"
     },
     {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "commands.TakeSnapshot",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "commands.TakeSnapshot",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "architecture.WriteLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "architecture.FileReading",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "architecture.Process",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.SnapshotTaken",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
       "from": "command-scenarios.StagesShipped",
       "to": "commands.Ship",
       "kind": "verifies"
@@ -13416,56 +12784,6 @@
     },
     {
       "from": "command-scenarios.ValueAmended",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "commands.ShowView",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "commands.CommandOrView",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "commands.RenderView",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "commands.ShowView",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "commands.CommandOrView",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
-      "to": "command-scenarios.ViewSamples",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ViewsInTheTerminal",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -13830,51 +13148,6 @@
       "kind": "deps"
     },
     {
-      "from": "commands.Build",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "commands.Build",
-      "to": "architecture.TrameCli",
-      "kind": "in"
-    },
-    {
-      "from": "commands.Build",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Build",
-      "to": "commands.Preparation",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Build",
-      "to": "engine.MachineOutputs",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Build",
-      "to": "architecture.FileWriting",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Build",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Build",
-      "to": "architecture.Terminal",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Build",
-      "to": "messages.CommandMessages",
-      "kind": "deps"
-    },
-    {
       "from": "commands.CommandOrView",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -13955,6 +13228,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.CommandOrView",
+      "to": "commands.ProjectPage",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Deliver",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -14025,36 +13303,6 @@
       "kind": "deps"
     },
     {
-      "from": "commands.Dev",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "commands.Dev",
-      "to": "architecture.TrameCli",
-      "kind": "in"
-    },
-    {
-      "from": "commands.Dev",
-      "to": "commands.Preparation",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Dev",
-      "to": "engine.DevServer",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Dev",
-      "to": "commands.Amending",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Dev",
-      "to": "architecture.AmendmentPlace",
-      "kind": "deps"
-    },
-    {
       "from": "commands.Doctor",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -14087,31 +13335,6 @@
     {
       "from": "commands.Doctor",
       "to": "commands.AddOns",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.EmitPayload",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "commands.EmitPayload",
-      "to": "architecture.TrameCli",
-      "kind": "in"
-    },
-    {
-      "from": "commands.EmitPayload",
-      "to": "commands.Preparation",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.EmitPayload",
-      "to": "engine.PayloadBuilder",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.EmitPayload",
-      "to": "architecture.Terminal",
       "kind": "deps"
     },
     {
@@ -14171,66 +13394,6 @@
     },
     {
       "from": "commands.Examples",
-      "to": "messages.CommandMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "commands.Export",
-      "to": "architecture.TrameCli",
-      "kind": "in"
-    },
-    {
-      "from": "commands.Export",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "commands.Preparation",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "engine.DateBundle",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "page.PageScript",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "engine.Project",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "architecture.FileWriting",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
-      "to": "architecture.Terminal",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Export",
       "to": "messages.CommandMessages",
       "kind": "deps"
     },
@@ -14365,48 +13528,8 @@
       "kind": "deps"
     },
     {
-      "from": "commands.Plan",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "architecture.TrameCli",
-      "kind": "in"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "commands.Preparation",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "engine.MachineOutputs",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "architecture.FileReading",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "architecture.Terminal",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Plan",
-      "to": "messages.CommandMessages",
+      "from": "commands.Init",
+      "to": "commands.Taking",
       "kind": "deps"
     },
     {
@@ -14526,11 +13649,6 @@
     },
     {
       "from": "commands.Preparation",
-      "to": "page.PageScript",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.Preparation",
       "to": "engine.Project",
       "kind": "deps"
     },
@@ -14546,6 +13664,51 @@
     },
     {
       "from": "commands.ProjectCommands",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "page.PageProgram",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "commands.Assembler",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "engine.Assembly",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "architecture.Bundler",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "delivery.NamesLed",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "page.PageBundle",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectPage",
       "to": "messages.CommandMessages",
       "kind": "deps"
     },
@@ -14950,67 +14113,52 @@
       "kind": "deps"
     },
     {
-      "from": "commands.ShowView",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "commands.ShowView",
-      "to": "architecture.TrameCli",
-      "kind": "in"
-    },
-    {
-      "from": "commands.ShowView",
-      "to": "commands.Preparation",
+      "from": "commands.Ship",
+      "to": "commands.ProjectPage",
       "kind": "deps"
     },
     {
-      "from": "commands.ShowView",
-      "to": "commands.RenderView",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.TakeSnapshot",
+      "from": "commands.Taking",
       "to": "product.SingleSource",
       "kind": "serves"
     },
     {
-      "from": "commands.TakeSnapshot",
-      "to": "architecture.TrameCli",
-      "kind": "in"
+      "from": "commands.Taking",
+      "to": "conventions.WhatAProjectTakes",
+      "kind": "deps"
     },
     {
-      "from": "commands.TakeSnapshot",
+      "from": "commands.Taking",
+      "to": "conventions.ProjectStart",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Taking",
       "to": "conventions.Layout",
       "kind": "deps"
     },
     {
-      "from": "commands.TakeSnapshot",
-      "to": "commands.Preparation",
+      "from": "commands.Taking",
+      "to": "engine.Project",
       "kind": "deps"
     },
     {
-      "from": "commands.TakeSnapshot",
-      "to": "engine.MachineOutputs",
+      "from": "commands.Taking",
+      "to": "commands.ReferencesModule",
       "kind": "deps"
     },
     {
-      "from": "commands.TakeSnapshot",
-      "to": "architecture.FileWriting",
+      "from": "commands.Taking",
+      "to": "architecture.FileReading",
       "kind": "deps"
     },
     {
-      "from": "commands.TakeSnapshot",
+      "from": "commands.Taking",
       "to": "architecture.Paths",
       "kind": "deps"
     },
     {
-      "from": "commands.TakeSnapshot",
-      "to": "architecture.Terminal",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.TakeSnapshot",
+      "from": "commands.Taking",
       "to": "messages.CommandMessages",
       "kind": "deps"
     },
@@ -15566,11 +14714,6 @@
     },
     {
       "from": "documents.DocumentsInOurLanguage",
-      "to": "documents.OurDocumentLanguage",
-      "kind": "chooses"
-    },
-    {
-      "from": "documents.DocumentsInOurLanguage",
       "to": "architecture.Local",
       "kind": "environments"
     },
@@ -15595,19 +14738,9 @@
       "kind": "serves"
     },
     {
-      "from": "documents.OurDocumentLanguage",
-      "to": "messages.Language",
-      "kind": "deps"
-    },
-    {
       "from": "documents.PunctuationOfTheLanguage",
       "to": "product.SingleSource",
       "kind": "serves"
-    },
-    {
-      "from": "documents.PunctuationOfTheLanguage",
-      "to": "documents.OurDocumentLanguage",
-      "kind": "appliedBy"
     },
     {
       "from": "documents.PunctuationOfTheLanguage",
@@ -15847,66 +14980,6 @@
     {
       "from": "engine.DateBundle",
       "to": "messages.OutputMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "architecture.Terminal",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "architecture.Clock",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "engine.Watching",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "engine.Project",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "engine.DateBundle",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "page.PageScript",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "messages.Language",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.DevServer",
-      "to": "messages.DevMessages",
       "kind": "deps"
     },
     {
@@ -16995,34 +16068,9 @@
       "kind": "serves"
     },
     {
-      "from": "page.PageScript",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "page.PageScript",
-      "to": "page.PageBundle",
-      "kind": "deps"
-    },
-    {
-      "from": "page.PageScript",
-      "to": "architecture.Resources",
-      "kind": "deps"
-    },
-    {
-      "from": "page.PageScript",
-      "to": "architecture.Bundler",
-      "kind": "deps"
-    },
-    {
       "from": "page.ThePageIsTheLibrarys",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
-    },
-    {
-      "from": "page.ThePageIsTheLibrarys",
-      "to": "page.PageScript",
-      "kind": "appliedBy"
     },
     {
       "from": "page.ThePageIsTheLibrarys",
@@ -17986,7 +17034,7 @@
     },
     {
       "from": "principles.GenerationLayer",
-      "to": "scenarios.BuildLikeBefore",
+      "to": "scenarios.GraphLikeBefore",
       "kind": "appliedBy"
     },
     {
@@ -18026,7 +17074,7 @@
     },
     {
       "from": "principles.GraphLayer",
-      "to": "commands.Build",
+      "to": "engine.CompilationApi",
       "kind": "appliedBy"
     },
     {
@@ -18228,16 +17276,6 @@
       "from": "principles.OneOutputPerReader",
       "to": "product.SingleSource",
       "kind": "serves"
-    },
-    {
-      "from": "principles.OneOutputPerReader",
-      "to": "commands.Build",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "principles.OneOutputPerReader",
-      "to": "commands.TakeSnapshot",
-      "kind": "appliedBy"
     },
     {
       "from": "principles.OneOutputPerReader",
@@ -18546,7 +17584,7 @@
     },
     {
       "from": "principles.TrameBuildsTrame",
-      "to": "scenarios.BuildLikeBefore",
+      "to": "scenarios.GraphLikeBefore",
       "kind": "appliedBy"
     },
     {
@@ -19115,6 +18153,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G139",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G139",
+      "to": "releases.G138",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G14",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -19122,6 +18170,16 @@
     {
       "from": "releases.G14",
       "to": "releases.G13",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G140",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G140",
+      "to": "releases.G139",
       "kind": "assembledBy"
     },
     {
@@ -20056,11 +19114,6 @@
     },
     {
       "from": "rendering.AnswersAsChosen",
-      "to": "architecture.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "rendering.AnswersAsChosen",
       "to": "architecture.Test",
       "kind": "environments"
     },
@@ -20295,111 +19348,6 @@
       "kind": "deps"
     },
     {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "commands.Build",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "commands.Preparation",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "engine.CompilationApi",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "engine.Views",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "engine.MachineOutputs",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "engine.Lock",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "platform.MemoryFiles",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "platform.MemoryTerminal",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "platform.StoppedClock",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "architecture.Test",
-      "kind": "env"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "commands.Build",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "scenarios.ExpectedDifferences",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "architecture.WriteLog",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "architecture.TerminalLog",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "architecture.FileReading",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "architecture.Paths",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "architecture.Process",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "messages.CommandMessages",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.BuildLikeBefore",
-      "to": "messages.ScenarioMessages",
-      "kind": "deps"
-    },
-    {
       "from": "scenarios.CompileExample",
       "to": "engine.Compiler",
       "kind": "verifies"
@@ -20501,22 +19449,12 @@
     },
     {
       "from": "scenarios.DocumentWords",
-      "to": "documents.OurDocumentLanguage",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.DocumentWords",
       "to": "architecture.Test",
       "kind": "env"
     },
     {
       "from": "scenarios.DocumentWords",
       "to": "documents.VisibleText",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.DocumentWords",
-      "to": "messages.Language",
       "kind": "deps"
     },
     {
@@ -20607,6 +19545,81 @@
     {
       "from": "scenarios.FirstSampleAddOn",
       "to": "scenarios.ExtensionSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "commands.Preparation",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "engine.CompilationApi",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "engine.Views",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "engine.MachineOutputs",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "engine.Lock",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "platform.StoppedClock",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "scenarios.ExpectedDifferences",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GraphLikeBefore",
+      "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
     {
@@ -21003,11 +20016,6 @@
       "from": "sdlc.GenerationMode",
       "to": "sdlc.EngineCallersIdentified",
       "kind": "obligations"
-    },
-    {
-      "from": "sdlc.GraphPage",
-      "to": "commands.Export",
-      "kind": "producedBy"
     },
     {
       "from": "sdlc.GraphPageOpens",

@@ -13,19 +13,19 @@ import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
 } from "./engine"
-import { Build, Preparation } from "./commands"
+import { Preparation } from "./commands"
 import { Assembly } from "./engine"
 import { TypeScriptWriter } from "./typescript"
 import { FrozenApi } from "./conventions"
 import { ExitStatus, NodeEncodings } from "#std/system"
-import { CommandMessages, ScenarioMessages, Language } from "./messages"
+import { CommandMessages, ScenarioMessages } from "./messages"
 import { Lists, Dates } from "#documents/language"
 import { Counts, Texts } from "#std/algebra"
 import { TrameCommands, Layout } from "./conventions"
 import { RealTypeScript, TsxLoader, TramePrelude, NodePaths, ExampleProcess, MemoryFiles, MemoryTerminal, StoppedClock, ResultsInTheProcess } from "./platform"
 import { FileRendering, Common, MarkdownSyntax, MermaidDiagrams } from "#documents/rendering"
-import { VisibleText, OurDocumentLanguage } from "./documents"
-import { Punctuation, Units } from "#documents/language"
+import { VisibleText } from "./documents"
+import { Punctuation, Units, DocumentsWrittenIn, InTheDecidedLanguage } from "#documents/language"
 import { VersionOrder } from "./packages"
 
 /**
@@ -127,8 +127,8 @@ export const KindLaws = scenario({
 /**
  * Expected differences on the example
  * The files of the example that a wanted change of the engine writes differently, with the reason. The scenario "The
- * build writes the same documents" lets them through, and only them; a difference that is not declared here makes it
- * fail. Once the generation that writes them is in place, the list is emptied.
+ * graph as before" lets them through, and only them; a difference that is not declared here makes it fail. Once the
+ * generation that writes them is in place, the list is emptied.
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
@@ -136,46 +136,30 @@ export const ExpectedDifferences = decision<Record<string, string>>({
 })
 
 /**
- * The build writes the same documents as the engine in place
- * trame build, run by the described engine on the example, writes character for character what the engine in place
- * wrote (the generation that assembles it): docs/, graph.json, snapshot.json. Only the differences declared as
- * expected pass. What writes them is verified so: the preparation and the compilation the views read, the views, the
- * rendering of the files in Markdown with their figures in Mermaid, the machine outputs, trame.lock read for what is
- * published, on the day the stopped clock shows; written and printed in memory.
+ * The graph as before
+ * The engine's API, asked for the example at the day the stopped clock shows, gives character for character the graph
+ * the engine in place wrote: graph.json and snapshot.json, which trame build writes as it receives them (libs/commands',
+ * since g139). Only the differences declared as expected pass. What gives them is verified so: the preparation and the
+ * compilation the views read, the views, the machine outputs, trame.lock read for what is published.
  */
-export const BuildLikeBefore = scenario({
+export const GraphLikeBefore = scenario({
   owner: "trame",
-  verifies: [
-    Build, Preparation, CompilationApi, Views, FileRendering, Common, MarkdownSyntax, MermaidDiagrams, MachineOutputs, Lock, MemoryFiles, MemoryTerminal,
-    StoppedClock,
-  ],
+  verifies: [Preparation, CompilationApi, Views, MachineOutputs, Lock, StoppedClock],
   env: Test,
   deps: {
-    build: Build, exitStatus: ExitStatus, expected: ExpectedDifferences, writeLog: WriteLog, terminalLog: TerminalLog, layout: Layout,
-    reading: FileReading, paths: Paths, currentProcess: Process, encodings: NodeEncodings, line: TrameCommands, counts: Counts, commandMessages: CommandMessages, messages: ScenarioMessages,
+    preparation: Preparation, expected: ExpectedDifferences, layout: Layout, reading: FileReading, paths: Paths, currentProcess: Process,
+    encodings: NodeEncodings, line: TrameCommands, messages: ScenarioMessages,
   },
-  body: ({ build, exitStatus, expected, writeLog, terminalLog, layout, reading, paths, currentProcess, encodings, line, counts, commandMessages, messages }) => async (check) => {
-    const root = currentProcess.cwd()
-    const r = await build({ params: { command: line.build }, body: { args: [] } })
-    check(messages.buildSucceeds(), r.status === exitStatus.success)
-    const summary = commandMessages.written([])
-    check(messages.summaryShown(), terminalLog.lines().some((l) => l.startsWith(summary)))
-    const written = [...writeLog.written()].sort(([a], [b]) => a.localeCompare(b))
-    const relative = (path: string) => paths.relative(root, path)
-    const different = written.filter(([path, content]) => !reading.existsSync(path) || reading.readFileSync(path, encodings.utf8) !== content)
-    const unexpected = different.map(([path]) => relative(path)).filter((path) => !(path in expected))
-    const declared = Object.entries(expected)
-    const machine = new Set([layout.graph, layout.snapshot])
-    const machineWritten = written.filter(([path]) => machine.has(relative(path)))
-    const documents = written.filter(([path]) => relative(path).startsWith(layout.documents + paths.sep))
-    const same = ([path]: [string, string]) => !different.some(([p]) => p === path) || relative(path) in expected
-    check(messages.machineOutputsAsBefore(), machineWritten.length === machine.size && machineWritten.every(same))
-    check(messages.documentsAsBefore(documents.length), counts.any(documents) && documents.every(same))
-    check(messages.filesWrittenAsBefore(written.length, declared.length), counts.any(written) && counts.isEmpty(unexpected))
-    for (const [path, reason] of declared) check(messages.expectedDifference(path, reason), true)
-    for (const path of unexpected) check(messages.unexpectedDifference(path), false)
+  body: (d) => async (check) => {
+    const root = d.currentProcess.cwd()
+    const o = d.preparation.options(d.line.build, [], d.line.build)
+    const ctx = await d.preparation.prepare(o)
+    const given = d.preparation.api({ o, ctx }).prepared()
+    const same = (file: string, text: string | undefined) => file in d.expected || d.reading.readFileSync(d.paths.join(root, file), d.encodings.utf8) === text
+    check(d.messages.machineOutputsAsBefore(), given !== undefined && same(d.layout.graph, given.written()) && same(d.layout.snapshot, given.snapshot()))
   },
 })
+
 
 /**
  * What the engine's reckoning is checked with
@@ -348,10 +332,10 @@ export const DocumentWordsData = decision<{
  */
 export const DocumentWords = scenario({
   owner: "trame",
-  verifies: [Dates, Lists, Units, VisibleText, Punctuation, VersionOrder, OurDocumentLanguage],
+  verifies: [Dates, Lists, Units, VisibleText, Punctuation, VersionOrder, InTheDecidedLanguage],
   env: Test,
   deps: {
-    dates: Dates, lists: Lists, units: Units, visible: VisibleText, punctuation: Punctuation, language: Language, versions: VersionOrder,
+    dates: Dates, lists: Lists, units: Units, visible: VisibleText, punctuation: Punctuation, language: DocumentsWrittenIn, versions: VersionOrder,
     data: DocumentWordsData, symbols: UnitSymbols, texts: Texts, messages: ScenarioMessages,
   },
   body: ({ dates, lists, units, visible, punctuation, language, versions, data, symbols, texts, messages }) => async (check) => {

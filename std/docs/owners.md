@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 6 | 337 |
+| trame | 0 | 0 | 5 | 344 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `port-unrealized` | No realization, in any environment | [The project of a scenario](engine.md#ProjectOfTheScenario) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node never reaches what it must not](rules.md#NeverReaches) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node reaches what it must](rules.md#Reaches) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
@@ -55,7 +54,7 @@
 | [The engine is a provider](engine.md#EngineAsAProvider) | Architecture decision | **held** |
 | [What the engine's adapters say](engine.md#EngineWords) | Message catalog |  |
 | [Reading a language](engine.md#LanguageReading) | Port |  |
-| [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | Implementation |  |
+| [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | Implementation | **held** |
 | [The project the engine prepared](engine.md#ProjectInTheEngine) | Implementation |  |
 | [The project of a scenario](engine.md#ProjectOfTheScenario) | Port |  |
 | [Read by the engine](engine.md#ReadByTheEngine) | Implementation | **held** |
@@ -110,8 +109,8 @@
 | [The people of the repository](packages.md#People) | Package |  |
 | [Abstract Factory](patterns.md#AbstractFactory) | Design pattern |  |
 | [Adapter](patterns.md#Adapter) | Design pattern | **held** |
-| [Bridge](patterns.md#Bridge) | Design pattern |  |
-| [Command](patterns.md#Command) | Design pattern |  |
+| [Bridge](patterns.md#Bridge) | Design pattern | **held** |
+| [Command](patterns.md#Command) | Design pattern | **held** |
 | [Plugin](patterns.md#Plugin) | Design pattern | **held** |
 | [Repository](patterns.md#Repository) | Design pattern |  |
 | [Strategy](patterns.md#Strategy) | Design pattern | **held** |
@@ -285,6 +284,13 @@
 | [npm's command line](system.md#NpmCli) | Standard |  |
 | [npm's manifest](system.md#NpmManifest) | Standard |  |
 | [POSIX signals and errors](system.md#Posix) | Standard |  |
+| [Browser](taken.md#Browser) | Environment |  |
+| [commands](taken.md#commandsLibrary) | Package |  |
+| [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
+| [documents](taken.md#documentsLibrary) | Package |  |
+| [Local](taken.md#Local) | Environment |  |
+| [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [Positions in a file](text.md#GnuPositions) | Standard |  |
 | [Characters that do not show](text.md#InvisibleCharacters) | Standard |  |
 | [JSON formatting](text.md#JsonFormatting) | Decision |  |

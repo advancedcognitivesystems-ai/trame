@@ -42,14 +42,24 @@ flowchart TB
     n22["Bash scripts<br/><small>Standard</small>"]:::neutral
     n23["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
+  subgraph taken["Continuous integration · What it takes"]
+    n24["Browser<br/><small>Environment</small>"]:::neutral
+    n25["commands<br/><small>Package</small>"]:::neutral
+    n26["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n27["documents<br/><small>Package</small>"]:::neutral
+    n28["Local<br/><small>Environment</small>"]:::neutral
+    n29["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n30["std<br/><small>Package</small>"]:::neutral
+    n31["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  end
   subgraph yaml["Continuous integration · YAML"]
-    n24["YAML<br/><small>Standard</small>"]:::neutral
-    n25["A YAML document<br/><small>Syntax element</small>"]:::held
+    n32["YAML<br/><small>Standard</small>"]:::neutral
+    n33["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n7
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n25
+  n1 -->|Depends on| n33
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -74,7 +84,7 @@ flowchart TB
   n16 -->|Serves| n7
   n16 -->|Serves| n8
   n17 -->|Ships| n21
-  n17 -->|Requires| n25
+  n17 -->|Requires| n33
   n17 -->|Requires| n23
   n17 -->|Requires| n1
   n19 -->|Produced by| n1
@@ -85,9 +95,17 @@ flowchart TB
   n23 -->|Defined by| n22
   n23 -->|Depends on| n22
   n23 -->|Depends on| n4
-  n24 -->|Serves| n7
-  n25 -->|Defined by| n24
-  n25 -->|Depends on| n24
+  n25 -->|Serves| n8
+  n26 -->|In| n28
+  n27 -->|Serves| n8
+  n29 -->|In| n24
+  n30 -->|Serves| n8
+  n31 -->|Serves| n8
+  n31 -->|Applied by| n26
+  n31 -->|Applied by| n29
+  n32 -->|Serves| n7
+  n33 -->|Defined by| n32
+  n33 -->|Depends on| n32
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

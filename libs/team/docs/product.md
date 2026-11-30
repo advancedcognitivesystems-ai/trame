@@ -15,4 +15,4 @@
 The people, the agents and the machines that work on Trame's repository are actors of a graph, declared once for every project of the repository: an owner, a role's people, a piece of evidence name one of them, or the graph says so.
 
 - Owner: trame
-- Served by: [The library of continuous integration](packages.md#ContinuousIntegration), [Trame](packages.md#Language), [Claude](people.md#Claude), [ghalaax](people.md#Ghalaax), [The runner of GitHub Actions](people.md#GitHubRunner), [Trame's team](people.md#Trame), [Version 0.1.0](releases.md#R0_1_0)
+- Served by: [The library of continuous integration](packages.md#ContinuousIntegration), [Trame](packages.md#Language), [Claude](people.md#Claude), [ghalaax](people.md#Ghalaax), [The runner of GitHub Actions](people.md#GitHubRunner), [Trame's team](people.md#Trame), [Version 0.1.0](releases.md#R0_1_0), [commands](taken.md#commandsLibrary), [documents](taken.md#documentsLibrary), [std](taken.md#stdLibrary), [Taken from the libraries](taken.md#TakenFromTheLibraries)

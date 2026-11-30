@@ -133,3 +133,35 @@ The page's scripts in std's TypeScript (std 0.34.0): the global they assign writ
 
 - Released by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_6_0"></a>
+
+### Version 0.6.0
+
+`R0_6_0` · `src/releases.ts:116`
+
+The language the documents are written in decided by the library; compositions offered whole: the language, the syntaxes, the formats of an answer, the page on a machine and in a browser
+
+- Version: `0.6.0`
+- Released on: 29 November 2026
+- Fingerprint: `9217bf9a3d495434`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_6_1"></a>
+
+### Version 0.6.1
+
+`R0_6_1` · `src/releases.ts:129`
+
+The documents' choices, taken whole: the decision named apart from the commands'
+
+- Version: `0.6.1`
+- Released on: 29 November 2026
+- Fingerprint: `ad3d7e0eae9154bb`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)

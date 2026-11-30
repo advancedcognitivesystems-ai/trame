@@ -58,8 +58,13 @@ Calls back before each frame the screen paints, with the seconds since it starte
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Frames turned by hand](#FramesByHand) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: display, time
@@ -77,8 +82,13 @@ The languages the device says its person reads, in their order of preference, as
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read
@@ -95,11 +105,17 @@ Runs the entry points of a page once its document is loaded: what exposes a comp
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [The browser loads the page](#BrowserLoading) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: display
+- Used by: [The page in a browser](../.trame/documents/docs/browser.md#PageApp)
 - Implemented by: [The browser loads the page](#BrowserLoading)
 - Applies: [A component in a browser starts with its page](#StartsWithThePage)
 
@@ -118,8 +134,13 @@ What the person chose (a language, a pace, a voice turned off), kept on the devi
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Preferences kept in memory](#MemoryPreferences) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -137,8 +158,13 @@ Keeps the screen on while the product needs it to be read from afar, then lets i
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [The screen kept awake, in memory](#AwakeInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, display
@@ -156,8 +182,13 @@ For a scenario: realized together with the screen kept awake in memory.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [The screen kept awake, in memory](#AwakeInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [The screen kept awake, in memory](#AwakeInMemory)
@@ -174,8 +205,13 @@ The texts a voice was asked to say, in order, with their language: realized toge
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A voice that writes down](#WrittenSpeech) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Applies: [The device's services, as ports](#DeviceAsPorts)
@@ -192,8 +228,13 @@ Says a text aloud in a language, after what it is already saying; stops at once 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [A voice that writes down](#WrittenSpeech) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: display
@@ -211,8 +252,13 @@ For a scenario: the frames come when it turns the time, by the seconds it says; 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Strict](scenarios.md#Strict) | none | — |
 | [Test](scenarios.md#Test) | [Frames turned by hand](#FramesByHand) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Applies: [The device's services, as ports](#DeviceAsPorts)
@@ -323,6 +369,7 @@ The entry points triggered by the loading run once the document is parsed.
 - Parameters: `events` ← [UI events](web.md#UiEvents)
 - Body: `./code/platform/loading.ts` (typescript)
 - Implements: [Loading of a page](#PageLoading)
+- Chosen by: [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Applies: [A component in a browser starts with its page](#StartsWithThePage)
 
 <a id="BrowserPreferences"></a>

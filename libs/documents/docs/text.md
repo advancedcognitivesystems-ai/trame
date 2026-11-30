@@ -49,7 +49,7 @@ Section: Code
 - Parameters: `standard` ← [Terminal text](#TerminalText) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile)
 - Body: inline, in the declaration
 - Defined by: [Terminal text](#TerminalText)
-- Used by: [Plain text writer](rendering.md#PlainTextSyntax)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Plain text writer](rendering.md#PlainTextSyntax)
 
 <a id="Columns"></a>
 
@@ -219,5 +219,5 @@ What Trame shows in a terminal is plain text in lines, read in a monospace font:
 
 - Decided by: trame
 - Rejected: Markdown, a terminal does not render it: its marks would be read as they are; Colours and control sequences, an output is not always a terminal (a file, a pipe, a test): the text must say everything without them, and it is compared line by line from one generation to the next; Tabs, their width depends on the terminal: columns would no longer line up
-- Used by: [Plain text writer](rendering.md#PlainTextSyntax), [Code lines](#CodeLines), [Columns](#Columns), [Item line](#ItemLine), [Padded cell](#PaddedCell), [Path step](#PathStep), [Lines of the terminal](#TerminalLines), [Tree branch](#TreeBranch)
+- Used by: [Plan](../.trame/commands/docs/commands.md#Plan), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Plain text writer](rendering.md#PlainTextSyntax), [Code lines](#CodeLines), [Columns](#Columns), [Item line](#ItemLine), [Padded cell](#PaddedCell), [Path step](#PathStep), [Lines of the terminal](#TerminalLines), [Tree branch](#TreeBranch)
 - Defines: [Code lines](#CodeLines), [Columns](#Columns), [Item line](#ItemLine), [Padded cell](#PaddedCell), [Path step](#PathStep), [Lines of the terminal](#TerminalLines), [Tree branch](#TreeBranch)

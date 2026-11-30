@@ -335,7 +335,7 @@ Message catalog · `EngineWords`
 
 ### A project compiled by the engine that plays the scenario
 
-Implementation · `ProjectCompiledHere`
+Implementation · `ProjectCompiledHere` · **held**
 
 - Owner: trame
 - Parameters: { chosen: engine.ProjectOfTheScenario, say: engine.EngineWords }
@@ -923,10 +923,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 138
+- Version: 140
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g138
+- Its path: ../generations/g140
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -964,7 +964,7 @@ Design pattern · `Adapter` · **held**
 
 ### Bridge
 
-Design pattern · `Bridge`
+Design pattern · `Bridge` · **held**
 
 - Maintained by: trame
 - Source: Gamma et al., Design Patterns (1994), Bridge
@@ -973,7 +973,7 @@ Design pattern · `Bridge`
 
 ### Command
 
-Design pattern · `Command`
+Design pattern · `Command` · **held**
 
 - Maintained by: trame
 - Source: Gamma et al., Design Patterns (1994), Command
@@ -2606,6 +2606,70 @@ Standard · `Posix`
 - Address: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html
 - Constants: { currentDirectory: { value: ., meaning: The directory a path starts from: a command in it is run as ./name }, slash: { value: /, meaning: Separates the components of a pathname: a directory and what it holds }, interrupt: { value: SIGINT, meaning: The interruption asked from the terminal (Ctrl-C) }, terminate: { value: SIGTERM, meaning: The polite request to end }, brokenPipe: { value: EPIPE, meaning: Writing to a pipe that nobody reads any more (the output piped into head, say) } }
 - Serves: A published value is cited, not copied
+
+## Standard library · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **held**
+
+- Decided by: trame
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Ports of the platform, realized once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### commands
+
+Package · `commandsLibrary`
+
+- Owner: trame
+- Name: commands
+- Version: 0.6.1
+- How it joins the graph: library
+- Its path: ../libs/commands/releases/0.6.1
+- Serves: Ports of the platform, realized once
+
+### documents
+
+Package · `documentsLibrary`
+
+- Owner: trame
+- Name: documents
+- Version: 0.6.1
+- How it joins the graph: library
+- Its path: ../libs/documents/releases/0.6.1
+- Serves: Ports of the platform, realized once
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: trame
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- Chooses: Documents in JSON, Commands run in the engine, The project the engine prepared, The machine's files, The machine's clock, The machine's timers, A server of Node.js, The standard output, Read by the engine
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: trame
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- Chooses: The browser loads the page
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: trame
+
+### Local
+
+Environment · `Local`
+
+- Owner: trame
 
 ## Standard library · Text
 

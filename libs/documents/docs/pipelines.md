@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 12 of 13 obligations hold.**
+> **The next version does not ship yet: 16 of 17 obligations hold.**
 
 For the target version.
 
@@ -17,17 +17,21 @@ flowchart TB
   n0["The renderers of documents<br/><small>Artefact</small>"]:::unknown
   n1["The explorer of a large graph<br/><small>Scenario</small>"]:::held
   n2["The language of the documents, written<br/><small>Scenario</small>"]:::held
-  n3["A page made<br/><small>Scenario</small>"]:::held
-  n4["Answers written in their formats<br/><small>Scenario</small>"]:::held
-  n5["The documents, rendered<br/><small>Scenario</small>"]:::held
-  n6["The documents in the page<br/><small>Scenario</small>"]:::held
-  n7["The page is assembled<br/><small>Architecture decision</small>"]:::held
-  n8["The documents speak the engine's language<br/><small>Architecture decision</small>"]:::held
-  n9["A style sheet writes no value<br/><small>Architecture decision</small>"]:::held
-  n10["One renderer, its syntax a choice<br/><small>Architecture decision</small>"]:::held
-  n11["The scenarios render as a project does<br/><small>Architecture decision</small>"]:::held
-  n12["The next version<br/><small>Shipment</small>"]:::unknown
-  n12 -->|Ships| n0
+  n3["A page exported<br/><small>Scenario</small>"]:::held
+  n4["A page made<br/><small>Scenario</small>"]:::held
+  n5["trame dev serves the page<br/><small>Scenario</small>"]:::held
+  n6["Answers written in their formats<br/><small>Scenario</small>"]:::held
+  n7["The documents, rendered<br/><small>Scenario</small>"]:::held
+  n8["A payload of the graph<br/><small>Scenario</small>"]:::held
+  n9["The documents in the page<br/><small>Scenario</small>"]:::held
+  n10["The page is assembled<br/><small>Architecture decision</small>"]:::held
+  n11["The documents speak the views' language<br/><small>Architecture decision</small>"]:::held
+  n12["A style sheet writes no value<br/><small>Architecture decision</small>"]:::held
+  n13["One renderer, its syntax a choice<br/><small>Architecture decision</small>"]:::held
+  n14["The scenarios render as a project does<br/><small>Architecture decision</small>"]:::held
+  n15["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  n16["The next version<br/><small>Shipment</small>"]:::unknown
+  n16 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -44,16 +48,20 @@ flowchart TB
 | 3 | prove | [The renderers of documents](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 29 November 2026 by claude  |
 | 4 | prove | [The explorer of a large graph](scenarios.md#TheExplorerDraws) | — | [Its code verified](sdlc.md#CodeVerified) via [Explorer of a graph](browser.md#ExplorerFigures) | **held** |  |
 | 5 | prove | [The language of the documents, written](scenarios.md#LanguageWritten) | — | [Its code verified](sdlc.md#CodeVerified) via [Dates](language.md#Dates) | **held** |  |
-| 6 | prove | [A page made](scenarios.md#ThePageIsMade) | — | [Its code verified](sdlc.md#CodeVerified) via [Page](page.md#Page) | **held** |  |
-| 7 | prove | [Answers written in their formats](scenarios.md#AnswersWritten) | — | [Its code verified](sdlc.md#CodeVerified) via [Documents at a terminal](rendering.md#AnswersAtATerminal) | **held** |  |
-| 8 | prove | [The documents, rendered](scenarios.md#DocumentsRendered) | — | [Its code verified](sdlc.md#CodeVerified) via [Common rendering](rendering.md#Common) | **held** |  |
-| 9 | prove | [The documents in the page](scenarios.md#DocumentsInThePage) | — | [Its code verified](sdlc.md#CodeVerified) via [HTML writer](rendering.md#HtmlSyntax) | **held** |  |
-| 10 | prove | [The page is assembled](browser.md#ThePageIsAssembled) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Explorer of a graph](browser.md#ExplorerFigures) | **held** |  |
-| 11 | prove | [The documents speak the engine's language](scenarios.md#TheEnginesLanguage) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Dates](language.md#Dates) | **held** |  |
-| 12 | prove | [A style sheet writes no value](page.md#StyleThroughVariables) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rules of a narrow screen](page.md#NarrowScreenRule) | **held** |  |
-| 13 | prove | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rendering of the files](rendering.md#FileRendering) | **held** |  |
-| 14 | prove | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Figures in Mermaid](scenarios.md#FiguresInMermaid) | **held** |  |
-| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 29 November 2026 by claude `evidence/shipments/NextVersion-2026-11-29-bf38b3e2.json` |
+| 6 | prove | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | — | [Its code verified](sdlc.md#CodeVerified) via [gzip, in base64](page.md#GzipInBase64) | **held** |  |
+| 7 | prove | [A page made](scenarios.md#ThePageIsMade) | — | [Its code verified](sdlc.md#CodeVerified) via [Page](page.md#Page) | **held** |  |
+| 8 | prove | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | — | [Its code verified](sdlc.md#CodeVerified) via [Style sheets beside the library](page.md#SheetsBesideTheLibrary) | **held** |  |
+| 9 | prove | [Answers written in their formats](scenarios.md#AnswersWritten) | — | [Its code verified](sdlc.md#CodeVerified) via [Documents at a terminal](rendering.md#AnswersAtATerminal) | **held** |  |
+| 10 | prove | [The documents, rendered](scenarios.md#DocumentsRendered) | — | [Its code verified](sdlc.md#CodeVerified) via [Common rendering](rendering.md#Common) | **held** |  |
+| 11 | prove | [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject) | — | [Its code verified](sdlc.md#CodeVerified) via [HTML writer](rendering.md#HtmlSyntax) | **held** |  |
+| 12 | prove | [The documents in the page](scenarios.md#DocumentsInThePage) | — | [Its code verified](sdlc.md#CodeVerified) via [HTML writer](rendering.md#HtmlSyntax) | **held** |  |
+| 13 | prove | [The page is assembled](browser.md#ThePageIsAssembled) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Explorer of a graph](browser.md#ExplorerFigures) | **held** |  |
+| 14 | prove | [The documents speak the views' language](language.md#TheViewsLanguage) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Dates](language.md#Dates) | **held** |  |
+| 15 | prove | [A style sheet writes no value](page.md#StyleThroughVariables) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rules of a narrow screen](page.md#NarrowScreenRule) | **held** |  |
+| 16 | prove | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Rendering of the files](rendering.md#FileRendering) | **held** |  |
+| 17 | prove | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Figures in Mermaid](scenarios.md#FiguresInMermaid) | **held** |  |
+| 18 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** |  |
+| 19 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 29 November 2026 by claude `evidence/shipments/NextVersion-2026-11-29-1d5fc61a.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -86,6 +94,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/documents-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 29 November 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 29 November 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 November 2026 by claude `evidence/shipments/RunnersWritten-2026-11-29-4cb64f70.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 29 November 2026 by claude `evidence/shipments/RunnersWritten-2026-11-29-1b0cb2c2.json` |
 
 `trame ship RunnersWritten --by <name>`

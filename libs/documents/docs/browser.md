@@ -58,9 +58,13 @@ The graph an exported page carries, made whole again by the browser.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [The browser's gzip](#BrowserDecompression) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Implemented by: [The browser's gzip](#BrowserDecompression)
@@ -82,9 +86,13 @@ The compiled graph the page shows: carried by an exported page, or given by tram
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [The globals of the page, and trame dev](#BrowserFeed) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, display, network
@@ -106,9 +114,13 @@ What a person amends in the page goes to trame dev, which says first what it wou
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [Amendments sent to trame dev](#BrowserAmendments) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: asynchronous, display, network
@@ -130,9 +142,13 @@ The document, the rendering and the node the person was on, kept for their next 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [Local storage](#BrowserMemory) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: read, write
@@ -149,9 +165,13 @@ The document the page writes in and hears, and what it asks of the window around
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Strict](../.trame/std/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Browser](taken.md#Browser) | [The browser's window](#BrowserWindow) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+| [Local](taken.md#Local) | none | — |
 
 - Owner: trame
 - Effects: display
@@ -210,6 +230,7 @@ Posted as JSON to trame dev's address of amendments; the page can amend only whe
 - Parameters: `page` ← [The page](page.md#ThePage) · `service` ← [What trame dev serves](page.md#DevService) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `media` ← [Media types](../.trame/std/docs/web.md#MediaTypes)
 - Body: `./code/browser/amendments.ts` (typescript)
 - Implements: [Amendments from the page](#PageAmendments)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 
 <a id="BrowserDecompression"></a>
 
@@ -223,6 +244,7 @@ DecompressionStream, after base64: what "A page carries its graph compressed" pa
 - Parameters: `packing` ← [A page carries its graph compressed](page.md#PackedGraph) · `ecma` ← [ECMAScript](../.trame/std/docs/ecmascript.md#EcmaScript)
 - Body: `./code/browser/decompression.ts` (typescript)
 - Implements: [Decompression](#Decompression)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 
 <a id="BrowserFeed"></a>
 
@@ -236,6 +258,7 @@ The graph an exported page carries and the mode of trame dev, in the globals the
 - Parameters: `page` ← [The page](page.md#ThePage) · `service` ← [What trame dev serves](page.md#DevService) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
 - Body: `./code/browser/feed.ts` (typescript)
 - Implements: [Feed of the graph](#GraphFeed)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 
 <a id="BrowserMemory"></a>
 
@@ -249,6 +272,7 @@ The person's place, in the storage of the page's origin, under the name the page
 - Parameters: `page` ← [The page](page.md#ThePage)
 - Body: `./code/browser/memory.ts` (typescript)
 - Implements: [Memory of the page](#PageMemory)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 
 <a id="BrowserWindow"></a>
 
@@ -262,3 +286,4 @@ The document of the page, CSS.escape, the media query of reduced motion, the scr
 - Parameters: `motion` ← [Media Queries Level 5](../.trame/std/docs/web.md#MediaQueries5) · `feature` ← [Media feature](html.md#MediaFeature) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/browser/window.ts` (typescript)
 - Implements: [Window of the page](#PageWindow)
+- Chosen by: [The page in a browser](compositions.md#ThePageInABrowser), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)

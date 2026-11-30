@@ -42,6 +42,7 @@ Whoever reaches the entry point, unidentified: on a network, anyone on it; on a 
 
 - Owner: trame
 - Serves: [Rules applied, not written again](product.md#SharedRules)
+- May call: [Build](../.trame/commands/docs/commands.md#Build), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [Show the graph](../.trame/documents/docs/browser.md#ShowGraph)
 
 <a id="TheOperators"></a>
 

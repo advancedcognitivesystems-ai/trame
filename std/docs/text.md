@@ -24,6 +24,7 @@ Source: GNU Coding Standards, § 4.4 Formatting Error Messages · `https://www.g
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Page](../.trame/documents/docs/page.md#Page)
 
 <a id="InvisibleCharacters"></a>
 
@@ -59,7 +60,7 @@ Source: POSIX.1-2017, Base Definitions, § 3.206 Line and § 3.403 Text File · 
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Git's branches](repository.md#GitCliBranches)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Show the graph](../.trame/documents/docs/browser.md#ShowGraph), [Page](../.trame/documents/docs/page.md#Page), [Document of the page](../.trame/documents/docs/page.md#PageDocument), [Answers written in their formats](../.trame/documents/docs/scenarios.md#AnswersWritten), [The documents, rendered](../.trame/documents/docs/scenarios.md#DocumentsRendered), [Code lines](../.trame/documents/docs/text.md#CodeLines), [Lines of the terminal](../.trame/documents/docs/text.md#TerminalLines), [Git's branches](repository.md#GitCliBranches)
 - Refined by: [The syntax of the programs written in TypeScript](typescript.md#TypeScriptSyntax)
 
 <a id="UnifiedDiff"></a>

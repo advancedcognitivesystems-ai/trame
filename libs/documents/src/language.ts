@@ -1,14 +1,15 @@
 /** Documents · Language */
 
-// The language the documents are written in is the engine's: the views speak it (their words, the engine's g.lib), so
-// what renders them writes its dates, its lists and its punctuation (E3, decided 26 November). The library declares it
-// as a port, which a project realizes with its decision of the language (Trame: its Language); the engine's g.lib, the
-// renderers and the page all read these nodes: one source.
+// The language the documents are written in is the one the views speak (their words, the engine's g.lib), so what
+// renders them writes its dates, its lists and its punctuation in it (E3, decided 26 November). The library declares it
+// as a port and decides it (since 0.6.0, decided 29 November): every project, Trame included, realizes the port with
+// the library's decision; the engine's g.lib, the renderers and the page all read these nodes: one source.
 
 import { formatDate, formatDateShort, formatMonth, listParts, ListStyle } from "#trame/kernel"
 import { port } from "#trame/kinds/port"
 import { fn } from "#trame/kinds/function"
 import { decision } from "#trame/kinds/decision"
+import { adr } from "#trame/kinds/adr"
 import { Counts, ValueTypes } from "#std/algebra"
 import { RenderedOnce } from "./product"
 
@@ -37,10 +38,39 @@ export interface WrittenLanguage {
 
 /**
  * The language of the documents
- * The language the documents are written in, which the views speak: its tag and its punctuation. A project realizes it
- * with its decision of the language; another language is another realization, with its catalogs.
+ * The language the documents are written in, which the views speak: its tag and its punctuation. Every project
+ * realizes it with the library's decision; another language would be another decision, with the views' catalogs.
  */
 export const DocumentLanguage = port<WrittenLanguage>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * The language the documents are written in
+ * British English, the language the views speak (their words, written in Trame's engine), with the marks Trame writes
+ * its documents with.
+ */
+export const DocumentsWrittenIn = decision<WrittenLanguage>({
+  owner: "trame",
+  value: {
+    tag: "en-GB",
+    punctuation: { parts: " · ", items: ", ", givenBy: " ← ", opensAside: " (", closesAside: ")", clauses: "; ", introduces: ": ", equals: " = ", absent: "—" },
+  },
+  rejected: {
+    "Given by the engine": "a value the page would have to carry in the graph it holds, and read at its start",
+    "Each project's own": "the views speak one language: a project's documents would mix two",
+  },
+})
+
+/**
+ * In the language decided
+ * The language of the documents, as the library decided it: what every project chooses, in every environment where
+ * its documents are written or shown.
+ */
+export const InTheDecidedLanguage = fn({
+  owner: "trame", implements: [DocumentLanguage],
+  serves: [RenderedOnce],
+  deps: { language: DocumentsWrittenIn },
+  body: ({ language }) => language,
+})
 
 /**
  * Dates
@@ -142,4 +172,21 @@ export const WordsLanguage = decision<{ tag: string }>({
   owner: "trame",
   value: { tag: "en-GB" },
   rejected: { "std's language of its commands": "a choice of std's, which may change for std's reasons" },
+})
+
+/**
+ * The documents speak the views' language
+ * The views speak one language, the one their words are written in: what renders their documents writes its dates,
+ * its lists, its marks and its numbers in it, through a port every project realizes with the library's decision.
+ */
+export const TheViewsLanguage = adr({
+  owner: "trame",
+  context: "A document says, in one line, what a view said and what a renderer wrote around it: two languages, or two ways of writing a date, would show in the same sentence.",
+  consequences: "The engine's g.lib, the renderers and the page read the same nodes, in every project: the library decides the language once (since 0.6.0), and Trame's own catalogs say the same.",
+  rejected: {
+    "The library's language, fixed in its code": "a decision nobody could amend, outside the graph",
+    "Each project's decision of the language": "the views' words are written once: a project that decided another would get documents in two languages",
+  },
+  serves: [RenderedOnce],
+  appliedBy: [Dates, Lists, Punctuation, Units, InTheDecidedLanguage],
 })

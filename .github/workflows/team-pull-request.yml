@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - run: npm ci
         working-directory: "."
+      - run: npm ci
+        working-directory: libs/team
       - run: "git fetch --depth=1 origin \"$GITHUB_BASE_REF\""
         working-directory: libs/team
       - run: |

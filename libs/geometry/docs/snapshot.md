@@ -40,7 +40,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 138
+- Version: 140
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -140,6 +140,68 @@ Policy · `VersionMode`
 
 - Owner: ghalaax
 - Its obligations: Its decisions applied, Its packages safe
+
+## Geometry · What it takes
+
+### Taken from the libraries
+
+Architecture decision · `TakenFromTheLibraries` · **held**
+
+- Decided by: ghalaax
+- Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+- Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+- Serves: Geometry written once
+- Applied by: What the libraries offer, taken: CommandsOnAMachine, What the libraries offer, taken: ThePageInABrowser
+
+### commands
+
+Package · `commandsLibrary`
+
+- Owner: ghalaax
+- Name: commands
+- Version: 0.6.1
+- How it joins the graph: library
+- Where it comes from: registry
+- Serves: Geometry written once
+
+### documents
+
+Package · `documentsLibrary`
+
+- Owner: ghalaax
+- Name: documents
+- Version: 0.6.1
+- How it joins the graph: library
+- Where it comes from: registry
+- Serves: Geometry written once
+
+### What the libraries offer, taken: CommandsOnAMachine
+
+Technical choice · `CommandsTaken` · **held**
+
+- Decided by: ghalaax
+- Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
+- In: Local
+
+### What the libraries offer, taken: ThePageInABrowser
+
+Technical choice · `PageTaken` · **held**
+
+- Decided by: ghalaax
+- Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
+- In: Browser
+
+### Browser
+
+Environment · `Browser`
+
+- Owner: ghalaax
+
+### Local
+
+Environment · `Local`
+
+- Owner: ghalaax
 
 ## Geometry · Vectors
 

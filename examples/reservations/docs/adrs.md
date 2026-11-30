@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 30 October 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **10 architecture decisions, 3 held by the nodes that apply them**
+> **11 architecture decisions, 3 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -16,6 +16,7 @@
 | [The API is served by Node](principles.md#ServedByNode) | **unknown** | [Node's HTTP server](infra.md#HttpServerChoice) |
 | [The service judges itself harder than the language](principles.md#JudgedHarder) | **held** | [How the service is judged](judgment.md#JudgedOurWay) |
 | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | **unknown** | [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened) |
+| [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Reservations · Architecture
 
@@ -212,3 +213,22 @@ Context: Opening a pull request and running the programs of a shipment are the s
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Applied by: [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened)
 - Adopts: [The SDLC's tooling is realized once](../../../std/docs/tooling.md#ToolingAsPorts), [A library offers commands, a project chooses them](../../../std/docs/commands.md#CommandsOfALibrary)
+
+## Reservations · What it takes
+
+<a id="TakenFromTheLibraries"></a>
+
+### Taken from the libraries
+
+`TakenFromTheLibraries` · `src/taken.ts:33` · status: **unknown** · published
+
+The commands every project runs and its page, as the libraries compose them, taken whole.
+
+Context: Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.
+
+Consequences: The project takes each composition whole in its environments; what a release of a library adds reaches it with the release.
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
+- Adopts: [The commands, taken whole](../../../libs/commands/docs/compositions.md#CommandsTakenWhole), [The documents' choices, taken whole](../../../libs/documents/docs/compositions.md#DocumentsTakenWhole)
