@@ -374,7 +374,7 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   `appliedBy`. A choice made with what a library offers may adopt the library's decision (`adopts: [ToolingAsPorts]`,
   imported by its package): its reasons become the project's, and the project's ADR still applies its own bindings. A
   project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`). An adoption is its
-  owner's act (since g141): `trame evidence <adr> adopted --by <owner>` (or one of the team that owns it) records it,
+  owner's act (since g141): `trame evidence <adr> adopted --by <owner>` (or one of its team, a library's too since g142) records it,
   sealed, tied to the fingerprint of what it adopts as it is; until then the owner is warned (`adoption-awaited`), and
   again when a version of the library changes what it adopts (`adoption-stale`): adopt again, or decide otherwise.
   Every project of the repository backs each of its choices; the example's and Poselia's are published.
