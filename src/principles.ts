@@ -37,7 +37,7 @@ import { Strategy, Adapter, Bridge, AbstractFactory, Repository } from "#std/pat
 import { DocumentsInMarkdown, FiguresInMermaid, TerminalInText, TerminalFiguresAsText, PageInHtml, PageFiguresDrawn } from "./rendering"
 import { CompileExample, KindLaws, GraphLikeBefore, ExpectedDifferences } from "./scenarios"
 import {
-  CompilerMessages, DriverMessages, LawMessages, ViewMessages, OutputMessages, DevMessages, CommandMessages, AdvanceMessages, PlatformMessages,
+  CompilerMessages, DriverMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages, AdvanceMessages, PlatformMessages,
   ScenarioMessages,
 } from "./messages"
 
@@ -474,7 +474,7 @@ export const WordsInCatalogs = adr({
   serves: [SingleSource],
   appliedBy: [
     SyntaxReader, BodyChecks,
-    CompilerMessages, DriverMessages, LawMessages, ViewMessages, OutputMessages, DevMessages, CommandMessages, AdvanceMessages, PlatformMessages,
+    CompilerMessages, DriverMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages, AdvanceMessages, PlatformMessages,
     ScenarioMessages,
   ],
 })

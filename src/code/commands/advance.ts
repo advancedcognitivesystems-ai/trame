@@ -327,7 +327,9 @@ const body = (deps: Deps): Handler => async (req) => {
     // bodies. The generation records it for the machines: evidence its engine records carries it.
     const hash = (text: string | Buffer) => deps.hashing.createHash(deps.sha256.algorithm).update(text).digest(deps.encodings.hex)
     const fingerprint = deps.engines.of(dest, libraries.map((lib) => lib.path)) ?? empty
-    writeFileSync(join(dest, layout.engine), deps.engines.record(deps.engines.codeOf(dest, libraries.map((lib) => lib.path))))
+    // With the libraries it was made with, at their versions: what init references where it runs from the registry.
+    const made = Object.fromEntries(libraries.flatMap((lib) => (lib.version === undefined ? [] : [[lib.name, lib.version]])))
+    writeFileSync(join(dest, layout.engine), deps.engines.record(deps.engines.codeOf(dest, libraries.map((lib) => lib.path)), made))
     // Its packages, as installed: the generation can be run again on them.
     for (const file of [layout.manifest, layout.lockfile]) if (existsSync(join(root, file))) trees.copy(join(root, file), join(dest, file))
     // The language it was released with, archived once per fingerprint, with the example written in it.

@@ -1,4 +1,4 @@
-import { defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, AnyTarget, Status, KindName, EdgeName, ChangeWay, ReasonField, AdrEdge, type Block, type Lib, type Node, type View, HoleCode } from "../trame/kernel"
+import { defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, AnyTarget, Status, KindName, EdgeName, ChangeWay, ReasonField, AdrEdge, EvidenceSource, type Block, type Lib, type Node, type View, HoleCode } from "../trame/kernel"
 import words from "./words"
 
 const say = words()
@@ -53,7 +53,9 @@ export function reasonsOf(self: View, lib: Lib): Block[] {
  * its pattern), it has none: it is judged where it is chosen. Applied only by nodes that can never have a status (ports,
  * decisions), nothing can prove it as it is written: an error of the graph. Nothing applying it is a wish, not yet a
  * decision. A project's decision may adopt a library's (E3): it takes the library's reasons as its own, and applies the
- * choices it makes with what the library offers; a project's own decision is applied, never adopted.
+ * choices it makes with what the library offers; a project's own decision is applied, never adopted. Its owner adopts
+ * them by a record of evidence, tied to what they say then (since g141): until it is given, and once a version of the
+ * library changes them, the owner is warned, to adopt again or decide otherwise.
  */
 const kind = defineKind({
   name: KindName.adr,
@@ -65,12 +67,28 @@ const kind = defineKind({
   statement: ChangeWay.stated,
   changes: { [F.context]: ChangeWay.stated, [F.consequences]: ChangeWay.stated, [F.rejected]: ChangeWay.stated },
 
+  /** What it adopts, as its code is now (since g141): what its owner's adoption is tied to. */
+  evaluate: (self, g): Adopted | undefined => {
+    const adopted = g.from(self).out(E.adopts).nodes()
+    return g.lib.counts.any(adopted) ? { adopted: g.code?.(adopted) } : undefined
+  },
+
   holes: (self, g) => {
     const adoptedOwn = g.from(self).out(E.adopts).nodes().filter((a) => a.library === undefined)
       .map((a) => hole.error(HoleCode.adoptionNotOfALibrary, say.adrAdoptsOwn(a.title), self.owner))
+    // An adoption is its owner's act, recorded as evidence and tied to what it adopted (since g141): none yet, or what it
+    // adopted has changed since (a library's version moved), its owner adopts again or decides otherwise.
+    const adopted = g.from(self).out(E.adopts).nodes().filter((a) => a.library !== undefined)
+    const now = g.lib.counts.any(adopted) ? g.code?.(adopted) : undefined
+    const last = g.lib.sequences.last(self.evidence.filter((e) => e.source === EvidenceSource.adopted))
+    const adoption = g.lib.counts.isEmpty(adopted) ? [] : last === undefined
+      ? [hole.warning(HoleCode.adoptionAwaited, say.adrAdoptionAwaited(g.lib.texts.concat(g.lib.lists.conjunction(adopted.map((a) => a.title))), self.ref, self.owner), self.owner)]
+      : now !== undefined && last.fingerprint !== now
+        ? [hole.warning(HoleCode.adoptionStale, say.adrAdoptionStale(g.lib.dates.format(last.at), self.ref, self.owner), self.owner)]
+        : []
     const appliers = g.from(self).out(E.appliedBy).nodes()
-    if (g.lib.counts.isEmpty(appliers)) return [...adoptedOwn, hole.warning(HoleCode.adrNotApplied, say.adrNothingAppliesItYetAWish(), self.owner)]
-    return [...adoptedOwn, appliers.every((v) => v.status === undefined && !offered(v)) && hole.error(HoleCode.adrUnprovable, say.adrNothingProvableAppliesIt(), self.owner)]
+    if (g.lib.counts.isEmpty(appliers)) return [...adoptedOwn, ...adoption, hole.warning(HoleCode.adrNotApplied, say.adrNothingAppliesItYetAWish(), self.owner)]
+    return [...adoptedOwn, ...adoption, appliers.every((v) => v.status === undefined && !offered(v)) && hole.error(HoleCode.adrUnprovable, say.adrNothingProvableAppliesIt(), self.owner)]
   },
 
   status(self, g) {
@@ -84,6 +102,11 @@ const kind = defineKind({
 
   render: (self, g) => reasonsOf(self, g.lib),
 })
+
+/** What an architecture decision that adopts others gives (since g141): the fingerprint of what it adopts, as it is. */
+interface Adopted {
+  adopted?: string
+}
 
 interface AdrInput {
   owner: string

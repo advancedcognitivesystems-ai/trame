@@ -101,8 +101,19 @@ const body = (deps: Deps) => {
      */
     identity: (program: string): string | undefined => identityOf(dirname(dirname(dirname(program)))),
     identityOf,
-    /** The record a generation keeps of its engine. */
-    record: (fingerprint: string): string => JSON.stringify({ fingerprint }, undefined, deps.json.indentation),
+    /**
+     * The record a generation keeps of its engine: its fingerprint, and the libraries it was made with, at their
+     * versions (since g141: what trame init references where the generation runs from the registry).
+     */
+    record: (fingerprint: string, libraries: Readonly<Record<string, string>> = {}): string =>
+      JSON.stringify({ fingerprint, libraries }, undefined, deps.json.indentation),
+    /** The libraries a generation records it was made with, by their names, at their versions; none before g141. */
+    libraries: (base: string): Readonly<Record<string, string>> => {
+      const file = join(base, layout.engine)
+      if (!existsSync(file)) return {}
+      const { libraries } = JSON.parse(String(readFileSync(file, encodings.utf8))) as { libraries?: unknown }
+      return deps.values.isObject(libraries) ? Object.fromEntries(Object.entries(libraries).filter(([, v]) => deps.values.isText(v))) as Record<string, string> : {}
+    },
   }
 }
 

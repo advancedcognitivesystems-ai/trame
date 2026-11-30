@@ -723,6 +723,43 @@ export const ShipmentsRun = scenario({
 })
 
 /**
+ * What an adoption is checked with
+ * The example's decision that adopts the libraries' (written by trame init), its owner, and someone else.
+ */
+export const AdoptionSamples = decision<{ decision: string; owner: string; stranger: string }>({
+  owner: "trame",
+  value: { decision: "taken.TakenFromTheLibraries", owner: "karim", stranger: "lea" },
+})
+
+/**
+ * An adoption recorded
+ * In the example, Karim adopts the libraries' decisions his decision adopts: the evidence is his, tied to what they say
+ * now, sealed; Léa, who does not own it, is refused (since g141).
+ */
+export const AdoptionRecorded = scenario({
+  owner: "trame",
+  verifies: [RecordEvidence],
+  env: Test,
+  deps: {
+    evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,
+    samples: AdoptionSamples, line: TrameCommands, exitStatus: ExitStatus, signatures: Signatures, counts: Counts, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { writeLog, paths, layout, records, line, messages, counts, samples } = d
+    const file = paths.join(d.currentProcess.cwd(), layout.evidence, records.evidence + layout.evidenceExtension)
+    const recorded = () => (JSON.parse(writeLog.written().get(file) ?? JSON.stringify([])) as { node: string; source?: string; by?: string; fingerprint?: string; seal?: string }[])
+      .filter((e) => e.node === samples.decision)
+    const refused = await d.evidence({ params: { command: line.evidence }, body: { args: [samples.decision, line.adopted, line.by, samples.stranger] } })
+      .then(() => false, () => counts.isEmpty(recorded()))
+    check(messages.adoptionByAnotherRefused(samples.stranger), refused)
+    const given = await d.evidence({ params: { command: line.evidence }, body: { args: [samples.decision, line.adopted, line.by, samples.owner] } })
+    const [entry] = recorded()
+    check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
+      entry.fingerprint !== undefined && entry.seal === d.signatures.seal({ ...entry }))
+  },
+})
+
+/**
  * Evidence given for someone
  * In the example, Léa is not an operator: the check she signs alone is refused. A delegation of the role lets her act
  * for Karim until the last day of December: the check she signs for him, on the first of December, is his, she is named

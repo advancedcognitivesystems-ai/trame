@@ -211,6 +211,7 @@ export const TrameCommands = standard({
     restore: { value: "--restore", meaning: "Given to the launcher: installs, in the pinned generation's folder, the packages it was frozen with" },
     passed: { value: "passed", meaning: "The evidence says yes: the check passed, the review approves, the deployment is done" },
     failed: { value: "failed", meaning: "The evidence says no: the check failed, the review asks for changes" },
+    adopted: { value: "adopted", meaning: "The evidence says a library's decisions are adopted as they say now: the owner of the decision that adopts them takes their reasons (since g141)" },
     separator: { value: " ", meaning: "Separates the words of a command, and the names of a list given as one parameter" },
   },
 })

@@ -412,6 +412,7 @@ export const Init = entryPoint({
     property: Property, text: StringLiteral, imports: NamedImport, terminal: Terminal, messages: CommandMessages, currentProcess: Process,
     events: NodeEvents, line: TrameCommands, texts: Texts, references: ReferencesModule, names: LanguageNames, specifiers: NodeModuleSpecifiers,
     member: MemberAccess, list: InlineArray, addOns: AddOns, projectCommands: ProjectCommands, values: ValueTypes, counts: Counts, taking: Taking,
+    engines: EngineFingerprint,
   },
   body: code.file<typeof import("./code/commands/init").default>("./code/commands/init.ts"),
 })
