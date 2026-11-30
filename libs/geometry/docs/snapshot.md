@@ -40,7 +40,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 141
+- Version: 142
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once

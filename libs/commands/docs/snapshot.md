@@ -211,9 +211,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 141
+- Version: 142
 - How it joins the graph: language
-- Its path: ../../generations/g141
+- Its path: ../../generations/g142
 - Serves: Commands every project runs, written once
 
 ### The people of the repository

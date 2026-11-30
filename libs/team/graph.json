@@ -24,10 +24,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "141",
+        "version": "142",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g141"
+        "at": "../../generations/g142"
       },
       "diagnostics": []
     },
@@ -232,7 +232,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e75aa51c"
+        "code": "8b91bd47"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -338,9 +338,7 @@
       "result": {
         "adopted": "ccd26d79"
       },
-      "diagnostics": [
-        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     }
   ],
   "edges": [
