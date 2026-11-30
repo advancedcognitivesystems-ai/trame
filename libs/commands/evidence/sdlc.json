@@ -552,6 +552,26 @@
     "seal": "5ee82b1438cadf08a56d8e789a8d1e9056ff1bc59e5b093eaa1b5c6ff47d59fd"
   },
   {
+    "node": "scenarios.PlayedOnARealGraph",
+    "source": "adopted",
+    "fingerprint": "bff16b86",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "7c4973ff66b1f704be49e9d22efd4575cc1ae7d4d9e2d815e67e7874019252ca"
+  },
+  {
+    "node": "scenarios.WrittenAsAProjectDoes",
+    "source": "adopted",
+    "fingerprint": "dd7e8853",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "0f33c55c8796239ef23d58fb64a2bcde63f92d8caddbf0cfa481d79923c5513d"
+  },
+  {
     "node": "sdlc.PullRequestWorkflow",
     "at": "2026-11-30",
     "source": "built",
@@ -595,5 +615,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "06090a18ef29405ab22a2d23c1e6571a939388e4a7ad49e94b13a68f92f908fe"
+  },
+  {
+    "node": "taken.TakenFromTheLibraries",
+    "source": "adopted",
+    "fingerprint": "0e132b55",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "42881b62bfa305d99d9a4b0ad1633422f15b23c2d18ddc29e69ab909a0205967"
   }
 ]

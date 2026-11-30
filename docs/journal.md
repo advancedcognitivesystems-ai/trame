@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (30 November 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **35 days · 142 versions released · 821 pieces of evidence**
+> **35 days · 142 versions released · 827 pieces of evidence**
 
 ## 30 November 2026
 
@@ -10,10 +10,16 @@
 |---|---|---|
 | Released as g141 | [Generation 141](releases.md#G141) | trame |
 | Released as g142 | [Generation 142](releases.md#G142) | trame |
+| Evidence given | [Trame's page, assembled](browser.md#OurPageAssembled) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
+| Evidence given | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | claude |
+| Evidence given | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | claude |
+| Evidence given | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | claude |
+| Evidence given | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | claude |
+| Evidence given | [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |

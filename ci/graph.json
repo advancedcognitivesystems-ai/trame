@@ -1425,9 +1425,7 @@
       "result": {
         "adopted": "ccd26d79"
       },
-      "diagnostics": [
-        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "yaml.Yaml",

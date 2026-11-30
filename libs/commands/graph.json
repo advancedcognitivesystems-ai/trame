@@ -979,9 +979,7 @@
       "result": {
         "adopted": "bff16b86"
       },
-      "diagnostics": [
-        "warning: Adopts The engine is a provider: its owner has not adopted it yet (trame evidence scenarios.PlayedOnARealGraph adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.PlayedOnASmallProject",
@@ -1188,9 +1186,7 @@
       "result": {
         "adopted": "dd7e8853"
       },
-      "diagnostics": [
-        "warning: Adopts One renderer, its syntax a choice: its owner has not adopted it yet (trame evidence scenarios.WrittenAsAProjectDoes adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.CallersIdentified",
@@ -1560,9 +1556,7 @@
       "result": {
         "adopted": "0e132b55"
       },
-      "diagnostics": [
-        "warning: Adopts The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     }
   ],
   "edges": [

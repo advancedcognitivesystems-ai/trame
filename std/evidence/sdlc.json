@@ -1494,5 +1494,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "b5f4d63ba940554d9754e096f8d359845302e0498567e433c49fdf917c8555ab"
+  },
+  {
+    "node": "taken.TakenFromTheLibraries",
+    "source": "adopted",
+    "fingerprint": "ccd26d79",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "4e65b8347591008c3cf1f1aece6e061db8e8c6afda45ce3fa94494d86261c879"
   }
 ]

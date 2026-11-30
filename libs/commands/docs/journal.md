@@ -2,16 +2,19 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (30 November 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **5 days · 9 versions released · 53 pieces of evidence**
+> **5 days · 9 versions released · 56 pieces of evidence**
 
 ## 30 November 2026
 
 | What | Node | By |
 |---|---|---|
+| Evidence given | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | claude |
+| Evidence given | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Evidence given | [Taken from the libraries](taken.md#TakenFromTheLibraries) | claude |
 
 ## 29 November 2026
 

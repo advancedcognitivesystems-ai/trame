@@ -553,6 +553,16 @@
     "seal": "c46acf4dba8724b435f28db3dd134ba9106bd0199d7bdbc7378bc606069ee468"
   },
   {
+    "node": "scenarios.HowTheScenariosRender",
+    "source": "adopted",
+    "fingerprint": "bff16b86",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "3f1461f27c404a4c6e3f46c416287c83a4ed14914e88d62c3d8d749ec9841b43"
+  },
+  {
     "node": "sdlc.PullRequestWorkflow",
     "at": "2026-11-30",
     "source": "built",
@@ -596,5 +606,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "e6f60f7f3f89ad32f6d78493065e9b4eba04753af68c3b4d66d19b03a12fcd46"
+  },
+  {
+    "node": "taken.TakenFromTheLibraries",
+    "source": "adopted",
+    "fingerprint": "044d5491",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "699cbe6986641e26ee64cf4ff5b056aa2bea00908906f641caa712e9d0615854"
   }
 ]

@@ -8142,9 +8142,7 @@
       "result": {
         "adopted": "bff16b86"
       },
-      "diagnostics": [
-        "warning: Adopts The engine is a provider: its owner has not adopted it yet (trame evidence scenarios.HowTheScenariosRender adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.InTheScenariosLanguage",
@@ -8906,9 +8904,7 @@
       "result": {
         "adopted": "044d5491"
       },
-      "diagnostics": [
-        "warning: Adopts The commands, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "text.BoxDrawing",

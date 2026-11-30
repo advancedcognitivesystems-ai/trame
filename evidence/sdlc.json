@@ -9777,6 +9777,16 @@
     "seal": "b511fe8560ae832747becb94f2bd9ab9d6a7eae3f696763c978cdb05ce17cce3"
   },
   {
+    "node": "browser.OurPageAssembled",
+    "source": "adopted",
+    "fingerprint": "86a21de0",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "df527f374d30a5f49ab81cae58732d66e31a3c4036228db155906c5c8cb5c074"
+  },
+  {
     "node": "commands.Advance",
     "at": "2026-11-30",
     "source": "deployed",
@@ -9815,6 +9825,56 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "0b9f686ee79a9813078e68851e99095295806ff1089d96fcaab7768e2aa376ea"
+  },
+  {
+    "node": "documents.PunctuationOfTheLanguage",
+    "source": "adopted",
+    "fingerprint": "3227d2c7",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "4e738bdc32a3f910f737751d3a73ffbc093a2f88014f631040432c1b3262971a"
+  },
+  {
+    "node": "principles.CommandsFromLibraries",
+    "source": "adopted",
+    "fingerprint": "00c7505b",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "7f347af8b5cf173e5b84c5911a37454be79974f02022f4747e35ae7017a7dc0f"
+  },
+  {
+    "node": "principles.EngineProvidesForTrame",
+    "source": "adopted",
+    "fingerprint": "bff16b86",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "a9cd0b15fc7780ca4924ff827e82342b401e9f91cf854b430b04d236cc9e5443"
+  },
+  {
+    "node": "principles.SdlcWithStdTooling",
+    "source": "adopted",
+    "fingerprint": "77fb40f5",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "be1c05951e8193ff9f94e71a634f0f5297dbda6341bfb0f735d2f14011094b7f"
+  },
+  {
+    "node": "rendering.RenderedByTheLibrary",
+    "source": "adopted",
+    "fingerprint": "dd7e8853",
+    "at": "2026-11-30",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f88c9522846b2eb9be8d96d9465e8f0036ea9529a3d83a927a8f50acb477856e"
   },
   {
     "node": "sdlc.CandidateKeepsTheLaws",

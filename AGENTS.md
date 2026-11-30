@@ -54,7 +54,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh publish [--migrate "why"]   # freezes, part by part, what people decided in trame.lock (--migrate: a form changed, never a value; g108)
 ./trame.sh deliver [delivery]          # writes the deliveries: a page a browser opens as it is
 ./trame.sh ship <shipment> --by <name> [--dry-run] [--promote "what"]   # builds, checks, refuses or deploys (section 4b)
-./trame.sh evidence <node> passed|failed --by <name> [--for <name>] [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
+./trame.sh evidence <node> passed|failed|adopted --by <name> [--for <name>] [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]
 ./trame.sh amend <node> <path> <value> --why "…" --by <name> [--from <date>] [--until <date>] [--source "…"] [--dry-run] [--accept]
                                        # changes a chosen value by an amendment, said first (g85); in trame dev, from the page (g86)
 ./trame.sh advance --by <name> [--accept] [--promote "what changes"]   # in Trame: the next generation, in one command (section 7)
@@ -373,8 +373,11 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   applies is warned (`choice-unbacked`). Write the ADR (its context, what it rejected) and list the binding in its
   `appliedBy`. A choice made with what a library offers may adopt the library's decision (`adopts: [ToolingAsPorts]`,
   imported by its package): its reasons become the project's, and the project's ADR still applies its own bindings. A
-  project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`). Every project of the
-  repository backs each of its choices; the example's and Poselia's are published.
+  project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`). An adoption is its
+  owner's act (since g141): `trame evidence <adr> adopted --by <owner>` (or one of the team that owns it) records it,
+  sealed, tied to the fingerprint of what it adopts as it is; until then the owner is warned (`adoption-awaited`), and
+  again when a version of the library changes what it adopts (`adoption-stale`): adopt again, or decide otherwise.
+  Every project of the repository backs each of its choices; the example's and Poselia's are published.
 - **A composition is taken whole** (since g139): a library offers a choice that names no environment (a composition),
   with its patterns and its reasons; a project takes it by a choice of its own, `binding({ owner, takes: [X],
   environments: [Local] })`, which chooses what the composition chooses there, and an ADR of the project that adopts
@@ -829,8 +832,9 @@ elements), a port answered differently in several environments is answered as in
   them. It writes the first module only where the graph reads (g139).
 - Before g139 a project with an error anywhere could not run the library's build (the assembly refused it); since g139
   only an error of what the command reaches refuses it.
-- In a project run from the registry (geometry) init finds no libraries in the published generation: reference them by
-  hand, `from: "registry"`, as geometry does.
+- A generation records in `engine.json` the libraries it was made with, at their versions (since g141): `trame init`,
+  run from a generation of the registry (geometry), references them from the registry beside it, as the language
+  comes. Before g141 it found none, and geometry's were written by hand.
 - A function cannot depend on a port that writes (Trame's rule "Only commands write"): what records an amendment is
   handed to the function by the command that asks it (`amending.amend(o, asked, place)`).
 - A Markdown link is written from the document it is in (g131: the renderer gives the syntax the document's file,
