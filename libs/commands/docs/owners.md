@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 29 November 2026, and what they own.*
+*What each person must decide, settle or watch on 30 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 77 |
+| trame | 0 | 0 | 5 | 77 |
 
 <a id="trame"></a>
 
@@ -12,8 +12,11 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `adoption-awaited` | Adopts The engine is a provider: its owner has not adopted it yet (trame evidence scenarios.PlayedOnARealGraph adopted --by trame) | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | trame |  |
+| warning | `adoption-awaited` | Adopts One renderer, its syntax a choice: its owner has not adopted it yet (trame evidence scenarios.WrittenAsAProjectDoes adopted --by trame) | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
+| warning | `adoption-awaited` | Adopts The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 
 ### Owns
 

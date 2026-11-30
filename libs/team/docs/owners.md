@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 29 November 2026, and what they own.*
+*What each person must decide, settle or watch on 30 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 4 |
-| trame | 0 | 0 | 2 | 17 |
+| trame | 0 | 0 | 3 | 17 |
 
 <a id="ghalaax"></a>
 
@@ -30,6 +30,7 @@ Nothing to decide or watch.
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The people of the repository is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The people of the repository](sdlc.md#TheLibrary) | trame |  |
+| warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 
 ### Owns
 

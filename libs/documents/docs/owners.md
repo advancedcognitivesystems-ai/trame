@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 29 November 2026, and what they own.*
+*What each person must decide, settle or watch on 30 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 233 |
+| trame | 0 | 0 | 4 | 233 |
 
 <a id="trame"></a>
 
@@ -12,8 +12,10 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `adoption-awaited` | Adopts The engine is a provider: its owner has not adopted it yet (trame evidence scenarios.HowTheScenariosRender adopted --by trame) | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
+| warning | `adoption-awaited` | Adopts The commands, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | trame |  |
 
 ### Owns
 

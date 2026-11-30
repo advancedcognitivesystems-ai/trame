@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -4723,9 +4723,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "140",
+        "version": "141",
         "joins": "language",
-        "at": "../../generations/g140"
+        "at": "../../generations/g141"
       },
       "diagnostics": []
     },
@@ -8139,7 +8139,12 @@
           "A project compiled and its documents rendered": "the views would be played again here, and the API gives no documents yet"
         }
       },
-      "diagnostics": []
+      "result": {
+        "adopted": "bff16b86"
+      },
+      "diagnostics": [
+        "warning: Adopts The engine is a provider: its owner has not adopted it yet (trame evidence scenarios.HowTheScenariosRender adopted --by trame)"
+      ]
     },
     {
       "id": "scenarios.InTheScenariosLanguage",
@@ -8813,7 +8818,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6f9d5b89"
+        "code": "b64b8e74"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8898,7 +8903,12 @@
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
-      "diagnostics": []
+      "result": {
+        "adopted": "044d5491"
+      },
+      "diagnostics": [
+        "warning: Adopts The commands, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
+      ]
     },
     {
       "id": "text.BoxDrawing",

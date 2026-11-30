@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29",
+  "at": "2026-11-30",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -3741,10 +3741,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "140",
+        "version": "141",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g140"
+        "at": "../../generations/g141"
       }
     },
     {

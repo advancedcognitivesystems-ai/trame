@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 30 November 2026, newest first. A project runs the release its configuration pins.*
 
-> **140 releases of 1 component; 95 releases on a language of their own**
+> **141 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 141](releases.md#G141) | 30 November 2026 | An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with | [Generation 140](releases.md#G140) | shared |
 | [Generation 140](releases.md#G140) | 29 November 2026 | The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands' | [Generation 139](releases.md#G139) | shared |
 | [Generation 139](releases.md#G139) | 29 November 2026 | Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project | [Generation 138](releases.md#G138) | shared |
 | [Generation 138](releases.md#G138) | 29 November 2026 | TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2) | [Generation 137](releases.md#G137) | shared |

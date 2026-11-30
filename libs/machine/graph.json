@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -163,9 +163,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "140",
+        "version": "141",
         "joins": "language",
-        "at": "../../generations/g140"
+        "at": "../../generations/g141"
       },
       "diagnostics": []
     },
@@ -361,7 +361,7 @@
       },
       "result": {
         "path": "src",
-        "code": "66e69c83"
+        "code": "79c26cce"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -460,7 +460,12 @@
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
       },
-      "diagnostics": []
+      "result": {
+        "adopted": "ccd26d79"
+      },
+      "diagnostics": [
+        "warning: Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by trame)"
+      ]
     }
   ],
   "edges": [

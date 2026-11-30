@@ -47,7 +47,7 @@ const body = (deps: Deps): Handler => async (req) => {
   const by = o.by
   if (by === undefined) return refuse(o, [messages.evidenceNeedsBy()])
   if (verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted) return refuse(o, [messages.evidenceUsage(line.passed, line.failed, line.adopted)])
-  const { comp } = await prepare(o)
+  const { c, comp } = await prepare(o)
   const target = comp.all().nodes().find((v) => v.id === name || v.ref === name)
   if (!target) return refuse(o, [messages.noNodeNamed(name)])
   const out = (g: Compilation, v: View, edge: string) => g.from(v).out(edge).nodes()
@@ -99,8 +99,9 @@ const body = (deps: Deps): Handler => async (req) => {
   /** Is this person the owner, or one of the team that owns it (since g141)? */
   const owns = (v: View): boolean => {
     if (principal === v.owner) return true
-    const team = comp.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === v.owner)
-    return team !== undefined && out(comp, team, ActorEdge.members).some((m) => m.field(ActorField.handle) === principal)
+    // The actors a library declares too (libs/team's, since g142): a compilation's own nodes leave them out.
+    const team = c.graph.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === v.owner)
+    return team !== undefined && c.graph.from(team).out(ActorEdge.members).nodes().some((m) => m.field(ActorField.handle) === principal)
   }
 
   const entries: Entry[] = (() => {
