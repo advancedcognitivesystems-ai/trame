@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30",
+  "at": "2026-10-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -462,7 +462,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -476,7 +476,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -9249,7 +9249,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -9271,7 +9271,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }

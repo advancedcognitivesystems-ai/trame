@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 30 November 2026, ordered by distance to the goals.*
+*The graph in force on 30 October 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -40,8 +40,8 @@ flowchart TB
     n32["Write log<br/><small>Port</small>"]:::neutral
   end
   subgraph browser["Trame · The page in a browser"]
-    n33["Trame's page, assembled<br/><small>Architecture decision</small>"]:::held
-    n34["The browser runs the page<br/><small>Technical choice</small>"]:::held
+    n33["Trame's page, assembled<br/><small>Architecture decision</small>"]:::unknown
+    n34["The browser runs the page<br/><small>Technical choice</small>"]:::unknown
   end
   subgraph command-scenarios["Trame · Scenarios of the commands"]
     n35["An adoption recorded<br/><small>Scenario</small>"]:::held
@@ -573,9 +573,9 @@ flowchart TB
     n521["The packages are safe<br/><small>Obligation</small>"]:::neutral
     n522["The engine is verified<br/><small>Obligation</small>"]:::neutral
     n523["How a generation is made<br/><small>Policy</small>"]:::neutral
-    n524["The graph page<br/><small>Artefact</small>"]:::held
+    n524["The graph page<br/><small>Artefact</small>"]:::unknown
     n525["How the graph page is opened<br/><small>Decision</small>"]:::neutral
-    n526["The graph page opens<br/><small>Check</small>"]:::held
+    n526["The graph page opens<br/><small>Check</small>"]:::unknown
     n527["What the scenario of the graph page shows<br/><small>Decision</small>"]:::neutral
     n528["What the graph page is asked<br/><small>Function</small>"]:::held
     n529["How a generation advances<br/><small>Decision</small>"]:::neutral
