@@ -53,7 +53,7 @@ Trame's page moved into libs/documents (documents 0.5.0), with its program; the 
 
 Context: The page was Trame's: a project could not make its own, nor change its look but by amending Trame's graph. Its HTML, its CSS and its program read nothing of the engine's but the intermediate format and what the page decides.
 
-Consequences: Page and the page's program are libs/documents'; the engine bundles the program it assembles for Browser and gives it to Page, with the program's name, the graph packed, its title. Each project will assemble the page with its own choices (trame init writes them, later); until then the engine's program serves every project.
+Consequences: Page and the page's program are libs/documents'; the engine assembles the program from each project's graph for its environment of a browser, bundles it and gives it to Page, with the program's name, the graph packed, its title. A project chooses what the program runs on (trame init takes the library's composition); no generation freezes a page of its own.
 
 | Rejected | Why |
 |---|---|

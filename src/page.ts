@@ -6,15 +6,15 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { adr } from "../kinds/adr"
 import { ExecutableSpecification, ReplaceableTechnology } from "./product"
-import { Bundler, Resources, Local, Test } from "./architecture"
+import { Local, Test } from "./architecture"
 import { Adapter } from "#std/patterns"
 import { SheetsBesideTheLibrary, GzipInBase64 } from "#documents/page"
 
 // The page is libs/documents' since documents 0.5.0: its HTML and its CSS, its look, its words, its program (a component
-// the library offers), and Page, which puts it together. What stays Trame's is the engine's part: the page's program,
-// assembled for the environment Browser with the browser's realizations the library offers (module browser), bundled
-// by esbuild; the realizations Page reads with on a machine: its style sheets beside the library and gzip for the graph
-// it carries (what it writes is read back by the engine that writes it, std's ReadByTheEngine).
+// the library offers), and Page, which puts it together. What stays Trame's is the engine's part: each project's page
+// program, assembled from its graph for its environment of a browser when its page is asked (since g139; no generation
+// freezes one since g142), bundled by esbuild; and Trame's own choices for its page (module browser), with the
+// realizations Page reads with on a machine: its style sheets beside the library and gzip for the graph it carries.
 
 /**
  * Bundle of the page
@@ -58,7 +58,7 @@ export const PageMadeOnTheMachine = binding({
 export const ThePageIsTheLibrarys = adr({
   owner: "trame",
   context: "The page was Trame's: a project could not make its own, nor change its look but by amending Trame's graph. Its HTML, its CSS and its program read nothing of the engine's but the intermediate format and what the page decides.",
-  consequences: "Page and the page's program are libs/documents'; the engine bundles the program it assembles for Browser and gives it to Page, with the program's name, the graph packed, its title. Each project will assemble the page with its own choices (trame init writes them, later); until then the engine's program serves every project.",
+  consequences: "Page and the page's program are libs/documents'; the engine assembles the program from each project's graph for its environment of a browser, bundles it and gives it to Page, with the program's name, the graph packed, its title. A project chooses what the program runs on (trame init takes the library's composition); no generation freezes a page of its own.",
   rejected: {
     "The page left in Trame": "the commands that write it (export, dev) could not leave the engine",
     "The engine writing the whole page through its API": "the page's look would stay out of reach of the projects",

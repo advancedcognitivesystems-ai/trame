@@ -235,10 +235,6 @@ export interface SyntaxTrees {
   /** The predicates of a query that tree-sitter does not evaluate (it keeps them aside: they filter nothing), as it parsed them. */
   aside(grammar: Grammar, query: string): string[]
 }
-export interface Resources {
-  /** The page's program (for the browser) as the assembly writes it, an absolute path. */
-  script: string
-}
 
 /** The effects of a port, checked by TypeScript against the vocabulary. */
 const effects = (...e: Effect[]): Effect[] => e
@@ -395,11 +391,6 @@ export const PackageReports = port<PackageReports>({ owner: "trame", declaredEff
  * from the lockfile is what the manifest says (since g100). A choice of installer: npm first.
  */
 export const PackageInstalls = port<PackageInstalls>({ owner: "trame", declaredEffects: effects("process", "network", "write") })
-
-/**
- * Page resources
- */
-export const Resources = port<Resources>({ owner: "trame", declaredEffects: effects() })
 
 /**
  * Programs

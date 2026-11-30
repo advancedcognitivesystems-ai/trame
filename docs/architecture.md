@@ -10,7 +10,7 @@
 
 ### Trame on the command line
 
-`TrameCli` · `src/architecture.ts:462`
+`TrameCli` · `src/architecture.ts:453`
 
 The `trame` program: build, views, laws, snapshot, publication, export, dev, assembly.
 
@@ -32,7 +32,7 @@ The `trame` program: build, views, laws, snapshot, publication, export, dev, ass
 
 ### Where an amendment goes
 
-`AmendmentPlace` · `src/architecture.ts:258`
+`AmendmentPlace` · `src/architecture.ts:254`
 
 An amendment written by trame amend or from the page is recorded where the project keeps its amendments: a concept, with its strategies. The first writes it in place, in the sources, beside the node it amends; a pull request will be another.
 
@@ -61,7 +61,7 @@ An amendment written by trame amend or from the page is recorded where the proje
 
 ### Bundler
 
-`Bundler` · `src/architecture.ts:384`
+`Bundler` · `src/architecture.ts:380`
 
 Gathers the page's program and what it imports into a single module for the browser.
 
@@ -86,7 +86,7 @@ Gathers the page's program and what it imports into a single module for the brow
 
 ### Clock
 
-`Clock` · `src/architecture.ts:378`
+`Clock` · `src/architecture.ts:374`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -109,7 +109,7 @@ Gathers the page's program and what it imports into a single module for the brow
 
 ### Command line
 
-`CommandLine` · `src/architecture.ts:426`
+`CommandLine` · `src/architecture.ts:417`
 
 Exposes Trame's commands: reads the arguments, calls the command, exits with its code.
 
@@ -134,7 +134,7 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 
 ### File reading
 
-`FileReading` · `src/architecture.ts:263`
+`FileReading` · `src/architecture.ts:259`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -157,7 +157,7 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 
 ### File trees
 
-`FileTrees` · `src/architecture.ts:414`
+`FileTrees` · `src/architecture.ts:405`
 
 Copies, links, removes and compares files and directories: what an advance does with documents and generations.
 
@@ -191,7 +191,7 @@ Copies, links, removes and compares files and directories: what an advance does 
 
 ### File writing
 
-`FileWriting` · `src/architecture.ts:268`
+`FileWriting` · `src/architecture.ts:264`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -214,7 +214,7 @@ Copies, links, removes and compares files and directories: what an advance does 
 
 ### Hashing
 
-`Hashing` · `src/architecture.ts:301`
+`Hashing` · `src/architecture.ts:297`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -236,7 +236,7 @@ Copies, links, removes and compares files and directories: what an advance does 
 
 ### Results kept
 
-`KeptResults` · `src/architecture.ts:335`
+`KeptResults` · `src/architecture.ts:331`
 
 What a computation found, kept under its key while the process runs. Asked again, the computation finds it there and checks that what it read is as it was before giving it: the reading of a program by the compiler of TypeScript, the parsing of a file by tree-sitter. The scenarios load the same projects again and again; each is read once.
 
@@ -260,7 +260,7 @@ What a computation found, kept under its key while the process runs. Asked again
 
 ### Runs kept
 
-`KeptRuns` · `src/architecture.ts:344`
+`KeptRuns` · `src/architecture.ts:340`
 
 What a run found (a scenario played), kept under the fingerprint of what it ran: given back while the code it runs is as it was and, beyond the process, while the engine and the files the project reads are as they were. A build played Poselia's scenarios eleven times and the example's thirty-six; a shipment compiles Trame's graph a dozen times with the same code.
 
@@ -285,7 +285,7 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 
 ### Module loader
 
-`ModuleLoader` · `src/architecture.ts:280`
+`ModuleLoader` · `src/architecture.ts:276`
 
 Runs a module of the graph, of a kind or of a view, and reads what it exports.
 
@@ -316,7 +316,7 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 
 ### Packages installed
 
-`PackageInstalls` · `src/architecture.ts:397`
+`PackageInstalls` · `src/architecture.ts:393`
 
 Installs the packages a project's manifest names and keeps its lockfile with them, so that what a runner installs from the lockfile is what the manifest says (since g100). A choice of installer: npm first.
 
@@ -341,7 +341,7 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 
 ### Reports on packages
 
-`PackageReports` · `src/architecture.ts:390`
+`PackageReports` · `src/architecture.ts:386`
 
 What the registry says of the packages a project installs: their known vulnerabilities, their latest versions.
 
@@ -366,7 +366,7 @@ What the registry says of the packages a project installs: their known vulnerabi
 
 ### Paths
 
-`Paths` · `src/architecture.ts:274`
+`Paths` · `src/architecture.ts:270`
 
 Computations on file paths, without touching the files.
 
@@ -390,7 +390,7 @@ Computations on file paths, without touching the files.
 
 ### Prelude
 
-`Prelude` · `src/architecture.ts:250`
+`Prelude` · `src/architecture.ts:246`
 
 The registry of nodes and kinds, and the tooling of frozen programs: what the language shares with the engine.
 
@@ -417,7 +417,7 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 
 ### Process
 
-`Process` · `src/architecture.ts:357`
+`Process` · `src/architecture.ts:353`
 
 The current directory, the environment, and starting other processes.
 
@@ -453,7 +453,7 @@ The current directory, the environment, and starting other processes.
 
 ### Process log
 
-`ProcessLog` · `src/architecture.ts:526`
+`ProcessLog` · `src/architecture.ts:517`
 
 In a scenario: where the next commands run, what the programs started answer, and which were started.
 
@@ -477,7 +477,7 @@ In a scenario: where the next commands run, what the programs started answer, an
 
 ### Programs
 
-`Programs` · `src/architecture.ts:408`
+`Programs` · `src/architecture.ts:399`
 
 Runs another engine (a frozen generation, a candidate) and reads what it prints.
 
@@ -498,32 +498,11 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 - Used by: [Advance](commands.md#Advance), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer)
 - Implemented by: [Example process](platform.md#ExampleProcess), [Node programs](platform.md#NodePrograms)
 
-<a id="Resources"></a>
-
-### Page resources
-
-`Resources` · `src/architecture.ts:402`
-
-| Environment | Answered by | Chosen by |
-|---|---|---|
-| [Browser](#Browser) | none | — |
-| [Local](#Local) | [Page resources](platform.md#PageResources) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
-| [A session of Claude Code](#Session) | none | — |
-| [Test](#Test) | [Page resources](platform.md#PageResources) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
-| [Served](../libs/commands/releases/0.6.1/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Test](../libs/documents/releases/0.6.1/docs/scenarios.md#Test) | none | — |
-| [Strict](../std/releases/0.34.0/docs/scenarios.md#Strict) | none | — |
-| [Test](../std/releases/0.34.0/docs/scenarios.md#Test) | none | — |
-
-- Owner: trame
-- Implemented by: [Page resources](platform.md#PageResources)
-
 <a id="RunStore"></a>
 
 ### Where runs are kept
 
-`RunStore` · `src/architecture.ts:351`
+`RunStore` · `src/architecture.ts:347`
 
 The runs of a project under their keys: in the process (the scenarios of the scenarios, the engine in memory), or on disk beyond it, where the next build, the assembly after it and the generation that rebuilds the same graph find them.
 
@@ -548,7 +527,7 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 
 ### Signatures
 
-`Signatures` · `src/architecture.ts:327`
+`Signatures` · `src/architecture.ts:323`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -570,7 +549,7 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 
 ### Syntax trees
 
-`SyntaxTrees` · `src/architecture.ts:290`
+`SyntaxTrees` · `src/architecture.ts:286`
 
 Parses a text with a tree-sitter grammar, and gives back what queries catch in it, as records. The only place that touches tree-sitter: no node of a tree crosses it.
 
@@ -596,7 +575,7 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 
 ### Terminal
 
-`Terminal` · `src/architecture.ts:370`
+`Terminal` · `src/architecture.ts:366`
 
 The arguments, the outputs, the exit code.
 
@@ -629,7 +608,7 @@ The arguments, the outputs, the exit code.
 
 ### Terminal log
 
-`TerminalLog` · `src/architecture.ts:520`
+`TerminalLog` · `src/architecture.ts:511`
 
 What the engine printed, when the terminal is simulated.
 
@@ -653,7 +632,7 @@ What the engine printed, when the terminal is simulated.
 
 ### TypeScript compiler
 
-`TypeScriptCompiler` · `src/architecture.ts:296`
+`TypeScriptCompiler` · `src/architecture.ts:292`
 
 Reads the code of the graph and checks it.
 
@@ -679,7 +658,7 @@ Reads the code of the graph and checks it.
 
 ### Write log
 
-`WriteLog` · `src/architecture.ts:514`
+`WriteLog` · `src/architecture.ts:505`
 
 What the engine wrote, when writing is simulated.
 
@@ -705,7 +684,7 @@ What the engine wrote, when writing is simulated.
 
 ### Effects come from the vocabulary
 
-`KnownEffects` · `src/architecture.ts:534` · status: **held**
+`KnownEffects` · `src/architecture.ts:525` · status: **held**
 
 A port that declares an effect outside the "Effects" vocabulary, or the effects the language itself reads (LanguageEffect: what is asynchronous), is refused: the rules that read effects would miss it. Every port of the graph is judged, a library's too: its effects reach the components that bind it.
 
@@ -727,7 +706,7 @@ Respected everywhere.
 
 ### Only commands write
 
-`OnlyCommandsWrite` · `src/architecture.ts:485` · status: **held**
+`OnlyCommandsWrite` · `src/architecture.ts:476` · status: **held**
 
 The engine computes what to write; only a command writes it to disk: no function of the engine has the effect of writing, its own or through what it depends on.
 
@@ -748,7 +727,7 @@ Respected everywhere.
 
 ### Rendering does not read the graph
 
-`RenderingWithoutGraph` · `src/architecture.ts:474` · status: **held**
+`RenderingWithoutGraph` · `src/architecture.ts:465` · status: **held**
 
 A renderer receives only the intermediate format: no function of the module rendering reaches the prelude, even from afar through what it depends on.
 
@@ -772,19 +751,18 @@ Respected everywhere.
 
 ### Browser
 
-`Browser` · `src/architecture.ts:456`
+`Browser` · `src/architecture.ts:447`
 
 The browser that opens a page Trame wrote: exported to a file, published, or served by trame dev.
 
 - Owner: trame
 - Technical choices: [The browser runs the page](browser.md#TheBrowserRunsThePage), [Documents written in the library's language](documents.md#DocumentsInOurLanguage)
-- Programs assembled here: [The page's program](sdlc.md#PageProgram)
 
 <a id="Local"></a>
 
 ### Local
 
-`Local` · `src/architecture.ts:434`
+`Local` · `src/architecture.ts:425`
 
 The machine where `trame` is started: real files, real terminal, real clock.
 
@@ -797,7 +775,7 @@ The machine where `trame` is started: real files, real terminal, real clock.
 
 ### A session of Claude Code
 
-`Session` · `src/architecture.ts:441`
+`Session` · `src/architecture.ts:432`
 
 A machine in Anthropic's cloud where Claude works on Trame's repository: real files and terminal, like Local, but GitHub is reached through a proxy that refuses its GraphQL and offers routes of its own (E3).
 
@@ -808,7 +786,7 @@ A machine in Anthropic's cloud where Claude works on Trame's repository: real fi
 
 ### Test
 
-`Test` · `src/architecture.ts:450`
+`Test` · `src/architecture.ts:441`
 
 The scenarios: the engine reads the real files of the example (or of the project a scenario enters), but what it writes is kept in memory over them, what it prints too, and the programs it starts answer what the scenario says. The build evaluates here what needs no environment of its own (the examples of syntax elements and languages): in memory, as scenarios are.
 

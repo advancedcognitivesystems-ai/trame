@@ -807,7 +807,7 @@ elements), a port answered differently in several environments is answered as in
   `--at`) leave the line before it reaches the command; std's (`--format`) are read apart.
 - A library's component that names no environment is assembled by its reference (`trame assemble
   documents/browser.PageApp --env Browser`): the engine finds a project's components by their name, a library's by
-  their reference. The advance names the page's program so (`Advancement`), and its file by the component's name.
+  their reference. Since g142 no generation freezes a page's program: each project's is assembled when its page is asked.
 - A page program assembled before a move imports the old paths: bridge them for one assembly (files that re-export the
   library's bodies, re-exports of the nodes), assemble the page by its reference, then remove the bridges (g137).
 - A build leaves the documents of a module that is gone: delete them with the module (`docs/html.md`,

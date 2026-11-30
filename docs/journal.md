@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (30 November 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **35 days · 141 versions released · 907 pieces of evidence**
+> **35 days · 141 versions released · 807 pieces of evidence**
 
 ## 30 November 2026
 
@@ -23,8 +23,6 @@
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 29 November 2026
 
@@ -75,10 +73,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 28 November 2026
 
@@ -135,13 +129,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 27 November 2026
 
@@ -228,14 +215,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 26 November 2026
 
@@ -306,16 +285,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 | Check passed | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
@@ -376,12 +345,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
@@ -409,8 +372,6 @@
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
@@ -440,10 +401,6 @@
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
@@ -482,12 +439,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 20 November 2026
 
@@ -523,12 +474,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 | Check passed | [The repository is read from GitHub](sdlc.md#RepositoryRead) | claude |
 | Check passed | [The repository is read from GitHub](sdlc.md#RepositoryRead) | claude |
 
@@ -563,10 +508,6 @@
 | Shipped | [Into the main branch](sdlc.md#IntoMain) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
@@ -613,11 +554,6 @@
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 12 November 2026
 
@@ -633,8 +569,6 @@
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 10 November 2026
 
@@ -650,8 +584,6 @@
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 9 November 2026
 
@@ -667,8 +599,6 @@
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 8 November 2026
 
@@ -684,8 +614,6 @@
 | Shipped | [The graph page](sdlc.md#GraphPage) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Shipped | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 4 November 2026
 
@@ -707,8 +635,6 @@
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 3 November 2026
 
@@ -760,10 +686,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 2 November 2026
 
@@ -777,7 +699,6 @@
 | Built | [The graph page](sdlc.md#GraphPage) | claude |
 | Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 1 November 2026
 
@@ -847,13 +768,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 31 October 2026
 
@@ -925,14 +839,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 30 October 2026
 
@@ -978,10 +884,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 29 October 2026
 
@@ -1060,8 +962,6 @@
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
 | Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
-| Built | [The page's program](sdlc.md#PageProgram) | claude |
 
 ## 28 October 2026
 

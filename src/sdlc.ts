@@ -249,13 +249,6 @@ export const SdlcInMemory = binding({
 })
 
 /**
- * The page's program
- * The component that shows the graph page, assembled for the browser where the engine finds it: built before the page,
- * so that the page shipped carries the program of the engine shipped, not the one the last advance assembled.
- */
-export const PageProgram = artifact({ owner: "trame", path: "out/browser/page-app.ts", producedBy: PageApp, environment: Browser })
-
-/**
  * The graph page
  * The page trame export writes of Trame's graph, which a browser opens as it is: it carries the program of the page,
  * assembled for the browser. A generation ships it with its engine.
@@ -393,7 +386,7 @@ export const OpeningTheGraphPage = scenario({
 export const NextGeneration = shipment({
   owner: "trame",
   target: "generation",
-  ships: [EngineCandidate, PageProgram, GraphPage],
+  ships: [EngineCandidate, GraphPage],
   policy: GenerationMode,
   deploys: [Advance],
   environment: Local,

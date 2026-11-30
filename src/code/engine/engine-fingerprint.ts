@@ -2,7 +2,6 @@
 // programs, its graph and its code), and what evidence names it by (its graph and its code, and its libraries'), which
 // the advance records beside a generation it freezes; the engine that runs knows its own from where its program is.
 
-import type { ReferenceSyntax } from "#std/engine"
 import type { ProvidedBy } from "../../../trame/kernel"
 import type { FileReading, Hashing, Layout, Paths } from "../../architecture"
 import type { NodeEncodings } from "#std/system"
@@ -13,7 +12,7 @@ import type { Api as ProjectApi } from "./project"
 export interface Deps {
   layout: Layout
   /** The components the engine is made of, and the environments they are assembled for. */
-  advancement: { component: string; environment: string; page: { component: string; environment: string } }
+  advancement: { component: string; environment: string }
   /** The language of the engine's programs: the extension of their files. */
   language: { extensions: readonly string[] }
   project: ProjectApi
@@ -28,8 +27,6 @@ export interface Deps {
   sequences: ProvidedBy<typeof Sequences>
   texts: ProvidedBy<typeof Texts>
   values: ProvidedBy<typeof ValueTypes>
-  /** How a library's component is named by its reference (the page's): the program is named by its name. */
-  references: ProvidedBy<typeof ReferenceSyntax>
 }
 
 const body = (deps: Deps) => {
@@ -39,11 +36,9 @@ const body = (deps: Deps) => {
   const { head, take } = deps.sequences
   const { lowerWords, optional } = deps.texts
 
-  /** A component's program under a directory, as the assembly names it. */
-  const programOf = (component: string, environment: string) => (base: string) =>
-    join(base, layout.output, lowerWords(environment, layout.wordJoint), lowerWords(optional(deps.sequences.last(component.split(deps.references.separator))), layout.wordJoint) + optional(head(deps.language.extensions)))
-  const programIn = programOf(advancement.component, advancement.environment)
-  const pageIn = programOf(advancement.page.component, advancement.page.environment)
+  /** The engine's program under a directory, as the assembly names it. */
+  const programIn = (base: string) =>
+    join(base, layout.output, lowerWords(advancement.environment, layout.wordJoint), lowerWords(advancement.component, layout.wordJoint) + optional(head(deps.language.extensions)))
   const hash = (data: string | Buffer) => hashing.createHash(sha256.algorithm).update(data).digest(encodings.hex)
   /** Every file under a directory, relative to it, in the order of their names. */
   const filesUnder = (dir: string): string[] => existsSync(dir)
@@ -58,11 +53,11 @@ const body = (deps: Deps) => {
     [layout.sources, layout.prelude, layout.kinds, ...libraries.map((l) => join(l, layout.sources))].flatMap((d) => filesUnder(join(base, d)).map((f) => join(d, f)))
 
   /**
-   * What a generation's origin says: its programs (the engine's and the page's, as assembled, on the day of their graph)
-   * and its graph and code; nothing without a program.
+   * What a generation's origin says: its program (the engine's, as assembled, on the day of its graph; the page's too
+   * before g142) and its graph and code; nothing without a program.
    */
   const of = (base: string, libraries: readonly string[]): string | undefined =>
-    existsSync(programIn(base)) ? together(base, [relative(base, programIn(base)), relative(base, pageIn(base)), ...codeFiles(base, libraries)]) : undefined
+    existsSync(programIn(base)) ? together(base, [relative(base, programIn(base)), ...codeFiles(base, libraries)]) : undefined
 
   /**
    * The engine itself, as evidence names it: its graph and its code, its prelude and its kinds, and its libraries'. Its
@@ -91,7 +86,6 @@ const body = (deps: Deps) => {
 
   return {
     programIn,
-    pageIn,
     of,
     codeOf,
     recorded,

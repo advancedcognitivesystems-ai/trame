@@ -140,13 +140,6 @@ Port · `Programs`
 - Owner: trame
 - Declared effects: process, execution, read
 
-### Page resources
-
-Port · `Resources`
-
-- Owner: trame
-- Declared effects: 
-
 ### Where runs are kept
 
 Port · `RunStore`
@@ -1343,7 +1336,7 @@ Function · `DateBundle` · **held**
 Function · `EngineFingerprint` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, references: std/engine.ReferenceSyntax }
+- Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
 - Serves: A specification that runs
 - Depends on: Project layout, What an advance assembles, Project, File reading, Paths, Hashing, Length of a fingerprint
 
@@ -1515,7 +1508,7 @@ Requirement · `AcceptCandidate` · **held**
 Decision · `Advancement`
 
 - Decided by: trame
-- Value: { component: TrameCli, environment: Local, page: { component: documents/browser.PageApp, environment: Browser }, terminal: terminal.txt, saves: { reference: reference, candidate: candidate, second: second }, shown: 12 }
+- Value: { component: TrameCli, environment: Local, terminal: terminal.txt, saves: { reference: reference, candidate: candidate, second: second }, shown: 12 }
 
 ### The engine a project runs
 
@@ -2102,7 +2095,7 @@ Architecture decision · `ThePageIsTheLibrarys` · **held**
 
 - Decided by: trame
 - Context: The page was Trame's: a project could not make its own, nor change its look but by amending Trame's graph. Its HTML, its CSS and its program read nothing of the engine's but the intermediate format and what the page decides.
-- Consequences: Page and the page's program are libs/documents'; the engine bundles the program it assembles for Browser and gives it to Page, with the program's name, the graph packed, its title. Each project will assemble the page with its own choices (trame init writes them, later); until then the engine's program serves every project.
+- Consequences: Page and the page's program are libs/documents'; the engine assembles the program from each project's graph for its environment of a browser, bundles it and gives it to Page, with the program's name, the graph packed, its title. A project chooses what the program runs on (trame init takes the library's composition); no generation freezes a page of its own.
 - Rejected: The page left in Trame, the commands that write it (export, dev) could not leave the engine; The engine writing the whole page through its API, the page's look would stay out of reach of the projects
 - Serves: A specification that runs
 - Applied by: How the engine makes a page
@@ -2211,14 +2204,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2226,7 +2219,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2298,7 +2291,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2307,7 +2300,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2316,7 +2309,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2334,7 +2327,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2342,7 +2335,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2355,15 +2348,6 @@ Implementation · `PackagesByOrigin` · **held**
 - Owner: trame
 - Parameters: { path: platform.LocalPaths, registry: platform.LocalRegistry }
 - Depends on: Packages by their local path, Packages from the local registry
-
-### Page resources
-
-Implementation · `PageResources` · **unknown**
-
-- Owner: trame
-- Parameters: { files: platform.EngineFiles, layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax, texts: std/algebra.Texts, sequences: std/algebra.Sequences }
-- Implements: Page resources
-- Depends on: Where the engine's own files are, Project layout, What an advance assembles
 
 ### TypeScript compiler
 
@@ -2389,7 +2373,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2398,7 +2382,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2459,12 +2443,12 @@ Technical choice · `CompilerReadsDeclarations` · **held**
 
 ### The engine's own files sit beside its code
 
-Technical choice · `EngineFilesBesideCode` · **unknown**
+Technical choice · `EngineFilesBesideCode` · **held**
 
 - Decided by: trame
 - Context: A frozen generation runs from its own directory, and reaches the shared language through links.
 - Rejected: A path set in a configuration, one more value to keep in step with where the generation is
-- Chooses: Trame's prelude, Page resources
+- Chooses: Trame's prelude
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -2505,7 +2489,7 @@ Technical choice · `InMemoryScenarios` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2565,7 +2549,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -2884,7 +2868,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -2906,7 +2890,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5585,7 +5569,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -5598,14 +5582,6 @@ Artefact · `GraphPage` · **held**
 - Owner: trame
 - Path: trame-page.html
 - Media type: text/html; charset=utf-8
-
-### The page's program
-
-Artefact · `PageProgram` · **held**
-
-- Owner: trame
-- Path: out/browser/page-app.ts
-- Assembled for: Browser
 
 ### The pull requests' workflow
 
@@ -5627,7 +5603,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -5636,7 +5612,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -5690,11 +5666,11 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
-- Ships: The candidate engine, The page's program, The graph page
+- Ships: The candidate engine, The graph page
 - Deployed by: Advance
 - Programs assembled for: Local
 - Follows the policy: How a generation is made

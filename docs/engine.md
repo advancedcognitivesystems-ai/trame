@@ -10,7 +10,7 @@
 
 ### Files an editor leaves
 
-`EditorLeftovers` · `src/engine.ts:481`
+`EditorLeftovers` · `src/engine.ts:480`
 
 The endings of the files an editor leaves while it saves (a backup, a swap file, a temporary file): they change nothing a build reads, and nobody follows them.
 
@@ -38,7 +38,7 @@ How many hexadecimal characters of the SHA-256 digest a lock keeps to fingerprin
 
 ### What tells a project's runs apart
 
-`KeptRunsScope` · `src/engine.ts:291`
+`KeptRunsScope` · `src/engine.ts:290`
 
 A run kept (a scenario played) is given back while what it ran and the files the project reads are as they were: every file under its root, its libraries, its kinds and its views, but those of the directories named here. The packages installed are told by the lockfile, which is read; the repository's history is not the project; Trame's own links and runs are what it writes itself; a frozen generation is written once, with the pin that names it. On disk, the newest runs are kept, so many and no more.
 
@@ -55,7 +55,7 @@ A run kept (a scenario played) is given back while what it ran and the files the
 
 ### The days of history a page offers
 
-`PageHistory` · `src/engine.ts:441`
+`PageHistory` · `src/engine.ts:440`
 
 Besides the dates where the graph changes, an export offers the last days something was given (a version released, evidence recorded), each with what was proven by then, judged as it was given: the most recent, so many. Each date is a compilation; its documents and figures that differ from today's but for the date are carried once more, without the views of each node, the snapshot and the outputs for tools.
 
@@ -88,7 +88,7 @@ The ambient types the TypeScript compiler loads to read the project: Node's (the
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:369` · status: **held**
+`LawsAreRequirements` · `src/engine.ts:368` · status: **held**
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -109,7 +109,7 @@ Consequences: A law reads in the graph as a requirement, refines the goal it ser
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:351` · status: **held**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:350` · status: **held**
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -132,7 +132,7 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### Assembly
 
-`Assembly` · `src/engine.ts:502` · status: **held**
+`Assembly` · `src/engine.ts:501` · status: **held**
 
 The plan of a component for an environment, written as a program by the driver of its language.
 
@@ -149,7 +149,7 @@ The plan of a component for an environment, written as a program by the driver o
 
 ### Compilation API
 
-`CompilationApi` · `src/engine.ts:399` · status: **held**
+`CompilationApi` · `src/engine.ts:398` · status: **held**
 
 What a view receives: the graph, plus the holes, the claims, the overlaps, the card of a node.
 
@@ -166,7 +166,7 @@ What a view receives: the graph, plus the holes, the claims, the overlaps, the c
 
 ### Compiler
 
-`Compiler` · `src/engine.ts:271` · status: **held**
+`Compiler` · `src/engine.ts:270` · status: **held**
 
 Loads the project once (the code of each node fingerprinted), then compiles it at a date: frozen graph, claims, resolution, consolidated graph, evaluation, statuses, holes.
 
@@ -198,7 +198,7 @@ Finds the cycles of a relation with a depth-first search: the vertices from whic
 
 ### Date bundle
 
-`DateBundle` · `src/engine.ts:469` · status: **held**
+`DateBundle` · `src/engine.ts:468` · status: **held**
 
 Compiles the graph at each date where it can change, in a fresh process: the engine relaunches itself.
 
@@ -219,7 +219,7 @@ Compiles the graph at each date where it can change, in a fresh process: the eng
 Each file with its SHA-256, as a generation keeps them: what its origin says (its programs, its graph and its code), and the engine itself, as evidence names it (its graph and its code, and its libraries': its programs say the day of their graph). The advance records the second beside a generation it freezes (engine.json); the engine that runs knows its own from where its program is (its generation's record, or its repository's files for a candidate). Evidence a program of the engine records carries it: it holds while the project pins that engine.
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `language` ← [TypeScript](../std/releases/0.34.0/docs/languages.md#TypeScript) · `project` ← [Project](#Project) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.34.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.34.0/docs/system.md#NodeEncodings) · `fingerprint` ← [Length of a fingerprint](#Fingerprint) · `json` ← [JSON formatting](../std/releases/0.34.0/docs/text.md#JsonFormatting) · `sequences` ← [Sequences](../std/releases/0.34.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.34.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.34.0/docs/algebra.md#ValueTypes) · `references` ← [Trame references](../std/releases/0.34.0/docs/engine.md#ReferenceSyntax)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `language` ← [TypeScript](../std/releases/0.34.0/docs/languages.md#TypeScript) · `project` ← [Project](#Project) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.34.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.34.0/docs/system.md#NodeEncodings) · `fingerprint` ← [Length of a fingerprint](#Fingerprint) · `json` ← [JSON formatting](../std/releases/0.34.0/docs/text.md#JsonFormatting) · `sequences` ← [Sequences](../std/releases/0.34.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.34.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.34.0/docs/algebra.md#ValueTypes)
 - Body: `./code/engine/engine-fingerprint.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -284,7 +284,7 @@ The traversal API: read-only views on the nodes, queries, the edges, recorded re
 
 ### Judged harder
 
-`JudgedHarder` · `src/engine.ts:259` · status: **held**
+`JudgedHarder` · `src/engine.ts:258` · status: **held**
 
 A project judges harder than the language, never softer (C4, since g112): for each of the project's problems, the severity its way of judging answers (the realization of std's Hardening a binding chooses where its build evaluates) is kept when it is harder, with the one the language gave. A way that would lower a problem, answers what is no severity, or fails, is a problem of the project's judgment, and the language's severity stays.
 
@@ -299,7 +299,7 @@ A project judges harder than the language, never softer (C4, since g112): for ea
 
 ### Laws
 
-`Laws` · `src/engine.ts:319` · status: **held**
+`Laws` · `src/engine.ts:318` · status: **held**
 
 Tests each kind on nodes drawn at random, and its resolution on sets of claims; checks the imports.
 
@@ -316,7 +316,7 @@ Tests each kind on nodes drawn at random, and its resolution on sets of claims; 
 
 ### Lock
 
-`Lock` · `src/engine.ts:427` · status: **held**
+`Lock` · `src/engine.ts:426` · status: **held**
 
 trame.lock: the fingerprint of each part of a declaration a publication freezes (what its kind says people decide: chosen, cited, stated), and what the code has done to them since.
 
@@ -333,7 +333,7 @@ trame.lock: the fingerprint of each part of a declaration a publication freezes 
 
 ### Machine outputs
 
-`MachineOutputs` · `src/engine.ts:414` · status: **held**
+`MachineOutputs` · `src/engine.ts:413` · status: **held**
 
 graph.json and snapshot.json.
 
@@ -350,7 +350,7 @@ graph.json and snapshot.json.
 
 ### Payload
 
-`PayloadBuilder` · `src/engine.ts:455` · status: **held**
+`PayloadBuilder` · `src/engine.ts:454` · status: **held**
 
 The compiled graph in the intermediate format, for the page. It carries the language, so that the page writes dates as the documents do.
 
@@ -399,7 +399,7 @@ Where the kinds and the views of a project are, and the libraries it imports (tr
 
 ### The runs of a project
 
-`ProjectRuns` · `src/engine.ts:306` · status: **held**
+`ProjectRuns` · `src/engine.ts:305` · status: **held**
 
 A run kept under the fingerprint of what it ran and of the files the project reads as they are, except those the code of its nodes covers (the fingerprint of what each run wires tells them apart): changing a body plays again only the runs that wire it. Where the runs are kept is a port of its own: in the process, or on disk beyond it.
 
@@ -432,7 +432,7 @@ Reads a reference ("module.Identifier") and a path in a field ("value.case"), fo
 
 ### A shipment's pipeline
 
-`ShipmentPipeline` · `src/engine.ts:388` · status: **held**
+`ShipmentPipeline` · `src/engine.ts:387` · status: **held**
 
 The steps trame ship runs for a shipment, computed once, which the views show: each artefact produced (by what, where it lives, as the artefact's kind says), each check a program makes and the artefacts it reads, each obligation to prove, each entry point that deploys, in order, then the dossier; and what keeps it from running (an artefact that says nowhere where it lives, programs to run with no environment to assemble them for).
 
@@ -468,7 +468,7 @@ The TypeScript compiler reads the sources without running them: titles, lines, p
 
 ### Views
 
-`Views` · `src/engine.ts:336` · status: **held**
+`Views` · `src/engine.ts:335` · status: **held**
 
 Loads them, lists their instances, runs them under their laws.
 
@@ -485,7 +485,7 @@ Loads them, lists their instances, runs them under their laws.
 
 ### Watching a project
 
-`Watching` · `src/engine.ts:491` · status: **held**
+`Watching` · `src/engine.ts:490` · status: **held**
 
 Each file a build reads that changes, from the project's root: its sources, its kinds and views, its evidence, its lock; what an editor leaves aside. What trame dev follows, and what the engine's API gives (since g136).
 
