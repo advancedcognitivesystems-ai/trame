@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-10-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -543,7 +543,7 @@
       "kind": "adr",
       "title": "Trame's page, assembled",
       "source": "src/browser.ts:30",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -564,7 +564,7 @@
       "kind": "binding",
       "title": "The browser runs the page",
       "source": "src/browser.ts:18",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -2501,7 +2501,7 @@
       "kind": "function",
       "title": "Preparation",
       "source": "src/commands.ts:75",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4097,7 +4097,7 @@
       "kind": "function",
       "title": "Compilation API",
       "source": "src/engine.ts:399",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4463,7 +4463,7 @@
       "kind": "adr",
       "title": "The laws are requirements",
       "source": "src/engine.ts:369",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The laws were written in the engine's code only: the graph named them in a catalog of messages, without saying what each one demands, and nothing checked the checks.",
@@ -4480,7 +4480,7 @@
       "kind": "function",
       "title": "Lock",
       "source": "src/engine.ts:427",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4507,7 +4507,7 @@
       "kind": "function",
       "title": "Machine outputs",
       "source": "src/engine.ts:414",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4726,7 +4726,7 @@
       "kind": "adr",
       "title": "The language receives the graph's values",
       "source": "src/engine.ts:351",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The kinds and the views are the vocabulary nodes are made of, not nodes: the values they wrote (the names of kinds and of fields, zero and the empty text, a comma, the pattern of a date, the file of the lock) belonged to no node, and repeated what the graph already declared.",
@@ -4758,7 +4758,7 @@
       "kind": "function",
       "title": "Views",
       "source": "src/engine.ts:336",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5067,7 +5067,7 @@
       "kind": "requirement",
       "title": "Answers without crashing",
       "source": "src/laws.ts:111",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -5230,7 +5230,7 @@
       "kind": "requirement",
       "title": "Complete declaration of a view",
       "source": "src/laws.ts:301",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -5310,7 +5310,7 @@
       "kind": "requirement",
       "title": "Produces only the intermediate format",
       "source": "src/laws.ts:346",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -5389,7 +5389,7 @@
       "kind": "requirement",
       "title": "Same input, same answer",
       "source": "src/laws.ts:212",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6320,7 +6320,7 @@
       "kind": "binding",
       "title": "Scenarios run in memory",
       "source": "src/platform.ts:423",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A scenario runs the described engine on the example and reads what it wrote and printed; it must give the same result every day and leave nothing behind.",
@@ -6903,7 +6903,7 @@
       "kind": "function",
       "title": "Stopped clock",
       "source": "src/platform.ts:326",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7241,7 +7241,7 @@
       "kind": "adr",
       "title": "Generations: frozen engines",
       "source": "src/principles.ts:323",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A described engine needs an engine to build it; the one that builds it must not change while it does.",
@@ -7271,7 +7271,7 @@
       "kind": "adr",
       "title": "The graph: the description of a product",
       "source": "src/principles.ts:297",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The description changes every day, live, while the people who decide talk with the LLM that writes it.",
@@ -7284,7 +7284,7 @@
       "kind": "adr",
       "title": "The source carries the history",
       "source": "src/principles.ts:102",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A decision is read by people who took it, people who apply it, and auditors who must know what was in force on a date.",
@@ -7300,7 +7300,7 @@
       "kind": "adr",
       "title": "A key is made of its parts",
       "source": "src/principles.ts:221",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Keys joined with a bar or a colon needed a separator nobody declared, which a part could contain, and which had to be split again.",
@@ -7316,7 +7316,7 @@
       "kind": "adr",
       "title": "A library is a Trame project, imported by path",
       "source": "src/principles.ts:336",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Trame's graph held generic nodes every product needs (the structures bodies share, published standards, design patterns); the example copied some of them, and the next product would have copied them again: copies drift, and their issues are counted twice.",
@@ -7421,7 +7421,7 @@
       "kind": "adr",
       "title": "One output for each reader",
       "source": "src/principles.ts:157",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "People read the history and the reasons; an agent that writes code needs the exact expected state; a machine needs a program.",
@@ -7434,7 +7434,7 @@
       "kind": "adr",
       "title": "The traversal API is the only way to read the graph",
       "source": "src/principles.ts:88",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Kinds and views are written by an LLM and reviewed by people: what they can read must be small, sorted, finite and read-only.",
@@ -7539,7 +7539,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:432",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7557,7 +7557,7 @@
       "kind": "adr",
       "title": "A technology is chosen in one node",
       "source": "src/principles.ts:250",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -7575,7 +7575,7 @@
       "kind": "adr",
       "title": "Trame builds Trame",
       "source": "src/principles.ts:235",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "An engine that describes products must show that its description is enough to build a product, starting with itself.",
@@ -7620,7 +7620,7 @@
       "kind": "adr",
       "title": "Kinds and views: the vocabulary, as reviewed files",
       "source": "src/principles.ts:284",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The vocabulary changes less often than a product, and a mistake in it misleads every product that uses it.",
@@ -7788,7 +7788,7 @@
       "kind": "requirement",
       "title": "Sort problems by severity",
       "source": "src/product.ts:39",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -10638,7 +10638,7 @@
       "kind": "scenario",
       "title": "The graph as before",
       "source": "src/scenarios.ts:145",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10657,12 +10657,10 @@
       "result": [
         {
           "name": "graph.json and snapshot.json are written as the engine in place wrote them",
-          "status": "failed"
+          "status": "passed"
         }
       ],
-      "diagnostics": [
-        "error: Check not met: \"graph.json and snapshot.json are written as the engine in place wrote them\""
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.JudgingData",
@@ -11189,7 +11187,7 @@
       "kind": "artifact",
       "title": "The graph page",
       "source": "src/sdlc.ts:263",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -11199,7 +11197,9 @@
         "path": "trame-page.html",
         "code": "66200751"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.GraphPageOpening",
@@ -11219,14 +11219,16 @@
       "kind": "check",
       "title": "The graph page opens",
       "source": "src/sdlc.ts:347",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "55a7dee9"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.GraphPageScenarioData",
@@ -11288,7 +11290,7 @@
       "kind": "shipment",
       "title": "Into the main branch",
       "source": "src/sdlc.ts:420",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -11991,7 +11993,6 @@
         "warning: To ship: The engine is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
         "warning: To ship: trame plan runs in the engine is unknown",
-        "warning: To ship: The graph as before is violated",
         "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
@@ -12019,7 +12020,7 @@
         "code": "1b5a8d9f"
       },
       "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+        "warning: To run: trame ship runs it on the artefacts it checks"
       ]
     },
     {
@@ -12089,7 +12090,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:393",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -12806,25 +12807,11 @@
       },
       "diagnostics": [
         "warning: To ship: The candidate engine is unknown",
-        "warning: To ship: A library is a Trame project, imported by path is violated",
-        "warning: To ship: Kinds and views: the vocabulary, as reviewed files is violated",
-        "warning: To ship: A key is made of its parts is violated",
-        "warning: To ship: The language receives the graph's values is violated",
-        "warning: To ship: The traversal API is the only way to read the graph is violated",
-        "warning: To ship: The graph: the description of a product is violated",
-        "warning: To ship: The laws are requirements is violated",
-        "warning: To ship: The source carries the history is violated",
-        "warning: To ship: One output for each reader is violated",
-        "warning: To ship: Generations: frozen engines is violated",
-        "warning: To ship: Trame builds Trame is violated",
+        "warning: To ship: The graph page is unknown",
+        "warning: To ship: The page's program is unknown",
         "warning: To ship: The candidate plays the laws is unknown",
         "warning: To ship: The candidate runs on the machine is unknown",
-        "warning: To ship: The graph as before is violated",
-        "warning: To ship: Sort problems by severity is violated",
-        "warning: To ship: Answers without crashing is violated",
-        "warning: To ship: Complete declaration of a view is violated",
-        "warning: To ship: Produces only the intermediate format is violated",
-        "warning: To ship: Same input, same answer is violated"
+        "warning: To ship: The graph page opens is unknown"
       ]
     },
     {
@@ -13019,7 +13006,7 @@
       "kind": "artifact",
       "title": "The page's program",
       "source": "src/sdlc.ts:256",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/browser/page-app.ts"
@@ -13028,7 +13015,9 @@
         "path": "out/browser/page-app.ts",
         "code": "11e0808a"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.PlanRunsInTheEngine",
@@ -13043,7 +13032,7 @@
         "code": "75e9a057"
       },
       "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+        "warning: To run: trame ship runs it on the artefacts it checks"
       ]
     },
     {
@@ -13097,7 +13086,7 @@
         "code": "b395be3d"
       },
       "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+        "warning: Not built yet: trame ship builds it"
       ]
     },
     {
@@ -13215,7 +13204,7 @@
         "code": "b6d69b86"
       },
       "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+        "warning: To run: trame ship runs it on the artefacts it checks"
       ]
     },
     {
@@ -13455,7 +13444,7 @@
         "code": "c85bd20a"
       },
       "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+        "warning: Not built yet: trame ship builds it"
       ]
     },
     {

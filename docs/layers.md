@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 30 November 2026, ordered by distance to the goals.*
+*The graph in force on 30 October 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -41,8 +41,8 @@ flowchart TB
     n33["Write log<br/><small>Port</small>"]:::neutral
   end
   subgraph browser["Trame · The page in a browser"]
-    n34["Trame's page, assembled<br/><small>Architecture decision</small>"]:::held
-    n35["The browser runs the page<br/><small>Technical choice</small>"]:::held
+    n34["Trame's page, assembled<br/><small>Architecture decision</small>"]:::unknown
+    n35["The browser runs the page<br/><small>Technical choice</small>"]:::unknown
   end
   subgraph command-scenarios["Trame · Scenarios of the commands"]
     n36["An adoption recorded<br/><small>Scenario</small>"]:::held
@@ -100,7 +100,7 @@ flowchart TB
     n86["Examples<br/><small>Entry point</small>"]:::held
     n87["Help<br/><small>Entry point</small>"]:::held
     n88["Start a project<br/><small>Entry point</small>"]:::held
-    n89["Preparation<br/><small>Function</small>"]:::violated
+    n89["Preparation<br/><small>Function</small>"]:::held
     n90["The project's commands<br/><small>Function</small>"]:::held
     n91["The project's page<br/><small>Function</small>"]:::held
     n92["Publish<br/><small>Entry point</small>"]:::held
@@ -160,7 +160,7 @@ flowchart TB
   end
   subgraph engine["Trame · Engine"]
     n138["Assembly<br/><small>Function</small>"]:::held
-    n139["Compilation API<br/><small>Function</small>"]:::violated
+    n139["Compilation API<br/><small>Function</small>"]:::held
     n140["Compiler<br/><small>Function</small>"]:::held
     n141["Cycles<br/><small>Function</small>"]:::held
     n142["Date bundle<br/><small>Function</small>"]:::held
@@ -173,9 +173,9 @@ flowchart TB
     n149["Judged harder<br/><small>Function</small>"]:::held
     n150["What tells a project's runs apart<br/><small>Decision</small>"]:::neutral
     n151["Laws<br/><small>Function</small>"]:::held
-    n152["The laws are requirements<br/><small>Architecture decision</small>"]:::violated
-    n153["Lock<br/><small>Function</small>"]:::violated
-    n154["Machine outputs<br/><small>Function</small>"]:::violated
+    n152["The laws are requirements<br/><small>Architecture decision</small>"]:::held
+    n153["Lock<br/><small>Function</small>"]:::held
+    n154["Machine outputs<br/><small>Function</small>"]:::held
     n155["The days of history a page offers<br/><small>Decision</small>"]:::neutral
     n156["Payload<br/><small>Function</small>"]:::held
     n157["Positions<br/><small>Function</small>"]:::held
@@ -184,9 +184,9 @@ flowchart TB
     n160["References<br/><small>Function</small>"]:::held
     n161["A shipment's pipeline<br/><small>Function</small>"]:::held
     n162["Static reading<br/><small>Function</small>"]:::held
-    n163["The language receives the graph's values<br/><small>Architecture decision</small>"]:::violated
+    n163["The language receives the graph's values<br/><small>Architecture decision</small>"]:::held
     n164["Options of the static reading<br/><small>Decision</small>"]:::neutral
-    n165["Views<br/><small>Function</small>"]:::violated
+    n165["Views<br/><small>Function</small>"]:::held
     n166["Watching a project<br/><small>Function</small>"]:::held
     n167["Wiring<br/><small>Function</small>"]:::held
   end
@@ -204,7 +204,7 @@ flowchart TB
     n176["What a writer writes is read back before it is written<br/><small>Architecture decision</small>"]:::held
   end
   subgraph laws["Trame · Laws"]
-    n177["Answers without crashing<br/><small>Requirement</small>"]:::violated
+    n177["Answers without crashing<br/><small>Requirement</small>"]:::held
     n178["Criteria of the answers without crashing<br/><small>Acceptance criteria</small>"]:::held
     n179["A blocking hole has an owner<br/><small>Requirement</small>"]:::held
     n180["Criteria of the owner of a blocking hole<br/><small>Acceptance criteria</small>"]:::held
@@ -212,15 +212,15 @@ flowchart TB
     n182["Criteria of the closed resolution<br/><small>Acceptance criteria</small>"]:::held
     n183["Complete declaration<br/><small>Requirement</small>"]:::held
     n184["Criteria of the complete declaration<br/><small>Acceptance criteria</small>"]:::held
-    n185["Complete declaration of a view<br/><small>Requirement</small>"]:::violated
+    n185["Complete declaration of a view<br/><small>Requirement</small>"]:::held
     n186["Criteria of the declaration of a view<br/><small>Acceptance criteria</small>"]:::held
     n187["A hole says what is wrong by its code<br/><small>Requirement</small>"]:::held
     n188["Criteria of the code of a hole<br/><small>Acceptance criteria</small>"]:::held
-    n189["Produces only the intermediate format<br/><small>Requirement</small>"]:::violated
+    n189["Produces only the intermediate format<br/><small>Requirement</small>"]:::held
     n190["Criteria of the intermediate format<br/><small>Acceptance criteria</small>"]:::held
     n191["The resolution does not depend on the order<br/><small>Requirement</small>"]:::held
     n192["Criteria of the resolution in any order<br/><small>Acceptance criteria</small>"]:::held
-    n193["Same input, same answer<br/><small>Requirement</small>"]:::violated
+    n193["Same input, same answer<br/><small>Requirement</small>"]:::held
     n194["Criteria of the same answer<br/><small>Acceptance criteria</small>"]:::held
     n195["Kinds and views that can be trusted<br/><small>Goal</small>"]:::neutral
     n196["Without evidence, the status is unknown<br/><small>Requirement</small>"]:::held
@@ -288,7 +288,7 @@ flowchart TB
     n248["Example process<br/><small>Function</small>"]:::held
     n249["Example project<br/><small>Decision</small>"]:::neutral
     n250["Scenarios write in memory, over the disk<br/><small>Technical choice</small>"]:::held
-    n251["Scenarios run in memory<br/><small>Technical choice</small>"]:::violated
+    n251["Scenarios run in memory<br/><small>Technical choice</small>"]:::held
     n252["Amendments in place<br/><small>Implementation</small>"]:::held
     n253["Lines shown on an exit in test<br/><small>Decision</small>"]:::neutral
     n254["Packages by their local path<br/><small>Implementation</small>"]:::neutral
@@ -319,7 +319,7 @@ flowchart TB
     n279["In the scenarios, runs are kept in the process<br/><small>Technical choice</small>"]:::held
     n280["On a machine, runs are kept on disk<br/><small>Technical choice</small>"]:::unknown
     n281["Runs kept on disk<br/><small>Implementation</small>"]:::unknown
-    n282["Stopped clock<br/><small>Function</small>"]:::violated
+    n282["Stopped clock<br/><small>Function</small>"]:::held
     n283["System clock<br/><small>Implementation</small>"]:::unknown
     n284["Day of the scenarios<br/><small>Decision</small>"]:::neutral
     n285["Time of the scenarios<br/><small>Decision</small>"]:::neutral
@@ -341,30 +341,30 @@ flowchart TB
     n299["The engine is a provider, for Trame too<br/><small>Architecture decision</small>"]:::unknown
     n300["A literal in a body is an error<br/><small>Architecture decision</small>"]:::held
     n301["Evidence is sealed<br/><small>Architecture decision</small>"]:::held
-    n302["Generations: frozen engines<br/><small>Architecture decision</small>"]:::violated
+    n302["Generations: frozen engines<br/><small>Architecture decision</small>"]:::held
     n303["The graph is written in TypeScript<br/><small>Architecture decision</small>"]:::held
-    n304["The graph: the description of a product<br/><small>Architecture decision</small>"]:::violated
-    n305["The source carries the history<br/><small>Architecture decision</small>"]:::violated
-    n306["A key is made of its parts<br/><small>Architecture decision</small>"]:::violated
-    n307["A library is a Trame project, imported by path<br/><small>Architecture decision</small>"]:::violated
+    n304["The graph: the description of a product<br/><small>Architecture decision</small>"]:::held
+    n305["The source carries the history<br/><small>Architecture decision</small>"]:::held
+    n306["A key is made of its parts<br/><small>Architecture decision</small>"]:::held
+    n307["A library is a Trame project, imported by path<br/><small>Architecture decision</small>"]:::held
     n308["A library is imported by its name<br/><small>Architecture decision</small>"]:::held
     n309["Every question of the machine is an add-on<br/><small>Architecture decision</small>"]:::unknown
     n310["Code holds no hidden decision<br/><small>Architecture decision</small>"]:::held
     n311["The prelude and the compiler know no kind of node<br/><small>Architecture decision</small>"]:::held
     n312["A literal in a kind or a view is an error<br/><small>Architecture decision</small>"]:::held
-    n313["One output for each reader<br/><small>Architecture decision</small>"]:::violated
-    n314["The traversal API is the only way to read the graph<br/><small>Architecture decision</small>"]:::violated
+    n313["One output for each reader<br/><small>Architecture decision</small>"]:::held
+    n314["The traversal API is the only way to read the graph<br/><small>Architecture decision</small>"]:::held
     n315["A package is used by its name<br/><small>Architecture decision</small>"]:::held
     n316["What a command does is played in memory first<br/><small>Architecture decision</small>"]:::held
     n317["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
     n318["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::unknown
     n319["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n320["A version ships through the graph<br/><small>Architecture decision</small>"]:::violated
-    n321["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::violated
-    n322["Trame builds Trame<br/><small>Architecture decision</small>"]:::violated
+    n320["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
+    n321["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
+    n322["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
     n323["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
     n324["Without evidence, a status is unknown<br/><small>Architecture decision</small>"]:::held
-    n325["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::violated
+    n325["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::held
     n326["The words are in catalogs<br/><small>Architecture decision</small>"]:::held
   end
   subgraph product["Trame · Product"]
@@ -375,7 +375,7 @@ flowchart TB
     n331["Nodes drawn per kind<br/><small>Decision</small>"]:::neutral
     n332["Owners drawn at random<br/><small>Decision</small>"]:::neutral
     n333["Values drawn by the laws<br/><small>Decision</small>"]:::neutral
-    n334["Sort problems by severity<br/><small>Requirement</small>"]:::violated
+    n334["Sort problems by severity<br/><small>Requirement</small>"]:::held
     n335["Criteria of the sort by severity<br/><small>Acceptance criteria</small>"]:::held
     n336["A single source of truth<br/><small>Goal</small>"]:::neutral
     n337["Values drawn by the laws of a structure<br/><small>Decision</small>"]:::neutral
@@ -546,7 +546,7 @@ flowchart TB
     n496["Expected differences on the example<br/><small>Decision</small>"]:::neutral
     n497["The names the sample add-ons give, and the order a choice gives them in: the second first.<br/><small>Decision</small>"]:::neutral
     n498["The first sample add-on<br/><small>Function</small>"]:::held
-    n499["The graph as before<br/><small>Scenario</small>"]:::violated
+    n499["The graph as before<br/><small>Scenario</small>"]:::held
     n500["What the scenario of the judgment answers<br/><small>Decision</small>"]:::neutral
     n501["A project judges harder, never softer<br/><small>Scenario</small>"]:::held
     n502["The laws of the kinds hold<br/><small>Scenario</small>"]:::held
@@ -574,19 +574,19 @@ flowchart TB
     n522["The packages are safe<br/><small>Obligation</small>"]:::neutral
     n523["The engine is verified<br/><small>Obligation</small>"]:::neutral
     n524["How a generation is made<br/><small>Policy</small>"]:::neutral
-    n525["The graph page<br/><small>Artefact</small>"]:::held
+    n525["The graph page<br/><small>Artefact</small>"]:::unknown
     n526["How the graph page is opened<br/><small>Decision</small>"]:::neutral
-    n527["The graph page opens<br/><small>Check</small>"]:::held
+    n527["The graph page opens<br/><small>Check</small>"]:::unknown
     n528["What the scenario of the graph page shows<br/><small>Decision</small>"]:::neutral
     n529["What the graph page is asked<br/><small>Function</small>"]:::held
     n530["How a generation advances<br/><small>Decision</small>"]:::neutral
-    n531["Into the main branch<br/><small>Shipment</small>"]:::violated
+    n531["Into the main branch<br/><small>Shipment</small>"]:::unknown
     n532["The language serves what it says<br/><small>Obligation</small>"]:::neutral
     n533["The machine has what Trame needs<br/><small>Check</small>"]:::unknown
     n534["How the repository merges into main<br/><small>Decision</small>"]:::neutral
     n535["Trame's maintainers<br/><small>Role</small>"]:::neutral
     n536["How a change merges<br/><small>Policy</small>"]:::neutral
-    n537["The next generation<br/><small>Shipment</small>"]:::violated
+    n537["The next generation<br/><small>Shipment</small>"]:::unknown
     n538["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
     n539["Open the graph page<br/><small>Entry point</small>"]:::held
     n540["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
@@ -595,7 +595,7 @@ flowchart TB
     n543["How a version is carried across Trame's repository<br/><small>Function</small>"]:::held
     n544["How Trame's pull requests are opened<br/><small>Function</small>"]:::held
     n545["Trame's settings in the scenarios<br/><small>Technical choice</small>"]:::held
-    n546["The page's program<br/><small>Artefact</small>"]:::held
+    n546["The page's program<br/><small>Artefact</small>"]:::unknown
     n547["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
     n548["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n549["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
