@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
-| karim | 1 | 0 | 17 | 123 |
+| karim | 1 | 0 | 21 | 123 |
 | lea | 0 | 0 | 1 | 13 |
 
 <a id="The operators"></a>
@@ -37,6 +37,9 @@
 | warning | `assumption-to-check` | Check the assumption before 1 December 2026 (in 32 days) | [Idempotent payment provider](cancellation.md#IdempotentProvider) | karim | no evidence yet |
 | warning | `slo-unmeasured` | No production measurement wired | [Immediate refund](cancellation.md#ImmediateRefund) | karim |  |
 | warning | `decision-cap-uncheckable` | Cap cannot be checked: "Legal cap on cancellation fees" is not decided | [Late cancellation fee](cancellation.md#LateFee) | karim |  |
+| warning | `adoption-awaited` | Adopts A project judges harder than the language, never softer: its owner has not adopted it yet (trame evidence principles.JudgedHarder adopted --by karim) | [The service judges itself harder than the language](principles.md#JudgedHarder) | karim |  |
+| warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptInSql adopted --by karim) | [What the service keeps is kept in SQL](principles.md#KeptInSql) | karim |  |
+| warning | `adoption-awaited` | Adopts A library offers commands, a project chooses them and The SDLC's tooling is realized once: its owner has not adopted it yet (trame evidence principles.SdlcWithStd adopted --by karim) | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | karim |  |
 | warning | `shipment-awaits` | To ship: The service is unknown | [Into the main branch](sdlc.md#IntoMain) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The program for a laptop](sdlc.md#LocalProgram) | karim |  |
 | warning | `shipment-awaits` | To ship: The program for a laptop is unknown | [On this machine](sdlc.md#OnThisMachine) | karim |  |
@@ -50,6 +53,7 @@
 | warning | `shipment-gap` | Drivers ships, and nothing proves it (Who calls, identified) | [Drivers](access.md#Drivers) | karim |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The service](sdlc.md#TheService) | karim |  |
+| warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by karim) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | karim |  |
 
 ### Owns
 
