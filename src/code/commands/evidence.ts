@@ -1,12 +1,15 @@
 // trame evidence <node> passed|failed --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]:
-// records what a person gives, attributed to them, on what is there now. On a check made by hand: its verdict, for the
+// records what a person gives, attributed to them, on what is there now. On an architecture decision that adopts a
+// library's, `adopted` (since g141): its owner adopts them as they say now, tied to their fingerprint; refused to someone
+// who is not its owner nor one of the team that owns it. On a check made by hand: its verdict, for the
 // artefacts as they were last built. On a review (or the dataset or node it reviews): an approval, or changes asked, of
 // each row in each language (or those named), or of the node's declaration as it is written. On an artefact: where it
 // was deployed. Someone who is not of the role that signs it, or who reviews their own work when the role forbids it,
 // is refused.
 
 import {
-  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, SignatureType, daysBetween, type Delegation, type ProvidedBy, type View, type Compilation,
+  KindName, CheckEdge, ReviewEdge, RoleField, EvidenceSource, SignatureType, AdrEdge, ActorField, ActorEdge, daysBetween, type Delegation, type ProvidedBy, type View,
+  type Compilation,
 } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
 import type { FileWriting, Paths, Terminal } from "../../architecture"
@@ -43,15 +46,15 @@ const body = (deps: Deps): Handler => async (req) => {
   const [name, verdict] = o.args
   const by = o.by
   if (by === undefined) return refuse(o, [messages.evidenceNeedsBy()])
-  if (verdict !== line.passed && verdict !== line.failed) return refuse(o, [messages.evidenceUsage(line.passed, line.failed)])
-  const { comp } = await prepare(o)
+  if (verdict !== line.passed && verdict !== line.failed && verdict !== line.adopted) return refuse(o, [messages.evidenceUsage(line.passed, line.failed, line.adopted)])
+  const { c, comp } = await prepare(o)
   const target = comp.all().nodes().find((v) => v.id === name || v.ref === name)
   if (!target) return refuse(o, [messages.noNodeNamed(name)])
   const out = (g: Compilation, v: View, edge: string) => g.from(v).out(edge).nodes()
   // For someone (--for, C4): the evidence is theirs, the agent who gives it named with it, under a delegation of the role.
   const principal = o.for ?? by
   const given = {
-    at: o.today, value: verdict === line.passed ? one : zero, by: principal, ...(o.for === undefined ? {} : { through: [by] }),
+    at: o.today, value: verdict === line.failed ? zero : one, by: principal, ...(o.for === undefined ? {} : { through: [by] }),
     signature: SignatureType.attribution,
     ...(o.note === undefined ? {} : { note: o.note }), ...(o.url === undefined ? {} : { url: o.url }),
   }
@@ -93,7 +96,22 @@ const body = (deps: Deps): Handler => async (req) => {
     return [{ node: subject.ref, source: EvidenceSource.review, fingerprint: sdlc.of(subject.decl?.sourceText), ...given }]
   }
 
+  /** Is this person the owner, or one of the team that owns it (since g141)? */
+  const owns = (v: View): boolean => {
+    if (principal === v.owner) return true
+    // The actors a library declares too (libs/team's, since g142): a compilation's own nodes leave them out.
+    const team = c.graph.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === v.owner)
+    return team !== undefined && c.graph.from(team).out(ActorEdge.members).nodes().some((m) => m.field(ActorField.handle) === principal)
+  }
+
   const entries: Entry[] = (() => {
+    // An adoption (since g141): the owner takes a library's decisions as they say now.
+    if (verdict === line.adopted) {
+      if (target.kind !== KindName.adr || !out(comp, target, AdrEdge.adopts).length) return refuse(o, [messages.adoptsNothing(target.title)])
+      if (o.for !== undefined || !owns(target)) return refuse(o, [messages.notTheOwner(principal, target.title, target.owner)])
+      const fingerprint = target.result<{ adopted?: string }>()?.adopted
+      return [{ node: target.ref, source: EvidenceSource.adopted, fingerprint, ...given }]
+    }
     if (target.kind === KindName.check) {
       signs(head(out(comp, target, CheckEdge.by)))
       const fingerprint = sdlc.checked(out(comp, target, CheckEdge.on).map(lastBuilt))

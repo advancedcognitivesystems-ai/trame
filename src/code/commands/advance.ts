@@ -99,15 +99,10 @@ const body = (deps: Deps): Handler => async (req) => {
 
   // The program of the engine under a directory: the component assembled for its environment, as the assembly names it.
   const kebab = (name: string) => lowerWords(name, layout.wordJoint)
-  /** A component by its name, or by its reference (a library's: documents/browser.PageApp): the program is named by its name. */
-  const named = (component: string) => deps.sequences.last(component.split(deps.references.separator))
-  const programOf = (component: string, environment: string) => (base: string) =>
-    join(base, layout.output, kebab(environment), kebab(optional(named(component))) + optional(head(deps.language.extensions)))
-  const programIn = programOf(advancement.component, advancement.environment)
-  // The page the engine writes: its own program, assembled for the browser, frozen with the engine.
-  const pageIn = programOf(advancement.page.component, advancement.page.environment)
-  /** Both programs of an assembly, as written: the engine's and the page's. */
-  const bothPrograms = (base: string) => [programIn(base), pageIn(base)].map((p) => (existsSync(p) ? readFileSync(p, deps.encodings.utf8) : empty)).join(endOfLine)
+  const programIn = (base: string) =>
+    join(base, layout.output, kebab(advancement.environment), kebab(advancement.component) + optional(head(deps.language.extensions)))
+  /** The engine's program, as an assembly writes it (the page's is each project's since g142, assembled when its page is asked). */
+  const programOf = (base: string) => (existsSync(programIn(base)) ? readFileSync(programIn(base), deps.encodings.utf8) : empty)
 
   // The generation in place: the one Trame's configuration pins, or else the last one; the next one follows the last.
   const configuration = (project: string): Record<string, unknown> => {
@@ -152,10 +147,7 @@ const body = (deps: Deps): Handler => async (req) => {
   }
   const build = (program: string, cwd: string) => run(program, [line.build], cwd, messages.buildFailed)
   const assemble = async (program: string) => {
-    const engine = await run(program, [line.assemble, advancement.component, line.env, advancement.environment], root, messages.assemblyFailed)
-    if (engine === undefined) return undefined
-    const shown = await run(program, [line.assemble, advancement.page.component, line.env, advancement.page.environment], root, messages.assemblyFailed)
-    return shown === undefined ? undefined : engine + shown
+    return run(program, [line.assemble, advancement.component, line.env, advancement.environment], root, messages.assemblyFailed)
   }
 
   /** What a build wrote and printed, kept under the name of whose build it is. */
@@ -216,7 +208,7 @@ const body = (deps: Deps): Handler => async (req) => {
   const assembled = await assemble(reference)
   if (assembled === undefined) return stop()
   write(assembled.trimEnd())
-  const first = bothPrograms(root)
+  const first = programOf(root)
 
   let librariesAsBefore = true
   for (const lib of live) {
@@ -243,7 +235,7 @@ const body = (deps: Deps): Handler => async (req) => {
   const reassembled = await assemble(candidate)
   if (reassembled === undefined) return stop()
   write(reassembled.trimEnd())
-  const second = bothPrograms(root)
+  const second = programOf(root)
   write(second === first ? messages.done(messages.identicalToCandidate()) : messages.noted(messages.differsFromCandidate()))
 
   write(messages.secondSelf())
@@ -259,7 +251,7 @@ const body = (deps: Deps): Handler => async (req) => {
   write(messages.secondReassembles())
   const again = await assemble(candidate)
   if (again === undefined) return stop()
-  const fixedPoint = bothPrograms(root) === second
+  const fixedPoint = programOf(root) === second
   write(fixedPoint ? messages.done(messages.fixedPoint()) : messages.failed(messages.noFixedPoint()))
 
   write(messages.laws())
@@ -316,8 +308,6 @@ const body = (deps: Deps): Handler => async (req) => {
     const program = programIn(dest)
     mkdirSync(dirname(program), { recursive: true })
     trees.copy(candidate, program)
-    mkdirSync(dirname(pageIn(dest)), { recursive: true })
-    trees.copy(pageIn(root), pageIn(dest))
     trees.copy(join(root, layout.sources), join(dest, layout.sources))
     // The libraries' graph and code, at the same place from the generation: its program imports their bodies there.
     const librarySources = libraries.map((lib) => join(lib.path, layout.sources))
@@ -327,7 +317,9 @@ const body = (deps: Deps): Handler => async (req) => {
     // bodies. The generation records it for the machines: evidence its engine records carries it.
     const hash = (text: string | Buffer) => deps.hashing.createHash(deps.sha256.algorithm).update(text).digest(deps.encodings.hex)
     const fingerprint = deps.engines.of(dest, libraries.map((lib) => lib.path)) ?? empty
-    writeFileSync(join(dest, layout.engine), deps.engines.record(deps.engines.codeOf(dest, libraries.map((lib) => lib.path))))
+    // With the libraries it was made with, at their versions: what init references where it runs from the registry.
+    const made = Object.fromEntries(libraries.flatMap((lib) => (lib.version === undefined ? [] : [[lib.name, lib.version]])))
+    writeFileSync(join(dest, layout.engine), deps.engines.record(deps.engines.codeOf(dest, libraries.map((lib) => lib.path)), made))
     // Its packages, as installed: the generation can be run again on them.
     for (const file of [layout.manifest, layout.lockfile]) if (existsSync(join(root, file))) trees.copy(join(root, file), join(dest, file))
     // The language it was released with, archived once per fingerprint, with the example written in it.

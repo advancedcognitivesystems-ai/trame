@@ -27,6 +27,8 @@ import type { Api as ProjectApi } from "../engine/project"
 import type { Api as AddOnsApi } from "./add-ons"
 import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as TakingApi } from "./taking"
+import type { Api as EnginesApi } from "../engine/engine-fingerprint"
+import type { Library } from "../engine/project"
 import type { Counts, ValueTypes } from "#std/algebra"
 
 export interface Deps {
@@ -77,6 +79,8 @@ export interface Deps {
   counts: ProvidedBy<typeof Counts>
   /** What a project takes from the libraries, written when it does not take it yet (since g139). */
   taking: TakingApi
+  /** The libraries the generation that runs was made with, which it records (since g141). */
+  engines: Pick<EnginesApi, "libraries">
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -103,18 +107,24 @@ const body = (deps: Deps): Handler => async (req) => {
   }
   // The project as it is, when its graph can be read: what it already says.
   const ctx = configured ? await deps.preparation.attempt(o) : undefined
-  // The configuration: the generation that runs, the libraries the language's home uses, as it uses them.
+  // The configuration: the generation that runs, the libraries the language's home uses, as it uses them; where the
+  // home says none (a generation run from the registry), those the generation was made with, beside it (since g141).
   const home = deps.prelude.root
+  const listed = deps.project.projectDirs(home).libraries
+  const libraries: readonly Library[] = deps.counts.any(listed) ? listed : Object.entries(deps.engines.libraries(deps.prelude.engine)).map(([name, version]) => {
+    const root = join(dirname(dirname(deps.prelude.engine)), name, version)
+    return { name, version, root, home: root }
+  })
   const [extension] = deps.language.extensions
   const sources = join(o.root, layout.sources)
   const generation = basename(deps.prelude.engine)
   if (configured) found.push(layout.configuration)
   else {
-    const libraries = Object.fromEntries(deps.project.projectDirs(home).libraries.map((lib) => {
+    const configured = Object.fromEntries(libraries.map((lib) => {
       const path = relative(o.root, lib.home)
-      return [lib.name, lib.version === undefined ? path : { path, version: lib.version }]
+      return [lib.name, lib.version === undefined || lib.home === lib.root ? { at: relative(o.root, lib.root), ...(lib.version === undefined ? {} : { version: lib.version }) } : { path, version: lib.version }]
     }))
-    const written = { title, libraries, [deps.pin.key]: relative(o.root, deps.prelude.engine) }
+    const written = { title, libraries: configured, [deps.pin.key]: relative(o.root, deps.prelude.engine) }
     write(layout.configuration, JSON.stringify(written, undefined, deps.json.indentation) + deps.file.endOfLine)
     // The references, in the graph: the language at the generation that runs, each library as the home uses it. The
     // configuration written above is what the manifest derives from them, so that the engine starts.
@@ -126,7 +136,7 @@ const body = (deps: Deps): Handler => async (req) => {
         version: generation.startsWith(layout.generation) ? generation.slice(layout.generation.length) : generation,
         joins: PackageJoins.language, at: relative(o.root, deps.prelude.engine),
       },
-      ...deps.project.projectDirs(home).libraries.map((lib) => ({
+      ...libraries.map((lib) => ({
         node: lib.name + start.library, doc: [messages.initLibrary(lib.name), messages.initLibraryDoc()], owner, name: lib.name,
         version: lib.version ?? texts.empty, joins: PackageJoins.library, at: relative(o.root, lib.root),
       })),
@@ -167,7 +177,7 @@ const body = (deps: Deps): Handler => async (req) => {
   if (existsSync(join(o.root, start.pointer))) found.push(start.pointer)
   else write(start.pointer, start.pointerText + deps.file.endOfLine)
   // What it takes from the libraries (since g139): the commands every project runs and its page, unless it takes them.
-  wrote.push(...deps.taking.take({ root: o.root, title, owner, ctx, home }, deps.writing))
+  wrote.push(...deps.taking.take({ root: o.root, title, owner, ctx, libraries }, deps.writing))
   // What the project chooses to repair it besides (since g120): each add-on, whatever the others did.
   let repairsFailed = false
   if (ctx) {

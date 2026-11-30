@@ -28,7 +28,7 @@ import { Doctype } from "#documents/html"
 import { NamesLed } from "./delivery"
 import { TerminalRendering, PlainTextSyntax, TextFigures } from "#documents/rendering"
 import { PageRendering, HtmlSyntax, SvgFigures } from "#documents/rendering"
-import { WebTreeSitter, Esbuild, PageResources, StoppedClock, NoReportsInTest, NoInstallsInTest, NodeCommandLine, MemoryTerminal, NodeHashing, RunsInTheProcess, InPlaceSources } from "./platform"
+import { WebTreeSitter, Esbuild, StoppedClock, NoReportsInTest, NoInstallsInTest, NodeCommandLine, MemoryTerminal, NodeHashing, RunsInTheProcess, InPlaceSources } from "./platform"
 import { ReleaseRecords, EnginePin } from "./generations"
 import { PackageAudit } from "./packages"
 import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, Attribution } from "./shipping"
@@ -719,6 +719,43 @@ export const ShipmentsRun = scenario({
       refused = terminalLog.lines().some((l) => l.startsWith(samples.handCheck.stranger))
     }
     check(messages.strangerRefused(samples.handCheck.stranger), refused)
+  },
+})
+
+/**
+ * What an adoption is checked with
+ * The example's decision that adopts the libraries' (written by trame init), its owner, and someone else.
+ */
+export const AdoptionSamples = decision<{ decision: string; owner: string; stranger: string }>({
+  owner: "trame",
+  value: { decision: "taken.TakenFromTheLibraries", owner: "karim", stranger: "lea" },
+})
+
+/**
+ * An adoption recorded
+ * In the example, Karim adopts the libraries' decisions his decision adopts: the evidence is his, tied to what they say
+ * now, sealed; Léa, who does not own it, is refused (since g141).
+ */
+export const AdoptionRecorded = scenario({
+  owner: "trame",
+  verifies: [RecordEvidence],
+  env: Test,
+  deps: {
+    evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,
+    samples: AdoptionSamples, line: TrameCommands, exitStatus: ExitStatus, signatures: Signatures, counts: Counts, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { writeLog, paths, layout, records, line, messages, counts, samples } = d
+    const file = paths.join(d.currentProcess.cwd(), layout.evidence, records.evidence + layout.evidenceExtension)
+    const recorded = () => (JSON.parse(writeLog.written().get(file) ?? JSON.stringify([])) as { node: string; source?: string; by?: string; fingerprint?: string; seal?: string }[])
+      .filter((e) => e.node === samples.decision)
+    const refused = await d.evidence({ params: { command: line.evidence }, body: { args: [samples.decision, line.adopted, line.by, samples.stranger] } })
+      .then(() => false, () => counts.isEmpty(recorded()))
+    check(messages.adoptionByAnotherRefused(samples.stranger), refused)
+    const given = await d.evidence({ params: { command: line.evidence }, body: { args: [samples.decision, line.adopted, line.by, samples.owner] } })
+    const [entry] = recorded()
+    check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
+      entry.fingerprint !== undefined && entry.seal === d.signatures.seal({ ...entry }))
   },
 })
 

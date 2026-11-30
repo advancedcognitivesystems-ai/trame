@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 29 November 2026, and what they own.*
+*What each person must decide, settle or watch on 30 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 2 | 25 |
+| ghalaax | 0 | 0 | 3 | 25 |
 
 <a id="ghalaax"></a>
 
@@ -14,6 +14,7 @@
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The library of geometry is unknown | [The next version](sdlc.md#NextVersion) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of geometry](sdlc.md#TheLibrary) | ghalaax |  |
+| warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
 
 ### Owns
 

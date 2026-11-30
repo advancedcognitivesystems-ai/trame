@@ -1,13 +1,12 @@
 /** Trame · Platform */
 
 import { code } from "../trame/kernel"
-import { ReferenceSyntax } from "#std/engine"
 import { MachineTimers, NodeHttpServing, ServerInMemory } from "#std/running"
 import { decision } from "../kinds/decision"
 import { implementation } from "../kinds/implementation"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, Resources, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
 import { PageLoading } from "#std/platform"
@@ -21,7 +20,6 @@ import { Punctuation } from "#documents/language"
 import { PlatformMessages } from "./messages"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { TrameCommands, TrameEnvironment, Layout, LanguageNames, KeptCommands } from "./conventions"
-import { Advancement } from "./generations"
 import { TypeScript } from "#std/languages"
 import { Adapter, AbstractFactory, Strategy } from "#std/patterns"
 import { ReplaceableTechnology } from "./product"
@@ -34,8 +32,8 @@ export const ExampleRoot = decision<string>({ owner: "trame", value: "examples/r
 
 /**
  * Where the engine's own files are
- * From the code of the platform: the prelude's internal module (its extension aside, as a program imports it), the
- * root of the engine, where the page's program is found as the assembly writes it, and the page's style sheets.
+ * From the code of the platform: the prelude's internal module (its extension aside, as a program imports it), and the
+ * root of the engine, where its generation records what it is.
  */
 export const EngineFiles = decision<{ prelude: string; preludeExtension: string; root: string }>({
   owner: "trame",
@@ -154,18 +152,6 @@ export const Esbuild = implementation({
   owner: "trame", implements: [Bundler],
   packages: [EsbuildPackage],
   body: code.file("./code/platform/esbuild.ts"),
-})
-
-/**
- * Page resources
- */
-export const PageResources = implementation({
-  owner: "trame", implements: [Resources],
-  deps: {
-    files: EngineFiles, layout: Layout, advancement: Advancement, language: TypeScript, specifiers: NodeModuleSpecifiers,
-    references: ReferenceSyntax, texts: Texts, sequences: Sequences,
-  },
-  body: code.file("./code/platform/page-resources.ts"),
 })
 
 // Used on a machine ----------------------------------------------------------------------
@@ -544,11 +530,11 @@ export const CompilerReadsDeclarations = binding({
 
 /**
  * The engine's own files sit beside its code
- * The prelude and the page's program and style sheets are found from the code of the platform, wherever the engine is.
+ * The prelude is found from the code of the platform, wherever the engine is.
  */
 export const EngineFilesBesideCode = binding({
   owner: "trame",
-  chooses: [TramePrelude, PageResources],
+  chooses: [TramePrelude],
   environments: [Local, Test],
   follows: [Adapter],
   serves: [ReplaceableTechnology],

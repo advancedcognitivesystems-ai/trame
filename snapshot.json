@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29",
+  "at": "2026-11-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -344,15 +344,6 @@
       }
     },
     {
-      "id": "architecture.Resources",
-      "kind": "port",
-      "title": "Page resources",
-      "fields": {
-        "owner": "trame",
-        "declaredEffects": []
-      }
-    },
-    {
       "id": "architecture.RunStore",
       "kind": "port",
       "title": "Where runs are kept",
@@ -489,6 +480,43 @@
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
+      }
+    },
+    {
+      "id": "command-scenarios.AdoptionRecorded",
+      "kind": "scenario",
+      "title": "An adoption recorded",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "evidence": "commands.RecordEvidence",
+          "writeLog": "architecture.WriteLog",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "records": "shipping.ShippingRecords",
+          "samples": "command-scenarios.AdoptionSamples",
+          "line": "conventions.TrameCommands",
+          "exitStatus": "std/system.ExitStatus",
+          "signatures": "architecture.Signatures",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.AdoptionSamples",
+      "kind": "decision",
+      "title": "What an adoption is checked with",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "decision": "taken.TakenFromTheLibraries",
+          "owner": "karim",
+          "stranger": "lea"
+        }
       }
     },
     {
@@ -1850,7 +1878,8 @@
           "projectCommands": "commands.ProjectCommands",
           "values": "std/algebra.ValueTypes",
           "counts": "std/algebra.Counts",
-          "taking": "commands.Taking"
+          "taking": "commands.Taking",
+          "engines": "engine.EngineFingerprint"
         },
         "body": {
           "file": "./code/commands/init.ts",
@@ -2818,6 +2847,10 @@
             "value": "failed",
             "meaning": "The evidence says no: the check failed, the review asks for changes"
           },
+          "adopted": {
+            "value": "adopted",
+            "meaning": "The evidence says a library's decisions are adopted as they say now: the owner of the decision that adopts them takes their reasons (since g141)"
+          },
           "separator": {
             "value": " ",
             "meaning": "Separates the words of a command, and the names of a list given as one parameter"
@@ -3463,8 +3496,7 @@
           "json": "std/text.JsonFormatting",
           "sequences": "std/algebra.Sequences",
           "texts": "std/algebra.Texts",
-          "values": "std/algebra.ValueTypes",
-          "references": "std/engine.ReferenceSyntax"
+          "values": "std/algebra.ValueTypes"
         },
         "body": {
           "file": "./code/engine/engine-fingerprint.ts",
@@ -4030,10 +4062,6 @@
         "value": {
           "component": "TrameCli",
           "environment": "Local",
-          "page": {
-            "component": "documents/browser.PageApp",
-            "environment": "Browser"
-          },
           "terminal": "terminal.txt",
           "saves": {
             "reference": "reference",
@@ -4502,19 +4530,6 @@
       }
     },
     {
-      "id": "messages.DevMessages",
-      "kind": "catalog",
-      "title": "Messages of trame dev",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "language": "messages.Language",
-          "lists": "documents/language.Lists"
-        },
-        "messages": "(function)"
-      }
-    },
-    {
       "id": "messages.DriverMessages",
       "kind": "catalog",
       "title": "Messages of the drivers",
@@ -4938,7 +4953,7 @@
       "fields": {
         "owner": "trame",
         "context": "The page was Trame's: a project could not make its own, nor change its look but by amending Trame's graph. Its HTML, its CSS and its program read nothing of the engine's but the intermediate format and what the page decides.",
-        "consequences": "Page and the page's program are libs/documents'; the engine bundles the program it assembles for Browser and gives it to Page, with the program's name, the graph packed, its title. Each project will assemble the page with its own choices (trame init writes them, later); until then the engine's program serves every project.",
+        "consequences": "Page and the page's program are libs/documents'; the engine assembles the program from each project's graph for its environment of a browser, bundles it and gives it to Page, with the program's name, the graph packed, its title. A project chooses what the program runs on (trame init takes the library's composition); no generation freezes a page of its own.",
         "rejected": {
           "The page left in Trame": "the commands that write it (export, dev) could not leave the engine",
           "The engine writing the whole page through its API": "the page's look would stay out of reach of the projects"
@@ -5033,7 +5048,7 @@
       "id": "platform.EngineFilesBesideCode",
       "kind": "binding",
       "title": "The engine's own files sit beside its code",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A frozen generation runs from its own directory, and reaches the shared language through links.",
@@ -5506,29 +5521,6 @@
         "rejected": {
           "One origin for every package of a project": "a library developed beside the project and a version published elsewhere are both real cases",
           "A link under node_modules": "the TypeScript compiler refuses a module of TypeScript found there"
-        }
-      }
-    },
-    {
-      "id": "platform.PageResources",
-      "kind": "implementation",
-      "title": "Page resources",
-      "status": "unknown",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "files": "platform.EngineFiles",
-          "layout": "conventions.Layout",
-          "advancement": "generations.Advancement",
-          "language": "std/languages.TypeScript",
-          "specifiers": "std/system.NodeModuleSpecifiers",
-          "references": "std/engine.ReferenceSyntax",
-          "texts": "std/algebra.Texts",
-          "sequences": "std/algebra.Sequences"
-        },
-        "body": {
-          "file": "./code/platform/page-resources.ts",
-          "language": "typescript"
         }
       }
     },
@@ -7125,6 +7117,34 @@
         "fingerprint": "9fc8f53a75fb7780",
         "language": "shared",
         "archive": "74f7f96426e79144"
+      }
+    },
+    {
+      "id": "releases.G141",
+      "kind": "release",
+      "title": "Generation 141",
+      "fields": {
+        "owner": "trame",
+        "version": "g141",
+        "date": "2026-11-30",
+        "what": "An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with",
+        "fingerprint": "e89876dc34ea7ce4",
+        "language": "shared",
+        "archive": "cbbda95ca5e115af"
+      }
+    },
+    {
+      "id": "releases.G142",
+      "kind": "release",
+      "title": "Generation 142",
+      "fields": {
+        "owner": "trame",
+        "version": "g142",
+        "date": "2026-11-30",
+        "what": "One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own",
+        "fingerprint": "0122c331c02e4802",
+        "language": "shared",
+        "archive": "cbbda95ca5e115af"
       }
     },
     {
@@ -9565,16 +9585,6 @@
       }
     },
     {
-      "id": "sdlc.PageProgram",
-      "kind": "artifact",
-      "title": "The page's program",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "path": "out/browser/page-app.ts"
-      }
-    },
-    {
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
@@ -10976,6 +10986,66 @@
       "from": "browser.TheBrowserRunsThePage",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "commands.RecordEvidence",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "commands.RecordEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "architecture.WriteLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "shipping.ShippingRecords",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "command-scenarios.AdoptionSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "architecture.Signatures",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
     },
     {
       "from": "command-scenarios.AdvanceInMemory",
@@ -13533,6 +13603,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Init",
+      "to": "engine.EngineFingerprint",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Preparation",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -15929,11 +16004,6 @@
     },
     {
       "from": "messages.CountsInTheLanguage",
-      "to": "messages.DevMessages",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "messages.CountsInTheLanguage",
       "to": "messages.CommandMessages",
       "kind": "appliedBy"
     },
@@ -15946,16 +16016,6 @@
       "from": "messages.CountsInTheLanguage",
       "to": "messages.AdvanceMessages",
       "kind": "appliedBy"
-    },
-    {
-      "from": "messages.DevMessages",
-      "to": "messages.Language",
-      "kind": "language"
-    },
-    {
-      "from": "messages.DevMessages",
-      "to": "messages.Language",
-      "kind": "deps"
     },
     {
       "from": "messages.DriverMessages",
@@ -16135,11 +16195,6 @@
     {
       "from": "platform.EngineFilesBesideCode",
       "to": "platform.TramePrelude",
-      "kind": "chooses"
-    },
-    {
-      "from": "platform.EngineFilesBesideCode",
-      "to": "platform.PageResources",
       "kind": "chooses"
     },
     {
@@ -16621,26 +16676,6 @@
       "from": "platform.PackagesByTheirOrigin",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
-    },
-    {
-      "from": "platform.PageResources",
-      "to": "architecture.Resources",
-      "kind": "implements"
-    },
-    {
-      "from": "platform.PageResources",
-      "to": "platform.EngineFiles",
-      "kind": "deps"
-    },
-    {
-      "from": "platform.PageResources",
-      "to": "conventions.Layout",
-      "kind": "deps"
-    },
-    {
-      "from": "platform.PageResources",
-      "to": "generations.Advancement",
-      "kind": "deps"
     },
     {
       "from": "platform.RealTypeScript",
@@ -17684,11 +17719,6 @@
     },
     {
       "from": "principles.WordsInCatalogs",
-      "to": "messages.DevMessages",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "principles.WordsInCatalogs",
       "to": "messages.CommandMessages",
       "kind": "appliedBy"
     },
@@ -18180,6 +18210,26 @@
     {
       "from": "releases.G140",
       "to": "releases.G139",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G141",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G141",
+      "to": "releases.G140",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G142",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G142",
+      "to": "releases.G141",
       "kind": "assembledBy"
     },
     {
@@ -20094,11 +20144,6 @@
     },
     {
       "from": "sdlc.NextGeneration",
-      "to": "sdlc.PageProgram",
-      "kind": "ships"
-    },
-    {
-      "from": "sdlc.NextGeneration",
       "to": "sdlc.GraphPage",
       "kind": "ships"
     },
@@ -20336,11 +20381,6 @@
       "from": "sdlc.OurSettingsInTheScenarios",
       "to": "architecture.Test",
       "kind": "environments"
-    },
-    {
-      "from": "sdlc.PageProgram",
-      "to": "architecture.Browser",
-      "kind": "environment"
     },
     {
       "from": "sdlc.PlanRunsInTheEngine",

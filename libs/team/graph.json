@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -24,10 +24,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "140",
+        "version": "142",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g140"
+        "at": "../../generations/g142"
       },
       "diagnostics": []
     },
@@ -232,7 +232,7 @@
       },
       "result": {
         "path": "src",
-        "code": "50d2c997"
+        "code": "8b91bd47"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -334,6 +334,9 @@
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      },
+      "result": {
+        "adopted": "ccd26d79"
       },
       "diagnostics": []
     }

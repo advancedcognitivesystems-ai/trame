@@ -2087,3 +2087,33 @@ export const G140 = release({
   archive: "74f7f96426e79144",
   assembledBy: G139,
 })
+
+/**
+ * Generation 141
+ */
+export const G141 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g141",
+  date: "2026-11-30",
+  what: "An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with",
+  fingerprint: "e89876dc34ea7ce4",
+  language: "shared",
+  archive: "cbbda95ca5e115af",
+  assembledBy: G140,
+})
+
+/**
+ * Generation 142
+ */
+export const G142 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g142",
+  date: "2026-11-30",
+  what: "One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own",
+  fingerprint: "0122c331c02e4802",
+  language: "shared",
+  archive: "cbbda95ca5e115af",
+  assembledBy: G141,
+})

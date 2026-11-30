@@ -109,6 +109,9 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
   its environment of a browser, with an ADR that adopts the libraries' decisions; `trame init` writes them
   (`src/taken.ts`). A composition is a choice that names no environment: what it chooses is judged on it. A command of
   the project named like a view is asked first; `trame view <name>` asks the view.
+- An ADR that adopts a library's decision is adopted by its owner (g141): `trame evidence <adr> adopted --by <owner>`
+  records it, tied to what it adopts; a version that changes it warns the owner to adopt again or decide otherwise.
+  Record an adoption only in your own name, for a decision you or your team own.
 - What renders documents is libs/documents' (`#documents/rendering`: `FileRendering`, `TerminalRendering`, `Common`,
   the Markdown, Mermaid and terminal syntax elements, the `Palette`): a command of a project renders with it; a new
   audience is a port of the project given to the library's `Rendering`.

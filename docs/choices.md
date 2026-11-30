@@ -1,8 +1,8 @@
 # Technical choices
 
-*What answers each port in each environment on 29 November 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 November 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **37 technical choices for 68 ports, in 4 environments**
+> **37 technical choices for 67 ports, in 4 environments**
 
 | Port | Local | A session of Claude Code | Test | Browser |
 |---|---|---|---|---|
@@ -25,7 +25,6 @@
 | [Bundler](architecture.md#Bundler) | [esbuild](platform.md#Esbuild) | — | [esbuild](platform.md#Esbuild) | — |
 | [Reports on packages](architecture.md#PackageReports) | [npm's reports](platform.md#NpmReports) | — | [No registry in test](platform.md#NoReportsInTest) | — |
 | [Packages installed](architecture.md#PackageInstalls) | [npm installs](platform.md#NpmInstall) | — | [No installer in test](platform.md#NoInstallsInTest) | — |
-| [Page resources](architecture.md#Resources) | [Page resources](platform.md#PageResources) | — | [Page resources](platform.md#PageResources) | — |
 | [Programs](architecture.md#Programs) | [Node programs](platform.md#NodePrograms) | — | [Example process](platform.md#ExampleProcess) | — |
 | [File trees](architecture.md#FileTrees) | [Trees on disk](platform.md#DiskTrees) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — |
 | [Command line](architecture.md#CommandLine) | [Command line](platform.md#NodeCommandLine) | — | [Command line](platform.md#NodeCommandLine) | — |
@@ -208,7 +207,7 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:371` · status: **held**
+`NodePlatform` · `src/platform.ts:357` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -240,7 +239,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:390` · status: **held**
+`NodeMachine` · `src/platform.ts:376` · status: **held**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -278,7 +277,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:406` · status: **held**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:392` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -308,7 +307,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:423` · status: **held**
+`InMemoryScenarios` · `src/platform.ts:409` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -343,7 +342,7 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 
 ### A run is kept while what it reads is as it was
 
-`RunsByWhatTheyRead` · `src/platform.ts:443` · status: **held**
+`RunsByWhatTheyRead` · `src/platform.ts:429` · status: **held**
 
 The runs of a project (its scenarios played) are told apart by the code they wire and the files the project reads; on a machine they are kept on disk, in the scenarios in the process.
 
@@ -372,7 +371,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:457` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:443` · status: **held**
 
 In [Local](architecture.md#Local):
 
@@ -399,7 +398,7 @@ Consequences: Each project keeps its runs under .trame/runs, by engine; the olde
 
 ### In the scenarios, runs are kept in the process
 
-`RunsKeptInTheProcess` · `src/platform.ts:471` · status: **held**
+`RunsKeptInTheProcess` · `src/platform.ts:457` · status: **held**
 
 In [Test](architecture.md#Test):
 
@@ -426,7 +425,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:485` · status: **unknown**
+`EsbuildBundles` · `src/platform.ts:471` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -452,7 +451,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:501` · status: **held**
+`TreeSitterReads` · `src/platform.ts:487` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -479,7 +478,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:518` · status: **held**
+`TsxRuns` · `src/platform.ts:504` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -507,7 +506,7 @@ Consequences: The processes the engine starts import the same runner (the decisi
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:535` · status: **held**
+`CompilerReadsDeclarations` · `src/platform.ts:521` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -532,15 +531,14 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:549` · status: **unknown**
+`EngineFilesBesideCode` · `src/platform.ts:535` · status: **held**
 
-The prelude and the page's program and style sheets are found from the code of the platform, wherever the engine is.
+The prelude is found from the code of the platform, wherever the engine is.
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Page resources](architecture.md#Resources) | [Page resources](platform.md#PageResources) | an implementation |
 | [Prelude](architecture.md#Prelude) | [Trame's prelude](platform.md#TramePrelude) | an implementation |
 
 Context: A frozen generation runs from its own directory, and reaches the shared language through links.
@@ -550,7 +548,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 | A path set in a configuration | one more value to keep in step with where the generation is |
 
 - Decided by: trame
-- Chooses: [Trame's prelude](platform.md#TramePrelude), [Page resources](platform.md#PageResources)
+- Chooses: [Trame's prelude](platform.md#TramePrelude)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.34.0/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
@@ -560,7 +558,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 ### Each package comes from where its reference says
 
-`PackagesByTheirOrigin` · `src/platform.ts:632` · status: **held**
+`PackagesByTheirOrigin` · `src/platform.ts:618` · status: **held**
 
 The language, std, geometry and the projects that use them may be reached by their path (a package developed beside the project) or from the registry of this machine (a version published); npm will be one more origin.
 
@@ -590,7 +588,7 @@ Consequences: The import map leads each name to where the strategy placed the pa
 
 ### Amendments go in the sources
 
-`AmendmentsInPlace` · `src/platform.ts:650` · status: **held**
+`AmendmentsInPlace` · `src/platform.ts:636` · status: **held**
 
 Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources.
 
@@ -929,7 +927,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:683` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:676` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -960,7 +958,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:699` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:692` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1013,7 +1011,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:713` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:706` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1038,7 +1036,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:725` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:718` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1060,7 +1058,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:737` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:730` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1082,7 +1080,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:749` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:742` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 

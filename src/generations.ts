@@ -41,8 +41,8 @@ export interface AdvanceReport {
 
 /**
  * What an advance assembles
- * The candidate is the component of the engine assembled for the environment of a machine, with the page it writes
- * assembled for the browser: both are compared at the fixed point, and frozen together. Beside the documents of
+ * The candidate is the component of the engine assembled for the environment of a machine, compared at the fixed point
+ * and frozen; the page's program is each project's, assembled when its page is asked (since g142). Beside the documents of
  * each build, an advance keeps what it printed, in a file of its own, and names what it keeps by whose build it is: the
  * reference (the generation in place), the candidate, the second assembly. The terminal names the first files that
  * differ; the file of differences has them all.
@@ -50,7 +50,6 @@ export interface AdvanceReport {
 export const Advancement = decision<{
   component: string
   environment: string
-  page: { component: string; environment: string }
   terminal: string
   saves: { reference: string; candidate: string; second: string }
   shown: number
@@ -59,7 +58,6 @@ export const Advancement = decision<{
   value: {
     component: "TrameCli",
     environment: "Local",
-    page: { component: "documents/browser.PageApp", environment: "Browser" },
     terminal: "terminal.txt",
     saves: { reference: "reference", candidate: "candidate", second: "second" },
     shown: 12,

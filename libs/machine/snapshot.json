@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29",
+  "at": "2026-11-30",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -144,9 +144,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "140",
+        "version": "142",
         "joins": "language",
-        "at": "../../generations/g140"
+        "at": "../../generations/g142"
       }
     },
     {

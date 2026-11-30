@@ -39,8 +39,6 @@ export const CompilerMessages = catalog({
   messages: ({ language, lists }) => {
     const plural = plurals(language.tag)
     return {
-    errorCount: (n: number) => plural(n, { one: "error", other: "errors" }),
-
     // The structure of the graph.
     unnamedNode: (kind: string) => `${kind} without a name: export it`,
     missingEdge: (edge: string) => `The required edge "${edge}" is missing`,
@@ -336,30 +334,6 @@ export const OutputMessages = catalog({
 })
 
 /**
- * Messages of trame dev
- * What the dev server prints while it watches the project.
- */
-export const DevMessages = catalog({
-  owner: "trame",
-  language: Language,
-  deps: { language: Language, lists: Lists },
-  messages: ({ language, lists }) => {
-    const plural = plurals(language.tag)
-    return {
-    listening: (address: string, date: string) => `trame dev · ${address} · graph of ${date}`,
-    watching: (paths: string[]) => `watching ${lists.conjunction(paths).join("")} · Ctrl+C to stop`,
-    compilationRefused: (time: string, ms: number) => `✗ ${time}  compilation refused (${ms} ms): the page keeps the last valid graph`,
-    compiled: (time: string, ms: number, dates: number, changes: number, reason: string) =>
-      `✓ ${time}  compiled in ${ms} ms · ${plural(dates, { one: "date", other: "dates" })}${changes ? ` · ${plural(changes, { one: "change", other: "changes" })}` : ""} (${reason})`,
-    // Why it recompiles (a single changed file is named by its path).
-    startup: () => "startup",
-    filesChanged: (n: number) => plural(n, { one: "file", other: "files" }),
-    changedDuringCompilation: () => "changes during the compilation",
-    }
-  },
-})
-
-/**
  * Messages of the commands
  * What the commands print: summaries, usage, refusals.
  */
@@ -413,7 +387,6 @@ export const CommandMessages = catalog({
     // trame view, and a view by its name
     unknownView: (name: string | undefined, views: string[]) => `Unknown view: ${name ?? "(none)"}. Views: ${views.join(", ")}`,
     unknownNode: (node: string | undefined) => `Unknown node: ${node ?? "(none)"}`,
-    viewDoesNotApply: (view: string, node: string) => `The view "${view}" does not apply to ${node}.`,
     unknownModule: (module: string | undefined, modules: string[]) => `Unknown module: ${module ?? "(none)"}. Modules: ${modules.join(", ")}`,
     /** A command that is neither a command nor a view: the commands and the views that exist. */
     unknownCommandOrView: (command: string, commands: string[], own: string[], views: string[]) =>
@@ -487,7 +460,6 @@ export const CommandMessages = catalog({
     assembled: (steps: number, files: string[]) => `assembled · ${plural(steps, { one: "node", other: "nodes" })} built · written: ${files.join(", ")}`,
 
     // trame snapshot, trame export, trame publish
-    snapshotTaken: (date: string, files: string[]) => `snapshot of ${date} · written: ${files.join(", ")}`,
     /** trame audit: what the registry says of a package. */
     advisory: (severity: string, title: string) => `${severity}: ${title}`,
     advisories: (count: number, severity: string) => `${plural(count, { one: "vulnerability", other: "vulnerabilities" })} (${severity})`,
@@ -505,7 +477,6 @@ export const CommandMessages = catalog({
     deliveryIncomplete: (title: string) => `"${title}" names no component, no environment, or a target trame deliver does not write`,
     delivered: (title: string, file: string, characters: number) => `delivered ${title}: ${file} (${Math.round(characters / 1024)} KiB)`,
     releaseNeedsVersion: () => "trame release <version> \"what changes\": give the version, then what changes",
-    releaseExists: (dir: string) => `${dir} already exists: a release is never written again`,
     releasePublished: (version: string, at: string) => `${version} published · ${at}`,
     releaseUnsettled: (blocking: number, errors: number) => `release refused (requirement "A release is settled"): ${plural(blocking, { one: "decision to take", other: "decisions to take" })}, ${plural(errors, { one: "error", other: "errors" })}`,
     released: (version: string, dir: string, fingerprint: string, documents: number) =>
@@ -520,26 +491,11 @@ export const CommandMessages = catalog({
     publishedAgain: (declarations: number) => `published again: ${plural(declarations, { one: "declaration", other: "declarations" })} whose form changed, not the meaning`,
 
     // trame plan: what a build would change.
-    /** The first line: what changes, against the build of which date, compiled at which date. */
-    planHeading: (since: string | undefined, today: string, n: { added: number; removed: number; statuses: number; changed: number; raised: number; resolved: number }) =>
-      [
-        "plan",
-        `${n.added} added`, `${n.removed} removed`,
-        plural(n.statuses, { one: "status changes", other: "statuses change" }),
-        `${n.changed} otherwise changed`,
-        plural(n.raised, { one: "issue raised", other: "issues raised" }),
-        `${n.resolved} resolved`,
-        `against the build of ${since ?? "an unknown date"}, compiled at ${today}`,
-      ].join(" · "),
-    /** The last line of a plan that changes something. */
-    planShipments: (shipments: string[]) =>
-      shipments.length ? `shipments touched: ${shipments.join(", ")}` : "no shipment touched",
     planNothing: () => "nothing changes: a build would write the same graph",
     // trame amend (since g85).
     amendUsage: () => "trame amend <node> <path> <value> --why \"…\" --by <name> [--from <date>] [--until <date>] [--source \"…\"] [--dry-run] [--accept]",
     amendNoSuchNode: (ref: string) => `No node of the project is named ${ref}, or several are: give its reference, module.Name`,
     initNeedsTitle: () => `trame init "<title>" --by <owner>: the project's title, and who owns it`,
-    initExists: (file: string) => `A project is already here: its ${file} is written`,
     /** trame init in a project (since g120): what it found, what it wrote, nothing when nothing lacked. */
     initRepaired: (title: string, found: string[], wrote: string[]) =>
       `${title} repaired · found: ${found.join(", ") || "nothing"} · written: ${wrote.join(", ")} · the manifest next`,
@@ -569,7 +525,6 @@ export const CommandMessages = catalog({
     amendDryRun: () => "Nothing recorded (--dry-run)",
     amendWritten: (name: string, file: string) => `recorded: ${name}, in ${file}`,
     amendAwaitsApproval: (owner: string) => `It awaits the approval of ${owner}, who answers for the node it amends`,
-    planNothingBuilt: (file: string) => `no ${file} to compare with: trame build writes it, and every node would be new`,
     evidenceNeedsBy: () => "trame ship and trame evidence attribute what they record: give --by <name>",
     noShipment: (name: string | undefined, known: string[]) =>
       name ? `No shipment named ${name}${known.length ? `: ${known.join(", ")}` : ""}` : `trame ship <shipment> --by <name>${known.length ? `: ${known.join(", ")}` : " (the graph declares no shipment)"}`,
@@ -595,7 +550,12 @@ export const CommandMessages = catalog({
     deploymentFailed: (title: string, code: number) => `${title} failed (exit status ${code}): the shipment stops there`,
     deployed: (title: string) => `deployed: ${title}`,
     shipped: (title: string, target: string, dossier: string) => `shipped ${title} (${target}) · dossier: ${dossier}`,
-    evidenceUsage: (passed: string, failed: string) => `trame evidence <node> ${passed}|${failed} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
+    evidenceUsage: (passed: string, failed: string, adopted: string) =>
+      `trame evidence <node> ${passed}|${failed}|${adopted} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
+    /** An adoption given on what adopts nothing (since g141). */
+    adoptsNothing: (title: string) => `${title} adopts no decision of a library: there is nothing to adopt`,
+    /** An adoption given by someone who does not own the decision that adopts (since g141). */
+    notTheOwner: (by: string, title: string, owner: string | undefined) => `${by} does not own ${title}: its owner${owner === undefined ? "" : ` ${owner}`} adopts what it adopts, for itself`,
     noNodeNamed: (name: string | undefined) => (name ? `No node named ${name}` : "trame evidence <node>: name the node"),
     notOfTheRole: (by: string, role: string, people: string[]) => `${by} is not of the role ${role}${people.length ? ` (${people.join(", ")})` : ""}`,
     ownWork: (by: string, role: string) => `${by} wrote it: the role ${role} does not review its own work`,
@@ -606,7 +566,6 @@ export const CommandMessages = catalog({
     checkNotBuilt: (title: string) => `${title} checks an artefact not built yet: trame ship builds it`,
     doctorAnswers: (what: string) => `  ok      ${what}`,
     doctorFails: (what: string) => `  failed  ${what}`,
-    doctorBroke: (what: string, why: string) => `  failed  ${what}: ${why}`,
     /** A question that broke, with what went wrong (since g122). */
     doctorWhy: (what: string, why: string) => `${what}: ${why}`,
     doctorClock: () => "the clock gives the day",
@@ -668,8 +627,6 @@ export const PlatformMessages = catalog({
     unknownCommand: (name: string) => `Unknown command: ${name}`,
     /** A promise was rejected and nothing waited for it: the engine says so and carries on. */
     unhandledRejection: (reason: string) => `warning: a promise was rejected without being awaited (${reason})`,
-    /** In test, the engine tried to start a process. */
-    noProcessInTest: () => "In test, the engine starts no process",
     /** In test, a program was started, and the scenario had not said what it answers. */
     noAnswerInTest: (program: string) => `In test, ${program} was started, and the scenario did not say what it answers`,
     /** In test, a file was read that neither the memory nor the disk holds. */
@@ -704,14 +661,7 @@ export const ScenarioMessages = catalog({
     amendedBodyAssembled: (component: string, environment: string) =>
       `Assembled for ${environment} that day, ${component} composes the rule with its amendment`,
     kindsRespectTheirLaws: (passed: number, total: number) => `${passed} kinds out of ${total} respect all their laws`,
-    buildSucceeds: () => "The build succeeds",
-    summaryShown: () => "The summary is shown",
-    filesWrittenAsBefore: (written: number, expected: number) =>
-      `${plural(written, { one: "file", other: "files" })} written, identical to those of the engine in place${expected ? `, apart from the expected differences (${expected})` : ""}`,
-    expectedDifference: (path: string, reason: string) => `${path}: expected difference, ${reason}`,
-    unexpectedDifference: (path: string) => `${path} differs from what the engine in place wrote`,
     machineOutputsAsBefore: () => "graph.json and snapshot.json are written as the engine in place wrote them",
-    documentsAsBefore: (documents: number) => `${plural(documents, { one: "document", other: "documents" })} in Markdown, figures included, as the engine in place wrote them`,
     cycleFoundOnce: () => "A cycle is found once, where the search closes it",
     judgedHarder: () => "A way of judging raises a problem, never lowers it: the raised keeps the language's severity, the lowered is said",
     misjudgedSaid: () => "A way of judging that answers no severity, or that fails, is said, and the problems stay as the language judged them",
@@ -737,19 +687,9 @@ export const ScenarioMessages = catalog({
     globalRefusedUnlessAmbient: (global: string) => `A body that reaches the platform through ${global} is refused, unless its kind may touch it`,
     silentBodyRefused: () => "A file body that exports nothing is refused",
     brokenBodyRefused: () => "A text that does not follow the grammar is refused, with its places",
-    viewWritten: (view: string) => `trame view ${view} writes the view in plain text`,
+    adoptionByAnotherRefused: (who: string) => `${who}, who does not own the decision, cannot adopt for it: refused, nothing recorded`,
+    adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
-    figureDrawnAsText: (title: string) => `A figure is drawn as text, ${title} in it`,
-    viewInJson: () => "Asked in JSON, the view is the intermediate format",
-    unknownWordRefused: (word: string) => `"${word}", neither a command nor a view, is refused`,
-    payloadWritten: (nodes: number, documents: number) => `The payload holds ${plural(nodes, { one: "node", other: "nodes" })} and ${plural(documents, { one: "document", other: "documents" })}`,
-    documentsRenderedThrice: () => "Each document is rendered in Markdown, in text and in HTML",
-    figuresInSvg: () => "The figures of the HTML are drawn in SVG",
-    samePayloadNoChange: () => "Two payloads alike differ in nothing",
-    removalSaid: () => "A node removed, the difference says so",
-    pageTitled: (title: string) => `The page is titled "${title}"`,
-    pageCarriesTheGraph: () => "The page carries the graph, packed",
-    fragmentShorter: () => "As a fragment, the page leaves its document out",
     versionShippedFirst: () => "The library's version is shipped through its graph before it is frozen: its dossier is written",
     packagesUpgraded: () => "A reference behind the newest version is written again and the manifest runs; at the newest, nothing is written",
     programWritten: (environment: string) => `For ${environment}, a program in TypeScript and its launcher are written, nothing to provision`,
@@ -769,16 +709,10 @@ export const ScenarioMessages = catalog({
     inPlaceBuildsFirst: () => "The generation in place builds first",
     advanceAccepted: (last: string[]) => `The candidate is accepted (${last.join(" | ")})`,
     candidateFrozen: () => "With --promote, it is frozen as the next generation, its origin written, the pin moved",
-    snapshotAsBefore: () => "trame snapshot writes snapshot.json as the build of the engine in place wrote it",
-    planAfterBuild: () => "trame plan, right after a build, says nothing changes, and writes nothing",
-    planSaysWhatChanges: () =>
-      "Against a graph.json changed by hand, trame plan says the node it lacks is added, the node it invented is removed, the status it changed changes back, and the issue it added is resolved",
-    amendmentPreviewedFromThePage: () => "The page posts an amendment to trame dev and reads, before anything is recorded, what it would change",
     amendmentRefusedByACriterion: () => "An amendment that makes a criterion fail is not recorded",
     amendmentOfCodeRefused: () => "A value code is built on is not amended from here",
     amendmentSaidFirst: () => "With --dry-run, what the amendment would change is said, and nothing is written",
     amendmentRecordedInPlace: (module: string) => `The amendment is recorded at the end of ${module}, with the import of amendments`,
-    planTouchesShipments: (shipment: string) => `The plan names ${shipment} among the shipments touched: what it ships changes`,
     declarationsFrozen: (count: number) => `trame publish freezes ${plural(count, { one: "declaration", other: "declarations" })} in trame.lock`,
     nothingNewThen: () => "Published again, nothing is new",
     publishedValueRefused: (node: string) => `The value of ${node}, changed after it was published, is refused: an amendment changes it`,
@@ -830,13 +764,8 @@ export const ScenarioMessages = catalog({
     startedTakes: () => "It takes the commands every project runs and its page, each in an environment of its own, with the decision that adopts the libraries'",
     repairedTwiceWritesNothing: () => "Run a second time there, it writes nothing",
     languageNamed: (specifier: string) => `The language is named too: ${specifier} leads to the generation the application pins`,
-    datesCompiledApart: () => "The dates are compiled in a fresh process of the engine",
-    pageWritten: (file: string) => `trame export writes ${file}, titled after the project`,
     programRun: () => "trame run runs the program it assembled",
     statusOfTheProgram: (status: number) => `It exits with the program's status, ${status}`,
-    devPageServed: () => "trame dev serves the page, titled after the project",
-    devBundleServed: () => "It serves the graph, at every date the engine compiled",
-    changeAnnounced: () => "A file written under the project is seen; the graph, compiled again, is announced on the stream",
     buildByDefault: () => "Nothing typed, or an option first, is the build",
     anyWordToTheFallback: (word: string) => `"${word}" goes to the command that takes any word, with the names of the others`,
     unknownWithoutFallback: (word: string) => `Without such a command, "${word}" is refused`,
@@ -963,6 +892,6 @@ export const CountsInTheLanguage = adr({
     "A plural made by adding an s": "irregular nouns, and every other language",
   },
   serves: [SingleSource],
-  appliedBy: [CompilerMessages, ViewMessages, DevMessages, CommandMessages, ScenarioMessages, AdvanceMessages, Lists],
+  appliedBy: [CompilerMessages, ViewMessages, CommandMessages, ScenarioMessages, AdvanceMessages, Lists],
 })
 

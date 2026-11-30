@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 29 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -140,13 +140,6 @@ Port · `Programs`
 - Owner: trame
 - Declared effects: process, execution, read
 
-### Page resources
-
-Port · `Resources`
-
-- Owner: trame
-- Declared effects: 
-
 ### Where runs are kept
 
 Port · `RunStore`
@@ -264,6 +257,13 @@ Technical choice · `TheBrowserRunsThePage` · **held**
 
 ## Trame · Scenarios of the commands
 
+### What an adoption is checked with
+
+Decision · `AdoptionSamples`
+
+- Decided by: trame
+- Value: { decision: taken.TakenFromTheLibraries, owner: karim, stranger: lea }
+
 ### What the engines an advance starts answer in a scenario
 
 Decision · `AdvanceSamples`
@@ -345,6 +345,16 @@ Decision · `ViewSamples`
 
 - Decided by: trame
 - Value: { project: { view: adrs, shows: Secrets stay out of the graph }, module: { view: module, module: architecture, draws: Reservations API }, unknown: nothing-named-so }
+
+### An adoption recorded
+
+Scenario · `AdoptionRecorded` · **held**
+
+- Owner: trame
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: architecture.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Record evidence
+- In: Test
+- Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What an adoption is checked with, Trame's commands, Signatures, Messages of the scenarios
 
 ### An advance, in memory
 
@@ -822,10 +832,10 @@ Entry point · `Init` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: init }
-- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, layout: conventions.Layout, project: engine.Project, prelude: architecture.Prelude, start: conventions.ProjectStart, pin: generations.EnginePin, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, references: commands.ReferencesModule, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, member: std/typescript.MemberAccess, list: std/typescript.InlineArray, addOns: commands.AddOns, projectCommands: commands.ProjectCommands, values: std/algebra.ValueTypes, counts: std/algebra.Counts, taking: commands.Taking }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, layout: conventions.Layout, project: engine.Project, prelude: architecture.Prelude, start: conventions.ProjectStart, pin: generations.EnginePin, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, terminal: architecture.Terminal, messages: messages.CommandMessages, currentProcess: architecture.Process, events: std/system.NodeEvents, line: conventions.TrameCommands, texts: std/algebra.Texts, references: commands.ReferencesModule, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, member: std/typescript.MemberAccess, list: std/typescript.InlineArray, addOns: commands.AddOns, projectCommands: commands.ProjectCommands, values: std/algebra.ValueTypes, counts: std/algebra.Counts, taking: commands.Taking, engines: engine.EngineFingerprint }
 - Serves: A single source of truth
 - Part of: Trame on the command line
-- Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands, What a project takes, written
+- Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands, What a project takes, written, The fingerprint of an engine
 
 ### Publish
 
@@ -942,7 +952,7 @@ Standard · `TrameCommands`
 
 - Maintained by: trame
 - Source: Trame, its command line (the entry points of commands, in the module commands)
-- Constants: { program: { value: trame, meaning: The name a person types }, assemble: { value: assemble, meaning: Assembles a component for an environment }, build: { value: build, meaning: Builds the documents of the graph }, dev: { value: dev, meaning: Follows the graph live in the page }, payload: { value: payload, meaning: Writes the graph compiled at a date, for the page }, export: { value: export, meaning: Writes the page, standalone }, publish: { value: publish, meaning: Freezes the published declarations in the lock }, run: { value: run, meaning: Assembles a component, then runs it }, view: { value: view, meaning: Shows a view }, snapshot: { value: snapshot, meaning: Takes the snapshot of the graph }, testKinds: { value: test-kinds, meaning: Tests the laws of the kinds and of the views }, examples: { value: examples, meaning: The examples of the syntax elements not met, with what they write; written again with --accept (since g118) }, promotion: { value: promote, meaning: The step the next generation's shipment deploys: the candidate builds, compares, and with --promote becomes the next generation (since g118; trame advance, Trame's own command, runs the whole) }, audit: { value: audit, meaning: Asks the registry about the packages of the graph, and keeps its answers as evidence }, manifest: { value: manifest, meaning: Writes the packages of the graph, at their versions, and where each library's name leads, into the project's manifest }, release: { value: release, meaning: Freezes a version of the project, a library: its graph, its code and its documents }, deliver: { value: deliver, meaning: Writes the deliveries of the project: a page a browser opens as it is }, ship: { value: ship, meaning: Builds a shipment's artefacts, runs its checks, refuses while an obligation does not hold, deploys it }, evidence: { value: evidence, meaning: Records a piece of evidence a person gives: a check made by hand, a review, a deployment }, doctor: { value: doctor, meaning: Asks the machine whether it runs Trame: files, trees, programs, a server, the time, the registry }, plan: { value: plan, meaning: Says what a build would change against the last one, and writes nothing }, amend: { value: amend, meaning: Changes a chosen value by an amendment, said first, then recorded where the project's amendments go }, registry: { value: registry, meaning: Publishes to the registry of this machine the generations and the releases frozen in the language's home }, upgrade: { value: upgrade, meaning: Moves each package of Trame the project references to the newest version its origin holds, then writes its manifest }, init: { value: init, meaning: Starts a project in the current directory: its configuration, its first module, the guide for agents, its manifest }, help: { value: help, meaning: Says what may be typed: the commands of the engine, those of the project, the views }, fallback: { value: *, meaning: The command that receives a word naming no other one: a view, or a command of the project }, optionPrefix: { value: -, meaning: Opens an option, not a command }, at: { value: --at, meaning: The date at which the graph is compiled }, port: { value: --port, meaning: The port trame dev listens on }, fragment: { value: --fragment, meaning: Writes the page as a fragment, without its document }, env: { value: --env, meaning: The environment a component is assembled for }, all: { value: --all, meaning: Every date, not only the one asked }, history: { value: --history, meaning: With --all, the last days of the project's history too: a version released, evidence given }, accept: { value: --accept, meaning: The differences an advance shows are wanted }, promote: { value: --promote, meaning: The candidate becomes the next generation, with what changes }, migrate: { value: --migrate, meaning: With publish: the published declarations that changed form, not meaning, as the language moved, are published again, with why }, by: { value: --by, meaning: Who gives the evidence, or writes the amendment: the person it is attributed to }, for: { value: --for, meaning: For whom: the person of the role the evidence is theirs, given by an agent (--by) a delegation of the role lets act for them (C4) }, why: { value: --why, meaning: Why an amendment changes the value }, from: { value: --from, meaning: The day an amendment comes into force }, until: { value: --until, meaning: The last day an amendment is in force }, source: { value: --source, meaning: The source that changed a cited value, which the amendment names }, subject: { value: --subject, meaning: What was reviewed: the key of a row of data }, language: { value: --language, meaning: The language a row was reviewed in }, note: { value: --note, meaning: What the evidence says, in words }, url: { value: --url, meaning: Where to read more, or where an artefact was deployed }, dryRun: { value: --dry-run, meaning: Builds and checks, records the evidence, but does not deploy }, restore: { value: --restore, meaning: Given to the launcher: installs, in the pinned generation's folder, the packages it was frozen with }, passed: { value: passed, meaning: The evidence says yes: the check passed, the review approves, the deployment is done }, failed: { value: failed, meaning: The evidence says no: the check failed, the review asks for changes }, separator: { value:  , meaning: Separates the words of a command, and the names of a list given as one parameter } }
+- Constants: { program: { value: trame, meaning: The name a person types }, assemble: { value: assemble, meaning: Assembles a component for an environment }, build: { value: build, meaning: Builds the documents of the graph }, dev: { value: dev, meaning: Follows the graph live in the page }, payload: { value: payload, meaning: Writes the graph compiled at a date, for the page }, export: { value: export, meaning: Writes the page, standalone }, publish: { value: publish, meaning: Freezes the published declarations in the lock }, run: { value: run, meaning: Assembles a component, then runs it }, view: { value: view, meaning: Shows a view }, snapshot: { value: snapshot, meaning: Takes the snapshot of the graph }, testKinds: { value: test-kinds, meaning: Tests the laws of the kinds and of the views }, examples: { value: examples, meaning: The examples of the syntax elements not met, with what they write; written again with --accept (since g118) }, promotion: { value: promote, meaning: The step the next generation's shipment deploys: the candidate builds, compares, and with --promote becomes the next generation (since g118; trame advance, Trame's own command, runs the whole) }, audit: { value: audit, meaning: Asks the registry about the packages of the graph, and keeps its answers as evidence }, manifest: { value: manifest, meaning: Writes the packages of the graph, at their versions, and where each library's name leads, into the project's manifest }, release: { value: release, meaning: Freezes a version of the project, a library: its graph, its code and its documents }, deliver: { value: deliver, meaning: Writes the deliveries of the project: a page a browser opens as it is }, ship: { value: ship, meaning: Builds a shipment's artefacts, runs its checks, refuses while an obligation does not hold, deploys it }, evidence: { value: evidence, meaning: Records a piece of evidence a person gives: a check made by hand, a review, a deployment }, doctor: { value: doctor, meaning: Asks the machine whether it runs Trame: files, trees, programs, a server, the time, the registry }, plan: { value: plan, meaning: Says what a build would change against the last one, and writes nothing }, amend: { value: amend, meaning: Changes a chosen value by an amendment, said first, then recorded where the project's amendments go }, registry: { value: registry, meaning: Publishes to the registry of this machine the generations and the releases frozen in the language's home }, upgrade: { value: upgrade, meaning: Moves each package of Trame the project references to the newest version its origin holds, then writes its manifest }, init: { value: init, meaning: Starts a project in the current directory: its configuration, its first module, the guide for agents, its manifest }, help: { value: help, meaning: Says what may be typed: the commands of the engine, those of the project, the views }, fallback: { value: *, meaning: The command that receives a word naming no other one: a view, or a command of the project }, optionPrefix: { value: -, meaning: Opens an option, not a command }, at: { value: --at, meaning: The date at which the graph is compiled }, port: { value: --port, meaning: The port trame dev listens on }, fragment: { value: --fragment, meaning: Writes the page as a fragment, without its document }, env: { value: --env, meaning: The environment a component is assembled for }, all: { value: --all, meaning: Every date, not only the one asked }, history: { value: --history, meaning: With --all, the last days of the project's history too: a version released, evidence given }, accept: { value: --accept, meaning: The differences an advance shows are wanted }, promote: { value: --promote, meaning: The candidate becomes the next generation, with what changes }, migrate: { value: --migrate, meaning: With publish: the published declarations that changed form, not meaning, as the language moved, are published again, with why }, by: { value: --by, meaning: Who gives the evidence, or writes the amendment: the person it is attributed to }, for: { value: --for, meaning: For whom: the person of the role the evidence is theirs, given by an agent (--by) a delegation of the role lets act for them (C4) }, why: { value: --why, meaning: Why an amendment changes the value }, from: { value: --from, meaning: The day an amendment comes into force }, until: { value: --until, meaning: The last day an amendment is in force }, source: { value: --source, meaning: The source that changed a cited value, which the amendment names }, subject: { value: --subject, meaning: What was reviewed: the key of a row of data }, language: { value: --language, meaning: The language a row was reviewed in }, note: { value: --note, meaning: What the evidence says, in words }, url: { value: --url, meaning: Where to read more, or where an artefact was deployed }, dryRun: { value: --dry-run, meaning: Builds and checks, records the evidence, but does not deploy }, restore: { value: --restore, meaning: Given to the launcher: installs, in the pinned generation's folder, the packages it was frozen with }, passed: { value: passed, meaning: The evidence says yes: the check passed, the review approves, the deployment is done }, failed: { value: failed, meaning: The evidence says no: the check failed, the review asks for changes }, adopted: { value: adopted, meaning: The evidence says a library's decisions are adopted as they say now: the owner of the decision that adopts them takes their reasons (since g141) }, separator: { value:  , meaning: Separates the words of a command, and the names of a list given as one parameter } }
 
 ### Trame's environment
 
@@ -1326,7 +1336,7 @@ Function · `DateBundle` · **held**
 Function · `EngineFingerprint` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes, references: std/engine.ReferenceSyntax }
+- Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
 - Serves: A specification that runs
 - Depends on: Project layout, What an advance assembles, Project, File reading, Paths, Hashing, Length of a fingerprint
 
@@ -1498,7 +1508,7 @@ Requirement · `AcceptCandidate` · **held**
 Decision · `Advancement`
 
 - Decided by: trame
-- Value: { component: TrameCli, environment: Local, page: { component: documents/browser.PageApp, environment: Browser }, terminal: terminal.txt, saves: { reference: reference, candidate: candidate, second: second }, shown: 12 }
+- Value: { component: TrameCli, environment: Local, terminal: terminal.txt, saves: { reference: reference, candidate: candidate, second: second }, shown: 12 }
 
 ### The engine a project runs
 
@@ -1773,7 +1783,7 @@ Architecture decision · `CountsInTheLanguage` · **held**
 - Consequences: A catalog that counts receives the decided language and counts by its plural rules (CLDR, through the platform's Intl), with the forms it writes for each category (one, other, and few or many where a language has them); a catalog of the language written in a file says the language it is written in; lists are joined by Lists, in the decided language; the prelude takes a language wherever it writes words, and has none of its own. The page speaks the decided language until a payload says another.
 - Rejected: The English rule in the prelude, a catalog in French or in Polish would count wrongly; A plural made by adding an s, irregular nouns, and every other language
 - Serves: A single source of truth
-- Applied by: Messages of the compiler, Messages of the views, Messages of trame dev, Messages of the commands, Messages of the scenarios, Messages of an advance
+- Applied by: Messages of the compiler, Messages of the views, Messages of the commands, Messages of the scenarios, Messages of an advance
 
 ### Messages of an advance
 
@@ -1796,15 +1806,6 @@ Message catalog · `CommandMessages`
 ### Messages of the compiler
 
 Message catalog · `CompilerMessages`
-
-- Owner: trame
-- Parameters: { language: messages.Language, lists: documents/language.Lists }
-- Written in: Language
-- Depends on: Language
-
-### Messages of trame dev
-
-Message catalog · `DevMessages`
 
 - Owner: trame
 - Parameters: { language: messages.Language, lists: documents/language.Lists }
@@ -2094,7 +2095,7 @@ Architecture decision · `ThePageIsTheLibrarys` · **held**
 
 - Decided by: trame
 - Context: The page was Trame's: a project could not make its own, nor change its look but by amending Trame's graph. Its HTML, its CSS and its program read nothing of the engine's but the intermediate format and what the page decides.
-- Consequences: Page and the page's program are libs/documents'; the engine bundles the program it assembles for Browser and gives it to Page, with the program's name, the graph packed, its title. Each project will assemble the page with its own choices (trame init writes them, later); until then the engine's program serves every project.
+- Consequences: Page and the page's program are libs/documents'; the engine assembles the program from each project's graph for its environment of a browser, bundles it and gives it to Page, with the program's name, the graph packed, its title. A project chooses what the program runs on (trame init takes the library's composition); no generation freezes a page of its own.
 - Rejected: The page left in Trame, the commands that write it (export, dev) could not leave the engine; The engine writing the whole page through its API, the page's look would stay out of reach of the projects
 - Serves: A specification that runs
 - Applied by: How the engine makes a page
@@ -2348,15 +2349,6 @@ Implementation · `PackagesByOrigin` · **held**
 - Parameters: { path: platform.LocalPaths, registry: platform.LocalRegistry }
 - Depends on: Packages by their local path, Packages from the local registry
 
-### Page resources
-
-Implementation · `PageResources` · **unknown**
-
-- Owner: trame
-- Parameters: { files: platform.EngineFiles, layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax, texts: std/algebra.Texts, sequences: std/algebra.Sequences }
-- Implements: Page resources
-- Depends on: Where the engine's own files are, Project layout, What an advance assembles
-
 ### TypeScript compiler
 
 Implementation · `RealTypeScript` · **held**
@@ -2451,12 +2443,12 @@ Technical choice · `CompilerReadsDeclarations` · **held**
 
 ### The engine's own files sit beside its code
 
-Technical choice · `EngineFilesBesideCode` · **unknown**
+Technical choice · `EngineFilesBesideCode` · **held**
 
 - Decided by: trame
 - Context: A frozen generation runs from its own directory, and reaches the shared language through links.
 - Rejected: A path set in a configuration, one more value to keep in step with where the generation is
-- Chooses: Trame's prelude, Page resources
+- Chooses: Trame's prelude
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -2969,7 +2961,7 @@ Architecture decision · `WordsInCatalogs` · **held**
 - Consequences: A catalog's text is what it declares: it is not a literal to declare. The page, which runs where nothing is wired, calls the catalog of libs/documents' renderers directly. The reader and the checks of a body hold it: a sentence written in a body is a literal, an error.
 - Rejected: Texts in the code, a sentence to change would mean code to change, and no language could replace another
 - Serves: A single source of truth
-- Applied by: Syntax reader, Checks of a body, Messages of the compiler, Messages of the drivers, Messages of the laws, Messages of the views, Messages of the outputs, Messages of trame dev, Messages of the commands, Messages of an advance, Messages of the platform, Messages of the scenarios
+- Applied by: Syntax reader, Checks of a body, Messages of the compiler, Messages of the drivers, Messages of the laws, Messages of the views, Messages of the outputs, Messages of the commands, Messages of an advance, Messages of the platform, Messages of the scenarios
 
 ## Trame · Product
 
@@ -3712,6 +3704,34 @@ Release · `G140`
 - Language archived: 74f7f96426e79144
 - Releases: Trame on the command line
 - Assembled by: Generation 139
+
+### Generation 141
+
+Release · `G141`
+
+- Released by: trame
+- Version: g141
+- Released on: 2026-11-30
+- What changes: An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with
+- Fingerprint: e89876dc34ea7ce4
+- Language: shared
+- Language archived: cbbda95ca5e115af
+- Releases: Trame on the command line
+- Assembled by: Generation 140
+
+### Generation 142
+
+Release · `G142`
+
+- Released by: trame
+- Version: g142
+- Released on: 2026-11-30
+- What changes: One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own
+- Fingerprint: 0122c331c02e4802
+- Language: shared
+- Language archived: cbbda95ca5e115af
+- Releases: Trame on the command line
+- Assembled by: Generation 141
 
 ### Generation 15
 
@@ -5577,14 +5597,6 @@ Artefact · `GraphPage` · **held**
 - Path: trame-page.html
 - Media type: text/html; charset=utf-8
 
-### The page's program
-
-Artefact · `PageProgram` · **held**
-
-- Owner: trame
-- Path: out/browser/page-app.ts
-- Assembled for: Browser
-
 ### The pull requests' workflow
 
 Artefact · `PullRequestWorkflow` · **unknown**
@@ -5672,7 +5684,7 @@ Shipment · `NextGeneration` · **held**
 
 - Owner: trame
 - Target: generation
-- Ships: The candidate engine, The page's program, The graph page
+- Ships: The candidate engine, The graph page
 - Deployed by: Advance
 - Programs assembled for: Local
 - Follows the policy: How a generation is made

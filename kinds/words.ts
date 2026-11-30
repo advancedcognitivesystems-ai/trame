@@ -31,6 +31,8 @@ const body = () => ({
   adrNothingAppliesItYetAWish: () => "Nothing applies it yet: a wish, not a decision",
   adrAdopts: () => "Adopts",
   adrAdoptedBy: () => "Adopted by",
+  adrAdoptionAwaited: (adopted: string, ref: string, owner: string) => `Adopts ${adopted}: its owner has not adopted it yet (trame evidence ${ref} adopted --by ${owner})`,
+  adrAdoptionStale: (at: string, ref: string, owner: string) => `What it adopts has changed since it was adopted on ${at}: to adopt again (trame evidence ${ref} adopted --by ${owner}), or to decide otherwise`,
   adrAdoptsOwn: (title: string) => `It adopts ${title}, which is no library's: a project's own decision is applied, not adopted`,
   bindingUnbacked: () => "No architecture decision of its project applies it: code, not yet a decision (an ADR of the project says why, or adopts a library's)",
   adrNothingProvableAppliesIt: () => "Only nodes that can never have a status apply it: nothing can prove it as it is written",

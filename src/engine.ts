@@ -22,7 +22,7 @@ import { Iso8601 } from "#std/measures"
 import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, StepNames, PreludeApi, LanguageNames } from "./conventions"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, Hashing, KeptResults, Signatures, Process, Terminal, Clock, KeptRuns, RunStore } from "./architecture"
-import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, DevMessages, CommandMessages } from "./messages"
+import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages } from "./messages"
 import { Dates, Lists } from "#documents/language"
 import { Drivers } from "./languages"
 import { LanguageSettings, VisibleText } from "./documents"
@@ -244,7 +244,6 @@ export const EngineFingerprint = fn({
   deps: {
     layout: Layout, advancement: Advancement, language: TypeScript, project: Project, reading: FileReading, paths: Paths, hashing: Hashing,
     sha256: Sha256, encodings: NodeEncodings, fingerprint: Fingerprint, json: JsonFormatting, sequences: Sequences, texts: Texts, values: ValueTypes,
-    references: ReferenceSyntax,
   },
   body: code.file<typeof import("./code/engine/engine-fingerprint").default>("./code/engine/engine-fingerprint.ts"),
 })

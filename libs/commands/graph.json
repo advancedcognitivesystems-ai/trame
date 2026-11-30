@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "nodes": [
     {
       "id": "commands.Build",
@@ -461,9 +461,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "140",
+        "version": "142",
         "joins": "language",
-        "at": "../../generations/g140"
+        "at": "../../generations/g142"
       },
       "diagnostics": []
     },
@@ -976,6 +976,9 @@
           "A graph written by the scenario": "it proves nothing of what the engine gives, which is what the command reads on a machine"
         }
       },
+      "result": {
+        "adopted": "bff16b86"
+      },
       "diagnostics": []
     },
     {
@@ -1179,6 +1182,9 @@
         "rejected": {
           "A renderer of the commands' own": "the walk and the words of the documents repeated"
         }
+      },
+      "result": {
+        "adopted": "dd7e8853"
       },
       "diagnostics": []
     },
@@ -1476,7 +1482,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6965952b"
+        "code": "e950c9d6"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1546,6 +1552,9 @@
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      },
+      "result": {
+        "adopted": "0e132b55"
       },
       "diagnostics": []
     }

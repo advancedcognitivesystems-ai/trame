@@ -1,8 +1,8 @@
 # Generations
 
 A generation is the assembled engine (`gN/out/local/trame-cli.ts`) frozen together with the copy of the graph and of
-the code it was assembled from (`gN/src/`); since g44, with the page it writes, assembled for the browser
-(`gN/out/browser/page-app.ts`), since g39 with the `package.json` and lockfile it was tried with, and since g55 with a
+the code it was assembled from (`gN/src/`); from g44 to g141, with the page it wrote, assembled for the browser
+(`gN/out/browser/page-app.ts`: since g139 each project assembles its own), since g39 with the `package.json` and lockfile it was tried with, and since g55 with a
 copy of the graph and code of Trame's libraries (`gN/std/src/`), whose bodies its program imports. Generation N compiles the engine's graph (`src/` at the root) and assembles
 generation N+1: `trame advance`, which `advance.sh` runs with the generation `trame.json` pins (up to g30, `advance.sh` did the advance
 itself, and `tools/freeze.sh` froze). Each generation's `ORIGIN.md` (`ORIGINE.md` up to g8) says who assembled it, what

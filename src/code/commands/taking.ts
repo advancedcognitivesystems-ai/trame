@@ -10,7 +10,7 @@ import { AmendmentField, AdrEdge, BindingEdge, EdgeName, EnvironmentField, KindN
 import type { FileReading, FileWriting, Layout, Paths } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { ProjectStart, WhatAProjectTakes } from "../../conventions"
-import type { Api as ProjectApi } from "../engine/project"
+import type { Api as ProjectApi, Library } from "../engine/project"
 import type { Api as ReferencesApi } from "./references"
 import type { Ctx } from "./preparation"
 import type { ReferenceSyntax } from "#std/engine"
@@ -54,13 +54,14 @@ export interface Deps {
   values: ProvidedBy<typeof ValueTypes>
 }
 
-/** A project as init sees it: where it is, its title, who runs init, its graph when it reads, the language's home. */
+/** A project as init sees it: where it is, its title, who runs init, its graph when it reads, the libraries it may reference. */
 export interface Taker {
   root: string
   title: string
   owner: string
   ctx?: Ctx
-  home: string
+  /** The libraries the language's home uses, or those the generation that runs was made with (since g141). */
+  libraries: readonly Library[]
 }
 
 const body = (deps: Deps) => {
@@ -106,7 +107,6 @@ const body = (deps: Deps) => {
     // The libraries what it takes is written with, each one the project does not reference yet (but itself, which leads
     // to its own sources).
     const dirs = deps.project.projectDirs(p.root)
-    const home = deps.project.projectDirs(p.home)
     // A library's own decision is applied there, not adopted.
     const adopted = what.adopts.map(parts).filter((n) => n.library !== dirs.name)
     const named = [...places.flatMap((place) => place.takes).map(parts), ...adopted]
@@ -117,7 +117,7 @@ const body = (deps: Deps) => {
       ...packages.filter((v) => v.field(PackageField.joins) === PackageJoins.library).map((v) => String(v.field(PackageField.name))),
       ...dirs.libraries.map((lib) => lib.name),
     ])
-    const missing = home.libraries.filter((lib) => what.libraries.includes(lib.name) && !referenced.has(lib.name) && lib.name !== dirs.name)
+    const missing = p.libraries.filter((lib) => what.libraries.includes(lib.name) && !referenced.has(lib.name) && lib.name !== dirs.name)
     const declared = counts.any(packages) ? missing : []
     // What it serves: what the language it is written in serves, or its first goal; a library it builds on, and the
     // decision, serve it.

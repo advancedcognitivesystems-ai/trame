@@ -623,7 +623,9 @@ language, syntaxes, formats and page files), and a project takes it by a choice 
 (`takes`), with an ADR that adopts the library's decision; `trame init` writes it (`src/taken.ts`), and the page's
 program is assembled from each project's graph. The language the documents are written in is libs/documents' decision.
 Since g140 the engine keeps none of plan, build, snapshot, view, payload, export and dev: it compiles, dispatches, and
-keeps `init`, `doctor`, `help` and `manifest`, with the commands of the SDLC that are its own. Governance is rules too: a `rule` applies a requirement of
+keeps `init`, `doctor`, `help` and `manifest`, with the commands of the SDLC that are its own. An adoption is its
+owner's act since g141: a record of evidence, sealed and tied to the fingerprint of the library's decisions it adopts,
+which expires when a version of the library changes them, so that the owner adopts again or decides otherwise. Governance is rules too: a `rule` applies a requirement of
 `#std/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with its parameters, and says why
 through what it serves or the ADR that applies it, instead of hiding a function.
 

@@ -108,6 +108,10 @@ export const HoleCode = {
   adrUnprovable: "adr-unprovable",
   /** A technical choice no architecture decision of its project applies: code, not yet a decision (the law of choices, E3). */
   choiceUnbacked: "choice-unbacked",
+  /** An architecture decision that adopts a library's, which its owner has not adopted by a record of evidence yet (since g141). */
+  adoptionAwaited: "adoption-awaited",
+  /** An architecture decision whose owner adopted a library's that has changed since: to adopt again, or to decide otherwise (since g141). */
+  adoptionStale: "adoption-stale",
   /** An architecture decision that adopts what is no library's architecture decision (E3). */
   adoptionNotOfALibrary: "adoption-not-of-a-library",
   portUnrealized: "port-unrealized",
@@ -493,7 +497,7 @@ export type ActorSort = (typeof ActorSort)[keyof typeof ActorSort]
  * Where a piece of evidence of the SDLC comes from: an artefact built, a check run or signed, a review given, a
  * deployment made, a shipment finished.
  */
-export const EvidenceSource = { built: "built", check: "check", review: "review", deployed: "deployed", shipped: "shipped" } as const
+export const EvidenceSource = { built: "built", check: "check", review: "review", deployed: "deployed", shipped: "shipped", adopted: "adopted" } as const
 export type EvidenceSource = ValueOf<typeof EvidenceSource>
 
 /**

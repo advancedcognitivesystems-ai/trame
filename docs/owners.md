@@ -1,6 +1,6 @@
 # Owners
 
-*What each person must decide, settle or watch on 29 November 2026, and what they own.*
+*What each person must decide, settle or watch on 30 November 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
@@ -60,7 +60,6 @@
 | [Process log](architecture.md#ProcessLog) | Port |  |
 | [Programs](architecture.md#Programs) | Port |  |
 | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | Architecture rule | **held** |
-| [Page resources](architecture.md#Resources) | Port |  |
 | [Where runs are kept](architecture.md#RunStore) | Port |  |
 | [A session of Claude Code](architecture.md#Session) | Environment |  |
 | [Signatures](architecture.md#Signatures) | Port |  |
@@ -73,6 +72,8 @@
 | [Write log](architecture.md#WriteLog) | Port |  |
 | [Trame's page, assembled](browser.md#OurPageAssembled) | Architecture decision | **held** |
 | [The browser runs the page](browser.md#TheBrowserRunsThePage) | Technical choice | **held** |
+| [An adoption recorded](command-scenarios.md#AdoptionRecorded) | Scenario | **held** |
+| [What an adoption is checked with](command-scenarios.md#AdoptionSamples) | Decision |  |
 | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | Scenario | **held** |
 | [What the engines an advance starts answer in a scenario](command-scenarios.md#AdvanceSamples) | Decision |  |
 | [What an amendment is checked with](command-scenarios.md#AmendmentSamples) | Decision |  |
@@ -242,7 +243,6 @@
 | [Messages of the commands](messages.md#CommandMessages) | Message catalog |  |
 | [Messages of the compiler](messages.md#CompilerMessages) | Message catalog |  |
 | [A catalog counts in its language](messages.md#CountsInTheLanguage) | Architecture decision | **held** |
-| [Messages of trame dev](messages.md#DevMessages) | Message catalog |  |
 | [Messages of the drivers](messages.md#DriverMessages) | Message catalog |  |
 | [Words of Trame's views](messages.md#EngineViewWords) | Message catalog |  |
 | [Words of the kinds](messages.md#KindWords) | Message catalog |  |
@@ -281,7 +281,7 @@
 | [Trees on disk](platform.md#DiskTrees) | Implementation | **held** |
 | [System files, for writing](platform.md#DiskWriting) | Implementation | **held** |
 | [Where the engine's own files are](platform.md#EngineFiles) | Decision |  |
-| [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) | Technical choice | **unknown** |
+| [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) | Technical choice | **held** |
 | [esbuild](platform.md#Esbuild) | Implementation | **unknown** |
 | [esbuild bundles the page's program](platform.md#EsbuildBundles) | Technical choice | **unknown** |
 | [Example process](platform.md#ExampleProcess) | Function | **held** |
@@ -310,7 +310,6 @@
 | [npm's reports](platform.md#NpmReports) | Implementation | **held** |
 | [Packages by their origin](platform.md#PackagesByOrigin) | Implementation | **held** |
 | [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin) | Technical choice | **held** |
-| [Page resources](platform.md#PageResources) | Implementation | **unknown** |
 | [TypeScript compiler](platform.md#RealTypeScript) | Implementation | **held** |
 | [Results kept in the process](platform.md#ResultsInTheProcess) | Implementation | **held** |
 | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) | Technical choice | **held** |
@@ -422,6 +421,8 @@
 | [Generation 139](releases.md#G139) | Release |  |
 | [Generation 14](releases.md#G14) | Release |  |
 | [Generation 140](releases.md#G140) | Release |  |
+| [Generation 141](releases.md#G141) | Release |  |
+| [Generation 142](releases.md#G142) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
@@ -582,7 +583,6 @@
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | Function | **held** |
 | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | Function | **held** |
 | [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios) | Technical choice | **held** |
-| [The page's program](sdlc.md#PageProgram) | Artefact | **held** |
 | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |

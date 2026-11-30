@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 29 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -79,9 +79,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 140
+- Version: 142
 - How it joins the graph: language
-- Its path: ../../generations/g140
+- Its path: ../../generations/g142
 - Serves: The machine is asked once
 
 ### The people of the repository
