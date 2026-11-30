@@ -2102,3 +2102,18 @@ export const G141 = release({
   archive: "cbbda95ca5e115af",
   assembledBy: G140,
 })
+
+/**
+ * Generation 142
+ */
+export const G142 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g142",
+  date: "2026-11-30",
+  what: "One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own",
+  fingerprint: "0122c331c02e4802",
+  language: "shared",
+  archive: "cbbda95ca5e115af",
+  assembledBy: G141,
+})
