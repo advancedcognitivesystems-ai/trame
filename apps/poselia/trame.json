@@ -11,11 +11,15 @@
     },
     "geometry": {
       "at": ".trame/geometry",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     "judgment": {
       "at": ".trame/judgment",
       "version": "0.1.0"
+    },
+    "machine": {
+      "at": ".trame/machine",
+      "version": "0.1.1"
     },
     "team": {
       "at": ".trame/team",
@@ -23,7 +27,7 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.36.1"
+      "version": "0.37.0"
     },
     "commands": {
       "at": ".trame/commands",

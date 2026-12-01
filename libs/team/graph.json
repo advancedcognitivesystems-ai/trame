@@ -248,7 +248,7 @@
       },
       "result": {
         "path": "src",
-        "code": "7da81e46"
+        "code": "4a20d22b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -334,9 +334,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
-        "at": "../../std/releases/0.36.1"
+        "at": "../../std/releases/0.37.0"
       },
       "diagnostics": []
     },

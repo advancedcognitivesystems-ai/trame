@@ -32,7 +32,7 @@ Source: HCL Native Syntax Specification (hashicorp/hcl v2, hclsyntax/spec.md); T
 | `closeBracket` | `]` | Closes what [ opened |
 
 - Maintained by: trame
-- Refines: [Text file](../std/releases/0.36.1/docs/text.md#TextFile)
+- Refines: [Text file](../std/releases/0.37.0/docs/text.md#TextFile)
 - Defines: [Attribute](#HclAttribute), [Comment](#HclComment), [Text](#HclString), [Value](#HclValue), [Module call](#ModuleBlock)
 - Used by: [Attribute](#HclAttribute), [Comment](#HclComment), [Text](#HclString), [Value](#HclValue), [Module call](#ModuleBlock), [Checks of a Terraform module](#TerraformChecks), [Terraform writer](#TerraformWriter)
 - Defines the language: [Terraform](#Terraform)
@@ -154,7 +154,7 @@ Section: Template Expressions (quoted templates, escape sequences) · `https://g
 | `"a \"b\"\n${c} %{d}"` | `"\"a \\\"b\\\"\\n$${c} %%{d}\""` | held, read as Terraform |
 
 - Owner: trame
-- Parameters: `standard` ← [HCL](#HclSyntax) · `terraform` ← [Terraform](#Terraform) · `ecma` ← [ECMAScript](../std/releases/0.36.1/docs/ecmascript.md#EcmaScript) · `counts` ← [Counts](../std/releases/0.36.1/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.36.1/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.36.1/docs/algebra.md#Texts)
+- Parameters: `standard` ← [HCL](#HclSyntax) · `terraform` ← [Terraform](#Terraform) · `ecma` ← [ECMAScript](../std/releases/0.37.0/docs/ecmascript.md#EcmaScript) · `counts` ← [Counts](../std/releases/0.37.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.37.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.37.0/docs/algebra.md#Texts)
 - Body: inline, in the declaration
 - Read as: { before: x = , after:  }
 - Defined by: [HCL](#HclSyntax)
@@ -188,7 +188,7 @@ Section: Expressions (literal values, collection values) · `https://github.com/
 | `null` | `"null"` | held, read as Terraform |
 
 - Owner: trame
-- Parameters: `standard` ← [HCL](#HclSyntax) · `text` ← [Text](#HclString) · `values` ← [Types of values](../std/releases/0.36.1/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.36.1/docs/algebra.md#Counts)
+- Parameters: `standard` ← [HCL](#HclSyntax) · `text` ← [Text](#HclString) · `values` ← [Types of values](../std/releases/0.37.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.37.0/docs/algebra.md#Counts)
 - Body: inline, in the declaration
 - Read as: { before: x = , after:  }
 - Defined by: [HCL](#HclSyntax)
@@ -215,7 +215,7 @@ Section: Structural Elements (blocks); Terraform: Module Blocks · `https://deve
 | `"Cache2Db", []` | `"module \"cache2_db\" {\n}"` | held, read as Terraform |
 
 - Owner: trame
-- Parameters: `standard` ← [HCL](#HclSyntax) · `modules` ← [Terraform modules](#TerraformModules) · `text` ← [Text](#HclString) · `texts` ← [Texts](../std/releases/0.36.1/docs/algebra.md#Texts)
+- Parameters: `standard` ← [HCL](#HclSyntax) · `modules` ← [Terraform modules](#TerraformModules) · `text` ← [Text](#HclString) · `texts` ← [Texts](../std/releases/0.37.0/docs/algebra.md#Texts)
 - Body: inline, in the declaration
 - Defined by: [HCL](#HclSyntax)
 - Read in: [Terraform](#Terraform)
@@ -341,7 +341,7 @@ How its driver answers each check every body owes
 
 - Owner: trame
 - Defined by: [HCL](#HclSyntax)
-- Queries written in: [tree-sitter queries](../std/releases/0.36.1/docs/languages.md#TreeSitterQueries)
+- Queries written in: [tree-sitter queries](../std/releases/0.37.0/docs/languages.md#TreeSitterQueries)
 - Read by: [Syntax reader](syntax.md#SyntaxReader)
 - Uses: [Grammar of HCL](packages.md#HclGrammar)
 - Used by: [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [Drivers](languages.md#Drivers), [Text](#HclString)
@@ -381,7 +381,7 @@ What each type of resource or data source a module asks for may do, in the words
 What only Terraform's reading tells (P4, since g144): what each resource and data source a module asks for may do, from the table of Terraform's resources (nothing, for a type nobody describes there); and whether the value the graph passes each variable has the type the variable declares (a type it cannot read is said, never passed over).
 
 - Owner: trame
-- Parameters: `types` ← [Terraform's types](#TerraformTypes) · `hcl` ← [HCL](#HclSyntax) · `resources` ← [What Terraform's resources may do](#TerraformEffects) · `texts` ← [Texts](../std/releases/0.36.1/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.36.1/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.36.1/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
+- Parameters: `types` ← [Terraform's types](#TerraformTypes) · `hcl` ← [HCL](#HclSyntax) · `resources` ← [What Terraform's resources may do](#TerraformEffects) · `texts` ← [Texts](../std/releases/0.37.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.37.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.37.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
 - Body: `./code/terraform/checks.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked)
@@ -396,7 +396,7 @@ What only Terraform's reading tells (P4, since g144): what each resource and dat
 Writes the infrastructure of the provisioned implementations of an assembly: the call of each module, with the values of the graph and, beside each one, the node it comes from. What it writes is read back before it is written (Drivers).
 
 - Owner: trame
-- Parameters: `syntax` ← [HCL](#HclSyntax) · `modules` ← [Terraform modules](#TerraformModules) · `layout` ← [Project layout](conventions.md#Layout) · `specifiers` ← [Node.js module specifiers](../std/releases/0.36.1/docs/system.md#NodeModuleSpecifiers) · `comment` ← [Comment](#HclComment) · `text` ← [Text](#HclString) · `value` ← [Value](#HclValue) · `attribute` ← [Attribute](#HclAttribute) · `block` ← [Module call](#ModuleBlock) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.36.1/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.36.1/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.36.1/docs/algebra.md#Texts) · `dates` ← [Dates](../libs/documents/releases/0.6.2/docs/language.md#Dates) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
+- Parameters: `syntax` ← [HCL](#HclSyntax) · `modules` ← [Terraform modules](#TerraformModules) · `layout` ← [Project layout](conventions.md#Layout) · `specifiers` ← [Node.js module specifiers](../std/releases/0.37.0/docs/system.md#NodeModuleSpecifiers) · `comment` ← [Comment](#HclComment) · `text` ← [Text](#HclString) · `value` ← [Value](#HclValue) · `attribute` ← [Attribute](#HclAttribute) · `block` ← [Module call](#ModuleBlock) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.37.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.37.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.37.0/docs/algebra.md#Texts) · `dates` ← [Dates](../libs/documents/releases/0.6.2/docs/language.md#Dates) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
 - Body: `./code/terraform/writer.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)

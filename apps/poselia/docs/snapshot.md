@@ -843,10 +843,10 @@ Package · `Geometry`
 
 - Owner: ghalaax
 - Name: geometry
-- Version: 0.2.0
+- Version: 0.2.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/geometry/releases/0.2.0
+- Its path: ../../libs/geometry/releases/0.2.1
 - Serves: Practise yoga on one's own, guided
 
 ### The judgment
@@ -873,6 +873,18 @@ Package · `Language`
 - Its path: ../../generations/g145
 - Serves: Practise yoga on one's own, guided
 
+### The questions of the machine
+
+Package · `MachineQuestions`
+
+- Owner: ghalaax
+- Name: machine
+- Version: 0.1.1
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../../libs/machine/releases/0.1.1
+- Serves: Practise yoga on one's own, guided
+
 ### The people of the repository
 
 Package · `People`
@@ -891,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.36.1
+- Version: 0.37.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.36.1
+- Its path: ../../std/releases/0.37.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1311,6 +1323,14 @@ Scenario · `PracticeFollowsTheBreath` · **held**
 
 ## Poselia · SDLC
 
+### The machines Poselia is shipped from
+
+Decision · `OurMachines`
+
+- Decided by: ghalaax
+- Value: { systems: linux, darwin, node: 22 }
+- Rejected: Windows too, trame.sh, which runs every command, is a POSIX shell script, and the links under .trame are symbolic ones; Node 20, the engine's loader registers its hooks with module.registerHooks, which Node 22 brings
+
 ### How the page is opened
 
 Decision · `PageOpening`
@@ -1349,6 +1369,17 @@ Decision · `ServedPage`
 - Value: { path: public/index.html }
 - Rejected: A file per version, a person opens one address; the dossiers keep which version was placed, and when
 
+### The machine is asked first
+
+Architecture decision · `MachineAskedFirst` · **unknown**
+
+- Decided by: ghalaax
+- Context: A machine whose browsers had moved refused the check of the page in Chromium, and nothing had said why before the check ran.
+- Consequences: A preview or a public version is shipped only from a machine that has what Poselia needs, as trame doctor finds it; what it lacks is said by the question that failed.
+- Rejected: Questions of Poselia's own, each would be written again beside the library that already asks it, and a provider's version would move without them
+- Serves: Practise yoga on one's own, guided
+- Applied by: What the machine must have, The machine has what Poselia needs
+
 ### The SDLC is in the graph
 
 Architecture decision · `SdlcInTheGraph` · **unknown**
@@ -1380,6 +1411,14 @@ Architecture rule · `AdrsServeTheProduct` · **held**
 Architecture rule · `CodeServesTheProduct` · **held**
 
 - Owner: ghalaax
+
+### What the machine runs, for Poselia
+
+Function · `OurMachineSettings` · **unknown**
+
+- Owner: ghalaax
+- Parameters: { machines: sdlc.OurMachines }
+- Depends on: The machines Poselia is shipped from
 
 ### What the page is asked
 
@@ -1442,6 +1481,15 @@ Technical choice · `SdlcInMemory` · **held**
 - Context: A program of the SDLC is code like the app's: its scenarios play it before it runs on a machine.
 - In: Test
 
+### What the machine must have
+
+Technical choice · `WhatTheMachineMustHave` · **unknown**
+
+- Decided by: ghalaax
+- Context: The check of the page opens it in Chromium, which Playwright must find where its version expects it; trame.sh and the engine's loader need a POSIX system and Node 22, the repository Git.
+- Chooses: What the machine runs, for Poselia
+- In: A machine
+
 ### A machine
 
 Environment · `Machine`
@@ -1493,7 +1541,7 @@ Artefact · `PageFile` · **unknown**
 
 ### The preview's script
 
-Artefact · `PreviewScript` · **held**
+Artefact · `PreviewScript` · **unknown**
 
 - Owner: ghalaax
 - Path: scripts/ship-preview.sh
@@ -1502,7 +1550,7 @@ Artefact · `PreviewScript` · **held**
 
 ### The preview's workflow
 
-Artefact · `PreviewWorkflow` · **held**
+Artefact · `PreviewWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-preview.yml
@@ -1528,6 +1576,14 @@ Artefact · `ThePoseliaApp` · **unknown**
 - Owner: ghalaax
 - Path: src
 - A version of the project: true
+
+### The machine has what Poselia needs
+
+Check · `MachineAsked` · **unknown**
+
+- Owner: ghalaax
+- Run by the engine's command: doctor
+- Verifies: What the machine runs, for Poselia
 
 ### On a phone
 
@@ -1572,6 +1628,7 @@ Shipment · `Preview` · **unknown**
 - Owner: ghalaax
 - Target: preview
 - Ships: Poselia's page
+- Requires: The machine has what Poselia needs
 - Deployed by: Place the page
 - Programs assembled for: A machine
 - Follows the policy: The way of a preview
@@ -1583,13 +1640,14 @@ Shipment · `PublicVersion` · **unknown**
 - Owner: ghalaax
 - Target: public
 - Ships: Poselia's page
+- Requires: The machine has what Poselia needs
 - Deployed by: Place the page
 - Programs assembled for: A machine
 - Follows the policy: The way of a public version
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: ghalaax
 - Target: repository

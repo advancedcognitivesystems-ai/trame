@@ -1544,6 +1544,18 @@ Release · `R0_36_1`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.37.0
+
+Release · `R0_37_0`
+
+- Released by: trame
+- Version: 0.37.0
+- Released on: 2026-12-01
+- What changes: The module that led the generations frozen with std 0.34.0 to the judgment's obligations is gone: every project runs a generation frozen with 0.35.0 or later
+- Fingerprint: a418b6676526197d
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -2194,7 +2206,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2202,7 +2214,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

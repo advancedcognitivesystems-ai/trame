@@ -114,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.36.1
+- Version: 0.37.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.36.1
+- Its path: ../../std/releases/0.37.0
 - Serves: The machine is asked once
 
 ## Machine · Product

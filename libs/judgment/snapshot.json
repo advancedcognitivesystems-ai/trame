@@ -492,6 +492,233 @@
       }
     },
     {
+      "id": "obligations.Applied",
+      "kind": "requirement",
+      "title": "The decisions a shipment applies hold",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.AppliedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the decisions applied",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Checked",
+      "kind": "requirement",
+      "title": "The artefacts a shipment ships are checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "constants": {
+          "every": {
+            "value": "all",
+            "meaning": "The word of CheckWays that takes every check of the artefacts, those made by hand too"
+          }
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.CheckedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the artefacts checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.CheckWays",
+      "kind": "vocabulary",
+      "title": "Ways of checking",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "programs": "The checks a program of the SDLC runs: what a machine proves alone",
+          "all": "Every check of the artefacts, those made by hand and signed by a role too"
+        }
+      }
+    },
+    {
+      "id": "obligations.Identified",
+      "kind": "requirement",
+      "title": "Who calls a shipment's programs is identified",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.IdentifiedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of who calls",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Preceded",
+      "kind": "requirement",
+      "title": "The artefacts a shipment ships were shipped first by those that precede it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.PrecededCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the stages",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Published",
+      "kind": "requirement",
+      "title": "What people decided is published",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.PublishedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of what is published",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Reviewed",
+      "kind": "requirement",
+      "title": "The data a shipment carries is reviewed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.ReviewedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the data reviewed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Ruled",
+      "kind": "requirement",
+      "title": "The project's rules hold",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.RuledCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the rules held",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Safe",
+      "kind": "requirement",
+      "title": "The packages a shipment uses are safe",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.SafeCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the packages safe",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Served",
+      "kind": "requirement",
+      "title": "The product a shipment serves holds",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.ServedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the product served",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Verified",
+      "kind": "requirement",
+      "title": "The code a shipment ships is verified",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.VerifiedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the code verified",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "packages.commandsLibrary",
       "kind": "package",
       "title": "commands",
@@ -560,9 +787,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
-        "at": "../../std/releases/0.36.1"
+        "at": "../../std/releases/0.37.0"
       }
     },
     {
@@ -996,7 +1223,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-pull-request.yml",
@@ -1015,7 +1242,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1205,6 +1432,111 @@
       "from": "hardening.Raising",
       "to": "product.JudgedAsAProjectWants",
       "kind": "serves"
+    },
+    {
+      "from": "obligations.Applied",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.AppliedCriteria",
+      "to": "obligations.Applied",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Checked",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.CheckedCriteria",
+      "to": "obligations.Checked",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.CheckWays",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "obligations.Identified",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.IdentifiedCriteria",
+      "to": "obligations.Identified",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Preceded",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PrecededCriteria",
+      "to": "obligations.Preceded",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Published",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PublishedCriteria",
+      "to": "obligations.Published",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Reviewed",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.ReviewedCriteria",
+      "to": "obligations.Reviewed",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Ruled",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.RuledCriteria",
+      "to": "obligations.Ruled",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Safe",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.SafeCriteria",
+      "to": "obligations.Safe",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Served",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.ServedCriteria",
+      "to": "obligations.Served",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Verified",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.VerifiedCriteria",
+      "to": "obligations.Verified",
+      "kind": "accepts"
     },
     {
       "from": "packages.commandsLibrary",
@@ -1488,8 +1820,18 @@
     },
     {
       "from": "sdlc.CodeVerified",
+      "to": "obligations.Verified",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.CodeVerified",
       "to": "product.VersionsThatHold",
       "kind": "serves"
+    },
+    {
+      "from": "sdlc.DecisionsApplied",
+      "to": "obligations.Applied",
+      "kind": "applies"
     },
     {
       "from": "sdlc.DecisionsApplied",
@@ -1508,6 +1850,11 @@
     },
     {
       "from": "sdlc.PackagesSafe",
+      "to": "obligations.Safe",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.PackagesSafe",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -1520,6 +1867,11 @@
       "from": "sdlc.PullRequestWorkflow",
       "to": "sdlc.PullRequestsOnGitHub",
       "kind": "settings"
+    },
+    {
+      "from": "sdlc.RequirementsServed",
+      "to": "obligations.Served",
+      "kind": "applies"
     },
     {
       "from": "sdlc.RequirementsServed",

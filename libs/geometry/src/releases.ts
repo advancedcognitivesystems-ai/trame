@@ -31,3 +31,16 @@ export const R0_2_0 = release({
   language: "shared",
   serves: [GeometryWrittenOnce],
 })
+
+/**
+ * Version 0.2.1
+ */
+export const R0_2_1 = release({
+  owner: "ghalaax",
+  version: "0.2.1",
+  date: "2026-12-01",
+  what: "On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obligations (P4), its commands and page taken from the libraries",
+  fingerprint: "67a3dd14df7f4096",
+  language: "shared",
+  serves: [GeometryWrittenOnce],
+})

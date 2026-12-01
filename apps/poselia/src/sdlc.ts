@@ -1,6 +1,6 @@
 /** Poselia · SDLC */
 
-import { code, EdgeName, KindName, Severity } from "#trame/kernel"
+import { code, EdgeName, EngineCommand, KindName, Severity } from "#trame/kernel"
 import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
 import { component } from "#trame/kinds/component"
@@ -20,13 +20,15 @@ import { adr } from "#trame/kinds/adr"
 import { scenario } from "#trame/kinds/scenario"
 import {
   ProgramCommands, CommandsInTheEngine, Files, FilesKept, MachineFiles, FilesInMemory, HeadlessBrowser, PlaywrightBrowser, BrowserScripted, BrowserInMemory,
+  PlaywrightBrowserInstalled,
 } from "#std/tooling"
+import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { Reaches, Linked } from "#judgment/rules"
 import { Migrated } from "#data/obligations"
 import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Published } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { ShellScript } from "#ci/shell"
-import { Adapter, Strategy } from "#std/patterns"
+import { Adapter, Plugin, Strategy } from "#std/patterns"
 import { Html, Css } from "#std/html"
 import { ExitStatus } from "#std/system"
 import { Counts } from "#std/algebra"
@@ -103,6 +105,56 @@ export const SdlcInMemory = binding({
   environments: [Test],
   follows: [Strategy],
   context: "A program of the SDLC is code like the app's: its scenarios play it before it runs on a machine.",
+})
+
+/**
+ * The machines Poselia is shipped from
+ * The systems its programs run on, as Node names them, and the least major of Node they need: what the questions of
+ * the machine read. Linux and macOS, where its author works and GitHub's runners ship the preview; Node 22, which the
+ * runners install.
+ */
+export const OurMachines = decision<MachineRequired>({
+  owner: "ghalaax",
+  value: { systems: ["linux", "darwin"], node: 22 },
+  rejected: {
+    "Windows too": "trame.sh, which runs every command, is a POSIX shell script, and the links under .trame are symbolic ones",
+    "Node 20": "the engine's loader registers its hooks with module.registerHooks, which Node 22 brings",
+  },
+})
+
+/**
+ * What the machine runs, for Poselia
+ * The settings of the questions of the machine: Poselia's decision about its machines.
+ */
+export const OurMachineSettings = fn({
+  owner: "ghalaax", implements: [WhatTheMachineRuns],
+  deps: { machines: OurMachines },
+  body: ({ machines }) => ({ required: () => machines }),
+})
+
+/**
+ * What the machine must have
+ * trame doctor asks, besides what the engine asks, what Poselia needs of the machine it ships from: the browser the
+ * version of Playwright std uses drives, installed (std's add-on, with its adapter); a system Poselia runs on, Node
+ * recent enough and Git installed (libs/machine), as Poselia's decision about its machines says.
+ */
+export const WhatTheMachineMustHave = binding({
+  owner: "ghalaax",
+  chooses: [PlaywrightBrowserInstalled, SystemSupported, NodeRecentEnough, GitInstalled, OurMachineSettings],
+  environments: [Machine],
+  follows: [Plugin],
+  context: "The check of the page opens it in Chromium, which Playwright must find where its version expects it; trame.sh and the engine's loader need a POSIX system and Node 22, the repository Git.",
+})
+
+/**
+ * The machine has what Poselia needs
+ * trame doctor, run by the engine that ships, asks what Poselia chooses to ask besides the engine's own questions: the
+ * browser Playwright drives, the system, Node, Git. It proves the add-ons, which no program of Poselia wires: the engine
+ * takes them from the graph when it asks.
+ */
+export const MachineAsked = check({
+  owner: "ghalaax", on: [], command: EngineCommand.doctor,
+  verifies: [PlaywrightBrowserInstalled, SystemSupported, NodeRecentEnough, GitInstalled, OurMachineSettings],
 })
 
 /**
@@ -315,13 +367,14 @@ export const PreviewMode = policy({ owner: "ghalaax", obligations: [CodeVerified
 
 /**
  * A preview
- * The page as it is, for its author and the few people they show it to, the way of a preview. Placed where it is
- * served.
+ * The page as it is, for its author and the few people they show it to, the way of a preview, from a machine that has
+ * what Poselia needs. Placed where it is served.
  */
 export const Preview = shipment({
   owner: "ghalaax",
   target: "preview",
   ships: [PageFile],
+  requires: [MachineAsked],
   policy: PreviewMode,
   deploys: [PlaceThePage],
   environment: Machine,
@@ -354,13 +407,14 @@ export const PublicMode = policy({
 /**
  * A public version
  * The page for anyone, the way of a public version: the page the preview shipped first, promoted as it is, never built
- * again; the checks on a phone, the content reviewed by a teacher, the product's requirements held. Placed where it is
- * served.
+ * again; the checks on a phone, the content reviewed by a teacher, the product's requirements held, from a machine that
+ * has what Poselia needs. Placed where it is served.
  */
 export const PublicVersion = shipment({
   owner: "ghalaax",
   target: "public",
   ships: [PageFile],
+  requires: [MachineAsked],
   policy: PublicMode,
   deploys: [PlaceThePage],
   environment: Machine,
@@ -527,6 +581,21 @@ export const SdlcInTheGraph = adr({
     Preview, PublicVersion, PageOpens, OnAPhone, ContentReviewed, OpenThePage, PlaceThePage, CodeServesTheProduct, AdrsServeTheProduct,
     PreviewWorkflow, PreviewScript, RunnersWritten, OnTheMachine, SdlcInMemory,
   ],
+})
+
+/**
+ * The machine is asked first
+ * Before a version is checked and placed, trame doctor asks the machine it ships from what Poselia needs of it: a
+ * question each, an add-on a provider's adapter or libs/machine offers, chosen here with Poselia's decision about its
+ * machines.
+ */
+export const MachineAskedFirst = adr({
+  owner: "ghalaax",
+  context: "A machine whose browsers had moved refused the check of the page in Chromium, and nothing had said why before the check ran.",
+  consequences: "A preview or a public version is shipped only from a machine that has what Poselia needs, as trame doctor finds it; what it lacks is said by the question that failed.",
+  rejected: { "Questions of Poselia's own": "each would be written again beside the library that already asks it, and a provider's version would move without them" },
+  serves: [PractiseGuided],
+  appliedBy: [WhatTheMachineMustHave, MachineAsked],
 })
 
 /**

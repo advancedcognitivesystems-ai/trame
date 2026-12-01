@@ -32,7 +32,7 @@
     "#documents/*": "./libs/documents/releases/0.6.2/src/*.ts",
     "#judgment/*": "./libs/judgment/releases/0.1.0/src/*.ts",
     "#machine/*": "./libs/machine/releases/0.1.1/src/*.ts",
-    "#std/*": "./std/releases/0.36.1/src/*.ts",
+    "#std/*": "./std/releases/0.37.0/src/*.ts",
     "#team/*": "./libs/team/releases/0.1.0/src/*.ts",
     "#trame/internal": "./trame/internal.ts",
     "#trame/kernel": "./trame/kernel.ts",

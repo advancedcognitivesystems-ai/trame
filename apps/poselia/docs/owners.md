@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
-| ghalaax | 0 | 0 | 16 | 231 |
+| ghalaax | 0 | 0 | 23 | 237 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -51,17 +51,24 @@
 |---|---|---|---|---|---|
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
+| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The page opens](sdlc.md#PageOpens) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's script](sdlc.md#PreviewScript) | ghalaax |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's workflow](sdlc.md#PreviewWorkflow) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: On a phone is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content, reviewed is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: A page first, the phones after is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content is data, behind a port is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Said aloud, the screen awake is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: The preview's script is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: The preview's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
 | warning | `role-empty` | Nobody holds this role yet | [A teacher who practises](sdlc.md#Teachers) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia](sdlc.md#ThePoseliaApp) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
@@ -171,6 +178,7 @@
 | [Data](packages.md#Data) | Package |  |
 | [Geometry](packages.md#Geometry) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
+| [The questions of the machine](packages.md#MachineQuestions) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [The standard library](packages.md#StandardLibrary) | Package |  |
 | [How a movement eases](practice.md#BreathEasing) | Decision |  |
@@ -233,11 +241,15 @@
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
 | [What the device keeps, migrated](sdlc.md#KeptMigrates) | Obligation |  |
 | [A machine](sdlc.md#Machine) | Environment |  |
+| [The machine has what Poselia needs](sdlc.md#MachineAsked) | Check | **unknown** |
+| [The machine is asked first](sdlc.md#MachineAskedFirst) | Architecture decision | **unknown** |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
 | [On a phone](sdlc.md#OnAPhone) | Check | **unknown** |
 | [On the machine](sdlc.md#OnTheMachine) | Technical choice | **unknown** |
 | [The page is opened as a person would](sdlc.md#OpeningThePage) | Scenario | **held** |
 | [Open the page](sdlc.md#OpenThePage) | Entry point | **held** |
+| [The machines Poselia is shipped from](sdlc.md#OurMachines) | Decision |  |
+| [What the machine runs, for Poselia](sdlc.md#OurMachineSettings) | Function | **unknown** |
 | [The packages are safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [Poselia's page](sdlc.md#PageFile) | Artefact | **unknown** |
 | [How the page is opened](sdlc.md#PageOpening) | Decision |  |
@@ -250,8 +262,8 @@
 | [A preview](sdlc.md#Preview) | Shipment | **unknown** |
 | [The way of a preview](sdlc.md#PreviewMode) | Policy |  |
 | [When the preview runs on GitHub, and what it keeps there](sdlc.md#PreviewOnGitHub) | Decision |  |
-| [The preview's script](sdlc.md#PreviewScript) | Artefact | **held** |
-| [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **held** |
+| [The preview's script](sdlc.md#PreviewScript) | Artefact | **unknown** |
+| [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **unknown** |
 | [The product holds](sdlc.md#ProductServed) | Obligation |  |
 | [The page is checked by programs](sdlc.md#ProgramChecks) | Obligation |  |
 | [The way of a public version](sdlc.md#PublicMode) | Policy |  |
@@ -260,7 +272,7 @@
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The rules of the app hold](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [What the scenarios of the SDLC check](sdlc.md#SdlcChecks) | Message catalog |  |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | Architecture decision | **unknown** |
@@ -269,6 +281,7 @@
 | [Where the page is served](sdlc.md#ServedPage) | Decision |  |
 | [A teacher who practises](sdlc.md#Teachers) | Role |  |
 | [Poselia](sdlc.md#ThePoseliaApp) | Artefact | **unknown** |
+| [What the machine must have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |
 | [A phase set by the person](settings.md#AdjustedBreath) | Requirement | **held** |
 | [Criteria of a phase set by the person](settings.md#AdjustedBreathCriteria) | Acceptance criteria | **held** |
 | [The person's breath, kept](settings.md#Breath) | Entity | **held** |

@@ -4519,6 +4519,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_37_0",
+      "kind": "release",
+      "title": "Version 0.37.0",
+      "source": "src/releases.ts:571",
+      "fields": {
+        "owner": "trame",
+        "version": "0.37.0",
+        "date": "2026-12-01",
+        "what": "The module that led the generations frozen with std 0.34.0 to the judgment's obligations is gone: every project runs a generation frozen with 0.35.0 or later",
+        "fingerprint": "a418b6676526197d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_4_0",
       "kind": "release",
       "title": "Version 0.4.0",
@@ -6543,7 +6558,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:87",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6966,9 +6981,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -7073,7 +7086,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:22",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7083,9 +7096,7 @@
         "path": "src",
         "code": "ab6c6bd7"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -12045,6 +12056,46 @@
     },
     {
       "from": "releases.R0_36_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_37_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

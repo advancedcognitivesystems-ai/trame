@@ -964,9 +964,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
-        "at": "../std/releases/0.36.1"
+        "at": "../std/releases/0.37.0"
       }
     },
     {

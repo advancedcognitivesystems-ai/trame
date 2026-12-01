@@ -15,7 +15,7 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.36.1"
+      "version": "0.37.0"
     },
     "commands": {
       "at": ".trame/commands",

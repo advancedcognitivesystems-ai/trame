@@ -552,7 +552,7 @@
       "id": "command-scenarios.AdoptionRecorded",
       "kind": "scenario",
       "title": "An adoption recorded",
-      "source": "src/command-scenarios.ts:786",
+      "source": "src/command-scenarios.ts:788",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -588,7 +588,7 @@
       "id": "command-scenarios.AdoptionSamples",
       "kind": "decision",
       "title": "What an adoption is checked with",
-      "source": "src/command-scenarios.ts:776",
+      "source": "src/command-scenarios.ts:778",
       "fields": {
         "owner": "trame",
         "value": {
@@ -603,7 +603,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1214",
+      "source": "src/command-scenarios.ts:1216",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1200",
+      "source": "src/command-scenarios.ts:1202",
       "fields": {
         "owner": "trame",
         "value": {
@@ -949,7 +949,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1173",
+      "source": "src/command-scenarios.ts:1175",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -984,7 +984,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:902",
+      "source": "src/command-scenarios.ts:904",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1030,7 +1030,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:815",
+      "source": "src/command-scenarios.ts:817",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1070,7 +1070,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1008",
+      "source": "src/command-scenarios.ts:1010",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1102,7 +1102,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1025",
+      "source": "src/command-scenarios.ts:1027",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1127,7 +1127,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1074",
+      "source": "src/command-scenarios.ts:1076",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1194,7 +1194,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1044",
+      "source": "src/command-scenarios.ts:1046",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1337,7 +1337,7 @@
       },
       "result": [
         {
-          "name": "trame audit keeps 30 answers of the registry as evidence, none vulnerable",
+          "name": "trame audit keeps 32 answers of the registry as evidence, none vulnerable",
           "status": "passed"
         }
       ],
@@ -1379,7 +1379,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:939",
+      "source": "src/command-scenarios.ts:941",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1434,7 +1434,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:856",
+      "source": "src/command-scenarios.ts:858",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1763,7 +1763,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:969",
+      "source": "src/command-scenarios.ts:971",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1878,7 +1878,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1124",
+      "source": "src/command-scenarios.ts:1126",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6047,10 +6047,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.36.1"
+        "at": "std/releases/0.37.0"
       },
       "diagnostics": []
     },
@@ -13582,7 +13582,7 @@
       },
       "result": {
         "path": "src",
-        "code": "15efc68e"
+        "code": "d9d84622"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

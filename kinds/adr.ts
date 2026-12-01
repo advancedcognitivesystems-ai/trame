@@ -74,11 +74,13 @@ const kind = defineKind({
   },
 
   holes: (self, g) => {
-    const adoptedOwn = g.from(self).out(E.adopts).nodes().filter((a) => a.library === undefined)
+    // Its own is a decision of the project that declares it: a library's decision that adopts another library's adopts it
+    // in every project that imports it, the one that declares the decision adopted included.
+    const adoptedOwn = g.from(self).out(E.adopts).nodes().filter((a) => a.library === self.library)
       .map((a) => hole.error(HoleCode.adoptionNotOfALibrary, say.adrAdoptsOwn(a.title), self.owner))
     // An adoption is its owner's act, recorded as evidence and tied to what it adopted (since g141): none yet, or what it
     // adopted has changed since (a library's version moved), its owner adopts again or decides otherwise.
-    const adopted = g.from(self).out(E.adopts).nodes().filter((a) => a.library !== undefined)
+    const adopted = g.from(self).out(E.adopts).nodes().filter((a) => a.library !== self.library)
     const now = g.lib.counts.any(adopted) ? g.code?.(adopted) : undefined
     const last = g.lib.sequences.last(self.evidence.filter((e) => e.source === EvidenceSource.adopted))
     const adoption = g.lib.counts.isEmpty(adopted) ? [] : last === undefined

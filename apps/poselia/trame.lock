@@ -624,6 +624,22 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "sdlc.MachineAskedFirst": {
+      "statement": "a16e78e3",
+      "context": "9efa99fe",
+      "consequences": "3e98b6d5",
+      "rejected": "b78fe65d"
+    },
+    "sdlc.OurMachines": {
+      "statement": "979ba165",
+      "value": "f83287e0",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "e8c4be86"
+    },
+    "sdlc.OurMachineSettings": {
+      "constants": "6a09e667"
+    },
     "sdlc.PageOpening": {
       "statement": "ddfb9825",
       "value": "0440be42",
