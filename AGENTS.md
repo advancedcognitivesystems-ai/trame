@@ -387,7 +387,8 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   applies is warned (`choice-unbacked`). Write the ADR (its context, what it rejected) and list the binding in its
   `appliedBy`. A choice made with what a library offers may adopt the library's decision (`adopts: [ToolingAsPorts]`,
   imported by its package): its reasons become the project's, and the project's ADR still applies its own bindings. A
-  project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`). An adoption is its
+  project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`: a decision of the same
+  project as the one that adopts it, so a library's decision adopts std's in std too). An adoption is its
   owner's act (since g141): `trame evidence <adr> adopted --by <owner>` (or one of its team, a library's too since g142) records it,
   sealed, tied to the fingerprint of what it adopts as it is; until then the owner is warned (`adoption-awaited`), and
   again when a version of the library changes what it adopts (`adoption-stale`): adopt again, or decide otherwise.
@@ -415,7 +416,8 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   its adapter and its package (Playwright's with std's `PlaywrightBrowser`); a question a command needs moves with the
   command; a question of the machine that belongs to no provider is in `libs/machine` (`SystemSupported`,
   `NodeRecentEnough`, `GitInstalled`), reading what the project requires through its port `WhatTheMachineRuns`, which
-  the project realizes with its decision (Trame: `OurMachines`).
+  the project realizes with its decision (Trame's and Poselia's `OurMachines`; Poselia's previews and public versions
+  require its check `MachineAsked`, which runs `trame doctor`).
 - **A choice is a concept.** When there are several ways to do something, and someone could choose another, name the
   concept: a port, its strategies (its realizations) and a binding that says which one applies where, as Trame does for
   technologies. A choice of value stays a decision, with the options it rejected. What nobody would change is just code:
@@ -847,8 +849,9 @@ elements), a port answered differently in several environments is answered as in
 - Before g139 a project with an error anywhere could not run the library's build (the assembly refused it); since g139
   only an error of what the command reaches refuses it.
 - What judges left std for `libs/judgment` (P4, std 0.35.0): the generations frozen with std 0.34.0 (g143 and before)
-  import std's access, whose `./obligations` the engine leads to the project's std: std keeps a module that re-exports
-  the judgment's, until every project runs a generation frozen with std 0.35.0. A library at a version that still
+  import std's access, whose `./obligations` the engine leads to the project's std: std kept a module that re-exported
+  the judgment's until 0.37.0, once every project ran g145. A library frozen at a version that imports
+  `#std/obligations` (geometry 0.2.0) breaks a project on std 0.37.0: release it moved (geometry 0.2.1), then move both. A library at a version that still
   imports `#std/effects`, `#std/rules` or `#std/judgment` (data before 0.6.0) breaks a project on std 0.35.0: move both.
 - Trame's scenarios compile Poselia in Trame's process: Poselia reading commands or documents at another version than
   Trame's gives their compositions std's nodes without their ports (`binding-chooses-no-port`, the delivery refused):

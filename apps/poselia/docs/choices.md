@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 1 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **8 technical choices for 42 ports, in 3 environments**
+> **9 technical choices for 44 ports, in 3 environments**
 
 | Port | Browser | Test | A machine |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) |
 | [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) |
 | [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) |
+| [What the machine runs](../.trame/machine/docs/machine.md#WhatTheMachineRuns) | — | — | [What the machine runs, for Poselia](sdlc.md#OurMachineSettings) |
 | [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) |
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) | — | — |
@@ -44,6 +45,7 @@
 | [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | — | — | [The standard output](../.trame/std/docs/running.md#StandardOutput) |
 | [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) |
 | [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) |
+| [What the machine must also have](../.trame/std/docs/tooling.md#MachineNeeds) | — | — | [Git, installed](../.trame/machine/docs/machine.md#GitInstalled), [Node, recent enough](../.trame/machine/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../.trame/machine/docs/machine.md#SystemSupported), [Playwright's browser, installed](../.trame/std/docs/tooling.md#PlaywrightBrowserInstalled) |
 | [Project files](../.trame/std/docs/tooling.md#Files) | — | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) |
 | [Files written](../.trame/std/docs/tooling.md#FilesKept) | — | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | — |
 | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser) | — | [A browser kept in memory](../.trame/std/docs/tooling.md#BrowserInMemory) | [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser) |
@@ -54,6 +56,7 @@
 | [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Content carried by the app](app.md#ContentCarried), [The app in memory](scenarios.md#InMemory), [The SDLC in memory](sdlc.md#SdlcInMemory), [Kept in the preferences of the device](settings.md#KeptOnTheDevice), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings) |
 | [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The browser's realizations](app.md#InTheBrowser), [On the machine](sdlc.md#OnTheMachine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../.trame/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../.trame/std/docs/patterns.md#AbstractFactory) | **held** | [The app in memory](scenarios.md#InMemory) |
+| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [What the machine must have](sdlc.md#WhatTheMachineMustHave), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios) |
 
 ## Poselia · The app in a browser
 
@@ -151,7 +154,7 @@ Consequences: The screen and what records it are chosen together: a scenario rea
 
 ### On the machine
 
-`OnTheMachine` · `src/sdlc.ts:88` · status: **unknown**
+`OnTheMachine` · `src/sdlc.ts:90` · status: **unknown**
 
 On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands every project runs), read the project's files from the disk, and open the page in Chromium driven by Playwright, as the standard library realizes them.
 
@@ -175,7 +178,7 @@ Context: A check must open the page a person opens: the file delivered, in a rea
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:100` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:102` · status: **held**
 
 In the scenarios, the files are kept in memory and the browser shows the page a scenario writes.
 
@@ -193,6 +196,32 @@ Context: A program of the SDLC is code like the app's: its scenarios play it bef
 - In: [Test](architecture.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Applies: [The SDLC is in the graph](sdlc.md#SdlcInTheGraph)
+
+<a id="WhatTheMachineMustHave"></a>
+
+### What the machine must have
+
+`WhatTheMachineMustHave` · `src/sdlc.ts:141` · status: **unknown**
+
+trame doctor asks, besides what the engine asks, what Poselia needs of the machine it ships from: the browser the version of Playwright std uses drives, installed (std's add-on, with its adapter); a system Poselia runs on, Node recent enough and Git installed (libs/machine), as Poselia's decision about its machines says.
+
+In [A machine](sdlc.md#Machine):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [What the machine must also have](../.trame/std/docs/tooling.md#MachineNeeds) | [Git, installed](../.trame/machine/docs/machine.md#GitInstalled) | an implementation |
+| [What the machine must also have](../.trame/std/docs/tooling.md#MachineNeeds) | [Node, recent enough](../.trame/machine/docs/machine.md#NodeRecentEnough) | an implementation |
+| [What the machine must also have](../.trame/std/docs/tooling.md#MachineNeeds) | [The system, one the project runs on](../.trame/machine/docs/machine.md#SystemSupported) | an implementation |
+| [What the machine runs](../.trame/machine/docs/machine.md#WhatTheMachineRuns) | [What the machine runs, for Poselia](sdlc.md#OurMachineSettings) | a function |
+| [What the machine must also have](../.trame/std/docs/tooling.md#MachineNeeds) | [Playwright's browser, installed](../.trame/std/docs/tooling.md#PlaywrightBrowserInstalled) | an implementation |
+
+Context: The check of the page opens it in Chromium, which Playwright must find where its version expects it; trame.sh and the engine's loader need a POSIX system and Node 22, the repository Git.
+
+- Decided by: ghalaax
+- Chooses: [Playwright's browser, installed](../.trame/std/docs/tooling.md#PlaywrightBrowserInstalled), [The system, one the project runs on](../.trame/machine/docs/machine.md#SystemSupported), [Node, recent enough](../.trame/machine/docs/machine.md#NodeRecentEnough), [Git, installed](../.trame/machine/docs/machine.md#GitInstalled), [What the machine runs, for Poselia](sdlc.md#OurMachineSettings)
+- In: [A machine](sdlc.md#Machine)
+- Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
+- Applies: [The machine is asked first](sdlc.md#MachineAskedFirst)
 
 ## Poselia · Settings
 

@@ -2612,6 +2612,42 @@
     "seal": "a39c765dd436b970ed86c02e2479065982a17bbc8ba7034d6f0150529c29f7b5"
   },
   {
+    "node": "sdlc.MachineAsked",
+    "at": "2026-12-01",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "7167cad1",
+    "code": "6950653a",
+    "engine": "f205db31d37d1b1f",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "2ca3f0bad77d156f8057c5773bf96407099d22dd82bf51e4c3a0918fddc1780b"
+  },
+  {
+    "node": "sdlc.PageFile",
+    "at": "2026-12-01",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "5e69321457a5a51bd6a0089aef9dc00f9e74c282f7704e05526e31df0118dc46",
+    "code": "c227094a",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "f205db31d37d1b1f",
+    "seal": "812cb2f095e4a47d4c81340a847f6a6e96a90550d83452baf1930b1aa20cdadb"
+  },
+  {
+    "node": "sdlc.PageOpens",
+    "at": "2026-12-01",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "6cbcd6ac",
+    "code": "560161c7",
+    "engine": "f205db31d37d1b1f",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "5e6dd3a134063a0f25d538ced7e63ac5d0453d478c0b59663e8e9adfa7242df1"
+  },
+  {
     "node": "sdlc.PreviewScript",
     "at": "2026-12-01",
     "source": "built",

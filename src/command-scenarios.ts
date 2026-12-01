@@ -712,8 +712,8 @@ export const PageDelivered = scenario({
  * that run its preview elsewhere (each by its writer, from the plan the engine computes), records that they were built
  * and from which code, each record sealed, compiles again with that evidence, ships, and writes the dossier; a record
  * changed by hand afterwards is not counted, an error;
- * the preview, in a dry run, is delivered, its check run by its program (which answers it passed), and would ship, with
- * nothing deployed and no dossier. trame evidence records a check made by hand by someone of its role, attributed to
+ * the preview, in a dry run, is delivered, the machine asked by trame doctor and its page checked by its program (each
+ * answers it passed), and would ship, with nothing deployed and no dossier. trame evidence records a check made by hand by someone of its role, attributed to
  * them; someone who is not of it is refused.
  */
 export const ShipmentsRun = scenario({
@@ -752,6 +752,8 @@ export const ShipmentsRun = scenario({
     const refusal = first && d.compilerMessages.sealBroken(first.source ?? d.texts.empty, first.at, samples.handCheck.stranger)
     check(messages.changedRecordRefused(), changed.diags.some((x) => x.severity === Severity.error && x.what === refusal))
     d.writing.writeFileSync(file, before)
+    // The preview starts the engine again for trame doctor, which asks the machine, then the program that checks its page.
+    processLog.answer(d.texts.empty, exitStatus.success)
     processLog.answer(d.texts.empty, exitStatus.success)
     const preview = await d.ship({ params: { command: line.ship }, body: { args: [samples.shipments.preview, ...by, line.dryRun] } })
     check(messages.previewWouldShip(samples.shipments.preview),

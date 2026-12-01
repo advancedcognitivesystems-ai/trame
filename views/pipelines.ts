@@ -1,5 +1,5 @@
 import {
-  defineView, doc, ArtifactEdge, CheckEdge, EvidenceSource, FigureType, KindName, ReviewEdge, PipelineStage, Shape, ShipmentField, Status, ViewGroup, ViewName,
+  defineView, doc, ArtifactEdge, CheckEdge, CheckField, EvidenceSource, FigureType, KindName, ReviewEdge, PipelineStage, Shape, ShipmentField, Status, ViewGroup, ViewName,
   type Block, type Inline, type PipelineStep, type View,
 } from "../trame/kernel"
 import words from "./words"
@@ -45,8 +45,11 @@ export default defineView({
       if (s.node.kind === KindName.check) {
         const program = s.runs ?? c.from(s.node).out(CheckEdge.runs).first()
         const signer = c.from(s.node).out(CheckEdge.by).first()
+        // A command the engine keeps runs it, where it is checked and where it is proven alike.
+        const named = s.node.field(CheckField.command)
+        const command = s.command ?? (c.lib.values.isText(named) ? named : undefined)
         return [
-          ...(program ? [doc.ref(program)] : s.command !== undefined ? [doc.ident(say.pipelinesTheEngine(s.command))] : [say.pipelinesByHand()]),
+          ...(program ? [doc.ref(program)] : command !== undefined ? [doc.ident(say.pipelinesTheEngine(command))] : [say.pipelinesByHand()]),
           ...(signer ? [say.pipelinesSignedBy(), doc.ref(signer)] : []),
         ]
       }

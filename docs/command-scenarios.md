@@ -10,7 +10,7 @@
 
 ### What an adoption is checked with
 
-`AdoptionSamples` · `src/command-scenarios.ts:776`
+`AdoptionSamples` · `src/command-scenarios.ts:778`
 
 The example's decision that adopts the libraries' (written by trame init), its owner, and someone else.
 
@@ -27,7 +27,7 @@ The example's decision that adopts the libraries' (written by trame init), its o
 
 ### What the engines an advance starts answer in a scenario
 
-`AdvanceSamples` · `src/command-scenarios.ts:1200`
+`AdvanceSamples` · `src/command-scenarios.ts:1202`
 
 What each prints (a build, an assembly, the laws), how many may be started at most, what the promotion says.
 
@@ -131,7 +131,7 @@ A version to release and what it changes; a library the application imports, and
 
 ### Declarations rewritten
 
-`RewritingSamples` · `src/command-scenarios.ts:969`
+`RewritingSamples` · `src/command-scenarios.ts:971`
 
 An element with two examples, a text and lines joined; their outputs written again.
 
@@ -222,7 +222,7 @@ A view of the whole project and what it shows; a view of one module, with a figu
 
 ### An adoption recorded
 
-`AdoptionRecorded` · `src/command-scenarios.ts:786` · status: **held**
+`AdoptionRecorded` · `src/command-scenarios.ts:788` · status: **held**
 
 In the example, Karim adopts the libraries' decisions his decision adopts: the evidence is his, tied to what they say now, sealed; Léa, who does not own it, is refused (since g141).
 
@@ -250,7 +250,7 @@ In the example, Karim adopts the libraries' decisions his decision adopts: the e
 
 ### An advance, in memory
 
-`AdvanceInMemory` · `src/command-scenarios.ts:1214` · status: **held**
+`AdvanceInMemory` · `src/command-scenarios.ts:1216` · status: **held**
 
 trame advance, in Trame's repository: the generation in place builds the libraries, the example and Trame, and assembles the candidate; the candidate builds them as it did, reassembles itself to a fixed point, plays the laws; the older generations run. Here each engine it starts answers what the scenario says, and what it compares is what the disk holds: a build that fails stops it; otherwise the candidate is accepted and, with --promote, frozen as the next generation (its program, its graph, its origin, the fingerprint of its engine for the machines), the pins moved, all in memory.
 
@@ -427,7 +427,7 @@ trame publish freezes the example's declarations not yet published in trame.lock
 
 ### The doctor
 
-`DoctorAsks` · `src/command-scenarios.ts:1173` · status: **held**
+`DoctorAsks` · `src/command-scenarios.ts:1175` · status: **held**
 
 trame doctor asks the machine (here, the one of the scenarios: files in memory, a server in memory, a program that answers what the scenario says) whether it runs Trame, and answers each question on a line; a program that does not print what it was given fails the doctor.
 
@@ -455,7 +455,7 @@ trame doctor asks the machine (here, the one of the scenarios: files in memory, 
 
 ### The engine's API
 
-`EngineApiGiven` · `src/command-scenarios.ts:902` · status: **held**
+`EngineApiGiven` · `src/command-scenarios.ts:904` · status: **held**
 
 What a command reaches of the engine (since g124): the project as the dispatch prepared it, with what a view receives and the graph as a build writes it; the same project compiled again at a date, as another would be; the engine's reader of languages; a directory that holds no project, refused; what a page receives of it, and what its build reads, watched.
 
@@ -487,7 +487,7 @@ What a command reaches of the engine (since g124): the project as the dispatch p
 
 ### Evidence given for someone
 
-`EvidenceForSomeone` · `src/command-scenarios.ts:815` · status: **held**
+`EvidenceForSomeone` · `src/command-scenarios.ts:817` · status: **held**
 
 In the example, Léa is not an operator: the check she signs alone is refused. A delegation of the role lets her act for Karim until the last day of December: the check she signs for him, on the first of December, is his, she is named with it, sealed with the rest. Once the delegation is over, the same is refused.
 
@@ -516,7 +516,7 @@ In the example, Léa is not an operator: the check she signs alone is refused. A
 
 ### An example's output written again
 
-`ExampleOutputRewritten` · `src/command-scenarios.ts:1008` · status: **held**
+`ExampleOutputRewritten` · `src/command-scenarios.ts:1010` · status: **held**
 
 In its element's declaration, where it is: a text as JSON; lines joined in the form they had, each on its line at the indentation of the others; the rest of the declaration as it was. An element not declared there: nothing.
 
@@ -545,7 +545,7 @@ In its element's declaration, where it is: a text as JSON; lines joined in the f
 
 ### The examples of a project, met
 
-`ExamplesMet` · `src/command-scenarios.ts:1025` · status: **held**
+`ExamplesMet` · `src/command-scenarios.ts:1027` · status: **held**
 
 trame examples, in the example: every example of its syntax elements is met, nothing is written.
 
@@ -572,7 +572,7 @@ trame examples, in the example: every example of its syntax elements is met, not
 
 ### A library carries kinds
 
-`KindsCarried` · `src/command-scenarios.ts:1074` · status: **held**
+`KindsCarried` · `src/command-scenarios.ts:1076` · status: **held**
 
 A project that imports a library carrying kinds in its sources (the library of data: its entities) writes nodes of those kinds: the compiler loads them into the project's language, TypeScript accepts the project as it is written, and a node of such a kind is read and holds no error. Then what deployments kept of the entity: a description its changes migrate from (a rename, a field dropped) holds; one they do not (a field stored otherwise) blocks, on the field it is about.
 
@@ -628,7 +628,7 @@ trame test-kinds plays the laws of every kind of the example's language on drawn
 
 ### A command of a library the project chooses
 
-`LibraryCommandRun` · `src/command-scenarios.ts:1044` · status: **held**
+`LibraryCommandRun` · `src/command-scenarios.ts:1046` · status: **held**
 
 trame pull-request, in the example (E3, since g117): the example's graph does not declare it, a technical choice of the example takes std's; its component, std's, is assembled for the environment of the choice with only the commands the example chose (std's propagate, which nothing there could wire, is left out), then run with the rest of the line. trame help lists it with std's component.
 
@@ -723,7 +723,7 @@ trame audit, in the application, asks the registry about each package of its gra
 
 | Criterion | Result |
 |---|---|
-| trame audit keeps 30 answers of the registry as evidence, none vulnerable | passed |
+| trame audit keeps 32 answers of the registry as evidence, none vulnerable | passed |
 
 <details><summary>The code it runs: 56 nodes</summary>
 
@@ -769,7 +769,7 @@ trame upgrade, in the application, asks the origin of each package of Trame it r
 
 ### The example's page, as it assembles it
 
-`PageAsTheProjectAssemblesIt` · `src/command-scenarios.ts:939` · status: **held**
+`PageAsTheProjectAssemblesIt` · `src/command-scenarios.ts:941` · status: **held**
 
 The example takes libs/documents' page in its environment of a browser: the page's program is assembled from its graph there and bundled, once in a process (since g139).
 
@@ -823,7 +823,7 @@ trame deliver, in the application, writes its page: the component assembled for 
 
 ### A command of the project
 
-`ProjectCommandRun` · `src/command-scenarios.ts:856` · status: **held**
+`ProjectCommandRun` · `src/command-scenarios.ts:858` · status: **held**
 
 trame prepare-storage, in the example (E3): neither the engine nor a view answers that word, the example's graph says it is an entry point of its SDLC; its component is assembled for its environment, then run with the rest of the line, the environment left out, and its status is the command's. trame help lists it with its component. Had the engine a command of that name, the project's would never run: an error of the graph, which refuses to assemble it.
 
@@ -975,7 +975,7 @@ trame registry, in Trame's repository, publishes a generation it names to the re
 
 `ShipmentsRun` · `src/command-scenarios.ts:719` · status: **held**
 
-In the application, its evidence of the SDLC set aside (the scenario's day is before it): trame ship writes the files that run its preview elsewhere (each by its writer, from the plan the engine computes), records that they were built and from which code, each record sealed, compiles again with that evidence, ships, and writes the dossier; a record changed by hand afterwards is not counted, an error; the preview, in a dry run, is delivered, its check run by its program (which answers it passed), and would ship, with nothing deployed and no dossier. trame evidence records a check made by hand by someone of its role, attributed to them; someone who is not of it is refused.
+In the application, its evidence of the SDLC set aside (the scenario's day is before it): trame ship writes the files that run its preview elsewhere (each by its writer, from the plan the engine computes), records that they were built and from which code, each record sealed, compiles again with that evidence, ships, and writes the dossier; a record changed by hand afterwards is not counted, an error; the preview, in a dry run, is delivered, the machine asked by trame doctor and its page checked by its program (each answers it passed), and would ship, with nothing deployed and no dossier. trame evidence records a check made by hand by someone of its role, attributed to them; someone who is not of it is refused.
 
 **Shipments run, evidence given · in [Test](architecture.md#Test)**
 
@@ -1006,7 +1006,7 @@ In the application, its evidence of the SDLC set aside (the scenario's day is be
 
 ### Stages shipped in order
 
-`StagesShipped` · `src/command-scenarios.ts:1124` · status: **held**
+`StagesShipped` · `src/command-scenarios.ts:1126` · status: **held**
 
 In the application, its evidence of the SDLC set aside: its public version waits for its preview to ship the page first; once the preview shipped it (deployed: its programs answer they checked and placed it), the public version takes the page as the preview shipped it, promoted rather than built again; a page changed since is refused, until the preview ships it again.
 

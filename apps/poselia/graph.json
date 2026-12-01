@@ -4414,7 +4414,7 @@
       "id": "packages.Judgment",
       "kind": "package",
       "title": "The judgment",
-      "source": "src/packages.ts:67",
+      "source": "src/packages.ts:76",
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
@@ -4437,6 +4437,21 @@
         "joins": "language",
         "from": "path",
         "at": "../../generations/g145"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "packages.MachineQuestions",
+      "kind": "package",
+      "title": "The questions of the machine",
+      "source": "src/packages.ts:66",
+      "fields": {
+        "owner": "ghalaax",
+        "packageName": "machine",
+        "version": "0.1.1",
+        "joins": "library",
+        "from": "path",
+        "at": "../../libs/machine/releases/0.1.1"
       },
       "diagnostics": []
     },
@@ -5616,7 +5631,7 @@
       "id": "sdlc.AdrsServeTheProduct",
       "kind": "rule",
       "title": "Each decision of architecture serves the product",
-      "source": "src/sdlc.ts:505",
+      "source": "src/sdlc.ts:559",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5637,7 +5652,7 @@
       "id": "sdlc.AfterThePreview",
       "kind": "obligation",
       "title": "After the preview",
-      "source": "src/sdlc.ts:335",
+      "source": "src/sdlc.ts:388",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5653,7 +5668,7 @@
       "id": "sdlc.AllChecks",
       "kind": "obligation",
       "title": "The page is checked, by hand too",
-      "source": "src/sdlc.ts:288",
+      "source": "src/sdlc.ts:340",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5666,7 +5681,7 @@
       "id": "sdlc.CodeServesTheProduct",
       "kind": "rule",
       "title": "Code serves the product",
-      "source": "src/sdlc.ts:491",
+      "source": "src/sdlc.ts:545",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5698,7 +5713,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "The code shown is verified",
-      "source": "src/sdlc.ts:256",
+      "source": "src/sdlc.ts:308",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5715,7 +5730,7 @@
       "id": "sdlc.CodeVerifiedSaid",
       "kind": "obligation",
       "title": "The code shown is verified, a gap said",
-      "source": "src/sdlc.ts:247",
+      "source": "src/sdlc.ts:299",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -5732,7 +5747,7 @@
       "id": "sdlc.ContentReviewed",
       "kind": "review",
       "title": "The content, reviewed",
-      "source": "src/sdlc.ts:240",
+      "source": "src/sdlc.ts:292",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
@@ -5748,7 +5763,7 @@
       "id": "sdlc.ContentSeen",
       "kind": "obligation",
       "title": "The content is reviewed by a teacher",
-      "source": "src/sdlc.ts:276",
+      "source": "src/sdlc.ts:328",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -5759,7 +5774,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "The decisions hold",
-      "source": "src/sdlc.ts:270",
+      "source": "src/sdlc.ts:322",
       "fields": {
         "owner": "ghalaax"
       },
@@ -5769,7 +5784,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "source": "src/sdlc.ts:439",
+      "source": "src/sdlc.ts:493",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -5883,6 +5898,7 @@
           "packages.Geometry",
           "packages.Judgment",
           "packages.Language",
+          "packages.MachineQuestions",
           "packages.People",
           "packages.StandardLibrary",
           "practice.BreathEasing",
@@ -5945,11 +5961,15 @@
           "sdlc.IntoMain",
           "sdlc.KeptMigrates",
           "sdlc.Machine",
+          "sdlc.MachineAsked",
+          "sdlc.MachineAskedFirst",
           "sdlc.MergeMode",
           "sdlc.OnAPhone",
           "sdlc.OnTheMachine",
           "sdlc.OpeningThePage",
           "sdlc.OpenThePage",
+          "sdlc.OurMachines",
+          "sdlc.OurMachineSettings",
           "sdlc.PackagesSafe",
           "sdlc.PageFile",
           "sdlc.PageOpening",
@@ -5980,6 +6000,7 @@
           "sdlc.SdlcWords",
           "sdlc.ServedPage",
           "sdlc.Teachers",
+          "sdlc.WhatTheMachineMustHave",
           "settings.AdjustedBreath",
           "settings.AdjustedBreathCriteria",
           "settings.Breath",
@@ -6022,7 +6043,7 @@
       "id": "sdlc.KeptMigrates",
       "kind": "obligation",
       "title": "What the device keeps, migrated",
-      "source": "src/sdlc.ts:307",
+      "source": "src/sdlc.ts:359",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -6033,9 +6054,42 @@
       "id": "sdlc.Machine",
       "kind": "environment",
       "title": "A machine",
-      "source": "src/sdlc.ts:69",
+      "source": "src/sdlc.ts:71",
       "fields": {
         "owner": "ghalaax"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.MachineAsked",
+      "kind": "check",
+      "title": "The machine has what Poselia needs",
+      "source": "src/sdlc.ts:155",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "command": "doctor"
+      },
+      "result": {
+        "code": "6950653a"
+      },
+      "diagnostics": [
+        "warning: To run: trame ship runs it on the artefacts it checks"
+      ]
+    },
+    {
+      "id": "sdlc.MachineAskedFirst",
+      "kind": "adr",
+      "title": "The machine is asked first",
+      "source": "src/sdlc.ts:592",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "A machine whose browsers had moved refused the check of the page in Chromium, and nothing had said why before the check ran.",
+        "consequences": "A preview or a public version is shipped only from a machine that has what Poselia needs, as trame doctor finds it; what it lacks is said by the question that failed.",
+        "rejected": {
+          "Questions of Poselia's own": "each would be written again beside the library that already asks it, and a provider's version would move without them"
+        }
       },
       "diagnostics": []
     },
@@ -6043,7 +6097,7 @@
       "id": "sdlc.MergeMode",
       "kind": "policy",
       "title": "How a change merges",
-      "source": "src/sdlc.ts:433",
+      "source": "src/sdlc.ts:487",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6053,7 +6107,7 @@
       "id": "sdlc.OnAPhone",
       "kind": "check",
       "title": "On a phone",
-      "source": "src/sdlc.ts:223",
+      "source": "src/sdlc.ts:275",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6072,7 +6126,7 @@
       "id": "sdlc.OnTheMachine",
       "kind": "binding",
       "title": "On the machine",
-      "source": "src/sdlc.ts:88",
+      "source": "src/sdlc.ts:90",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6084,7 +6138,7 @@
       "id": "sdlc.OpeningThePage",
       "kind": "scenario",
       "title": "The page is opened as a person would",
-      "source": "src/sdlc.ts:562",
+      "source": "src/sdlc.ts:631",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6123,7 +6177,7 @@
       "id": "sdlc.OpenThePage",
       "kind": "entry",
       "title": "Open the page",
-      "source": "src/sdlc.ts:177",
+      "source": "src/sdlc.ts:229",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6150,10 +6204,46 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.OurMachines",
+      "kind": "decision",
+      "title": "The machines Poselia is shipped from",
+      "source": "src/sdlc.ts:116",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "systems": [
+            "linux",
+            "darwin"
+          ],
+          "node": 22
+        },
+        "rejected": {
+          "Windows too": "trame.sh, which runs every command, is a POSIX shell script, and the links under .trame are symbolic ones",
+          "Node 20": "the engine's loader registers its hooks with module.registerHooks, which Node 22 brings"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurMachineSettings",
+      "kind": "function",
+      "title": "What the machine runs, for Poselia",
+      "source": "src/sdlc.ts:129",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "machines": "sdlc.OurMachines"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "The packages are safe",
-      "source": "src/sdlc.ts:300",
+      "source": "src/sdlc.ts:352",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6163,7 +6253,7 @@
       "id": "sdlc.PageFile",
       "kind": "artifact",
       "title": "Poselia's page",
-      "source": "src/sdlc.ts:112",
+      "source": "src/sdlc.ts:164",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6181,7 +6271,7 @@
       "id": "sdlc.PageOpening",
       "kind": "decision",
       "title": "How the page is opened",
-      "source": "src/sdlc.ts:129",
+      "source": "src/sdlc.ts:181",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6195,7 +6285,7 @@
       "id": "sdlc.PageOpens",
       "kind": "check",
       "title": "The page opens",
-      "source": "src/sdlc.ts:212",
+      "source": "src/sdlc.ts:264",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax"
@@ -6211,7 +6301,7 @@
       "id": "sdlc.PageSelectors",
       "kind": "function",
       "title": "What the page is asked",
-      "source": "src/sdlc.ts:136",
+      "source": "src/sdlc.ts:188",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6230,7 +6320,7 @@
       "id": "sdlc.PhoneTesters",
       "kind": "role",
       "title": "People who try it on a phone",
-      "source": "src/sdlc.ts:56",
+      "source": "src/sdlc.ts:58",
       "fields": {
         "owner": "ghalaax",
         "people": [
@@ -6243,7 +6333,7 @@
       "id": "sdlc.PlaceThePage",
       "kind": "entry",
       "title": "Place the page",
-      "source": "src/sdlc.ts:194",
+      "source": "src/sdlc.ts:246",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6266,7 +6356,7 @@
       "id": "sdlc.PlacingThePage",
       "kind": "scenario",
       "title": "The page is placed where it is served",
-      "source": "src/sdlc.ts:592",
+      "source": "src/sdlc.ts:661",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6298,7 +6388,7 @@
       "id": "sdlc.PoseliaSdlc",
       "kind": "component",
       "title": "Poselia's SDLC",
-      "source": "src/sdlc.ts:75",
+      "source": "src/sdlc.ts:77",
       "fields": {
         "owner": "ghalaax",
         "language": "typescript",
@@ -6312,7 +6402,7 @@
       "id": "sdlc.Preview",
       "kind": "shipment",
       "title": "A preview",
-      "source": "src/sdlc.ts:321",
+      "source": "src/sdlc.ts:373",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6503,6 +6593,7 @@
       },
       "diagnostics": [
         "warning: To ship: Poselia's page is unknown",
+        "warning: To ship: The machine has what Poselia needs is unknown",
         "warning: To ship: The page opens is unknown"
       ]
     },
@@ -6510,7 +6601,7 @@
       "id": "sdlc.PreviewMode",
       "kind": "policy",
       "title": "The way of a preview",
-      "source": "src/sdlc.ts:314",
+      "source": "src/sdlc.ts:366",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6520,7 +6611,7 @@
       "id": "sdlc.PreviewOnGitHub",
       "kind": "decision",
       "title": "When the preview runs on GitHub, and what it keeps there",
-      "source": "src/sdlc.ts:376",
+      "source": "src/sdlc.ts:430",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6552,8 +6643,8 @@
       "id": "sdlc.PreviewScript",
       "kind": "artifact",
       "title": "The preview's script",
-      "source": "src/sdlc.ts:408",
-      "status": "held",
+      "source": "src/sdlc.ts:462",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -6561,16 +6652,18 @@
       },
       "result": {
         "path": "scripts/ship-preview.sh",
-        "code": "ad4eba01"
+        "code": "541d9b33"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
-      "source": "src/sdlc.ts:393",
-      "status": "held",
+      "source": "src/sdlc.ts:447",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -6578,15 +6671,17 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-preview.yml",
-        "code": "0b763f08"
+        "code": "adfa96ba"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ProductServed",
       "kind": "obligation",
       "title": "The product holds",
-      "source": "src/sdlc.ts:264",
+      "source": "src/sdlc.ts:316",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6596,7 +6691,7 @@
       "id": "sdlc.ProgramChecks",
       "kind": "obligation",
       "title": "The page is checked by programs",
-      "source": "src/sdlc.ts:282",
+      "source": "src/sdlc.ts:334",
       "fields": {
         "owner": "ghalaax",
         "params": {
@@ -6609,7 +6704,7 @@
       "id": "sdlc.PublicMode",
       "kind": "policy",
       "title": "The way of a public version",
-      "source": "src/sdlc.ts:349",
+      "source": "src/sdlc.ts:402",
       "fields": {
         "owner": "ghalaax"
       },
@@ -6619,7 +6714,7 @@
       "id": "sdlc.PublicVersion",
       "kind": "shipment",
       "title": "A public version",
-      "source": "src/sdlc.ts:360",
+      "source": "src/sdlc.ts:413",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7011,6 +7106,7 @@
       },
       "diagnostics": [
         "warning: To ship: Poselia's page is unknown",
+        "warning: To ship: The machine has what Poselia needs is unknown",
         "warning: To ship: On a phone is unknown",
         "warning: To ship: The page opens is unknown",
         "warning: To ship: The content, reviewed is unknown",
@@ -7023,7 +7119,7 @@
       "id": "sdlc.PublishedBeforeMerging",
       "kind": "obligation",
       "title": "What people decided, published",
-      "source": "src/sdlc.ts:427",
+      "source": "src/sdlc.ts:481",
       "fields": {
         "owner": "ghalaax",
         "gaps": "error"
@@ -7034,7 +7130,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:447",
+      "source": "src/sdlc.ts:501",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7065,7 +7161,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:465",
+      "source": "src/sdlc.ts:519",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7082,7 +7178,7 @@
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "The rules of the app hold",
-      "source": "src/sdlc.ts:294",
+      "source": "src/sdlc.ts:346",
       "fields": {
         "owner": "ghalaax"
       },
@@ -7092,8 +7188,8 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:480",
-      "status": "held",
+      "source": "src/sdlc.ts:534",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -7108,13 +7204,16 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The preview's script is unknown",
+        "warning: To ship: The preview's workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.SdlcChecks",
       "kind": "catalog",
       "title": "What the scenarios of the SDLC check",
-      "source": "src/sdlc.ts:544",
+      "source": "src/sdlc.ts:613",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -7125,7 +7224,7 @@
       "id": "sdlc.SdlcInMemory",
       "kind": "binding",
       "title": "The SDLC in memory",
-      "source": "src/sdlc.ts:100",
+      "source": "src/sdlc.ts:102",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7137,7 +7236,7 @@
       "id": "sdlc.SdlcInTheGraph",
       "kind": "adr",
       "title": "The SDLC is in the graph",
-      "source": "src/sdlc.ts:517",
+      "source": "src/sdlc.ts:571",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7154,7 +7253,7 @@
       "id": "sdlc.SdlcScenarioData",
       "kind": "decision",
       "title": "What the scenarios of the SDLC write",
-      "source": "src/sdlc.ts:536",
+      "source": "src/sdlc.ts:605",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7168,7 +7267,7 @@
       "id": "sdlc.SdlcWords",
       "kind": "catalog",
       "title": "What the programs of the SDLC say",
-      "source": "src/sdlc.ts:156",
+      "source": "src/sdlc.ts:208",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -7179,7 +7278,7 @@
       "id": "sdlc.ServedPage",
       "kind": "decision",
       "title": "Where the page is served",
-      "source": "src/sdlc.ts:118",
+      "source": "src/sdlc.ts:170",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7195,7 +7294,7 @@
       "id": "sdlc.Teachers",
       "kind": "role",
       "title": "A teacher who practises",
-      "source": "src/sdlc.ts:63",
+      "source": "src/sdlc.ts:65",
       "fields": {
         "owner": "ghalaax",
         "people": [],
@@ -7209,7 +7308,7 @@
       "id": "sdlc.ThePoseliaApp",
       "kind": "artifact",
       "title": "Poselia",
-      "source": "src/sdlc.ts:420",
+      "source": "src/sdlc.ts:474",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7218,11 +7317,23 @@
       },
       "result": {
         "path": "src",
-        "code": "357171e9"
+        "code": "c94b2ba5"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
+    },
+    {
+      "id": "sdlc.WhatTheMachineMustHave",
+      "kind": "binding",
+      "title": "What the machine must have",
+      "source": "src/sdlc.ts:141",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "The check of the page opens it in Chromium, which Playwright must find where its version expects it; trame.sh and the engine's loader need a POSIX system and Node 22, the repository Git."
+      },
+      "diagnostics": []
     },
     {
       "id": "settings.AdjustedBreath",
@@ -9315,6 +9426,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.MachineQuestions",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
       "from": "packages.People",
       "to": "product.PractiseGuided",
       "kind": "serves"
@@ -10705,6 +10821,46 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.MachineAsked",
+      "to": "std/tooling.PlaywrightBrowserInstalled",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.MachineAsked",
+      "to": "machine/machine.SystemSupported",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.MachineAsked",
+      "to": "machine/machine.NodeRecentEnough",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.MachineAsked",
+      "to": "machine/machine.GitInstalled",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.MachineAsked",
+      "to": "sdlc.OurMachineSettings",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.MachineAskedFirst",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MachineAskedFirst",
+      "to": "sdlc.WhatTheMachineMustHave",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.MachineAskedFirst",
+      "to": "sdlc.MachineAsked",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.MergeMode",
       "to": "sdlc.PublishedBeforeMerging",
       "kind": "obligations"
@@ -10897,6 +11053,16 @@
     {
       "from": "sdlc.OpenThePage",
       "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurMachineSettings",
+      "to": "machine/machine.WhatTheMachineRuns",
+      "kind": "implements"
+    },
+    {
+      "from": "sdlc.OurMachineSettings",
+      "to": "sdlc.OurMachines",
       "kind": "deps"
     },
     {
@@ -11111,6 +11277,11 @@
     },
     {
       "from": "sdlc.Preview",
+      "to": "sdlc.MachineAsked",
+      "kind": "requires"
+    },
+    {
+      "from": "sdlc.Preview",
       "to": "sdlc.PlaceThePage",
       "kind": "deploys"
     },
@@ -11248,6 +11419,11 @@
       "from": "sdlc.PublicVersion",
       "to": "sdlc.PageFile",
       "kind": "ships"
+    },
+    {
+      "from": "sdlc.PublicVersion",
+      "to": "sdlc.MachineAsked",
+      "kind": "requires"
     },
     {
       "from": "sdlc.PublicVersion",
@@ -11423,6 +11599,41 @@
       "from": "sdlc.SdlcWords",
       "to": "language.English",
       "kind": "language"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "std/tooling.PlaywrightBrowserInstalled",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "machine/machine.SystemSupported",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "machine/machine.NodeRecentEnough",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "machine/machine.GitInstalled",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "sdlc.OurMachineSettings",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "sdlc.Machine",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.WhatTheMachineMustHave",
+      "to": "std/patterns.Plugin",
+      "kind": "follows"
     },
     {
       "from": "settings.AdjustedBreath",

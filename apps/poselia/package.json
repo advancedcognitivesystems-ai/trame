@@ -9,6 +9,7 @@
     "#documents/*": "./.trame/documents/src/*.ts",
     "#geometry/*": "./.trame/geometry/src/*.ts",
     "#judgment/*": "./.trame/judgment/src/*.ts",
+    "#machine/*": "./.trame/machine/src/*.ts",
     "#poselia/*": "./src/*.ts",
     "#std/*": "./.trame/std/src/*.ts",
     "#team/*": "./.trame/team/src/*.ts",

@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 1 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **9 architecture decisions, 4 held by the nodes that apply them**
+> **10 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -14,6 +14,7 @@
 | [The app is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [The app in memory](scenarios.md#InMemory) |
 | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | **held** | [Kept in the preferences of the device](settings.md#KeptOnTheDevice) |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | **unknown** | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct), [Code serves the product](sdlc.md#CodeServesTheProduct), [The content, reviewed](sdlc.md#ContentReviewed), [On a phone](sdlc.md#OnAPhone), [On the machine](sdlc.md#OnTheMachine), [Open the page](sdlc.md#OpenThePage), [The page opens](sdlc.md#PageOpens), [Place the page](sdlc.md#PlaceThePage), [A preview](sdlc.md#Preview), [The preview's script](sdlc.md#PreviewScript), [The preview's workflow](sdlc.md#PreviewWorkflow), [A public version](sdlc.md#PublicVersion), [The files that run it elsewhere](sdlc.md#RunnersWritten), [The SDLC in memory](sdlc.md#SdlcInMemory) |
+| [The machine is asked first](sdlc.md#MachineAskedFirst) | **unknown** | [The machine has what Poselia needs](sdlc.md#MachineAsked), [What the machine must have](sdlc.md#WhatTheMachineMustHave) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Poselia · Principles
@@ -166,7 +167,7 @@ Consequences: A version that changes what is kept migrates it as the entity says
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:517` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:571` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -182,6 +183,26 @@ Consequences: trame ship refuses a version while a check, a review or a scenario
 - Decided by: ghalaax
 - Serves: [Content checked by people who practise](product.md#CheckedContent), [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Applied by: [A preview](sdlc.md#Preview), [A public version](sdlc.md#PublicVersion), [The page opens](sdlc.md#PageOpens), [On a phone](sdlc.md#OnAPhone), [The content, reviewed](sdlc.md#ContentReviewed), [Open the page](sdlc.md#OpenThePage), [Place the page](sdlc.md#PlaceThePage), [Code serves the product](sdlc.md#CodeServesTheProduct), [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct), [The preview's workflow](sdlc.md#PreviewWorkflow), [The preview's script](sdlc.md#PreviewScript), [The files that run it elsewhere](sdlc.md#RunnersWritten), [On the machine](sdlc.md#OnTheMachine), [The SDLC in memory](sdlc.md#SdlcInMemory)
+
+<a id="MachineAskedFirst"></a>
+
+### The machine is asked first
+
+`MachineAskedFirst` · `src/sdlc.ts:592` · status: **unknown** · published
+
+Before a version is checked and placed, trame doctor asks the machine it ships from what Poselia needs of it: a question each, an add-on a provider's adapter or libs/machine offers, chosen here with Poselia's decision about its machines.
+
+Context: A machine whose browsers had moved refused the check of the page in Chromium, and nothing had said why before the check ran.
+
+Consequences: A preview or a public version is shipped only from a machine that has what Poselia needs, as trame doctor finds it; what it lacks is said by the question that failed.
+
+| Rejected | Why |
+|---|---|
+| Questions of Poselia's own | each would be written again beside the library that already asks it, and a provider's version would move without them |
+
+- Decided by: ghalaax
+- Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
+- Applied by: [What the machine must have](sdlc.md#WhatTheMachineMustHave), [The machine has what Poselia needs](sdlc.md#MachineAsked)
 
 ## Poselia · What it takes
 

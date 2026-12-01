@@ -60,6 +60,15 @@ export const People = pkg({
 })
 
 /**
+ * The questions of the machine
+ * What trame doctor asks of the machine Poselia ships from, which belongs to no provider: its system, Node, Git.
+ */
+export const MachineQuestions = pkg({
+  owner: "ghalaax", packageName: "machine", version: "0.1.1", joins: "library", from: "path", at: "../../libs/machine/releases/0.1.1",
+  serves: [PractiseGuided],
+})
+
+/**
  * The judgment
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.

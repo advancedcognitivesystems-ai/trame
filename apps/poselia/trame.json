@@ -17,6 +17,10 @@
       "at": ".trame/judgment",
       "version": "0.1.0"
     },
+    "machine": {
+      "at": ".trame/machine",
+      "version": "0.1.1"
+    },
     "team": {
       "at": ".trame/team",
       "version": "0.1.0"

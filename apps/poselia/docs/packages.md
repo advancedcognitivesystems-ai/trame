@@ -73,7 +73,7 @@ The vectors and the angles the body computes with.
 
 ### The judgment
 
-`Judgment` · `src/packages.ts:67`
+`Judgment` · `src/packages.ts:76`
 
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
@@ -107,6 +107,27 @@ The language Poselia is written in, at the generation it pins: reached by its pa
 - How it joins the graph: `language`
 - Where it comes from: `path`
 - Its path: `../../generations/g145`
+
+- Owner: ghalaax
+- Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
+
+<a id="MachineQuestions"></a>
+
+### The questions of the machine
+
+`MachineQuestions` · `src/packages.ts:66`
+
+What trame doctor asks of the machine Poselia ships from, which belongs to no provider: its system, Node, Git.
+
+- Name: `machine`
+- Version: `0.1.1`
+- Installed: Not installed in the project: its lockfile lists no machine
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Where it comes from: `path`
+- Its path: `../../libs/machine/releases/0.1.1`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
