@@ -60,6 +60,8 @@ export const HtmlMarkup = language({
   standard: Html,
   queryLanguage: TreeSitterQueries,
   reader: LanguageReading,
+  // How its driver answers each check every body owes (P4): what the reader catches; the rest it leaves unanswered.
+  answers: { grammar: "query", literals: "query", "read-back": "query" },
   grammar: { module: "tree-sitter-html/tree-sitter-html.wasm" },
   extensions: [".html"],
   queries: {
@@ -120,6 +122,9 @@ export const CssStyleSheets = language({
   standard: Css,
   queryLanguage: TreeSitterQueries,
   reader: LanguageReading,
+  // How its driver answers each check every body owes (P4): what the reader catches (an @import reaches outside, as a
+  // url() does); the rest it leaves unanswered.
+  answers: { grammar: "query", literals: "query", platform: "query", "read-back": "query" },
   grammar: { module: "tree-sitter-css/tree-sitter-css.wasm" },
   extensions: [".css"],
   queries: {
@@ -242,6 +247,12 @@ export const TypeScript = language({
   standard: EcmaScript,
   queryLanguage: TreeSitterQueries,
   reader: LanguageReading,
+  // How its driver answers each check every body owes (P4): what the reader catches, and what TypeScript's own
+  // analysis tells (the types, the effects against the ports, code made of a text, what a body uses of its parameters).
+  answers: {
+    grammar: "query", literals: "query", imports: "query", platform: "query", effects: "analysis", parameters: "analysis",
+    gives: "query", types: "analysis", "text-as-code": "analysis", "read-back": "query",
+  },
   globals: WorldGlobals,
   grammar: { module: "tree-sitter-typescript/tree-sitter-typescript.wasm" },
   extensions: [".ts"],

@@ -27,12 +27,10 @@ import { TheClock, Waiting, HttpServing, LinesPrinted, ServerKept, LinesKept, Cl
 import { NodeEvents } from "./system"
 import { Texts } from "./algebra"
 import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
-import { Commands, Effects } from "./effects"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared } from "./repository"
-import { Hardening, AsTheLanguageSays, EveryWarning } from "./judgment"
-import { HoleCode, Severity } from "#trame/kernel"
+import { AsTheLanguageSays } from "#judgment/hardening"
 import type { RepositorySettings, RepositoryState } from "./repository"
 
 // What the library offers to scenarios is code like the rest: its realizations kept in memory are played here, against
@@ -102,25 +100,6 @@ export const LanguageJudgment = binding({
 })
 
 /**
- * Strict
- * Where a scenario plays the strict judgment: every warning an error.
- */
-export const Strict = environment({ owner: "trame" })
-
-/**
- * Judged strictly
- * In Strict, every warning is an error.
- */
-export const StrictJudgment = binding({
-  owner: "trame",
-  chooses: [EveryWarning],
-  environments: [Strict],
-  follows: [Strategy],
-  serves: [RealizedOnce],
-  context: "A project that leaves nothing to watch chooses it; the library plays it here, through its port, as such a project would.",
-})
-
-/**
  * The language of the library's scenarios
  */
 export const ScenarioLanguage = decision<{ tag: string }>({ owner: "trame", value: { tag: "en-GB" } })
@@ -152,11 +131,8 @@ export const ScenarioChecks = catalog({
     framesTurned: () => "Time turned by hand calls each frame started with the seconds since its start, until it stops",
     filesKept: () => "A file written exists, is read back, copied, fingerprinted alike, and kept for the scenario",
     pageShown: () => "A page scripted shows what it was given: its elements, their text, its errors; the clicks and the choices are kept",
-    commandsMade: () => "A command is made for each effect, from its text, which it keeps as it is",
     repositoryLeft: () => "A repository left by hand is read back as it was left, and differs from the settings where it does",
     repositoryApplied: () => "Settings applied are kept, and the repository read back holds them all, its pages when asked",
-    judgedAsTheLanguage: () => "As the language says, a warning stays a warning and an error an error",
-    judgedStrictly: () => "Strictly, a warning becomes an error, and an error and a blocking problem stay as they are",
     pullRequestMerging: () => "A branch that changes nothing people decided is pushed, its pull request opened into the base, and GitHub asked to merge it once it holds",
     pullRequestDecided: () => "A branch that changes a project's lock gets its pull request, which a person merges: GitHub is not asked",
     pullRequestFound: () => "A branch whose pull request is open finds it, and opens no other",
@@ -184,7 +160,6 @@ export const ScenarioData = decision<{
   turned: number[]
   file: { path: string; text: string; copy: string }
   page: { path: string; selector: string; count: number; text: string; error: string; language: string }
-  command: string
   repository: { name: string; settings: RepositorySettings; left: RepositoryState; differs: string[] }
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
@@ -200,7 +175,6 @@ export const ScenarioData = decision<{
     turned: [0.5, 0.25],
     file: { path: "dist/page.html", text: "<p>a page</p>", copy: "public/index.html" },
     page: { path: "dist/page.html", selector: ".poses li", count: 12, text: "Mountain", error: "The page broke", language: "fr" },
-    command: "SELECT 1",
     repository: {
       name: "owner/project",
       settings: { branch: "main", checks: ["project", "library"], upToDate: false, approvals: 1, method: "merge", autoMerge: true, deletesMerged: true, pages: true },
@@ -416,53 +390,6 @@ export const RepositoryInMemoryKeeps = scenario({
     const [applied] = kept.applied()
     check(checks.repositoryApplied(), failed === undefined && after !== undefined && after.pages === settings.pages &&
       counts.isEmpty(compared(settings, after)) && applied?.repository === name && counts.single(kept.applied()))
-  },
-})
-
-/**
- * Judged as the language says
- * Through its port where the library's build evaluates, a warning stays a warning, an error an error.
- */
-export const JudgedAsTheLanguage = scenario({
-  owner: "trame",
-  verifies: [AsTheLanguageSays],
-  env: Test,
-  deps: { judge: Hardening, checks: ScenarioChecks },
-  body: ({ judge, checks }) => async (check) => {
-    check(checks.judgedAsTheLanguage(), judge.severityOf({ code: HoleCode.ownerMissing, severity: Severity.warning }) === Severity.warning &&
-      judge.severityOf({ code: HoleCode.literalInBody, severity: Severity.error }) === Severity.error)
-  },
-})
-
-/**
- * Judged strictly
- * Through its port in Strict, a warning becomes an error, an error and a blocking problem stay as they are.
- */
-export const JudgedStrictly = scenario({
-  owner: "trame",
-  verifies: [EveryWarning],
-  env: Strict,
-  deps: { judge: Hardening, checks: ScenarioChecks },
-  body: ({ judge, checks }) => async (check) => {
-    check(checks.judgedStrictly(), judge.severityOf({ code: HoleCode.ownerMissing, severity: Severity.warning }) === Severity.error &&
-      judge.severityOf({ code: HoleCode.literalInBody, severity: Severity.error }) === Severity.error &&
-      judge.severityOf({ code: HoleCode.valueUndecided, severity: Severity.blocking }) === Severity.blocking)
-  },
-})
-
-/**
- * Commands are made for each effect
- * The command maker gives, for each word of effects, a command of that intent from its text, and the text it was given
- * is the command: nothing added, nothing lost.
- */
-export const CommandsMade = scenario({
-  owner: "trame",
-  verifies: [Commands],
-  env: Test,
-  deps: { commands: Commands, effects: Effects, data: ScenarioData, checks: ScenarioChecks },
-  body: ({ commands, effects, data, checks }) => async (check) => {
-    const made = effects.map((e) => commands[e](data.command))
-    check(checks.commandsMade(), made.length === effects.length && made.every((c) => c === data.command))
   },
 })
 
@@ -705,8 +632,8 @@ export const LinesReadAnswersWritten = scenario({
  * How the library's scenarios run
  * Every port the library's code touches is played in memory, by the realizations the library offers for that (they
  * keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library
- * judges as the language says, and plays the strict way of judging through its port in an environment of its own; its
- * languages are read by the engine that builds it, whose grammars no library carries.
+ * judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the
+ * engine that builds it, whose grammars no library carries.
  */
 export const HowTheScenariosRun = adr({
   owner: "trame",
@@ -717,5 +644,5 @@ export const HowTheScenariosRun = adr({
     "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)",
   },
   serves: [RealizedOnce],
-  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, LanguageJudgment, StrictJudgment, ReadInTheEngine, FormatsOfTheScenarios],
+  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, LanguageJudgment, ReadInTheEngine, FormatsOfTheScenarios],
 })

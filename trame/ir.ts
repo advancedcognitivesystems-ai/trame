@@ -150,6 +150,10 @@ export const HoleCode = {
   languageExampleNotMet: "language-example-not-met",
   languageQueryInvalid: "language-query-invalid",
   languageGlobalUnwatched: "language-global-unwatched",
+  /** A check a body's language leaves unanswered (P4, since g144): on each body of that language, to its owner. */
+  checkUnanswered: "check-unanswered",
+  /** A language says it answers a check in a way the engine cannot keep (P4, since g144). */
+  answerUnkept: "answer-unkept",
   // What verifies code.
   scenarioFailed: "scenario-failed",
   verifiesUnrun: "verifies-unrun",
@@ -216,6 +220,42 @@ export const HoleCode = {
   commandHidden: "command-hidden",
 } as const
 export type HoleCode = ValueOf<typeof HoleCode>
+
+/**
+ * The checks every body owes, whatever its language (P4, decided on 22 November and 1 December): a language says how its
+ * driver answers each one (a word of CheckAnswer), never which apply. The engine applies them all to every body, keeps
+ * only an answer it can keep, and warns on each body of a language for each check that language leaves unanswered.
+ */
+export const BodyCheck = {
+  /** It follows the grammar of its language. */
+  grammar: "grammar",
+  /** Its literals are found: a value written in a body is a hole of the graph. */
+  literals: "literals",
+  /** What it imports: the prelude's public API only as a value, and no other module of the project. */
+  imports: "imports",
+  /** What reaches the platform (a package, a module of a runtime, a global): only for a kind that may touch it. */
+  platform: "platform",
+  /** What it may do, against what its ports promise. */
+  effects: "effects",
+  /** What the graph passes it are its parameters, and each one is used. */
+  parameters: "parameters",
+  /** It gives what its node is: a file body exports it, a module its outputs. */
+  gives: "gives",
+  /** What it receives and gives has the types the graph says. */
+  types: "types",
+  /** No code made of a text. */
+  textAsCode: "text-as-code",
+  /** What a writer writes in its language is read back before it is written. */
+  readBack: "read-back",
+} as const
+export type BodyCheck = ValueOf<typeof BodyCheck>
+
+/**
+ * How a language's driver answers a check: by a query of its reader (its queries catch what the check reads), by an
+ * analysis of the language the engine has (TypeScript's), or by a tool of the language (a port the language names).
+ */
+export const CheckAnswer = { query: "query", analysis: "analysis", tool: "tool" } as const
+export type CheckAnswer = ValueOf<typeof CheckAnswer>
 
 /**
  * The ports of the judgment the engine asks a project's graph (C4, since g112), by their reference: Hardening, whose

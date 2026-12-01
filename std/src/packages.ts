@@ -11,7 +11,7 @@ import { RealizedOnce, VersionsThatHold } from "./product"
  * owner moves it when a version of the library needs a newer language.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "142", joins: "language", from: "path", at: "../generations/g142",
+  owner: "trame", packageName: "trame", version: "143", joins: "language", from: "path", at: "../generations/g143",
   serves: [RealizedOnce],
 })
 
@@ -31,5 +31,15 @@ export const ContinuousIntegration = pkg({
  */
 export const People = pkg({
   owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../libs/team/releases/0.1.0",
+  serves: [VersionsThatHold],
+})
+
+/**
+ * The judgment
+ * The families of obligations std's own versions are judged by, and the way it judges itself: the judgment library,
+ * which left std at 0.35.0 (P4), at the version std's graph reads.
+ */
+export const Judgment = pkg({
+  owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.1.0",
   serves: [VersionsThatHold],
 })

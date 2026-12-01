@@ -6,6 +6,10 @@
       "at": ".trame/ci",
       "version": "0.8.0"
     },
+    "judgment": {
+      "at": ".trame/judgment",
+      "version": "0.1.0"
+    },
     "team": {
       "at": ".trame/team",
       "version": "0.1.0"
