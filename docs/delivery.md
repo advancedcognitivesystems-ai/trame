@@ -58,7 +58,7 @@ The name of the plugin that leads esbuild, and the names it is asked about: thos
 
 ### The names a bundle is led by
 
-`NamesLed` · `src/delivery.ts:66` · status: **violated**
+`NamesLed` · `src/delivery.ts:66` · status: **held**
 
 What a bundler is given so that it leads the names of packages as the engine leads Node.js when it runs the graph (since g95): the language to the engine's, a library's name, in the files of the project and of its libraries, to the library the project reads. A library published once is then bundled with the language and the libraries of the project that delivers it, as it runs with them, and a page holds one version of each. It touches nothing: it asks the module loader where a name leads.
 

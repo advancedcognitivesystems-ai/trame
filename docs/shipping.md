@@ -10,7 +10,7 @@
 
 ### Ship only what holds
 
-`ShipOnlyWhatHolds` · `src/shipping.ts:35` · status: **violated**
+`ShipOnlyWhatHolds` · `src/shipping.ts:35` · status: **held**
 
 A shipment ships when it has obligations and every one of them holds: an obligation unknown (a check not run, a review awaited) keeps it as surely as one violated.
 
@@ -85,7 +85,7 @@ The file of the evidence directory trame ship and trame evidence write (one file
 
 ### Evidence of the SDLC
 
-`SdlcEvidence` · `src/shipping.ts:108` · status: **violated**
+`SdlcEvidence` · `src/shipping.ts:108` · status: **held**
 
 What trame ship and trame evidence share: the fingerprint of an artefact on disk (the SHA-256 of a file; of the list of its files and theirs, for a directory; of a text, for a program bundled with what it imports), the fingerprint a check holds for (that of the artefacts it checks, as the check kind computes it), and the evidence added to the file already there (a piece of the same node, source, day, row, language and fingerprint replaces the one before; of another version, both are kept), each new record sealed, which the command writes.
 
@@ -102,7 +102,7 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 
 ### The plan of a run elsewhere
 
-`ShipmentRunPlan` · `src/shipping.ts:129` · status: **violated**
+`ShipmentRunPlan` · `src/shipping.ts:129` · status: **held**
 
 What a runner elsewhere (a service of continuous integration, a script) needs to run a shipment as trame ship runs it here, from the graph and the project: where the project is in Trame's repository, the words that ship it through the launcher, the directories whose packages are installed from their lockfile, the words that install the pinned generation's own packages when it has its own, what the packages the shipment's programs wire ask once installed (as their nodes say), what the place makes available once shipped (what the file it writes publishes: nothing unless the graph says so), where the evidence is, and the words that record where an artefact was made available. A writer of a library gives it a form (a workflow, a script) and does what its settings say (keep the evidence, for how long); it decides nothing of it.
 
@@ -120,7 +120,7 @@ What a runner elsewhere (a service of continuous integration, a script) needs to
 
 ### Evidence sealed by attribution
 
-`SealedByAttribution` · `src/shipping.ts:86` · status: **violated**
+`SealedByAttribution` · `src/shipping.ts:86` · status: **held**
 
 Who gives evidence is attributed, and each record sealed with what it says, by the engine that writes it.
 

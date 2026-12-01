@@ -207,7 +207,7 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:357` · status: **violated**
+`NodePlatform` · `src/platform.ts:357` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -1105,7 +1105,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Evidence sealed by attribution
 
-`SealedByAttribution` · `src/shipping.ts:86` · status: **violated**
+`SealedByAttribution` · `src/shipping.ts:86` · status: **held**
 
 Who gives evidence is attributed, and each record sealed with what it says, by the engine that writes it.
 

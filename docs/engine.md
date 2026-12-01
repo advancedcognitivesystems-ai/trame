@@ -214,7 +214,7 @@ Compiles the graph at each date where it can change, in a fresh process: the eng
 
 ### The fingerprint of an engine
 
-`EngineFingerprint` · `src/engine.ts:243` · status: **violated**
+`EngineFingerprint` · `src/engine.ts:243` · status: **held**
 
 Each file with its SHA-256, as a generation keeps them: what its origin says (its programs, its graph and its code), and the engine itself, as evidence names it (its graph and its code, and its libraries': its programs say the day of their graph). The advance records the second beside a generation it freezes (engine.json); the engine that runs knows its own from where its program is (its generation's record, or its repository's files for a candidate). Evidence a program of the engine records carries it: it holds while the project pins that engine.
 
@@ -432,7 +432,7 @@ Reads a reference ("module.Identifier") and a path in a field ("value.case"), fo
 
 ### A shipment's pipeline
 
-`ShipmentPipeline` · `src/engine.ts:389` · status: **violated**
+`ShipmentPipeline` · `src/engine.ts:389` · status: **held**
 
 The steps trame ship runs for a shipment, computed once, which the views show: each artefact produced (by what, where it lives, as the artefact's kind says), each check a program makes and the artefacts it reads, each obligation to prove, each entry point that deploys, in order, then the dossier; and what keeps it from running (an artefact that says nowhere where it lives, programs to run with no environment to assemble them for).
 

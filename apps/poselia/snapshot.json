@@ -3728,10 +3728,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "geometry",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/geometry/releases/0.2.0"
+        "at": "../../libs/geometry/releases/0.2.1"
       }
     },
     {
@@ -3780,10 +3780,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.36.1"
+        "at": "../../std/releases/0.37.0"
       }
     },
     {

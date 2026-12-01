@@ -115,7 +115,7 @@ Consequences: A dataset (kind dataset) holds its rows as a typed value, so the T
 
 ### A product is delivered by a node of the graph
 
-`DeliveredByTheGraph` · `src/principles.ts:395` · status: **violated**
+`DeliveredByTheGraph` · `src/principles.ts:395` · status: **held**
 
 How a component reaches the people who use it is a delivery (kind delivery): the component, the environment it is assembled for, a target, where it is written. trame deliver writes it; a new target is a new word of DeliveryTarget and what trame deliver does for it.
 
@@ -194,7 +194,7 @@ Consequences: One error per node, with each place, in every language a driver re
 
 ### Evidence is sealed
 
-`EvidenceSealed` · `src/principles.ts:530` · status: **violated**
+`EvidenceSealed` · `src/principles.ts:530` · status: **held**
 
 Each record of evidence is sealed with what it says (an attribution: its SHA-256), the judgment library's port Signatures realized so until keys are decided: a record changed afterwards no longer matches its seal and is not counted.
 
@@ -579,7 +579,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:433` · status: **violated**
+`ShippedThroughTheGraph` · `src/principles.ts:433` · status: **held**
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -601,7 +601,7 @@ Consequences: A shipment holds when each obligation holds; trame ship builds its
 
 ### A technology is chosen in one node
 
-`TechnologyInOneNode` · `src/principles.ts:251` · status: **violated**
+`TechnologyInOneNode` · `src/principles.ts:251` · status: **unknown**
 
 What answers a port in an environment is said by a technical choice (a binding), never by the realization itself nor by the code that uses the port. A realization that touches nothing is a function; one that touches the platform is an implementation. The choice names the patterns it follows, and its shape is checked against them.
 

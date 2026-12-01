@@ -314,7 +314,7 @@ The first argument chooses the command; the following ones are passed to it as t
 
 ### SHA-256 hashes
 
-`NodeHashing` · `src/platform.ts:122` · status: **violated**
+`NodeHashing` · `src/platform.ts:122` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/hashing.ts` (typescript)
@@ -770,7 +770,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:357` · status: **violated**
+`NodePlatform` · `src/platform.ts:357` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 

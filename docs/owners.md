@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 3 | 0 |
-| trame | 0 | 4 | 7 | 606 |
+| trame | 0 | 0 | 7 | 606 |
 
 <a id="Trame's maintainers"></a>
 
@@ -25,10 +25,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| error | `scenario-failed` | Scenario failed (run): the engine exited with code 1: delivery refused: the graph holds 13 errors (trame build lists them) | [The page delivered](command-scenarios.md#PageDelivered) | trame |  |
-| error | `scenario-failed` | Scenario failed (run): the engine exited with code 1: shipment refused: the foundations do not hold, 3 problems (a literal in a body, a value nobody decided, an error of the graph: trame build lists them) | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | trame |  |
-| error | `scenario-failed` | Check not met: "PublicVersion waits for Preview to ship the page first" | [Stages shipped in order](command-scenarios.md#StagesShipped) | trame |  |
-| error | `scenario-failed` | Scenario failed (rest of the scenario): the engine exited with code 1: shipment refused: the foundations do not hold, 3 problems (a literal in a body, a value nobody decided, an error of the graph: trame build lists them) | [Stages shipped in order](command-scenarios.md#StagesShipped) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
@@ -100,7 +96,7 @@
 | [The packages audited](command-scenarios.md#PackagesAudited) | Scenario | **held** |
 | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | Scenario | **held** |
 | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | Scenario | **held** |
-| [The page delivered](command-scenarios.md#PageDelivered) | Scenario | **violated** |
+| [The page delivered](command-scenarios.md#PageDelivered) | Scenario | **held** |
 | [A command of the project](command-scenarios.md#ProjectCommandRun) | Scenario | **held** |
 | [A project repaired](command-scenarios.md#ProjectRepaired) | Scenario | **held** |
 | [What the scenarios ask of those projects](command-scenarios.md#ProjectSamples) | Decision |  |
@@ -110,8 +106,8 @@
 | [Declarations rewritten](command-scenarios.md#RewritingSamples) | Decision |  |
 | [What a program run in a scenario answers](command-scenarios.md#RunSamples) | Decision |  |
 | [The projects of the repository the scenarios enter](command-scenarios.md#ScenarioProjects) | Decision |  |
-| [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | Scenario | **violated** |
-| [Stages shipped in order](command-scenarios.md#StagesShipped) | Scenario | **violated** |
+| [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | Scenario | **held** |
+| [Stages shipped in order](command-scenarios.md#StagesShipped) | Scenario | **held** |
 | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | Scenario | **held** |
 | [Terraform modules to check](command-scenarios.md#TerraformSamples) | Decision |  |
 | [A value amended](command-scenarios.md#ValueAmended) | Scenario | **held** |
@@ -124,7 +120,7 @@
 | [Assembler](commands.md#Assembler) | Function | **held** |
 | [Audit the packages](commands.md#Audit) | Entry point | **held** |
 | [A command of the project, or a view](commands.md#CommandOrView) | Entry point | **held** |
-| [Deliver](commands.md#Deliver) | Entry point | **violated** |
+| [Deliver](commands.md#Deliver) | Entry point | **held** |
 | [Ask the machine](commands.md#Doctor) | Entry point | **held** |
 | [Rewriting an example](commands.md#ExampleRewriting) | Function | **held** |
 | [Examples](commands.md#Examples) | Entry point | **held** |
@@ -134,13 +130,13 @@
 | [The project's commands](commands.md#ProjectCommands) | Function | **held** |
 | [The project's page](commands.md#ProjectPage) | Function | **held** |
 | [Publish](commands.md#Publish) | Entry point | **held** |
-| [Record evidence](commands.md#RecordEvidence) | Entry point | **violated** |
+| [Record evidence](commands.md#RecordEvidence) | Entry point | **held** |
 | [A module of references](commands.md#ReferencesModule) | Function | **held** |
 | [Fill the registry](commands.md#Registry) | Entry point | **held** |
 | [Release a version](commands.md#Release) | Entry point | **held** |
 | [Render a view](commands.md#RenderView) | Function | **held** |
 | [Run a component](commands.md#Run) | Entry point | **held** |
-| [Ship](commands.md#Ship) | Entry point | **violated** |
+| [Ship](commands.md#Ship) | Entry point | **held** |
 | [What a project takes, written](commands.md#Taking) | Function | **held** |
 | [Test the laws](commands.md#TestKinds) | Entry point | **held** |
 | [Upgrade](commands.md#Upgrade) | Entry point | **held** |
@@ -161,7 +157,7 @@
 | [What a project takes](conventions.md#WhatAProjectTakes) | Decision |  |
 | [How a bundle is led](delivery.md#BundlerLeading) | Decision |  |
 | [Style of a delivered page](delivery.md#DeliveredStyle) | Syntax element | **held** |
-| [The names a bundle is led by](delivery.md#NamesLed) | Function | **violated** |
+| [The names a bundle is led by](delivery.md#NamesLed) | Function | **held** |
 | [Asking](doctor.md#Asking) | Function | **held** |
 | [The clock gives the day](doctor.md#ClockAnswers) | Implementation | **held** |
 | [What the doctor writes, runs and waits for](doctor.md#DoctorProbe) | Decision |  |
@@ -185,7 +181,7 @@
 | [Cycles](engine.md#Cycles) | Function | **held** |
 | [Date bundle](engine.md#DateBundle) | Function | **held** |
 | [Files an editor leaves](engine.md#EditorLeftovers) | Decision |  |
-| [The fingerprint of an engine](engine.md#EngineFingerprint) | Function | **violated** |
+| [The fingerprint of an engine](engine.md#EngineFingerprint) | Function | **held** |
 | [Length of a fingerprint](engine.md#Fingerprint) | Decision |  |
 | [Fingerprints](engine.md#Fingerprints) | Function | **held** |
 | [Pseudo-random generator](engine.md#Generator) | Function | **held** |
@@ -202,7 +198,7 @@
 | [Project](engine.md#Project) | Function | **held** |
 | [The runs of a project](engine.md#ProjectRuns) | Function | **held** |
 | [References](engine.md#References) | Function | **held** |
-| [A shipment's pipeline](engine.md#ShipmentPipeline) | Function | **violated** |
+| [A shipment's pipeline](engine.md#ShipmentPipeline) | Function | **held** |
 | [Static reading](engine.md#StaticAnalysis) | Function | **held** |
 | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | Architecture decision | **held** |
 | [Options of the static reading](engine.md#TypeScriptOptions) | Decision |  |
@@ -305,10 +301,10 @@
 | [Temporary directories in memory](platform.md#MemoryTemporary) | Decision |  |
 | [Terminal in memory](platform.md#MemoryTerminal) | Function | **held** |
 | [Command line](platform.md#NodeCommandLine) | Implementation | **held** |
-| [SHA-256 hashes](platform.md#NodeHashing) | Implementation | **violated** |
+| [SHA-256 hashes](platform.md#NodeHashing) | Implementation | **held** |
 | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) | Technical choice | **held** |
 | [Node paths](platform.md#NodePaths) | Implementation | **held** |
-| [NodePlatform](platform.md#NodePlatform) | Technical choice | **violated** |
+| [NodePlatform](platform.md#NodePlatform) | Technical choice | **held** |
 | [Node process](platform.md#NodeProcess) | Implementation | **held** |
 | [Node programs](platform.md#NodePrograms) | Implementation | **held** |
 | [Node terminal](platform.md#NodeTerminal) | Implementation | **held** |
@@ -340,11 +336,11 @@
 | [A change to a node is a claim](principles.md#ChangesAreClaims) | Architecture decision | **held** |
 | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | Architecture decision | **unknown** |
 | [The data a product carries is a dataset](principles.md#DataAsDatasets) | Architecture decision | **held** |
-| [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | Architecture decision | **violated** |
+| [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | Architecture decision | **held** |
 | [The engine: a graph like any product's](principles.md#EngineLayer) | Architecture decision | **held** |
 | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | Architecture decision | **unknown** |
 | [A literal in a body is an error](principles.md#EveryLiteralDeclared) | Architecture decision | **held** |
-| [Evidence is sealed](principles.md#EvidenceSealed) | Architecture decision | **violated** |
+| [Evidence is sealed](principles.md#EvidenceSealed) | Architecture decision | **held** |
 | [Generations: frozen engines](principles.md#GenerationLayer) | Architecture decision | **held** |
 | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | Architecture decision | **held** |
 | [The graph: the description of a product](principles.md#GraphLayer) | Architecture decision | **held** |
@@ -363,8 +359,8 @@
 | [The prelude: the runtime of the language](principles.md#PreludeLayer) | Architecture decision | **held** |
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **held** |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | Architecture decision | **unknown** |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **violated** |
-| [A technology is chosen in one node](principles.md#TechnologyInOneNode) | Architecture decision | **violated** |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **held** |
+| [A technology is chosen in one node](principles.md#TechnologyInOneNode) | Architecture decision | **unknown** |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | Architecture decision | **held** |
 | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | Architecture decision | **held** |
 | [Without evidence, a status is unknown](principles.md#UnknownWithoutEvidence) | Architecture decision | **held** |
@@ -614,10 +610,10 @@
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
 | [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |
 | [The fingerprint of a program](shipping.md#ProgramBundle) | Decision |  |
-| [Evidence of the SDLC](shipping.md#SdlcEvidence) | Function | **violated** |
-| [Evidence sealed by attribution](shipping.md#SealedByAttribution) | Technical choice | **violated** |
-| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | Function | **violated** |
-| [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | Requirement | **violated** |
+| [Evidence of the SDLC](shipping.md#SdlcEvidence) | Function | **held** |
+| [Evidence sealed by attribution](shipping.md#SealedByAttribution) | Technical choice | **held** |
+| [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | Function | **held** |
+| [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | Requirement | **held** |
 | [Criteria of shipping only what holds](shipping.md#ShipOnlyWhatHoldsCriteria) | Acceptance criteria | **held** |
 | [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) | Decision |  |
 | [tree-sitter API](standards.md#TreeSitterApi) | Standard |  |
@@ -647,11 +643,3 @@
 | [Terraform writer](terraform.md#TerraformWriter) | Function | **held** |
 | [Names of a program](typescript.md#ProgramNames) | Decision |  |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | Function | **held** |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| error | `kind-hook-failed` | evaluate() failed: Cannot find module '/home/claude/trame/apps/poselia/src/code/algebra/counts.ts' imported from /home/claude/trame/src/code/platform/tsx-loader.ts | [Into the main branch](sdlc.md#IntoMain) | to be assigned |  |
-| error | `kind-hook-failed` | evaluate() failed: Cannot find module '/home/claude/trame/apps/poselia/src/code/algebra/counts.ts' imported from /home/claude/trame/src/code/platform/tsx-loader.ts | [The next generation](sdlc.md#NextGeneration) | to be assigned |  |
-| error | `kind-hook-failed` | evaluate() failed: Cannot find module '/home/claude/trame/apps/poselia/src/code/algebra/counts.ts' imported from /home/claude/trame/src/code/platform/tsx-loader.ts | [The repository as decided](sdlc.md#RepositorySet) | to be assigned |  |

@@ -571,7 +571,7 @@ Scenario · `PageAsTheProjectAssemblesIt` · **held**
 
 ### The page delivered
 
-Scenario · `PageDelivered` · **violated**
+Scenario · `PageDelivered` · **held**
 
 - Owner: trame
 - Parameters: { deliver: commands.Deliver, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, doctype: documents/html.Doctype, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
@@ -631,7 +631,7 @@ Scenario · `RegistryFilled` · **held**
 
 ### Shipments run, evidence given
 
-Scenario · `ShipmentsRun` · **violated**
+Scenario · `ShipmentsRun` · **held**
 
 - Owner: trame
 - Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, signatures: judgment/seals.Signatures, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
@@ -641,7 +641,7 @@ Scenario · `ShipmentsRun` · **violated**
 
 ### Stages shipped in order
 
-Scenario · `StagesShipped` · **violated**
+Scenario · `StagesShipped` · **held**
 
 - Owner: trame
 - Parameters: { ship: commands.Ship, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, pipeline: engine.ShipmentPipeline, commands: messages.CommandMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
@@ -817,7 +817,7 @@ Entry point · `CommandOrView` · **held**
 
 ### Deliver
 
-Entry point · `Deliver` · **violated**
+Entry point · `Deliver` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: deliver }
@@ -883,7 +883,7 @@ Entry point · `Publish` · **held**
 
 ### Record evidence
 
-Entry point · `RecordEvidence` · **violated**
+Entry point · `RecordEvidence` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: evidence }
@@ -927,7 +927,7 @@ Entry point · `Run` · **held**
 
 ### Ship
 
-Entry point · `Ship` · **violated**
+Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
@@ -1098,7 +1098,7 @@ Decision · `BundlerLeading`
 
 ### The names a bundle is led by
 
-Function · `NamesLed` · **violated**
+Function · `NamesLed` · **held**
 
 - Owner: trame
 - Parameters: { loader: architecture.ModuleLoader, leading: delivery.BundlerLeading }
@@ -1366,7 +1366,7 @@ Function · `DateBundle` · **held**
 
 ### The fingerprint of an engine
 
-Function · `EngineFingerprint` · **violated**
+Function · `EngineFingerprint` · **held**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, advancement: generations.Advancement, language: std/languages.TypeScript, project: engine.Project, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, fingerprint: engine.Fingerprint, json: std/text.JsonFormatting, sequences: std/algebra.Sequences, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
@@ -1483,7 +1483,7 @@ Function · `References` · **held**
 
 ### A shipment's pipeline
 
-Function · `ShipmentPipeline` · **violated**
+Function · `ShipmentPipeline` · **held**
 
 - Owner: trame
 - Parameters: { sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
@@ -2342,7 +2342,7 @@ Implementation · `NodeCommandLine` · **held**
 
 ### SHA-256 hashes
 
-Implementation · `NodeHashing` · **violated**
+Implementation · `NodeHashing` · **held**
 
 - Owner: trame
 - Implements: Hashing
@@ -2566,7 +2566,7 @@ Technical choice · `NodeMachine` · **held**
 
 ### NodePlatform
 
-Technical choice · `NodePlatform` · **violated**
+Technical choice · `NodePlatform` · **held**
 
 - Decided by: trame
 - Context: The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.
@@ -2706,7 +2706,7 @@ Architecture decision · `DataAsDatasets` · **held**
 
 ### A product is delivered by a node of the graph
 
-Architecture decision · `DeliveredByTheGraph` · **violated**
+Architecture decision · `DeliveredByTheGraph` · **held**
 
 - Decided by: trame
 - Context: An application is opened in a browser, then installed on phones: the steps from the graph to what people open (assemble, bundle, wrap in a document, then a web application and Capacitor) were nowhere, and each product would have written them in a script.
@@ -2749,7 +2749,7 @@ Architecture decision · `EveryLiteralDeclared` · **held**
 
 ### Evidence is sealed
 
-Architecture decision · `EvidenceSealed` · **violated**
+Architecture decision · `EvidenceSealed` · **held**
 
 - Decided by: trame
 - Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).
@@ -2955,7 +2955,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **violated**
+Architecture decision · `ShippedThroughTheGraph` · **held**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -2966,7 +2966,7 @@ Architecture decision · `ShippedThroughTheGraph` · **violated**
 
 ### A technology is chosen in one node
 
-Architecture decision · `TechnologyInOneNode` · **violated**
+Architecture decision · `TechnologyInOneNode` · **unknown**
 
 - Decided by: trame
 - Context: Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.
@@ -5892,7 +5892,7 @@ Policy · `SettingsMode`
 
 ### Ship only what holds
 
-Requirement · `ShipOnlyWhatHolds` · **violated**
+Requirement · `ShipOnlyWhatHolds` · **held**
 
 - Owner: trame
 - Parameters: { counts: std/algebra.Counts }
@@ -5923,7 +5923,7 @@ Acceptance criteria · `ShipOnlyWhatHoldsCriteria` · **held**
 
 ### Evidence of the SDLC
 
-Function · `SdlcEvidence` · **violated**
+Function · `SdlcEvidence` · **held**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures }
@@ -5932,7 +5932,7 @@ Function · `SdlcEvidence` · **violated**
 
 ### The plan of a run elsewhere
 
-Function · `ShipmentRunPlan` · **violated**
+Function · `ShipmentRunPlan` · **held**
 
 - Owner: trame
 - Parameters: { line: conventions.TrameCommands, project: engine.Project, layout: conventions.Layout, pin: generations.EnginePin, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes, sequences: std/algebra.Sequences, posix: std/system.Posix, formats: std/tooling.AnswerFormats, media: std/web.MediaTypes, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions }
@@ -5941,7 +5941,7 @@ Function · `ShipmentRunPlan` · **violated**
 
 ### Evidence sealed by attribution
 
-Technical choice · `SealedByAttribution` · **violated**
+Technical choice · `SealedByAttribution` · **held**
 
 - Decided by: trame
 - Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.

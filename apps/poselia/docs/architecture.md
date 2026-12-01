@@ -53,6 +53,8 @@ The bowl that marks a practice: struck, it rings and fades.
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -93,6 +95,8 @@ How many times the bowl rang, for a scenario to read: realized together with the
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -132,6 +136,8 @@ Where the app reads its content: the poses, then the sequences and the exercises
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -173,6 +179,8 @@ Shows a view to the person, in the page, and hears what they do on it; what move
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -213,6 +221,8 @@ Draws the body in three dimensions, again at each frame of the screen, and turns
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -253,6 +263,8 @@ What the screen showed, for a scenario to read: realized together with the scree
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Browser](../.trame/geometry/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/geometry/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |

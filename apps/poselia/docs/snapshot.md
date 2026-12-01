@@ -843,10 +843,10 @@ Package · `Geometry`
 
 - Owner: ghalaax
 - Name: geometry
-- Version: 0.2.0
+- Version: 0.2.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/geometry/releases/0.2.0
+- Its path: ../../libs/geometry/releases/0.2.1
 - Serves: Practise yoga on one's own, guided
 
 ### The judgment
@@ -891,10 +891,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.36.1
+- Version: 0.37.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.36.1
+- Its path: ../../std/releases/0.37.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
