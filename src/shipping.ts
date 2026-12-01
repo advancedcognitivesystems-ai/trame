@@ -9,7 +9,8 @@ import { acceptance } from "../kinds/acceptance"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { ExecutableSpecification } from "./product"
-import { FileReading, Paths, Hashing, Signatures, Local, Test } from "./architecture"
+import { FileReading, Paths, Hashing, Local, Test } from "./architecture"
+import { Signatures, Attribution } from "#judgment/seals"
 import { JsonFormatting } from "#std/text"
 import { Layout, TrameCommands } from "./conventions"
 import { Fingerprints, Project } from "./engine"
@@ -17,7 +18,7 @@ import { EnginePin } from "./generations"
 import { Sha256 } from "#std/algorithms"
 import { NodeEncodings, Posix } from "#std/system"
 import { Counts, Sequences, ValueTypes } from "#std/algebra"
-import { Strategy } from "#std/patterns"
+import { Adapter } from "#std/patterns"
 
 // The SDLC of a project is in its graph: the artefacts it produces (kind artifact), the checks a scenario in memory
 // cannot make (kind check), the reviews (kind review), the roles that sign them (kind role), and the shipments that make
@@ -79,19 +80,6 @@ export const ProgramBundle = decision<{ platform: "node"; format: "esm"; package
 })
 
 /**
- * Attribution
- * A record's seal: the SHA-256 of what it says, its keys in order, its seal left out. Anyone may compute it again: it
- * tells a record the engine wrote from one changed by hand afterwards, which is then not counted, but it proves no one's
- * identity; a key, later, would be another realization of the port.
- */
-export const Attribution = fn({
-  owner: "trame",
-  implements: [Signatures],
-  deps: { hashing: Hashing, sha256: Sha256, encodings: NodeEncodings, values: ValueTypes },
-  body: code.file("./code/commands/attribution.ts"),
-})
-
-/**
  * Evidence sealed by attribution
  * Who gives evidence is attributed, and each record sealed with what it says, by the engine that writes it.
  */
@@ -99,7 +87,7 @@ export const SealedByAttribution = binding({
   owner: "trame",
   chooses: [Attribution],
   environments: [Local, Test],
-  follows: [Strategy],
+  follows: [Adapter],
   serves: [ExecutableSpecification],
   context: "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.",
   consequences: "Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.",

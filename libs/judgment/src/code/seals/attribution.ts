@@ -1,9 +1,10 @@
 // A record's seal, by attribution: the SHA-256 of what it says, its keys in order at every depth, its seal left out.
 
-import type { BodyOf } from "../../../trame/kernel"
-import type { Attribution } from "../../shipping"
+import { createHash } from "node:crypto"
+import type { BodyOf } from "#trame/kernel"
+import type { Attribution } from "../../seals"
 
-const body: BodyOf<typeof Attribution> = ({ hashing, sha256, encodings, values }) => {
+const body: BodyOf<typeof Attribution> = ({ sha256, encodings, values }) => {
   /** The same value, its keys in order at every depth. */
   const canonical = (v: unknown): unknown =>
     Array.isArray(v) ? v.map(canonical)
@@ -12,7 +13,7 @@ const body: BodyOf<typeof Attribution> = ({ hashing, sha256, encodings, values }
   return {
     seal: (record) => {
       const { seal: _, ...said } = record
-      return hashing.createHash(sha256.algorithm).update(JSON.stringify(canonical(said))).digest(encodings.hex)
+      return createHash(sha256.algorithm).update(JSON.stringify(canonical(said))).digest(encodings.hex as "hex")
     },
   }
 }

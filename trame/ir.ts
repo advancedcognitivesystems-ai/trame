@@ -218,11 +218,12 @@ export const HoleCode = {
 export type HoleCode = ValueOf<typeof HoleCode>
 
 /**
- * The ports of the judgment the engine asks a project's graph (C4, since g112), by their reference: std's Hardening,
- * whose realization a binding chooses where the project's build evaluates. In E3 they move to the library of the
- * judgment.
+ * The ports of the judgment the engine asks a project's graph (C4, since g112), by their reference: Hardening, whose
+ * realization a binding chooses where the project's build evaluates. std's until 0.35.0, the judgment library's since
+ * (P4): the engine asks whichever the project's graph holds (since g143), and in the library itself by the reference
+ * its own build gives it.
  */
-export const JudgmentPort = { hardening: "std/judgment.Hardening" } as const
+export const JudgmentPort = { hardening: "std/judgment.Hardening", inTheJudgment: "judgment/hardening.Hardening", inItsLibrary: "hardening.Hardening" } as const
 
 /**
  * The exposure of a project's own commands (E3, since g116), by its reference: std's ProgramCommands. An entry point a

@@ -436,9 +436,12 @@ export const CommandMessages = catalog({
     /** trame help <command> (since g135): a command of the project, what it reads on its line. */
     helpCommand: (name: string, title: string, help: string | undefined) => `trame ${name}: ${help ?? title}`,
     helpArguments: () => "Arguments, in their order:",
-    helpArgument: (name: string, meaning: string, optional: boolean) => `  ${name} ${meaning}${optional ? " (may be left out)" : ""}`,
+    /** A name padded to the column where the meanings start (since g143). */
+    helpArgument: (name: string, meaning: string, optional: boolean) => `  ${name}${meaning}${optional ? " (may be left out)" : ""}`,
     helpOptions: () => "Options:",
-    helpOption: (flag: string, takes: string | undefined, meaning: string) => `  ${flag}${takes ? ` <${takes}>` : ""} ${meaning}`,
+    /** An option as it is typed: its flag, and what it takes. */
+    helpFlag: (flag: string, takes: string | undefined) => `${flag}${takes ? ` <${takes}>` : ""}`,
+    helpOption: (flag: string, meaning: string) => `  ${flag}${meaning}`,
     helpEveryCommand: () => "Options of every command (std's):",
     helpNoSuchCommand: (name: string) => `${name} is no command of the project: trame help lists them`,
 

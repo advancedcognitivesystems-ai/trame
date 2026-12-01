@@ -6,8 +6,8 @@ import { component, type Exposure } from "../kinds/component"
 import { environment } from "../kinds/environment"
 import { rule } from "../kinds/rule"
 import { fieldsOf, KindName, EdgeName } from "../trame/kernel"
-import { NeverReaches, WithoutEffects, WordsOf } from "#std/rules"
-import { Effects, type Effect } from "#std/effects"
+import { NeverReaches, WithoutEffects, WordsOf } from "#judgment/rules"
+import { Effects, type Effect } from "#judgment/effects"
 import type { Grammar } from "../trame/kernel"
 
 // The contracts: what the engine asks of the platform. Types, not implementations.
@@ -110,10 +110,6 @@ export interface ModuleLoader {
 }
 export type TypeScriptCompiler = typeof import("typescript")
 export type Hashing = Pick<typeof import("node:crypto"), "createHash">
-export interface Signatures {
-  /** The seal of a record: computed from everything it says but its seal. */
-  seal(record: Readonly<Record<string, unknown>>): string
-}
 export interface KeptResults {
   /** What was kept under this key, if anything. */
   get(key: string): unknown
@@ -296,12 +292,6 @@ export const TypeScriptCompiler = port<TypeScriptCompiler>({ owner: "trame", dec
  */
 export const Hashing = port<Hashing>({ owner: "trame", declaredEffects: effects() })
 
-/**
- * Signatures
- * How a record of evidence is sealed: from what it says (who, when, on which fingerprint, with what code), so that a
- * record changed after it was recorded is told from one the engine wrote. A seal anyone may compute again (an
- * attribution) guards against a slip, not against a forger; a key held outside the graph would.
- */
 /** What runs kept for a project give: what was kept under a key, and a way to keep it. */
 export interface RunsOfAProject {
   get(key: string): unknown
@@ -320,7 +310,6 @@ export interface RunStore {
   /** The runs kept for a project, by the key that already tells them apart (what each ran, the files as they were). */
   at(root: string): RunsOfAProject
 }
-export const Signatures = port<Signatures>({ owner: "trame", declaredEffects: effects() })
 
 /**
  * Results kept

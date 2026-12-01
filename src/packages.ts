@@ -204,3 +204,14 @@ export const DocumentRenderers = pkg({
   owner: "trame", packageName: "documents", version: "0.6.1", joins: "library", from: "path", at: "libs/documents/releases/0.6.1",
   serves: [SingleSource],
 })
+
+/**
+ * The judgment
+ * What judges a graph beside the language (P4): the families of obligations Trame's shipments derive, the rules of its
+ * architecture, the effects of its ports and the table of the platform the engine reads, the seal of its evidence; at
+ * the version Trame uses, by its path in the repository.
+ */
+export const Judgment = pkg({
+  owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "libs/judgment/releases/0.1.0",
+  serves: [SingleSource],
+})

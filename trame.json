@@ -27,6 +27,10 @@
     "std": {
       "at": "std/releases/0.34.0",
       "version": "0.34.0"
+    },
+    "judgment": {
+      "at": "libs/judgment/releases/0.1.0",
+      "version": "0.1.0"
     }
   },
   "engine": "generations/g142"

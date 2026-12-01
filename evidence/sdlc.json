@@ -10176,5 +10176,15 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "03323ad0feb40b6be2872234baa56a8e8cc1c3f4605ab2d09e868cdf25f4c2a2"
+  },
+  {
+    "node": "principles.EvidenceSealed",
+    "source": "adopted",
+    "fingerprint": "8086158a",
+    "at": "2026-12-01",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f83822ca7f6fbbb3e2e985a031d6437edc9df437cfba8eae4cb7fec796082bbe"
   }
 ]

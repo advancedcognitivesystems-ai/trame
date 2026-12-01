@@ -1,0 +1,26 @@
+{
+  "title": "Judgment",
+  "libraries": {
+    "commands": {
+      "at": ".trame/commands",
+      "version": "0.6.1"
+    },
+    "ci": {
+      "at": ".trame/ci",
+      "version": "0.8.0"
+    },
+    "documents": {
+      "at": ".trame/documents",
+      "version": "0.6.1"
+    },
+    "team": {
+      "at": ".trame/team",
+      "version": "0.1.0"
+    },
+    "std": {
+      "at": ".trame/std",
+      "version": "0.34.0"
+    }
+  },
+  "engine": ".trame/trame"
+}

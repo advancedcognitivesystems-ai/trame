@@ -6,7 +6,8 @@
 // Nothing here knows a particular kind: everything goes through the definitions of kinds/.
 
 import type { Api as JudgedApi, Judge } from "./judged-harder"
-import type { FileReading, KeptRuns, Layout, ModuleLoader, Paths, Prelude, Signatures } from "../../architecture"
+import type { FileReading, KeptRuns, Layout, ModuleLoader, Paths, Prelude } from "../../architecture"
+import type { Signatures } from "#judgment/seals"
 import type { Api as EnginesApi } from "./engine-fingerprint"
 import type { Api as AnalysisApi } from "./static-analysis"
 import type { Api as ProjectApi } from "./project"
@@ -19,7 +20,7 @@ import { AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, Ed
 import type { AnyNode, AnyKind, Constant, Evidence, HoleSpec, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
 import type { PackageSource } from "#std/tooling"
 import type { Reached } from "./static-analysis"
-import type { PlatformEffects, MayDo } from "#std/effects"
+import type { PlatformEffects, MayDo } from "#judgment/effects"
 import type { LanguageNames } from "../../conventions"
 import type { Fingerprints, References } from "../../engine"
 import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -1258,9 +1259,11 @@ const body = (deps: Deps) => {
     // The project's own choice only: a realization of the port that a binding of the project chooses where its build
     // evaluates (a library's choices are its own, in its own environments).
     const evaluating = g.all(KindName.environment).where((e) => e.library === undefined && e.field(EnvironmentField.evaluates) === true).first()
+    // The port wherever the project's graph holds it (since g143): std's until 0.35.0, the judgment library's since.
+    const hardening = new Set<string>(Object.values(JudgmentPort))
     const chosen = evaluating ? g.all(KindName.binding)
       .where((b) => b.library === undefined && g.from(b).out(EdgeName.environments).where((e) => e.ref === evaluating.ref).exists()).nodes()
-      .flatMap((b) => g.from(b).out(BindingEdge.chooses).where((r) => g.from(r).out(EdgeName.implements).where((p) => p.ref === JudgmentPort.hardening).exists()).nodes())
+      .flatMap((b) => g.from(b).out(BindingEdge.chooses).where((r) => g.from(r).out(EdgeName.implements).where((p) => hardening.has(p.ref)).exists()).nodes())
       : []
     // What goes wrong with the way a project judges is the project's: on no node of the library that offers the port.
     const misjudged = (code: HoleCode, what: string) =>

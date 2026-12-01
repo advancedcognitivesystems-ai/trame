@@ -1,0 +1,1915 @@
+{
+  "at": "2026-12-01",
+  "nodes": [
+    {
+      "id": "effects.Commands",
+      "kind": "function",
+      "title": "Commands",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "effects": "effects.Effects"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "effects.Effects",
+      "kind": "vocabulary",
+      "title": "Effects",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "read": "Reads a state (files, a database)",
+          "write": "Changes a state",
+          "execution": "Runs loaded code",
+          "process": "Starts or controls processes",
+          "terminal": "Reads the arguments, writes on the outputs",
+          "time": "Reads the time, or waits",
+          "network": "Talks to another machine",
+          "display": "Shows a page to a person, and hears what they do on it",
+          "keeps": "Keeps what was computed, to give it back the same: what it writes, only it reads",
+          "random": "Draws what nobody can foresee"
+        }
+      }
+    },
+    {
+      "id": "effects.PlatformEffects",
+      "kind": "decision",
+      "title": "What the platform may do",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "modules": {
+            "node:path": [],
+            "node:url": [],
+            "node:util": [],
+            "node:events": [],
+            "node:buffer": [],
+            "node:zlib": [],
+            "node:fs": {
+              "existsSync": [
+                "read"
+              ],
+              "readFileSync": [
+                "read"
+              ],
+              "readdirSync": [
+                "read"
+              ],
+              "statSync": [
+                "read"
+              ],
+              "lstatSync": [
+                "read"
+              ],
+              "realpathSync": [
+                "read"
+              ],
+              "readlinkSync": [
+                "read"
+              ],
+              "accessSync": [
+                "read"
+              ],
+              "watch": [
+                "read",
+                "time"
+              ],
+              "writeFileSync": [
+                "write"
+              ],
+              "appendFileSync": [
+                "write"
+              ],
+              "mkdirSync": [
+                "write"
+              ],
+              "mkdtempSync": [
+                "write"
+              ],
+              "rmSync": [
+                "write"
+              ],
+              "unlinkSync": [
+                "write"
+              ],
+              "renameSync": [
+                "write"
+              ],
+              "symlinkSync": [
+                "write"
+              ],
+              "copyFileSync": [
+                "read",
+                "write"
+              ],
+              "cpSync": [
+                "read",
+                "write"
+              ]
+            },
+            "node:fs/promises": [
+              "read",
+              "write",
+              "asynchronous"
+            ],
+            "node:os": {
+              "tmpdir": [
+                "read"
+              ],
+              "homedir": [
+                "read"
+              ],
+              "platform": [],
+              "EOL": []
+            },
+            "node:crypto": {
+              "createHash": [],
+              "randomUUID": [
+                "random"
+              ],
+              "randomBytes": [
+                "random"
+              ]
+            },
+            "node:child_process": [
+              "process"
+            ],
+            "node:http": [
+              "network",
+              "asynchronous"
+            ],
+            "node:https": [
+              "network",
+              "asynchronous"
+            ],
+            "node:net": [
+              "network",
+              "asynchronous"
+            ],
+            "node:sqlite": [
+              "read",
+              "write"
+            ],
+            "node:module": {
+              "createRequire": [
+                "execution"
+              ],
+              "registerHooks": [
+                "execution"
+              ]
+            },
+            "node:readline": [
+              "terminal",
+              "asynchronous"
+            ],
+            "node:timers": [
+              "time"
+            ],
+            "node:timers/promises": [
+              "time",
+              "asynchronous"
+            ]
+          },
+          "hosts": {
+            "process": {
+              "argv": [
+                "terminal"
+              ],
+              "stdout": [
+                "terminal"
+              ],
+              "stderr": [
+                "terminal"
+              ],
+              "stdin": [
+                "terminal"
+              ],
+              "env": [
+                "read"
+              ],
+              "cwd": [
+                "read"
+              ],
+              "execPath": [
+                "read"
+              ],
+              "execArgv": [
+                "read"
+              ],
+              "pid": [
+                "read"
+              ],
+              "platform": [],
+              "versions": [],
+              "on": [
+                "process"
+              ],
+              "emit": [
+                "process"
+              ],
+              "exit": [
+                "process"
+              ],
+              "kill": [
+                "process"
+              ],
+              "exitCode": [
+                "process"
+              ],
+              "nextTick": [
+                "asynchronous"
+              ],
+              "hrtime": [
+                "time"
+              ]
+            },
+            "Buffer": [],
+            "Response": [],
+            "DecompressionStream": [],
+            "CompressionStream": [],
+            "CSS": {
+              "escape": []
+            },
+            "matchMedia": [
+              "display"
+            ],
+            "scrollTo": [
+              "display"
+            ],
+            "console": [
+              "terminal"
+            ],
+            "fetch": [
+              "network",
+              "asynchronous"
+            ],
+            "XMLHttpRequest": [
+              "network",
+              "asynchronous"
+            ],
+            "WebSocket": [
+              "network",
+              "asynchronous"
+            ],
+            "EventSource": [
+              "network",
+              "asynchronous"
+            ],
+            "setTimeout": [
+              "time"
+            ],
+            "clearTimeout": [
+              "time"
+            ],
+            "setInterval": [
+              "time"
+            ],
+            "clearInterval": [
+              "time"
+            ],
+            "setImmediate": [
+              "time"
+            ],
+            "queueMicrotask": [
+              "asynchronous"
+            ],
+            "performance": [
+              "time"
+            ],
+            "crypto": {
+              "randomUUID": [
+                "random"
+              ],
+              "getRandomValues": [
+                "random"
+              ],
+              "subtle": [
+                "asynchronous"
+              ]
+            },
+            "localStorage": [
+              "read",
+              "write"
+            ],
+            "sessionStorage": [
+              "read",
+              "write"
+            ],
+            "indexedDB": [
+              "read",
+              "write",
+              "asynchronous"
+            ],
+            "document": [
+              "display"
+            ],
+            "window": [
+              "display"
+            ],
+            "getComputedStyle": [
+              "display"
+            ],
+            "scrollX": [
+              "display"
+            ],
+            "scrollY": [
+              "display"
+            ],
+            "innerWidth": [
+              "display"
+            ],
+            "innerHeight": [
+              "display"
+            ],
+            "devicePixelRatio": [
+              "display"
+            ],
+            "ResizeObserver": [
+              "display"
+            ],
+            "IntersectionObserver": [
+              "display"
+            ],
+            "location": [
+              "read"
+            ],
+            "history": [
+              "display"
+            ],
+            "navigator": {
+              "languages": [
+                "read"
+              ],
+              "language": [
+                "read"
+              ],
+              "wakeLock": [
+                "display",
+                "asynchronous"
+              ],
+              "userAgent": [
+                "read"
+              ]
+            },
+            "requestAnimationFrame": [
+              "time",
+              "display"
+            ],
+            "cancelAnimationFrame": [
+              "time",
+              "display"
+            ],
+            "speechSynthesis": [
+              "display"
+            ],
+            "SpeechSynthesisUtterance": [],
+            "AudioContext": [
+              "display"
+            ],
+            "Audio": [
+              "display"
+            ],
+            "URL": [],
+            "URLSearchParams": [],
+            "TextEncoder": [],
+            "TextDecoder": [],
+            "structuredClone": [],
+            "AbortController": [],
+            "Blob": [],
+            "atob": [],
+            "btoa": []
+          },
+          "ecmaScript": {
+            "Math": {
+              "random": [
+                "random"
+              ]
+            },
+            "Date": {
+              "now": [
+                "time"
+              ]
+            }
+          },
+          "constructed": {
+            "Date": [
+              "time"
+            ]
+          },
+          "globalObjects": [
+            "globalThis",
+            "self"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hardening.AsTheLanguageSays",
+      "kind": "function",
+      "title": "As the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "raising": "hardening.Raising"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "hardening.EveryWarning",
+      "kind": "function",
+      "title": "Every warning an error",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "raising": "hardening.Raising"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "hardening.Hardening",
+      "kind": "port",
+      "title": "Hardening",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "hardening.HarderNeverSofter",
+      "kind": "adr",
+      "title": "A project judges harder than the language, never softer",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The language judges every project alike; a project that wants no missing owner, or no warning at all, has no way to say so, and a way to lower a problem would let it hide what the language guarantees.",
+        "consequences": "A project chooses a realization of Hardening by a binding where its build evaluates: AsTheLanguageSays, EveryWarning, or one of its own built on Raising (the codes it lists in a decision of its own); the engine keeps the harder of the two severities, and a way that would lower one is an error of the project (hardening-lowers).",
+        "rejected": {
+          "A decision the engine reads": "one way only, the codes listed; a project that wants every warning raised, or to raise by kind, would wait for the engine",
+          "A rule of std, Raised": "a broken rule is one error for all, not each problem raised where it is, with its owner"
+        }
+      }
+    },
+    {
+      "id": "hardening.Raising",
+      "kind": "structure",
+      "title": "Raising",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "operations": {
+          "file": "./code/hardening/raising.ts",
+          "language": "typescript"
+        },
+        "laws": [
+          {
+            "says": "Each way raises a problem or leaves it, never lowers it",
+            "holds": "(function)"
+          },
+          {
+            "says": "As the language says changes nothing",
+            "holds": "(function)"
+          },
+          {
+            "says": "Every warning becomes an error; an error and a blocking problem stay as they are",
+            "holds": "(function)"
+          },
+          {
+            "says": "Raising codes makes the warnings of those codes errors, and leaves the others",
+            "holds": "(function)"
+          },
+          {
+            "says": "The harder of two severities is one of them, at least as serious as both",
+            "holds": "(function)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "obligations.Applied",
+      "kind": "requirement",
+      "title": "The decisions a shipment applies hold",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.AppliedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the decisions applied",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Checked",
+      "kind": "requirement",
+      "title": "The artefacts a shipment ships are checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "constants": {
+          "every": {
+            "value": "all",
+            "meaning": "The word of CheckWays that takes every check of the artefacts, those made by hand too"
+          }
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.CheckedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the artefacts checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.CheckWays",
+      "kind": "vocabulary",
+      "title": "Ways of checking",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "programs": "The checks a program of the SDLC runs: what a machine proves alone",
+          "all": "Every check of the artefacts, those made by hand and signed by a role too"
+        }
+      }
+    },
+    {
+      "id": "obligations.Identified",
+      "kind": "requirement",
+      "title": "Who calls a shipment's programs is identified",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.IdentifiedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of who calls",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Preceded",
+      "kind": "requirement",
+      "title": "The artefacts a shipment ships were shipped first by those that precede it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.PrecededCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the stages",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Published",
+      "kind": "requirement",
+      "title": "What people decided is published",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.PublishedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of what is published",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Reviewed",
+      "kind": "requirement",
+      "title": "The data a shipment carries is reviewed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.ReviewedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the data reviewed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Ruled",
+      "kind": "requirement",
+      "title": "The project's rules hold",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.RuledCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the rules held",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Safe",
+      "kind": "requirement",
+      "title": "The packages a shipment uses are safe",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.SafeCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the packages safe",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Served",
+      "kind": "requirement",
+      "title": "The product a shipment serves holds",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.ServedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the product served",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "obligations.Verified",
+      "kind": "requirement",
+      "title": "The code a shipment ships is verified",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.VerifiedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the code verified",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "packages.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../commands/releases/0.6.1"
+      }
+    },
+    {
+      "id": "packages.ContinuousIntegration",
+      "kind": "package",
+      "title": "The library of continuous integration",
+      "fields": {
+        "owner": "trame",
+        "packageName": "ci",
+        "version": "0.8.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../ci/releases/0.8.0"
+      }
+    },
+    {
+      "id": "packages.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "trame",
+        "packageName": "documents",
+        "version": "0.6.1",
+        "joins": "library",
+        "at": "../documents/releases/0.6.1"
+      }
+    },
+    {
+      "id": "packages.Language",
+      "kind": "package",
+      "title": "Trame",
+      "fields": {
+        "owner": "trame",
+        "packageName": "trame",
+        "version": "142",
+        "joins": "language",
+        "at": "../../generations/g142"
+      }
+    },
+    {
+      "id": "packages.People",
+      "kind": "package",
+      "title": "The people of the repository",
+      "fields": {
+        "owner": "trame",
+        "packageName": "team",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../team/releases/0.1.0"
+      }
+    },
+    {
+      "id": "packages.StandardLibrary",
+      "kind": "package",
+      "title": "std",
+      "fields": {
+        "owner": "trame",
+        "packageName": "std",
+        "version": "0.34.0",
+        "joins": "library",
+        "at": "../../std/releases/0.34.0"
+      }
+    },
+    {
+      "id": "product.EffectsSaidOnce",
+      "kind": "goal",
+      "title": "What code may do, said once",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.EvidenceHolds",
+      "kind": "goal",
+      "title": "Evidence holds what it says",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.JudgedAsAProjectWants",
+      "kind": "goal",
+      "title": "Each project judges as hard as it wants",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.SharedRules",
+      "kind": "goal",
+      "title": "Rules applied, not written again",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.VersionsThatHold",
+      "kind": "goal",
+      "title": "Versions that hold",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "rules.Directions",
+      "kind": "vocabulary",
+      "title": "Directions",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "out": "From the node, along the edge: what it serves, what it depends on",
+          "in": "Toward the node, against the edge: what serves it, what depends on it"
+        }
+      }
+    },
+    {
+      "id": "rules.Linked",
+      "kind": "requirement",
+      "title": "As many links as asked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.LinkedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of as many links as asked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "rules.NeverReaches",
+      "kind": "requirement",
+      "title": "A node never reaches what it must not",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.NeverReachesCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of a node that never reaches what it must not",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "rules.Reaches",
+      "kind": "requirement",
+      "title": "A node reaches what it must",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.ReachesCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of a node that reaches what it must",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "rules.WithoutEffects",
+      "kind": "requirement",
+      "title": "Effects a node may not have",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.WithoutEffectsCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of effects a node may not have",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "rules.WordsOf",
+      "kind": "requirement",
+      "title": "Words of a vocabulary",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.WordsOfCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of words of a vocabulary",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.CommandsMade",
+      "kind": "scenario",
+      "title": "Commands are made for each effect",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "commands": "effects.Commands",
+          "effects": "effects.Effects",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.HowTheScenariosRun",
+      "kind": "adr",
+      "title": "How the library's scenarios run",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library offers ways of judging and a seal to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.",
+        "consequences": "A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch.",
+        "rejected": {
+          "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)"
+        }
+      }
+    },
+    {
+      "id": "scenarios.JudgedAsTheLanguage",
+      "kind": "scenario",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "judge": "hardening.Hardening",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.JudgedStrictly",
+      "kind": "scenario",
+      "title": "Judged strictly",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "judge": "hardening.Hardening",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing."
+      }
+    },
+    {
+      "id": "scenarios.RecordsSealed",
+      "kind": "scenario",
+      "title": "A record holds its seal",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "signatures": "seals.Signatures",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioChecks",
+      "kind": "catalog",
+      "title": "What the library's scenarios check",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioData",
+      "kind": "decision",
+      "title": "What the library's scenarios are given",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "command": "SELECT 1",
+          "record": {
+            "node": "sdlc.Check",
+            "source": "check",
+            "verdict": "passed",
+            "by": "claude",
+            "at": "2026-12-01",
+            "detail": {
+              "a": "1",
+              "b": "2"
+            }
+          },
+          "reordered": {
+            "detail": {
+              "b": "2",
+              "a": "1"
+            },
+            "at": "2026-12-01",
+            "by": "claude",
+            "verdict": "passed",
+            "source": "check",
+            "node": "sdlc.Check"
+          },
+          "changed": {
+            "key": "verdict",
+            "value": "failed"
+          }
+        }
+      }
+    },
+    {
+      "id": "scenarios.SealedInTheScenarios",
+      "kind": "binding",
+      "title": "Sealed by attribution",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The seal is played through its port, as a project's commands reach it."
+      }
+    },
+    {
+      "id": "scenarios.Strict",
+      "kind": "environment",
+      "title": "Strict",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.StrictJudgment",
+      "kind": "binding",
+      "title": "Judged strictly",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project that leaves nothing to watch chooses it; the library plays it here, through its port, as such a project would."
+      }
+    },
+    {
+      "id": "scenarios.Test",
+      "kind": "environment",
+      "title": "Test",
+      "fields": {
+        "owner": "trame",
+        "evaluates": true
+      }
+    },
+    {
+      "id": "scenarios.WordsLanguage",
+      "kind": "decision",
+      "title": "The language the library speaks",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "tag": "en-GB"
+        },
+        "rejected": {
+          "std's language of its scenarios": "a choice of std's, which may change for std's reasons"
+        }
+      }
+    },
+    {
+      "id": "sdlc.CodeVerified",
+      "kind": "obligation",
+      "title": "Its code verified",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "kinds": [
+            "function",
+            "implementation"
+          ]
+        },
+        "gaps": "error"
+      }
+    },
+    {
+      "id": "sdlc.DecisionsApplied",
+      "kind": "obligation",
+      "title": "Its decisions applied",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.NextVersion",
+      "kind": "shipment",
+      "title": "The next version",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "version"
+      }
+    },
+    {
+      "id": "sdlc.PackagesSafe",
+      "kind": "obligation",
+      "title": "Its packages safe",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PullRequestsOnGitHub",
+      "kind": "decision",
+      "title": "How a pull request is checked on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "pullRequests": [
+              "main"
+            ]
+          },
+          "job": "judgment",
+          "runsOn": "ubuntu-24.04",
+          "node": 22,
+          "artefacts": {
+            "days": 30
+          },
+          "pullRequest": {
+            "review": false,
+            "merge": "onceItHoldsUnlessDecided"
+          }
+        },
+        "rejected": {
+          "Only when a pull request touches the project": "GitHub keeps a pull request waiting for a check it requires and that never ran",
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person"
+        }
+      }
+    },
+    {
+      "id": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "title": "The pull requests' workflow",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "../../.github/workflows/judgment-pull-request.yml",
+        "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.RequirementsServed",
+      "kind": "obligation",
+      "title": "Its requirements held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.RunnersWritten",
+      "kind": "shipment",
+      "title": "The files that run it elsewhere",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "title": "The judgment",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "src",
+        "version": true
+      }
+    },
+    {
+      "id": "sdlc.VersionMode",
+      "kind": "policy",
+      "title": "How a version is made",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "seals.Attribution",
+      "kind": "implementation",
+      "title": "Attribution",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sha256": "std/algorithms.Sha256",
+          "encodings": "std/system.NodeEncodings",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/seals/attribution.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "seals.SealedWithWhatItSays",
+      "kind": "adr",
+      "title": "A record is sealed with what it says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and a guide could only ask not to.",
+        "consequences": "Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port.",
+        "rejected": {
+          "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
+          "No seal, a rule in the guide": "a rule nobody checks protects nothing"
+        }
+      }
+    },
+    {
+      "id": "seals.Signatures",
+      "kind": "port",
+      "title": "Signatures",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "effects.Commands",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "effects.Commands",
+      "to": "effects.Effects",
+      "kind": "deps"
+    },
+    {
+      "from": "effects.Effects",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "hardening.AsTheLanguageSays",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "hardening.AsTheLanguageSays",
+      "to": "hardening.Hardening",
+      "kind": "implements"
+    },
+    {
+      "from": "hardening.AsTheLanguageSays",
+      "to": "hardening.Raising",
+      "kind": "deps"
+    },
+    {
+      "from": "hardening.EveryWarning",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "hardening.EveryWarning",
+      "to": "hardening.Hardening",
+      "kind": "implements"
+    },
+    {
+      "from": "hardening.EveryWarning",
+      "to": "hardening.Raising",
+      "kind": "deps"
+    },
+    {
+      "from": "hardening.HarderNeverSofter",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "hardening.HarderNeverSofter",
+      "to": "hardening.Raising",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "hardening.HarderNeverSofter",
+      "to": "hardening.Hardening",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "hardening.HarderNeverSofter",
+      "to": "hardening.AsTheLanguageSays",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "hardening.HarderNeverSofter",
+      "to": "hardening.EveryWarning",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "hardening.Raising",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "obligations.Applied",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.AppliedCriteria",
+      "to": "obligations.Applied",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Checked",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.CheckedCriteria",
+      "to": "obligations.Checked",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.CheckWays",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "obligations.Identified",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.IdentifiedCriteria",
+      "to": "obligations.Identified",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Preceded",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PrecededCriteria",
+      "to": "obligations.Preceded",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Published",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PublishedCriteria",
+      "to": "obligations.Published",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Reviewed",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.ReviewedCriteria",
+      "to": "obligations.Reviewed",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Ruled",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.RuledCriteria",
+      "to": "obligations.Ruled",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Safe",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.SafeCriteria",
+      "to": "obligations.Safe",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Served",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.ServedCriteria",
+      "to": "obligations.Served",
+      "kind": "accepts"
+    },
+    {
+      "from": "obligations.Verified",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.VerifiedCriteria",
+      "to": "obligations.Verified",
+      "kind": "accepts"
+    },
+    {
+      "from": "packages.commandsLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.ContinuousIntegration",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.documentsLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Language",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.People",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.StandardLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.Directions",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.Linked",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "rules.LinkedCriteria",
+      "to": "rules.Linked",
+      "kind": "accepts"
+    },
+    {
+      "from": "rules.NeverReaches",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "rules.NeverReachesCriteria",
+      "to": "rules.NeverReaches",
+      "kind": "accepts"
+    },
+    {
+      "from": "rules.Reaches",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "rules.ReachesCriteria",
+      "to": "rules.Reaches",
+      "kind": "accepts"
+    },
+    {
+      "from": "rules.WithoutEffects",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "rules.WithoutEffectsCriteria",
+      "to": "rules.WithoutEffects",
+      "kind": "accepts"
+    },
+    {
+      "from": "rules.WordsOf",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "rules.WordsOfCriteria",
+      "to": "rules.WordsOf",
+      "kind": "accepts"
+    },
+    {
+      "from": "scenarios.CommandsMade",
+      "to": "effects.Commands",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CommandsMade",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CommandsMade",
+      "to": "effects.Commands",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CommandsMade",
+      "to": "effects.Effects",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CommandsMade",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CommandsMade",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.StrictJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.SealedInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.JudgedAsTheLanguage",
+      "to": "hardening.AsTheLanguageSays",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JudgedAsTheLanguage",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.JudgedAsTheLanguage",
+      "to": "hardening.Hardening",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JudgedAsTheLanguage",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JudgedStrictly",
+      "to": "hardening.EveryWarning",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.JudgedStrictly",
+      "to": "scenarios.Strict",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.JudgedStrictly",
+      "to": "hardening.Hardening",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.JudgedStrictly",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "hardening.AsTheLanguageSays",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.RecordsSealed",
+      "to": "seals.Attribution",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsSealed",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RecordsSealed",
+      "to": "seals.Signatures",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsSealed",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsSealed",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioChecks",
+      "to": "scenarios.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.SealedInTheScenarios",
+      "to": "seals.Attribution",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.SealedInTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.SealedInTheScenarios",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.StrictJudgment",
+      "to": "hardening.EveryWarning",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.StrictJudgment",
+      "to": "scenarios.Strict",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.StrictJudgment",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.CodeVerified",
+      "to": "obligations.Verified",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.CodeVerified",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.DecisionsApplied",
+      "to": "obligations.Applied",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.DecisionsApplied",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.VersionMode",
+      "kind": "policy"
+    },
+    {
+      "from": "sdlc.PackagesSafe",
+      "to": "obligations.Safe",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.PackagesSafe",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.NextVersion",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.PullRequestsOnGitHub",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.RequirementsServed",
+      "to": "obligations.Served",
+      "kind": "applies"
+    },
+    {
+      "from": "sdlc.RequirementsServed",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.CodeVerified",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.RequirementsServed",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.DecisionsApplied",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "seals.Attribution",
+      "to": "seals.Signatures",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.SealedWithWhatItSays",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.SealedWithWhatItSays",
+      "to": "seals.Signatures",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedWithWhatItSays",
+      "to": "seals.Attribution",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    }
+  ],
+  "open": []
+}

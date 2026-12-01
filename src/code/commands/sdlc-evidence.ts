@@ -2,7 +2,8 @@
 // and the evidence added to the file already there (which the commands write: only a command writes).
 
 import type { Evidence, ProvidedBy } from "../../../trame/kernel"
-import type { FileReading, Signatures, Hashing, Layout, Paths } from "../../architecture"
+import type { FileReading, Hashing, Layout, Paths } from "../../architecture"
+import type { Signatures } from "#judgment/seals"
 import type { Sha256 } from "#std/algorithms"
 import type { NodeEncodings } from "#std/system"
 import type { Api as FingerprintsApi } from "../engine/fingerprints"

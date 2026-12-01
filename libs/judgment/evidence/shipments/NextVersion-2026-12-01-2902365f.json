@@ -1,0 +1,276 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-01",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "9994d5196dae8b8eb5945afc6dc99a874732871471e5414196e44abf6f15435f"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-01",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "9994d5196dae8b8eb5945afc6dc99a874732871471e5414196e44abf6f15435f",
+          "code": "670681d0",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "315b166e5b271d61",
+          "seal": "9ff92a24862ea2994f169a06d1c926976a4e0185c026fc7e6c90e052152c2a9c"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CommandsMade",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "effects.Commands",
+      "outcome": [
+        {
+          "name": "A command is made for each effect, from its text, which it keeps as it is",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.JudgedAsTheLanguage",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "hardening.AsTheLanguageSays",
+      "outcome": [
+        {
+          "name": "As the language says, a warning stays a warning and an error an error",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.JudgedStrictly",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "hardening.EveryWarning",
+      "outcome": [
+        {
+          "name": "Strictly, a warning becomes an error, and an error and a blocking problem stay as they are",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.RecordsSealed",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "seals.Attribution",
+      "outcome": [
+        {
+          "name": "A record is sealed alike whatever the order of its keys, its own seal left out",
+          "status": "passed"
+        },
+        {
+          "name": "A record changed after it was sealed no longer matches its seal",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "hardening.HarderNeverSofter",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "hardening.AsTheLanguageSays"
+    },
+    {
+      "node": "scenarios.HowTheScenariosRun",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.LanguageJudgment"
+    },
+    {
+      "node": "seals.SealedWithWhatItSays",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "seals.Attribution"
+    },
+    {
+      "node": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "taken.CommandsTaken"
+    },
+    {
+      "node": "obligations.Applied",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Checked",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Identified",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Preceded",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Published",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Reviewed",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Ruled",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Safe",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Served",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "obligations.Verified",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "rules.Linked",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "rules.NeverReaches",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "rules.Reaches",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "rules.WithoutEffects",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    },
+    {
+      "node": "rules.WordsOf",
+      "kind": "requirement",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.RequirementsServed",
+      "via": "obligations.Applied"
+    }
+  ],
+  "deployed": []
+}
