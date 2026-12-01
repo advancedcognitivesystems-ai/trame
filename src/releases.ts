@@ -2132,3 +2132,19 @@ export const G143 = release({
   archive: "a77025c524957559",
   assembledBy: G142,
 })
+
+/**
+ * Generation 144
+ */
+export const G144 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g144",
+  date: "2026-12-01",
+  what: "A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML",
+  fingerprint: "941b6da88c5cb0aa",
+  language: "shared",
+  archive: "c26fd2dff0531a1e",
+  differences: "differences.diff",
+  assembledBy: G143,
+})
