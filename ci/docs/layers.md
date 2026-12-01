@@ -40,27 +40,25 @@ flowchart TB
     n22["The library of writers<br/><small>Artefact</small>"]:::unknown
   end
   subgraph shell["Continuous integration · Shell"]
-    n23["Bash scripts<br/><small>Standard</small>"]:::neutral
-    n24["A script of Bash<br/><small>Syntax element</small>"]:::held
+    n23["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Continuous integration · What it takes"]
-    n25["Browser<br/><small>Environment</small>"]:::neutral
-    n26["commands<br/><small>Package</small>"]:::neutral
-    n27["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n28["documents<br/><small>Package</small>"]:::neutral
-    n29["Local<br/><small>Environment</small>"]:::neutral
-    n30["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n31["std<br/><small>Package</small>"]:::neutral
-    n32["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n24["Browser<br/><small>Environment</small>"]:::neutral
+    n25["commands<br/><small>Package</small>"]:::neutral
+    n26["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n27["documents<br/><small>Package</small>"]:::neutral
+    n28["Local<br/><small>Environment</small>"]:::neutral
+    n29["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n30["std<br/><small>Package</small>"]:::neutral
+    n31["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph yaml["Continuous integration · YAML"]
-    n33["YAML<br/><small>Standard</small>"]:::neutral
-    n34["A YAML document<br/><small>Syntax element</small>"]:::held
+    n32["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n34
+  n1 -->|Depends on| n32
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -86,28 +84,22 @@ flowchart TB
   n17 -->|Serves| n8
   n17 -->|Serves| n9
   n18 -->|Ships| n22
-  n18 -->|Requires| n34
-  n18 -->|Requires| n24
+  n18 -->|Requires| n32
+  n18 -->|Requires| n23
   n18 -->|Requires| n1
   n20 -->|Produced by| n1
   n20 -->|Runs elsewhere| n18
   n20 -->|Its writer's settings| n19
   n21 -->|Ships| n20
-  n23 -->|Serves| n8
-  n24 -->|Defined by| n23
-  n24 -->|Depends on| n23
-  n24 -->|Depends on| n4
-  n26 -->|Serves| n9
-  n27 -->|In| n29
-  n28 -->|Serves| n9
-  n30 -->|In| n25
+  n23 -->|Depends on| n4
+  n25 -->|Serves| n9
+  n26 -->|In| n28
+  n27 -->|Serves| n9
+  n29 -->|In| n24
+  n30 -->|Serves| n9
   n31 -->|Serves| n9
-  n32 -->|Serves| n9
-  n32 -->|Applied by| n27
-  n32 -->|Applied by| n30
-  n33 -->|Serves| n8
-  n34 -->|Defined by| n33
-  n34 -->|Depends on| n33
+  n31 -->|Applied by| n26
+  n31 -->|Applied by| n29
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -15,7 +15,7 @@
 A place that runs a shipment (GitHub Actions, a shell, another service tomorrow) is one writer, a syntax element with its examples, written once in this library; projects choose one by naming it as what produces an artefact.
 
 - Owner: trame
-- Served by: [GitHub Actions](github.md#GitHubActions), [How a pull request is merged](github.md#MergeWays), [npm](npm.md#Npm), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [Version 0.7.0](releases.md#R0_7_0), [Version 0.8.0](releases.md#R0_8_0), [Bash scripts](shell.md#BashScripts), [YAML](yaml.md#Yaml)
+- Served by: [GitHub Actions](github.md#GitHubActions), [How a pull request is merged](github.md#MergeWays), [npm](npm.md#Npm), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [Version 0.7.0](releases.md#R0_7_0), [Version 0.8.0](releases.md#R0_8_0)
 
 <a id="RunsElsewhere"></a>
 

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -931,10 +931,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader
 
 ### Test the laws
 
@@ -1942,7 +1942,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **unknown**
+Package · `BashGrammar` · **held**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -1956,10 +1956,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.8.0
+- Its path: ci/releases/0.9.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -2080,10 +2080,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.35.0
+- Version: 0.36.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.35.0
+- Its path: std/releases/0.36.1
 - Serves: A single source of truth
 
 ### tsx
@@ -2130,7 +2130,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **unknown**
+Package · `YamlGrammar` · **held**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2475,7 +2475,7 @@ Implementation · `TsxLoader` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **unknown**
+Implementation · `WebTreeSitter` · **held**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2626,7 +2626,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **unknown**
+Technical choice · `TreeSitterReads` · **held**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -3811,6 +3811,21 @@ Release · `G143`
 - Language archived: a77025c524957559
 - Releases: Trame on the command line
 - Assembled by: Generation 142
+
+### Generation 144
+
+Release · `G144`
+
+- Released by: trame
+- Version: g144
+- Released on: 2026-12-01
+- What changes: A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML
+- Fingerprint: 941b6da88c5cb0aa
+- Language: shared
+- Language archived: c26fd2dff0531a1e
+- Accepted differences: differences.diff
+- Releases: Trame on the command line
+- Assembled by: Generation 143
 
 ### Generation 15
 
@@ -5225,7 +5240,7 @@ Decision · `ExampleShape`
 Decision · `ExpectedDifferences`
 
 - Decided by: trame
-- Value: { graph.json: g144 holds every body to its language's contract (P4): a check a language leaves unanswered warns on each body, a dependency passed and never used too, snapshot.json: g144 holds every body to its language's contract (P4): the warnings it adds are counted }
+- Value: {  }
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 

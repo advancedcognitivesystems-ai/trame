@@ -1,6 +1,7 @@
 /** Continuous integration · GitHub Actions */
 
 import { standard } from "#trame/kinds/standard"
+import { YamlDocuments } from "#std/languages"
 import { decision } from "#trame/kinds/decision"
 import { syntax } from "#trame/kinds/syntax"
 import { vocabulary } from "#trame/kinds/vocabulary"
@@ -143,6 +144,8 @@ export const PinnedActions = decision<{ checkout: string; setupNode: string; upl
 export const GitHubWorkflow = syntax({
   owner: "trame",
   standard: GitHubActions,
+  // What it writes is read back in YAML (std 0.36.0): each example must follow the grammar.
+  language: YamlDocuments,
   section: "Workflow syntax: on, permissions, jobs.<job_id>.runs-on, jobs.<job_id>.steps[*].uses, with, run, working-directory, if, env",
   url: "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions",
   constants: {

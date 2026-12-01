@@ -414,3 +414,167 @@ export const TypeScript = language({
     { code: `interface E {\n  on: T;\n  in: Node<"c">\n}`, literals: [] },
   ],
 })
+
+// YAML and Bash (P4, std 0.36.0): their standards came from ci, whose writers write them; what those writers write is read
+// back in them.
+
+/**
+ * YAML
+ * The marks of a YAML document in the block style: what ends a key, opens an entry of a sequence, opens a literal block,
+ * opens a comment, ends a line.
+ */
+export const Yaml = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
+  url: "https://yaml.org/spec/1.2.2/",
+  constants: {
+    colon: { value: ":", meaning: "Ends the key of an entry of a mapping (§ 8.2.2)" },
+    space: { value: " ", meaning: "Separates a key's colon, a sequence's dash or a comment's mark from what follows" },
+    dash: { value: "-", meaning: "Opens an entry of a block sequence (§ 8.2.1)" },
+    literal: { value: "|", meaning: "Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2)" },
+    comment: { value: "#", meaning: "Opens a comment, to the end of the line (§ 6.6)" },
+    endOfLine: { value: "\n", meaning: "Ends a line: a line feed (§ 5.4)" },
+  },
+})
+
+/**
+ * Bash scripts
+ * The marks of a script of Bash: the line that names its interpreter, the options that stop it at the first failure (an
+ * unset variable, a failing command, a failing pipe), quoting, a subshell, the parameter that refuses to be missing,
+ * the directory of the script.
+ */
+export const BashScripts = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
+  url: "https://www.gnu.org/software/bash/manual/bash.html",
+  constants: {
+    interpreter: { value: "#!/usr/bin/env bash", meaning: "The first line: the script is run by Bash, wherever it is installed" },
+    strict: { value: "set -euo pipefail", meaning: "Stops at an unset variable, a command that fails, a pipe whose part fails" },
+    comment: { value: "#", meaning: "Opens a comment, to the end of the line" },
+    space: { value: " ", meaning: "Separates the words of a command" },
+    quote: { value: "\"", meaning: "Around a word that must stay one word" },
+    and: { value: "&&", meaning: "Runs the next command only when the one before succeeded" },
+    open: { value: "(", meaning: "Opens a subshell: a change of directory in it stays in it" },
+    close: { value: ")", meaning: "Closes the subshell" },
+    cd: { value: "cd", meaning: "Changes the directory" },
+    assign: { value: "=", meaning: "Gives a variable its value" },
+    dollar: { value: "$", meaning: "Reads a variable" },
+    required: { value: "${1:?", meaning: "Opens the expansion of the first argument that stops the script, saying the rest, when it is missing" },
+    closeBrace: { value: "}", meaning: "Closes an expansion" },
+    here: { value: "$(dirname \"$0\")", meaning: "The directory of the script, wherever it is run from" },
+    separator: { value: "/", meaning: "Between the steps of a path" },
+    endOfLine: { value: "\n", meaning: "Ends a line" },
+  },
+})
+
+/**
+ * YAML documents
+ * YAML as Trame reads it, with tree-sitter's YAML grammar: the values written in a document are its scalars, quoted or
+ * plain, its numbers and its literal blocks; a key of a mapping names something. What ci's writers write in it (the
+ * workflows of GitHub Actions) is read back before it is written (P4, since std 0.36.0). Named "yaml" in the graph.
+ */
+export const YamlDocuments = language({
+  owner: "trame",
+  tag: "yaml",
+  standard: Yaml,
+  queryLanguage: TreeSitterQueries,
+  reader: LanguageReading,
+  // How its driver answers each check every body owes (P4): what the reader catches; a document makes no code of a text
+  // and imports nothing, and nothing else is read of it yet: unanswered.
+  answers: { grammar: "query", literals: "query", "read-back": "query" },
+  grammar: { module: "@tree-sitter-grammars/tree-sitter-yaml/tree-sitter-yaml.wasm" },
+  extensions: [".yml", ".yaml"],
+  queries: {
+    values: {
+      value: String.raw`
+(double_quote_scalar) @literal.text
+(single_quote_scalar) @literal.text
+(plain_scalar (string_scalar) @literal.text)
+(integer_scalar) @literal.number
+(float_scalar) @literal.number
+(block_scalar) @literal.text`,
+      meaning: "The values written in a document: a text, quoted or not, a number, a literal block",
+    },
+    parts: {
+      value: String.raw`
+(double_quote_scalar (escape_sequence) @literal.escape)`,
+      meaning: "What a quoted text holds that is not written as it is: its escape sequences",
+    },
+    names: {
+      value: String.raw`
+(block_mapping_pair key: (flow_node (plain_scalar (string_scalar) @name)))
+(flow_pair key: (flow_node (plain_scalar (string_scalar) @name)))`,
+      meaning: "What is written like a value but names something: the key of an entry of a mapping",
+    },
+  },
+  escapes: {
+    mark: "\\",
+    single: { "0": "\u0000", a: "\u0007", b: "\b", t: "\t", n: "\n", v: "\v", f: "\f", r: "\r", e: "\u001b", " ": " ", "\"": "\"", "/": "/", "\\": "\\", N: "\u0085", _: " ", L: " ", P: " " },
+    numeric: [{ prefix: "x", radix: 16, digits: 2 }, { prefix: "u", radix: 16, digits: 4 }, { prefix: "U", radix: 16, digits: 8 }],
+  },
+  examples: [
+    { code: "name: judgment\non:\n  pull_request:\n    branches: [main]\n", literals: ["judgment", "main"] },
+    { code: "timeout: 30\nrun: |\n  npm ci\n", literals: ["30", "|\n  npm ci\n"] },
+    { code: "text: 'single'\nother: \"a \\\"b\\\"\"\n", literals: ["'single'", "\"a \\\"b\\\"\""] },
+  ],
+})
+
+/**
+ * Bash
+ * Bash as Trame reads it, with tree-sitter's Bash grammar: the values written in a script are its texts, quoted or not,
+ * and its numbers; a text in double quotes is a template, what it expands read on its own; a variable is a name. eval
+ * makes code of a text, which nobody can read. What ci's writers write in it (the scripts that run a shipment
+ * elsewhere) is read back before it is written (P4, since std 0.36.0). Named "bash" in the graph.
+ */
+export const BashScriptsRead = language({
+  owner: "trame",
+  tag: "bash",
+  standard: BashScripts,
+  queryLanguage: TreeSitterQueries,
+  reader: LanguageReading,
+  // How its driver answers each check every body owes (P4): what the reader catches, eval among it; what a command it
+  // runs reaches or does nobody reads yet: unanswered.
+  answers: { grammar: "query", literals: "query", "text-as-code": "query", "read-back": "query" },
+  grammar: { module: "tree-sitter-bash/tree-sitter-bash.wasm" },
+  extensions: [".sh"],
+  queries: {
+    values: {
+      value: String.raw`
+(string) @literal.template
+(raw_string) @literal.text
+(number) @literal.number`,
+      meaning: "The values written in a script: a text in double quotes (a template: what it expands is read on its own), a text in single quotes, a number",
+    },
+    parts: {
+      value: String.raw`
+(string (string_content) @literal.part)
+(string (expansion) @literal.substitution)
+(string (simple_expansion) @literal.substitution)
+(string (command_substitution) @literal.substitution)`,
+      meaning: "What a text in double quotes is made of: its fixed parts, what it expands",
+    },
+    names: {
+      value: String.raw`
+(variable_name) @name`,
+      meaning: "What is written like a value but names something: a variable",
+    },
+    code: {
+      value: String.raw`
+((command name: (command_name (word) @code.text)) (#eq? @code.text "eval"))`,
+      meaning: "Code made of a text: eval runs what a text says, which nobody can read",
+    },
+  },
+  escapes: {
+    mark: "\\",
+    single: { "\"": "\"", "\\": "\\", "$": "$", "`": "`" },
+    numeric: [],
+    keepUnknown: true,
+  },
+  examples: [
+    { code: "set -euo pipefail\nby=\"${1:?the name}\"\necho 'raw' 42\n", literals: ["\"…\"", "'raw'", "42"] },
+    { code: "cd \"$(dirname \"$0\")/..\"\n", literals: ["\"…/..\"", "\"…\""] },
+    { code: "eval \"$command\"\n", literals: ["\"…\""] },
+  ],
+})

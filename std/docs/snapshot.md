@@ -377,6 +377,17 @@ Standard · `Svg`
 
 ## Standard library · Languages
 
+### Bash scripts
+
+Standard · `BashScripts`
+
+- Maintained by: trame
+- Source: GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line
+- Address: https://www.gnu.org/software/bash/manual/bash.html
+- Constants: { interpreter: { value: #!/usr/bin/env bash, meaning: The first line: the script is run by Bash, wherever it is installed }, strict: { value: set -euo pipefail, meaning: Stops at an unset variable, a command that fails, a pipe whose part fails }, comment: { value: #, meaning: Opens a comment, to the end of the line }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around a word that must stay one word }, and: { value: &&, meaning: Runs the next command only when the one before succeeded }, open: { value: (, meaning: Opens a subshell: a change of directory in it stays in it }, close: { value: ), meaning: Closes the subshell }, cd: { value: cd, meaning: Changes the directory }, assign: { value: =, meaning: Gives a variable its value }, dollar: { value: $, meaning: Reads a variable }, required: { value: ${1:?, meaning: Opens the expansion of the first argument that stops the script, saying the rest, when it is missing }, closeBrace: { value: }, meaning: Closes an expansion }, here: { value: $(dirname "$0"), meaning: The directory of the script, wherever it is run from }, separator: { value: /, meaning: Between the steps of a path }, endOfLine: { value: 
+, meaning: Ends a line } }
+- Serves: A published value is cited, not copied
+
 ### tree-sitter queries
 
 Standard · `TreeSitterQueries`
@@ -397,12 +408,53 @@ Standard · `TypeScriptLibraries`
 - Constants: { ecmaScript: { value: lib.es, meaning: How the file of an ECMAScript library of types starts its name }, typeRoots: { value: @types, meaning: Where the packages of types are, under a directory of packages: the roots TypeScript looks in (typeRoots) } }
 - Serves: A published value is cited, not copied
 
+### YAML
+
+Standard · `Yaml`
+
+- Maintained by: trame
+- Source: YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings
+- Address: https://yaml.org/spec/1.2.2/
+- Constants: { colon: { value: :, meaning: Ends the key of an entry of a mapping (§ 8.2.2) }, space: { value:  , meaning: Separates a key's colon, a sequence's dash or a comment's mark from what follows }, dash: { value: -, meaning: Opens an entry of a block sequence (§ 8.2.1) }, literal: { value: |, meaning: Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2) }, comment: { value: #, meaning: Opens a comment, to the end of the line (§ 6.6) }, endOfLine: { value: 
+, meaning: Ends a line: a line feed (§ 5.4) } }
+- Serves: A published value is cited, not copied
+
 ### Globals that reach outside
 
 Vocabulary · `WorldGlobals`
 
 - Owner: trame
 - Words: { fetch: The network (WHATWG Fetch), process: The running process: its arguments, its environment, its exit, require: Loads a module that no import declares, globalThis: The global object, and through it everything else, setTimeout: The time: runs code later, setInterval: The time: runs code again and again, setImmediate: The event loop: runs code after the current turn, crypto: Randomness, and the platform's cryptography, performance: The time, measured by the platform, XMLHttpRequest: The network, the older way, WebSocket: The network, a connection kept open, localStorage: The browser's storage, Date.now: The time: the current instant, Math.random: Randomness, new Date(): The time: a date made of the current instant }
+
+### Bash
+
+Language · `BashScriptsRead` · **held**
+
+- Owner: trame
+- Named in bodies: bash
+- Grammar: { module: tree-sitter-bash/tree-sitter-bash.wasm }
+- Extensions: .sh
+- Queries: { values: { value: 
+(string) @literal.template
+(raw_string) @literal.text
+(number) @literal.number, meaning: The values written in a script: a text in double quotes (a template: what it expands is read on its own), a text in single quotes, a number }, parts: { value: 
+(string (string_content) @literal.part)
+(string (expansion) @literal.substitution)
+(string (simple_expansion) @literal.substitution)
+(string (command_substitution) @literal.substitution), meaning: What a text in double quotes is made of: its fixed parts, what it expands }, names: { value: 
+(variable_name) @name, meaning: What is written like a value but names something: a variable }, code: { value: 
+((command name: (command_name (word) @code.text)) (#eq? @code.text "eval")), meaning: Code made of a text: eval runs what a text says, which nobody can read } }
+- Escape sequences: { mark: \, single: { ": ", \: \, $: $, `: ` }, numeric: , keepUnknown: true }
+- Examples: { code: set -euo pipefail
+by="${1:?the name}"
+echo 'raw' 42
+, literals: "…", 'raw', 42 }, { code: cd "$(dirname "$0")/.."
+, literals: "…/..", "…" }, { code: eval "$command"
+, literals: "…" }
+- How its driver answers each check every body owes: { grammar: query, literals: query, text-as-code: query, read-back: query }
+- Defined by: Bash scripts
+- Queries written in: tree-sitter queries
+- Read by: Reading a language
 
 ### CSS style sheets
 
@@ -595,6 +647,43 @@ fetch(url); Date.now(); new Date(); new Date(t), globals: fetch, Date.now, new D
 - Read by: Reading a language
 - Watches the globals: Globals that reach outside
 
+### YAML documents
+
+Language · `YamlDocuments` · **held**
+
+- Owner: trame
+- Named in bodies: yaml
+- Grammar: { module: @tree-sitter-grammars/tree-sitter-yaml/tree-sitter-yaml.wasm }
+- Extensions: .yml, .yaml
+- Queries: { values: { value: 
+(double_quote_scalar) @literal.text
+(single_quote_scalar) @literal.text
+(plain_scalar (string_scalar) @literal.text)
+(integer_scalar) @literal.number
+(float_scalar) @literal.number
+(block_scalar) @literal.text, meaning: The values written in a document: a text, quoted or not, a number, a literal block }, parts: { value: 
+(double_quote_scalar (escape_sequence) @literal.escape), meaning: What a quoted text holds that is not written as it is: its escape sequences }, names: { value: 
+(block_mapping_pair key: (flow_node (plain_scalar (string_scalar) @name)))
+(flow_pair key: (flow_node (plain_scalar (string_scalar) @name))), meaning: What is written like a value but names something: the key of an entry of a mapping } }
+- Escape sequences: { mark: \, single: { 0:  , a: , b: , t: 	, n: 
+, v: , f: , r: , e: ,  :  , ": ", /: /, \: \, N: , _:  , L:  , P:   }, numeric: { prefix: x, radix: 16, digits: 2 }, { prefix: u, radix: 16, digits: 4 }, { prefix: U, radix: 16, digits: 8 } }
+- Examples: { code: name: judgment
+on:
+  pull_request:
+    branches: [main]
+, literals: judgment, main }, { code: timeout: 30
+run: |
+  npm ci
+, literals: 30, |
+  npm ci
+ }, { code: text: 'single'
+other: "a \"b\""
+, literals: 'single', "a \"b\"" }
+- How its driver answers each check every body owes: { grammar: query, literals: query, read-back: query }
+- Defined by: YAML
+- Queries written in: tree-sitter queries
+- Read by: Reading a language
+
 ## Standard library · Measures
 
 ### ISO 8601 dates
@@ -706,10 +795,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 143
+- Version: 144
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g143
+- Its path: ../generations/g144
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1431,6 +1520,18 @@ Release · `R0_35_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.36.0
+
+Release · `R0_36_0`
+
+- Released by: trame
+- Version: 0.36.0
+- Released on: 2026-12-01
+- What changes: YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used
+- Fingerprint: 305f36686bff99bc
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -2081,7 +2182,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2089,7 +2190,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

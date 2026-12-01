@@ -79,7 +79,7 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 - Used by: [Page](../.trame/documents/docs/page.md#Page), [The languages read by the engine](scenarios.md#LanguagesRead)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 - Implemented by: [Read by the engine](#ReadByTheEngine)
-- Reads: [CSS style sheets](languages.md#CssStyleSheets), [HTML markup](languages.md#HtmlMarkup), [TypeScript](languages.md#TypeScript)
+- Reads: [Bash](languages.md#BashScriptsRead), [CSS style sheets](languages.md#CssStyleSheets), [HTML markup](languages.md#HtmlMarkup), [TypeScript](languages.md#TypeScript), [YAML documents](languages.md#YamlDocuments)
 
 <a id="ProjectOfTheScenario"></a>
 

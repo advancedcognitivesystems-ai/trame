@@ -109,3 +109,16 @@ export const R0_8_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.9.0
+ */
+export const R0_9_0 = release({
+  owner: "trame",
+  version: "0.9.0",
+  date: "2026-12-01",
+  what: "The writers' YAML and Bash are read back in std's languages (std 0.36.1), whose standards moved there from here (P4)",
+  fingerprint: "138ecf22c2787ca6",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

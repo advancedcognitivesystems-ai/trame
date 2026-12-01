@@ -549,6 +549,8 @@ export const CommandMessages = catalog({
     shipmentWithoutEnvironment: (shipment: string) => `"${shipment}" runs programs of the SDLC but names no environment to assemble them for (its edge environment)`,
     programFailed: (title: string, code: number) => `${title} failed (exit status ${code}): nothing shipped`,
     writerRunsNothing: (title: string) => `${title} is written by a writer but names no shipment to run (runs)`,
+    /** A file a writer wrote that does not follow the grammar of its language (since g145). */
+    writtenNotInItsLanguage: (title: string, language: string, places: string[]) => `${title} is not written in ${language}: it does not follow the grammar at ${places.join(", ")}`,
     artifactWithoutPath: (title: string) => `${title} says nowhere where it lives: give its path`,
     artifactMissing: (title: string, path: string) => `${title}: ${path} is not there once produced`,
     artifactBuilt: (title: string, path: string, fingerprint: string) => `built ${title}: ${path} (${fingerprint.slice(0, 12)})`,

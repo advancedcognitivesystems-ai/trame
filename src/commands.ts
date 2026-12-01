@@ -24,7 +24,7 @@ import { ExitStatus, NodeEvents, Posix, NodeEncodings, NodeModuleSpecifiers, Npm
 import { Sha256 } from "#std/algorithms"
 import { SemanticVersioning, Iso8601 } from "#std/measures"
 import { ReleaseIsSettled, LibraryReleaseNames } from "./libraries"
-import { UnifiedDiff, TextFile, JsonFormatting } from "#std/text"
+import { UnifiedDiff, TextFile, JsonFormatting, GnuPositions } from "#std/text"
 import { Uri } from "#std/web"
 import { PackageAudit, VersionOrder, NpmLockfile } from "./packages"
 import { CommandMessages, AdvanceMessages, OutputMessages } from "./messages"
@@ -241,6 +241,7 @@ export const Ship = entryPoint({
     holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
+    reader: SyntaxReader, gnu: GnuPositions,
   },
   body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
 })

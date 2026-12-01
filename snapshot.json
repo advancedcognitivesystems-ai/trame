@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-30",
+  "at": "2026-12-01",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -2272,7 +2272,9 @@
           "values": "std/algebra.ValueTypes",
           "engines": "engine.EngineFingerprint",
           "messages": "messages.CommandMessages",
-          "page": "commands.ProjectPage"
+          "page": "commands.ProjectPage",
+          "reader": "syntax.SyntaxReader",
+          "gnu": "std/text.GnuPositions"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -4691,7 +4693,7 @@
       "id": "packages.BashGrammar",
       "kind": "package",
       "title": "Grammar of Bash",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -4707,10 +4709,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.8.0"
+        "at": "ci/releases/0.9.0"
       }
     },
     {
@@ -4896,10 +4898,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.35.0",
+        "version": "0.36.1",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.35.0"
+        "at": "std/releases/0.36.1"
       }
     },
     {
@@ -4982,7 +4984,7 @@
       "id": "packages.YamlGrammar",
       "kind": "package",
       "title": "Grammar of YAML",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -5785,7 +5787,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -5843,7 +5845,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7245,6 +7247,21 @@
         "fingerprint": "a47d1536f620800b",
         "language": "shared",
         "archive": "a77025c524957559"
+      }
+    },
+    {
+      "id": "releases.G144",
+      "kind": "release",
+      "title": "Generation 144",
+      "fields": {
+        "owner": "trame",
+        "version": "g144",
+        "date": "2026-12-01",
+        "what": "A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML",
+        "fingerprint": "941b6da88c5cb0aa",
+        "language": "shared",
+        "archive": "c26fd2dff0531a1e",
+        "differences": "differences.diff"
       }
     },
     {
@@ -8882,10 +8899,7 @@
       "title": "Expected differences on the example",
       "fields": {
         "owner": "trame",
-        "value": {
-          "graph.json": "g144 holds every body to its language's contract (P4): a check a language leaves unanswered warns on each body, a dependency passed and never used too",
-          "snapshot.json": "g144 holds every body to its language's contract (P4): the warnings it adds are counted"
-        }
+        "value": {}
       }
     },
     {
@@ -14535,6 +14549,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Ship",
+      "to": "syntax.SyntaxReader",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Taking",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -18612,6 +18631,16 @@
     {
       "from": "releases.G143",
       "to": "releases.G142",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G144",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G144",
+      "to": "releases.G143",
       "kind": "assembledBy"
     },
     {

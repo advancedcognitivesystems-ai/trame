@@ -9,8 +9,9 @@
 
 import {
   KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, SignatureType, TriggerType, PipelineStage,
-  type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult,
+  type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
 } from "../../../trame/kernel"
+import type { GnuPositions } from "#std/text"
 import type { Api as ProjectPageApi } from "../page/project-page"
 import type { Handler, Trigger } from "../../../kinds/entry-point"
 import type { Bundler, FileReading, FileWriting, Paths, Process, Terminal } from "../../architecture"
@@ -25,10 +26,15 @@ import type { Api as SdlcApi, Entry } from "./sdlc-evidence"
 import type { Api as EnginesApi } from "../engine/engine-fingerprint"
 import type { Api as RunPlanApi } from "./run-plan"
 import type { Api as ProjectCommandsApi } from "./project-commands"
+import type { Api as ReaderApi } from "../syntax/reader"
 
 export interface Deps {
   /** The page's program as the project assembles it, which the engine's API gives a command that writes a page (since g139). */
   page: ProjectPageApi
+  /** The engine's reader: what a writer writes in a language Trame reads is read back before it is written (since g145). */
+  reader: ReaderApi
+  /** How a place in a text is written (line:column). */
+  gnu: ProvidedBy<typeof GnuPositions>
   /** The status the command returns to the system (POSIX). */
   exitStatus: { success: number; failure: number }
   line: ProvidedBy<typeof TrameCommands>
@@ -66,7 +72,7 @@ export interface Deps {
 
 const body = (deps: Deps): Handler => async (req) => {
   const { options, prepare, reread, refuse } = deps.preparation
-  const { messages, sdlc, terminal, line, exitStatus } = deps
+  const { messages, sdlc, terminal, line, exitStatus, gnu } = deps
   const { join, dirname, basename, relative } = deps.paths
   const { head } = deps.sequences
   const { one, zero } = deps.counts
@@ -189,7 +195,17 @@ const body = (deps: Deps): Handler => async (req) => {
       const wired = await comp.wire([{ name: producer.ref, node: producer }, ...(settings ? [{ name: settings.ref, node: settings }] : [])], undefined)
       const write = wired[producer.ref] as (plan: RunPlan, settings: unknown) => string
       const file = join(o.root, step.path!)
-      save(file, write(deps.runPlan(o.root, comp, pipelineOf(comp, runs), step.node, file), settings ? wired[settings.ref] : undefined))
+      const text = write(deps.runPlan(o.root, comp, pipelineOf(comp, runs), step.node, file), settings ? wired[settings.ref] : undefined)
+      // What it writes in a language Trame reads (YAML, Bash: std's since 0.36.0) is read back before it is written, as the
+      // examples of its writer are (P4, since g145): a file that does not follow the language's grammar is refused.
+      const [language] = out(producer, EdgeName.language)
+      if (language) {
+        const description = (await comp.wire([{ name: language.ref, node: language }], undefined))[language.ref] as LanguageDescription
+        await deps.reader.load(description)
+        const { errors } = deps.reader.read(description, text)
+        if (errors.length) return refuse(o, [messages.writtenNotInItsLanguage(step.node.title, language.title, errors.map((e) => e.line + gnu.separator + e.column))])
+      }
+      save(file, text)
     }
     const path = join(o.root, step.path!)
     // A program assembled is fingerprinted with everything it imports: its bodies are not written in its file.

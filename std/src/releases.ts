@@ -538,3 +538,29 @@ export const R0_35_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.36.0
+ */
+export const R0_36_0 = release({
+  owner: "trame",
+  version: "0.36.0",
+  date: "2026-12-01",
+  what: "YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used",
+  fingerprint: "305f36686bff99bc",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.36.1
+ */
+export const R0_36_1 = release({
+  owner: "trame",
+  version: "0.36.1",
+  date: "2026-12-01",
+  what: "The Bash language is titled as it reads: read as Bash",
+  fingerprint: "43176b631b6b7b5e",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 35 |
+| trame | 0 | 0 | 4 | 33 |
 
 <a id="trame"></a>
 
@@ -44,7 +44,6 @@
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The library of writers](sdlc.md#TheLibrary) | Artefact | **unknown** |
-| [Bash scripts](shell.md#BashScripts) | Standard |  |
 | [A script of Bash](shell.md#ShellScript) | Syntax element | **held** |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |
@@ -54,5 +53,4 @@
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [std](taken.md#stdLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
-| [YAML](yaml.md#Yaml) | Standard |  |
 | [A YAML document](yaml.md#YamlDocument) | Syntax element | **held** |

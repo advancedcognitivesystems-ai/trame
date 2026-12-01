@@ -1459,6 +1459,156 @@
       }
     },
     {
+      "id": "languages.BashScripts",
+      "kind": "standard",
+      "title": "Bash scripts",
+      "fields": {
+        "owner": "trame",
+        "source": "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html",
+        "constants": {
+          "interpreter": {
+            "value": "#!/usr/bin/env bash",
+            "meaning": "The first line: the script is run by Bash, wherever it is installed"
+          },
+          "strict": {
+            "value": "set -euo pipefail",
+            "meaning": "Stops at an unset variable, a command that fails, a pipe whose part fails"
+          },
+          "comment": {
+            "value": "#",
+            "meaning": "Opens a comment, to the end of the line"
+          },
+          "space": {
+            "value": " ",
+            "meaning": "Separates the words of a command"
+          },
+          "quote": {
+            "value": "\"",
+            "meaning": "Around a word that must stay one word"
+          },
+          "and": {
+            "value": "&&",
+            "meaning": "Runs the next command only when the one before succeeded"
+          },
+          "open": {
+            "value": "(",
+            "meaning": "Opens a subshell: a change of directory in it stays in it"
+          },
+          "close": {
+            "value": ")",
+            "meaning": "Closes the subshell"
+          },
+          "cd": {
+            "value": "cd",
+            "meaning": "Changes the directory"
+          },
+          "assign": {
+            "value": "=",
+            "meaning": "Gives a variable its value"
+          },
+          "dollar": {
+            "value": "$",
+            "meaning": "Reads a variable"
+          },
+          "required": {
+            "value": "${1:?",
+            "meaning": "Opens the expansion of the first argument that stops the script, saying the rest, when it is missing"
+          },
+          "closeBrace": {
+            "value": "}",
+            "meaning": "Closes an expansion"
+          },
+          "here": {
+            "value": "$(dirname \"$0\")",
+            "meaning": "The directory of the script, wherever it is run from"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Between the steps of a path"
+          },
+          "endOfLine": {
+            "value": "\n",
+            "meaning": "Ends a line"
+          }
+        }
+      }
+    },
+    {
+      "id": "languages.BashScriptsRead",
+      "kind": "language",
+      "title": "Bash",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "tag": "bash",
+        "grammar": {
+          "module": "tree-sitter-bash/tree-sitter-bash.wasm"
+        },
+        "extensions": [
+          ".sh"
+        ],
+        "queries": {
+          "values": {
+            "value": "\n(string) @literal.template\n(raw_string) @literal.text\n(number) @literal.number",
+            "meaning": "The values written in a script: a text in double quotes (a template: what it expands is read on its own), a text in single quotes, a number"
+          },
+          "parts": {
+            "value": "\n(string (string_content) @literal.part)\n(string (expansion) @literal.substitution)\n(string (simple_expansion) @literal.substitution)\n(string (command_substitution) @literal.substitution)",
+            "meaning": "What a text in double quotes is made of: its fixed parts, what it expands"
+          },
+          "names": {
+            "value": "\n(variable_name) @name",
+            "meaning": "What is written like a value but names something: a variable"
+          },
+          "code": {
+            "value": "\n((command name: (command_name (word) @code.text)) (#eq? @code.text \"eval\"))",
+            "meaning": "Code made of a text: eval runs what a text says, which nobody can read"
+          }
+        },
+        "escapes": {
+          "mark": "\\",
+          "single": {
+            "\"": "\"",
+            "\\": "\\",
+            "$": "$",
+            "`": "`"
+          },
+          "numeric": [],
+          "keepUnknown": true
+        },
+        "examples": [
+          {
+            "code": "set -euo pipefail\nby=\"${1:?the name}\"\necho 'raw' 42\n",
+            "literals": [
+              "\"…\"",
+              "'raw'",
+              "42"
+            ]
+          },
+          {
+            "code": "cd \"$(dirname \"$0\")/..\"\n",
+            "literals": [
+              "\"…/..\"",
+              "\"…\""
+            ]
+          },
+          {
+            "code": "eval \"$command\"\n",
+            "literals": [
+              "\"…\""
+            ]
+          }
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "text-as-code": "query",
+          "read-back": "query"
+        }
+      }
+    },
+    {
       "id": "languages.CssStyleSheets",
       "kind": "language",
       "title": "CSS style sheets",
@@ -2060,6 +2210,140 @@
       }
     },
     {
+      "id": "languages.Yaml",
+      "kind": "standard",
+      "title": "YAML",
+      "fields": {
+        "owner": "trame",
+        "source": "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
+        "url": "https://yaml.org/spec/1.2.2/",
+        "constants": {
+          "colon": {
+            "value": ":",
+            "meaning": "Ends the key of an entry of a mapping (§ 8.2.2)"
+          },
+          "space": {
+            "value": " ",
+            "meaning": "Separates a key's colon, a sequence's dash or a comment's mark from what follows"
+          },
+          "dash": {
+            "value": "-",
+            "meaning": "Opens an entry of a block sequence (§ 8.2.1)"
+          },
+          "literal": {
+            "value": "|",
+            "meaning": "Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2)"
+          },
+          "comment": {
+            "value": "#",
+            "meaning": "Opens a comment, to the end of the line (§ 6.6)"
+          },
+          "endOfLine": {
+            "value": "\n",
+            "meaning": "Ends a line: a line feed (§ 5.4)"
+          }
+        }
+      }
+    },
+    {
+      "id": "languages.YamlDocuments",
+      "kind": "language",
+      "title": "YAML documents",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "tag": "yaml",
+        "grammar": {
+          "module": "@tree-sitter-grammars/tree-sitter-yaml/tree-sitter-yaml.wasm"
+        },
+        "extensions": [
+          ".yml",
+          ".yaml"
+        ],
+        "queries": {
+          "values": {
+            "value": "\n(double_quote_scalar) @literal.text\n(single_quote_scalar) @literal.text\n(plain_scalar (string_scalar) @literal.text)\n(integer_scalar) @literal.number\n(float_scalar) @literal.number\n(block_scalar) @literal.text",
+            "meaning": "The values written in a document: a text, quoted or not, a number, a literal block"
+          },
+          "parts": {
+            "value": "\n(double_quote_scalar (escape_sequence) @literal.escape)",
+            "meaning": "What a quoted text holds that is not written as it is: its escape sequences"
+          },
+          "names": {
+            "value": "\n(block_mapping_pair key: (flow_node (plain_scalar (string_scalar) @name)))\n(flow_pair key: (flow_node (plain_scalar (string_scalar) @name)))",
+            "meaning": "What is written like a value but names something: the key of an entry of a mapping"
+          }
+        },
+        "escapes": {
+          "mark": "\\",
+          "single": {
+            "0": "\u0000",
+            "a": "\u0007",
+            "b": "\b",
+            "t": "\t",
+            "n": "\n",
+            "v": "\u000b",
+            "f": "\f",
+            "r": "\r",
+            "e": "\u001b",
+            " ": " ",
+            "\"": "\"",
+            "/": "/",
+            "\\": "\\",
+            "N": "",
+            "_": " ",
+            "L": " ",
+            "P": " "
+          },
+          "numeric": [
+            {
+              "prefix": "x",
+              "radix": 16,
+              "digits": 2
+            },
+            {
+              "prefix": "u",
+              "radix": 16,
+              "digits": 4
+            },
+            {
+              "prefix": "U",
+              "radix": 16,
+              "digits": 8
+            }
+          ]
+        },
+        "examples": [
+          {
+            "code": "name: judgment\non:\n  pull_request:\n    branches: [main]\n",
+            "literals": [
+              "judgment",
+              "main"
+            ]
+          },
+          {
+            "code": "timeout: 30\nrun: |\n  npm ci\n",
+            "literals": [
+              "30",
+              "|\n  npm ci\n"
+            ]
+          },
+          {
+            "code": "text: 'single'\nother: \"a \\\"b\\\"\"\n",
+            "literals": [
+              "'single'",
+              "\"a \\\"b\\\"\""
+            ]
+          }
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "read-back": "query"
+        }
+      }
+    },
+    {
       "id": "measures.Iso8601",
       "kind": "standard",
       "title": "ISO 8601 dates",
@@ -2250,10 +2534,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "143",
+        "version": "144",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g143"
+        "at": "../generations/g144"
       }
     },
     {
@@ -3133,6 +3417,19 @@
         "date": "2026-12-01",
         "what": "What judges left std for the judgment library (P4): the families of obligations, the rules, the ways of judging, the effects and the seal; what is left of obligations leads the generations frozen with std 0.34.0 to it. Its languages say how their drivers answer the checks every body owes",
         "fingerprint": "c5fbcfd17737157d",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_36_0",
+      "kind": "release",
+      "title": "Version 0.36.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.36.0",
+        "date": "2026-12-01",
+        "what": "YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used",
+        "fingerprint": "305f36686bff99bc",
         "language": "shared"
       }
     },
@@ -4858,7 +5155,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -4942,7 +5239,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7741,6 +8038,26 @@
       "kind": "serves"
     },
     {
+      "from": "languages.BashScripts",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "languages.BashScriptsRead",
+      "to": "languages.BashScripts",
+      "kind": "standard"
+    },
+    {
+      "from": "languages.BashScriptsRead",
+      "to": "languages.TreeSitterQueries",
+      "kind": "queryLanguage"
+    },
+    {
+      "from": "languages.BashScriptsRead",
+      "to": "engine.LanguageReading",
+      "kind": "reader"
+    },
+    {
       "from": "languages.CssStyleSheets",
       "to": "html.Css",
       "kind": "standard"
@@ -7794,6 +8111,26 @@
       "from": "languages.TypeScriptLibraries",
       "to": "product.CitedNotCopied",
       "kind": "serves"
+    },
+    {
+      "from": "languages.Yaml",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "languages.YamlDocuments",
+      "to": "languages.Yaml",
+      "kind": "standard"
+    },
+    {
+      "from": "languages.YamlDocuments",
+      "to": "languages.TreeSitterQueries",
+      "kind": "queryLanguage"
+    },
+    {
+      "from": "languages.YamlDocuments",
+      "to": "engine.LanguageReading",
+      "kind": "reader"
     },
     {
       "from": "measures.Iso8601",
@@ -9172,6 +9509,46 @@
     },
     {
       "from": "releases.R0_35_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

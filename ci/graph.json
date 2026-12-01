@@ -5,7 +5,7 @@
       "id": "github.GitHubActions",
       "kind": "standard",
       "title": "GitHub Actions",
-      "source": "src/github.ts:74",
+      "source": "src/github.ts:75",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Workflow syntax for GitHub Actions; Contexts reference (github.actor, steps.<id>.outputs); Expressions (always()); actions/upload-artifact v4, outputs (artifact-url)",
@@ -163,7 +163,7 @@
       "id": "github.GitHubWorkflow",
       "kind": "syntax",
       "title": "A workflow of GitHub Actions",
-      "source": "src/github.ts:143",
+      "source": "src/github.ts:144",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -575,6 +575,7 @@
           ],
           "expected": "# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: std\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npx playwright install --with-deps chromium\n        working-directory: std\n      - run: \"../../trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: Preview\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n          retention-days: 90\n",
           "actual": "# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: std\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npx playwright install --with-deps chromium\n        working-directory: std\n      - run: \"../../trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: Preview\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n          retention-days: 90\n",
+          "parses": true,
           "held": true
         },
         {
@@ -635,6 +636,7 @@
           ],
           "expected": "# Written by trame ship from the graph, for the shipment \"A preview\" of .\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  schedule:\n    - cron: \"0 6 * * 1\"\npermissions:\n  contents: read\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"./trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n",
           "actual": "# Written by trame ship from the graph, for the shipment \"A preview\" of .\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  schedule:\n    - cron: \"0 6 * * 1\"\npermissions:\n  contents: read\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"./trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n",
+          "parses": true,
           "held": true
         },
         {
@@ -707,6 +709,7 @@
           ],
           "expected": "# Written by trame ship from the graph, for the shipment \"Into the main branch\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: \"poselia · Into the main branch\"\non:\n  pull_request:\n    branches:\n      - main\npermissions:\n  contents: read\n  pull-requests: write\njobs:\n  poselia:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npm ci\n        working-directory: libs/geometry\n      - run: \"git fetch --depth=1 origin \\\"$GITHUB_BASE_REF\\\"\"\n        working-directory: apps/poselia\n      - run: |\n          git show \"FETCH_HEAD:./$LOCK\" > \"$LOCK\" || rm -f \"$LOCK\"\n          ../../trame.sh view review --format md > \"$RUNNER_TEMP/review.md\"\n          git checkout -- \"$LOCK\" || rm -f \"$LOCK\"\n          printf '%s\\n\\n' \"$MARKER\" | cat - \"$RUNNER_TEMP/review.md\" > \"$RUNNER_TEMP/comment.md\"\n          id=\"$(gh api \"repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments\" --paginate --jq '[.[] | select(.body | startswith(env.MARKER))][0].id // empty')\"\n          if [ -n \"$id\" ]; then gh api --method PATCH \"repos/$GITHUB_REPOSITORY/issues/comments/$id\" -F \"body=@$RUNNER_TEMP/comment.md\" > /dev/null; else gh pr comment \"$NUMBER\" --body-file \"$RUNNER_TEMP/comment.md\"; fi\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of apps/poselia -->\"\n      - run: |\n          git diff --quiet FETCH_HEAD -- \"$LOCK\" || gh pr merge \"$NUMBER\" --disable-auto || true\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of apps/poselia -->\"\n      - run: \"../../trame.sh ship IntoMain --by \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n",
           "actual": "# Written by trame ship from the graph, for the shipment \"Into the main branch\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: \"poselia · Into the main branch\"\non:\n  pull_request:\n    branches:\n      - main\npermissions:\n  contents: read\n  pull-requests: write\njobs:\n  poselia:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npm ci\n        working-directory: libs/geometry\n      - run: \"git fetch --depth=1 origin \\\"$GITHUB_BASE_REF\\\"\"\n        working-directory: apps/poselia\n      - run: |\n          git show \"FETCH_HEAD:./$LOCK\" > \"$LOCK\" || rm -f \"$LOCK\"\n          ../../trame.sh view review --format md > \"$RUNNER_TEMP/review.md\"\n          git checkout -- \"$LOCK\" || rm -f \"$LOCK\"\n          printf '%s\\n\\n' \"$MARKER\" | cat - \"$RUNNER_TEMP/review.md\" > \"$RUNNER_TEMP/comment.md\"\n          id=\"$(gh api \"repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments\" --paginate --jq '[.[] | select(.body | startswith(env.MARKER))][0].id // empty')\"\n          if [ -n \"$id\" ]; then gh api --method PATCH \"repos/$GITHUB_REPOSITORY/issues/comments/$id\" -F \"body=@$RUNNER_TEMP/comment.md\" > /dev/null; else gh pr comment \"$NUMBER\" --body-file \"$RUNNER_TEMP/comment.md\"; fi\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of apps/poselia -->\"\n      - run: |\n          git diff --quiet FETCH_HEAD -- \"$LOCK\" || gh pr merge \"$NUMBER\" --disable-auto || true\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of apps/poselia -->\"\n      - run: \"../../trame.sh ship IntoMain --by \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n",
+          "parses": true,
           "held": true
         }
       ],
@@ -716,7 +719,7 @@
       "id": "github.MergeWays",
       "kind": "vocabulary",
       "title": "How a pull request is merged",
-      "source": "src/github.ts:25",
+      "source": "src/github.ts:26",
       "fields": {
         "owner": "trame",
         "words": {
@@ -731,7 +734,7 @@
       "id": "github.PinnedActions",
       "kind": "decision",
       "title": "The actions a workflow uses",
-      "source": "src/github.ts:124",
+      "source": "src/github.ts:125",
       "fields": {
         "owner": "trame",
         "value": {
@@ -787,10 +790,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "143",
+        "version": "144",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g143"
+        "at": "../generations/g144"
       },
       "diagnostics": []
     },
@@ -979,7 +982,6 @@
           "sdlc.PullRequestsOnGitHub",
           "sdlc.PullRequestWorkflow",
           "sdlc.RunnersWritten",
-          "shell.BashScripts",
           "shell.ShellScript",
           "taken.Browser",
           "taken.commandsLibrary",
@@ -989,7 +991,6 @@
           "taken.PageTaken",
           "taken.stdLibrary",
           "taken.TakenFromTheLibraries",
-          "yaml.Yaml",
           "yaml.YamlDocument"
         ]
       },
@@ -1041,7 +1042,7 @@
       },
       "result": {
         "path": "../.github/workflows/ci-pull-request.yml",
-        "code": "9606f6f1"
+        "code": "21d5b77e"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1083,95 +1084,17 @@
       },
       "result": {
         "path": "src",
-        "code": "cfa5ac84"
+        "code": "cd985684"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
     },
     {
-      "id": "shell.BashScripts",
-      "kind": "standard",
-      "title": "Bash scripts",
-      "source": "src/shell.ts:20",
-      "fields": {
-        "owner": "trame",
-        "source": "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
-        "url": "https://www.gnu.org/software/bash/manual/bash.html",
-        "constants": {
-          "interpreter": {
-            "value": "#!/usr/bin/env bash",
-            "meaning": "The first line: the script is run by Bash, wherever it is installed"
-          },
-          "strict": {
-            "value": "set -euo pipefail",
-            "meaning": "Stops at an unset variable, a command that fails, a pipe whose part fails"
-          },
-          "comment": {
-            "value": "#",
-            "meaning": "Opens a comment, to the end of the line"
-          },
-          "space": {
-            "value": " ",
-            "meaning": "Separates the words of a command"
-          },
-          "quote": {
-            "value": "\"",
-            "meaning": "Around a word that must stay one word"
-          },
-          "and": {
-            "value": "&&",
-            "meaning": "Runs the next command only when the one before succeeded"
-          },
-          "open": {
-            "value": "(",
-            "meaning": "Opens a subshell: a change of directory in it stays in it"
-          },
-          "close": {
-            "value": ")",
-            "meaning": "Closes the subshell"
-          },
-          "cd": {
-            "value": "cd",
-            "meaning": "Changes the directory"
-          },
-          "assign": {
-            "value": "=",
-            "meaning": "Gives a variable its value"
-          },
-          "dollar": {
-            "value": "$",
-            "meaning": "Reads a variable"
-          },
-          "required": {
-            "value": "${1:?",
-            "meaning": "Opens the expansion of the first argument that stops the script, saying the rest, when it is missing"
-          },
-          "closeBrace": {
-            "value": "}",
-            "meaning": "Closes an expansion"
-          },
-          "here": {
-            "value": "$(dirname \"$0\")",
-            "meaning": "The directory of the script, wherever it is run from"
-          },
-          "separator": {
-            "value": "/",
-            "meaning": "Between the steps of a path"
-          },
-          "endOfLine": {
-            "value": "\n",
-            "meaning": "Ends a line"
-          }
-        }
-      },
-      "diagnostics": []
-    },
-    {
       "id": "shell.ShellScript",
       "kind": "syntax",
       "title": "A script of Bash",
-      "source": "src/shell.ts:52",
+      "source": "src/shell.ts:21",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1212,7 +1135,7 @@
           }
         },
         "deps": {
-          "standard": "shell.BashScripts",
+          "standard": "std/languages.BashScripts",
           "npm": "npm.Npm"
         },
         "write": "(function)",
@@ -1340,6 +1263,7 @@
           ],
           "expected": "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/../../..\"\n(cd \".\" && npm ci)\n(cd \"std\" && npm ci)\n(cd \"apps/poselia\" && npm ci)\n(cd \"std\" && npx playwright install --with-deps chromium)\ncd \"apps/poselia\"\n../../trame.sh ship Preview --by \"$by\"\n",
           "actual": "#!/usr/bin/env bash\n# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nset -euo pipefail\nby=\"${1:?give the name of the person who ships}\"\ncd \"$(dirname \"$0\")/../../..\"\n(cd \".\" && npm ci)\n(cd \"std\" && npm ci)\n(cd \"apps/poselia\" && npm ci)\n(cd \"std\" && npx playwright install --with-deps chromium)\ncd \"apps/poselia\"\n../../trame.sh ship Preview --by \"$by\"\n",
+          "parses": true,
           "held": true
         }
       ],
@@ -1425,9 +1349,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.35.0",
+        "version": "0.36.0",
         "joins": "library",
-        "at": "../std/releases/0.35.0"
+        "at": "../std/releases/0.36.0"
       },
       "diagnostics": []
     },
@@ -1448,48 +1372,10 @@
       "diagnostics": []
     },
     {
-      "id": "yaml.Yaml",
-      "kind": "standard",
-      "title": "YAML",
-      "source": "src/yaml.ts:27",
-      "fields": {
-        "owner": "trame",
-        "source": "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
-        "url": "https://yaml.org/spec/1.2.2/",
-        "constants": {
-          "colon": {
-            "value": ":",
-            "meaning": "Ends the key of an entry of a mapping (§ 8.2.2)"
-          },
-          "space": {
-            "value": " ",
-            "meaning": "Separates a key's colon, a sequence's dash or a comment's mark from what follows"
-          },
-          "dash": {
-            "value": "-",
-            "meaning": "Opens an entry of a block sequence (§ 8.2.1)"
-          },
-          "literal": {
-            "value": "|",
-            "meaning": "Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2)"
-          },
-          "comment": {
-            "value": "#",
-            "meaning": "Opens a comment, to the end of the line (§ 6.6)"
-          },
-          "endOfLine": {
-            "value": "\n",
-            "meaning": "Ends a line: a line feed (§ 5.4)"
-          }
-        }
-      },
-      "diagnostics": []
-    },
-    {
       "id": "yaml.YamlDocument",
       "kind": "syntax",
       "title": "A YAML document",
-      "source": "src/yaml.ts:49",
+      "source": "src/yaml.ts:29",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1510,7 +1396,7 @@
           }
         },
         "deps": {
-          "standard": "yaml.Yaml"
+          "standard": "std/languages.Yaml"
         },
         "write": "(function)",
         "examples": [
@@ -1680,6 +1566,7 @@
           ],
           "expected": "# Written from the graph\nname: A preview\non:\n  workflow_dispatch:\n",
           "actual": "# Written from the graph\nname: A preview\non:\n  workflow_dispatch:\n",
+          "parses": true,
           "held": true
         },
         {
@@ -1758,6 +1645,7 @@
           ],
           "expected": "steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n  - run: \"trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n    working-directory: apps/poselia\n  - with:\n      path: |\n        apps/poselia/evidence\n        apps/poselia/dist/poselia.html\n",
           "actual": "steps:\n  - uses: actions/setup-node@v4\n    with:\n      node-version: 22\n  - run: \"trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n    working-directory: apps/poselia\n  - with:\n      path: |\n        apps/poselia/evidence\n        apps/poselia/dist/poselia.html\n",
+          "parses": true,
           "held": true
         },
         {
@@ -1789,6 +1677,7 @@
           ],
           "expected": "branches:\n  - main\n  - \"release/*\"\nif: \"always()\"\n",
           "actual": "branches:\n  - main\n  - \"release/*\"\nif: \"always()\"\n",
+          "parses": true,
           "held": true
         }
       ],
@@ -1805,6 +1694,11 @@
       "from": "github.GitHubWorkflow",
       "to": "github.GitHubActions",
       "kind": "standard"
+    },
+    {
+      "from": "github.GitHubWorkflow",
+      "to": "std/languages.YamlDocuments",
+      "kind": "language"
     },
     {
       "from": "github.GitHubWorkflow",
@@ -1977,18 +1871,18 @@
       "kind": "ships"
     },
     {
-      "from": "shell.BashScripts",
-      "to": "product.OneWriterPerPlace",
-      "kind": "serves"
-    },
-    {
       "from": "shell.ShellScript",
-      "to": "shell.BashScripts",
+      "to": "std/languages.BashScripts",
       "kind": "standard"
     },
     {
       "from": "shell.ShellScript",
-      "to": "shell.BashScripts",
+      "to": "std/languages.BashScriptsRead",
+      "kind": "language"
+    },
+    {
+      "from": "shell.ShellScript",
+      "to": "std/languages.BashScripts",
       "kind": "deps"
     },
     {
@@ -2227,18 +2121,18 @@
       "kind": "adopts"
     },
     {
-      "from": "yaml.Yaml",
-      "to": "product.OneWriterPerPlace",
-      "kind": "serves"
-    },
-    {
       "from": "yaml.YamlDocument",
-      "to": "yaml.Yaml",
+      "to": "std/languages.Yaml",
       "kind": "standard"
     },
     {
       "from": "yaml.YamlDocument",
-      "to": "yaml.Yaml",
+      "to": "std/languages.YamlDocuments",
+      "kind": "language"
+    },
+    {
+      "from": "yaml.YamlDocument",
+      "to": "std/languages.Yaml",
       "kind": "deps"
     }
   ],
