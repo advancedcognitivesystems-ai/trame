@@ -62,6 +62,18 @@ export const HtmlGrammar = pkg({ owner: "trame", packageName: "tree-sitter-html"
 export const CssGrammar = pkg({ owner: "trame", packageName: "tree-sitter-css", version: "0.25.0", url: "https://www.npmjs.com/package/tree-sitter-css", declaredEffects: [] })
 
 /**
+ * Grammar of Bash
+ * The grammar the engine reads std's Bash with (since g144): the scripts ci's writers write are read back in it.
+ */
+export const BashGrammar = pkg({ owner: "trame", packageName: "tree-sitter-bash", version: "0.25.1", url: "https://www.npmjs.com/package/tree-sitter-bash", declaredEffects: [] })
+
+/**
+ * Grammar of YAML
+ * The grammar the engine reads std's YAML with (since g144): the workflows ci's writers write are read back in it.
+ */
+export const YamlGrammar = pkg({ owner: "trame", packageName: "@tree-sitter-grammars/tree-sitter-yaml", version: "0.7.1", url: "https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml", declaredEffects: [] })
+
+/**
  * Grammar of HCL
  * The grammar Terraform's modules are read with.
  */
@@ -136,7 +148,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.34.0", joins: "library", from: "path", at: "std/releases/0.34.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.36.1", joins: "library", from: "path", at: "std/releases/0.36.1", serves: [SingleSource],
 })
 
 /**
@@ -146,7 +158,7 @@ export const StandardLibrary = pkg({
  * Trame's graph (D1).
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.8.0", joins: "library", from: "path", at: "ci/releases/0.8.0", serves: [SingleSource],
+  owner: "trame", packageName: "ci", version: "0.9.0", joins: "library", from: "path", at: "ci/releases/0.9.0", serves: [SingleSource],
 })
 
 /**
@@ -180,7 +192,7 @@ export const People = pkg({
  * the version it uses, by its path in the repository.
  */
 export const Machine = pkg({
-  owner: "trame", packageName: "machine", version: "0.1.0", joins: "library", from: "path", at: "libs/machine/releases/0.1.0",
+  owner: "trame", packageName: "machine", version: "0.1.1", joins: "library", from: "path", at: "libs/machine/releases/0.1.1",
   serves: [SingleSource],
 })
 
@@ -190,7 +202,7 @@ export const Machine = pkg({
  * at the version it uses, by its path in the repository.
  */
 export const GenericCommands = pkg({
-  owner: "trame", packageName: "commands", version: "0.6.1", joins: "library", from: "path", at: "libs/commands/releases/0.6.1",
+  owner: "trame", packageName: "commands", version: "0.6.2", joins: "library", from: "path", at: "libs/commands/releases/0.6.2",
   serves: [SingleSource],
 })
 
@@ -201,6 +213,17 @@ export const GenericCommands = pkg({
  * the one renderer the page gives its syntax: at the version Trame uses, by its path in the repository.
  */
 export const DocumentRenderers = pkg({
-  owner: "trame", packageName: "documents", version: "0.6.1", joins: "library", from: "path", at: "libs/documents/releases/0.6.1",
+  owner: "trame", packageName: "documents", version: "0.6.2", joins: "library", from: "path", at: "libs/documents/releases/0.6.2",
+  serves: [SingleSource],
+})
+
+/**
+ * The judgment
+ * What judges a graph beside the language (P4): the families of obligations Trame's shipments derive, the rules of its
+ * architecture, the effects of its ports and the table of the platform the engine reads, the seal of its evidence; at
+ * the version Trame uses, by its path in the repository.
+ */
+export const Judgment = pkg({
+  owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "libs/judgment/releases/0.1.0",
   serves: [SingleSource],
 })

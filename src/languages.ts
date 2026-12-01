@@ -11,7 +11,7 @@ import { DriverMessages } from "./messages"
 import { SyntaxReader, BodyChecks } from "./syntax"
 import { TypeScriptWriter } from "./typescript"
 import { TypeScript } from "#std/languages"
-import { Terraform, TerraformModules, TerraformWriter } from "./terraform"
+import { Terraform, TerraformModules, TerraformWriter, TerraformChecks } from "./terraform"
 import { Page } from "#documents/page"
 import { CssStyleSheets } from "#std/languages"
 
@@ -32,7 +32,7 @@ export const Drivers = fn({
   serves: [ExecutableSpecification],
   deps: {
     reader: SyntaxReader, checks: BodyChecks, graph: TypeScript, sheets: CssStyleSheets, typeScriptWriter: TypeScriptWriter,
-    terraform: Terraform, modules: TerraformModules, terraformWriter: TerraformWriter,
+    terraform: Terraform, modules: TerraformModules, terraformWriter: TerraformWriter, terraformChecks: TerraformChecks,
     loader: ModuleLoader, reading: FileReading, paths: Paths, values: ValueTypes, gnu: GnuPositions, messages: DriverMessages,
   },
   body: code.file<typeof import("./code/languages/drivers").default>("./code/languages/drivers.ts"),

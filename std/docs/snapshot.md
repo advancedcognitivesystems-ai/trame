@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -12,15 +12,14 @@ Architecture decision · `SaysItsAudience` · **held**
 - Context: Who may call an entry point decides whose records it may touch. Left unsaid, an entry point is open to whoever reaches it, and nothing tells a reader or a review that it is.
 - Consequences: Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).
 - Rejected: Anyone by default, whatever is forgotten would be open, the classic hole; A role, as the SDLC's, a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time; A word of a vocabulary, a word cannot say what its callers carry, nor be read against what an entry point reaches
-- Serves: Rules applied, not written again
-- Applied by: Who calls a shipment's programs is identified
+- Serves: Who calls, named once
 
 ### Anyone
 
 Audience · `Anyone`
 
 - Owner: trame
-- Serves: Rules applied, not written again
+- Serves: Who calls, named once
 
 ### The operators
 
@@ -28,7 +27,7 @@ Audience · `TheOperators`
 
 - Owner: trame
 - Reaches every owner's records: true
-- Serves: Rules applied, not written again
+- Serves: Who calls, named once
 
 ### The system
 
@@ -36,7 +35,7 @@ Audience · `TheSystem`
 
 - Owner: trame
 - Nobody calls: true
-- Serves: Rules applied, not written again
+- Serves: Who calls, named once
 
 ## Standard library · Algebra
 
@@ -256,32 +255,6 @@ Vocabulary · `TextAsCode`
 - Words: { eval: Runs a text as code (§ 19.2.1), Function: Makes a function of a text (§ 20.2.1.1), constructor: Leads from any value to its constructor, Function's among them (§ 20.1.3.1) }
 - Serves: A published value is cited, not copied
 
-## Standard library · Effects
-
-### Effects
-
-Vocabulary · `Effects`
-
-- Owner: trame
-- Words: { read: Reads a state (files, a database), write: Changes a state, execution: Runs loaded code, process: Starts or controls processes, terminal: Reads the arguments, writes on the outputs, time: Reads the time, or waits, network: Talks to another machine, display: Shows a page to a person, and hears what they do on it, keeps: Keeps what was computed, to give it back the same: what it writes, only it reads, random: Draws what nobody can foresee }
-- Serves: Ports of the platform, realized once
-
-### What the platform may do
-
-Decision · `PlatformEffects`
-
-- Decided by: trame
-- Value: { modules: { node:path: , node:url: , node:util: , node:events: , node:buffer: , node:zlib: , node:fs: { existsSync: read, readFileSync: read, readdirSync: read, statSync: read, lstatSync: read, realpathSync: read, readlinkSync: read, accessSync: read, watch: read, time, writeFileSync: write, appendFileSync: write, mkdirSync: write, mkdtempSync: write, rmSync: write, unlinkSync: write, renameSync: write, symlinkSync: write, copyFileSync: read, write, cpSync: read, write }, node:fs/promises: read, write, asynchronous, node:os: { tmpdir: read, homedir: read, platform: , EOL:  }, node:crypto: { createHash: , randomUUID: random, randomBytes: random }, node:child_process: process, node:http: network, asynchronous, node:https: network, asynchronous, node:net: network, asynchronous, node:sqlite: read, write, node:module: { createRequire: execution, registerHooks: execution }, node:readline: terminal, asynchronous, node:timers: time, node:timers/promises: time, asynchronous }, hosts: { process: { argv: terminal, stdout: terminal, stderr: terminal, stdin: terminal, env: read, cwd: read, execPath: read, execArgv: read, pid: read, platform: , versions: , on: process, emit: process, exit: process, kill: process, exitCode: process, nextTick: asynchronous, hrtime: time }, Buffer: , Response: , DecompressionStream: , CompressionStream: , CSS: { escape:  }, matchMedia: display, scrollTo: display, console: terminal, fetch: network, asynchronous, XMLHttpRequest: network, asynchronous, WebSocket: network, asynchronous, EventSource: network, asynchronous, setTimeout: time, clearTimeout: time, setInterval: time, clearInterval: time, setImmediate: time, queueMicrotask: asynchronous, performance: time, crypto: { randomUUID: random, getRandomValues: random, subtle: asynchronous }, localStorage: read, write, sessionStorage: read, write, indexedDB: read, write, asynchronous, document: display, window: display, getComputedStyle: display, scrollX: display, scrollY: display, innerWidth: display, innerHeight: display, devicePixelRatio: display, ResizeObserver: display, IntersectionObserver: display, location: read, history: display, navigator: { languages: read, language: read, wakeLock: display, asynchronous, userAgent: read }, requestAnimationFrame: time, display, cancelAnimationFrame: time, display, speechSynthesis: display, SpeechSynthesisUtterance: , AudioContext: display, Audio: display, URL: , URLSearchParams: , TextEncoder: , TextDecoder: , structuredClone: , AbortController: , Blob: , atob: , btoa:  }, ecmaScript: { Math: { random: random }, Date: { now: time } }, constructed: { Date: time }, globalObjects: globalThis, self }
-
-### Commands
-
-Function · `Commands` · **held**
-
-- Owner: trame
-- Parameters: { effects: effects.Effects }
-- Serves: Ports of the platform, realized once
-- Depends on: Effects
-
 ## Standard library · The engine
 
 ### Trame references
@@ -402,55 +375,18 @@ Standard · `Svg`
 - Constants: { svg: { value: svg, meaning: A drawing, inline in the page (§ 5.1.2) }, group: { value: g, meaning: A group of shapes that share their painting (§ 5.2.1) }, rect: { value: rect, meaning: A rectangle (§ 10.2) }, path: { value: path, meaning: A path (§ 9.3) }, width: { value: width, meaning: The width of the drawing or of a rectangle }, height: { value: height, meaning: Its height }, viewBox: { value: viewBox, meaning: The coordinates the drawing is made in: x, y, width, height (§ 8.2) }, x: { value: x, meaning: The left of a rectangle }, y: { value: y, meaning: Its top }, rx: { value: rx, meaning: The radius of a rectangle's corners }, d: { value: d, meaning: The data of a path: its commands }, fill: { value: fill, meaning: What paints the inside of a shape (§ 13.2) }, stroke: { value: stroke, meaning: What paints its outline (§ 13.3) }, strokeWidth: { value: stroke-width, meaning: The width of the outline }, strokeLinecap: { value: stroke-linecap, meaning: The shape of the ends of an open line }, round: { value: round, meaning: Round ends }, none: { value: none, meaning: Paints nothing }, separator: { value:  , meaning: Separates the numbers of a list (§ 4.3: whitespace) }, text: { value: text, meaning: A line of text (§ 11.2) }, line: { value: line, meaning: A segment (§ 10.5) }, circle: { value: circle, meaning: A circle (§ 10.3) }, title: { value: title, meaning: What a shape is, said to whoever points at it (§ 5.9) }, defs: { value: defs, meaning: Definitions that other shapes refer to (§ 5.3) }, marker: { value: marker, meaning: A shape drawn at the end of a path: an arrowhead (§ 13.7) }, cx: { value: cx, meaning: The centre of a circle, across }, cy: { value: cy, meaning: Down }, r: { value: r, meaning: Its radius }, x1: { value: x1, meaning: The start of a segment, across }, y1: { value: y1, meaning: Down }, x2: { value: x2, meaning: Its end, across }, y2: { value: y2, meaning: Down }, transform: { value: transform, meaning: Moves a group (§ 8.5) }, translate: { value: translate, meaning: The move of a group: across, then down }, textAnchor: { value: text-anchor, meaning: Which point of a text its position gives (§ 11.10) }, middle: { value: middle, meaning: The middle of the text }, markerEnd: { value: marker-end, meaning: The marker drawn at the end of a path }, refX: { value: refX, meaning: The point of a marker placed on the end of the path, across }, refY: { value: refY, meaning: Down }, markerWidth: { value: markerWidth, meaning: The width a marker is drawn at }, markerHeight: { value: markerHeight, meaning: Its height }, orient: { value: orient, meaning: How a marker turns with the path }, autoStartReverse: { value: auto-start-reverse, meaning: Along the path, and the other way at its start }, strokeDasharray: { value: stroke-dasharray, meaning: The dashes of an outline }, opacity: { value: opacity, meaning: How opaque a shape is }, reference: { value: url(#, meaning: Opens a reference to an element of the page by its identifier (a marker) }, referenceEnd: { value: ), meaning: Closes it }, openArguments: { value: (, meaning: Opens the numbers of a transform }, closeArguments: { value: ), meaning: Closes them }, comma: { value: ,, meaning: Separates two numbers of a pair }, namespace: { value: http://www.w3.org/2000/svg, meaning: The namespace of SVG's elements: a script creates them in it (§ 1.3) } }
 - Serves: A published value is cited, not copied
 
-## Standard library · Judgment
-
-### Raising
-
-Algebraic structure · `Raising` · **held**
-
-- Owner: trame
-- Laws: { says: Each way raises a problem or leaves it, never lowers it, holds: (rule) }, { says: As the language says changes nothing, holds: (rule) }, { says: Every warning becomes an error; an error and a blocking problem stay as they are, holds: (rule) }, { says: Raising codes makes the warnings of those codes errors, and leaves the others, holds: (rule) }, { says: The harder of two severities is one of them, at least as serious as both, holds: (rule) }
-- Serves: Shared operations instead of literals
-
-### A project judges harder than the language, never softer
-
-Architecture decision · `HarderNeverSofter` · **held**
-
-- Decided by: trame
-- Context: The language judges every project alike; a project that wants no missing owner, or no warning at all, has no way to say so, and a way to lower a problem would let it hide what the language guarantees.
-- Consequences: A project chooses a realization of Hardening by a binding where its build evaluates: AsTheLanguageSays, EveryWarning, or one of its own built on Raising (the codes it lists in a decision of its own); the engine keeps the harder of the two severities, and a way that would lower one is an error of the project (hardening-lowers).
-- Rejected: A decision the engine reads, one way only, the codes listed; a project that wants every warning raised, or to raise by kind, would wait for the engine; A rule of std, Raised, a broken rule is one error for all, not each problem raised where it is, with its owner
-- Serves: Ports of the platform, realized once
-- Applied by: Raising, Hardening, As the language says, Every warning an error
-
-### Hardening
-
-Port · `Hardening`
-
-- Owner: trame
-- Declared effects: 
-
-### As the language says
-
-Function · `AsTheLanguageSays` · **held**
-
-- Owner: trame
-- Parameters: { raising: judgment.Raising }
-- Serves: Ports of the platform, realized once
-- Implements: Hardening
-- Depends on: Raising
-
-### Every warning an error
-
-Function · `EveryWarning` · **held**
-
-- Owner: trame
-- Parameters: { raising: judgment.Raising }
-- Serves: Ports of the platform, realized once
-- Implements: Hardening
-- Depends on: Raising
-
 ## Standard library · Languages
+
+### Bash scripts
+
+Standard · `BashScripts`
+
+- Maintained by: trame
+- Source: GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line
+- Address: https://www.gnu.org/software/bash/manual/bash.html
+- Constants: { interpreter: { value: #!/usr/bin/env bash, meaning: The first line: the script is run by Bash, wherever it is installed }, strict: { value: set -euo pipefail, meaning: Stops at an unset variable, a command that fails, a pipe whose part fails }, comment: { value: #, meaning: Opens a comment, to the end of the line }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around a word that must stay one word }, and: { value: &&, meaning: Runs the next command only when the one before succeeded }, open: { value: (, meaning: Opens a subshell: a change of directory in it stays in it }, close: { value: ), meaning: Closes the subshell }, cd: { value: cd, meaning: Changes the directory }, assign: { value: =, meaning: Gives a variable its value }, dollar: { value: $, meaning: Reads a variable }, required: { value: ${1:?, meaning: Opens the expansion of the first argument that stops the script, saying the rest, when it is missing }, closeBrace: { value: }, meaning: Closes an expansion }, here: { value: $(dirname "$0"), meaning: The directory of the script, wherever it is run from }, separator: { value: /, meaning: Between the steps of a path }, endOfLine: { value: 
+, meaning: Ends a line } }
+- Serves: A published value is cited, not copied
 
 ### tree-sitter queries
 
@@ -472,12 +408,53 @@ Standard · `TypeScriptLibraries`
 - Constants: { ecmaScript: { value: lib.es, meaning: How the file of an ECMAScript library of types starts its name }, typeRoots: { value: @types, meaning: Where the packages of types are, under a directory of packages: the roots TypeScript looks in (typeRoots) } }
 - Serves: A published value is cited, not copied
 
+### YAML
+
+Standard · `Yaml`
+
+- Maintained by: trame
+- Source: YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings
+- Address: https://yaml.org/spec/1.2.2/
+- Constants: { colon: { value: :, meaning: Ends the key of an entry of a mapping (§ 8.2.2) }, space: { value:  , meaning: Separates a key's colon, a sequence's dash or a comment's mark from what follows }, dash: { value: -, meaning: Opens an entry of a block sequence (§ 8.2.1) }, literal: { value: |, meaning: Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2) }, comment: { value: #, meaning: Opens a comment, to the end of the line (§ 6.6) }, endOfLine: { value: 
+, meaning: Ends a line: a line feed (§ 5.4) } }
+- Serves: A published value is cited, not copied
+
 ### Globals that reach outside
 
 Vocabulary · `WorldGlobals`
 
 - Owner: trame
 - Words: { fetch: The network (WHATWG Fetch), process: The running process: its arguments, its environment, its exit, require: Loads a module that no import declares, globalThis: The global object, and through it everything else, setTimeout: The time: runs code later, setInterval: The time: runs code again and again, setImmediate: The event loop: runs code after the current turn, crypto: Randomness, and the platform's cryptography, performance: The time, measured by the platform, XMLHttpRequest: The network, the older way, WebSocket: The network, a connection kept open, localStorage: The browser's storage, Date.now: The time: the current instant, Math.random: Randomness, new Date(): The time: a date made of the current instant }
+
+### Bash
+
+Language · `BashScriptsRead` · **held**
+
+- Owner: trame
+- Named in bodies: bash
+- Grammar: { module: tree-sitter-bash/tree-sitter-bash.wasm }
+- Extensions: .sh
+- Queries: { values: { value: 
+(string) @literal.template
+(raw_string) @literal.text
+(number) @literal.number, meaning: The values written in a script: a text in double quotes (a template: what it expands is read on its own), a text in single quotes, a number }, parts: { value: 
+(string (string_content) @literal.part)
+(string (expansion) @literal.substitution)
+(string (simple_expansion) @literal.substitution)
+(string (command_substitution) @literal.substitution), meaning: What a text in double quotes is made of: its fixed parts, what it expands }, names: { value: 
+(variable_name) @name, meaning: What is written like a value but names something: a variable }, code: { value: 
+((command name: (command_name (word) @code.text)) (#eq? @code.text "eval")), meaning: Code made of a text: eval runs what a text says, which nobody can read } }
+- Escape sequences: { mark: \, single: { ": ", \: \, $: $, `: ` }, numeric: , keepUnknown: true }
+- Examples: { code: set -euo pipefail
+by="${1:?the name}"
+echo 'raw' 42
+, literals: "…", 'raw', 42 }, { code: cd "$(dirname "$0")/.."
+, literals: "…/..", "…" }, { code: eval "$command"
+, literals: "…" }
+- How its driver answers each check every body owes: { grammar: query, literals: query, text-as-code: query, read-back: query }
+- Defined by: Bash scripts
+- Queries written in: tree-sitter queries
+- Read by: Reading a language
 
 ### CSS style sheets
 
@@ -512,6 +489,7 @@ Language · `CssStyleSheets` · **held**
 - Examples: { code: .a { margin: 0 -2px; color: #fff; }, literals: 0, -2px, #fff, values: 0, -2px, #fff, roles: property value, property value, property value }, { code: .b[aria-pressed="true"] { top: calc(env(x, 0px) + 20px); }, literals: 0px, 20px, roles: argument of env, arithmetic }, { code: .c { font: 12.5px/1.4 var(--font, "A \"B\" \2014 C"); width: var(--w); }, literals: 12.5, px/1.4, "A \"B\" \2014 C", values: 12.5, px/1.4, A "B" —C }, { code: @import url(theme.css);
 @media (max-width: 920px) { .d { flex: none; } }
 , literals: 920px, roles: condition, globals: @import, url }, { code: .e { --gap: var(--space-md); margin: var(--gap) var(--edge, var(--gap)); }, literals: , parameters: --space-md, --gap, --edge, --gap, outputs: --gap }
+- How its driver answers each check every body owes: { grammar: query, literals: query, platform: query, read-back: query }
 - Defined by: CSS
 - Queries written in: tree-sitter queries
 - Read by: Reading a language
@@ -542,6 +520,7 @@ Language · `HtmlMarkup` · **held**
 <style>.a { margin: 0 }</style>
 <script>const x = 1</script>
 , literals:  }
+- How its driver answers each check every body owes: { grammar: query, literals: query, read-back: query }
 - Defined by: HTML
 - Queries written in: tree-sitter queries
 - Read by: Reading a language
@@ -662,10 +641,48 @@ fetch(url); Date.now(); new Date(); new Date(t), globals: fetch, Date.now, new D
   on: T;
   in: Node<"c">
 }, literals:  }
+- How its driver answers each check every body owes: { grammar: query, literals: query, imports: query, platform: query, effects: analysis, parameters: analysis, gives: query, types: analysis, text-as-code: analysis, read-back: query }
 - Defined by: ECMAScript
 - Queries written in: tree-sitter queries
 - Read by: Reading a language
 - Watches the globals: Globals that reach outside
+
+### YAML documents
+
+Language · `YamlDocuments` · **held**
+
+- Owner: trame
+- Named in bodies: yaml
+- Grammar: { module: @tree-sitter-grammars/tree-sitter-yaml/tree-sitter-yaml.wasm }
+- Extensions: .yml, .yaml
+- Queries: { values: { value: 
+(double_quote_scalar) @literal.text
+(single_quote_scalar) @literal.text
+(plain_scalar (string_scalar) @literal.text)
+(integer_scalar) @literal.number
+(float_scalar) @literal.number
+(block_scalar) @literal.text, meaning: The values written in a document: a text, quoted or not, a number, a literal block }, parts: { value: 
+(double_quote_scalar (escape_sequence) @literal.escape), meaning: What a quoted text holds that is not written as it is: its escape sequences }, names: { value: 
+(block_mapping_pair key: (flow_node (plain_scalar (string_scalar) @name)))
+(flow_pair key: (flow_node (plain_scalar (string_scalar) @name))), meaning: What is written like a value but names something: the key of an entry of a mapping } }
+- Escape sequences: { mark: \, single: { 0:  , a: , b: , t: 	, n: 
+, v: , f: , r: , e: ,  :  , ": ", /: /, \: \, N: , _:  , L:  , P:   }, numeric: { prefix: x, radix: 16, digits: 2 }, { prefix: u, radix: 16, digits: 4 }, { prefix: U, radix: 16, digits: 8 } }
+- Examples: { code: name: judgment
+on:
+  pull_request:
+    branches: [main]
+, literals: judgment, main }, { code: timeout: 30
+run: |
+  npm ci
+, literals: 30, |
+  npm ci
+ }, { code: text: 'single'
+other: "a \"b\""
+, literals: 'single', "a \"b\"" }
+- How its driver answers each check every body owes: { grammar: query, literals: query, read-back: query }
+- Defined by: YAML
+- Queries written in: tree-sitter queries
+- Read by: Reading a language
 
 ## Standard library · Measures
 
@@ -746,163 +763,6 @@ Quantity · `Time`
 - Written with: Symbols of units
 - Serves: A published value is cited, not copied
 
-## Standard library · Obligations
-
-### The decisions a shipment applies hold
-
-Requirement · `Applied` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The artefacts a shipment ships are checked
-
-Requirement · `Checked` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Constants: { every: { value: all, meaning: The word of CheckWays that takes every check of the artefacts, those made by hand too } }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### Who calls a shipment's programs is identified
-
-Requirement · `Identified` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The artefacts a shipment ships were shipped first by those that precede it
-
-Requirement · `Preceded` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### What people decided is published
-
-Requirement · `Published` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The data a shipment carries is reviewed
-
-Requirement · `Reviewed` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### The project's rules hold
-
-Requirement · `Ruled` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The packages a shipment uses are safe
-
-Requirement · `Safe` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The product a shipment serves holds
-
-Requirement · `Served` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The code a shipment ships is verified
-
-Requirement · `Verified` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### Ways of checking
-
-Vocabulary · `CheckWays`
-
-- Owner: trame
-- Words: { programs: The checks a program of the SDLC runs: what a machine proves alone, all: Every check of the artefacts, those made by hand and signed by a role too }
-- Serves: Rules applied, not written again
-
-### Criteria of the decisions applied
-
-Acceptance criteria · `AppliedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The decisions a shipment applies hold
-
-### Criteria of the artefacts checked
-
-Acceptance criteria · `CheckedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The artefacts a shipment ships are checked
-
-### Criteria of who calls
-
-Acceptance criteria · `IdentifiedCriteria` · **held**
-
-- Owner: trame
-- Accepts: Who calls a shipment's programs is identified
-
-### Criteria of the stages
-
-Acceptance criteria · `PrecededCriteria` · **held**
-
-- Owner: trame
-- Accepts: The artefacts a shipment ships were shipped first by those that precede it
-
-### Criteria of what is published
-
-Acceptance criteria · `PublishedCriteria` · **held**
-
-- Owner: trame
-- Accepts: What people decided is published
-
-### Criteria of the data reviewed
-
-Acceptance criteria · `ReviewedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The data a shipment carries is reviewed
-
-### Criteria of the rules held
-
-Acceptance criteria · `RuledCriteria` · **held**
-
-- Owner: trame
-- Accepts: The project's rules hold
-
-### Criteria of the packages safe
-
-Acceptance criteria · `SafeCriteria` · **held**
-
-- Owner: trame
-- Accepts: The packages a shipment uses are safe
-
-### Criteria of the product served
-
-Acceptance criteria · `ServedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The product a shipment serves holds
-
-### Criteria of the code verified
-
-Acceptance criteria · `VerifiedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The code a shipment ships is verified
-
 ## Standard library · Packages
 
 ### The library of continuous integration
@@ -911,10 +771,22 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.8.0
+- Its path: ../ci/releases/0.9.0
+- Serves: Versions that hold
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../libs/judgment/releases/0.1.0
 - Serves: Versions that hold
 
 ### Trame
@@ -923,10 +795,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g142
+- Its path: ../generations/g145
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1177,6 +1049,12 @@ Implementation · `BrowserWakeLock`
 - Depends on: Screen Wake Lock API
 
 ## Standard library · Product
+
+### Who calls, named once
+
+Goal · `CallersNamed`
+
+- Owner: trame
 
 ### Commands chosen, not written again
 
@@ -1630,6 +1508,42 @@ Release · `R0_34_0`
 - Language: shared
 - Serves: Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.35.0
+
+Release · `R0_35_0`
+
+- Released by: trame
+- Version: 0.35.0
+- Released on: 2026-12-01
+- What changes: What judges left std for the judgment library (P4): the families of obligations, the rules, the ways of judging, the effects and the seal; what is left of obligations leads the generations frozen with std 0.34.0 to it. Its languages say how their drivers answer the checks every body owes
+- Fingerprint: c5fbcfd17737157d
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.36.0
+
+Release · `R0_36_0`
+
+- Released by: trame
+- Version: 0.36.0
+- Released on: 2026-12-01
+- What changes: YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used
+- Fingerprint: 305f36686bff99bc
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.36.1
+
+Release · `R0_36_1`
+
+- Released by: trame
+- Version: 0.36.1
+- Released on: 2026-12-01
+- What changes: The Bash language is titled as it reads: read as Bash
+- Fingerprint: 43176b631b6b7b5e
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -1900,94 +1814,6 @@ Implementation · `GitHubCliRepository`
 - Implements: A repository on GitHub
 - Depends on: GitHub's API for a repository, Node.js command line and child processes, Node.js events, Exit status, How GitHub merges a pull request, Texts, Types of values
 
-## Standard library · Rules
-
-### As many links as asked
-
-Requirement · `Linked` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### A node never reaches what it must not
-
-Requirement · `NeverReaches` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### A node reaches what it must
-
-Requirement · `Reaches` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### Effects a node may not have
-
-Requirement · `WithoutEffects` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### Words of a vocabulary
-
-Requirement · `WordsOf` · **held**
-
-- Owner: trame
-- Parameters: { counts: algebra.Counts }
-- Refines: Rules applied, not written again
-- Depends on: Counts
-
-### Directions
-
-Vocabulary · `Directions`
-
-- Owner: trame
-- Words: { out: From the node, along the edge: what it serves, what it depends on, in: Toward the node, against the edge: what serves it, what depends on it }
-- Serves: Rules applied, not written again
-
-### Criteria of as many links as asked
-
-Acceptance criteria · `LinkedCriteria` · **held**
-
-- Owner: trame
-- Accepts: As many links as asked
-
-### Criteria of a node that never reaches what it must not
-
-Acceptance criteria · `NeverReachesCriteria` · **held**
-
-- Owner: trame
-- Accepts: A node never reaches what it must not
-
-### Criteria of a node that reaches what it must
-
-Acceptance criteria · `ReachesCriteria` · **held**
-
-- Owner: trame
-- Accepts: A node reaches what it must
-
-### Criteria of effects a node may not have
-
-Acceptance criteria · `WithoutEffectsCriteria` · **held**
-
-- Owner: trame
-- Accepts: Effects a node may not have
-
-### Criteria of words of a vocabulary
-
-Acceptance criteria · `WordsOfCriteria` · **held**
-
-- Owner: trame
-- Accepts: Words of a vocabulary
-
 ## Standard library · Running
 
 ### The instant of the scenarios
@@ -2127,7 +1953,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, command: SELECT 1, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
 
 ### The language of the library's scenarios
 
@@ -2145,7 +1971,7 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch. Reading HTML and CSS needs an engine: the library's build has one.
 - Rejected: Scenarios on the machine, they would touch the disk, a browser and GitHub at each build of the library; Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Ports of the platform, realized once
-- Applied by: In memory, Waiting on the machine, The scenarios' settings, Judged as the language says, Judged strictly, Read by the engine that builds, The formats of the scenarios
+- Applied by: In memory, Waiting on the machine, The scenarios' settings, Judged as the language says, Read by the engine that builds, The formats of the scenarios
 
 ### How the scenarios' versions are carried
 
@@ -2202,7 +2028,6 @@ Technical choice · `LanguageJudgment` · **held**
 
 - Decided by: trame
 - Context: The library raises nothing the language does not: its warnings are points to watch, as in any project that says nothing.
-- Chooses: As the language says
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2229,17 +2054,6 @@ Technical choice · `ScenarioSettings` · **held**
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
 
-### Judged strictly
-
-Technical choice · `StrictJudgment` · **held**
-
-- Decided by: trame
-- Context: A project that leaves nothing to watch chooses it; the library plays it here, through its port, as such a project would.
-- Chooses: Every warning an error
-- In: Strict
-- Follows: Strategy
-- Serves: Ports of the platform, realized once
-
 ### Waiting on the machine
 
 Technical choice · `WaitingAsAPersonWould` · **held**
@@ -2251,28 +2065,12 @@ Technical choice · `WaitingAsAPersonWould` · **held**
 - Follows: Adapter
 - Serves: Ports of the platform, realized once
 
-### Strict
-
-Environment · `Strict`
-
-- Owner: trame
-
 ### Test
 
 Environment · `Test`
 
 - Owner: trame
 - The build evaluates here: true
-
-### Commands are made for each effect
-
-Scenario · `CommandsMade` · **held**
-
-- Owner: trame
-- Parameters: { commands: effects.Commands, effects: effects.Effects, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
-- Verifies: Commands
-- In: Test
-- Depends on: Commands, Effects, What the library's scenarios are given, What the library's scenarios check
 
 ### The device, in memory
 
@@ -2293,26 +2091,6 @@ Scenario · `DrawsKeepTheirPromise` · **held**
 - Verifies: Seeded draws
 - In: Test
 - Depends on: Seeded draws, What the library's scenarios are given, Counts, What the library's scenarios check
-
-### Judged as the language says
-
-Scenario · `JudgedAsTheLanguage` · **held**
-
-- Owner: trame
-- Parameters: { judge: judgment.Hardening, checks: scenarios.ScenarioChecks }
-- Verifies: As the language says
-- In: Test
-- Depends on: Hardening, What the library's scenarios check
-
-### Judged strictly
-
-Scenario · `JudgedStrictly` · **held**
-
-- Owner: trame
-- Parameters: { judge: judgment.Hardening, checks: scenarios.ScenarioChecks }
-- Verifies: Every warning an error
-- In: Strict
-- Depends on: Hardening, What the library's scenarios check
 
 ### The languages read by the engine
 
@@ -2445,7 +2223,6 @@ Obligation · `CallersIdentified`
 
 - Owner: trame
 - A gap weighs: error
-- Applies the family: Who calls a shipment's programs is identified
 - Serves: Versions that hold
 
 ### Its data reviewed
@@ -2454,7 +2231,6 @@ Obligation · `DataReviewed`
 
 - Owner: trame
 - A gap weighs: error
-- Applies the family: The data a shipment carries is reviewed
 - Serves: Versions that hold
 
 ### Its decisions applied
@@ -2462,7 +2238,6 @@ Obligation · `DataReviewed`
 Obligation · `DecisionsApplied`
 
 - Owner: trame
-- Applies the family: The decisions a shipment applies hold
 - Serves: Versions that hold
 
 ### Its functions verified
@@ -2471,7 +2246,6 @@ Obligation · `FunctionsVerified`
 
 - Owner: trame
 - A gap weighs: error
-- Applies the family: The code a shipment ships is verified
 - Serves: Versions that hold
 
 ### Its packages safe
@@ -2479,7 +2253,6 @@ Obligation · `FunctionsVerified`
 Obligation · `PackagesSafe`
 
 - Owner: trame
-- Applies the family: The packages a shipment uses are safe
 - Serves: Versions that hold
 
 ### Its requirements held
@@ -2487,7 +2260,6 @@ Obligation · `PackagesSafe`
 Obligation · `RequirementsServed`
 
 - Owner: trame
-- Applies the family: The product a shipment serves holds
 - Serves: Versions that hold
 
 ### Its rules held
@@ -2495,7 +2267,6 @@ Obligation · `RequirementsServed`
 Obligation · `RulesHeld`
 
 - Owner: trame
-- Applies the family: The project's rules hold
 - Serves: Versions that hold
 
 ### How a version is made
@@ -2625,9 +2396,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.6.1
+- Its path: ../libs/commands/releases/0.6.2
 - Serves: Ports of the platform, realized once
 
 ### documents
@@ -2636,9 +2407,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.6.1
+- Its path: ../libs/documents/releases/0.6.2
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -2898,9 +2669,9 @@ Function · `CommandLineRead` · **held**
 Function · `CommandLines` · **held**
 
 - Owner: trame
-- Parameters: { read: tooling.CommandLineRead, formats: tooling.AnswerFormats, long: tooling.LongOptions, standard: tooling.StandardOptions, exit: system.ExitStatus, values: algebra.ValueTypes, sequences: algebra.Sequences, counts: algebra.Counts, say: tooling.LineWords }
+- Parameters: { read: tooling.CommandLineRead, formats: tooling.AnswerFormats, long: tooling.LongOptions, standard: tooling.StandardOptions, exit: system.ExitStatus, values: algebra.ValueTypes, sequences: algebra.Sequences, say: tooling.LineWords }
 - Serves: Ports of the platform, realized once
-- Depends on: A command's line, read, Formats of an answer, Long options, The options of every command, Exit status, Types of values, Sequences, Counts, What std's exposures say of a line
+- Depends on: A command's line, read, Formats of an answer, Long options, The options of every command, Exit status, Types of values, Sequences, What std's exposures say of a line
 
 ### Files kept in memory
 

@@ -9,13 +9,13 @@ import { DataDescribedOnce } from "./product"
  * Trame
  * The language the project is written in, at the generation that started it: its owner moves it by an amendment.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "142", joins: "language", at: "../../generations/g142", serves: [DataDescribedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "145", joins: "language", at: "../../generations/g145", serves: [DataDescribedOnce] })
 
 /**
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.34.0", joins: "library", at: "../../std/releases/0.34.0", serves: [DataDescribedOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.36.1", joins: "library", at: "../../std/releases/0.36.1", serves: [DataDescribedOnce] })
 
 /**
  * The library of continuous integration
@@ -23,7 +23,7 @@ export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.8.0", joins: "library", from: "path", at: "../../ci/releases/0.8.0",
+  owner: "trame", packageName: "ci", version: "0.9.0", joins: "library", from: "path", at: "../../ci/releases/0.9.0",
   serves: [DataDescribedOnce],
 })
 
@@ -35,3 +35,10 @@ export const People = pkg({
   owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../team/releases/0.1.0",
   serves: [DataDescribedOnce],
 })
+
+/**
+ * The judgment
+ * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
+ * library, which left std at 0.35.0 (P4), at the version the project uses.
+ */
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../judgment/releases/0.1.0", serves: [DataDescribedOnce] })

@@ -93,7 +93,7 @@ flowchart TB
 | 1 | produce | [The program for a laptop](sdlc.md#LocalProgram) · `out/local/reservations-api.ts` | [Reservations API](architecture.md#ReservationsApi) | — | **unknown** |  |
 | 2 | prove | The foundations (1 problem) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
 | 3 | prove | [The program for a laptop](sdlc.md#LocalProgram) | — | the shipment | **unknown** |  |
-| 4 | prove | [Commands are made for each effect](../../../std/docs/scenarios.md#CommandsMade) | — | [The code is verified](sdlc.md#CodeVerified) via [Commands](../../../std/docs/effects.md#Commands) | **held** |  |
+| 4 | prove | [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | — | [The code is verified](sdlc.md#CodeVerified) via [Commands](../../../libs/judgment/docs/effects.md#Commands) | **held** |  |
 | 5 | prove | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
 | 6 | prove | [Read a reservation](scenarios.md#ReadScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
 | 7 | prove | [Records seeded](../../../libs/data/docs/scenarios.md#RecordsSeeded) | — | [The code is verified](sdlc.md#CodeVerified) via [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | **held** |  |
@@ -180,7 +180,7 @@ flowchart TB
 | 3 | prove | The foundations (1 problem) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
 | 4 | prove | [The program for a laptop](sdlc.md#LocalProgram) | — | the shipment | **unknown** |  |
 | 5 | prove | [The program for production](sdlc.md#ProductionProgram) | — | the shipment | **unknown** |  |
-| 6 | prove | [Commands are made for each effect](../../../std/docs/scenarios.md#CommandsMade) | — | [The code is verified](sdlc.md#CodeVerified) via [Commands](../../../std/docs/effects.md#Commands) | **held** |  |
+| 6 | prove | [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | — | [The code is verified](sdlc.md#CodeVerified) via [Commands](../../../libs/judgment/docs/effects.md#Commands) | **held** |  |
 | 7 | prove | [PostgreSQL's statements](../../../libs/data/docs/scenarios.md#PostgresStatements) | — | [The code is verified](sdlc.md#CodeVerified) via [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) | **held** |  |
 | 8 | prove | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [No records to start with](../../../libs/data/docs/records.md#StartEmpty) | **held** |  |
 | 9 | prove | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |

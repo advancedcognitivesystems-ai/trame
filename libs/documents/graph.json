@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -4708,10 +4708,25 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:45",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.1.0"
       },
       "diagnostics": []
     },
@@ -4723,9 +4738,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       },
       "diagnostics": []
     },
@@ -4752,9 +4767,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.36.1"
       },
       "diagnostics": []
     },
@@ -5589,7 +5604,9 @@
           "language": "css"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code"
+      ]
     },
     {
       "id": "page.Navigation",
@@ -5986,7 +6003,9 @@
           "language": "css"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code"
+      ]
     },
     {
       "id": "page.PageWords",
@@ -6855,6 +6874,21 @@
         "date": "2026-11-29",
         "what": "The documents' choices, taken whole: the decision named apart from the commands'",
         "fingerprint": "ad3d7e0eae9154bb",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "dca8771fd500836d",
         "language": "shared"
       },
       "diagnostics": []
@@ -8594,6 +8628,7 @@
           "mermaid.StyleProperties",
           "mermaid.Subgraph",
           "packages.ContinuousIntegration",
+          "packages.Judgment",
           "packages.Language",
           "packages.People",
           "packages.StandardLibrary",
@@ -8769,7 +8804,7 @@
       },
       "result": {
         "path": "../../.github/workflows/documents-pull-request.yml",
-        "code": "a67406c5"
+        "code": "a49faf39"
       },
       "diagnostics": []
     },
@@ -8816,7 +8851,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ee0206ad"
+        "code": "7d684ddc"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8850,9 +8885,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -11026,6 +11061,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.Judgment",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Language",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -12222,6 +12262,16 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },
@@ -13592,7 +13642,7 @@
     },
     {
       "from": "sdlc.CodeVerified",
-      "to": "std/obligations.Verified",
+      "to": "judgment/obligations.Verified",
       "kind": "applies"
     },
     {
@@ -13602,7 +13652,7 @@
     },
     {
       "from": "sdlc.DecisionsApplied",
-      "to": "std/obligations.Applied",
+      "to": "judgment/obligations.Applied",
       "kind": "applies"
     },
     {
@@ -13622,7 +13672,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "std/obligations.Safe",
+      "to": "judgment/obligations.Safe",
       "kind": "applies"
     },
     {
@@ -13647,7 +13697,7 @@
     },
     {
       "from": "sdlc.RequirementsServed",
-      "to": "std/obligations.Served",
+      "to": "judgment/obligations.Served",
       "kind": "applies"
     },
     {

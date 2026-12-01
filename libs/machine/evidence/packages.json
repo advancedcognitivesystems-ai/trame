@@ -1,0 +1,86 @@
+[
+  {
+    "node": "packages.ContinuousIntegration",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.ContinuousIntegration",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.Judgment",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.Judgment",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.Language",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.Language",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.People",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.People",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.StandardLibrary",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.StandardLibrary",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "taken.commandsLibrary",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "taken.commandsLibrary",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "taken.documentsLibrary",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "taken.documentsLibrary",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  }
+]

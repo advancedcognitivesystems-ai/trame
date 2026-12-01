@@ -329,7 +329,7 @@ The service on a developer's machine, the way of this machine: the program for a
 | Obligation | Status | Why |
 |---|---|---|
 | [The program for a laptop](#LocalProgram) | **unknown** | shipped |
-| [Commands are made for each effect](../../../std/docs/scenarios.md#CommandsMade) | **held** | [The code is verified](#CodeVerified), for [Commands](../../../std/docs/effects.md#Commands) |
+| [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | **held** | [The code is verified](#CodeVerified), for [Commands](../../../libs/judgment/docs/effects.md#Commands) |
 | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Read a reservation](scenarios.md#ReadScenario) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Records seeded](../../../libs/data/docs/scenarios.md#RecordsSeeded) | **held** | [The code is verified](#CodeVerified), for [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) |
@@ -369,7 +369,7 @@ The service for its users, the way of a release: the program for production, and
 |---|---|---|
 | [The program for a laptop](#LocalProgram) | **unknown** | shipped |
 | [The program for production](#ProductionProgram) | **unknown** | shipped |
-| [Commands are made for each effect](../../../std/docs/scenarios.md#CommandsMade) | **held** | [The code is verified](#CodeVerified), for [Commands](../../../std/docs/effects.md#Commands) |
+| [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | **held** | [The code is verified](#CodeVerified), for [Commands](../../../libs/judgment/docs/effects.md#Commands) |
 | [PostgreSQL's statements](../../../libs/data/docs/scenarios.md#PostgresStatements) | **held** | [The code is verified](#CodeVerified), for [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) |
 | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | **held** | [The code is verified](#CodeVerified), for [No records to start with](../../../libs/data/docs/records.md#StartEmpty) |
 | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
@@ -429,7 +429,7 @@ Each audience the service's entry points are for that carries an identity (drive
 A gap it finds is a warning.
 
 - Owner: karim
-- Applies the family: [Who calls a shipment's programs is identified](../../../std/docs/obligations.md#Identified)
+- Applies the family: [Who calls a shipment's programs is identified](../../../libs/judgment/docs/obligations.md#Identified)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of a release](#ReleaseMode)
 
@@ -452,7 +452,7 @@ A gap it finds is a warning.
 </details>
 
 - Owner: karim
-- Applies the family: [The code a shipment ships is verified](../../../std/docs/obligations.md#Verified)
+- Applies the family: [The code a shipment ships is verified](../../../libs/judgment/docs/obligations.md#Verified)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of this machine](#MachineMode), [The way of a release](#ReleaseMode)
 
@@ -463,7 +463,7 @@ A gap it finds is a warning.
 `DecisionsApplied` · `src/sdlc.ts:147`
 
 - Owner: karim
-- Applies the family: [The decisions a shipment applies hold](../../../std/docs/obligations.md#Applied)
+- Applies the family: [The decisions a shipment applies hold](../../../libs/judgment/docs/obligations.md#Applied)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of a release](#ReleaseMode)
 
@@ -482,7 +482,7 @@ A gap it finds is a warning.
 </details>
 
 - Owner: karim
-- Applies the family: [The artefacts a shipment ships are checked](../../../std/docs/obligations.md#Checked)
+- Applies the family: [The artefacts a shipment ships are checked](../../../libs/judgment/docs/obligations.md#Checked)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of a release](#ReleaseMode)
 
@@ -493,7 +493,7 @@ A gap it finds is a warning.
 `GoalServed` · `src/sdlc.ts:142`
 
 - Owner: karim
-- Applies the family: [The product a shipment serves holds](../../../std/docs/obligations.md#Served)
+- Applies the family: [The product a shipment serves holds](../../../libs/judgment/docs/obligations.md#Served)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of a release](#ReleaseMode)
 
@@ -519,7 +519,7 @@ A gap it finds is an error of the graph.
 `PackagesSafe` · `src/sdlc.ts:162`
 
 - Owner: karim
-- Applies the family: [The packages a shipment uses are safe](../../../std/docs/obligations.md#Safe)
+- Applies the family: [The packages a shipment uses are safe](../../../libs/judgment/docs/obligations.md#Safe)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of a release](#ReleaseMode)
 
@@ -534,7 +534,7 @@ Each part of a declaration people decide (a value, a statement) is published in 
 A gap it finds is an error of the graph.
 
 - Owner: karim
-- Applies the family: [What people decided is published](../../../std/docs/obligations.md#Published)
+- Applies the family: [What people decided is published](../../../libs/judgment/docs/obligations.md#Published)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [How a change merges](#MergeMode)
 
@@ -545,7 +545,7 @@ A gap it finds is an error of the graph.
 `RulesHeld` · `src/sdlc.ts:157`
 
 - Owner: karim
-- Applies the family: [The project's rules hold](../../../std/docs/obligations.md#Ruled)
+- Applies the family: [The project's rules hold](../../../libs/judgment/docs/obligations.md#Ruled)
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - In the policies: [The way of this machine](#MachineMode), [The way of a release](#ReleaseMode)
 

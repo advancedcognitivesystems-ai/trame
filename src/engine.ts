@@ -13,7 +13,8 @@ import {
 import { Http, MediaTypes, ServerSentEvents, Uri } from "#std/web"
 import { Mulberry32, MultiplicativeHash, DepthFirstSearch, Sha256 } from "#std/algorithms"
 import { EcmaScript, EcmaScriptReservedWords, TextAsCode } from "#std/ecmascript"
-import { PlatformEffects } from "#std/effects"
+import { PlatformEffects } from "#judgment/effects"
+import { Signatures } from "#judgment/seals"
 import { PackageSources } from "#std/tooling"
 import { TextFile, GnuPositions, JsonFormatting } from "#std/text"
 import { TypeScriptApi } from "./standards"
@@ -21,7 +22,7 @@ import { ExitStatus, NodeEncodings, NodeEvents, NodeModuleSpecifiers } from "#st
 import { Iso8601 } from "#std/measures"
 import { Layout, DefaultRank, DocComment, ViewGroupOrder, TrameCommands, StepNames, PreludeApi, LanguageNames } from "./conventions"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
-import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, Hashing, KeptResults, Signatures, Process, Terminal, Clock, KeptRuns, RunStore } from "./architecture"
+import { Prelude, FileReading, Paths, ModuleLoader, TypeScriptCompiler, Hashing, KeptResults, Process, Terminal, Clock, KeptRuns, RunStore } from "./architecture"
 import { Language, CompilerMessages, LawMessages, ViewMessages, OutputMessages, CommandMessages } from "./messages"
 import { Dates, Lists } from "#documents/language"
 import { Drivers } from "./languages"
@@ -39,6 +40,7 @@ import { TypeScriptSyntax } from "#std/typescript"
 import { VersionOrder } from "./packages"
 import { LibraryOfAModule } from "./libraries"
 import { Advancement, EnginePin } from "./generations"
+import { AnsweredByQueries, AnalysesOfTheEngine, Captures } from "./syntax"
 
 /**
  * References
@@ -274,7 +276,7 @@ export const Compiler = fn({
     positions: Positions, loader: ModuleLoader, reading: FileReading, paths: Paths, analysis: StaticAnalysis, project: Project, graph: GraphApi,
     wiring: Wiring, drivers: Drivers, prelude: Prelude, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
     fingerprints: Fingerprints, signatures: Signatures, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects, names: LanguageNames,
-    packages: PackageSources, judged: JudgedHarder,
+    packages: PackageSources, judged: JudgedHarder, answeredByQueries: AnsweredByQueries, analyses: AnalysesOfTheEngine, captures: Captures,
   },
   body: code.file<typeof import("./code/engine/compiler").default>("./code/engine/compiler.ts"),
 })

@@ -135,3 +135,16 @@ export const R0_6_1 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.6.2
+ */
+export const R0_6_2 = release({
+  owner: "trame",
+  version: "0.6.2",
+  date: "2026-12-01",
+  what: "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+  fingerprint: "dca8771fd500836d",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})

@@ -2117,3 +2117,49 @@ export const G142 = release({
   archive: "cbbda95ca5e115af",
   assembledBy: G141,
 })
+
+/**
+ * Generation 143
+ */
+export const G143 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g143",
+  date: "2026-12-01",
+  what: "The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up",
+  fingerprint: "a47d1536f620800b",
+  language: "shared",
+  archive: "a77025c524957559",
+  assembledBy: G142,
+})
+
+/**
+ * Generation 144
+ */
+export const G144 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g144",
+  date: "2026-12-01",
+  what: "A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML",
+  fingerprint: "941b6da88c5cb0aa",
+  language: "shared",
+  archive: "c26fd2dff0531a1e",
+  differences: "differences.diff",
+  assembledBy: G143,
+})
+
+/**
+ * Generation 145
+ */
+export const G145 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g145",
+  date: "2026-12-01",
+  what: "trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0",
+  fingerprint: "ea41695685b31e27",
+  language: "shared",
+  archive: "c26fd2dff0531a1e",
+  assembledBy: G144,
+})

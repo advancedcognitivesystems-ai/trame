@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30",
+  "at": "2026-12-01",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -154,7 +154,7 @@
             "libraries": true
           },
           "field": "declaredEffects",
-          "vocabulary": "std/effects.Effects",
+          "vocabulary": "judgment/effects.Effects",
           "also": [
             "asynchronous"
           ]
@@ -364,14 +364,6 @@
       }
     },
     {
-      "id": "architecture.Signatures",
-      "kind": "port",
-      "fields": {
-        "owner": "trame",
-        "declaredEffects": []
-      }
-    },
-    {
       "id": "architecture.SyntaxTrees",
       "kind": "port",
       "title": "Syntax trees",
@@ -499,7 +491,7 @@
           "samples": "command-scenarios.AdoptionSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "signatures": "architecture.Signatures",
+          "signatures": "judgment/seals.Signatures",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -807,7 +799,7 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "signatures": "architecture.Signatures",
+          "signatures": "judgment/seals.Signatures",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -1335,7 +1327,7 @@
           "currentProcess": "architecture.Process",
           "paths": "architecture.Paths",
           "trees": "architecture.FileTrees",
-          "signatures": "architecture.Signatures",
+          "signatures": "judgment/seals.Signatures",
           "writing": "architecture.FileWriting",
           "compiler": "engine.Compiler",
           "clock": "architecture.Clock",
@@ -1384,6 +1376,57 @@
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.TerraformModulesChecked",
+      "kind": "scenario",
+      "title": "A Terraform module is checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "reader": "syntax.SyntaxReader",
+          "terraform": "terraform.Terraform",
+          "checks": "terraform.TerraformChecks",
+          "samples": "command-scenarios.TerraformSamples",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.TerraformSamples",
+      "kind": "decision",
+      "title": "Terraform modules to check",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "module": "variable \"size\" {\n  type = object({ cpu = number, disk = optional(number, 10) })\n}\n\nvariable \"tags\" {\n  type = map(string)\n}\n\nvariable \"zones\" {\n  type = tuple([string, bool])\n}\n\nvariable \"later\" {\n  type = function(string)\n}\n\nresource \"terraform_data\" \"a\" {\n  input = var.size\n}\n\nresource \"cloud_thing\" \"b\" {\n  input = var.tags\n}\n",
+          "described": "terraform_data",
+          "undescribed": "cloud_thing",
+          "passed": {
+            "size": {
+              "cpu": 2
+            },
+            "tags": {
+              "team": "trame"
+            },
+            "zones": [
+              "north",
+              true
+            ],
+            "later": "x"
+          },
+          "wrong": {
+            "name": "size",
+            "value": {
+              "disk": 4
+            }
+          },
+          "unread": "later"
+        }
       }
     },
     {
@@ -2229,7 +2272,9 @@
           "values": "std/algebra.ValueTypes",
           "engines": "engine.EngineFingerprint",
           "messages": "messages.CommandMessages",
-          "page": "commands.ProjectPage"
+          "page": "commands.ProjectPage",
+          "reader": "syntax.SyntaxReader",
+          "gnu": "std/text.GnuPositions"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -3407,13 +3452,16 @@
           "texts": "std/algebra.Texts",
           "messages": "messages.CompilerMessages",
           "fingerprints": "engine.Fingerprints",
-          "signatures": "architecture.Signatures",
+          "signatures": "judgment/seals.Signatures",
           "engines": "engine.EngineFingerprint",
           "runs": "architecture.KeptRuns",
-          "platform": "std/effects.PlatformEffects",
+          "platform": "judgment/effects.PlatformEffects",
           "names": "conventions.LanguageNames",
           "packages": "std/tooling.PackageSources",
-          "judged": "engine.JudgedHarder"
+          "judged": "engine.JudgedHarder",
+          "answeredByQueries": "syntax.AnsweredByQueries",
+          "analyses": "syntax.AnalysesOfTheEngine",
+          "captures": "syntax.Captures"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -4171,6 +4219,7 @@
           "terraform": "terraform.Terraform",
           "modules": "terraform.TerraformModules",
           "terraformWriter": "terraform.TerraformWriter",
+          "terraformChecks": "terraform.TerraformChecks",
           "loader": "architecture.ModuleLoader",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
@@ -4641,16 +4690,29 @@
       }
     },
     {
+      "id": "packages.BashGrammar",
+      "kind": "package",
+      "title": "Grammar of Bash",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "packageName": "tree-sitter-bash",
+        "version": "0.25.1",
+        "url": "https://www.npmjs.com/package/tree-sitter-bash",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.8.0"
+        "at": "ci/releases/0.9.0"
       }
     },
     {
@@ -4673,10 +4735,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.6.1"
+        "at": "libs/documents/releases/0.6.2"
       }
     },
     {
@@ -4703,10 +4765,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.6.1"
+        "at": "libs/commands/releases/0.6.2"
       }
     },
     {
@@ -4736,16 +4798,29 @@
       }
     },
     {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "libs/judgment/releases/0.1.0"
+      }
+    },
+    {
       "id": "packages.Machine",
       "kind": "package",
       "title": "The questions of the machine",
       "fields": {
         "owner": "trame",
         "packageName": "machine",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/machine/releases/0.1.0"
+        "at": "libs/machine/releases/0.1.1"
       }
     },
     {
@@ -4823,10 +4898,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.34.0"
+        "at": "std/releases/0.36.1"
       }
     },
     {
@@ -4903,6 +4978,19 @@
           "read",
           "execution"
         ]
+      }
+    },
+    {
+      "id": "packages.YamlGrammar",
+      "kind": "package",
+      "title": "Grammar of YAML",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
+        "version": "0.7.1",
+        "url": "https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml",
+        "declaredEffects": []
       }
     },
     {
@@ -7145,6 +7233,49 @@
         "fingerprint": "0122c331c02e4802",
         "language": "shared",
         "archive": "cbbda95ca5e115af"
+      }
+    },
+    {
+      "id": "releases.G143",
+      "kind": "release",
+      "title": "Generation 143",
+      "fields": {
+        "owner": "trame",
+        "version": "g143",
+        "date": "2026-12-01",
+        "what": "The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up",
+        "fingerprint": "a47d1536f620800b",
+        "language": "shared",
+        "archive": "a77025c524957559"
+      }
+    },
+    {
+      "id": "releases.G144",
+      "kind": "release",
+      "title": "Generation 144",
+      "fields": {
+        "owner": "trame",
+        "version": "g144",
+        "date": "2026-12-01",
+        "what": "A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML",
+        "fingerprint": "941b6da88c5cb0aa",
+        "language": "shared",
+        "archive": "c26fd2dff0531a1e",
+        "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G145",
+      "kind": "release",
+      "title": "Generation 145",
+      "fields": {
+        "owner": "trame",
+        "version": "g145",
+        "date": "2026-12-01",
+        "what": "trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0",
+        "fingerprint": "ea41695685b31e27",
+        "language": "shared",
+        "archive": "c26fd2dff0531a1e"
       }
     },
     {
@@ -9704,6 +9835,11 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "judgment",
+            "dir": "libs/judgment",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "commands",
             "dir": "libs/commands",
             "runners": "RunnersWritten"
@@ -9902,25 +10038,6 @@
       }
     },
     {
-      "id": "shipping.Attribution",
-      "kind": "function",
-      "title": "Attribution",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "hashing": "architecture.Hashing",
-          "sha256": "std/algorithms.Sha256",
-          "encodings": "std/system.NodeEncodings",
-          "values": "std/algebra.ValueTypes"
-        },
-        "body": {
-          "file": "./code/commands/attribution.ts",
-          "language": "typescript"
-        }
-      }
-    },
-    {
       "id": "shipping.ProgramBundle",
       "kind": "decision",
       "title": "The fingerprint of a program",
@@ -9955,7 +10072,7 @@
           "encodings": "std/system.NodeEncodings",
           "json": "std/text.JsonFormatting",
           "fingerprints": "engine.Fingerprints",
-          "signatures": "architecture.Signatures"
+          "signatures": "judgment/seals.Signatures"
         },
         "body": {
           "file": "./code/commands/sdlc-evidence.ts",
@@ -10082,6 +10199,65 @@
       }
     },
     {
+      "id": "syntax.AnalysesOfTheEngine",
+      "kind": "decision",
+      "title": "What the engine's analyses answer",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "typescript": [
+            "effects",
+            "parameters",
+            "types",
+            "text-as-code"
+          ]
+        }
+      }
+    },
+    {
+      "id": "syntax.AnsweredByQueries",
+      "kind": "decision",
+      "title": "What a check answered by a query reads",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "grammar": [],
+          "literals": [
+            "literalText",
+            "literalNumber"
+          ],
+          "imports": [
+            "importValue",
+            "importType",
+            "importComputed"
+          ],
+          "platform": [
+            "global",
+            "effect"
+          ],
+          "effects": [
+            "effect"
+          ],
+          "parameters": [
+            "parameter"
+          ],
+          "gives": [
+            "entry"
+          ],
+          "types": [
+            "parameterType"
+          ],
+          "text-as-code": [
+            "codeText"
+          ],
+          "read-back": [
+            "literalText",
+            "literalNumber"
+          ]
+        }
+      }
+    },
+    {
       "id": "syntax.BodyChecks",
       "kind": "function",
       "title": "Checks of a body",
@@ -10198,9 +10374,21 @@
             "value": "parameter",
             "meaning": "A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it"
           },
+          "parameterType": {
+            "value": "parameter.type",
+            "meaning": "In the match of a parameter, the type it declares: what the graph passes must have it (since g144)"
+          },
           "output": {
             "value": "output",
             "meaning": "What the body gives back by name (a Terraform output)"
+          },
+          "effect": {
+            "value": "effect",
+            "meaning": "What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144)"
+          },
+          "codeText": {
+            "value": "code.text",
+            "meaning": "Code made of a text (a shell's eval): refused wherever it is (since g144)"
           }
         }
       }
@@ -10568,6 +10756,22 @@
           "quote": {
             "value": "\"",
             "meaning": "Opens and closes a quoted template, a block's label"
+          },
+          "openParenthesis": {
+            "value": "(",
+            "meaning": "Opens the arguments of a function, of a type constructor"
+          },
+          "closeParenthesis": {
+            "value": ")",
+            "meaning": "Closes what ( opened"
+          },
+          "openBracket": {
+            "value": "[",
+            "meaning": "Opens a tuple"
+          },
+          "closeBracket": {
+            "value": "]",
+            "meaning": "Closes what [ opened"
           }
         }
       }
@@ -10733,8 +10937,16 @@
             "meaning": "What is written like a value but names something: the labels of a block, a key of an object"
           },
           "declarations": {
-            "value": "\n((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type \"variable\"))\n((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type \"output\"))",
-            "meaning": "What a module declares: its variables, the parameters the graph passes; its outputs, what it gives back"
+            "value": "\n((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type \"variable\"))\n((block (identifier) @_type (string_lit (template_literal) @parameter) (body (attribute (identifier) @_attribute (expression) @parameter.type)))\n  (#eq? @_type \"variable\") (#eq? @_attribute \"type\"))\n((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type \"output\"))",
+            "meaning": "What a module declares: its variables, the parameters the graph passes, each with the type it declares; its outputs, what it gives back"
+          },
+          "imports": {
+            "value": "\n((block (identifier) @_type (body (attribute (identifier) @_attribute (expression (literal_value (string_lit) @import.value)))))\n  (#eq? @_type \"module\") (#eq? @_attribute \"source\"))",
+            "meaning": "The modules a module calls, by their source: a local path is read and checked with it, any other reaches outside"
+          },
+          "effects": {
+            "value": "\n((block (identifier) @_type . (string_lit (template_literal) @effect)) (#match? @_type \"^(resource|data)$\"))",
+            "meaning": "What a module asks the platform to make or read: the type of each resource and data source, whose effects the table of Terraform's resources says"
           },
           "roles": {
             "value": "\n(attribute (expression (literal_value) @role.initial))\n(attribute (expression (template_expr) @role.initial))\n(object_elem val: (expression) @role.property)\n(tuple (expression) @role.element)\n(template_interpolation (expression) @role.template)\n(function_call (identifier) @callee (function_arguments (expression) @role.argument))",
@@ -10820,8 +11032,96 @@
               "element of a list",
               "element of a list"
             ]
+          },
+          {
+            "code": "variable \"size\" {\n  type = object({ cpu = number })\n}\n",
+            "parameters": [
+              "size"
+            ],
+            "literals": []
+          },
+          {
+            "code": "module \"db\" {\n  source = \"./db\"\n}\n",
+            "imports": [
+              {
+                "module": "./db",
+                "typeOnly": false
+              }
+            ],
+            "literals": []
+          },
+          {
+            "code": "resource \"terraform_data\" \"x\" {\n  input = 1\n}\n\ndata \"local_file\" \"y\" {\n  filename = var.f\n}\n",
+            "effects": [
+              "terraform_data",
+              "local_file"
+            ],
+            "literals": [
+              "1"
+            ]
           }
-        ]
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "imports": "query",
+          "platform": "query",
+          "effects": "query",
+          "parameters": "query",
+          "types": "query",
+          "read-back": "query"
+        }
+      }
+    },
+    {
+      "id": "terraform.TerraformChecks",
+      "kind": "function",
+      "title": "Checks of a Terraform module",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "types": "terraform.TerraformTypes",
+          "hcl": "terraform.HclSyntax",
+          "resources": "terraform.TerraformEffects",
+          "texts": "std/algebra.Texts",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes",
+          "messages": "messages.DriverMessages"
+        },
+        "body": {
+          "file": "./code/terraform/checks.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "terraform.TerraformEffects",
+      "kind": "decision",
+      "title": "What Terraform's resources may do",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "terraform_data": [],
+          "null_resource": [],
+          "local_file": [
+            "read",
+            "write"
+          ],
+          "local_sensitive_file": [
+            "read",
+            "write"
+          ],
+          "random_id": [
+            "random"
+          ],
+          "random_password": [
+            "random"
+          ],
+          "time_sleep": [
+            "time"
+          ]
+        }
       }
     },
     {
@@ -10844,6 +11144,66 @@
           "source": {
             "value": "source",
             "meaning": "The meta-argument of a module block that says where the module is: a local path starts with ./ or ../"
+          },
+          "local": {
+            "value": "./",
+            "meaning": "Opens a local path to a called module, from the directory of the module that calls it"
+          },
+          "parent": {
+            "value": "../",
+            "meaning": "Opens a local path to a called module above the directory of the module that calls it"
+          }
+        }
+      }
+    },
+    {
+      "id": "terraform.TerraformTypes",
+      "kind": "standard",
+      "title": "Terraform's types",
+      "fields": {
+        "owner": "trame",
+        "source": "Terraform: Type Constraints (primitive types, complex types, optional object type attributes)",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/type-constraints",
+        "constants": {
+          "string": {
+            "value": "string",
+            "meaning": "A sequence of characters"
+          },
+          "number": {
+            "value": "number",
+            "meaning": "A numeric value, whole or not"
+          },
+          "bool": {
+            "value": "bool",
+            "meaning": "true or false"
+          },
+          "any": {
+            "value": "any",
+            "meaning": "A value of any type, which Terraform decides when it is given"
+          },
+          "list": {
+            "value": "list",
+            "meaning": "A sequence of values of one type: list(string)"
+          },
+          "set": {
+            "value": "set",
+            "meaning": "A collection of unique values of one type, unordered: set(string)"
+          },
+          "map": {
+            "value": "map",
+            "meaning": "Values of one type, each under a name: map(number)"
+          },
+          "object": {
+            "value": "object",
+            "meaning": "Named attributes, each of its own type: object({ cpu = number })"
+          },
+          "tuple": {
+            "value": "tuple",
+            "meaning": "A sequence of values, each of its own type: tuple([string, number])"
+          },
+          "optional": {
+            "value": "optional",
+            "meaning": "An attribute of an object that may be left out: optional(number), or optional(number, 1)"
           }
         }
       }
@@ -11035,11 +11395,6 @@
     {
       "from": "command-scenarios.AdoptionRecorded",
       "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.AdoptionRecorded",
-      "to": "architecture.Signatures",
       "kind": "deps"
     },
     {
@@ -11600,11 +11955,6 @@
     {
       "from": "command-scenarios.EvidenceForSomeone",
       "to": "conventions.TrameCommands",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.EvidenceForSomeone",
-      "to": "architecture.Signatures",
       "kind": "deps"
     },
     {
@@ -12594,11 +12944,6 @@
     },
     {
       "from": "command-scenarios.ShipmentsRun",
-      "to": "shipping.Attribution",
-      "kind": "verifies"
-    },
-    {
-      "from": "command-scenarios.ShipmentsRun",
       "to": "engine.EngineFingerprint",
       "kind": "verifies"
     },
@@ -12645,11 +12990,6 @@
     {
       "from": "command-scenarios.ShipmentsRun",
       "to": "architecture.FileTrees",
-      "kind": "deps"
-    },
-    {
-      "from": "command-scenarios.ShipmentsRun",
-      "to": "architecture.Signatures",
       "kind": "deps"
     },
     {
@@ -12799,6 +13139,41 @@
     },
     {
       "from": "command-scenarios.StagesShipped",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "terraform.TerraformChecks",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "syntax.SyntaxReader",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "terraform.Terraform",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "terraform.TerraformChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "command-scenarios.TerraformSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -14193,6 +14568,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Ship",
+      "to": "syntax.SyntaxReader",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Taking",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -15004,11 +15384,6 @@
     },
     {
       "from": "engine.Compiler",
-      "to": "architecture.Signatures",
-      "kind": "deps"
-    },
-    {
-      "from": "engine.Compiler",
       "to": "engine.EngineFingerprint",
       "kind": "deps"
     },
@@ -15025,6 +15400,21 @@
     {
       "from": "engine.Compiler",
       "to": "engine.JudgedHarder",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Compiler",
+      "to": "syntax.AnsweredByQueries",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Compiler",
+      "to": "syntax.AnalysesOfTheEngine",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Compiler",
+      "to": "syntax.Captures",
       "kind": "deps"
     },
     {
@@ -15804,6 +16194,11 @@
     },
     {
       "from": "languages.Drivers",
+      "to": "terraform.TerraformChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "languages.Drivers",
       "to": "architecture.ModuleLoader",
       "kind": "deps"
     },
@@ -16084,6 +16479,11 @@
     },
     {
       "from": "packages.GenericCommands",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
       "to": "product.SingleSource",
       "kind": "serves"
     },
@@ -16895,6 +17295,16 @@
     {
       "from": "platform.WebTreeSitter",
       "to": "packages.CssGrammar",
+      "kind": "packages"
+    },
+    {
+      "from": "platform.WebTreeSitter",
+      "to": "packages.BashGrammar",
+      "kind": "packages"
+    },
+    {
+      "from": "platform.WebTreeSitter",
+      "to": "packages.YamlGrammar",
       "kind": "packages"
     },
     {
@@ -18230,6 +18640,36 @@
     {
       "from": "releases.G142",
       "to": "releases.G141",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G143",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G143",
+      "to": "releases.G142",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G144",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G144",
+      "to": "releases.G143",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G145",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G145",
+      "to": "releases.G144",
       "kind": "assembledBy"
     },
     {
@@ -20573,16 +21013,6 @@
       "kind": "environments"
     },
     {
-      "from": "shipping.Attribution",
-      "to": "architecture.Signatures",
-      "kind": "implements"
-    },
-    {
-      "from": "shipping.Attribution",
-      "to": "architecture.Hashing",
-      "kind": "deps"
-    },
-    {
       "from": "shipping.SdlcEvidence",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -20616,16 +21046,6 @@
       "from": "shipping.SdlcEvidence",
       "to": "engine.Fingerprints",
       "kind": "deps"
-    },
-    {
-      "from": "shipping.SdlcEvidence",
-      "to": "architecture.Signatures",
-      "kind": "deps"
-    },
-    {
-      "from": "shipping.SealedByAttribution",
-      "to": "shipping.Attribution",
-      "kind": "chooses"
     },
     {
       "from": "shipping.SealedByAttribution",
@@ -20938,6 +21358,31 @@
       "kind": "packages"
     },
     {
+      "from": "terraform.TerraformChecks",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "terraform.TerraformTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "terraform.HclSyntax",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "terraform.TerraformEffects",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "messages.DriverMessages",
+      "kind": "deps"
+    },
+    {
       "from": "terraform.TerraformWriter",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -21040,6 +21485,11 @@
     {
       "from": "architecture.RenderingWithoutGraph",
       "to": "architecture.Prelude",
+      "kind": "uses"
+    },
+    {
+      "from": "syntax.AnsweredByQueries",
+      "to": "syntax.Captures",
       "kind": "uses"
     }
   ],

@@ -71,6 +71,10 @@ export interface LanguageDescription {
   /** The queries, by concern (values, names, imports…). */
   queries: Record<string, string>
   escapes: Escapes
+  /** How its driver answers each check every body owes (P4, since g144): a check it leaves out, it leaves unanswered. */
+  answers?: Partial<Record<string, string>>
+  /** Who answers for the language: the owner of the warnings on its bodies. */
+  owner?: string
 }
 
 /** What a reader gives back for an example, so that the kind can compare. */
@@ -83,6 +87,8 @@ export interface ExampleReading {
   entry: boolean
   parameters: string[]
   outputs: string[]
+  /** What it asks a platform to make or read, by its type (since g144; an older reader gives none). */
+  effects?: string[]
   errors: number
 }
 

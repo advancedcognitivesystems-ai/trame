@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 0 | 4 |
-| trame | 0 | 0 | 2 | 17 |
+| trame | 0 | 0 | 2 | 18 |
 
 <a id="ghalaax"></a>
 
@@ -36,6 +36,7 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [Who acts is declared once](product.md#DeclaredOnce) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |

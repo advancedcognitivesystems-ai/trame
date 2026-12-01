@@ -37,7 +37,7 @@ An identifier that no reservation has.
 
 <details><summary>The code it runs: 12 nodes</summary>
 
-[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../std/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Reservations as records](infra.md#ReservationRecords), [Cancellations as records](infra.md#CancellationRecords), [Simulated payment provider](infra.md#SimulatedPayment), [Stopped clock](infra.md#StoppedClock), [Lead time of a cancellation](api.md#LeadTime), [Cancel a reservation](api.md#CancelReservation)
+[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Reservations as records](infra.md#ReservationRecords), [Cancellations as records](infra.md#CancellationRecords), [Simulated payment provider](infra.md#SimulatedPayment), [Stopped clock](infra.md#StoppedClock), [Lead time of a cancellation](api.md#LeadTime), [Cancel a reservation](api.md#CancelReservation)
 
 </details>
 
@@ -66,7 +66,7 @@ A reservation is read from the database, its table made with the first reservati
 
 <details><summary>The code it runs: 9 nodes</summary>
 
-[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../std/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Reservations as records](infra.md#ReservationRecords), [End of free cancellation](api.md#FreeCancellationEnd), [Read a reservation](api.md#ReadReservation)
+[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Reservations as records](infra.md#ReservationRecords), [End of free cancellation](api.md#FreeCancellationEnd), [Read a reservation](api.md#ReadReservation)
 
 </details>
 
@@ -93,12 +93,12 @@ A statement that writes, passed off as a read (made a read by the command maker 
 
 <details><summary>The code it runs: 6 nodes</summary>
 
-[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../std/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql)
+[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql)
 
 </details>
 
 - Owner: karim
-- Parameters: `database` ← [A database of SQL](../../../libs/data/docs/records.md#SqlDatabase) · `commands` ← [Commands](../../../std/docs/effects.md#Commands) · `dialect` ← [A dialect of SQL, for tables](../../../libs/data/docs/records.md#TableDialect) · `records` ← [Records](../../../libs/data/docs/records.md#Records) · `reservations` ← [A reservation](data.md#KeptReservation) · `cancelled` ← [Status of a cancelled reservation](infra.md#CancelledStatus) · `says` ← [Checks of the scenarios](messages.md#ScenarioChecks)
+- Parameters: `database` ← [A database of SQL](../../../libs/data/docs/records.md#SqlDatabase) · `commands` ← [Commands](../../../libs/judgment/docs/effects.md#Commands) · `dialect` ← [A dialect of SQL, for tables](../../../libs/data/docs/records.md#TableDialect) · `records` ← [Records](../../../libs/data/docs/records.md#Records) · `reservations` ← [A reservation](data.md#KeptReservation) · `cancelled` ← [Status of a cancelled reservation](infra.md#CancelledStatus) · `says` ← [Checks of the scenarios](messages.md#ScenarioChecks)
 - Body: inline, in the declaration
 - Effects: read, write
 - Verifies: [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory)
@@ -122,7 +122,7 @@ The first cancellation refunds by the rule, for the lead time to the start at th
 
 <details><summary>The code it runs: 12 nodes</summary>
 
-[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../std/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Reservations as records](infra.md#ReservationRecords), [Cancellations as records](infra.md#CancellationRecords), [Simulated payment provider](infra.md#SimulatedPayment), [Stopped clock](infra.md#StoppedClock), [Lead time of a cancellation](api.md#LeadTime), [Cancel a reservation](api.md#CancelReservation)
+[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Reservations as records](infra.md#ReservationRecords), [Cancellations as records](infra.md#CancellationRecords), [Simulated payment provider](infra.md#SimulatedPayment), [Stopped clock](infra.md#StoppedClock), [Lead time of a cancellation](api.md#LeadTime), [Cancel a reservation](api.md#CancelReservation)
 
 </details>
 
@@ -150,7 +150,7 @@ What a deployment runs before the service starts: the table of each entity made 
 
 <details><summary>The code it runs: 7 nodes</summary>
 
-[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../std/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Prepare the storage](sdlc.md#PrepareStorage)
+[SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory), [Commands](../../../libs/judgment/docs/effects.md#Commands), [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables), [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity), [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms), [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql), [Prepare the storage](sdlc.md#PrepareStorage)
 
 </details>
 

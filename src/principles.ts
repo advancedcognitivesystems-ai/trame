@@ -28,6 +28,7 @@ import {
   SdlcInMemory, OurSettingsInTheScenarios, SdlcOnTheMachine, RepositoryWorkOnAMachine, AutoMergeOnTheMachine, AutoMergeInASession,
   CommandsOfStd, CommandsWrittenOnce, WhatTheMachineMustHave,
 } from "./sdlc"
+import { SealedWithWhatItSays } from "#judgment/seals"
 import { EngineAsAProvider } from "#std/engine"
 import { CommandsOfALibrary } from "#std/commands"
 import { CommandsTakenWhole } from "#commands/compositions"
@@ -522,8 +523,9 @@ export const RunsKept = adr({
 
 /**
  * Evidence is sealed
- * Each record of evidence is sealed with what it says (an attribution: its SHA-256), the port Signatures realized so
- * until keys are decided: a record changed afterwards no longer matches its seal and is not counted.
+ * Each record of evidence is sealed with what it says (an attribution: its SHA-256), the judgment library's port
+ * Signatures realized so until keys are decided: a record changed afterwards no longer matches its seal and is not
+ * counted.
  */
 export const EvidenceSealed = adr({
   owner: "trame",
@@ -534,6 +536,7 @@ export const EvidenceSealed = adr({
     "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing",
   },
   serves: [ExecutableSpecification],
+  adopts: [SealedWithWhatItSays],
   appliedBy: [SealedByAttribution],
 })
 

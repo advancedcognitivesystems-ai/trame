@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -29,7 +29,18 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
+- How it joins the graph: library
+- Where it comes from: registry
+- Serves: Geometry written once
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -40,7 +51,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -62,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -159,7 +170,7 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -170,7 +181,7 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

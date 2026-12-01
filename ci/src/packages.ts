@@ -11,7 +11,7 @@ import { RunsElsewhere } from "./product"
  * repository.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "142", joins: "language", from: "path", at: "../generations/g142",
+  owner: "trame", packageName: "trame", version: "145", joins: "language", from: "path", at: "../generations/g145",
   serves: [RunsElsewhere],
 })
 
@@ -25,3 +25,10 @@ export const People = pkg({
   owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../libs/team/releases/0.1.0",
   serves: [RunsElsewhere],
 })
+
+/**
+ * The judgment
+ * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
+ * library, which left std at 0.35.0 (P4), at the version the project uses.
+ */
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.1.0", serves: [RunsElsewhere] })

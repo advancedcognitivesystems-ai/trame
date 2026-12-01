@@ -6,7 +6,9 @@ import { language } from "../kinds/language"
 import { standard } from "../kinds/standard"
 import { syntax } from "../kinds/syntax"
 import { fn } from "../kinds/function"
+import { decision } from "../kinds/decision"
 import { ExecutableSpecification } from "./product"
+import type { Effect } from "#judgment/effects"
 import { TreeSitterQueries } from "#std/languages"
 import { TextFile } from "#std/text"
 import { EcmaScript } from "#std/ecmascript"
@@ -41,6 +43,52 @@ export const HclSyntax = standard({
     openBrace: { value: "{", meaning: "Opens a block's body, an object" },
     closeBrace: { value: "}", meaning: "Closes what { opened" },
     quote: { value: "\"", meaning: "Opens and closes a quoted template, a block's label" },
+    openParenthesis: { value: "(", meaning: "Opens the arguments of a function, of a type constructor" },
+    closeParenthesis: { value: ")", meaning: "Closes what ( opened" },
+    openBracket: { value: "[", meaning: "Opens a tuple" },
+    closeBracket: { value: "]", meaning: "Closes what [ opened" },
+  },
+})
+
+/**
+ * Terraform's types
+ * The type constraints a variable declares: the primitive types, the constructors of collections and structures, the
+ * modifier that makes an attribute of an object optional, and the type that accepts any value.
+ */
+export const TerraformTypes = standard({
+  owner: "trame",
+  source: "Terraform: Type Constraints (primitive types, complex types, optional object type attributes)",
+  url: "https://developer.hashicorp.com/terraform/language/expressions/type-constraints",
+  constants: {
+    string: { value: "string", meaning: "A sequence of characters" },
+    number: { value: "number", meaning: "A numeric value, whole or not" },
+    bool: { value: "bool", meaning: "true or false" },
+    any: { value: "any", meaning: "A value of any type, which Terraform decides when it is given" },
+    list: { value: "list", meaning: "A sequence of values of one type: list(string)" },
+    set: { value: "set", meaning: "A collection of unique values of one type, unordered: set(string)" },
+    map: { value: "map", meaning: "Values of one type, each under a name: map(number)" },
+    object: { value: "object", meaning: "Named attributes, each of its own type: object({ cpu = number })" },
+    tuple: { value: "tuple", meaning: "A sequence of values, each of its own type: tuple([string, number])" },
+    optional: { value: "optional", meaning: "An attribute of an object that may be left out: optional(number), or optional(number, 1)" },
+  },
+})
+
+/**
+ * What Terraform's resources may do
+ * What each type of resource or data source a module asks for may do, in the words of the judgment's vocabulary of
+ * effects (as the judgment's table of the platform says it of Node's modules): a type nobody describes here cannot be
+ * promised anything, and what a module asks for is held to what its implementation's ports promise.
+ */
+export const TerraformEffects = decision<Record<string, Effect[]>>({
+  owner: "trame",
+  value: {
+    terraform_data: [],
+    null_resource: [],
+    local_file: ["read", "write"],
+    local_sensitive_file: ["read", "write"],
+    random_id: ["random"],
+    random_password: ["random"],
+    time_sleep: ["time"],
   },
 })
 
@@ -57,6 +105,8 @@ export const TerraformModules = standard({
     main: { value: "main.tf", meaning: "The file of a module's main content: a module named by its directory is read there" },
     module: { value: "module", meaning: "The type of the block that calls a module" },
     source: { value: "source", meaning: "The meta-argument of a module block that says where the module is: a local path starts with ./ or ../" },
+    local: { value: "./", meaning: "Opens a local path to a called module, from the directory of the module that calls it" },
+    parent: { value: "../", meaning: "Opens a local path to a called module above the directory of the module that calls it" },
   },
 })
 
@@ -105,8 +155,21 @@ export const Terraform = language({
     declarations: {
       value: String.raw`
 ((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type "variable"))
+((block (identifier) @_type (string_lit (template_literal) @parameter) (body (attribute (identifier) @_attribute (expression) @parameter.type)))
+  (#eq? @_type "variable") (#eq? @_attribute "type"))
 ((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type "output"))`,
-      meaning: "What a module declares: its variables, the parameters the graph passes; its outputs, what it gives back",
+      meaning: "What a module declares: its variables, the parameters the graph passes, each with the type it declares; its outputs, what it gives back",
+    },
+    imports: {
+      value: String.raw`
+((block (identifier) @_type (body (attribute (identifier) @_attribute (expression (literal_value (string_lit) @import.value)))))
+  (#eq? @_type "module") (#eq? @_attribute "source"))`,
+      meaning: "The modules a module calls, by their source: a local path is read and checked with it, any other reaches outside",
+    },
+    effects: {
+      value: String.raw`
+((block (identifier) @_type . (string_lit (template_literal) @effect)) (#match? @_type "^(resource|data)$"))`,
+      meaning: "What a module asks the platform to make or read: the type of each resource and data source, whose effects the table of Terraform's resources says",
     },
     roles: {
       value: String.raw`
@@ -130,7 +193,31 @@ export const Terraform = language({
     { code: "size = { cpu = 2, \"memory gb\" = -4.5, \"ok-too\" = true }\n", literals: ["2", "\"memory gb\"", "-4.5"], values: [2, "memory gb", -4.5], roles: ["property value", "other", "property value"] },
     { code: "url = \"postgres://${var.name}:5432 $${kept}\"\n", literals: ["\"postgres://${…}:5432 $${kept}\""], values: ["postgres://…:5432 ${kept}"] },
     { code: "list = [\"a\\n\\u00e9\", 3]\n", values: ["a\né", 3], roles: ["element of a list", "element of a list"] },
+    { code: "variable \"size\" {\n  type = object({ cpu = number })\n}\n", parameters: ["size"], literals: [] },
+    { code: "module \"db\" {\n  source = \"./db\"\n}\n", imports: [{ module: "./db", typeOnly: false }], literals: [] },
+    { code: "resource \"terraform_data\" \"x\" {\n  input = 1\n}\n\ndata \"local_file\" \"y\" {\n  filename = var.f\n}\n", effects: ["terraform_data", "local_file"], literals: ["1"] },
   ],
+  // How its driver answers each check every body owes (P4): what the reader catches, a called module read and checked
+  // in turn, the effects of what a module asks for from the table of Terraform's resources, the type each variable
+  // declares against the value the graph passes. What it gives (its outputs) nothing checks yet, and HCL makes no code
+  // of a text: both are unanswered.
+  answers: {
+    grammar: "query", literals: "query", imports: "query", platform: "query", effects: "query", parameters: "query",
+    types: "query", "read-back": "query",
+  },
+})
+
+/**
+ * Checks of a Terraform module
+ * What only Terraform's reading tells (P4, since g144): what each resource and data source a module asks for may do,
+ * from the table of Terraform's resources (nothing, for a type nobody describes there); and whether the value the
+ * graph passes each variable has the type the variable declares (a type it cannot read is said, never passed over).
+ */
+export const TerraformChecks = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { types: TerraformTypes, hcl: HclSyntax, resources: TerraformEffects, texts: Texts, counts: Counts, values: ValueTypes, messages: DriverMessages },
+  body: code.file<typeof import("./code/terraform/checks").default>("./code/terraform/checks.ts"),
 })
 
 // What Trame writes -------------------------------------------------------------------------

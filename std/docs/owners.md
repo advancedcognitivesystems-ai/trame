@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 344 |
+| trame | 0 | 0 | 3 | 308 |
 
 <a id="trame"></a>
 
@@ -12,8 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node never reaches what it must not](rules.md#NeverReaches) | trame |  |
-| warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node reaches what it must](rules.md#Reaches) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
@@ -48,9 +46,6 @@
 | [ECMAScript types](ecmascript.md#EcmaScriptTypes) | Standard |  |
 | [Text run as code](ecmascript.md#TextAsCode) | Vocabulary |  |
 | [Unicode escape of a text](ecmascript.md#UnicodeEscape) | Standard |  |
-| [Commands](effects.md#Commands) | Function | **held** |
-| [Effects](effects.md#Effects) | Vocabulary |  |
-| [What the platform may do](effects.md#PlatformEffects) | Decision |  |
 | [The engine is a provider](engine.md#EngineAsAProvider) | Architecture decision | **held** |
 | [What the engine's adapters say](engine.md#EngineWords) | Message catalog |  |
 | [Reading a language](engine.md#LanguageReading) | Port |  |
@@ -64,17 +59,16 @@
 | [CSS](html.md#Css) | Standard |  |
 | [HTML](html.md#Html) | Standard |  |
 | [SVG](html.md#Svg) | Standard |  |
-| [As the language says](judgment.md#AsTheLanguageSays) | Function | **held** |
-| [Every warning an error](judgment.md#EveryWarning) | Function | **held** |
-| [Hardening](judgment.md#Hardening) | Port |  |
-| [A project judges harder than the language, never softer](judgment.md#HarderNeverSofter) | Architecture decision | **held** |
-| [Raising](judgment.md#Raising) | Algebraic structure | **held** |
+| [Bash scripts](languages.md#BashScripts) | Standard |  |
+| [Bash](languages.md#BashScriptsRead) | Language | **held** |
 | [CSS style sheets](languages.md#CssStyleSheets) | Language | **held** |
 | [HTML markup](languages.md#HtmlMarkup) | Language | **held** |
 | [tree-sitter queries](languages.md#TreeSitterQueries) | Standard |  |
 | [TypeScript](languages.md#TypeScript) | Language | **held** |
 | [TypeScript's libraries of types](languages.md#TypeScriptLibraries) | Standard |  |
 | [Globals that reach outside](languages.md#WorldGlobals) | Vocabulary |  |
+| [YAML](languages.md#Yaml) | Standard |  |
+| [YAML documents](languages.md#YamlDocuments) | Language | **held** |
 | [ISO 8601 dates](measures.md#Iso8601) | Standard |  |
 | [Language tags](measures.md#LanguageTags) | Standard |  |
 | [Ratio](measures.md#Ratio) | Quantity |  |
@@ -83,28 +77,8 @@
 | [Time](measures.md#Time) | Quantity |  |
 | [Units of measure](measures.md#UnitsOfMeasure) | Standard |  |
 | [Symbols of units](measures.md#UnitSymbols) | Message catalog |  |
-| [The decisions a shipment applies hold](obligations.md#Applied) | Requirement | **held** |
-| [Criteria of the decisions applied](obligations.md#AppliedCriteria) | Acceptance criteria | **held** |
-| [The artefacts a shipment ships are checked](obligations.md#Checked) | Requirement | **held** |
-| [Criteria of the artefacts checked](obligations.md#CheckedCriteria) | Acceptance criteria | **held** |
-| [Ways of checking](obligations.md#CheckWays) | Vocabulary |  |
-| [Who calls a shipment's programs is identified](obligations.md#Identified) | Requirement | **held** |
-| [Criteria of who calls](obligations.md#IdentifiedCriteria) | Acceptance criteria | **held** |
-| [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded) | Requirement | **held** |
-| [Criteria of the stages](obligations.md#PrecededCriteria) | Acceptance criteria | **held** |
-| [What people decided is published](obligations.md#Published) | Requirement | **held** |
-| [Criteria of what is published](obligations.md#PublishedCriteria) | Acceptance criteria | **held** |
-| [The data a shipment carries is reviewed](obligations.md#Reviewed) | Requirement | **held** |
-| [Criteria of the data reviewed](obligations.md#ReviewedCriteria) | Acceptance criteria | **held** |
-| [The project's rules hold](obligations.md#Ruled) | Requirement | **held** |
-| [Criteria of the rules held](obligations.md#RuledCriteria) | Acceptance criteria | **held** |
-| [The packages a shipment uses are safe](obligations.md#Safe) | Requirement | **held** |
-| [Criteria of the packages safe](obligations.md#SafeCriteria) | Acceptance criteria | **held** |
-| [The product a shipment serves holds](obligations.md#Served) | Requirement | **held** |
-| [Criteria of the product served](obligations.md#ServedCriteria) | Acceptance criteria | **held** |
-| [The code a shipment ships is verified](obligations.md#Verified) | Requirement | **held** |
-| [Criteria of the code verified](obligations.md#VerifiedCriteria) | Acceptance criteria | **held** |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [Abstract Factory](patterns.md#AbstractFactory) | Design pattern |  |
@@ -135,6 +109,7 @@
 | [A component in a browser starts with its page](platform.md#StartsWithThePage) | Architecture decision |  |
 | [Time turned by hand](platform.md#TimeTurned) | Port |  |
 | [A voice that writes down](platform.md#WrittenSpeech) | Function | **held** |
+| [Who calls, named once](product.md#CallersNamed) | Goal |  |
 | [Commands chosen, not written again](product.md#ChosenCommands) | Goal |  |
 | [A published value is cited, not copied](product.md#CitedNotCopied) | Goal |  |
 | [Known designs, named](product.md#KnownDesigns) | Goal |  |
@@ -176,6 +151,9 @@
 | [Version 0.32.0](releases.md#R0_32_0) | Release |  |
 | [Version 0.33.0](releases.md#R0_33_0) | Release |  |
 | [Version 0.34.0](releases.md#R0_34_0) | Release |  |
+| [Version 0.35.0](releases.md#R0_35_0) | Release |  |
+| [Version 0.36.0](releases.md#R0_36_0) | Release |  |
+| [Version 0.36.1](releases.md#R0_36_1) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
@@ -205,17 +183,6 @@
 | [The repositories a scenario keeps](repository.md#RepositoryKept) | Port |  |
 | [The parts of a repository's settings](repository.md#RepositoryParts) | Vocabulary |  |
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | Architecture decision | **held** |
-| [Directions](rules.md#Directions) | Vocabulary |  |
-| [As many links as asked](rules.md#Linked) | Requirement | **held** |
-| [Criteria of as many links as asked](rules.md#LinkedCriteria) | Acceptance criteria | **held** |
-| [A node never reaches what it must not](rules.md#NeverReaches) | Requirement | **held** |
-| [Criteria of a node that never reaches what it must not](rules.md#NeverReachesCriteria) | Acceptance criteria | **held** |
-| [A node reaches what it must](rules.md#Reaches) | Requirement | **held** |
-| [Criteria of a node that reaches what it must](rules.md#ReachesCriteria) | Acceptance criteria | **held** |
-| [Effects a node may not have](rules.md#WithoutEffects) | Requirement | **held** |
-| [Criteria of effects a node may not have](rules.md#WithoutEffectsCriteria) | Acceptance criteria | **held** |
-| [Words of a vocabulary](rules.md#WordsOf) | Requirement | **held** |
-| [Criteria of words of a vocabulary](rules.md#WordsOfCriteria) | Acceptance criteria | **held** |
 | [A clock stopped](running.md#ClockStopped) | Function | **held** |
 | [Serving HTTP](running.md#HttpServing) | Port |  |
 | [Lines kept](running.md#LinesInMemory) | Function | **held** |
@@ -232,14 +199,11 @@
 | [The standard output](running.md#StandardOutput) | Implementation |  |
 | [The clock](running.md#TheClock) | Port |  |
 | [Timers](running.md#Waiting) | Port |  |
-| [Commands are made for each effect](scenarios.md#CommandsMade) | Scenario | **held** |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | Technical choice | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
-| [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | Scenario | **held** |
-| [Judged strictly](scenarios.md#JudgedStrictly) | Scenario | **held** |
 | [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | Scenario | **held** |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | Scenario | **held** |
@@ -256,8 +220,6 @@
 | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | Function | **held** |
 | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | Function | **held** |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | Technical choice | **held** |
-| [Strict](scenarios.md#Strict) | Environment |  |
-| [Judged strictly](scenarios.md#StrictJudgment) | Technical choice | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | Scenario | **held** |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | Technical choice | **held** |
@@ -366,9 +328,3 @@
 | [URI](web.md#Uri) | Standard |  |
 | [Web Audio API](web.md#WebAudioApi) | Standard |  |
 | [Web Speech API](web.md#WebSpeechApi) | Standard |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [What the platform may do](effects.md#PlatformEffects) | to be assigned |  |

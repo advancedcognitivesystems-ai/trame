@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -87,10 +87,22 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
+- Serves: Data described once
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.1.0
 - Serves: Data described once
 
 ### Trame
@@ -99,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
-- Its path: ../../generations/g142
+- Its path: ../../generations/g145
 - Serves: Data described once
 
 ### The people of the repository
@@ -122,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.36.1
 - Serves: Data described once
 
 ## Data · Principles
@@ -191,7 +203,7 @@ Port · `TableDialect`
 Function · `PostgresTables` · **held**
 
 - Owner: trame
-- Parameters: { types: sql.PostgresSql, parameter: sql.PostgresParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: std/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
+- Parameters: { types: sql.PostgresSql, parameter: sql.PostgresParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
 - Serves: Data described once
 - Implements: A dialect of SQL, for tables
 - Depends on: PostgreSQL's dialect, PostgreSQL parameter, Column definition, Table creation, Count, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
@@ -219,7 +231,7 @@ Function · `SeedOfTheEntity` · **held**
 Function · `SqliteTables` · **held**
 
 - Owner: trame
-- Parameters: { types: sql.SqliteSql, parameter: sql.SqliteParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: std/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
+- Parameters: { types: sql.SqliteSql, parameter: sql.SqliteParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
 - Serves: Data described once
 - Implements: A dialect of SQL, for tables
 - Depends on: SQLite's dialect, SQLite parameter, Column definition, Table creation, Count, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
@@ -324,6 +336,18 @@ Release · `R0_5_1`
 - Released on: 2026-11-27
 - What changes: the decision behind the library's choices for its scenarios
 - Fingerprint: bfdc3b283278c278
+- Language: shared
+- Serves: Data described once
+
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-01
+- What changes: Commands and the families of obligations from the judgment library (P4), on std 0.35.0
+- Fingerprint: fc6e6c5e1c6d8381
 - Language: shared
 - Serves: Data described once
 
@@ -795,9 +819,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.1
+- Its path: ../commands/releases/0.6.2
 - Serves: Data described once
 
 ### documents
@@ -806,9 +830,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../documents/releases/0.6.1
+- Its path: ../documents/releases/0.6.2
 - Serves: Data described once
 
 ### What the libraries offer, taken: CommandsOnAMachine

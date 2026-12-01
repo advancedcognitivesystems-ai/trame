@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -37,7 +37,21 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
+        "joins": "library",
+        "from": "registry"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:52",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
         "joins": "library",
         "from": "registry"
       },
@@ -51,7 +65,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
         "from": "registry"
       },
@@ -79,7 +93,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
         "from": "registry"
       },
@@ -165,6 +179,7 @@
           "angles.Angle",
           "angles.AngleSymbols",
           "packages.ContinuousIntegration",
+          "packages.Judgment",
           "packages.Language",
           "packages.People",
           "packages.StandardLibrary",
@@ -213,7 +228,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d2cebdca"
+        "code": "0807df7b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -247,7 +262,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "registry"
       },
@@ -273,7 +288,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "registry"
       },
@@ -494,6 +509,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.Judgment",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Language",
       "to": "product.GeometryWrittenOnce",
       "kind": "serves"
@@ -520,7 +540,7 @@
     },
     {
       "from": "sdlc.DecisionsApplied",
-      "to": "std/obligations.Applied",
+      "to": "judgment/obligations.Applied",
       "kind": "applies"
     },
     {
@@ -540,7 +560,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "std/obligations.Safe",
+      "to": "judgment/obligations.Safe",
       "kind": "applies"
     },
     {

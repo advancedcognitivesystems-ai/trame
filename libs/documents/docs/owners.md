@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 233 |
+| trame | 0 | 0 | 4 | 235 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style sheet of a narrow screen](page.md#NarrowScreenStyle) | trame |  |
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style sheet of the page](page.md#PageStyle) | trame |  |
 | warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
 
@@ -126,6 +128,7 @@
 | [Style properties](mermaid.md#StyleProperties) | Syntax element | **held** |
 | [Subgraph](mermaid.md#Subgraph) | Syntax element | **held** |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [std](packages.md#StandardLibrary) | Package |  |
@@ -177,6 +180,7 @@
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
+| [Version 0.6.2](releases.md#R0_6_2) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |

@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 77 |
+| trame | 0 | 0 | 2 | 79 |
 
 <a id="trame"></a>
 
@@ -39,6 +39,7 @@
 | [The commands, taken whole](compositions.md#CommandsTakenWhole) | Architecture decision |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
 | [The renderers of documents](packages.md#Documents) | Package |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [std](packages.md#StandardLibrary) | Package |  |
@@ -52,6 +53,7 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
+| [Version 0.6.2](releases.md#R0_6_2) | Release |  |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | Scenario | **held** |
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |

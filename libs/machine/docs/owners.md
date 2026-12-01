@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 27 |
+| trame | 0 | 0 | 3 | 29 |
 
 <a id="trame"></a>
 
@@ -28,11 +28,13 @@
 | [The system, one the project runs on](machine.md#SystemSupported) | Implementation |  |
 | [What the machine runs](machine.md#WhatTheMachineRuns) | Port |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [std](packages.md#StandardLibrary) | Package |  |
 | [The machine is asked once](product.md#AskedOnce) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
+| [Version 0.1.1](releases.md#R0_1_1) | Release |  |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |

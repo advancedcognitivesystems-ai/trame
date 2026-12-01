@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 3 | 0 |
-| trame | 0 | 0 | 7 | 595 |
+| trame | 0 | 0 | 7 | 606 |
 
 <a id="Trame's maintainers"></a>
 
@@ -62,7 +62,6 @@
 | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph) | Architecture rule | **held** |
 | [Where runs are kept](architecture.md#RunStore) | Port |  |
 | [A session of Claude Code](architecture.md#Session) | Environment |  |
-| [Signatures](architecture.md#Signatures) | Port |  |
 | [Syntax trees](architecture.md#SyntaxTrees) | Port |  |
 | [Terminal](architecture.md#Terminal) | Port |  |
 | [Terminal log](architecture.md#TerminalLog) | Port |  |
@@ -109,6 +108,8 @@
 | [The projects of the repository the scenarios enter](command-scenarios.md#ScenarioProjects) | Decision |  |
 | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | Scenario | **held** |
 | [Stages shipped in order](command-scenarios.md#StagesShipped) | Scenario | **held** |
+| [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | Scenario | **held** |
+| [Terraform modules to check](command-scenarios.md#TerraformSamples) | Decision |  |
 | [A value amended](command-scenarios.md#ValueAmended) | Scenario | **held** |
 | [Views asked of the example](command-scenarios.md#ViewSamples) | Decision |  |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | Function | **held** |
@@ -253,6 +254,7 @@
 | [Messages of the scenarios](messages.md#ScenarioMessages) | Message catalog |  |
 | [Messages of the views](messages.md#ViewMessages) | Message catalog |  |
 | [Words of the views](messages.md#ViewWords) | Message catalog |  |
+| [Grammar of Bash](packages.md#BashGrammar) | Package | **held** |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
 | [Grammar of CSS](packages.md#CssGrammar) | Package | **held** |
 | [The renderers of documents](packages.md#DocumentRenderers) | Package |  |
@@ -260,6 +262,7 @@
 | [The commands every project runs](packages.md#GenericCommands) | Package |  |
 | [Grammar of HCL](packages.md#HclGrammar) | Package | **held** |
 | [Grammar of HTML](packages.md#HtmlGrammar) | Package | **held** |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [The questions of the machine](packages.md#Machine) | Package |  |
 | [Types of Node.js](packages.md#NodeTypes) | Package | **held** |
 | [npm's lockfile](packages.md#NpmLockfile) | Standard |  |
@@ -271,6 +274,7 @@
 | [TypeScript](packages.md#TypeScriptPackage) | Package | **held** |
 | [Order of versions](packages.md#VersionOrder) | Function | **held** |
 | [web-tree-sitter](packages.md#WebTreeSitterPackage) | Package | **held** |
+| [Grammar of YAML](packages.md#YamlGrammar) | Package | **held** |
 | [Bundle of the page](page.md#PageBundle) | Decision |  |
 | [How the engine makes a page](page.md#PageMadeOnTheMachine) | Technical choice | **held** |
 | [The page's program](page.md#PageProgram) | Decision |  |
@@ -423,6 +427,9 @@
 | [Generation 140](releases.md#G140) | Release |  |
 | [Generation 141](releases.md#G141) | Release |  |
 | [Generation 142](releases.md#G142) | Release |  |
+| [Generation 143](releases.md#G143) | Release |  |
+| [Generation 144](releases.md#G144) | Release |  |
+| [Generation 145](releases.md#G145) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
@@ -602,7 +609,6 @@
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
 | [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |
-| [Attribution](shipping.md#Attribution) | Function | **held** |
 | [The fingerprint of a program](shipping.md#ProgramBundle) | Decision |  |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | Function | **held** |
 | [Evidence sealed by attribution](shipping.md#SealedByAttribution) | Technical choice | **held** |
@@ -612,6 +618,8 @@
 | [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) | Decision |  |
 | [tree-sitter API](standards.md#TreeSitterApi) | Standard |  |
 | [TypeScript compiler API](standards.md#TypeScriptApi) | Standard |  |
+| [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) | Decision |  |
+| [What a check answered by a query reads](syntax.md#AnsweredByQueries) | Decision |  |
 | [Checks of a body](syntax.md#BodyChecks) | Function | **held** |
 | [Captures](syntax.md#Captures) | Standard |  |
 | [Categories of literals](syntax.md#LiteralCategories) | Decision |  |
@@ -628,7 +636,10 @@
 | [Value](terraform.md#HclValue) | Syntax element | **held** |
 | [Module call](terraform.md#ModuleBlock) | Syntax element | **held** |
 | [Terraform](terraform.md#Terraform) | Language | **held** |
+| [Checks of a Terraform module](terraform.md#TerraformChecks) | Function | **held** |
+| [What Terraform's resources may do](terraform.md#TerraformEffects) | Decision |  |
 | [Terraform modules](terraform.md#TerraformModules) | Standard |  |
+| [Terraform's types](terraform.md#TerraformTypes) | Standard |  |
 | [Terraform writer](terraform.md#TerraformWriter) | Function | **held** |
 | [Names of a program](typescript.md#ProgramNames) | Decision |  |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | Function | **held** |

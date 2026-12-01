@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -9,10 +9,25 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:28",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.1.0"
       },
       "diagnostics": []
     },
@@ -24,10 +39,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       },
       "diagnostics": []
     },
@@ -127,6 +142,7 @@
         "reached": [
           "sdlc.TheLibrary",
           "packages.ContinuousIntegration",
+          "packages.Judgment",
           "packages.Language",
           "people.Claude",
           "people.Ghalaax",
@@ -195,7 +211,7 @@
       },
       "result": {
         "path": "../../.github/workflows/team-pull-request.yml",
-        "code": "b6982053"
+        "code": "fb27414f"
       },
       "diagnostics": []
     },
@@ -232,7 +248,7 @@
       },
       "result": {
         "path": "src",
-        "code": "8b91bd47"
+        "code": "7da81e46"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -256,9 +272,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -282,9 +298,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../documents/releases/0.6.1"
+        "at": "../documents/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -318,9 +334,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.36.1"
       },
       "diagnostics": []
     },
@@ -344,6 +360,11 @@
   "edges": [
     {
       "from": "packages.ContinuousIntegration",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

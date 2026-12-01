@@ -91,6 +91,13 @@ export const CompilerMessages = catalog({
     inlineBodyIssue: (what: string) => `inline body: ${what}`,
     fileBodyIssue: (file: string, what: string) => `${file}: ${what}`,
     noDriverForLanguage: (language: string) => `No driver for the language "${language}": this body is not checked`,
+    // The body's contract (P4, since g144).
+    checksUnanswered: (language: string, checks: string[]) => `Its language, ${language}, leaves unanswered what every body owes: ${checks.join(", ")}`,
+    answerByQueryUnkept: (check: string, captures: string[]) =>
+      `Answers ${check} by a query, and none of its queries catches what that check reads (${captures.join(", ") || "nothing a query catches"})`,
+    answerByAnalysisUnkept: (check: string, language: string) => `Answers ${check} by an analysis, and the engine has none of ${language} that answers it`,
+    answerByToolUnkept: (check: string) => `Answers ${check} by a tool of the language, and no tool of a language runs yet`,
+    dependencyNeverUsed: (name: string) => `The graph passes it "${name}", which it never uses: remove the dependency, or use it`,
     /** Values written in a body without anything declaring them: each is an error. */
     literalsInBody: (places: { value: string; where: string }[]) =>
       `${plural(places.length, { one: "literal", other: "literals" })} in the body, to declare in the graph (a standard, a decision, a structure, a catalog): ${places.map((p) => `${p.value} (${p.where})`).join(", ")}`,
@@ -187,6 +194,11 @@ export const DriverMessages = catalog({
     moduleNotFound: (file: string) => `Module not found: ${file}`,
     undeclaredVariable: (name: string) => `The module does not declare the variable "${name}", which the graph passes to it`,
     unusedVariable: (name: string) => `The variable "${name}" of the module receives nothing from the graph`,
+    // The body's contract (P4, since g144).
+    parameterTypeMismatch: (name: string, type: string, value: string) => `The variable "${name}" declares ${type}, and the graph passes it ${value}`,
+    parameterTypeUnread: (name: string, type: string) => `The type the variable "${name}" declares, ${type}, is not one Trame reads: what the graph passes it is not checked`,
+    moduleCalledIssue: (module: string, what: string) => `In the module it calls, ${module}: ${what}`,
+    textAsCode: (what: string) => `Code made of a text ("${what}"): what it runs cannot be read`,
     declarationNotFound: (title: string) => `"${title}": declaration not found`,
 
     // The comments of the programs they write, without the comment marker of the language.
@@ -436,9 +448,12 @@ export const CommandMessages = catalog({
     /** trame help <command> (since g135): a command of the project, what it reads on its line. */
     helpCommand: (name: string, title: string, help: string | undefined) => `trame ${name}: ${help ?? title}`,
     helpArguments: () => "Arguments, in their order:",
-    helpArgument: (name: string, meaning: string, optional: boolean) => `  ${name} ${meaning}${optional ? " (may be left out)" : ""}`,
+    /** A name padded to the column where the meanings start (since g143). */
+    helpArgument: (name: string, meaning: string, optional: boolean) => `  ${name}${meaning}${optional ? " (may be left out)" : ""}`,
     helpOptions: () => "Options:",
-    helpOption: (flag: string, takes: string | undefined, meaning: string) => `  ${flag}${takes ? ` <${takes}>` : ""} ${meaning}`,
+    /** An option as it is typed: its flag, and what it takes. */
+    helpFlag: (flag: string, takes: string | undefined) => `${flag}${takes ? ` <${takes}>` : ""}`,
+    helpOption: (flag: string, meaning: string) => `  ${flag}${meaning}`,
     helpEveryCommand: () => "Options of every command (std's):",
     helpNoSuchCommand: (name: string) => `${name} is no command of the project: trame help lists them`,
 
@@ -534,6 +549,8 @@ export const CommandMessages = catalog({
     shipmentWithoutEnvironment: (shipment: string) => `"${shipment}" runs programs of the SDLC but names no environment to assemble them for (its edge environment)`,
     programFailed: (title: string, code: number) => `${title} failed (exit status ${code}): nothing shipped`,
     writerRunsNothing: (title: string) => `${title} is written by a writer but names no shipment to run (runs)`,
+    /** A file a writer wrote that does not follow the grammar of its language (since g145). */
+    writtenNotInItsLanguage: (title: string, language: string, places: string[]) => `${title} is not written in ${language}: it does not follow the grammar at ${places.join(", ")}`,
     artifactWithoutPath: (title: string) => `${title} says nowhere where it lives: give its path`,
     artifactMissing: (title: string, path: string) => `${title}: ${path} is not there once produced`,
     artifactBuilt: (title: string, path: string, fingerprint: string) => `built ${title}: ${path} (${fingerprint.slice(0, 12)})`,
@@ -687,6 +704,10 @@ export const ScenarioMessages = catalog({
     globalRefusedUnlessAmbient: (global: string) => `A body that reaches the platform through ${global} is refused, unless its kind may touch it`,
     silentBodyRefused: () => "A file body that exports nothing is refused",
     brokenBodyRefused: () => "A text that does not follow the grammar is refused, with its places",
+    resourcesAsked: () => "What a Terraform module asks for may do what the table of Terraform's resources says; a type it does not describe, nothing known",
+    typesHeld: () => "The values the graph passes a module's variables have the types the variables declare",
+    typeRefused: (name: string) => `A value that has not the type ${name} declares is refused`,
+    typeUnread: (name: string) => `A type Trame does not read, ${name}'s, is said rather than passed over`,
     adoptionByAnotherRefused: (who: string) => `${who}, who does not own the decision, cannot adopt for it: refused, nothing recorded`,
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,

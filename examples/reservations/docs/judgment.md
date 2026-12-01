@@ -33,10 +33,10 @@ A node nobody answers for, a requirement nobody can check, an architecture decis
 The warnings of the codes the service raises are errors; the rest as the language judges it.
 
 - Owner: karim
-- Parameters: `raising` ← [Raising](../../../std/docs/judgment.md#Raising) · `raised` ← [The problems the service will not leave](#CodesWeRaise)
+- Parameters: `raising` ← [Raising](../../../libs/judgment/docs/hardening.md#Raising) · `raised` ← [The problems the service will not leave](#CodesWeRaise)
 - Body: inline, in the declaration
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
-- Implements: [Hardening](../../../std/docs/judgment.md#Hardening)
+- Implements: [Hardening](../../../libs/judgment/docs/hardening.md#Hardening)
 - Chosen by: [How the service is judged](#JudgedOurWay)
 - Verified by: [The service's problems judged](#OurJudgmentApplied)
 
@@ -76,7 +76,7 @@ In [Test](infra.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Hardening](../../../std/docs/judgment.md#Hardening) | [Judged our way](#OurJudgment) | a function |
+| [Hardening](../../../libs/judgment/docs/hardening.md#Hardening) | [Judged our way](#OurJudgment) | a function |
 
 Context: The build of the service evaluates in Test: its way of judging applies there, to the whole graph.
 
@@ -109,7 +109,7 @@ A node without an owner, a warning, becomes an error; an assumption to check sta
 </details>
 
 - Owner: karim
-- Parameters: `judge` ← [Hardening](../../../std/docs/judgment.md#Hardening) · `checks` ← [What the scenario of the judgment checks](#JudgmentChecks)
+- Parameters: `judge` ← [Hardening](../../../libs/judgment/docs/hardening.md#Hardening) · `checks` ← [What the scenario of the judgment checks](#JudgmentChecks)
 - Body: inline, in the declaration
 - Verifies: [Judged our way](#OurJudgment)
 - In: [Test](infra.md#Test)

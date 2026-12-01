@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -67,10 +67,22 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
+- Serves: The machine is asked once
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.1.0
 - Serves: The machine is asked once
 
 ### Trame
@@ -79,9 +91,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
-- Its path: ../../generations/g142
+- Its path: ../../generations/g145
 - Serves: The machine is asked once
 
 ### The people of the repository
@@ -102,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.36.1
 - Serves: The machine is asked once
 
 ## Machine · Product
@@ -126,6 +138,18 @@ Release · `R0_1_0`
 - Released on: 2026-11-25
 - What changes: The questions of the machine (E3): the system among those the project runs on, Node recent enough, Git installed, each reading what the project requires through WhatTheMachineRuns
 - Fingerprint: 050324449fb6a4b7
+- Language: shared
+- Serves: The machine is asked once
+
+### Version 0.1.1
+
+Release · `R0_1_1`
+
+- Released by: trame
+- Version: 0.1.1
+- Released on: 2026-12-01
+- What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
+- Fingerprint: 01bd214724f83a15
 - Language: shared
 - Serves: The machine is asked once
 
@@ -206,9 +230,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.1
+- Its path: ../commands/releases/0.6.2
 - Serves: The machine is asked once
 
 ### documents
@@ -217,9 +241,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../documents/releases/0.6.1
+- Its path: ../documents/releases/0.6.2
 - Serves: The machine is asked once
 
 ### What the libraries offer, taken: CommandsOnAMachine

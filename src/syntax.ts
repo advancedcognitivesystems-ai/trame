@@ -1,6 +1,6 @@
 /** Trame · Syntax */
 
-import { code, type HoleCode, type LiteralKind, type Severity } from "../trame/kernel"
+import { code, type BodyCheck, type HoleCode, type LiteralKind, type ProvidedBy, type Severity } from "../trame/kernel"
 import { standard } from "../kinds/standard"
 import { decision } from "../kinds/decision"
 import { catalog } from "../kinds/catalog"
@@ -61,6 +61,8 @@ export interface GlobalRead {
 export interface NameRead {
   name: string
   line: number
+  /** The type it declares, as written, when it is a parameter that declares one (since g144). */
+  type?: string
 }
 
 /** What the reader finds in a body. */
@@ -74,6 +76,10 @@ export interface Reading {
   parameters: NameRead[]
   /** What it gives back by name (Terraform's outputs). */
   outputs: NameRead[]
+  /** What it asks a platform to make or read, by its type (Terraform's resources and data sources, since g144). */
+  effects: NameRead[]
+  /** Code made of a text (a shell's eval, since g144). */
+  textAsCode: NameRead[]
   /** The places where the text does not follow the language's grammar. */
   errors: { line: number; column: number }[]
 }
@@ -99,6 +105,8 @@ export interface CheckContext {
   ambient: boolean
   /** The names of the dependencies declared for this body. */
   deps: string[]
+  /** What the graph passes each of them, when it is a value (a module's variables, since g144). */
+  passed?: Readonly<Record<string, unknown>>
   root: string
 }
 
@@ -162,7 +170,10 @@ export const Captures = standard({
     rolePrefix: { value: "role.", meaning: "Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles" },
     callee: { value: "callee", meaning: "In the match of a role.argument, the name of the function called" },
     parameter: { value: "parameter", meaning: "A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it" },
+    parameterType: { value: "parameter.type", meaning: "In the match of a parameter, the type it declares: what the graph passes must have it (since g144)" },
     output: { value: "output", meaning: "What the body gives back by name (a Terraform output)" },
+    effect: { value: "effect", meaning: "What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144)" },
+    codeText: { value: "code.text", meaning: "Code made of a text (a shell's eval): refused wherever it is (since g144)" },
   },
 })
 
@@ -286,6 +297,40 @@ export const BodyChecks = fn({
   serves: [ExecutableSpecification],
   deps: { prelude: PreludeApi, specifiers: NodeModuleSpecifiers, gnu: GnuPositions, sequences: Sequences, messages: DriverMessages },
   body: code.file<typeof import("./code/syntax/checks").default>("./code/syntax/checks.ts"),
+})
+
+/**
+ * What a check answered by a query reads
+ * For each check every body owes (the prelude's BodyCheck), the captures a language's queries must hold for its driver
+ * to answer it by a query: one of them at least (a check that needs none, the grammar, is answered by the grammar
+ * alone). A language that says it answers a check by a query its queries cannot give is told so (P4, since g144).
+ */
+export const AnsweredByQueries = decision<Record<BodyCheck, (keyof ProvidedBy<typeof Captures>)[]>>({
+  owner: "trame",
+  value: {
+    grammar: [],
+    literals: ["literalText", "literalNumber"],
+    imports: ["importValue", "importType", "importComputed"],
+    platform: ["global", "effect"],
+    effects: ["effect"],
+    parameters: ["parameter"],
+    gives: ["entry"],
+    types: ["parameterType"],
+    "text-as-code": ["codeText"],
+    "read-back": ["literalText", "literalNumber"],
+  },
+})
+
+/**
+ * What the engine's analyses answer
+ * The languages the engine analyses beyond what their readers catch, by their tag, and the checks each analysis answers:
+ * TypeScript's compiler gives the types, what a body reaches and may do against its ports, code made of a text, and
+ * what a body uses of its parameters. A language that says an analysis answers a check that none here answers is told
+ * so (P4, since g144).
+ */
+export const AnalysesOfTheEngine = decision<Record<string, BodyCheck[]>>({
+  owner: "trame",
+  value: { typescript: ["effects", "parameters", "types", "text-as-code"] },
 })
 
 /**

@@ -2,8 +2,8 @@
 
 import { audience } from "#trame/kinds/audience"
 import { adr } from "#trame/kinds/adr"
-import { Identified } from "./obligations"
-import { SharedRules } from "./product"
+import { Identified } from "#judgment/obligations"
+import { CallersNamed } from "./product"
 
 // Who may call an entry point (C6). Every entry point names its audience: there is no default, since whatever is
 // forgotten would be open to anyone. Where it is reached from (a network, a machine, a device) is not the audience's
@@ -15,21 +15,21 @@ import { SharedRules } from "./product"
  * Whoever reaches the entry point, unidentified: on a network, anyone on it; on a machine, whoever has a terminal there;
  * on a device, whoever holds it.
  */
-export const Anyone = audience({ owner: "trame", serves: [SharedRules] })
+export const Anyone = audience({ owner: "trame", serves: [CallersNamed] })
 
 /**
  * The system
  * Nobody calls: a schedule, a message. An entry point a person triggers (a request, a command, a page) is for someone,
  * not for it.
  */
-export const TheSystem = audience({ owner: "trame", system: true, serves: [SharedRules] })
+export const TheSystem = audience({ owner: "trame", system: true, serves: [CallersNamed] })
 
 /**
  * The operators
  * The people who run the product's machines and its deployments: they reach every record, whoever owns it, as the owner
  * of a database bypasses its row-level security. A deployment that prepares the tables, a check that opens a page.
  */
-export const TheOperators = audience({ owner: "trame", everyOwner: true, serves: [SharedRules] })
+export const TheOperators = audience({ owner: "trame", everyOwner: true, serves: [CallersNamed] })
 
 /**
  * An entry point says who may call it
@@ -45,6 +45,6 @@ export const SaysItsAudience = adr({
     "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
     "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches",
   },
-  serves: [SharedRules],
+  serves: [CallersNamed],
   appliedBy: [Identified],
 })

@@ -38,10 +38,18 @@ export const RealizedOnce = goal({ owner: "trame" })
 /**
  * Rules applied, not written again
  * The rules a project keeps on its graph (what must reach the product, what must never reach what, which effects a
- * node may not have) are requirements of the library, each with its criteria: a project applies them with its own
- * parameters, and its documents say what each rule asks.
+ * node may not have) were requirements of this library, each with its criteria, until 0.35.0: since then they are the
+ * judgment library's (P4), with the families of obligations and the ways of judging. The versions released before
+ * served it.
  */
 export const SharedRules = goal({ owner: "trame" })
+
+/**
+ * Who calls, named once
+ * The audiences every project names its entry points for (anyone, the system, the operators) are written once, with
+ * what they carry and what they reach.
+ */
+export const CallersNamed = goal({ owner: "trame" })
 
 /**
  * Versions that hold

@@ -1,6 +1,6 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@
 | [How a pull request is merged](github.md#MergeWays) | Vocabulary |  |
 | [The actions a workflow uses](github.md#PinnedActions) | Decision |  |
 | [npm](npm.md#Npm) | Standard |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [Each place is a writer](product.md#OneWriterPerPlace) | Goal |  |
@@ -36,12 +37,12 @@
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Version 0.8.0](releases.md#R0_8_0) | Release |  |
+| [Version 0.9.0](releases.md#R0_9_0) | Release |  |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The library of writers](sdlc.md#TheLibrary) | Artefact | **unknown** |
-| [Bash scripts](shell.md#BashScripts) | Standard |  |
 | [A script of Bash](shell.md#ShellScript) | Syntax element | **held** |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |
@@ -51,5 +52,4 @@
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [std](taken.md#stdLibrary) | Package |  |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
-| [YAML](yaml.md#Yaml) | Standard |  |
 | [A YAML document](yaml.md#YamlDocument) | Syntax element | **held** |

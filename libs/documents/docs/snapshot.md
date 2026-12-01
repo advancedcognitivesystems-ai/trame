@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -1140,10 +1140,22 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
+- Serves: Documents rendered once, for every project
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.1.0
 - Serves: Documents rendered once, for every project
 
 ### Trame
@@ -1152,9 +1164,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
-- Its path: ../../generations/g142
+- Its path: ../../generations/g145
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1175,9 +1187,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.36.1
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -1701,6 +1713,18 @@ Release · `R0_6_1`
 - Released on: 2026-11-29
 - What changes: The documents' choices, taken whole: the decision named apart from the commands'
 - Fingerprint: ad3d7e0eae9154bb
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.6.2
+
+Release · `R0_6_2`
+
+- Released by: trame
+- Version: 0.6.2
+- Released on: 2026-12-01
+- What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
+- Fingerprint: dca8771fd500836d
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
@@ -2243,9 +2267,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.1
+- Its path: ../commands/releases/0.6.2
 - Serves: Documents rendered once, for every project
 
 ### What the libraries offer, taken: CommandsOnAMachine

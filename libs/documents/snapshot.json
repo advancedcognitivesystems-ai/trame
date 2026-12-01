@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30",
+  "at": "2026-12-01",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -3479,10 +3479,23 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
+      }
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.1.0"
       }
     },
     {
@@ -3492,9 +3505,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       }
     },
     {
@@ -3517,9 +3530,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.36.1"
       }
     },
     {
@@ -4960,6 +4973,19 @@
         "date": "2026-11-29",
         "what": "The documents' choices, taken whole: the decision named apart from the commands'",
         "fingerprint": "ad3d7e0eae9154bb",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "dca8771fd500836d",
         "language": "shared"
       }
     },
@@ -6423,9 +6449,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       }
     },
     {
@@ -7782,6 +7808,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.Judgment",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Language",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -8643,6 +8674,16 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },

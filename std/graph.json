@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -855,419 +855,6 @@
       "diagnostics": []
     },
     {
-      "id": "effects.Commands",
-      "kind": "function",
-      "title": "Commands",
-      "source": "src/effects.ts:174",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "effects": "effects.Effects"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "effects.Effects",
-      "kind": "vocabulary",
-      "title": "Effects",
-      "source": "src/effects.ts:15",
-      "fields": {
-        "owner": "trame",
-        "words": {
-          "read": "Reads a state (files, a database)",
-          "write": "Changes a state",
-          "execution": "Runs loaded code",
-          "process": "Starts or controls processes",
-          "terminal": "Reads the arguments, writes on the outputs",
-          "time": "Reads the time, or waits",
-          "network": "Talks to another machine",
-          "display": "Shows a page to a person, and hears what they do on it",
-          "keeps": "Keeps what was computed, to give it back the same: what it writes, only it reads",
-          "random": "Draws what nobody can foresee"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "effects.PlatformEffects",
-      "kind": "decision",
-      "title": "What the platform may do",
-      "source": "src/effects.ts:59",
-      "fields": {
-        "owner": "trame",
-        "value": {
-          "modules": {
-            "node:path": [],
-            "node:url": [],
-            "node:util": [],
-            "node:events": [],
-            "node:buffer": [],
-            "node:zlib": [],
-            "node:fs": {
-              "existsSync": [
-                "read"
-              ],
-              "readFileSync": [
-                "read"
-              ],
-              "readdirSync": [
-                "read"
-              ],
-              "statSync": [
-                "read"
-              ],
-              "lstatSync": [
-                "read"
-              ],
-              "realpathSync": [
-                "read"
-              ],
-              "readlinkSync": [
-                "read"
-              ],
-              "accessSync": [
-                "read"
-              ],
-              "watch": [
-                "read",
-                "time"
-              ],
-              "writeFileSync": [
-                "write"
-              ],
-              "appendFileSync": [
-                "write"
-              ],
-              "mkdirSync": [
-                "write"
-              ],
-              "mkdtempSync": [
-                "write"
-              ],
-              "rmSync": [
-                "write"
-              ],
-              "unlinkSync": [
-                "write"
-              ],
-              "renameSync": [
-                "write"
-              ],
-              "symlinkSync": [
-                "write"
-              ],
-              "copyFileSync": [
-                "read",
-                "write"
-              ],
-              "cpSync": [
-                "read",
-                "write"
-              ]
-            },
-            "node:fs/promises": [
-              "read",
-              "write",
-              "asynchronous"
-            ],
-            "node:os": {
-              "tmpdir": [
-                "read"
-              ],
-              "homedir": [
-                "read"
-              ],
-              "platform": [],
-              "EOL": []
-            },
-            "node:crypto": {
-              "createHash": [],
-              "randomUUID": [
-                "random"
-              ],
-              "randomBytes": [
-                "random"
-              ]
-            },
-            "node:child_process": [
-              "process"
-            ],
-            "node:http": [
-              "network",
-              "asynchronous"
-            ],
-            "node:https": [
-              "network",
-              "asynchronous"
-            ],
-            "node:net": [
-              "network",
-              "asynchronous"
-            ],
-            "node:sqlite": [
-              "read",
-              "write"
-            ],
-            "node:module": {
-              "createRequire": [
-                "execution"
-              ],
-              "registerHooks": [
-                "execution"
-              ]
-            },
-            "node:readline": [
-              "terminal",
-              "asynchronous"
-            ],
-            "node:timers": [
-              "time"
-            ],
-            "node:timers/promises": [
-              "time",
-              "asynchronous"
-            ]
-          },
-          "hosts": {
-            "process": {
-              "argv": [
-                "terminal"
-              ],
-              "stdout": [
-                "terminal"
-              ],
-              "stderr": [
-                "terminal"
-              ],
-              "stdin": [
-                "terminal"
-              ],
-              "env": [
-                "read"
-              ],
-              "cwd": [
-                "read"
-              ],
-              "execPath": [
-                "read"
-              ],
-              "execArgv": [
-                "read"
-              ],
-              "pid": [
-                "read"
-              ],
-              "platform": [],
-              "versions": [],
-              "on": [
-                "process"
-              ],
-              "emit": [
-                "process"
-              ],
-              "exit": [
-                "process"
-              ],
-              "kill": [
-                "process"
-              ],
-              "exitCode": [
-                "process"
-              ],
-              "nextTick": [
-                "asynchronous"
-              ],
-              "hrtime": [
-                "time"
-              ]
-            },
-            "Buffer": [],
-            "Response": [],
-            "DecompressionStream": [],
-            "CompressionStream": [],
-            "CSS": {
-              "escape": []
-            },
-            "matchMedia": [
-              "display"
-            ],
-            "scrollTo": [
-              "display"
-            ],
-            "console": [
-              "terminal"
-            ],
-            "fetch": [
-              "network",
-              "asynchronous"
-            ],
-            "XMLHttpRequest": [
-              "network",
-              "asynchronous"
-            ],
-            "WebSocket": [
-              "network",
-              "asynchronous"
-            ],
-            "EventSource": [
-              "network",
-              "asynchronous"
-            ],
-            "setTimeout": [
-              "time"
-            ],
-            "clearTimeout": [
-              "time"
-            ],
-            "setInterval": [
-              "time"
-            ],
-            "clearInterval": [
-              "time"
-            ],
-            "setImmediate": [
-              "time"
-            ],
-            "queueMicrotask": [
-              "asynchronous"
-            ],
-            "performance": [
-              "time"
-            ],
-            "crypto": {
-              "randomUUID": [
-                "random"
-              ],
-              "getRandomValues": [
-                "random"
-              ],
-              "subtle": [
-                "asynchronous"
-              ]
-            },
-            "localStorage": [
-              "read",
-              "write"
-            ],
-            "sessionStorage": [
-              "read",
-              "write"
-            ],
-            "indexedDB": [
-              "read",
-              "write",
-              "asynchronous"
-            ],
-            "document": [
-              "display"
-            ],
-            "window": [
-              "display"
-            ],
-            "getComputedStyle": [
-              "display"
-            ],
-            "scrollX": [
-              "display"
-            ],
-            "scrollY": [
-              "display"
-            ],
-            "innerWidth": [
-              "display"
-            ],
-            "innerHeight": [
-              "display"
-            ],
-            "devicePixelRatio": [
-              "display"
-            ],
-            "ResizeObserver": [
-              "display"
-            ],
-            "IntersectionObserver": [
-              "display"
-            ],
-            "location": [
-              "read"
-            ],
-            "history": [
-              "display"
-            ],
-            "navigator": {
-              "languages": [
-                "read"
-              ],
-              "language": [
-                "read"
-              ],
-              "wakeLock": [
-                "display",
-                "asynchronous"
-              ],
-              "userAgent": [
-                "read"
-              ]
-            },
-            "requestAnimationFrame": [
-              "time",
-              "display"
-            ],
-            "cancelAnimationFrame": [
-              "time",
-              "display"
-            ],
-            "speechSynthesis": [
-              "display"
-            ],
-            "SpeechSynthesisUtterance": [],
-            "AudioContext": [
-              "display"
-            ],
-            "Audio": [
-              "display"
-            ],
-            "URL": [],
-            "URLSearchParams": [],
-            "TextEncoder": [],
-            "TextDecoder": [],
-            "structuredClone": [],
-            "AbortController": [],
-            "Blob": [],
-            "atob": [],
-            "btoa": []
-          },
-          "ecmaScript": {
-            "Math": {
-              "random": [
-                "random"
-              ]
-            },
-            "Date": {
-              "now": [
-                "time"
-              ]
-            }
-          },
-          "constructed": {
-            "Date": [
-              "time"
-            ]
-          },
-          "globalObjects": [
-            "globalThis",
-            "self"
-          ]
-        }
-      },
-      "diagnostics": [
-        "warning: Connected to no root (goal, architecture rule)"
-      ]
-    },
-    {
       "id": "engine.EngineAsAProvider",
       "kind": "adr",
       "title": "The engine is a provider",
@@ -2074,127 +1661,244 @@
       "diagnostics": []
     },
     {
-      "id": "judgment.AsTheLanguageSays",
-      "kind": "function",
-      "title": "As the language says",
-      "source": "src/judgment.ts:91",
-      "status": "held",
+      "id": "languages.BashScripts",
+      "kind": "standard",
+      "title": "Bash scripts",
+      "source": "src/languages.ts:447",
       "fields": {
         "owner": "trame",
-        "deps": {
-          "raising": "judgment.Raising"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "judgment.EveryWarning",
-      "kind": "function",
-      "title": "Every warning an error",
-      "source": "src/judgment.ts:102",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "raising": "judgment.Raising"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "judgment.Hardening",
-      "kind": "port",
-      "title": "Hardening",
-      "source": "src/judgment.ts:85",
-      "fields": {
-        "owner": "trame",
-        "declaredEffects": []
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "judgment.HarderNeverSofter",
-      "kind": "adr",
-      "title": "A project judges harder than the language, never softer",
-      "source": "src/judgment.ts:113",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "The language judges every project alike; a project that wants no missing owner, or no warning at all, has no way to say so, and a way to lower a problem would let it hide what the language guarantees.",
-        "consequences": "A project chooses a realization of Hardening by a binding where its build evaluates: AsTheLanguageSays, EveryWarning, or one of its own built on Raising (the codes it lists in a decision of its own); the engine keeps the harder of the two severities, and a way that would lower one is an error of the project (hardening-lowers).",
-        "rejected": {
-          "A decision the engine reads": "one way only, the codes listed; a project that wants every warning raised, or to raise by kind, would wait for the engine",
-          "A rule of std, Raised": "a broken rule is one error for all, not each problem raised where it is, with its owner"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "judgment.Raising",
-      "kind": "structure",
-      "title": "Raising",
-      "source": "src/judgment.ts:29",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "operations": {
-          "file": "./code/judgment/raising.ts",
-          "language": "typescript"
-        },
-        "laws": [
-          {
-            "says": "Each way raises a problem or leaves it, never lowers it",
-            "holds": "(function)"
+        "source": "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html",
+        "constants": {
+          "interpreter": {
+            "value": "#!/usr/bin/env bash",
+            "meaning": "The first line: the script is run by Bash, wherever it is installed"
           },
-          {
-            "says": "As the language says changes nothing",
-            "holds": "(function)"
+          "strict": {
+            "value": "set -euo pipefail",
+            "meaning": "Stops at an unset variable, a command that fails, a pipe whose part fails"
           },
-          {
-            "says": "Every warning becomes an error; an error and a blocking problem stay as they are",
-            "holds": "(function)"
+          "comment": {
+            "value": "#",
+            "meaning": "Opens a comment, to the end of the line"
           },
-          {
-            "says": "Raising codes makes the warnings of those codes errors, and leaves the others",
-            "holds": "(function)"
+          "space": {
+            "value": " ",
+            "meaning": "Separates the words of a command"
           },
-          {
-            "says": "The harder of two severities is one of them, at least as serious as both",
-            "holds": "(function)"
+          "quote": {
+            "value": "\"",
+            "meaning": "Around a word that must stay one word"
+          },
+          "and": {
+            "value": "&&",
+            "meaning": "Runs the next command only when the one before succeeded"
+          },
+          "open": {
+            "value": "(",
+            "meaning": "Opens a subshell: a change of directory in it stays in it"
+          },
+          "close": {
+            "value": ")",
+            "meaning": "Closes the subshell"
+          },
+          "cd": {
+            "value": "cd",
+            "meaning": "Changes the directory"
+          },
+          "assign": {
+            "value": "=",
+            "meaning": "Gives a variable its value"
+          },
+          "dollar": {
+            "value": "$",
+            "meaning": "Reads a variable"
+          },
+          "required": {
+            "value": "${1:?",
+            "meaning": "Opens the expansion of the first argument that stops the script, saying the rest, when it is missing"
+          },
+          "closeBrace": {
+            "value": "}",
+            "meaning": "Closes an expansion"
+          },
+          "here": {
+            "value": "$(dirname \"$0\")",
+            "meaning": "The directory of the script, wherever it is run from"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Between the steps of a path"
+          },
+          "endOfLine": {
+            "value": "\n",
+            "meaning": "Ends a line"
           }
-        ]
-      },
-      "result": [
-        {
-          "says": "Each way raises a problem or leaves it, never lowers it",
-          "draws": 100
-        },
-        {
-          "says": "As the language says changes nothing",
-          "draws": 100
-        },
-        {
-          "says": "Every warning becomes an error; an error and a blocking problem stay as they are",
-          "draws": 100
-        },
-        {
-          "says": "Raising codes makes the warnings of those codes errors, and leaves the others",
-          "draws": 100
-        },
-        {
-          "says": "The harder of two severities is one of them, at least as serious as both",
-          "draws": 100
         }
-      ],
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "languages.BashScriptsRead",
+      "kind": "language",
+      "title": "Bash",
+      "source": "src/languages.ts:533",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "tag": "bash",
+        "grammar": {
+          "module": "tree-sitter-bash/tree-sitter-bash.wasm"
+        },
+        "extensions": [
+          ".sh"
+        ],
+        "queries": {
+          "values": {
+            "value": "\n(string) @literal.template\n(raw_string) @literal.text\n(number) @literal.number",
+            "meaning": "The values written in a script: a text in double quotes (a template: what it expands is read on its own), a text in single quotes, a number"
+          },
+          "parts": {
+            "value": "\n(string (string_content) @literal.part)\n(string (expansion) @literal.substitution)\n(string (simple_expansion) @literal.substitution)\n(string (command_substitution) @literal.substitution)",
+            "meaning": "What a text in double quotes is made of: its fixed parts, what it expands"
+          },
+          "names": {
+            "value": "\n(variable_name) @name",
+            "meaning": "What is written like a value but names something: a variable"
+          },
+          "code": {
+            "value": "\n((command name: (command_name (word) @code.text)) (#eq? @code.text \"eval\"))",
+            "meaning": "Code made of a text: eval runs what a text says, which nobody can read"
+          }
+        },
+        "escapes": {
+          "mark": "\\",
+          "single": {
+            "\"": "\"",
+            "\\": "\\",
+            "$": "$",
+            "`": "`"
+          },
+          "numeric": [],
+          "keepUnknown": true
+        },
+        "examples": [
+          {
+            "code": "set -euo pipefail\nby=\"${1:?the name}\"\necho 'raw' 42\n",
+            "literals": [
+              "\"…\"",
+              "'raw'",
+              "42"
+            ]
+          },
+          {
+            "code": "cd \"$(dirname \"$0\")/..\"\n",
+            "literals": [
+              "\"…/..\"",
+              "\"…\""
+            ]
+          },
+          {
+            "code": "eval \"$command\"\n",
+            "literals": [
+              "\"…\""
+            ]
+          }
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "text-as-code": "query",
+          "read-back": "query"
+        }
+      },
+      "result": {
+        "examples": [
+          {
+            "code": "set -euo pipefail\nby=\"${1:?the name}\"\necho 'raw' 42\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "\"…\"",
+                "'raw'",
+                "42"
+              ],
+              "roles": [
+                "other",
+                "other",
+                "other"
+              ],
+              "values": [
+                "…",
+                "",
+                42
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "cd \"$(dirname \"$0\")/..\"\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "\"…/..\"",
+                "\"…\""
+              ],
+              "roles": [
+                "other",
+                "other"
+              ],
+              "values": [
+                "…/..",
+                "…"
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "eval \"$command\"\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "\"…\""
+              ],
+              "roles": [
+                "other"
+              ],
+              "values": [
+                "…"
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          }
+        ],
+        "aside": []
+      },
       "diagnostics": []
     },
     {
       "id": "languages.CssStyleSheets",
       "kind": "language",
       "title": "CSS style sheets",
-      "source": "src/languages.ts:117",
+      "source": "src/languages.ts:119",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2319,7 +2023,13 @@
               "--gap"
             ]
           }
-        ]
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "platform": "query",
+          "read-back": "query"
+        }
       },
       "result": {
         "examples": [
@@ -2347,6 +2057,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2371,6 +2082,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2401,6 +2113,7 @@
                 "--w"
               ],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2425,6 +2138,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2447,6 +2161,7 @@
               "outputs": [
                 "--gap"
               ],
+              "effects": [],
               "errors": 0
             }
           }
@@ -2567,7 +2282,12 @@
             "code": "<!DOCTYPE html>\n<style>.a { margin: 0 }</style>\n<script>const x = 1</script>\n",
             "literals": []
           }
-        ]
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "read-back": "query"
+        }
       },
       "result": {
         "examples": [
@@ -2592,6 +2312,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2628,6 +2349,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2652,6 +2374,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -2667,6 +2390,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           }
@@ -2746,7 +2470,7 @@
       "id": "languages.TypeScript",
       "kind": "language",
       "title": "TypeScript",
-      "source": "src/languages.ts:239",
+      "source": "src/languages.ts:244",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2963,7 +2687,19 @@
             "code": "interface E {\n  on: T;\n  in: Node<\"c\">\n}",
             "literals": []
           }
-        ]
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "imports": "query",
+          "platform": "query",
+          "effects": "analysis",
+          "parameters": "analysis",
+          "gives": "query",
+          "types": "analysis",
+          "text-as-code": "analysis",
+          "read-back": "query"
+        }
       },
       "result": {
         "examples": [
@@ -2985,6 +2721,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3012,6 +2749,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3036,6 +2774,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3066,6 +2805,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3096,6 +2836,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3117,6 +2858,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3153,6 +2895,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3172,6 +2915,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3187,6 +2931,7 @@
               "entry": true,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -3208,6 +2953,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 2
             }
           },
@@ -3223,6 +2969,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           }
@@ -3235,7 +2982,7 @@
       "id": "languages.TypeScriptLibraries",
       "kind": "standard",
       "title": "TypeScript's libraries of types",
-      "source": "src/languages.ts:196",
+      "source": "src/languages.ts:201",
       "fields": {
         "owner": "trame",
         "source": "TypeScript, the lib option and the declaration files under src/lib of the compiler",
@@ -3257,7 +3004,7 @@
       "id": "languages.WorldGlobals",
       "kind": "vocabulary",
       "title": "Globals that reach outside",
-      "source": "src/languages.ts:212",
+      "source": "src/languages.ts:217",
       "fields": {
         "owner": "trame",
         "words": {
@@ -3277,6 +3024,224 @@
           "Math.random": "Randomness",
           "new Date()": "The time: a date made of the current instant"
         }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "languages.Yaml",
+      "kind": "standard",
+      "title": "YAML",
+      "source": "src/languages.ts:426",
+      "fields": {
+        "owner": "trame",
+        "source": "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
+        "url": "https://yaml.org/spec/1.2.2/",
+        "constants": {
+          "colon": {
+            "value": ":",
+            "meaning": "Ends the key of an entry of a mapping (§ 8.2.2)"
+          },
+          "space": {
+            "value": " ",
+            "meaning": "Separates a key's colon, a sequence's dash or a comment's mark from what follows"
+          },
+          "dash": {
+            "value": "-",
+            "meaning": "Opens an entry of a block sequence (§ 8.2.1)"
+          },
+          "literal": {
+            "value": "|",
+            "meaning": "Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2)"
+          },
+          "comment": {
+            "value": "#",
+            "meaning": "Opens a comment, to the end of the line (§ 6.6)"
+          },
+          "endOfLine": {
+            "value": "\n",
+            "meaning": "Ends a line: a line feed (§ 5.4)"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "languages.YamlDocuments",
+      "kind": "language",
+      "title": "YAML documents",
+      "source": "src/languages.ts:478",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "tag": "yaml",
+        "grammar": {
+          "module": "@tree-sitter-grammars/tree-sitter-yaml/tree-sitter-yaml.wasm"
+        },
+        "extensions": [
+          ".yml",
+          ".yaml"
+        ],
+        "queries": {
+          "values": {
+            "value": "\n(double_quote_scalar) @literal.text\n(single_quote_scalar) @literal.text\n(plain_scalar (string_scalar) @literal.text)\n(integer_scalar) @literal.number\n(float_scalar) @literal.number\n(block_scalar) @literal.text",
+            "meaning": "The values written in a document: a text, quoted or not, a number, a literal block"
+          },
+          "parts": {
+            "value": "\n(double_quote_scalar (escape_sequence) @literal.escape)",
+            "meaning": "What a quoted text holds that is not written as it is: its escape sequences"
+          },
+          "names": {
+            "value": "\n(block_mapping_pair key: (flow_node (plain_scalar (string_scalar) @name)))\n(flow_pair key: (flow_node (plain_scalar (string_scalar) @name)))",
+            "meaning": "What is written like a value but names something: the key of an entry of a mapping"
+          }
+        },
+        "escapes": {
+          "mark": "\\",
+          "single": {
+            "0": "\u0000",
+            "a": "\u0007",
+            "b": "\b",
+            "t": "\t",
+            "n": "\n",
+            "v": "\u000b",
+            "f": "\f",
+            "r": "\r",
+            "e": "\u001b",
+            " ": " ",
+            "\"": "\"",
+            "/": "/",
+            "\\": "\\",
+            "N": "",
+            "_": " ",
+            "L": " ",
+            "P": " "
+          },
+          "numeric": [
+            {
+              "prefix": "x",
+              "radix": 16,
+              "digits": 2
+            },
+            {
+              "prefix": "u",
+              "radix": 16,
+              "digits": 4
+            },
+            {
+              "prefix": "U",
+              "radix": 16,
+              "digits": 8
+            }
+          ]
+        },
+        "examples": [
+          {
+            "code": "name: judgment\non:\n  pull_request:\n    branches: [main]\n",
+            "literals": [
+              "judgment",
+              "main"
+            ]
+          },
+          {
+            "code": "timeout: 30\nrun: |\n  npm ci\n",
+            "literals": [
+              "30",
+              "|\n  npm ci\n"
+            ]
+          },
+          {
+            "code": "text: 'single'\nother: \"a \\\"b\\\"\"\n",
+            "literals": [
+              "'single'",
+              "\"a \\\"b\\\"\""
+            ]
+          }
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "read-back": "query"
+        }
+      },
+      "result": {
+        "examples": [
+          {
+            "code": "name: judgment\non:\n  pull_request:\n    branches: [main]\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "judgment",
+                "main"
+              ],
+              "roles": [
+                "other",
+                "other"
+              ],
+              "values": [
+                "",
+                ""
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "timeout: 30\nrun: |\n  npm ci\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "30",
+                "|\n  npm ci\n"
+              ],
+              "roles": [
+                "other",
+                "other"
+              ],
+              "values": [
+                30,
+                ""
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "text: 'single'\nother: \"a \\\"b\\\"\"\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "'single'",
+                "\"a \\\"b\\\"\""
+              ],
+              "roles": [
+                "other",
+                "other"
+              ],
+              "values": [
+                "",
+                "\"\""
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          }
+        ],
+        "aside": []
       },
       "diagnostics": []
     },
@@ -3455,391 +3420,6 @@
       "diagnostics": []
     },
     {
-      "id": "obligations.Applied",
-      "kind": "requirement",
-      "title": "The decisions a shipment applies hold",
-      "source": "src/obligations.ts:86",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.AppliedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:347",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "The ADRs a reached node applies are to prove",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Checked",
-      "kind": "requirement",
-      "title": "The artefacts a shipment ships are checked",
-      "source": "src/obligations.ts:132",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "constants": {
-          "every": {
-            "value": "all",
-            "meaning": "The word of CheckWays that takes every check of the artefacts, those made by hand too"
-          }
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.CheckedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:366",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Checked by programs takes the checks a program runs",
-          "status": "passed"
-        },
-        {
-          "name": "Checked by all takes the checks by hand too",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.CheckWays",
-      "kind": "vocabulary",
-      "title": "Ways of checking",
-      "source": "src/obligations.ts:116",
-      "fields": {
-        "owner": "trame",
-        "words": {
-          "programs": "The checks a program of the SDLC runs: what a machine proves alone",
-          "all": "Every check of the artefacts, those made by hand and signed by a role too"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Identified",
-      "kind": "requirement",
-      "title": "Who calls a shipment's programs is identified",
-      "source": "src/obligations.ts:177",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.IdentifiedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of who calls",
-      "source": "src/obligations.ts:262",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "An audience that carries an identity, reached through an entry point, is a gap while nothing identifies it",
-          "status": "passed"
-        },
-        {
-          "name": "An audience that carries none is no gap",
-          "status": "passed"
-        },
-        {
-          "name": "An audience reached through several entry points is one gap",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Preceded",
-      "kind": "requirement",
-      "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:214",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.PrecededCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the stages",
-      "source": "src/obligations.ts:298",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Each shipment named that ships an artefact this one ships is to prove",
-          "status": "passed"
-        },
-        {
-          "name": "An artefact none of them ships is a gap",
-          "status": "passed"
-        },
-        {
-          "name": "A shipment named that ships none of its artefacts is not to prove",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Published",
-      "kind": "requirement",
-      "title": "What people decided is published",
-      "source": "src/obligations.ts:198",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.PublishedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of what is published",
-      "source": "src/obligations.ts:284",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "A reached declaration with a part not published yet is a gap",
-          "status": "passed"
-        },
-        {
-          "name": "A part changed after it was published is no gap: it is an error of the graph already",
-          "status": "passed"
-        },
-        {
-          "name": "Code, which a publication does not freeze, is no gap",
-          "status": "passed"
-        },
-        {
-          "name": "A declaration not reached is no gap",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Reviewed",
-      "kind": "requirement",
-      "title": "The data a shipment carries is reviewed",
-      "source": "src/obligations.ts:99",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.ReviewedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:356",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "The reviews of the data carried are to prove",
-          "status": "passed"
-        },
-        {
-          "name": "A carried dataset nothing reviews is a gap",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Ruled",
-      "kind": "requirement",
-      "title": "The project's rules hold",
-      "source": "src/obligations.ts:149",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.RuledCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:376",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Ruled takes the project's rules, not a library's",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Safe",
-      "kind": "requirement",
-      "title": "The packages a shipment uses are safe",
-      "source": "src/obligations.ts:162",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.SafeCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:385",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Safe takes the packages the reached code uses",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Served",
-      "kind": "requirement",
-      "title": "The product a shipment serves holds",
-      "source": "src/obligations.ts:50",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.ServedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the product served",
-      "source": "src/obligations.ts:337",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Served goes up to the goals and down to every requirement of them",
-          "status": "passed"
-        },
-        {
-          "name": "Code that serves nothing obliges nothing",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Verified",
-      "kind": "requirement",
-      "title": "The code a shipment ships is verified",
-      "source": "src/obligations.ts:35",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.VerifiedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:312",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "The scenarios verifying the reached code are to prove",
-          "status": "passed"
-        },
-        {
-          "name": "Reached code no scenario verifies, of the kinds named, is a gap",
-          "status": "passed"
-        },
-        {
-          "name": "A check whose program verifies reached code is to prove, and closes its gap",
-          "status": "passed"
-        },
-        {
-          "name": "A check made by hand is not to prove here, and leaves the gap",
-          "status": "passed"
-        },
-        {
-          "name": "A node is to prove once, for the first reached node that brought it in",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
@@ -3847,10 +3427,25 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.8.0"
+        "at": "../ci/releases/0.9.0"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:42",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../libs/judgment/releases/0.1.0"
       },
       "diagnostics": []
     },
@@ -3862,10 +3457,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g142"
+        "at": "../generations/g145"
       },
       "diagnostics": []
     },
@@ -4289,10 +3884,20 @@
       "diagnostics": []
     },
     {
+      "id": "product.CallersNamed",
+      "kind": "goal",
+      "title": "Who calls, named once",
+      "source": "src/product.ts:52",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "product.ChosenCommands",
       "kind": "goal",
       "title": "Commands chosen, not written again",
-      "source": "src/product.ts:59",
+      "source": "src/product.ts:67",
       "fields": {
         "owner": "trame"
       },
@@ -4342,7 +3947,7 @@
       "id": "product.SharedRules",
       "kind": "goal",
       "title": "Rules applied, not written again",
-      "source": "src/product.ts:44",
+      "source": "src/product.ts:45",
       "fields": {
         "owner": "trame"
       },
@@ -4352,7 +3957,7 @@
       "id": "product.VersionsThatHold",
       "kind": "goal",
       "title": "Versions that hold",
-      "source": "src/product.ts:51",
+      "source": "src/product.ts:59",
       "fields": {
         "owner": "trame"
       },
@@ -4864,6 +4469,51 @@
         "date": "2026-11-29",
         "what": "TypeScript, Trame's before: the language of every graph and of the programs assembled from it (its queries, its examples, the globals that reach outside, TypeScript's libraries of types), read through LanguageReading; and module typescript, the syntax elements of a program (Trame's assembly writes with them, a page its scripts)",
         "fingerprint": "827086b849897022",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_35_0",
+      "kind": "release",
+      "title": "Version 0.35.0",
+      "source": "src/releases.ts:532",
+      "fields": {
+        "owner": "trame",
+        "version": "0.35.0",
+        "date": "2026-12-01",
+        "what": "What judges left std for the judgment library (P4): the families of obligations, the rules, the ways of judging, the effects and the seal; what is left of obligations leads the generations frozen with std 0.34.0 to it. Its languages say how their drivers answer the checks every body owes",
+        "fingerprint": "c5fbcfd17737157d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_36_0",
+      "kind": "release",
+      "title": "Version 0.36.0",
+      "source": "src/releases.ts:545",
+      "fields": {
+        "owner": "trame",
+        "version": "0.36.0",
+        "date": "2026-12-01",
+        "what": "YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used",
+        "fingerprint": "305f36686bff99bc",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_36_1",
+      "kind": "release",
+      "title": "Version 0.36.1",
+      "source": "src/releases.ts:558",
+      "fields": {
+        "owner": "trame",
+        "version": "0.36.1",
+        "date": "2026-12-01",
+        "what": "The Bash language is titled as it reads: read as Bash",
+        "fingerprint": "43176b631b6b7b5e",
         "language": "shared"
       },
       "diagnostics": []
@@ -5804,198 +5454,6 @@
       "diagnostics": []
     },
     {
-      "id": "rules.Directions",
-      "kind": "vocabulary",
-      "title": "Directions",
-      "source": "src/rules.ts:22",
-      "fields": {
-        "owner": "trame",
-        "words": {
-          "out": "From the node, along the edge: what it serves, what it depends on",
-          "in": "Toward the node, against the edge: what serves it, what depends on it"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "rules.Linked",
-      "kind": "requirement",
-      "title": "As many links as asked",
-      "source": "src/rules.ts:128",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "rules.LinkedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of as many links as asked",
-      "source": "src/rules.ts:229",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "An entry point calling a third party without a scenario that verifies it is found",
-          "status": "passed"
-        },
-        {
-          "name": "At most one: two are too many",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "rules.NeverReaches",
-      "kind": "requirement",
-      "title": "A node never reaches what it must not",
-      "source": "src/rules.ts:109",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
-      ]
-    },
-    {
-      "id": "rules.NeverReachesCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of a node that never reaches what it must not",
-      "source": "src/rules.ts:214",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "A renderer that reaches the prelude from afar is found, with what it reaches; one that does not is not",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "rules.Reaches",
-      "kind": "requirement",
-      "title": "A node reaches what it must",
-      "source": "src/rules.ts:93",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
-      ]
-    },
-    {
-      "id": "rules.ReachesCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of a node that reaches what it must",
-      "source": "src/rules.ts:198",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "An ADR that serves a goal, directly or through a requirement, reaches it; one that serves nothing does not",
-          "status": "passed"
-        },
-        {
-          "name": "A library's nodes are not judged unless asked",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "rules.WithoutEffects",
-      "kind": "requirement",
-      "title": "Effects a node may not have",
-      "source": "src/rules.ts:149",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "rules.WithoutEffectsCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of effects a node may not have",
-      "source": "src/rules.ts:245",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "A read that writes is found, with the effect and the dependency that brings it; a write that writes is not judged",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "rules.WordsOf",
-      "kind": "requirement",
-      "title": "Words of a vocabulary",
-      "source": "src/rules.ts:172",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "rules.WordsOfCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of words of a vocabulary",
-      "source": "src/rules.ts:261",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "A port that declares an effect the vocabulary does not know is found, with that word only",
-          "status": "passed"
-        },
-        {
-          "name": "The words of a port that says its effects method by method are read too",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
       "id": "running.ClockStopped",
       "kind": "function",
       "title": "A clock stopped",
@@ -6213,34 +5671,10 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.CommandsMade",
-      "kind": "scenario",
-      "title": "Commands are made for each effect",
-      "source": "src/scenarios.ts:458",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "commands": "effects.Commands",
-          "effects": "effects.Effects",
-          "data": "scenarios.ScenarioData",
-          "checks": "scenarios.ScenarioChecks"
-        },
-        "body": "(function)"
-      },
-      "result": [
-        {
-          "name": "A command is made for each effect, from its text, which it keeps as it is",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
-      "source": "src/scenarios.ts:502",
+      "source": "src/scenarios.ts:429",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6282,7 +5716,7 @@
       "id": "scenarios.DrawsKeepTheirPromise",
       "kind": "scenario",
       "title": "Seeded draws keep their promise",
-      "source": "src/scenarios.ts:474",
+      "source": "src/scenarios.ts:401",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6318,7 +5752,7 @@
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
-      "source": "src/scenarios.ts:625",
+      "source": "src/scenarios.ts:552",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6330,7 +5764,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:711",
+      "source": "src/scenarios.ts:638",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6347,7 +5781,7 @@
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "In memory",
-      "source": "src/scenarios.ts:52",
+      "source": "src/scenarios.ts:50",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6356,54 +5790,10 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.JudgedAsTheLanguage",
-      "kind": "scenario",
-      "title": "Judged as the language says",
-      "source": "src/scenarios.ts:426",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "judge": "judgment.Hardening",
-          "checks": "scenarios.ScenarioChecks"
-        },
-        "body": "(function)"
-      },
-      "result": [
-        {
-          "name": "As the language says, a warning stays a warning and an error an error",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "scenarios.JudgedStrictly",
-      "kind": "scenario",
-      "title": "Judged strictly",
-      "source": "src/scenarios.ts:441",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "judge": "judgment.Hardening",
-          "checks": "scenarios.ScenarioChecks"
-        },
-        "body": "(function)"
-      },
-      "result": [
-        {
-          "name": "Strictly, a warning becomes an error, and an error and a blocking problem stay as they are",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
       "id": "scenarios.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:95",
+      "source": "src/scenarios.ts:93",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6415,7 +5805,7 @@
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
-      "source": "src/scenarios.ts:562",
+      "source": "src/scenarios.ts:489",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6454,7 +5844,7 @@
       "id": "scenarios.LinesReadAnswersWritten",
       "kind": "scenario",
       "title": "A command's line read, its answer written",
-      "source": "src/scenarios.ts:669",
+      "source": "src/scenarios.ts:596",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6491,7 +5881,7 @@
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
-      "source": "src/scenarios.ts:323",
+      "source": "src/scenarios.ts:297",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6528,7 +5918,7 @@
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
-      "source": "src/scenarios.ts:364",
+      "source": "src/scenarios.ts:338",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6565,7 +5955,7 @@
       "id": "scenarios.PullRequestOpened",
       "kind": "scenario",
       "title": "A pull request opened",
-      "source": "src/scenarios.ts:285",
+      "source": "src/scenarios.ts:259",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6605,7 +5995,7 @@
       "id": "scenarios.ReadInTheEngine",
       "kind": "binding",
       "title": "Read by the engine that builds",
-      "source": "src/scenarios.ts:82",
+      "source": "src/scenarios.ts:80",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6617,7 +6007,7 @@
       "id": "scenarios.RepositoryInMemoryKeeps",
       "kind": "scenario",
       "title": "A repository kept in memory",
-      "source": "src/scenarios.ts:403",
+      "source": "src/scenarios.ts:377",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6647,7 +6037,7 @@
       "id": "scenarios.RunningInMemory",
       "kind": "scenario",
       "title": "Running, in memory",
-      "source": "src/scenarios.ts:584",
+      "source": "src/scenarios.ts:511",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6694,7 +6084,7 @@
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:131",
+      "source": "src/scenarios.ts:110",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6705,7 +6095,7 @@
       "id": "scenarios.ScenarioCommand",
       "kind": "decision",
       "title": "A command's line, in the scenarios",
-      "source": "src/scenarios.ts:638",
+      "source": "src/scenarios.ts:565",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6788,7 +6178,7 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:179",
+      "source": "src/scenarios.ts:155",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6843,7 +6233,6 @@
             "error": "The page broke",
             "language": "fr"
           },
-          "command": "SELECT 1",
           "repository": {
             "name": "owner/project",
             "settings": {
@@ -6997,7 +6386,7 @@
       "id": "scenarios.ScenarioLanguage",
       "kind": "decision",
       "title": "The language of the library's scenarios",
-      "source": "src/scenarios.ts:126",
+      "source": "src/scenarios.ts:105",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7010,7 +6399,7 @@
       "id": "scenarios.ScenarioPropagation",
       "kind": "function",
       "title": "How the scenarios' versions are carried",
-      "source": "src/scenarios.ts:260",
+      "source": "src/scenarios.ts:234",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7025,7 +6414,7 @@
       "id": "scenarios.ScenarioPullRequests",
       "kind": "function",
       "title": "How the scenarios' pull requests are opened",
-      "source": "src/scenarios.ts:250",
+      "source": "src/scenarios.ts:224",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7040,7 +6429,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:270",
+      "source": "src/scenarios.ts:244",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7049,32 +6438,10 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.Strict",
-      "kind": "environment",
-      "title": "Strict",
-      "source": "src/scenarios.ts:108",
-      "fields": {
-        "owner": "trame"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "scenarios.StrictJudgment",
-      "kind": "binding",
-      "title": "Judged strictly",
-      "source": "src/scenarios.ts:114",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "A project that leaves nothing to watch chooses it; the library plays it here, through its port, as such a project would."
-      },
-      "diagnostics": []
-    },
-    {
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:46",
+      "source": "src/scenarios.ts:44",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -7085,7 +6452,7 @@
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
-      "source": "src/scenarios.ts:536",
+      "source": "src/scenarios.ts:463",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7115,7 +6482,7 @@
       "id": "scenarios.WaitingAsAPersonWould",
       "kind": "binding",
       "title": "Waiting on the machine",
-      "source": "src/scenarios.ts:68",
+      "source": "src/scenarios.ts:66",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7194,16 +6561,6 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
-            "node": "judgment.HarderNeverSofter",
-            "via": "judgment.AsTheLanguageSays",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "access.SaysItsAudience",
-            "via": "obligations.Identified",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
             "node": "platform.DeviceAsPorts",
             "via": "platform.AnimationFrames",
             "obligation": "sdlc.DecisionsApplied"
@@ -7259,11 +6616,6 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
-            "node": "scenarios.CommandsMade",
-            "via": "effects.Commands",
-            "obligation": "sdlc.FunctionsVerified"
-          },
-          {
             "node": "commands/scenarios.BuildWritesTheDocuments",
             "via": "engine.ProjectCompiledHere",
             "obligation": "sdlc.FunctionsVerified"
@@ -7309,16 +6661,6 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
-            "node": "scenarios.JudgedAsTheLanguage",
-            "via": "judgment.AsTheLanguageSays",
-            "obligation": "sdlc.FunctionsVerified"
-          },
-          {
-            "node": "scenarios.JudgedStrictly",
-            "via": "judgment.EveryWarning",
-            "obligation": "sdlc.FunctionsVerified"
-          },
-          {
             "node": "scenarios.DeviceInMemory",
             "via": "platform.AwakeInMemory",
             "obligation": "sdlc.FunctionsVerified"
@@ -7352,81 +6694,6 @@
             "node": "tooling.PlaywrightPackage",
             "via": "tooling.PlaywrightBrowser",
             "obligation": "sdlc.PackagesSafe"
-          },
-          {
-            "node": "obligations.Applied",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Checked",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Identified",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Preceded",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Published",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Reviewed",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Ruled",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Safe",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Served",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Verified",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "rules.Linked",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "rules.NeverReaches",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "rules.Reaches",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "rules.WithoutEffects",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "rules.WordsOf",
-            "via": "access.Anyone",
-            "obligation": "sdlc.RequirementsServed"
           }
         ],
         "gaps": [],
@@ -7459,9 +6726,6 @@
           "ecmascript.EcmaScriptTypes",
           "ecmascript.TextAsCode",
           "ecmascript.UnicodeEscape",
-          "effects.Commands",
-          "effects.Effects",
-          "effects.PlatformEffects",
           "engine.EngineAsAProvider",
           "engine.EngineWords",
           "engine.LanguageReading",
@@ -7475,17 +6739,16 @@
           "html.Css",
           "html.Html",
           "html.Svg",
-          "judgment.AsTheLanguageSays",
-          "judgment.EveryWarning",
-          "judgment.Hardening",
-          "judgment.HarderNeverSofter",
-          "judgment.Raising",
+          "languages.BashScripts",
+          "languages.BashScriptsRead",
           "languages.CssStyleSheets",
           "languages.HtmlMarkup",
           "languages.TreeSitterQueries",
           "languages.TypeScript",
           "languages.TypeScriptLibraries",
           "languages.WorldGlobals",
+          "languages.Yaml",
+          "languages.YamlDocuments",
           "measures.Iso8601",
           "measures.LanguageTags",
           "measures.Ratio",
@@ -7494,28 +6757,8 @@
           "measures.Time",
           "measures.UnitsOfMeasure",
           "measures.UnitSymbols",
-          "obligations.Applied",
-          "obligations.AppliedCriteria",
-          "obligations.Checked",
-          "obligations.CheckedCriteria",
-          "obligations.CheckWays",
-          "obligations.Identified",
-          "obligations.IdentifiedCriteria",
-          "obligations.Preceded",
-          "obligations.PrecededCriteria",
-          "obligations.Published",
-          "obligations.PublishedCriteria",
-          "obligations.Reviewed",
-          "obligations.ReviewedCriteria",
-          "obligations.Ruled",
-          "obligations.RuledCriteria",
-          "obligations.Safe",
-          "obligations.SafeCriteria",
-          "obligations.Served",
-          "obligations.ServedCriteria",
-          "obligations.Verified",
-          "obligations.VerifiedCriteria",
           "packages.ContinuousIntegration",
+          "packages.Judgment",
           "packages.Language",
           "packages.People",
           "patterns.AbstractFactory",
@@ -7546,6 +6789,7 @@
           "platform.StartsWithThePage",
           "platform.TimeTurned",
           "platform.WrittenSpeech",
+          "product.CallersNamed",
           "product.ChosenCommands",
           "product.CitedNotCopied",
           "product.KnownDesigns",
@@ -7576,17 +6820,6 @@
           "repository.RepositoryKept",
           "repository.RepositoryParts",
           "repository.RepositoryThroughItsApi",
-          "rules.Directions",
-          "rules.Linked",
-          "rules.LinkedCriteria",
-          "rules.NeverReaches",
-          "rules.NeverReachesCriteria",
-          "rules.Reaches",
-          "rules.ReachesCriteria",
-          "rules.WithoutEffects",
-          "rules.WithoutEffectsCriteria",
-          "rules.WordsOf",
-          "rules.WordsOfCriteria",
           "running.ClockStopped",
           "running.HttpServing",
           "running.LinesInMemory",
@@ -7603,14 +6836,11 @@
           "running.StandardOutput",
           "running.TheClock",
           "running.Waiting",
-          "scenarios.CommandsMade",
           "scenarios.DeviceInMemory",
           "scenarios.DrawsKeepTheirPromise",
           "scenarios.FormatsOfTheScenarios",
           "scenarios.HowTheScenariosRun",
           "scenarios.InMemory",
-          "scenarios.JudgedAsTheLanguage",
-          "scenarios.JudgedStrictly",
           "scenarios.LanguageJudgment",
           "scenarios.LanguagesRead",
           "scenarios.LinesReadAnswersWritten",
@@ -7627,8 +6857,6 @@
           "scenarios.ScenarioPropagation",
           "scenarios.ScenarioPullRequests",
           "scenarios.ScenarioSettings",
-          "scenarios.Strict",
-          "scenarios.StrictJudgment",
           "scenarios.Test",
           "scenarios.ToolingInMemory",
           "scenarios.WaitingAsAPersonWould",
@@ -7796,7 +7024,7 @@
       },
       "result": {
         "path": "../.github/workflows/std-pull-request.yml",
-        "code": "d7aac953"
+        "code": "d3fb85e4"
       },
       "diagnostics": []
     },
@@ -7853,7 +7081,7 @@
       },
       "result": {
         "path": "src",
-        "code": "c2bce9f1"
+        "code": "ab6c6bd7"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8203,9 +7431,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/commands/releases/0.6.1"
+        "at": "../libs/commands/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -8229,9 +7457,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/documents/releases/0.6.1"
+        "at": "../libs/documents/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -8530,7 +7758,6 @@
           "exit": "system.ExitStatus",
           "values": "algebra.ValueTypes",
           "sequences": "algebra.Sequences",
-          "counts": "algebra.Counts",
           "say": "tooling.LineWords"
         },
         "body": {
@@ -10818,27 +10045,27 @@
   "edges": [
     {
       "from": "access.Anyone",
-      "to": "product.SharedRules",
+      "to": "product.CallersNamed",
       "kind": "serves"
     },
     {
       "from": "access.SaysItsAudience",
-      "to": "product.SharedRules",
+      "to": "product.CallersNamed",
       "kind": "serves"
     },
     {
       "from": "access.SaysItsAudience",
-      "to": "obligations.Identified",
+      "to": "judgment/obligations.Identified",
       "kind": "appliedBy"
     },
     {
       "from": "access.TheOperators",
-      "to": "product.SharedRules",
+      "to": "product.CallersNamed",
       "kind": "serves"
     },
     {
       "from": "access.TheSystem",
-      "to": "product.SharedRules",
+      "to": "product.CallersNamed",
       "kind": "serves"
     },
     {
@@ -11167,21 +10394,6 @@
       "kind": "serves"
     },
     {
-      "from": "effects.Commands",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "effects.Commands",
-      "to": "effects.Effects",
-      "kind": "deps"
-    },
-    {
-      "from": "effects.Effects",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
       "from": "engine.EngineAsAProvider",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -11282,64 +10494,24 @@
       "kind": "serves"
     },
     {
-      "from": "judgment.AsTheLanguageSays",
-      "to": "product.RealizedOnce",
+      "from": "languages.BashScripts",
+      "to": "product.CitedNotCopied",
       "kind": "serves"
     },
     {
-      "from": "judgment.AsTheLanguageSays",
-      "to": "judgment.Hardening",
-      "kind": "implements"
+      "from": "languages.BashScriptsRead",
+      "to": "languages.BashScripts",
+      "kind": "standard"
     },
     {
-      "from": "judgment.AsTheLanguageSays",
-      "to": "judgment.Raising",
-      "kind": "deps"
+      "from": "languages.BashScriptsRead",
+      "to": "languages.TreeSitterQueries",
+      "kind": "queryLanguage"
     },
     {
-      "from": "judgment.EveryWarning",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "judgment.EveryWarning",
-      "to": "judgment.Hardening",
-      "kind": "implements"
-    },
-    {
-      "from": "judgment.EveryWarning",
-      "to": "judgment.Raising",
-      "kind": "deps"
-    },
-    {
-      "from": "judgment.HarderNeverSofter",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
-      "from": "judgment.HarderNeverSofter",
-      "to": "judgment.Raising",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "judgment.HarderNeverSofter",
-      "to": "judgment.Hardening",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "judgment.HarderNeverSofter",
-      "to": "judgment.AsTheLanguageSays",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "judgment.HarderNeverSofter",
-      "to": "judgment.EveryWarning",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "judgment.Raising",
-      "to": "product.SharedOperations",
-      "kind": "serves"
+      "from": "languages.BashScriptsRead",
+      "to": "engine.LanguageReading",
+      "kind": "reader"
     },
     {
       "from": "languages.CssStyleSheets",
@@ -11397,6 +10569,26 @@
       "kind": "serves"
     },
     {
+      "from": "languages.Yaml",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "languages.YamlDocuments",
+      "to": "languages.Yaml",
+      "kind": "standard"
+    },
+    {
+      "from": "languages.YamlDocuments",
+      "to": "languages.TreeSitterQueries",
+      "kind": "queryLanguage"
+    },
+    {
+      "from": "languages.YamlDocuments",
+      "to": "engine.LanguageReading",
+      "kind": "reader"
+    },
+    {
       "from": "measures.Iso8601",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11442,127 +10634,12 @@
       "kind": "language"
     },
     {
-      "from": "obligations.Applied",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.AppliedCriteria",
-      "to": "obligations.Applied",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Checked",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.Checked",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "obligations.CheckedCriteria",
-      "to": "obligations.Checked",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.CheckWays",
-      "to": "product.SharedRules",
+      "from": "packages.ContinuousIntegration",
+      "to": "product.VersionsThatHold",
       "kind": "serves"
     },
     {
-      "from": "obligations.Identified",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.IdentifiedCriteria",
-      "to": "obligations.Identified",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Preceded",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.PrecededCriteria",
-      "to": "obligations.Preceded",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Published",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.PublishedCriteria",
-      "to": "obligations.Published",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Reviewed",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.Reviewed",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "obligations.ReviewedCriteria",
-      "to": "obligations.Reviewed",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Ruled",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.RuledCriteria",
-      "to": "obligations.Ruled",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Safe",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.SafeCriteria",
-      "to": "obligations.Safe",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Served",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.ServedCriteria",
-      "to": "obligations.Served",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Verified",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.Verified",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "obligations.VerifiedCriteria",
-      "to": "obligations.Verified",
-      "kind": "accepts"
-    },
-    {
-      "from": "packages.ContinuousIntegration",
+      "from": "packages.Judgment",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -12852,6 +11929,126 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_35_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_4_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -13317,81 +12514,6 @@
       "kind": "appliedBy"
     },
     {
-      "from": "rules.Directions",
-      "to": "product.SharedRules",
-      "kind": "serves"
-    },
-    {
-      "from": "rules.Linked",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "rules.Linked",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "rules.LinkedCriteria",
-      "to": "rules.Linked",
-      "kind": "accepts"
-    },
-    {
-      "from": "rules.NeverReaches",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "rules.NeverReaches",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "rules.NeverReachesCriteria",
-      "to": "rules.NeverReaches",
-      "kind": "accepts"
-    },
-    {
-      "from": "rules.Reaches",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "rules.ReachesCriteria",
-      "to": "rules.Reaches",
-      "kind": "accepts"
-    },
-    {
-      "from": "rules.WithoutEffects",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "rules.WithoutEffects",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "rules.WithoutEffectsCriteria",
-      "to": "rules.WithoutEffects",
-      "kind": "accepts"
-    },
-    {
-      "from": "rules.WordsOf",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "rules.WordsOf",
-      "to": "algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "rules.WordsOfCriteria",
-      "to": "rules.WordsOf",
-      "kind": "accepts"
-    },
-    {
       "from": "running.ClockStopped",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -13540,36 +12662,6 @@
       "from": "running.StandardOutput",
       "to": "running.LinesPrinted",
       "kind": "implements"
-    },
-    {
-      "from": "scenarios.CommandsMade",
-      "to": "effects.Commands",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.CommandsMade",
-      "to": "scenarios.Test",
-      "kind": "env"
-    },
-    {
-      "from": "scenarios.CommandsMade",
-      "to": "effects.Commands",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.CommandsMade",
-      "to": "effects.Effects",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.CommandsMade",
-      "to": "scenarios.ScenarioData",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.CommandsMade",
-      "to": "scenarios.ScenarioChecks",
-      "kind": "deps"
     },
     {
       "from": "scenarios.DeviceInMemory",
@@ -13723,11 +12815,6 @@
     },
     {
       "from": "scenarios.HowTheScenariosRun",
-      "to": "scenarios.StrictJudgment",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.ReadInTheEngine",
       "kind": "appliedBy"
     },
@@ -13817,48 +12904,8 @@
       "kind": "serves"
     },
     {
-      "from": "scenarios.JudgedAsTheLanguage",
-      "to": "judgment.AsTheLanguageSays",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.JudgedAsTheLanguage",
-      "to": "scenarios.Test",
-      "kind": "env"
-    },
-    {
-      "from": "scenarios.JudgedAsTheLanguage",
-      "to": "judgment.Hardening",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.JudgedAsTheLanguage",
-      "to": "scenarios.ScenarioChecks",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.JudgedStrictly",
-      "to": "judgment.EveryWarning",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.JudgedStrictly",
-      "to": "scenarios.Strict",
-      "kind": "env"
-    },
-    {
-      "from": "scenarios.JudgedStrictly",
-      "to": "judgment.Hardening",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.JudgedStrictly",
-      "to": "scenarios.ScenarioChecks",
-      "kind": "deps"
-    },
-    {
       "from": "scenarios.LanguageJudgment",
-      "to": "judgment.AsTheLanguageSays",
+      "to": "judgment/hardening.AsTheLanguageSays",
       "kind": "chooses"
     },
     {
@@ -14397,26 +13444,6 @@
       "kind": "serves"
     },
     {
-      "from": "scenarios.StrictJudgment",
-      "to": "judgment.EveryWarning",
-      "kind": "chooses"
-    },
-    {
-      "from": "scenarios.StrictJudgment",
-      "to": "scenarios.Strict",
-      "kind": "environments"
-    },
-    {
-      "from": "scenarios.StrictJudgment",
-      "to": "patterns.Strategy",
-      "kind": "follows"
-    },
-    {
-      "from": "scenarios.StrictJudgment",
-      "to": "product.RealizedOnce",
-      "kind": "serves"
-    },
-    {
       "from": "scenarios.ToolingInMemory",
       "to": "tooling.FilesInMemory",
       "kind": "verifies"
@@ -14483,7 +13510,7 @@
     },
     {
       "from": "sdlc.CallersIdentified",
-      "to": "obligations.Identified",
+      "to": "judgment/obligations.Identified",
       "kind": "applies"
     },
     {
@@ -14493,7 +13520,7 @@
     },
     {
       "from": "sdlc.DataReviewed",
-      "to": "obligations.Reviewed",
+      "to": "judgment/obligations.Reviewed",
       "kind": "applies"
     },
     {
@@ -14503,7 +13530,7 @@
     },
     {
       "from": "sdlc.DecisionsApplied",
-      "to": "obligations.Applied",
+      "to": "judgment/obligations.Applied",
       "kind": "applies"
     },
     {
@@ -14513,7 +13540,7 @@
     },
     {
       "from": "sdlc.FunctionsVerified",
-      "to": "obligations.Verified",
+      "to": "judgment/obligations.Verified",
       "kind": "applies"
     },
     {
@@ -14533,7 +13560,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "obligations.Safe",
+      "to": "judgment/obligations.Safe",
       "kind": "applies"
     },
     {
@@ -14558,7 +13585,7 @@
     },
     {
       "from": "sdlc.RequirementsServed",
-      "to": "obligations.Served",
+      "to": "judgment/obligations.Served",
       "kind": "applies"
     },
     {
@@ -14568,7 +13595,7 @@
     },
     {
       "from": "sdlc.RulesHeld",
-      "to": "obligations.Ruled",
+      "to": "judgment/obligations.Ruled",
       "kind": "applies"
     },
     {
@@ -15014,11 +14041,6 @@
     {
       "from": "tooling.CommandLines",
       "to": "algebra.Sequences",
-      "kind": "deps"
-    },
-    {
-      "from": "tooling.CommandLines",
-      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

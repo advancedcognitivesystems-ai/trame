@@ -44,10 +44,13 @@ const body = ({ syntax, modules, layout, specifiers, comment, text, value, attri
     const g = a.host.graph
     const dir = join(a.out, layout.provision)
     const values: unknown[] = []
+    // The module each block calls is what the file imports, read back as such (since g144); its values follow.
+    const imports: string[] = []
     const blocks = items.map((p) => {
       const width = counts.largest([modules.source.length, ...p.variables.map((v) => v.name.length)])
       const source = sourceOf(dir, p.module)
-      values.push(source, ...p.variables.map((v) => v.value))
+      imports.push(source)
+      values.push(...p.variables.map((v) => v.value))
       return [
         comment(messages.provisionedModule(g.view(p.node).title, refOf(p.node))),
         block(meta(p.node).id ?? modules.module, [
@@ -65,7 +68,7 @@ const body = ({ syntax, modules, layout, specifiers, comment, text, value, attri
       ...blocks.flatMap((b, i) => (sequences.isFirst(i) ? [b] : [blankLine, b])),
       blankLine,
     ]
-    return [{ path: join(dir, modules.main), content: lines.join(syntax.endOfLine), values }]
+    return [{ path: join(dir, modules.main), content: lines.join(syntax.endOfLine), values, imports }]
   }
 
   return { emitProvision }

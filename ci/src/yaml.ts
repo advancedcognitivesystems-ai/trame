@@ -1,8 +1,8 @@
 /** Continuous integration · YAML */
 
-import { standard } from "#trame/kinds/standard"
 import { syntax } from "#trame/kinds/syntax"
 import { OneWriterPerPlace } from "./product"
+import { Yaml, YamlDocuments } from "#std/languages"
 
 // The YAML a workflow is written in: a writer builds the document as nodes (mappings with their keys in order,
 // sequences, texts, numbers, literal blocks), and one syntax element writes them in the block style.
@@ -20,26 +20,6 @@ export interface YamlNode {
 }
 
 /**
- * YAML
- * The marks of a YAML document in the block style: what ends a key, opens an entry of a sequence, opens a literal block,
- * opens a comment, ends a line.
- */
-export const Yaml = standard({
-  owner: "trame",
-  serves: [OneWriterPerPlace],
-  source: "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
-  url: "https://yaml.org/spec/1.2.2/",
-  constants: {
-    colon: { value: ":", meaning: "Ends the key of an entry of a mapping (§ 8.2.2)" },
-    space: { value: " ", meaning: "Separates a key's colon, a sequence's dash or a comment's mark from what follows" },
-    dash: { value: "-", meaning: "Opens an entry of a block sequence (§ 8.2.1)" },
-    literal: { value: "|", meaning: "Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2)" },
-    comment: { value: "#", meaning: "Opens a comment, to the end of the line (§ 6.6)" },
-    endOfLine: { value: "\n", meaning: "Ends a line: a line feed (§ 5.4)" },
-  },
-})
-
-/**
  * A YAML document
  * The comment lines that head it, then its nodes in the block style: a key and its text on one line, a key alone over
  * what it holds, one level deeper; an entry of a sequence after a dash, a mapping in it starting on the dash's line;
@@ -49,6 +29,8 @@ export const Yaml = standard({
 export const YamlDocument = syntax({
   owner: "trame",
   standard: Yaml,
+  // What it writes is read back in YAML (std 0.36.0): each example must follow the grammar.
+  language: YamlDocuments,
   section: "§ 8.2 Block collection styles; § 7.3.1 Double-quoted style",
   url: "https://yaml.org/spec/1.2.2/#82-block-collection-styles",
   constants: {

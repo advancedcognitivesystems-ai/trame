@@ -4,7 +4,7 @@
 // release's own record is written after its sources are copied, so it is not in its own copy.
 
 import { release } from "#trame/kinds/release"
-import { ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold } from "./product"
+import { CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold } from "./product"
 
 /**
  * Version 0.1.0
@@ -524,4 +524,43 @@ export const R0_34_0 = release({
   fingerprint: "827086b849897022",
   language: "shared",
   serves: [ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.35.0
+ */
+export const R0_35_0 = release({
+  owner: "trame",
+  version: "0.35.0",
+  date: "2026-12-01",
+  what: "What judges left std for the judgment library (P4): the families of obligations, the rules, the ways of judging, the effects and the seal; what is left of obligations leads the generations frozen with std 0.34.0 to it. Its languages say how their drivers answer the checks every body owes",
+  fingerprint: "c5fbcfd17737157d",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.36.0
+ */
+export const R0_36_0 = release({
+  owner: "trame",
+  version: "0.36.0",
+  date: "2026-12-01",
+  what: "YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used",
+  fingerprint: "305f36686bff99bc",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.36.1
+ */
+export const R0_36_1 = release({
+  owner: "trame",
+  version: "0.36.1",
+  date: "2026-12-01",
+  what: "The Bash language is titled as it reads: read as Bash",
+  fingerprint: "43176b631b6b7b5e",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })

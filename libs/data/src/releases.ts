@@ -96,3 +96,16 @@ export const R0_5_1 = release({
   language: "shared",
   serves: [DataDescribedOnce],
 })
+
+/**
+ * Version 0.6.0
+ */
+export const R0_6_0 = release({
+  owner: "trame",
+  version: "0.6.0",
+  date: "2026-12-01",
+  what: "Commands and the families of obligations from the judgment library (P4), on std 0.35.0",
+  fingerprint: "fc6e6c5e1c6d8381",
+  language: "shared",
+  serves: [DataDescribedOnce],
+})

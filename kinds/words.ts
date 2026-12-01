@@ -263,7 +263,7 @@ const body = () => ({
   implementationReached: (module?: string, name?: string, global?: string, member?: string) =>
     module !== undefined ? (name !== undefined ? `${name} of ${module}` : module) : member !== undefined ? `${global}.${member}` : `${global}`,
   implementationReachesUnsaid: (what: string, where: string) =>
-    `Reaches ${what} (${where}), and nobody says what it may do: the platform's table in std (PlatformEffects), or the package of the graph that names it (declaredEffects). What cannot be known cannot be promised`,
+    `Reaches ${what} (${where}), and nobody says what it may do: the platform's table in the judgment library (PlatformEffects), Terraform's (TerraformEffects) for a resource, or the package of the graph that names it (declaredEffects). What cannot be known cannot be promised`,
   implementationReachesBeyond: (what: string, effects: string, where: string) =>
     `Reaches ${what} (${where}), which may ${effects}: more than its ports promise`,
   packageEffects: () => "What it may do",
@@ -522,6 +522,12 @@ const body = () => ({
   languageDefinedBy: () => "Defined by",
   languageNotPlayed: () => "not played",
   languageChecked: () => "Checked",
+  languageAnswers: () => "How its driver answers each check every body owes",
+  languageCheck: () => "Check",
+  languageAnsweredBy: () => "Answered by",
+  languageUnanswered: () => "unanswered: a warning on each body",
+  languageAnswersNoCheck: (check: string) => `answers ${check}, which is no check a body owes`,
+  languageAnswersNoWay: (check: string, way: string) => `answers ${check} by ${way}, which is no way of answering one`,
   patternAddress: () => "Address",
   syntaxSyntaxElement: () => "Syntax element",
   syntaxSyntaxElements: () => "Syntax elements",

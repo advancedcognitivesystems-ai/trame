@@ -39,6 +39,7 @@ const body: BodyOf<typeof WebTreeSitter> = async ({ messages }) => {
 
   return {
     aside: (grammar, query) => [...new Set(queryOf(languageOf(grammar.module), query).predicates.flat().map((p) => p.operator))],
+    captures: (grammar, query) => [...queryOf(languageOf(grammar.module), query).captureNames],
     async load(grammar) {
       if (!languages.has(grammar.module)) languages.set(grammar.module, await Language.load(resolve(grammar.module)))
     },

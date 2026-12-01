@@ -1,6 +1,6 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 30 November 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 1 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="NextVersion"></a>
 
@@ -28,10 +28,10 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The questions of the machine](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 25 November 2026 by claude  |
+| 1 | produce | [The questions of the machine](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 1 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The questions of the machine](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 25 November 2026 by claude  |
-| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 25 November 2026 by claude `evidence/shipments/NextVersion-2026-11-25-2d3297af.json` |
+| 3 | prove | [The questions of the machine](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 4 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 1 December 2026 by claude `evidence/shipments/NextVersion-2026-12-01-19e4406b.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -61,9 +61,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/machine-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 30 November 2026 by claude  |
+| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/machine-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 1 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 30 November 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 30 November 2026 by claude `evidence/shipments/RunnersWritten-2026-11-30-db843ef7.json` |
+| 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 1 December 2026 by claude  |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 1 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-01-96e5311b.json` |
 
 `trame ship RunnersWritten --by <name>`

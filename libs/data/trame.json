@@ -3,7 +3,11 @@
   "libraries": {
     "ci": {
       "at": ".trame/ci",
-      "version": "0.8.0"
+      "version": "0.9.0"
+    },
+    "judgment": {
+      "at": ".trame/judgment",
+      "version": "0.1.0"
     },
     "team": {
       "at": ".trame/team",
@@ -11,15 +15,15 @@
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.34.0"
+      "version": "0.36.1"
     },
     "commands": {
       "at": ".trame/commands",
-      "version": "0.6.1"
+      "version": "0.6.2"
     },
     "documents": {
       "at": ".trame/documents",
-      "version": "0.6.1"
+      "version": "0.6.2"
     }
   },
   "engine": ".trame/trame"

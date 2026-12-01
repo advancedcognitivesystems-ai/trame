@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -146,13 +146,6 @@ Port · `RunStore`
 
 - Owner: trame
 - Declared effects: read, keeps
-
-### Signatures
-
-Port · `Signatures`
-
-- Owner: trame
-- Declared effects: 
 
 ### Syntax trees
 
@@ -339,6 +332,36 @@ Decision · `ScenarioProjects`
 - Decided by: trame
 - Value: { library: ci, application: apps/poselia, started: examples/started, carrier: examples/kept }
 
+### Terraform modules to check
+
+Decision · `TerraformSamples`
+
+- Decided by: trame
+- Value: { module: variable "size" {
+  type = object({ cpu = number, disk = optional(number, 10) })
+}
+
+variable "tags" {
+  type = map(string)
+}
+
+variable "zones" {
+  type = tuple([string, bool])
+}
+
+variable "later" {
+  type = function(string)
+}
+
+resource "terraform_data" "a" {
+  input = var.size
+}
+
+resource "cloud_thing" "b" {
+  input = var.tags
+}
+, described: terraform_data, undescribed: cloud_thing, passed: { size: { cpu: 2 }, tags: { team: trame }, zones: north, true, later: x }, wrong: { name: size, value: { disk: 4 } }, unread: later }
+
 ### Views asked of the example
 
 Decision · `ViewSamples`
@@ -351,10 +374,10 @@ Decision · `ViewSamples`
 Scenario · `AdoptionRecorded` · **held**
 
 - Owner: trame
-- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: architecture.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Record evidence
 - In: Test
-- Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What an adoption is checked with, Trame's commands, Signatures, Messages of the scenarios
+- Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What an adoption is checked with, Trame's commands, Messages of the scenarios
 
 ### An advance, in memory
 
@@ -441,10 +464,10 @@ Scenario · `EngineApiGiven` · **held**
 Scenario · `EvidenceForSomeone` · **held**
 
 - Owner: trame
-- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: architecture.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Record evidence
 - In: Test
-- Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What the scenarios ask of those projects, Trame's commands, Signatures, Messages of the scenarios
+- Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
 ### An example's output written again
 
@@ -611,10 +634,10 @@ Scenario · `RegistryFilled` · **held**
 Scenario · `ShipmentsRun` · **held**
 
 - Owner: trame
-- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, signatures: architecture.Signatures, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
-- Verifies: Ship, Record evidence, Evidence of the SDLC, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, Attribution, The fingerprint of an engine
+- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, signatures: judgment/seals.Signatures, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
+- Verifies: Ship, Record evidence, Evidence of the SDLC, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
 - In: Test
-- Depends on: Ship, Record evidence, Process log, Write log, Terminal log, Process, Paths, File trees, Signatures, File writing, Compiler, Clock, Messages of the compiler, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+- Depends on: Ship, Record evidence, Process log, Write log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, Messages of the compiler, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
 ### Stages shipped in order
 
@@ -625,6 +648,16 @@ Scenario · `StagesShipped` · **held**
 - Verifies: Ship, A shipment's pipeline
 - In: Test
 - Depends on: Ship, Process log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, A shipment's pipeline, Messages of the commands, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+
+### A Terraform module is checked
+
+Scenario · `TerraformModulesChecked` · **held**
+
+- Owner: trame
+- Parameters: { reader: syntax.SyntaxReader, terraform: terraform.Terraform, checks: terraform.TerraformChecks, samples: command-scenarios.TerraformSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Checks of a Terraform module
+- In: Test
+- Depends on: Syntax reader, Terraform, Checks of a Terraform module, Terraform modules to check, Messages of the scenarios
 
 ### A value amended
 
@@ -898,10 +931,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader
 
 ### Test the laws
 
@@ -1310,9 +1343,9 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: architecture.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: std/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures }
 - Serves: A specification that runs
-- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, Signatures, The fingerprint of an engine, Runs kept, The language's names, Judged harder
+- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures
 
 ### Cycles
 
@@ -1568,9 +1601,9 @@ Architecture decision · `ReadBackWhatIsWritten` · **held**
 Function · `Drivers` · **held**
 
 - Owner: trame
-- Parameters: { reader: syntax.SyntaxReader, checks: syntax.BodyChecks, graph: std/languages.TypeScript, sheets: std/languages.CssStyleSheets, typeScriptWriter: typescript.TypeScriptWriter, terraform: terraform.Terraform, modules: terraform.TerraformModules, terraformWriter: terraform.TerraformWriter, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, values: std/algebra.ValueTypes, gnu: std/text.GnuPositions, messages: messages.DriverMessages }
+- Parameters: { reader: syntax.SyntaxReader, checks: syntax.BodyChecks, graph: std/languages.TypeScript, sheets: std/languages.CssStyleSheets, typeScriptWriter: typescript.TypeScriptWriter, terraform: terraform.Terraform, modules: terraform.TerraformModules, terraformWriter: terraform.TerraformWriter, terraformChecks: terraform.TerraformChecks, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, values: std/algebra.ValueTypes, gnu: std/text.GnuPositions, messages: messages.DriverMessages }
 - Serves: A specification that runs
-- Depends on: Syntax reader, Checks of a body, TypeScript writer, Terraform, Terraform modules, Terraform writer, Module loader, File reading, Paths, Messages of the drivers
+- Depends on: Syntax reader, Checks of a body, TypeScript writer, Terraform, Terraform modules, Terraform writer, Checks of a Terraform module, Module loader, File reading, Paths, Messages of the drivers
 
 ## Trame · Laws
 
@@ -1907,16 +1940,26 @@ Function · `VersionOrder` · **held**
 - Parameters: { semver: std/measures.SemanticVersioning, counts: std/algebra.Counts }
 - Serves: A single source of truth
 
+### Grammar of Bash
+
+Package · `BashGrammar` · **held**
+
+- Owner: trame
+- Name: tree-sitter-bash
+- Version: 0.25.1
+- In the registry: https://www.npmjs.com/package/tree-sitter-bash
+- What it may do: 
+
 ### The library of continuous integration
 
 Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.8.0
+- Its path: ci/releases/0.9.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -1935,10 +1978,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.6.1
+- Its path: libs/documents/releases/0.6.2
 - Serves: A single source of truth
 
 ### esbuild
@@ -1957,10 +2000,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.6.1
+- Its path: libs/commands/releases/0.6.2
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -1983,16 +2026,28 @@ Package · `HtmlGrammar` · **held**
 - In the registry: https://www.npmjs.com/package/tree-sitter-html
 - What it may do: 
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: libs/judgment/releases/0.1.0
+- Serves: A single source of truth
+
 ### The questions of the machine
 
 Package · `Machine`
 
 - Owner: trame
 - Name: machine
-- Version: 0.1.0
+- Version: 0.1.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/machine/releases/0.1.0
+- Its path: libs/machine/releases/0.1.1
 - Serves: A single source of truth
 
 ### Types of Node.js
@@ -2025,10 +2080,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.34.0
+- Its path: std/releases/0.36.1
 - Serves: A single source of truth
 
 ### tsx
@@ -2072,6 +2127,16 @@ Package · `WebTreeSitterPackage` · **held**
 - Version: 0.27.1
 - In the registry: https://www.npmjs.com/package/web-tree-sitter
 - What it may do: read, execution
+
+### Grammar of YAML
+
+Package · `YamlGrammar` · **held**
+
+- Owner: trame
+- Name: @tree-sitter-grammars/tree-sitter-yaml
+- Version: 0.7.1
+- In the registry: https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml
+- What it may do: 
 
 ## Trame · The page
 
@@ -2415,7 +2480,7 @@ Implementation · `WebTreeSitter` · **held**
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
 - Implements: Syntax trees
-- Uses: web-tree-sitter, Grammar of TypeScript, Grammar of HTML, Grammar of CSS
+- Uses: web-tree-sitter, Grammar of TypeScript, Grammar of HTML, Grammar of CSS, Grammar of Bash, Grammar of YAML
 - Depends on: Messages of the platform
 
 ### Amendments go in the sources
@@ -3732,6 +3797,49 @@ Release · `G142`
 - Language archived: cbbda95ca5e115af
 - Releases: Trame on the command line
 - Assembled by: Generation 141
+
+### Generation 143
+
+Release · `G143`
+
+- Released by: trame
+- Version: g143
+- Released on: 2026-12-01
+- What changes: The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up
+- Fingerprint: a47d1536f620800b
+- Language: shared
+- Language archived: a77025c524957559
+- Releases: Trame on the command line
+- Assembled by: Generation 142
+
+### Generation 144
+
+Release · `G144`
+
+- Released by: trame
+- Version: g144
+- Released on: 2026-12-01
+- What changes: A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML
+- Fingerprint: 941b6da88c5cb0aa
+- Language: shared
+- Language archived: c26fd2dff0531a1e
+- Accepted differences: differences.diff
+- Releases: Trame on the command line
+- Assembled by: Generation 143
+
+### Generation 145
+
+Release · `G145`
+
+- Released by: trame
+- Version: g145
+- Released on: 2026-12-01
+- What changes: trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0
+- Fingerprint: ea41695685b31e27
+- Language: shared
+- Language archived: c26fd2dff0531a1e
+- Releases: Trame on the command line
+- Assembled by: Generation 144
 
 ### Generation 15
 
@@ -5344,7 +5452,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -5813,23 +5921,14 @@ Acceptance criteria · `ShipOnlyWhatHoldsCriteria` · **held**
 - Owner: trame
 - Accepts: Ship only what holds
 
-### Attribution
-
-Function · `Attribution` · **held**
-
-- Owner: trame
-- Parameters: { hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes }
-- Implements: Signatures
-- Depends on: Hashing
-
 ### Evidence of the SDLC
 
 Function · `SdlcEvidence` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints, signatures: architecture.Signatures }
+- Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures }
 - Serves: A specification that runs
-- Depends on: Project layout, Where the SDLC's evidence is kept, File reading, Paths, Hashing, Fingerprints, Signatures
+- Depends on: Project layout, Where the SDLC's evidence is kept, File reading, Paths, Hashing, Fingerprints
 
 ### The plan of a run elsewhere
 
@@ -5848,7 +5947,6 @@ Technical choice · `SealedByAttribution` · **held**
 - Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.
 - Consequences: Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.
 - Rejected: A key now, where keys live is a question still open; the seal changes nothing to how a record is given; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
-- Chooses: Attribution
 - In: Local, Test
 - Serves: A specification that runs
 
@@ -5881,7 +5979,22 @@ Standard · `Captures`
 - Maintained by: trame
 - Source: Trame, the contract between the language nodes and the syntax reader; local.definition follows tree-sitter's locals convention
 - Address: https://tree-sitter.github.io/tree-sitter/4-code-navigation.html
-- Constants: { literalText: { value: literal.text, meaning: A text written as a value. Its value is its parts, escape sequences decoded }, literalNumber: { value: literal.number, meaning: A number, its minus sign included: -1 is one literal }, literalRegex: { value: literal.regex, meaning: A regular expression }, literalTemplate: { value: literal.template, meaning: A text with substitutions; without any, it is a text. What it substitutes is read on its own }, literalKey: { value: literal.key, meaning: A key that is not an identifier: a value written where a name goes. No name capture removes it }, literalPart: { value: literal.part, meaning: A fixed part of a text or a template, as written }, literalEscape: { value: literal.escape, meaning: An escape sequence of a text or a template, decoded as the language's escapes say }, literalSubstitution: { value: literal.substitution, meaning: What a template substitutes: shown as an ellipsis, read as code }, name: { value: name, meaning: Written like a value but names something (an identifier key, a module, a type): no literal, import or global inside it counts }, importValue: { value: import.value, meaning: A module imported as a value. It wins over import.type for the same module }, importType: { value: import.type, meaning: A module imported: for its types only, unless import.value names it too }, importComputed: { value: import.computed, meaning: An import whose path is computed: no reading can tell what it loads }, localDefinition: { value: local.definition, meaning: A name the body defines (tree-sitter's locals convention). It hides a global of the same name }, global: { value: global, meaning: What may reach outside the body: an identifier, a member, a construction }, globalName: { value: global.name, meaning: In the match of a global, the name a local definition would hide (Date, in Date.now) }, entry: { value: entry, meaning: What the body gives: its default export }, declaration: { value: declaration, meaning: A declaration of a module: an inline body is looked for in the one on its line }, body: { value: body, meaning: In a declaration, the value of a property: the body, when the property is the body's field }, bodyName: { value: body.name, meaning: In the match of a body, the name of its property }, rolePrefix: { value: role., meaning: Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles }, callee: { value: callee, meaning: In the match of a role.argument, the name of the function called }, parameter: { value: parameter, meaning: A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it }, output: { value: output, meaning: What the body gives back by name (a Terraform output) } }
+- Constants: { literalText: { value: literal.text, meaning: A text written as a value. Its value is its parts, escape sequences decoded }, literalNumber: { value: literal.number, meaning: A number, its minus sign included: -1 is one literal }, literalRegex: { value: literal.regex, meaning: A regular expression }, literalTemplate: { value: literal.template, meaning: A text with substitutions; without any, it is a text. What it substitutes is read on its own }, literalKey: { value: literal.key, meaning: A key that is not an identifier: a value written where a name goes. No name capture removes it }, literalPart: { value: literal.part, meaning: A fixed part of a text or a template, as written }, literalEscape: { value: literal.escape, meaning: An escape sequence of a text or a template, decoded as the language's escapes say }, literalSubstitution: { value: literal.substitution, meaning: What a template substitutes: shown as an ellipsis, read as code }, name: { value: name, meaning: Written like a value but names something (an identifier key, a module, a type): no literal, import or global inside it counts }, importValue: { value: import.value, meaning: A module imported as a value. It wins over import.type for the same module }, importType: { value: import.type, meaning: A module imported: for its types only, unless import.value names it too }, importComputed: { value: import.computed, meaning: An import whose path is computed: no reading can tell what it loads }, localDefinition: { value: local.definition, meaning: A name the body defines (tree-sitter's locals convention). It hides a global of the same name }, global: { value: global, meaning: What may reach outside the body: an identifier, a member, a construction }, globalName: { value: global.name, meaning: In the match of a global, the name a local definition would hide (Date, in Date.now) }, entry: { value: entry, meaning: What the body gives: its default export }, declaration: { value: declaration, meaning: A declaration of a module: an inline body is looked for in the one on its line }, body: { value: body, meaning: In a declaration, the value of a property: the body, when the property is the body's field }, bodyName: { value: body.name, meaning: In the match of a body, the name of its property }, rolePrefix: { value: role., meaning: Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles }, callee: { value: callee, meaning: In the match of a role.argument, the name of the function called }, parameter: { value: parameter, meaning: A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it }, parameterType: { value: parameter.type, meaning: In the match of a parameter, the type it declares: what the graph passes must have it (since g144) }, output: { value: output, meaning: What the body gives back by name (a Terraform output) }, effect: { value: effect, meaning: What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144) }, codeText: { value: code.text, meaning: Code made of a text (a shell's eval): refused wherever it is (since g144) } }
+
+### What the engine's analyses answer
+
+Decision · `AnalysesOfTheEngine`
+
+- Decided by: trame
+- Value: { typescript: effects, parameters, types, text-as-code }
+
+### What a check answered by a query reads
+
+Decision · `AnsweredByQueries`
+
+- Decided by: trame
+- Value: { grammar: , literals: literalText, literalNumber, imports: importValue, importType, importComputed, platform: global, effect, effects: effect, parameters: parameter, gives: entry, types: parameterType, text-as-code: codeText, read-back: literalText, literalNumber }
+- Depends on: Captures
 
 ### Categories of literals
 
@@ -5963,7 +6076,7 @@ Standard · `HclSyntax`
 - Source: HCL Native Syntax Specification (hashicorp/hcl v2, hclsyntax/spec.md); Terraform: style conventions (terraform fmt)
 - Address: https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md
 - Constants: { endOfLine: { value: 
-, meaning: Ends each line of a file, refines: { node: std/text.TextFile, name: endOfLine } }, space: { value:  , meaning: Separates two tokens where the layout wants it }, indent: { value:   , meaning: Begins each line of a block's body: two spaces }, equals: { value: =, meaning: Gives an attribute, or an element of an object, its value }, comma: { value: ,, meaning: Separates the elements of a tuple or of an object written on one line }, openBrace: { value: {, meaning: Opens a block's body, an object }, closeBrace: { value: }, meaning: Closes what { opened }, quote: { value: ", meaning: Opens and closes a quoted template, a block's label } }
+, meaning: Ends each line of a file, refines: { node: std/text.TextFile, name: endOfLine } }, space: { value:  , meaning: Separates two tokens where the layout wants it }, indent: { value:   , meaning: Begins each line of a block's body: two spaces }, equals: { value: =, meaning: Gives an attribute, or an element of an object, its value }, comma: { value: ,, meaning: Separates the elements of a tuple or of an object written on one line }, openBrace: { value: {, meaning: Opens a block's body, an object }, closeBrace: { value: }, meaning: Closes what { opened }, quote: { value: ", meaning: Opens and closes a quoted template, a block's label }, openParenthesis: { value: (, meaning: Opens the arguments of a function, of a type constructor }, closeParenthesis: { value: ), meaning: Closes what ( opened }, openBracket: { value: [, meaning: Opens a tuple }, closeBracket: { value: ], meaning: Closes what [ opened } }
 
 ### Terraform modules
 
@@ -5972,7 +6085,16 @@ Standard · `TerraformModules`
 - Maintained by: trame
 - Source: Terraform: Standard Module Structure; Module Blocks (the source meta-argument, local paths)
 - Address: https://developer.hashicorp.com/terraform/language/modules/develop/structure
-- Constants: { main: { value: main.tf, meaning: The file of a module's main content: a module named by its directory is read there }, module: { value: module, meaning: The type of the block that calls a module }, source: { value: source, meaning: The meta-argument of a module block that says where the module is: a local path starts with ./ or ../ } }
+- Constants: { main: { value: main.tf, meaning: The file of a module's main content: a module named by its directory is read there }, module: { value: module, meaning: The type of the block that calls a module }, source: { value: source, meaning: The meta-argument of a module block that says where the module is: a local path starts with ./ or ../ }, local: { value: ./, meaning: Opens a local path to a called module, from the directory of the module that calls it }, parent: { value: ../, meaning: Opens a local path to a called module above the directory of the module that calls it } }
+
+### Terraform's types
+
+Standard · `TerraformTypes`
+
+- Maintained by: trame
+- Source: Terraform: Type Constraints (primitive types, complex types, optional object type attributes)
+- Address: https://developer.hashicorp.com/terraform/language/expressions/type-constraints
+- Constants: { string: { value: string, meaning: A sequence of characters }, number: { value: number, meaning: A numeric value, whole or not }, bool: { value: bool, meaning: true or false }, any: { value: any, meaning: A value of any type, which Terraform decides when it is given }, list: { value: list, meaning: A sequence of values of one type: list(string) }, set: { value: set, meaning: A collection of unique values of one type, unordered: set(string) }, map: { value: map, meaning: Values of one type, each under a name: map(number) }, object: { value: object, meaning: Named attributes, each of its own type: object({ cpu = number }) }, tuple: { value: tuple, meaning: A sequence of values, each of its own type: tuple([string, number]) }, optional: { value: optional, meaning: An attribute of an object that may be left out: optional(number), or optional(number, 1) } }
 
 ### Attribute
 
@@ -6070,7 +6192,12 @@ Language · `Terraform` · **held**
 (block (string_lit) @name)
 (object_elem key: (expression (literal_value (string_lit) @name))), meaning: What is written like a value but names something: the labels of a block, a key of an object }, declarations: { value: 
 ((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type "variable"))
-((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type "output")), meaning: What a module declares: its variables, the parameters the graph passes; its outputs, what it gives back }, roles: { value: 
+((block (identifier) @_type (string_lit (template_literal) @parameter) (body (attribute (identifier) @_attribute (expression) @parameter.type)))
+  (#eq? @_type "variable") (#eq? @_attribute "type"))
+((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type "output")), meaning: What a module declares: its variables, the parameters the graph passes, each with the type it declares; its outputs, what it gives back }, imports: { value: 
+((block (identifier) @_type (body (attribute (identifier) @_attribute (expression (literal_value (string_lit) @import.value)))))
+  (#eq? @_type "module") (#eq? @_attribute "source")), meaning: The modules a module calls, by their source: a local path is read and checked with it, any other reaches outside }, effects: { value: 
+((block (identifier) @_type . (string_lit (template_literal) @effect)) (#match? @_type "^(resource|data)$")), meaning: What a module asks the platform to make or read: the type of each resource and data source, whose effects the table of Terraform's resources says }, roles: { value: 
 (attribute (expression (literal_value) @role.initial))
 (attribute (expression (template_expr) @role.initial))
 (object_elem val: (expression) @role.property)
@@ -6090,10 +6217,40 @@ output "url" {
 , literals: 2, "memory gb", -4.5, values: 2, memory gb, -4.5, roles: property value, other, property value }, { code: url = "postgres://${var.name}:5432 $${kept}"
 , literals: "postgres://${…}:5432 $${kept}", values: postgres://…:5432 ${kept} }, { code: list = ["a\n\u00e9", 3]
 , values: a
-é, 3, roles: element of a list, element of a list }
+é, 3, roles: element of a list, element of a list }, { code: variable "size" {
+  type = object({ cpu = number })
+}
+, parameters: size, literals:  }, { code: module "db" {
+  source = "./db"
+}
+, imports: { module: ./db, typeOnly: false }, literals:  }, { code: resource "terraform_data" "x" {
+  input = 1
+}
+
+data "local_file" "y" {
+  filename = var.f
+}
+, effects: terraform_data, local_file, literals: 1 }
+- How its driver answers each check every body owes: { grammar: query, literals: query, imports: query, platform: query, effects: query, parameters: query, types: query, read-back: query }
 - Defined by: HCL
 - Read by: Syntax reader
 - Uses: Grammar of HCL
+
+### What Terraform's resources may do
+
+Decision · `TerraformEffects`
+
+- Decided by: trame
+- Value: { terraform_data: , null_resource: , local_file: read, write, local_sensitive_file: read, write, random_id: random, random_password: random, time_sleep: time }
+
+### Checks of a Terraform module
+
+Function · `TerraformChecks` · **held**
+
+- Owner: trame
+- Parameters: { types: terraform.TerraformTypes, hcl: terraform.HclSyntax, resources: terraform.TerraformEffects, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.DriverMessages }
+- Serves: A specification that runs
+- Depends on: Terraform's types, HCL, What Terraform's resources may do, Messages of the drivers
 
 ### Terraform writer
 

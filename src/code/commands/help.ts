@@ -44,11 +44,16 @@ const body = (deps: Deps): Handler => async (req) => {
     const trigger = one.entry.field(EntryField.trigger) as Extract<Trigger, { name: string }>
     terminal.write(messages.helpCommand(one.name, one.entry.title, trigger.help))
     const args = trigger.arguments ?? []
+    // What each line names (an argument, an option and what it takes), padded to the widest, so that the meanings line
+    // up in one column (since g143).
+    const flag = (x: CommandOption) => messages.helpFlag(deps.long.prefix + x.name, x.takes)
+    const named = [...args.map((a) => a.name), ...[...(trigger.options ?? []), ...Object.values(deps.standard)].map(flag)]
+    const width = Math.max(...named.map((n) => n.length)) + deps.columns.minimumGap
     if (args.length) {
       terminal.write(messages.helpArguments())
-      for (const a of args) terminal.write(messages.helpArgument(a.name, a.meaning, a.optional === true))
+      for (const a of args) terminal.write(messages.helpArgument(deps.cell(a.name, width), a.meaning, a.optional === true))
     }
-    const option = (x: CommandOption) => terminal.write(messages.helpOption(deps.long.prefix + x.name, x.takes, x.meaning))
+    const option = (x: CommandOption) => terminal.write(messages.helpOption(deps.cell(flag(x), width), x.meaning))
     if (trigger.options?.length) {
       terminal.write(messages.helpOptions())
       trigger.options.forEach(option)

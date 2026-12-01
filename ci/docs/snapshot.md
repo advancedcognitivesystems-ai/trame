@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -172,16 +172,28 @@ Standard · `Npm`
 
 ## Continuous integration · Packages
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../libs/judgment/releases/0.1.0
+- Serves: A shipment runs elsewhere as it runs here
+
 ### Trame
 
 Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g142
+- Its path: ../generations/g145
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -308,6 +320,18 @@ Release · `R0_8_0`
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
+### Version 0.9.0
+
+Release · `R0_9_0`
+
+- Released by: trame
+- Version: 0.9.0
+- Released on: 2026-12-01
+- What changes: The writers' YAML and Bash are read back in std's languages (std 0.36.1), whose standards moved there from here (P4)
+- Fingerprint: 138ecf22c2787ca6
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
 ## Continuous integration · SDLC
 
 ### How a pull request is checked on GitHub
@@ -356,17 +380,6 @@ Shipment · `RunnersWritten` · **held**
 
 ## Continuous integration · Shell
 
-### Bash scripts
-
-Standard · `BashScripts`
-
-- Maintained by: trame
-- Source: GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line
-- Address: https://www.gnu.org/software/bash/manual/bash.html
-- Constants: { interpreter: { value: #!/usr/bin/env bash, meaning: The first line: the script is run by Bash, wherever it is installed }, strict: { value: set -euo pipefail, meaning: Stops at an unset variable, a command that fails, a pipe whose part fails }, comment: { value: #, meaning: Opens a comment, to the end of the line }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around a word that must stay one word }, and: { value: &&, meaning: Runs the next command only when the one before succeeded }, open: { value: (, meaning: Opens a subshell: a change of directory in it stays in it }, close: { value: ), meaning: Closes the subshell }, cd: { value: cd, meaning: Changes the directory }, assign: { value: =, meaning: Gives a variable its value }, dollar: { value: $, meaning: Reads a variable }, required: { value: ${1:?, meaning: Opens the expansion of the first argument that stops the script, saying the rest, when it is missing }, closeBrace: { value: }, meaning: Closes an expansion }, here: { value: $(dirname "$0"), meaning: The directory of the script, wherever it is run from }, separator: { value: /, meaning: Between the steps of a path }, endOfLine: { value: 
-, meaning: Ends a line } }
-- Serves: Each place is a writer
-
 ### A script of Bash
 
 Syntax element · `ShellScript` · **held**
@@ -375,7 +388,7 @@ Syntax element · `ShellScript` · **held**
 - Section: § 3.2.5 Compound Commands; § 3.5.3 Shell Parameter Expansion; § 4.3.1 The Set Builtin
 - Address: https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion
 - Marks: { person: { value: by, meaning: The variable that holds the name of the person who ships }, usage: { value: give the name of the person who ships, meaning: What the script says when it is run without a name }, written: { value: Written by trame ship from the graph, for the shipment, meaning: What the script's first comment says }, of: { value: of, meaning: Between the shipment and its project, in that comment }, fromArtefact: { value: From the artefact, meaning: Opens the comment that names the nodes the file comes from (ci 0.7.0) }, andSettings: { value: and its settings, meaning: Before the decision of its settings, in that comment }, declaredIn: { value: declared in, meaning: Before the file that declares them, in that comment }, edit: { value: Do not edit: change those nodes, then ship., meaning: The comment that says where to change it } }
-- Parameters: { standard: shell.BashScripts, npm: npm.Npm }
+- Parameters: { standard: std/languages.BashScripts, npm: npm.Npm }
 - Examples: { input: { shipment: Preview, title: A preview, project: apps/poselia, command: ../../trame.sh, ship, Preview, --by, file: apps/poselia/scripts/ship-preview.sh, toRoot: ../../.., installs: ., std, apps/poselia, prepares: { dir: std, run: npx playwright install --with-deps chromium }, delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } }, output: #!/usr/bin/env bash
 # Written by trame ship from the graph, for the shipment "A preview" of apps/poselia
 # From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts
@@ -390,8 +403,7 @@ cd "$(dirname "$0")/../../.."
 cd "apps/poselia"
 ../../trame.sh ship Preview --by "$by"
  }
-- Defined by: Bash scripts
-- Depends on: Bash scripts, npm
+- Depends on: npm
 
 ## Continuous integration · What it takes
 
@@ -411,9 +423,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.6.1
+- Its path: ../libs/commands/releases/0.6.2
 - Serves: A shipment runs elsewhere as it runs here
 
 ### documents
@@ -422,9 +434,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.6.1
+- Its path: ../libs/documents/releases/0.6.2
 - Serves: A shipment runs elsewhere as it runs here
 
 ### std
@@ -433,9 +445,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../std/releases/0.34.0
+- Its path: ../std/releases/0.36.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -468,17 +480,6 @@ Environment · `Local`
 
 ## Continuous integration · YAML
 
-### YAML
-
-Standard · `Yaml`
-
-- Maintained by: trame
-- Source: YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings
-- Address: https://yaml.org/spec/1.2.2/
-- Constants: { colon: { value: :, meaning: Ends the key of an entry of a mapping (§ 8.2.2) }, space: { value:  , meaning: Separates a key's colon, a sequence's dash or a comment's mark from what follows }, dash: { value: -, meaning: Opens an entry of a block sequence (§ 8.2.1) }, literal: { value: |, meaning: Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2) }, comment: { value: #, meaning: Opens a comment, to the end of the line (§ 6.6) }, endOfLine: { value: 
-, meaning: Ends a line: a line feed (§ 5.4) } }
-- Serves: Each place is a writer
-
 ### A YAML document
 
 Syntax element · `YamlDocument` · **held**
@@ -487,7 +488,7 @@ Syntax element · `YamlDocument` · **held**
 - Section: § 8.2 Block collection styles; § 7.3.1 Double-quoted style
 - Address: https://yaml.org/spec/1.2.2/#82-block-collection-styles
 - Marks: { indent: { value:   , meaning: One level deeper: two spaces, as wide as a dash and its space, as GitHub's examples write it }, top: { value: , meaning: No indentation: the keys of the document itself }, plain: { value: ^[A-Za-z0-9][A-Za-z0-9._/@ -]*[A-Za-z0-9._/@-]$|^[A-Za-z0-9]$, meaning: A text written without quotes: letters, digits, and marks that mean nothing to YAML inside a text, without a space at its end } }
-- Parameters: { standard: yaml.Yaml }
+- Parameters: { standard: std/languages.Yaml }
 - Examples: { input: Written from the graph, { map: name, { text: A preview }, on, { map: workflow_dispatch, {  } } }, output: # Written from the graph
 name: A preview
 on:
@@ -507,5 +508,3 @@ on:
   - "release/*"
 if: "always()"
  }
-- Defined by: YAML
-- Depends on: YAML

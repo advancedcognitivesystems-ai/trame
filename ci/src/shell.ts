@@ -1,46 +1,15 @@
 /** Continuous integration · Shell */
 
-import { standard } from "#trame/kinds/standard"
 import { syntax } from "#trame/kinds/syntax"
 import type { RunPlan } from "#trame/kernel"
 import { OneWriterPerPlace } from "./product"
+import { BashScripts, BashScriptsRead } from "#std/languages"
 import { Npm } from "./npm"
 
 // A shipment run on another machine by a script of Bash: the person who ships gives their name; the script goes to the
 // repository's root from where it is, installs the packages of each directory of the plan, installs the generation's own
 // packages when it has its own, runs what the packages ask once installed, then ships from the project. It stops at the
 // first command that fails.
-
-/**
- * Bash scripts
- * The marks of a script of Bash: the line that names its interpreter, the options that stop it at the first failure (an
- * unset variable, a failing command, a failing pipe), quoting, a subshell, the parameter that refuses to be missing,
- * the directory of the script.
- */
-export const BashScripts = standard({
-  owner: "trame",
-  serves: [OneWriterPerPlace],
-  source: "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
-  url: "https://www.gnu.org/software/bash/manual/bash.html",
-  constants: {
-    interpreter: { value: "#!/usr/bin/env bash", meaning: "The first line: the script is run by Bash, wherever it is installed" },
-    strict: { value: "set -euo pipefail", meaning: "Stops at an unset variable, a command that fails, a pipe whose part fails" },
-    comment: { value: "#", meaning: "Opens a comment, to the end of the line" },
-    space: { value: " ", meaning: "Separates the words of a command" },
-    quote: { value: "\"", meaning: "Around a word that must stay one word" },
-    and: { value: "&&", meaning: "Runs the next command only when the one before succeeded" },
-    open: { value: "(", meaning: "Opens a subshell: a change of directory in it stays in it" },
-    close: { value: ")", meaning: "Closes the subshell" },
-    cd: { value: "cd", meaning: "Changes the directory" },
-    assign: { value: "=", meaning: "Gives a variable its value" },
-    dollar: { value: "$", meaning: "Reads a variable" },
-    required: { value: "${1:?", meaning: "Opens the expansion of the first argument that stops the script, saying the rest, when it is missing" },
-    closeBrace: { value: "}", meaning: "Closes an expansion" },
-    here: { value: "$(dirname \"$0\")", meaning: "The directory of the script, wherever it is run from" },
-    separator: { value: "/", meaning: "Between the steps of a path" },
-    endOfLine: { value: "\n", meaning: "Ends a line" },
-  },
-})
 
 /**
  * A script of Bash
@@ -52,6 +21,8 @@ export const BashScripts = standard({
 export const ShellScript = syntax({
   owner: "trame",
   standard: BashScripts,
+  // What it writes is read back in Bash (std 0.36.0): each example must follow the grammar.
+  language: BashScriptsRead,
   section: "§ 3.2.5 Compound Commands; § 3.5.3 Shell Parameter Expansion; § 4.3.1 The Set Builtin",
   url: "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion",
   constants: {

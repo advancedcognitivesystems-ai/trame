@@ -152,7 +152,7 @@ export const LineWords = catalog({
 export const CommandLines = fn({
   owner: "trame",
   serves: [RealizedOnce],
-  deps: { read: CommandLineRead, formats: AnswerFormats, long: LongOptions, standard: StandardOptions, exit: ExitStatus, values: ValueTypes, sequences: Sequences, counts: Counts, say: LineWords },
+  deps: { read: CommandLineRead, formats: AnswerFormats, long: LongOptions, standard: StandardOptions, exit: ExitStatus, values: ValueTypes, sequences: Sequences, say: LineWords },
   body: code.file<typeof import("./code/tooling/command-lines").default>("./code/tooling/command-lines.ts"),
 })
 

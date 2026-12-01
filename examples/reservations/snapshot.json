@@ -1054,7 +1054,7 @@
       "fields": {
         "owner": "karim",
         "deps": {
-          "raising": "std/judgment.Raising",
+          "raising": "judgment/hardening.Raising",
           "raised": "judgment.CodesWeRaise"
         },
         "body": "(function)"
@@ -1068,7 +1068,7 @@
       "fields": {
         "owner": "karim",
         "deps": {
-          "judge": "std/judgment.Hardening",
+          "judge": "judgment/hardening.Hardening",
           "checks": "judgment.JudgmentChecks"
         },
         "body": "(function)"
@@ -1311,7 +1311,7 @@
         "owner": "karim",
         "deps": {
           "database": "data/records.SqlDatabase",
-          "commands": "std/effects.Commands",
+          "commands": "judgment/effects.Commands",
           "dialect": "data/records.TableDialect",
           "records": "data/records.Records",
           "reservations": "data.KeptReservation",

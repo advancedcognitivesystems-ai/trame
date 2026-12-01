@@ -17,7 +17,7 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
    from the day it was given; `--at <date>` shows the graph as it was that day). Read the summary's open issues, `docs/index.md`,
    `docs/owners.md` and `docs/review.md`: they are the work left (blocking holes, errors, warnings, each with its owner
    or its role, and its code: `value-undecided`, `literal-in-body`…, g111; a project raises codes by a binding to a
-   realization of std's `Hardening` where its build evaluates, g112). An owner is the handle of a declared actor (g113:
+   realization of the judgment's `Hardening` (`#judgment/hardening`) where its build evaluates, g112). An owner is the handle of a declared actor (g113:
    kind `actor`; Trame's repository imports its people from `libs/team`); one nobody declares is an error. An agent
    gives evidence for someone only under a delegation of the role (g115: `--by lea --for karim`), never in their name
    otherwise.
@@ -76,9 +76,10 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
 - A port may declare its effects method by method (`declaredEffects: { read: […], write: […] }`, g82): a body then has
   only the effects of the methods it calls on its parameters. `eval`, `Function` and `.constructor` refuse the build.
   An implementation is held to what its body reaches (g83): every module, package and host global it uses must be
-  described (std's `PlatformEffects`, a package's `declaredEffects`), and within what its ports promise.
+  described (the judgment's `PlatformEffects`, Terraform's `TerraformEffects`, a package's `declaredEffects`), and within
+  what its ports promise.
   A command another system interprets (SQL, a shell line, a URL) is typed by its intent (`Command<"read">`, g84),
-  made only by std's `Commands`; a cast that makes one refuses the build.
+  made only by the judgment's `Commands`; a cast that makes one refuses the build.
 - A body gets everything through its parameters; only implementations touch the platform; a technology is named in
   one binding only. Look in `std/` (its README lists its modules) before writing a structure, a standard, a pattern,
   a port of the platform, a rule or an obligation.
@@ -109,6 +110,10 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
   its environment of a browser, with an ADR that adopts the libraries' decisions; `trame init` writes them
   (`src/taken.ts`). A composition is a choice that names no environment: what it chooses is judged on it. A command of
   the project named like a view is asked first; `trame view <name>` asks the view.
+- What judges is `libs/judgment` (`#judgment/*`, P4): obligations, rules, `Hardening`, effects, the seal. A body's
+  contract (g144): each `language` says how its driver answers each check every body owes (`answers`); what it leaves
+  unanswered warns on each of its bodies (`check-unanswered`), an answer the engine cannot keep is an error; a TypeScript
+  dependency passed and never used is warned. YAML and Bash are std's languages: what ci's writers write is read back.
 - An ADR that adopts a library's decision is adopted by its owner (g141): `trame evidence <adr> adopted --by <owner>`
   records it, tied to what it adopts; a version that changes it warns the owner to adopt again or decide otherwise.
   Record an adoption only in your own name, for a decision you or your team own.
@@ -135,7 +140,7 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
   `audience({ owner, carries: [Identity.person], serves })`. An entry point that reaches an owned entity is for an
   audience carrying that identity; nothing identifies one yet (C7), so the family `Identified` makes it a gap
   (AGENTS.md, section 5d; `docs/callers.md`).
-- A rule applies a requirement of `#std/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with
+- A rule applies a requirement of `#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with
   its `params`, never a hidden function, and says why: it `serves` a goal, or an ADR applies it.
 - Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/`, `src/releases.ts` or `evidence/` by hand.
 
@@ -175,7 +180,7 @@ How a version becomes available is declared in the graph, with the kinds `role`,
   next build.
 - A `review` names what must be reviewed (a dataset's rows in each language, or a node) and by which role; a role with
   `notAuthor` never reviews its own work.
-- An `obligation` applies one family of `#std/obligations` (`Verified`, `Served`, `Applied`, `Reviewed`, `Checked`,
+- An `obligation` applies one family of `#judgment/obligations` (`Verified`, `Served`, `Applied`, `Reviewed`, `Checked`,
   `Ruled`, `Safe`, `Preceded`, `Identified`, `Published`; `Migrated` from `#data/obligations`) with its `params` (typed by the family's rule; a node where it reads one) and says what a gap weighs (`gaps: Severity.error` is
   an error of the graph, `Severity.warning` says it); a `policy` groups the obligations of a way of working, one per
   family.

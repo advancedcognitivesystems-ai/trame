@@ -1,10 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | ghalaax | 0 | 0 | 3 | 25 |
+| trame | 0 | 0 | 0 | 1 |
 
 <a id="ghalaax"></a>
 
@@ -45,3 +46,15 @@
 | [The tolerance](vectors.md#Tolerance) | Decision |  |
 | [Vectors](vectors.md#Vectors) | Algebraic structure | **held** |
 | [A vector is three numbers](vectors.md#VectorsAsTriples) | Architecture decision | **held** |
+
+<a id="trame"></a>
+
+## trame
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [The judgment](packages.md#Judgment) | Package |  |

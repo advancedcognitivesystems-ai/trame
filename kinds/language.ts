@@ -1,7 +1,7 @@
 import {
-  defineKind, field, edge, optionalEdge, hole, doc, isHole, keysOf, fieldsOf, Status, KindName, EdgeName,
+  defineKind, field, optional, edge, optionalEdge, hole, doc, isHole, keysOf, fieldsOf, Status, KindName, EdgeName,
   type Node, type Provides, type Constant, type Inline, type HoleSpec, type View, type Lib, HoleCode,
-  type Grammar, type Escapes, type LanguageDescription, type ExampleReading, type LanguageReader,
+  type Grammar, type Escapes, type LanguageDescription, type ExampleReading, type LanguageReader, BodyCheck, CheckAnswer,
 } from "../trame/kernel"
 import { standardFields } from "./standard"
 import { vocabularyFields } from "./vocabulary"
@@ -33,6 +33,8 @@ export interface LanguageExample {
   parameters?: string[]
   /** What it gives back (Terraform's outputs). */
   outputs?: string[]
+  /** What it asks a platform to make or read, by its type (Terraform's resources, since g144). */
+  effects?: string[]
   /**
    * The places where the code does not follow the grammar, for a gap of the grammar itself (none, when it is not said):
    * an example that states them keeps the gap in sight.
@@ -73,6 +75,7 @@ const stated = (x: LanguageExample, r: ExampleReading) => ({
   ...(x.entry !== undefined && { entry: r.entry }),
   ...(x.parameters && { parameters: r.parameters }),
   ...(x.outputs && { outputs: r.outputs }),
+  ...(x.effects && { effects: r.effects }),
   ...(r.errors && { errors: r.errors }),
 })
 
@@ -86,6 +89,7 @@ const holds = (x: LanguageExample, r: ExampleReading, { counts }: Lib) =>
   (x.entry === undefined || x.entry === r.entry) &&
   (x.parameters === undefined || show(x.parameters) === show(r.parameters)) &&
   (x.outputs === undefined || show(x.outputs) === show(r.outputs)) &&
+  (x.effects === undefined || show(x.effects) === show(r.effects)) &&
   r.errors === (x.errors ?? counts.zero)
 
 const isRecord = (v: unknown, { values }: Lib): v is Record<string, unknown> => values.isObject(v) && !Array.isArray(v) && !isHole(v)
@@ -127,8 +131,13 @@ const fields = {
   queries: field.constants(say.languageQueries()),
   escapes: field.value<Escapes>(say.languageEscapeSequences()),
   examples: field.value<LanguageExample[]>(say.languageExamples()),
+  /** How its driver answers each check every body owes (P4): a check left out is unanswered, and warns on each body. */
+  answers: optional(field.value<Partial<Record<BodyCheck, CheckAnswer>>>(say.languageAnswers())),
 }
 const F = keysOf(fields)
+
+/** The answers a language gives, as written: each check with its way, whatever the field holds. */
+const answersOf = (raw: unknown, lib: Lib): [string, unknown][] => (isRecord(raw, lib) ? Object.entries(raw) : [])
 
 const edges = {
   [EdgeName.standard]: edge.one([KindName.standard], { label: say.languageDefinedBy(), inverse: say.languageDefinesTheLanguage() }),
@@ -151,7 +160,7 @@ const kind = defineKind({
   name: KindName.language,
   label: { one: say.componentLanguage(), many: say.languageLanguages() },
   main: F.queries,
-  renderOwns: [F.tag, F.grammar, F.extensions, F.queries, F.examples, F.escapes],
+  renderOwns: [F.tag, F.grammar, F.extensions, F.queries, F.examples, F.escapes, F.answers],
   fields,
   edges,
 
@@ -162,6 +171,8 @@ const kind = defineKind({
     extensions: self.field(F.extensions),
     queries: Object.fromEntries(queriesOf(self.field(F.queries), ctx.g.lib).map(([k, c]) => [k, c.value])),
     escapes: self.field(F.escapes),
+    answers: Object.fromEntries(answersOf(self.field(F.answers), ctx.g.lib).filter(([, w]) => ctx.g.lib.values.isText(w))),
+    owner: self.owner,
   }),
 
   /** The examples, read by the language's reader. */
@@ -214,6 +225,14 @@ const kind = defineKind({
     for (const r of self.result<Evaluation>()?.examples ?? []) {
       if (!r.held) out.push(hole.error(HoleCode.languageExampleNotMet, r.error ? say.languageExampleNotRead(show(r.code), r.error) : say.languageExampleNotMetReads(show(r.code), show(r.found))))
     }
+    // Its answers are words: a check every body owes, a way of answering it (P4). Whether the engine can keep each one is
+    // the engine's to say.
+    const checks: readonly string[] = Object.values(BodyCheck)
+    const ways: readonly string[] = Object.values(CheckAnswer)
+    for (const [check, way] of answersOf(self.field(F.answers), g.lib)) {
+      if (!checks.includes(check)) out.push(hole.error(HoleCode.answerUnkept, say.languageAnswersNoCheck(check)))
+      else if (!g.lib.values.isText(way) || !ways.includes(way)) out.push(hole.error(HoleCode.answerUnkept, say.languageAnswersNoWay(check, show(way))))
+    }
     return out
   },
 
@@ -245,11 +264,18 @@ const kind = defineKind({
       const verdict: Inline[] = !res ? [say.languageNotPlayed()] : res.held ? [say.syntaxHeld()] : res.error ? say.syntaxFailsWith(res.error) : say.languageReadsShown(doc.ident(show(res.found && stated(x, res.found))))
       return [[doc.ident(x.code)], [expected], verdict]
     })
+    // How its driver answers each check every body owes, in the order of the prelude's checks (P4).
+    const given = new Map(answersOf(self.field(F.answers), g.lib))
+    const answers = Object.values(BodyCheck).map((check): Inline[][] => {
+      const way = given.get(check)
+      return [[doc.ident(check)], [values.isText(way) ? doc.ident(way) : say.languageUnanswered()]]
+    })
     return [
       doc.para(...head, ...files, ...named),
       ...queries,
       ...(counts.any(decoding) ? [doc.para(...decoding)] : []),
       ...(counts.any(rows) ? [doc.table([say.languageCode(), say.languageMustRead(), say.languageChecked()], rows)] : []),
+      ...(self.field(F.answers) === undefined ? [] : [doc.para(say.languageAnswers()), doc.table([say.languageCheck(), say.languageAnsweredBy()], answers)]),
     ]
   },
 
@@ -281,6 +307,8 @@ interface LanguageInput<C extends Record<string, Constant>> {
   queries: C
   escapes: Escapes
   examples: LanguageExample[]
+  /** How its driver answers each check every body owes (P4): `{ grammar: "query", effects: "analysis" }`. */
+  answers?: Partial<Record<BodyCheck, CheckAnswer>>
 }
 
 /** Declares a language. Those who receive it get its description. */

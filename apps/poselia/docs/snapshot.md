@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -819,10 +819,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -831,10 +831,10 @@ Package · `Data`
 
 - Owner: ghalaax
 - Name: data
-- Version: 0.5.1
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/data/releases/0.5.1
+- Its path: ../../libs/data/releases/0.6.0
 - Serves: Practise yoga on one's own, guided
 
 ### Geometry
@@ -849,16 +849,28 @@ Package · `Geometry`
 - Its path: ../../libs/geometry/releases/0.2.0
 - Serves: Practise yoga on one's own, guided
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../../libs/judgment/releases/0.1.0
+- Serves: Practise yoga on one's own, guided
+
 ### Trame
 
 Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g142
+- Its path: ../../generations/g145
 - Serves: Practise yoga on one's own, guided
 
 ### The people of the repository
@@ -879,10 +891,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.36.1
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1934,9 +1946,9 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../../libs/commands/releases/0.6.1
+- Its path: ../../libs/commands/releases/0.6.2
 - Serves: Practise yoga on one's own, guided
 
 ### documents
@@ -1945,9 +1957,9 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../../libs/documents/releases/0.6.1
+- Its path: ../../libs/documents/releases/0.6.2
 - Serves: Practise yoga on one's own, guided
 
 ### What the libraries offer, taken: CommandsOnAMachine

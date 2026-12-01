@@ -6,7 +6,8 @@
 // Nothing here knows a particular kind: everything goes through the definitions of kinds/.
 
 import type { Api as JudgedApi, Judge } from "./judged-harder"
-import type { FileReading, KeptRuns, Layout, ModuleLoader, Paths, Prelude, Signatures } from "../../architecture"
+import type { FileReading, KeptRuns, Layout, ModuleLoader, Paths, Prelude } from "../../architecture"
+import type { Signatures } from "#judgment/seals"
 import type { Api as EnginesApi } from "./engine-fingerprint"
 import type { Api as AnalysisApi } from "./static-analysis"
 import type { Api as ProjectApi } from "./project"
@@ -15,11 +16,13 @@ import type { Edge, GraphImpl } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField } from "../../../trame/kernel"
-import type { AnyNode, AnyKind, Constant, Evidence, HoleSpec, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
+import { AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import type { AnyNode, AnyKind, Constant, Evidence, HoleSpec, LanguageDescription, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
+import type { Driver } from "../languages/drivers"
+import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
 import type { PackageSource } from "#std/tooling"
 import type { Reached } from "./static-analysis"
-import type { PlatformEffects, MayDo } from "#std/effects"
+import type { PlatformEffects, MayDo } from "#judgment/effects"
 import type { LanguageNames } from "../../conventions"
 import type { Fingerprints, References } from "../../engine"
 import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -167,6 +170,8 @@ export interface Loaded {
   forgedCommands?: string[]
   /** What each node's bodies use of their parameters, by the property holding the body (since g82). */
   uses?: Map<AnyNode, Record<string, Record<string, string[]>>>
+  /** The parameters each node's bodies refer to, by the property holding the body (since g144). */
+  referenced?: Map<AnyNode, Record<string, string[]>>
   /** What each node's bodies reach outside them (since g83). */
   reaches?: Map<AnyNode, Reached[]>
   evidence: Map<string, Evidence[]>
@@ -231,6 +236,12 @@ export interface Deps {
   packages: PackageSource
   /** How a project judges harder than the language (C4, since g112). */
   judged: JudgedApi
+  /** The captures a language's queries must hold to answer each check by a query (P4, since g144). */
+  answeredByQueries: ProvidedBy<typeof AnsweredByQueries>
+  /** The checks each analysis of the engine answers, by the tag of its language (P4, since g144). */
+  analyses: ProvidedBy<typeof AnalysesOfTheEngine>
+  /** The names a language's queries capture with. */
+  captures: ProvidedBy<typeof Captures>
 }
 
 const body = (deps: Deps) => {
@@ -360,7 +371,7 @@ const body = (deps: Deps) => {
     for (const [name, module] of Object.entries(deps.names.modules)) paths[imports + deps.names.name + separator + name] = [join(deps.prelude.root, module)]
     // Node.js is led the same way, for the files of the project and of its libraries (since g92).
     loader.lead({ ...Object.fromEntries(libraries.map((lib) => [lib.name, join(lib.root, sources)])), ...ownSources }, [root, ...libraries.map((lib) => lib.root)])
-    const { infos: analysis, moduleTitle, rests, typeErrors, quantityErrors, uses: used, textAsCode, reaches: reachedBy, forgedCommands } = analyze(modules, extra, root, paths)
+    const { infos: analysis, moduleTitle, rests, typeErrors, quantityErrors, uses: used, referenced: named, textAsCode, reaches: reachedBy, forgedCommands } = analyze(modules, extra, root, paths)
     // The nodes of the project and of its libraries: those their modules export. The registry of the kernel is shared
     // by the whole process (another project may be loaded into it): it is not read in full.
     const before = allNodes().length
@@ -380,12 +391,15 @@ const body = (deps: Deps) => {
     const nodes = [...mine].sort(byRef)
     const infos = new Map<AnyNode, StaticInfo>()
     const uses = new Map<AnyNode, Record<string, Record<string, string[]>>>()
+    const referenced = new Map<AnyNode, Record<string, string[]>>()
     const reaches = new Map<AnyNode, Reached[]>()
     for (const n of nodes) {
       const i = analysis.get(refOf(n))
       if (i) infos.set(n, i)
       const u = used.get(refOf(n))
       if (u) uses.set(n, u)
+      const named_ = named.get(refOf(n))
+      if (named_) referenced.set(n, named_)
       const r = reachedBy.get(refOf(n))
       if (r) reaches.set(n, r)
     }
@@ -411,7 +425,7 @@ const body = (deps: Deps) => {
       versions,
       code: codeOf(root, nodes, infos),
       parts: partsOf(root, nodes, infos),
-      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, reaches, ...readEvidence(root), installed: loadInstalled(root),
+      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, ...readEvidence(root), installed: loadInstalled(root),
       engine: dirs.engine === undefined ? undefined : deps.engines.recorded(dirs.engine),
       libraries: libraries.map(({ name, root: at, path, version, files }) => ({ name, root: at, path, version, modules: files.map((m) => m.module) })),
       bodies: new Map([...bodies].map(([language, { sources }]) => [language, sources])),
@@ -955,8 +969,11 @@ const body = (deps: Deps) => {
     // Where the frozen parts of each node stand against trame.lock, read again at each compilation (since g108).
     const lock = lockOf(l.root)
     const publication = new Map([...l.parts].map(([n, parts]) => [n, publicationOf(parts, lock?.[refOf(n)])]))
+    // What each node's bodies reach: what the analysis of TypeScript found, and what a module asks a platform for when
+    // its language says it by a query (Terraform's resources, since g144), added as its bodies are checked below.
+    const reaches = reachesOf(l, nodes)
     const g: GraphImpl = makeGraph({
-      moment: Moment.consolidated, today, nodes, edges, infos, inactive, results, effects, kept, asGiven: opts.asGiven, quantities, reaches: reachesOf(l, nodes),
+      moment: Moment.consolidated, today, nodes, edges, infos, inactive, results, effects, kept, asGiven: opts.asGiven, quantities, reaches,
       capabilities,
       wire: (deps, env) => wireDeps({ graph: g, root: l.root, today, refused }, deps, env),
       plan: (entries, env) => plan({ graph: g, root: l.root, today, refused }, entries, env),
@@ -1066,6 +1083,65 @@ const body = (deps: Deps) => {
       }
     }
 
+    // The body's contract (P4, since g144): how each language answers the checks every body owes, as the engine can keep
+    // it. The language's own node says it where the project's graph holds one (a library's, at its version), or else the
+    // engine's; an answer the engine cannot keep is an error of that node, and answers nothing.
+    const everyCheck: readonly string[] = Object.values(BodyCheck)
+    const contracts = new Map<string, { answered: ReadonlySet<string>; tag: string; owner?: string }>()
+    const contractOf = (driver: Driver) => {
+      const known = contracts.get(driver.language)
+      if (known) return known
+      const node = nodes.find((n) => meta(n).def.name === KindName.language && !repealed(n) && meta(n).data[LanguageField.tag] === driver.language)
+      // The node's own queries and answers, read as declared; the grammar is the driver's, which reads the language.
+      const data = node ? meta(node).data : undefined
+      const declared = data?.[LanguageField.queries]
+      const queries = values.isObject(declared)
+        ? Object.fromEntries(Object.entries(declared as Record<string, unknown>).flatMap(([k, c]): [string, string][] => (values.isObject(c) && values.isText((c as Constant).value) ? [[k, String((c as Constant).value)]] : [])))
+        : driver.description.queries
+      const answers = data ? (values.isObject(data[LanguageField.answers]) ? (data[LanguageField.answers] as Record<string, unknown>) : {}) : (driver.description.answers ?? {})
+      const description: LanguageDescription = { ...driver.description, queries, owner: node ? ownerOf(node) : driver.description.owner }
+      // A grammar that does not load fails the language's examples, which the kind says: its queries are then not judged.
+      let captured: ReadonlySet<string> | undefined
+      try {
+        captured = new Set(deps.drivers.captures(description))
+      } catch {
+        captured = undefined
+      }
+      const unkept = (check: string, way: unknown): string | undefined => {
+        if (way === CheckAnswer.query) {
+          const needed = (deps.answeredByQueries[check as BodyCheck] ?? []).map((key) => deps.captures[key])
+          return captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) ? undefined : messages.answerByQueryUnkept(check, needed)
+        }
+        if (way === CheckAnswer.analysis) return deps.analyses[description.tag]?.includes(check as BodyCheck) ? undefined : messages.answerByAnalysisUnkept(check, description.tag)
+        return messages.answerByToolUnkept(check)
+      }
+      const answered = new Set<string>()
+      for (const [check, way] of Object.entries(answers)) {
+        if (!everyCheck.includes(check)) continue
+        const why = unkept(check, way)
+        if (why === undefined) answered.add(check)
+        else if (node) diags.push({ severity: Severity.error, code: HoleCode.answerUnkept, origin: Origin.code, node, what: why, owner: description.owner })
+      }
+      const contract = { answered, tag: description.tag, owner: description.owner }
+      contracts.set(driver.language, contract)
+      return contract
+    }
+    /** What a body's language leaves unanswered, on that body, to the language's owner. */
+    const unanswered = (n: AnyNode, driver: Driver) => {
+      const { answered, tag, owner } = contractOf(driver)
+      const left = everyCheck.filter((c) => !answered.has(c))
+      if (any(left)) diags.push({ severity: Severity.warning, code: HoleCode.checkUnanswered, origin: Origin.code, node: n, what: messages.checksUnanswered(tag, left), owner })
+    }
+    /** What the graph passes a TypeScript body and it never refers to, when its language answers its parameters (since g144). */
+    const neverUsed = (n: AnyNode, driver: Driver, field: string, passed: readonly string[]) => {
+      const named = l.referenced?.get(n)?.[field]
+      if (named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)) return
+      // An edge of its kind passed with the dependencies (a syntax element's standard) is the kind's, not a choice to undo.
+      for (const p of passed.filter((x) => !named.includes(x) && !(x in meta(n).def.edges))) {
+        diags.push({ severity: Severity.warning, code: HoleCode.dependencyUnused, origin: Origin.code, node: n, what: messages.dependencyNeverUsed(p) })
+      }
+    }
+
     // Bodies: the driver of their language checks them, whether inline (TypeScript, the language of the graph) or in a file.
     for (const n of nodes) {
       const { def, data } = meta(n)
@@ -1078,6 +1154,8 @@ const body = (deps: Deps) => {
             for (const issue of graphDriver().check(inlineSource(l.root, info, k), { ambient: !!def.ambient, deps, root: l.root })) {
               diags.push({ severity: issue.severity, code: issue.code, origin: Origin.code, node: n, what: messages.inlineBodyIssue(issue.what) })
             }
+            unanswered(n, graphDriver())
+            neverUsed(n, graphDriver(), k, deps)
           }
           continue
         }
@@ -1088,10 +1166,22 @@ const body = (deps: Deps) => {
           continue
         }
         const file = bodyPath({ graph: g, root: l.root, today }, n, v)
-        const deps = depsOf(n, f.stage ?? Stage.execution).map(([p]) => p)
-        for (const issue of driver.check({ key: file, file }, { ambient: !!def.ambient, deps, root: l.root })) {
+        const given = depsOf(n, f.stage ?? Stage.execution)
+        const deps = given.map(([p]) => p)
+        // What the graph passes a body as values (a module's variables: decisions), for the types they declare (since g144).
+        // Read as compiled, nothing wired: a check runs no code.
+        const passed = Object.fromEntries(given.filter(([, node]) => meta(node).def.name === KindName.decision && !isHole(meta(node).data[DecisionField.value]))
+          .map(([name, node]) => [name, meta(node).data[DecisionField.value]]))
+        for (const issue of driver.check({ key: file, file }, { ambient: !!def.ambient, deps, passed, root: l.root })) {
           diags.push({ severity: issue.severity, code: issue.code, origin: Origin.code, node: n, what: messages.fileBodyIssue(v.file, issue.what) })
         }
+        // What a module asks a platform for is what its node reaches, with what each may do (since g144).
+        const asked = driver.asked?.({ key: file, file }) ?? []
+        if (any(asked)) {
+          reaches.set(n, [...(reaches.get(n) ?? []), ...asked.map((a): Reach => ({ global: a.name, effects: a.effects, where: positions.reference(relative(l.root, file), a.line) }))])
+        }
+        unanswered(n, driver)
+        neverUsed(n, driver, k, deps)
       }
     }
 
@@ -1258,9 +1348,11 @@ const body = (deps: Deps) => {
     // The project's own choice only: a realization of the port that a binding of the project chooses where its build
     // evaluates (a library's choices are its own, in its own environments).
     const evaluating = g.all(KindName.environment).where((e) => e.library === undefined && e.field(EnvironmentField.evaluates) === true).first()
+    // The port wherever the project's graph holds it (since g143): std's until 0.35.0, the judgment library's since.
+    const hardening = new Set<string>(Object.values(JudgmentPort))
     const chosen = evaluating ? g.all(KindName.binding)
       .where((b) => b.library === undefined && g.from(b).out(EdgeName.environments).where((e) => e.ref === evaluating.ref).exists()).nodes()
-      .flatMap((b) => g.from(b).out(BindingEdge.chooses).where((r) => g.from(r).out(EdgeName.implements).where((p) => p.ref === JudgmentPort.hardening).exists()).nodes())
+      .flatMap((b) => g.from(b).out(BindingEdge.chooses).where((r) => g.from(r).out(EdgeName.implements).where((p) => hardening.has(p.ref)).exists()).nodes())
       : []
     // What goes wrong with the way a project judges is the project's: on no node of the library that offers the port.
     const misjudged = (code: HoleCode, what: string) =>

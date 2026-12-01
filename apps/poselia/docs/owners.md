@@ -1,12 +1,13 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | ghalaax | 0 | 0 | 16 | 231 |
+| trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
 
@@ -300,3 +301,17 @@
 | [documents](taken.md#documentsLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
+
+<a id="trame"></a>
+
+## trame
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style of the page](app.md#PageStyle) | trame |  |
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [The judgment](packages.md#Judgment) | Package |  |

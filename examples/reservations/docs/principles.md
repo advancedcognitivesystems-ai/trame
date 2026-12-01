@@ -31,7 +31,7 @@ Context: Some warnings of the language are, for this service, what a reviewer wo
 - Decided by: karim
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Applied by: [How the service is judged](judgment.md#JudgedOurWay)
-- Adopts: [A project judges harder than the language, never softer](../../../std/docs/judgment.md#HarderNeverSofter)
+- Adopts: [A project judges harder than the language, never softer](../../../libs/judgment/docs/hardening.md#HarderNeverSofter)
 
 <a id="KeptInSql"></a>
 

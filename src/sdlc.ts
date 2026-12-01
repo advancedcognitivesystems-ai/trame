@@ -40,7 +40,7 @@ import { DocumentMarkup } from "#documents/markup"
 import { AttributeSelector } from "#documents/html"
 import { Language, ScenarioMessages } from "./messages"
 import { PageApp, ShowGraph, ExplorerFigures, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserDecompression } from "#documents/browser"
-import { Verified, Served, Applied, Checked, Ruled, Safe, Identified } from "#std/obligations"
+import { Verified, Served, Applied, Checked, Ruled, Safe, Identified } from "#judgment/obligations"
 import { TrameCli, Local, Session, Process, ProcessLog } from "./architecture"
 import { ProgramNames } from "./typescript"
 import { TestKinds, Advance, Doctor } from "./commands"
@@ -615,6 +615,7 @@ export const RepositoryProjects = decision<readonly RepositoryProject[]>({
     { name: "team", dir: "libs/team", runners: "RunnersWritten" },
     { name: "data", dir: "libs/data", runners: "RunnersWritten" },
     { name: "machine", dir: "libs/machine", runners: "RunnersWritten" },
+    { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" },
     { name: "commands", dir: "libs/commands", runners: "RunnersWritten" },
     { name: "documents", dir: "libs/documents", runners: "RunnersWritten" },
     { name: "geometry", dir: "libs/geometry" },

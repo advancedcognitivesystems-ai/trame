@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30",
+  "at": "2026-12-01",
   "nodes": [
     {
       "id": "github.GitHubActions",
@@ -543,16 +543,29 @@
       }
     },
     {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../libs/judgment/releases/0.1.0"
+      }
+    },
+    {
       "id": "packages.Language",
       "kind": "package",
       "title": "Trame",
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g142"
+        "at": "../generations/g145"
       }
     },
     {
@@ -689,6 +702,19 @@
       }
     },
     {
+      "id": "releases.R0_9_0",
+      "kind": "release",
+      "title": "Version 0.9.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.9.0",
+        "date": "2026-12-01",
+        "what": "The writers' YAML and Bash are read back in std's languages (std 0.36.1), whose standards moved there from here (P4)",
+        "fingerprint": "138ecf22c2787ca6",
+        "language": "shared"
+      }
+    },
+    {
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
@@ -760,82 +786,6 @@
       }
     },
     {
-      "id": "shell.BashScripts",
-      "kind": "standard",
-      "title": "Bash scripts",
-      "fields": {
-        "owner": "trame",
-        "source": "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
-        "url": "https://www.gnu.org/software/bash/manual/bash.html",
-        "constants": {
-          "interpreter": {
-            "value": "#!/usr/bin/env bash",
-            "meaning": "The first line: the script is run by Bash, wherever it is installed"
-          },
-          "strict": {
-            "value": "set -euo pipefail",
-            "meaning": "Stops at an unset variable, a command that fails, a pipe whose part fails"
-          },
-          "comment": {
-            "value": "#",
-            "meaning": "Opens a comment, to the end of the line"
-          },
-          "space": {
-            "value": " ",
-            "meaning": "Separates the words of a command"
-          },
-          "quote": {
-            "value": "\"",
-            "meaning": "Around a word that must stay one word"
-          },
-          "and": {
-            "value": "&&",
-            "meaning": "Runs the next command only when the one before succeeded"
-          },
-          "open": {
-            "value": "(",
-            "meaning": "Opens a subshell: a change of directory in it stays in it"
-          },
-          "close": {
-            "value": ")",
-            "meaning": "Closes the subshell"
-          },
-          "cd": {
-            "value": "cd",
-            "meaning": "Changes the directory"
-          },
-          "assign": {
-            "value": "=",
-            "meaning": "Gives a variable its value"
-          },
-          "dollar": {
-            "value": "$",
-            "meaning": "Reads a variable"
-          },
-          "required": {
-            "value": "${1:?",
-            "meaning": "Opens the expansion of the first argument that stops the script, saying the rest, when it is missing"
-          },
-          "closeBrace": {
-            "value": "}",
-            "meaning": "Closes an expansion"
-          },
-          "here": {
-            "value": "$(dirname \"$0\")",
-            "meaning": "The directory of the script, wherever it is run from"
-          },
-          "separator": {
-            "value": "/",
-            "meaning": "Between the steps of a path"
-          },
-          "endOfLine": {
-            "value": "\n",
-            "meaning": "Ends a line"
-          }
-        }
-      }
-    },
-    {
       "id": "shell.ShellScript",
       "kind": "syntax",
       "title": "A script of Bash",
@@ -879,7 +829,7 @@
           }
         },
         "deps": {
-          "standard": "shell.BashScripts",
+          "standard": "std/languages.BashScripts",
           "npm": "npm.Npm"
         },
         "write": "(function)",
@@ -962,9 +912,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/commands/releases/0.6.1"
+        "at": "../libs/commands/releases/0.6.2"
       }
     },
     {
@@ -984,9 +934,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/documents/releases/0.6.1"
+        "at": "../libs/documents/releases/0.6.2"
       }
     },
     {
@@ -1014,9 +964,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../std/releases/0.34.0"
+        "at": "../std/releases/0.36.1"
       }
     },
     {
@@ -1028,42 +978,6 @@
         "owner": "trame",
         "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
         "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
-      }
-    },
-    {
-      "id": "yaml.Yaml",
-      "kind": "standard",
-      "title": "YAML",
-      "fields": {
-        "owner": "trame",
-        "source": "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
-        "url": "https://yaml.org/spec/1.2.2/",
-        "constants": {
-          "colon": {
-            "value": ":",
-            "meaning": "Ends the key of an entry of a mapping (§ 8.2.2)"
-          },
-          "space": {
-            "value": " ",
-            "meaning": "Separates a key's colon, a sequence's dash or a comment's mark from what follows"
-          },
-          "dash": {
-            "value": "-",
-            "meaning": "Opens an entry of a block sequence (§ 8.2.1)"
-          },
-          "literal": {
-            "value": "|",
-            "meaning": "Opens a literal block: the lines under it, deeper, are kept as they are (§ 8.1.2)"
-          },
-          "comment": {
-            "value": "#",
-            "meaning": "Opens a comment, to the end of the line (§ 6.6)"
-          },
-          "endOfLine": {
-            "value": "\n",
-            "meaning": "Ends a line: a line feed (§ 5.4)"
-          }
-        }
       }
     },
     {
@@ -1090,7 +1004,7 @@
           }
         },
         "deps": {
-          "standard": "yaml.Yaml"
+          "standard": "std/languages.Yaml"
         },
         "write": "(function)",
         "examples": [
@@ -1279,6 +1193,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.Judgment",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Language",
       "to": "product.RunsElsewhere",
       "kind": "serves"
@@ -1369,6 +1288,16 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_9_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.NextVersion",
       "to": "sdlc.TheLibrary",
       "kind": "ships"
@@ -1407,21 +1336,6 @@
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
       "kind": "ships"
-    },
-    {
-      "from": "shell.BashScripts",
-      "to": "product.OneWriterPerPlace",
-      "kind": "serves"
-    },
-    {
-      "from": "shell.ShellScript",
-      "to": "shell.BashScripts",
-      "kind": "standard"
-    },
-    {
-      "from": "shell.ShellScript",
-      "to": "shell.BashScripts",
-      "kind": "deps"
     },
     {
       "from": "shell.ShellScript",
@@ -1467,21 +1381,6 @@
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
       "kind": "appliedBy"
-    },
-    {
-      "from": "yaml.Yaml",
-      "to": "product.OneWriterPerPlace",
-      "kind": "serves"
-    },
-    {
-      "from": "yaml.YamlDocument",
-      "to": "yaml.Yaml",
-      "kind": "standard"
-    },
-    {
-      "from": "yaml.YamlDocument",
-      "to": "yaml.Yaml",
-      "kind": "deps"
     }
   ],
   "open": []

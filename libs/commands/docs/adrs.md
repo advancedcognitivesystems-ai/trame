@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 30 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 1 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **4 architecture decisions, 3 held by the nodes that apply them**
 
@@ -32,6 +32,7 @@ Consequences: A project takes the composition by a choice of its own and adopts 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applied by: [The commands on a machine](compositions.md#CommandsOnAMachine)
+- Adopted by: [Taken from the libraries](../.trame/ci/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/documents/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
 
 ## Commands · Scenarios
 
