@@ -2148,3 +2148,18 @@ export const G144 = release({
   differences: "differences.diff",
   assembledBy: G143,
 })
+
+/**
+ * Generation 145
+ */
+export const G145 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g145",
+  date: "2026-12-01",
+  what: "trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0",
+  fingerprint: "ea41695685b31e27",
+  language: "shared",
+  archive: "c26fd2dff0531a1e",
+  assembledBy: G144,
+})
