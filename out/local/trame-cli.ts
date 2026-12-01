@@ -56,7 +56,7 @@ import body_typeScriptWriter from "../../src/code/typescript/writer.ts"
 import body_terraformWriter from "../../src/code/terraform/writer.ts"
 import body_drivers from "../../src/code/languages/drivers.ts"
 import body_wiring from "../../src/code/engine/wiring.ts"
-import body_attribution from "../../src/code/commands/attribution.ts"
+import body_attribution from "../../libs/judgment/releases/0.1.0/src/code/seals/attribution.ts"
 import body_projectRuns from "../../src/code/engine/kept-runs.ts"
 import body_diskTrees from "../../src/code/platform/trees.ts"
 import body_diskWriting from "../../src/code/platform/disk-writing.ts"
@@ -382,8 +382,8 @@ const terraformWriter = await body_terraformWriter({ syntax: hclSyntax, modules:
 const drivers = await body_drivers({ reader: syntaxReader, checks: bodyChecks, graph: typeScript, sheets: cssStyleSheets, typeScriptWriter, terraform, modules: terraformModules, terraformWriter, loader: frozen.limited(tsxLoader, ["import"]), reading: frozen.limited(diskReading, ["existsSync","statSync"]), paths: frozen.limited(nodePaths, ["join","relative"]), values: valueTypes, gnu: gnuPositions, messages: driverMessages })
 // "Wiring" · function
 const wiring = await body_wiring({ steps: stepNames, references: referenceSyntax, values: valueTypes, layout, paths: frozen.limited(nodePaths, ["dirname","resolve"]), prelude: frozen.limited(tramePrelude, ["internal"]), drivers, sequences, texts, messages: compilerMessages })
-// "Attribution" · function, for "Signatures"
-const attribution = await body_attribution({ hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, encodings: nodeEncodings, values: valueTypes })
+// "Attribution" · implementation, for "Signatures"
+const attribution = await body_attribution({ sha256, encodings: nodeEncodings, values: valueTypes })
 // "The runs of a project" · function, for "Runs kept"
 const projectRuns = await body_projectRuns({ reading: frozen.limited(diskReading, ["existsSync","readFileSync","readdirSync","statSync"]), paths: frozen.limited(nodePaths, ["join","relative"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, encodings: nodeEncodings, scope: keptRunsScope, store: frozen.limited(runsOnDisk, ["at"]) })
 // "What the platform may do" · decision

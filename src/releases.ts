@@ -2117,3 +2117,18 @@ export const G142 = release({
   archive: "cbbda95ca5e115af",
   assembledBy: G141,
 })
+
+/**
+ * Generation 143
+ */
+export const G143 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g143",
+  date: "2026-12-01",
+  what: "The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up",
+  fingerprint: "a47d1536f620800b",
+  language: "shared",
+  archive: "a77025c524957559",
+  assembledBy: G142,
+})
