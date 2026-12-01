@@ -15,7 +15,7 @@ what the graph guarantees. The README explains why; this file says how.
 | `kinds/`, `views/`, `engine-views/` | The language: what a node can be, which questions are asked of the graph; their words in `words.ts` | you, reviewed |
 | `trame.json` | The project: its libraries (`"libraries"`), the generation it pins (`"engine"`), the kinds and views it carries besides the language's | you |
 | `package.json` | The project as a package: the import map of the language (`#trame/*`) and of its libraries (`#std/*`), the packages of the graph | `trame manifest` |
-| `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them), each a project of its own | you |
+| `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4), each a project of its own | you |
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
 | `docs/`, `graph.json`, `snapshot.json` | What a build writes: documents for people, the graph and its snapshot for tools and agents | the build only |
@@ -73,9 +73,10 @@ Trame tells you what is left; read it before writing code.
   (no measure, no acceptance criteria, nothing applying an ADR). Each names its node, its owner and its code (C4, g111:
   `value-undecided`, `literal-in-body`, `check-stale`…, the words of the prelude's `HoleCode`; a library's kind names
   its own, data's `entity-…`), by which a project raises it: a project judges harder than the language, never softer
-  (C4, g112, std 0.21.0). Its way of judging is a realization of std's port `Hardening` (`#std/judgment`) that a binding
-  of the project chooses in the environment where its build evaluates (`evaluates: true`): std's `AsTheLanguageSays`
-  or `EveryWarning`, or one of its own built on std's `Raising` (the example's `OurJudgment` raises the codes its
+  (C4, g112, std 0.21.0). Its way of judging is a realization of the judgment's port `Hardening` (`#judgment/hardening`,
+  std's until 0.35.0) that a binding of the project chooses in the environment where its build evaluates
+  (`evaluates: true`): `AsTheLanguageSays` or `EveryWarning`, or one of its own built on `Raising` (the example's
+  `OurJudgment` raises the codes its
   decision `CodesWeRaise` lists). The engine keeps the harder severity, shown with the one the language gave
   (`error, raised from warning`); a way that would lower one, answers no severity or fails is an error of the project
   (`hardening-lowers`, `hardening-failed`).
@@ -135,7 +136,7 @@ A project declares how a version of it ships (ADR "A version ships through the g
 | `check` | what a scenario in memory cannot check: run by a program of the SDLC (`runs`), by a command the engine keeps (`command: EngineCommand.doctor`, g122: it proves the project's add-ons to that command) or made by hand (`steps`), signed by a role (`by`), on artefacts (`on`); the code it proves (`verifies`): what its program runs on a machine, or what its artefacts carry | `check`: passed or failed, for the artefacts as last built from the code as it is, by its program as it is (g70) |
 | `review` | what must be reviewed (`of`: the rows of a dataset in each language, or a node as written), by which role, by how many of its people (`approvals`, one) | `review` on the subject: each row and language, tied to the fingerprint of what was seen; each person's latest counts, a change asked holds it back |
 | `shipment` | a target, what it `ships`, the `policy` it follows, what it also `requires` that derivation cannot see, the entry points that `deploys` it, the `environment` its programs are assembled for | `shipped`, with the dossier |
-| `obligation` | one family of `#std/obligations` it `applies` (Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Identified, Published; `#data/obligations`: Migrated), its `params` (typed by the family's rule; a node of the graph where it reads one: `by: [Preview]`), what a gap weighs (`gaps`: `Severity.error` keeps the shipment, `Severity.warning` says it), why (`serves`) | — |
+| `obligation` | one family of `#judgment/obligations` it `applies` (Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Identified, Published; `#data/obligations`: Migrated), its `params` (typed by the family's rule; a node of the graph where it reads one: `by: [Preview]`), what a gap weighs (`gaps`: `Severity.error` keeps the shipment, `Severity.warning` says it), why (`serves`) | — |
 | `policy` | a way of working: its `obligations`, one per family | — |
 
 What a shipment must prove is derived, not listed (g68): its policy's obligations read what it reaches (the artefacts
@@ -152,7 +153,7 @@ ships an artefact the shipment ships must have shipped it first, the same file a
 them ships is a gap. `trame ship` promotes such an artefact instead of building it again (the file as it is must be the
 one last built, which they shipped), and once deployed records on each artefact which shipment shipped it, as which
 file. Only a deployment recorded in the repository counts for now: a stage shipped on GitHub comes back with D2. A new family is a requirement of
-`#std/obligations` whose rule is `(sketch, reach, params) => { obliged, gaps }`, with acceptance criteria.
+`#judgment/obligations` whose rule is `(sketch, reach, params) => { obliged, gaps }`, with acceptance criteria.
 
 `trame ship <shipment> --by <name>` produces the artefacts (a delivery is delivered, an entry point run, a component
 assembled), runs the checks a program makes, records the evidence in `evidence/sdlc.json`, compiles again, and refuses
@@ -162,7 +163,7 @@ deploying entry points in order (passing on `--promote`, `--accept`) and writes 
 shipment's pipeline once (`Compilation.pipeline`): the command runs it, `docs/pipelines.md` shows it step by step, with
 what runs each step, its status and its latest evidence: read it to see what a shipment still lacks. `trame evidence`
 records what a person gives, refused to someone not of the role (or the author, when the role says `notAuthor`). Each
-record either writes is sealed (g72: the port `Signatures`, an attribution: the SHA-256 of what the record says): a
+record either writes is sealed (g72: the judgment's port `Signatures`, realized by its `Attribution`: the SHA-256 of what the record says): a
 record changed afterwards no longer matches its seal, is not counted, and is an error naming it. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives
 evidence for one of a role's people only under a delegation of that role still in force (C4, g115): `trame evidence
@@ -222,7 +223,7 @@ project runs one when a binding of its own chooses it (`follows: [Command]`), wi
 of its settings (std's `PullRequestSettings`, `PropagationSettings`: the project's decisions, never a value of the
 library), and the realizations of its ports in the binding's environments; `trame <name>` assembles the library's
 component with the commands chosen there and nothing else. Governance is rules: a `rule` applies a requirement of
-`#std/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with its `params` (a direction is a word
+`#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with its `params` (a direction is a word
 of the vocabulary `Directions`: `way: "in"`), and `serves` a goal or is applied by an ADR that says why. A broken rule is an error, unless the rule says `severity: "warning"` while the project gets there.
 
 **The engine is a provider** (E3, g124–g127, std 0.28.0). A command reaches the engine as it reaches GitHub: through
@@ -360,12 +361,25 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   touches nothing. A realization does no more than its ports promise (their declared effects). A port may say what each
   method may do (`declaredEffects: { read: […], write: […] }`, since g82): a body then has the effects of the methods it
   calls on its parameters; hand a parameter on whole and it has them all. Since g83 an implementation is held to what
-  its body reaches (the modules and names it imports, the globals it reads), against std's `PlatformEffects` and the
+  its body reaches (the modules and names it imports, the globals it reads), against the judgment's `PlatformEffects` and the
   `declaredEffects` of the packages of the graph: what nobody describes, or more than its ports promise, is an error.
   Wiring hands each node only the methods it calls of each port. A command another system interprets (SQL, a shell
-  line, a URL) is a `Command<E>` of std, made only by std's `Commands` and marked with what it may do (since g84):
+  line, a URL) is a `Command<E>` of the judgment, made only by its `Commands` and marked with what it may do (since g84):
   a port's method says which it takes, a cast that makes one refuses the build, and a scenario proves the resource
   refuses the rest.
+- **A body's contract** (P4, g144): every body owes the same checks whatever its language (the prelude's `BodyCheck`:
+  grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back). A `language` node
+  says how its driver answers each one (`answers: { grammar: "query", effects: "analysis" }`, words of `CheckAnswer`);
+  the engine keeps only an answer it can keep (a query whose captures its queries hold, Trame's `AnsweredByQueries`; an
+  analysis it has, `AnalysesOfTheEngine`: TypeScript's; a tool, none yet): one it cannot is an error of the language
+  (`answer-unkept`). A check a body's language leaves unanswered warns on that body, to the language's owner
+  (`check-unanswered`), even where it means nothing (a style sheet's types): a project raises or bears it. TypeScript:
+  a dependency passed and never used is warned (`dependency-unused`; an edge its kind passes, a syntax element's
+  standard, aside). Terraform: the modules a module calls by a local path are read and checked with it; what it asks a
+  platform for (a resource, a data source) is held to Trame's `TerraformEffects` and its implementation's ports; what
+  the graph passes each variable has the type it declares (`TerraformTypes`). YAML and Bash are std's languages (std
+  0.36.0, `YamlDocuments`, `BashScriptsRead`, with their standards, ci's until then): ci's writers name them, their
+  examples are read back in them, and `trame ship` reads back the file a writer writes before writing it (g145).
 - **No code made of a text** (since g82): `eval`, `Function`, a value's `constructor` refuse the build, anywhere.
 - **A technology is chosen in one node**: a binding, which follows a pattern (Strategy, Adapter, Bridge, Abstract
   Factory, Repository) and is checked against its shape. Code that uses a port never names what answers it.
@@ -832,6 +846,19 @@ elements), a port answered differently in several environments is answered as in
   them. It writes the first module only where the graph reads (g139).
 - Before g139 a project with an error anywhere could not run the library's build (the assembly refused it); since g139
   only an error of what the command reaches refuses it.
+- What judges left std for `libs/judgment` (P4, std 0.35.0): the generations frozen with std 0.34.0 (g143 and before)
+  import std's access, whose `./obligations` the engine leads to the project's std: std keeps a module that re-exports
+  the judgment's, until every project runs a generation frozen with std 0.35.0. A library at a version that still
+  imports `#std/effects`, `#std/rules` or `#std/judgment` (data before 0.6.0) breaks a project on std 0.35.0: move both.
+- Trame's scenarios compile Poselia in Trame's process: Poselia reading commands or documents at another version than
+  Trame's gives their compositions std's nodes without their ports (`binding-chooses-no-port`, the delivery refused):
+  move Poselia to the versions Trame reads (`trame upgrade commands documents`).
+- std 0.35.0's languages say their answers: a project run from the registry (geometry) keeps the language its
+  generation was published with, which refuses the field until a generation that knows it is published (g144); move
+  its references by hand (its packages, `trame.json`, the links under `.trame` to the registry), then `trame manifest`.
+- A generation's own scenarios replay a library's commands in Trame's process: a library's working tree (its `.trame`
+  links) at another version of std or ci than Trame reads gives nodes nobody named ("No implementation of \"Port\"")
+  in the candidate: `trame upgrade` each library's working tree before advancing.
 - A generation records in `engine.json` the libraries it was made with, at their versions (since g141): `trame init`,
   run from a generation of the registry (geometry), references them from the registry beside it, as the language
   comes. Before g141 it found none, and geometry's were written by hand.

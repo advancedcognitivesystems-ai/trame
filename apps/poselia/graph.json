@@ -4373,10 +4373,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -4433,14 +4433,12 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       },
-      "diagnostics": [
-        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.People",
@@ -4465,10 +4463,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.35.0",
+        "version": "0.36.1",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.35.0"
+        "at": "../../std/releases/0.36.1"
       },
       "diagnostics": []
     },
@@ -6203,7 +6201,7 @@
         "owner": "ghalaax"
       },
       "result": {
-        "code": "68a93d83"
+        "code": "560161c7"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -6563,7 +6561,7 @@
       },
       "result": {
         "path": "scripts/ship-preview.sh",
-        "code": "3ecbf9b8"
+        "code": "ad4eba01"
       },
       "diagnostics": []
     },
@@ -6580,7 +6578,7 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-preview.yml",
-        "code": "a56881d4"
+        "code": "0b763f08"
       },
       "diagnostics": []
     },
@@ -7076,7 +7074,7 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-pull-request.yml",
-        "code": "5e5bc1c6"
+        "code": "5ae122da"
       },
       "diagnostics": []
     },
@@ -7220,7 +7218,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ddec26b2"
+        "code": "802f0680"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

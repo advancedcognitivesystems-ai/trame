@@ -771,10 +771,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.8.0
+- Its path: ../ci/releases/0.9.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -795,10 +795,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 144
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g144
+- Its path: ../generations/g145
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1532,6 +1532,18 @@ Release · `R0_36_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.36.1
+
+Release · `R0_36_1`
+
+- Released by: trame
+- Version: 0.36.1
+- Released on: 2026-12-01
+- What changes: The Bash language is titled as it reads: read as Bash
+- Fingerprint: 43176b631b6b7b5e
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -2182,7 +2194,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -2190,7 +2202,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -2384,9 +2396,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.6.1
+- Its path: ../libs/commands/releases/0.6.2
 - Serves: Ports of the platform, realized once
 
 ### documents
@@ -2395,9 +2407,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.6.1
+- Its path: ../libs/documents/releases/0.6.2
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine

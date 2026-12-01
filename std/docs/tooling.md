@@ -147,9 +147,15 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown) | [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers) |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -174,9 +180,15 @@ The pages the browser kept in memory shows, as a scenario writes them, and what 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -208,9 +220,15 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -235,9 +253,15 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | [Files kept in memory](#FilesInMemory) | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -261,9 +285,15 @@ Opens a page the project delivered, without a screen, and answers what it shows.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -294,9 +324,15 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -327,9 +363,15 @@ A project uses packages (the language of the generation it pins, its libraries) 
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -352,9 +394,15 @@ A program of the SDLC (a check, a deployment), run by a person or by trame ship:
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | [Commands run in the engine](#CommandsInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken) |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | [Commands run in the engine](#CommandsInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | [Commands run in the engine](#CommandsInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -383,9 +431,15 @@ The programs a command of the library runs for a project, one after the other: t
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -413,9 +467,15 @@ The programs a command of the library runs for a project, one after the other: t
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -445,9 +505,15 @@ An extension point: every realization chosen in an environment answers it, in th
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -480,7 +546,7 @@ A format of an answer: the documents as the intermediate format gives them, in J
 - Body: `./code/tooling/answers-in-json.ts` (typescript)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Formats of an answer](#AnswerFormats)
-- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Verified by: [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten)
 
 <a id="BrowserInMemory"></a>
@@ -624,7 +690,7 @@ The program's commands are offered to the engine that imports it, in its own pro
 - Body: `./code/tooling/engine-commands.ts` (typescript)
 - Effects: asynchronous
 - Implements: [Commands of a program](#ProgramCommands)
-- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
 <a id="MachineFiles"></a>
@@ -639,7 +705,7 @@ The files of the project on the machine, from the directory the program runs in;
 - Parameters: `sha` ← [SHA-256](algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings)
 - Body: `./code/tooling/machine-files.ts` (typescript)
 - Implements: [Project files](#Files)
-- Chosen by: [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/commands/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
 <a id="NodeProgramCommands"></a>

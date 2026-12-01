@@ -17,8 +17,8 @@ The families of obligations the project's versions are judged by, its rules and 
 - Name: `judgment`
 - Version: `0.1.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
-- Vulnerabilities: No report yet: trame audit asks the registry
-- Latest version: No report yet: trame audit asks the registry
+- Vulnerabilities: none known (2026-12-01)
+- Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
@@ -36,14 +36,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the writers are written in, at the generation the library pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `144`
+- Version: `145`
 - Installed: Not installed in the project: its lockfile lists no trame
-- Vulnerabilities: No report yet: trame audit asks the registry
-- Latest version: No report yet: trame audit asks the registry
+- Vulnerabilities: none known (2026-12-01)
+- Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../generations/g144`
+- Its path: `../generations/g145`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
@@ -59,8 +59,8 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 - Name: `team`
 - Version: `0.1.0`
 - Installed: Not installed in the project: its lockfile lists no team
-- Vulnerabilities: No report yet: trame audit asks the registry
-- Latest version: No report yet: trame audit asks the registry
+- Vulnerabilities: none known (2026-12-01)
+- Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`

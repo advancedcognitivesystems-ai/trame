@@ -24,8 +24,8 @@ flowchart TB
   subgraph sdlc["Team · SDLC"]
     n9["The next version<br/><small>Shipment</small>"]:::unknown
     n10["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n11["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n12["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n11["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n12["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n13["The people of the repository<br/><small>Artefact</small>"]:::unknown
   end
   subgraph taken["Team · What it takes"]

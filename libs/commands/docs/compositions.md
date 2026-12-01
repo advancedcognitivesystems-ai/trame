@@ -25,7 +25,7 @@ Consequences: A project takes the composition by a choice of its own and adopts 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applied by: [The commands on a machine](#CommandsOnAMachine)
-- Adopted by: [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
+- Adopted by: [Taken from the libraries](../.trame/ci/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/documents/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
 
 ## Technical choice
 
@@ -84,5 +84,5 @@ Consequences: The commands run in the engine's process, which imports their prog
 - Takes: [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Taken by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Applies: [The commands, taken whole](#CommandsTakenWhole)
-- Taken by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)

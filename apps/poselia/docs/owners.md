@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
-| ghalaax | 0 | 0 | 17 | 231 |
+| ghalaax | 0 | 0 | 16 | 231 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -49,7 +49,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `package-newer` | trame 143 is out, the reference names 142: trame upgrade trame moves it | [Trame](packages.md#Language) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |

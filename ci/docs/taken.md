@@ -36,8 +36,8 @@ A library the project builds on, at the version the language's home uses.
 - Name: `commands`
 - Version: `0.6.2`
 - Installed: Not installed in the project: its lockfile lists no commands
-- Vulnerabilities: No report yet: trame audit asks the registry
-- Latest version: No report yet: trame audit asks the registry
+- Vulnerabilities: none known (2026-12-01)
+- Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Its path: `../libs/commands/releases/0.6.2`
@@ -56,8 +56,8 @@ A library the project builds on, at the version the language's home uses.
 - Name: `documents`
 - Version: `0.6.2`
 - Installed: Not installed in the project: its lockfile lists no documents
-- Vulnerabilities: No report yet: trame audit asks the registry
-- Latest version: No report yet: trame audit asks the registry
+- Vulnerabilities: none known (2026-12-01)
+- Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Its path: `../libs/documents/releases/0.6.2`
@@ -74,13 +74,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `std`
-- Version: `0.36.0`
+- Version: `0.36.1`
 - Installed: Not installed in the project: its lockfile lists no std
-- Vulnerabilities: No report yet: trame audit asks the registry
-- Latest version: No report yet: trame audit asks the registry
+- Vulnerabilities: none known (2026-12-01)
+- Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../std/releases/0.36.0`
+- Its path: `../std/releases/0.36.1`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)

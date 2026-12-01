@@ -9,7 +9,7 @@ import { VersionsThatHold } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "144", joins: "language", at: "../../generations/g144", serves: [VersionsThatHold] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "145", joins: "language", at: "../../generations/g145", serves: [VersionsThatHold] })
 
 /**
  * std

@@ -31,34 +31,35 @@ flowchart TB
     n15["Version 0.6.0<br/><small>Release</small>"]:::neutral
     n16["Version 0.7.0<br/><small>Release</small>"]:::neutral
     n17["Version 0.8.0<br/><small>Release</small>"]:::neutral
+    n18["Version 0.9.0<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Continuous integration · SDLC"]
-    n18["The next version<br/><small>Shipment</small>"]:::unknown
-    n19["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n20["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n21["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n22["The library of writers<br/><small>Artefact</small>"]:::unknown
+    n19["The next version<br/><small>Shipment</small>"]:::unknown
+    n20["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n21["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n22["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n23["The library of writers<br/><small>Artefact</small>"]:::unknown
   end
   subgraph shell["Continuous integration · Shell"]
-    n23["A script of Bash<br/><small>Syntax element</small>"]:::held
+    n24["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Continuous integration · What it takes"]
-    n24["Browser<br/><small>Environment</small>"]:::neutral
-    n25["commands<br/><small>Package</small>"]:::neutral
-    n26["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n27["documents<br/><small>Package</small>"]:::neutral
-    n28["Local<br/><small>Environment</small>"]:::neutral
-    n29["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n30["std<br/><small>Package</small>"]:::neutral
-    n31["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n25["Browser<br/><small>Environment</small>"]:::neutral
+    n26["commands<br/><small>Package</small>"]:::neutral
+    n27["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n28["documents<br/><small>Package</small>"]:::neutral
+    n29["Local<br/><small>Environment</small>"]:::neutral
+    n30["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n31["std<br/><small>Package</small>"]:::neutral
+    n32["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph yaml["Continuous integration · YAML"]
-    n32["A YAML document<br/><small>Syntax element</small>"]:::held
+    n33["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n8
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n32
+  n1 -->|Depends on| n33
   n1 -->|Depends on| n4
   n1 -->|Depends on| n3
   n1 -->|Depends on| n2
@@ -83,23 +84,25 @@ flowchart TB
   n16 -->|Serves| n9
   n17 -->|Serves| n8
   n17 -->|Serves| n9
-  n18 -->|Ships| n22
-  n18 -->|Requires| n32
-  n18 -->|Requires| n23
-  n18 -->|Requires| n1
-  n20 -->|Produced by| n1
-  n20 -->|Runs elsewhere| n18
-  n20 -->|Its writer's settings| n19
-  n21 -->|Ships| n20
-  n23 -->|Depends on| n4
-  n25 -->|Serves| n9
-  n26 -->|In| n28
-  n27 -->|Serves| n9
-  n29 -->|In| n24
-  n30 -->|Serves| n9
+  n18 -->|Serves| n8
+  n18 -->|Serves| n9
+  n19 -->|Ships| n23
+  n19 -->|Requires| n33
+  n19 -->|Requires| n24
+  n19 -->|Requires| n1
+  n21 -->|Produced by| n1
+  n21 -->|Runs elsewhere| n19
+  n21 -->|Its writer's settings| n20
+  n22 -->|Ships| n21
+  n24 -->|Depends on| n4
+  n26 -->|Serves| n9
+  n27 -->|In| n29
+  n28 -->|Serves| n9
+  n30 -->|In| n25
   n31 -->|Serves| n9
-  n31 -->|Applied by| n26
-  n31 -->|Applied by| n29
+  n32 -->|Serves| n9
+  n32 -->|Applied by| n27
+  n32 -->|Applied by| n30
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -65,7 +65,7 @@ type Given<P> = P extends SketchNode ? AnyNode
 
 interface ObligationInput<R> {
   owner: string
-  /** The family it applies: a requirement of #std/obligations, or of the project. */
+  /** The family it applies: a requirement of #judgment/obligations (std's until 0.35.0), or of the project. */
   applies: R
   /** What the family is given, as its rule types it (a node of the graph where it reads one of the sketch). */
   params?: Given<ParamsOf<R>>

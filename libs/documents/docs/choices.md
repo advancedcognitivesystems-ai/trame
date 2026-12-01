@@ -184,8 +184,8 @@ Consequences: The browser's globals appear only in these implementations.
 - Takes: [In the language decided](compositions.md#DocumentsInTheirLanguage)
 - Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
 - Serves: [A graph shown in a page, for every project](product.md#ShownInAPage)
+- Taken by: [What the libraries offer, taken: ThePageInABrowser](../.trame/ci/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/commands/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/judgment/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Applies: [The documents' choices, taken whole](compositions.md#DocumentsTakenWhole)
-- Taken by: [What the libraries offer, taken: ThePageInABrowser](../.trame/judgment/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 
 ## Documents · Scenarios
 

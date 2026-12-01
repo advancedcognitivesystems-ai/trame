@@ -9,10 +9,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -39,10 +39,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "143",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g143"
+        "at": "../../generations/g145"
       },
       "diagnostics": []
     },
@@ -203,7 +203,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:48",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/team-pull-request.yml",
@@ -211,18 +211,16 @@
       },
       "result": {
         "path": "../../.github/workflows/team-pull-request.yml",
-        "code": "b6982053"
+        "code": "fb27414f"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:62",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -235,9 +233,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -252,7 +248,7 @@
       },
       "result": {
         "path": "src",
-        "code": "3e91d08a"
+        "code": "7da81e46"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -338,9 +334,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.35.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.35.0"
+        "at": "../../std/releases/0.36.1"
       },
       "diagnostics": []
     },

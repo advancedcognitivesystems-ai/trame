@@ -15,14 +15,14 @@
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.8.0`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../ci/releases/0.8.0`
+- Its path: `../ci/releases/0.9.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -57,14 +57,14 @@ The families of obligations std's own versions are judged by, and the way it jud
 The language the library is written in, at the generation it pins: reached by its path in Trame's repository. Its owner moves it when a version of the library needs a newer language.
 
 - Name: `trame`
-- Version: `144`
+- Version: `145`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../generations/g144`
+- Its path: `../generations/g145`
 
 - Owner: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)

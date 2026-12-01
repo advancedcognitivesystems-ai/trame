@@ -14,9 +14,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "effects.Effects",
@@ -429,9 +427,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "hardening.EveryWarning",
@@ -446,9 +442,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "hardening.Hardening",
@@ -535,419 +529,6 @@
           "draws": 100
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.Applied",
-      "kind": "requirement",
-      "title": "The decisions a shipment applies hold",
-      "source": "src/obligations.ts:86",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.AppliedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:347",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "The ADRs a reached node applies are to prove",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Checked",
-      "kind": "requirement",
-      "title": "The artefacts a shipment ships are checked",
-      "source": "src/obligations.ts:132",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "std/algebra.Counts"
-        },
-        "constants": {
-          "every": {
-            "value": "all",
-            "meaning": "The word of CheckWays that takes every check of the artefacts, those made by hand too"
-          }
-        },
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.CheckedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:366",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Checked by programs takes the checks a program runs",
-          "status": "passed"
-        },
-        {
-          "name": "Checked by all takes the checks by hand too",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.CheckWays",
-      "kind": "vocabulary",
-      "title": "Ways of checking",
-      "source": "src/obligations.ts:116",
-      "fields": {
-        "owner": "trame",
-        "words": {
-          "programs": "The checks a program of the SDLC runs: what a machine proves alone",
-          "all": "Every check of the artefacts, those made by hand and signed by a role too"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Identified",
-      "kind": "requirement",
-      "title": "Who calls a shipment's programs is identified",
-      "source": "src/obligations.ts:177",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
-        "warning: Computes the same kind of answer from the same kind of arguments as “What people decided is published” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so",
-        "warning: Computes the same kind of answer from the same kind of arguments as “The data a shipment carries is reviewed” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
-      ]
-    },
-    {
-      "id": "obligations.IdentifiedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of who calls",
-      "source": "src/obligations.ts:262",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "An audience that carries an identity, reached through an entry point, is a gap while nothing identifies it",
-          "status": "passed"
-        },
-        {
-          "name": "An audience that carries none is no gap",
-          "status": "passed"
-        },
-        {
-          "name": "An audience reached through several entry points is one gap",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Preceded",
-      "kind": "requirement",
-      "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:214",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.PrecededCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the stages",
-      "source": "src/obligations.ts:298",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Each shipment named that ships an artefact this one ships is to prove",
-          "status": "passed"
-        },
-        {
-          "name": "An artefact none of them ships is a gap",
-          "status": "passed"
-        },
-        {
-          "name": "A shipment named that ships none of its artefacts is not to prove",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Published",
-      "kind": "requirement",
-      "title": "What people decided is published",
-      "source": "src/obligations.ts:198",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
-        "warning: Computes the same kind of answer from the same kind of arguments as “Who calls a shipment's programs is identified” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so",
-        "warning: Computes the same kind of answer from the same kind of arguments as “The data a shipment carries is reviewed” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
-      ]
-    },
-    {
-      "id": "obligations.PublishedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of what is published",
-      "source": "src/obligations.ts:284",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "A reached declaration with a part not published yet is a gap",
-          "status": "passed"
-        },
-        {
-          "name": "A part changed after it was published is no gap: it is an error of the graph already",
-          "status": "passed"
-        },
-        {
-          "name": "Code, which a publication does not freeze, is no gap",
-          "status": "passed"
-        },
-        {
-          "name": "A declaration not reached is no gap",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Reviewed",
-      "kind": "requirement",
-      "title": "The data a shipment carries is reviewed",
-      "source": "src/obligations.ts:99",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "std/algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
-        "warning: Computes the same kind of answer from the same kind of arguments as “Who calls a shipment's programs is identified” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so",
-        "warning: Computes the same kind of answer from the same kind of arguments as “What people decided is published” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
-      ]
-    },
-    {
-      "id": "obligations.ReviewedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:356",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "The reviews of the data carried are to prove",
-          "status": "passed"
-        },
-        {
-          "name": "A carried dataset nothing reviews is a gap",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Ruled",
-      "kind": "requirement",
-      "title": "The project's rules hold",
-      "source": "src/obligations.ts:149",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.RuledCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:376",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Ruled takes the project's rules, not a library's",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Safe",
-      "kind": "requirement",
-      "title": "The packages a shipment uses are safe",
-      "source": "src/obligations.ts:162",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.SafeCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:385",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Safe takes the packages the reached code uses",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Served",
-      "kind": "requirement",
-      "title": "The product a shipment serves holds",
-      "source": "src/obligations.ts:50",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.ServedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the product served",
-      "source": "src/obligations.ts:337",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "Served goes up to the goals and down to every requirement of them",
-          "status": "passed"
-        },
-        {
-          "name": "Code that serves nothing obliges nothing",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
-      "id": "obligations.Verified",
-      "kind": "requirement",
-      "title": "The code a shipment ships is verified",
-      "source": "src/obligations.ts:35",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "counts": "std/algebra.Counts"
-        },
-        "body": "(function)"
-      },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
-    },
-    {
-      "id": "obligations.VerifiedCriteria",
-      "kind": "acceptance",
-      "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:312",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "criteria": "(function)"
-      },
-      "result": [
-        {
-          "name": "The scenarios verifying the reached code are to prove",
-          "status": "passed"
-        },
-        {
-          "name": "Reached code no scenario verifies, of the kinds named, is a gap",
-          "status": "passed"
-        },
-        {
-          "name": "A check whose program verifies reached code is to prove, and closes its gap",
-          "status": "passed"
-        },
-        {
-          "name": "A check made by hand is not to prove here, and leaves the gap",
-          "status": "passed"
-        },
-        {
-          "name": "A node is to prove once, for the first reached node that brought it in",
-          "status": "passed"
-        }
-      ],
       "diagnostics": []
     },
     {
@@ -958,13 +539,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       },
-      "diagnostics": [
-        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.ContinuousIntegration",
@@ -974,10 +553,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -989,13 +568,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../documents/releases/0.6.1"
+        "at": "../documents/releases/0.6.2"
       },
-      "diagnostics": [
-        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.Language",
@@ -1005,13 +582,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       },
-      "diagnostics": [
-        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.People",
@@ -1036,13 +611,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.36.1"
       },
-      "diagnostics": [
-        "warning: std 0.35.0 is out, the reference names 0.34.0: trame upgrade std moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "product.EffectsSaidOnce",
@@ -1136,9 +709,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.LinkedCriteria",
@@ -1176,7 +747,6 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1209,7 +779,6 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1248,9 +817,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.WithoutEffectsCriteria",
@@ -1283,9 +850,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.WordsOfCriteria",
@@ -1331,9 +896,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.HowTheScenariosRun",
@@ -1371,9 +934,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.JudgedStrictly",
@@ -1395,9 +956,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.LanguageJudgment",
@@ -1436,9 +995,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.ScenarioChecks",
@@ -1449,9 +1006,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.ScenarioData",
@@ -1585,7 +1140,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:64",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1633,78 +1188,78 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
-            "node": "obligations.Applied",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Checked",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Identified",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Preceded",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Published",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Reviewed",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Ruled",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Safe",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Served",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
-            "node": "obligations.Verified",
-            "via": "obligations.Applied",
-            "obligation": "sdlc.RequirementsServed"
-          },
-          {
             "node": "rules.Linked",
-            "via": "obligations.Applied",
+            "via": "rules.Directions",
             "obligation": "sdlc.RequirementsServed"
           },
           {
             "node": "rules.NeverReaches",
-            "via": "obligations.Applied",
+            "via": "rules.Directions",
             "obligation": "sdlc.RequirementsServed"
           },
           {
             "node": "rules.Reaches",
-            "via": "obligations.Applied",
+            "via": "rules.Directions",
             "obligation": "sdlc.RequirementsServed"
           },
           {
             "node": "rules.WithoutEffects",
-            "via": "obligations.Applied",
+            "via": "rules.Directions",
             "obligation": "sdlc.RequirementsServed"
           },
           {
             "node": "rules.WordsOf",
-            "via": "obligations.Applied",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Applied",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Checked",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Identified",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Preceded",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Published",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Reviewed",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Ruled",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Safe",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Served",
+            "via": "rules.Directions",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
+            "node": "std/obligations.Verified",
+            "via": "rules.Directions",
             "obligation": "sdlc.RequirementsServed"
           }
         ],
@@ -1720,27 +1275,6 @@
           "hardening.Hardening",
           "hardening.HarderNeverSofter",
           "hardening.Raising",
-          "obligations.Applied",
-          "obligations.AppliedCriteria",
-          "obligations.Checked",
-          "obligations.CheckedCriteria",
-          "obligations.CheckWays",
-          "obligations.Identified",
-          "obligations.IdentifiedCriteria",
-          "obligations.Preceded",
-          "obligations.PrecededCriteria",
-          "obligations.Published",
-          "obligations.PublishedCriteria",
-          "obligations.Reviewed",
-          "obligations.ReviewedCriteria",
-          "obligations.Ruled",
-          "obligations.RuledCriteria",
-          "obligations.Safe",
-          "obligations.SafeCriteria",
-          "obligations.Served",
-          "obligations.ServedCriteria",
-          "obligations.Verified",
-          "obligations.VerifiedCriteria",
           "packages.commandsLibrary",
           "packages.ContinuousIntegration",
           "packages.documentsLibrary",
@@ -1795,7 +1329,9 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The judgment is unknown"
+      ]
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -1843,7 +1379,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:89",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-pull-request.yml",
@@ -1851,9 +1387,11 @@
       },
       "result": {
         "path": "../../.github/workflows/judgment-pull-request.yml",
-        "code": "65effaee"
+        "code": "10e01372"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1870,7 +1408,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:103",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1883,14 +1421,16 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:22",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1898,9 +1438,11 @@
       },
       "result": {
         "path": "src",
-        "code": "670681d0"
+        "code": "f7ef1ad1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -1930,9 +1472,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
-      ]
+      "diagnostics": []
     },
     {
       "id": "seals.SealedWithWhatItSays",
@@ -2100,126 +1640,6 @@
       "from": "hardening.Raising",
       "to": "product.JudgedAsAProjectWants",
       "kind": "serves"
-    },
-    {
-      "from": "obligations.Applied",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.AppliedCriteria",
-      "to": "obligations.Applied",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Checked",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.Checked",
-      "to": "std/algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "obligations.CheckedCriteria",
-      "to": "obligations.Checked",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.CheckWays",
-      "to": "product.SharedRules",
-      "kind": "serves"
-    },
-    {
-      "from": "obligations.Identified",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.IdentifiedCriteria",
-      "to": "obligations.Identified",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Preceded",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.PrecededCriteria",
-      "to": "obligations.Preceded",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Published",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.PublishedCriteria",
-      "to": "obligations.Published",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Reviewed",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.Reviewed",
-      "to": "std/algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "obligations.ReviewedCriteria",
-      "to": "obligations.Reviewed",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Ruled",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.RuledCriteria",
-      "to": "obligations.Ruled",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Safe",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.SafeCriteria",
-      "to": "obligations.Safe",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Served",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.ServedCriteria",
-      "to": "obligations.Served",
-      "kind": "accepts"
-    },
-    {
-      "from": "obligations.Verified",
-      "to": "product.SharedRules",
-      "kind": "refines"
-    },
-    {
-      "from": "obligations.Verified",
-      "to": "std/algebra.Counts",
-      "kind": "deps"
-    },
-    {
-      "from": "obligations.VerifiedCriteria",
-      "to": "obligations.Verified",
-      "kind": "accepts"
     },
     {
       "from": "packages.commandsLibrary",
@@ -2538,7 +1958,7 @@
     },
     {
       "from": "sdlc.CodeVerified",
-      "to": "obligations.Verified",
+      "to": "std/obligations.Verified",
       "kind": "applies"
     },
     {
@@ -2548,7 +1968,7 @@
     },
     {
       "from": "sdlc.DecisionsApplied",
-      "to": "obligations.Applied",
+      "to": "std/obligations.Applied",
       "kind": "applies"
     },
     {
@@ -2568,7 +1988,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "obligations.Safe",
+      "to": "std/obligations.Safe",
       "kind": "applies"
     },
     {
@@ -2593,7 +2013,7 @@
     },
     {
       "from": "sdlc.RequirementsServed",
-      "to": "obligations.Served",
+      "to": "std/obligations.Served",
       "kind": "applies"
     },
     {

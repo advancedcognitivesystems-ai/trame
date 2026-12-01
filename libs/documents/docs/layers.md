@@ -246,13 +246,13 @@ flowchart TB
   subgraph sdlc["Documents · SDLC"]
     n209["Its code verified<br/><small>Obligation</small>"]:::neutral
     n210["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n211["The next version<br/><small>Shipment</small>"]:::held
+    n211["The next version<br/><small>Shipment</small>"]:::unknown
     n212["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n213["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n214["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n215["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n216["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n217["The renderers of documents<br/><small>Artefact</small>"]:::held
+    n217["The renderers of documents<br/><small>Artefact</small>"]:::unknown
     n218["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Documents · What it takes"]

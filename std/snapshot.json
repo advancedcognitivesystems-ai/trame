@@ -2508,10 +2508,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.8.0"
+        "at": "../ci/releases/0.9.0"
       }
     },
     {
@@ -2534,10 +2534,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "144",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g144"
+        "at": "../generations/g145"
       }
     },
     {
@@ -3430,6 +3430,19 @@
         "date": "2026-12-01",
         "what": "YAML and Bash are std's languages, with their standards (ci's until then), so that what ci's writers write is read back in them (P4); a command's lines no longer receive counts they never used",
         "fingerprint": "305f36686bff99bc",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_36_1",
+      "kind": "release",
+      "title": "Version 0.36.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.36.1",
+        "date": "2026-12-01",
+        "what": "The Bash language is titled as it reads: read as Bash",
+        "fingerprint": "43176b631b6b7b5e",
         "language": "shared"
       }
     },
@@ -5155,7 +5168,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -5239,7 +5252,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -5565,9 +5578,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/commands/releases/0.6.1"
+        "at": "../libs/commands/releases/0.6.2"
       }
     },
     {
@@ -5587,9 +5600,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/documents/releases/0.6.1"
+        "at": "../libs/documents/releases/0.6.2"
       }
     },
     {
@@ -9549,6 +9562,46 @@
     },
     {
       "from": "releases.R0_36_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_36_1",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

@@ -3479,10 +3479,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
       }
     },
     {
@@ -3505,9 +3505,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       }
     },
     {
@@ -3530,9 +3530,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.35.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.35.0"
+        "at": "../../std/releases/0.36.1"
       }
     },
     {
@@ -6343,7 +6343,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6419,7 +6419,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The renderers of documents",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -6449,9 +6449,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       }
     },
     {

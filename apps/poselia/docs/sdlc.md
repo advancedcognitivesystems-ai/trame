@@ -535,7 +535,7 @@ The script that ships a preview from another machine, written from its pipeline:
 - Path: `scripts/ship-preview.sh`
 - Media type: `text/x-shellscript`
 
-Built 30 November 2026 by claude, fingerprint `33e2c001777b6d3045259bca18036148928af57f12100ae515e2939a68b468fd`.
+Built 1 December 2026 by claude, fingerprint `33e2c001777b6d3045259bca18036148928af57f12100ae515e2939a68b468fd`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 8 November 2026, fingerprint `2db6ccc42278ce95ad44a7812f3da656741ba277e18c3ea168c66bffc96facbe`.
 
@@ -567,6 +567,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 30 November 2026, fingerprint `33e2c001777b6d3045259bca18036148928af57f12100ae515e2939a68b468fd`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, fingerprint `33e2c001777b6d3045259bca18036148928af57f12100ae515e2939a68b468fd`.
+
 - Owner: ghalaax
 - Produced by: [A script of Bash](../.trame/ci/docs/shell.md#ShellScript)
 - Runs elsewhere: [A preview](#Preview)
@@ -584,7 +586,7 @@ The workflow that ships a preview on GitHub, written from its pipeline: it prepa
 - Path: `../../.github/workflows/poselia-preview.yml`
 - Media type: `application/yaml`
 
-Built 30 November 2026 by claude, fingerprint `97df002505395bfda3a7e005a7cff68fc59b2c49e3473205f66abb87226508c4`.
+Built 1 December 2026 by claude, fingerprint `97df002505395bfda3a7e005a7cff68fc59b2c49e3473205f66abb87226508c4`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 8 November 2026, fingerprint `79f911c1de3ee14ac6e51751cde362b05cd7c2ae4003471a1f2db8e4f278b409`.
 
@@ -616,6 +618,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, 
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 30 November 2026, fingerprint `97df002505395bfda3a7e005a7cff68fc59b2c49e3473205f66abb87226508c4`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, fingerprint `97df002505395bfda3a7e005a7cff68fc59b2c49e3473205f66abb87226508c4`.
+
 - Owner: ghalaax
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [A preview](#Preview)
@@ -635,7 +639,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../../.github/workflows/poselia-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 30 November 2026 by claude, fingerprint `0986f2d219156117a67d669f680a341d3efba906f479f198f8929b8af8c27b70`.
+Built 1 December 2026 by claude, fingerprint `0986f2d219156117a67d669f680a341d3efba906f479f198f8929b8af8c27b70`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `1a71d81f502d8f2758ba9c89f92e96dd075b6c05fb315b37a7bbeac231a2ebea`.
 
@@ -656,6 +660,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 28 November 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, fingerprint `0986f2d219156117a67d669f680a341d3efba906f479f198f8929b8af8c27b70`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 30 November 2026, fingerprint `0986f2d219156117a67d669f680a341d3efba906f479f198f8929b8af8c27b70`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, fingerprint `0986f2d219156117a67d669f680a341d3efba906f479f198f8929b8af8c27b70`.
 
 - Owner: ghalaax
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
@@ -890,7 +896,7 @@ The workflow and the script that run the preview elsewhere, and the workflow tha
 | [The preview's workflow](#PreviewWorkflow) | **held** | shipped |
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 30 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-30-5bdbe0b0.json`.
+Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-01-6f32c4b3.json`.
 
 - Owner: ghalaax
 - Ships: [The preview's workflow](#PreviewWorkflow), [The preview's script](#PreviewScript), [The pull requests' workflow](#PullRequestWorkflow)

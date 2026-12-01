@@ -790,10 +790,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "144",
+        "version": "145",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g144"
+        "at": "../generations/g145"
       },
       "diagnostics": []
     },
@@ -953,6 +953,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_9_0",
+      "kind": "release",
+      "title": "Version 0.9.0",
+      "source": "src/releases.ts:116",
+      "fields": {
+        "owner": "trame",
+        "version": "0.9.0",
+        "date": "2026-12-01",
+        "what": "The writers' YAML and Bash are read back in std's languages (std 0.36.1), whose standards moved there from here (P4)",
+        "fingerprint": "138ecf22c2787ca6",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
@@ -1034,7 +1049,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:54",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1044,16 +1059,14 @@
         "path": "../.github/workflows/ci-pull-request.yml",
         "code": "21d5b77e"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:68",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1067,9 +1080,7 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1084,7 +1095,7 @@
       },
       "result": {
         "path": "src",
-        "code": "cd985684"
+        "code": "a1aa0127"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1349,9 +1360,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../std/releases/0.36.0"
+        "at": "../std/releases/0.36.1"
       },
       "diagnostics": []
     },
@@ -1827,6 +1838,16 @@
     },
     {
       "from": "releases.R0_8_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_9_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

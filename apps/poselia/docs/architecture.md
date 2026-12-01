@@ -39,6 +39,8 @@ The bowl that marks a practice: struck, it rings and fades.
 |---|---|---|
 | [Browser](#Browser) | [The browser's bowl](sound.md#BrowserBowl) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | [A bowl that counts](scenarios.md#RecordedBowl) | [The app in memory](scenarios.md#InMemory) |
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
@@ -77,6 +79,8 @@ How many times the bowl rang, for a scenario to read: realized together with the
 |---|---|---|
 | [Browser](#Browser) | none | — |
 | [Test](#Test) | [A bowl that counts](scenarios.md#RecordedBowl) | [The app in memory](scenarios.md#InMemory) |
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
@@ -114,6 +118,8 @@ Where the app reads its content: the poses, then the sequences and the exercises
 |---|---|---|
 | [Browser](#Browser) | [The content the app carries](app.md#CarriedContent) | [Content carried by the app](app.md#ContentCarried) |
 | [Test](#Test) | [The content the app carries](app.md#CarriedContent) | [Content carried by the app](app.md#ContentCarried) |
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
@@ -153,6 +159,8 @@ Shows a view to the person, in the page, and hears what they do on it; what move
 |---|---|---|
 | [Browser](#Browser) | [The browser's screen](app.md#BrowserScreen) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | [A screen that records](scenarios.md#RecordedScreen) | [The app in memory](scenarios.md#InMemory) |
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
@@ -191,6 +199,8 @@ Draws the body in three dimensions, again at each frame of the screen, and turns
 |---|---|---|
 | [Browser](#Browser) | [The browser's stage](stage.md#BrowserStage) | [The browser's realizations](app.md#InTheBrowser) |
 | [Test](#Test) | none | — |
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
@@ -229,6 +239,8 @@ What the screen showed, for a scenario to read: realized together with the scree
 |---|---|---|
 | [Browser](#Browser) | none | — |
 | [Test](#Test) | [A screen that records](scenarios.md#RecordedScreen) | [The app in memory](scenarios.md#InMemory) |
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |

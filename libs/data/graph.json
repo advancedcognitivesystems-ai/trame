@@ -160,10 +160,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.8.0"
+        "at": "../../ci/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -190,13 +190,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
-        "at": "../../generations/g142"
+        "at": "../../generations/g145"
       },
-      "diagnostics": [
-        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.People",
@@ -221,9 +219,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.35.0",
+        "version": "0.36.1",
         "joins": "library",
-        "at": "../../std/releases/0.35.0"
+        "at": "../../std/releases/0.36.1"
       },
       "diagnostics": []
     },
@@ -991,7 +989,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:60",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1124,7 +1122,9 @@
           "words.DataKindWords"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The library of data is unknown"
+      ]
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -1180,7 +1180,7 @@
       },
       "result": {
         "path": "../../.github/workflows/data-pull-request.yml",
-        "code": "e86eb9df"
+        "code": "80364c23"
       },
       "diagnostics": []
     },
@@ -1219,7 +1219,7 @@
       "kind": "artifact",
       "title": "The library of data",
       "source": "src/sdlc.ts:20",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1227,9 +1227,11 @@
       },
       "result": {
         "path": "src",
-        "code": "bbaa50d1"
+        "code": "7e05b6ec"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -2277,13 +2279,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       },
-      "diagnostics": [
-        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "taken.CommandsTaken",
@@ -2305,13 +2305,11 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../documents/releases/0.6.1"
+        "at": "../documents/releases/0.6.2"
       },
-      "diagnostics": [
-        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "taken.Local",

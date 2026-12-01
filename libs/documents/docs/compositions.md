@@ -25,7 +25,7 @@ Consequences: A project takes a composition by a choice of its own, in its envir
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
 - Applied by: [In the language decided](#DocumentsInTheirLanguage), [Documents in their syntaxes](#DocumentsInTheirSyntaxes), [Answers in every format](#AnswersInEveryFormat), [The page made on a machine](#ThePageOnAMachine), [The page in a browser](#ThePageInABrowser)
-- Adopted by: [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
+- Adopted by: [Taken from the libraries](../.trame/ci/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/commands/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
 
 ## Technical choices
 
@@ -149,8 +149,8 @@ Consequences: The browser's globals appear only in these implementations.
 - Takes: [In the language decided](#DocumentsInTheirLanguage)
 - Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
 - Serves: [A graph shown in a page, for every project](product.md#ShownInAPage)
+- Taken by: [What the libraries offer, taken: ThePageInABrowser](../.trame/ci/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/commands/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/judgment/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 - Applies: [The documents' choices, taken whole](#DocumentsTakenWhole)
-- Taken by: [What the libraries offer, taken: ThePageInABrowser](../.trame/judgment/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](../.trame/std/docs/taken.md#PageTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken)
 
 <a id="ThePageOnAMachine"></a>
 

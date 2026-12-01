@@ -133,3 +133,19 @@ The pull requests' workflow watches its own project's lock, by its path from the
 
 - Released by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
+
+<a id="R0_9_0"></a>
+
+### Version 0.9.0
+
+`R0_9_0` · `src/releases.ts:116`
+
+The writers' YAML and Bash are read back in std's languages (std 0.36.1), whose standards moved there from here (P4)
+
+- Version: `0.9.0`
+- Released on: 1 December 2026
+- Fingerprint: `138ecf22c2787ca6`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)

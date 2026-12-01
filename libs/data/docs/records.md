@@ -37,9 +37,15 @@ The records a table holds when it is created (a service's first reservations, in
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -76,9 +82,15 @@ Where the entities a product keeps as many live: a reservation found by its key,
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -113,9 +125,15 @@ Where the tables of the entities live.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -144,9 +162,15 @@ The statements a table of an entity needs, written for one database.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
 | [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |

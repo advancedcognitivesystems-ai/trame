@@ -819,10 +819,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g142
+- Its path: ../../generations/g145
 - Serves: Practise yoga on one's own, guided
 
 ### The people of the repository
@@ -891,10 +891,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.35.0
+- Version: 0.36.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.35.0
+- Its path: ../../std/releases/0.36.1
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice

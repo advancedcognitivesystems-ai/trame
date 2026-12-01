@@ -196,6 +196,15 @@ its index and its build summary count the library's nodes and issues apart, its 
 the project's nodes and reaches a library's through the edges. The choices view lists the patterns a project's choices
 follow, wherever they are declared.
 
+**What judges has a library of its own** (P4, g143–g144, judgment 0.1.0, std 0.35.0). The families of obligations,
+the rules, the ways a project judges harder, the effects (the vocabulary, the table of the platform, the commands) and
+the seal of evidence left std for `libs/judgment` (`#judgment/*`), whose version each project chooses as any library's;
+the kinds and their laws stay the language. With it, a body's contract: every body owes the same checks whatever its
+language, each language says how its driver answers each one, the engine keeps only the answers it can keep, and a
+check left unanswered warns on each body of that language. Terraform's modules gained what TypeScript had (the modules
+they call, what their resources may do, the types of their variables), TypeScript what Terraform had (a dependency
+passed and never used).
+
 **A library is imported by its name** (g56, ADR "A library is imported by its name"). Code writes
 `import { Counts } from "#std/algebra"`, never a path into the library; `trame manifest` writes the import map of the
 project's `package.json` from its `trame.json` (`"#std/*": "./std/src/*.ts"`, or through a link under `.trame/` when the
@@ -450,7 +459,7 @@ artefacts it ships and what produces them, the programs behind them (a delivery'
 entry point's or a component's in the shipment's environment), the programs that check and deploy it, each with every
 node it wires there, as `trame assemble` would. A node of a library frozen at a version is left out: its release
 covers it (the library's own shipment of a version proved it, g101); a library of the same repository used
-without a version counts as the project's own. An **obligation** applies one family of `#std/obligations` with its
+without a version counts as the project's own. An **obligation** applies one family of `#judgment/obligations` with its
 parameters, typed by the family's rule: `Verified` (each scenario that verifies reached code; reached code of the kinds
 named that no scenario verifies is a gap), `Served` (from what the reached code serves, up to the goals, then every
 requirement that refines them, at any depth), `Applied` (each ADR a reached node applies), `Reviewed` (each review of the
@@ -626,7 +635,7 @@ Since g140 the engine keeps none of plan, build, snapshot, view, payload, export
 keeps `init`, `doctor`, `help` and `manifest`, with the commands of the SDLC that are its own. An adoption is its
 owner's act since g141: a record of evidence, sealed and tied to the fingerprint of the library's decisions it adopts,
 which expires when a version of the library changes them, so that the owner adopts again or decides otherwise. Governance is rules too: a `rule` applies a requirement of
-`#std/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with its parameters, and says why
+`#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with its parameters, and says why
 through what it serves or the ADR that applies it, instead of hiding a function.
 
 Two projects ship differently. **Poselia** (`apps/poselia/src/sdlc.ts`): a preview ships when the page opens in

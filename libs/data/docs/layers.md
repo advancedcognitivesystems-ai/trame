@@ -72,13 +72,13 @@ flowchart TB
   subgraph sdlc["Data · SDLC"]
     n49["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n50["Its functions verified<br/><small>Obligation</small>"]:::neutral
-    n51["The next version<br/><small>Shipment</small>"]:::held
+    n51["The next version<br/><small>Shipment</small>"]:::unknown
     n52["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n53["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n54["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n55["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n56["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n57["The library of data<br/><small>Artefact</small>"]:::held
+    n57["The library of data<br/><small>Artefact</small>"]:::unknown
     n58["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph shelves["Data · Shelves"]

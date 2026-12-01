@@ -615,6 +615,7 @@ export const RepositoryProjects = decision<readonly RepositoryProject[]>({
     { name: "team", dir: "libs/team", runners: "RunnersWritten" },
     { name: "data", dir: "libs/data", runners: "RunnersWritten" },
     { name: "machine", dir: "libs/machine", runners: "RunnersWritten" },
+    { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" },
     { name: "commands", dir: "libs/commands", runners: "RunnersWritten" },
     { name: "documents", dir: "libs/documents", runners: "RunnersWritten" },
     { name: "geometry", dir: "libs/geometry" },

@@ -37,6 +37,8 @@ Source: GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Com
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Defines: [A script of Bash](../.trame/ci/docs/shell.md#ShellScript)
+- Used by: [A script of Bash](../.trame/ci/docs/shell.md#ShellScript)
 - Defines the language: [Bash](#BashScriptsRead)
 
 <a id="TreeSitterQueries"></a>
@@ -108,6 +110,8 @@ Source: YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, §
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Defines: [A YAML document](../.trame/ci/docs/yaml.md#YamlDocument)
+- Used by: [A YAML document](../.trame/ci/docs/yaml.md#YamlDocument)
 - Defines the language: [YAML documents](#YamlDocuments)
 
 ## Vocabulary
@@ -217,6 +221,7 @@ How its driver answers each check every body owes
 - Defined by: [Bash scripts](#BashScripts)
 - Queries written in: [tree-sitter queries](#TreeSitterQueries)
 - Read by: [Reading a language](engine.md#LanguageReading)
+- Reads the elements: [A script of Bash](../.trame/ci/docs/shell.md#ShellScript)
 
 <a id="CssStyleSheets"></a>
 
@@ -679,3 +684,4 @@ How its driver answers each check every body owes
 - Defined by: [YAML](#Yaml)
 - Queries written in: [tree-sitter queries](#TreeSitterQueries)
 - Read by: [Reading a language](engine.md#LanguageReading)
+- Reads the elements: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [A YAML document](../.trame/ci/docs/yaml.md#YamlDocument)

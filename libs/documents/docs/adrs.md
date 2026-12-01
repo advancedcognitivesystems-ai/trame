@@ -58,7 +58,7 @@ Consequences: A project takes a composition by a choice of its own, in its envir
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
 - Applied by: [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [Answers in every format](compositions.md#AnswersInEveryFormat), [The page made on a machine](compositions.md#ThePageOnAMachine), [The page in a browser](compositions.md#ThePageInABrowser)
-- Adopted by: [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
+- Adopted by: [Taken from the libraries](../.trame/ci/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/commands/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
 
 ## Documents · Language
 

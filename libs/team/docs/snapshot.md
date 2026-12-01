@@ -10,10 +10,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
 - Serves: Who acts is declared once
 
 ### The judgment
@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 143
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g143
+- Its path: ../../generations/g145
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -115,7 +115,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/team-pull-request.yml
@@ -141,7 +141,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -187,9 +187,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.35.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.35.0
+- Its path: ../../std/releases/0.36.1
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

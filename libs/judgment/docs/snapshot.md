@@ -76,160 +76,6 @@ Function · `EveryWarning` · **held**
 - Implements: Hardening
 - Depends on: Raising
 
-## Judgment · Obligations
-
-### The decisions a shipment applies hold
-
-Requirement · `Applied` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The artefacts a shipment ships are checked
-
-Requirement · `Checked` · **held**
-
-- Owner: trame
-- Parameters: { counts: std/algebra.Counts }
-- Constants: { every: { value: all, meaning: The word of CheckWays that takes every check of the artefacts, those made by hand too } }
-- Refines: Rules applied, not written again
-
-### Who calls a shipment's programs is identified
-
-Requirement · `Identified` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The artefacts a shipment ships were shipped first by those that precede it
-
-Requirement · `Preceded` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### What people decided is published
-
-Requirement · `Published` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The data a shipment carries is reviewed
-
-Requirement · `Reviewed` · **held**
-
-- Owner: trame
-- Parameters: { counts: std/algebra.Counts }
-- Refines: Rules applied, not written again
-
-### The project's rules hold
-
-Requirement · `Ruled` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The packages a shipment uses are safe
-
-Requirement · `Safe` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The product a shipment serves holds
-
-Requirement · `Served` · **held**
-
-- Owner: trame
-- Refines: Rules applied, not written again
-
-### The code a shipment ships is verified
-
-Requirement · `Verified` · **held**
-
-- Owner: trame
-- Parameters: { counts: std/algebra.Counts }
-- Refines: Rules applied, not written again
-
-### Ways of checking
-
-Vocabulary · `CheckWays`
-
-- Owner: trame
-- Words: { programs: The checks a program of the SDLC runs: what a machine proves alone, all: Every check of the artefacts, those made by hand and signed by a role too }
-- Serves: Rules applied, not written again
-
-### Criteria of the decisions applied
-
-Acceptance criteria · `AppliedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The decisions a shipment applies hold
-
-### Criteria of the artefacts checked
-
-Acceptance criteria · `CheckedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The artefacts a shipment ships are checked
-
-### Criteria of who calls
-
-Acceptance criteria · `IdentifiedCriteria` · **held**
-
-- Owner: trame
-- Accepts: Who calls a shipment's programs is identified
-
-### Criteria of the stages
-
-Acceptance criteria · `PrecededCriteria` · **held**
-
-- Owner: trame
-- Accepts: The artefacts a shipment ships were shipped first by those that precede it
-
-### Criteria of what is published
-
-Acceptance criteria · `PublishedCriteria` · **held**
-
-- Owner: trame
-- Accepts: What people decided is published
-
-### Criteria of the data reviewed
-
-Acceptance criteria · `ReviewedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The data a shipment carries is reviewed
-
-### Criteria of the rules held
-
-Acceptance criteria · `RuledCriteria` · **held**
-
-- Owner: trame
-- Accepts: The project's rules hold
-
-### Criteria of the packages safe
-
-Acceptance criteria · `SafeCriteria` · **held**
-
-- Owner: trame
-- Accepts: The packages a shipment uses are safe
-
-### Criteria of the product served
-
-Acceptance criteria · `ServedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The product a shipment serves holds
-
-### Criteria of the code verified
-
-Acceptance criteria · `VerifiedCriteria` · **held**
-
-- Owner: trame
-- Accepts: The code a shipment ships is verified
-
 ## Judgment · Packages
 
 ### commands
@@ -238,9 +84,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.1
+- Its path: ../commands/releases/0.6.2
 - Serves: Versions that hold
 
 ### The library of continuous integration
@@ -249,10 +95,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.8.0
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.8.0
+- Its path: ../../ci/releases/0.9.0
 - Serves: Versions that hold
 
 ### documents
@@ -261,9 +107,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../documents/releases/0.6.1
+- Its path: ../documents/releases/0.6.2
 - Serves: Versions that hold
 
 ### Trame
@@ -272,9 +118,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 145
 - How it joins the graph: language
-- Its path: ../../generations/g142
+- Its path: ../../generations/g145
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -295,9 +141,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.36.1
 - Serves: Versions that hold
 
 ## Judgment · Product
@@ -560,7 +406,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/judgment-pull-request.yml
@@ -570,7 +416,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -578,7 +424,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -587,7 +433,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -599,7 +445,6 @@ Obligation · `CodeVerified`
 
 - Owner: trame
 - A gap weighs: error
-- Applies the family: The code a shipment ships is verified
 - Serves: Versions that hold
 
 ### Its decisions applied
@@ -607,7 +452,6 @@ Obligation · `CodeVerified`
 Obligation · `DecisionsApplied`
 
 - Owner: trame
-- Applies the family: The decisions a shipment applies hold
 - Serves: Versions that hold
 
 ### Its packages safe
@@ -615,7 +459,6 @@ Obligation · `DecisionsApplied`
 Obligation · `PackagesSafe`
 
 - Owner: trame
-- Applies the family: The packages a shipment uses are safe
 - Serves: Versions that hold
 
 ### Its requirements held
@@ -623,7 +466,6 @@ Obligation · `PackagesSafe`
 Obligation · `RequirementsServed`
 
 - Owner: trame
-- Applies the family: The product a shipment serves holds
 - Serves: Versions that hold
 
 ### How a version is made

@@ -190,10 +190,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 144
+- Version: 145
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g144
+- Its path: ../generations/g145
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -320,6 +320,18 @@ Release · `R0_8_0`
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
+### Version 0.9.0
+
+Release · `R0_9_0`
+
+- Released by: trame
+- Version: 0.9.0
+- Released on: 2026-12-01
+- What changes: The writers' YAML and Bash are read back in std's languages (std 0.36.1), whose standards moved there from here (P4)
+- Fingerprint: 138ecf22c2787ca6
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
 ## Continuous integration · SDLC
 
 ### How a pull request is checked on GitHub
@@ -332,7 +344,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -360,7 +372,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -433,9 +445,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.36.0
+- Version: 0.36.1
 - How it joins the graph: library
-- Its path: ../std/releases/0.36.0
+- Its path: ../std/releases/0.36.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

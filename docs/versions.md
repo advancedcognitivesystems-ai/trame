@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 1 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **144 releases of 1 component; 95 releases on a language of their own**
+> **145 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 145](releases.md#G145) | 1 December 2026 | trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0 | [Generation 144](releases.md#G144) | shared |
 | [Generation 144](releases.md#G144) | 1 December 2026 | A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML | [Generation 143](releases.md#G143) | shared |
 | [Generation 143](releases.md#G143) | 1 December 2026 | The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up | [Generation 142](releases.md#G142) | shared |
 | [Generation 142](releases.md#G142) | 30 November 2026 | One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own | [Generation 141](releases.md#G141) | shared |

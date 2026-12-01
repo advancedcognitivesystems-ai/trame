@@ -28,12 +28,12 @@ flowchart TB
     n14["Version 0.1.1<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Machine · SDLC"]
-    n15["The next version<br/><small>Shipment</small>"]:::held
+    n15["The next version<br/><small>Shipment</small>"]:::unknown
     n16["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n17["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n18["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n19["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n20["The questions of the machine<br/><small>Artefact</small>"]:::held
+    n20["The questions of the machine<br/><small>Artefact</small>"]:::unknown
     n21["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Machine · What it takes"]
