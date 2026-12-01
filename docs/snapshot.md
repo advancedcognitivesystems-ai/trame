@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -1940,6 +1940,16 @@ Function · `VersionOrder` · **held**
 - Parameters: { semver: std/measures.SemanticVersioning, counts: std/algebra.Counts }
 - Serves: A single source of truth
 
+### Grammar of Bash
+
+Package · `BashGrammar` · **unknown**
+
+- Owner: trame
+- Name: tree-sitter-bash
+- Version: 0.25.1
+- In the registry: https://www.npmjs.com/package/tree-sitter-bash
+- What it may do: 
+
 ### The library of continuous integration
 
 Package · `ContinuousIntegration`
@@ -2117,6 +2127,16 @@ Package · `WebTreeSitterPackage` · **held**
 - Version: 0.27.1
 - In the registry: https://www.npmjs.com/package/web-tree-sitter
 - What it may do: read, execution
+
+### Grammar of YAML
+
+Package · `YamlGrammar` · **unknown**
+
+- Owner: trame
+- Name: @tree-sitter-grammars/tree-sitter-yaml
+- Version: 0.7.1
+- In the registry: https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml
+- What it may do: 
 
 ## Trame · The page
 
@@ -2455,12 +2475,12 @@ Implementation · `TsxLoader` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **held**
+Implementation · `WebTreeSitter` · **unknown**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
 - Implements: Syntax trees
-- Uses: web-tree-sitter, Grammar of TypeScript, Grammar of HTML, Grammar of CSS
+- Uses: web-tree-sitter, Grammar of TypeScript, Grammar of HTML, Grammar of CSS, Grammar of Bash, Grammar of YAML
 - Depends on: Messages of the platform
 
 ### Amendments go in the sources
@@ -2606,7 +2626,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **held**
+Technical choice · `TreeSitterReads` · **unknown**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.

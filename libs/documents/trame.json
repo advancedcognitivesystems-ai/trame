@@ -19,7 +19,7 @@
     },
     "commands": {
       "at": ".trame/commands",
-      "version": "0.6.1"
+      "version": "0.6.2"
     }
   },
   "engine": ".trame/trame"

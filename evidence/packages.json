@@ -231,5 +231,224 @@
     "source": "outdated",
     "value": 0,
     "note": "1.64.1"
+  },
+  {
+    "node": "packages.BashGrammar",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.BashGrammar",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.ContinuousIntegration",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.ContinuousIntegration",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.CssGrammar",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.CssGrammar",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.DocumentRenderers",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.DocumentRenderers",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.EsbuildPackage",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.EsbuildPackage",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.GenericCommands",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.GenericCommands",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.HclGrammar",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.HclGrammar",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.HtmlGrammar",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.HtmlGrammar",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.Judgment",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.Judgment",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.Machine",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.Machine",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.NodeTypes",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.NodeTypes",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0,
+    "note": "latest 26.6.11, held below 23.0.0"
+  },
+  {
+    "node": "packages.People",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.People",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.StandardLibrary",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.StandardLibrary",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.TsxPackage",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.TsxPackage",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.TypeScriptGrammar",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.TypeScriptGrammar",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
+  },
+  {
+    "node": "packages.TypeScriptPackage",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.TypeScriptPackage",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0,
+    "note": "latest 7.0.2, held below 7.0.0"
+  },
+  {
+    "node": "packages.WebTreeSitterPackage",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.WebTreeSitterPackage",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0,
+    "note": "0.27.2"
+  },
+  {
+    "node": "packages.YamlGrammar",
+    "at": "2026-12-01",
+    "source": "audit",
+    "value": 0
+  },
+  {
+    "node": "packages.YamlGrammar",
+    "at": "2026-12-01",
+    "source": "outdated",
+    "value": 0
   }
 ]

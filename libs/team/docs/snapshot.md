@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Team · Packages
 
@@ -16,16 +16,28 @@ Package · `ContinuousIntegration`
 - Its path: ../../ci/releases/0.8.0
 - Serves: Who acts is declared once
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.1.0
+- Serves: Who acts is declared once
+
 ### Trame
 
 Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 143
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g142
+- Its path: ../../generations/g143
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -103,7 +115,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/team-pull-request.yml
@@ -129,7 +141,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -153,9 +165,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.1
+- Its path: ../commands/releases/0.6.2
 - Serves: Who acts is declared once
 
 ### documents
@@ -164,9 +176,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../documents/releases/0.6.1
+- Its path: ../documents/releases/0.6.2
 - Serves: Who acts is declared once
 
 ### std
@@ -175,9 +187,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.35.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.35.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "github.GitHubActions",
@@ -765,6 +765,21 @@
       "diagnostics": []
     },
     {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:34",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../libs/judgment/releases/0.1.0"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "packages.Language",
       "kind": "package",
       "title": "Trame",
@@ -772,10 +787,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "143",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g142"
+        "at": "../generations/g143"
       },
       "diagnostics": []
     },
@@ -955,6 +970,7 @@
           "github.MergeWays",
           "github.PinnedActions",
           "npm.Npm",
+          "packages.Judgment",
           "packages.Language",
           "packages.People",
           "product.OneWriterPerPlace",
@@ -1017,7 +1033,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:54",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1027,14 +1043,16 @@
         "path": "../.github/workflows/ci-pull-request.yml",
         "code": "9606f6f1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:68",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1048,7 +1066,9 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1063,7 +1083,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ba066d55"
+        "code": "cfa5ac84"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1343,9 +1363,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/commands/releases/0.6.1"
+        "at": "../libs/commands/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -1369,9 +1389,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../libs/documents/releases/0.6.1"
+        "at": "../libs/documents/releases/0.6.2"
       },
       "diagnostics": []
     },
@@ -1405,9 +1425,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.35.0",
         "joins": "library",
-        "at": "../std/releases/0.34.0"
+        "at": "../std/releases/0.35.0"
       },
       "diagnostics": []
     },
@@ -1819,6 +1839,11 @@
     {
       "from": "npm.Npm",
       "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
+      "to": "product.RunsElsewhere",
       "kind": "serves"
     },
     {

@@ -12,13 +12,13 @@ import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.6.1", joins: "library", at: "../commands/releases/0.6.1", serves: [AskedOnce] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.6.2", joins: "library", at: "../commands/releases/0.6.2", serves: [AskedOnce] })
 
 /**
  * documents
  * A library the project builds on, at the version the language's home uses.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.6.1", joins: "library", at: "../documents/releases/0.6.1", serves: [AskedOnce] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.6.2", joins: "library", at: "../documents/releases/0.6.2", serves: [AskedOnce] })
 
 /**
  * Local

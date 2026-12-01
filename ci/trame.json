@@ -2,21 +2,25 @@
   "title": "Continuous integration",
   "engine": ".trame/trame",
   "libraries": {
+    "judgment": {
+      "at": ".trame/judgment",
+      "version": "0.1.0"
+    },
     "team": {
       "at": ".trame/team",
       "version": "0.1.0"
     },
     "commands": {
       "at": ".trame/commands",
-      "version": "0.6.1"
+      "version": "0.6.2"
     },
     "documents": {
       "at": ".trame/documents",
-      "version": "0.6.1"
+      "version": "0.6.2"
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.34.0"
+      "version": "0.35.0"
     }
   }
 }

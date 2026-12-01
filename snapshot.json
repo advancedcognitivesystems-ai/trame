@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01",
+  "at": "2026-10-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -4688,6 +4688,19 @@
       }
     },
     {
+      "id": "packages.BashGrammar",
+      "kind": "package",
+      "title": "Grammar of Bash",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "packageName": "tree-sitter-bash",
+        "version": "0.25.1",
+        "url": "https://www.npmjs.com/package/tree-sitter-bash",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "packages.ContinuousIntegration",
       "kind": "package",
       "title": "The library of continuous integration",
@@ -4963,6 +4976,19 @@
           "read",
           "execution"
         ]
+      }
+    },
+    {
+      "id": "packages.YamlGrammar",
+      "kind": "package",
+      "title": "Grammar of YAML",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
+        "version": "0.7.1",
+        "url": "https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml",
+        "declaredEffects": []
       }
     },
     {
@@ -5759,7 +5785,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -5817,7 +5843,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -17231,6 +17257,16 @@
     {
       "from": "platform.WebTreeSitter",
       "to": "packages.CssGrammar",
+      "kind": "packages"
+    },
+    {
+      "from": "platform.WebTreeSitter",
+      "to": "packages.BashGrammar",
+      "kind": "packages"
+    },
+    {
+      "from": "platform.WebTreeSitter",
+      "to": "packages.YamlGrammar",
       "kind": "packages"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30",
+  "at": "2026-12-01",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -15,16 +15,29 @@
       }
     },
     {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.1.0"
+      }
+    },
+    {
       "id": "packages.Language",
       "kind": "package",
       "title": "Trame",
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "142",
+        "version": "143",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g142"
+        "at": "../../generations/g143"
       }
     },
     {
@@ -137,7 +150,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/team-pull-request.yml",
@@ -148,7 +161,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -180,9 +193,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../commands/releases/0.6.1"
+        "at": "../commands/releases/0.6.2"
       }
     },
     {
@@ -202,9 +215,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../documents/releases/0.6.1"
+        "at": "../documents/releases/0.6.2"
       }
     },
     {
@@ -232,9 +245,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.35.0",
         "joins": "library",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.35.0"
       }
     },
     {
@@ -252,6 +265,11 @@
   "edges": [
     {
       "from": "packages.ContinuousIntegration",
+      "to": "product.DeclaredOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
       "to": "product.DeclaredOnce",
       "kind": "serves"
     },

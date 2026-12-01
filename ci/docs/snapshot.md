@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -172,16 +172,28 @@ Standard · `Npm`
 
 ## Continuous integration · Packages
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../libs/judgment/releases/0.1.0
+- Serves: A shipment runs elsewhere as it runs here
+
 ### Trame
 
 Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 142
+- Version: 143
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g142
+- Its path: ../generations/g143
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -320,7 +332,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -348,7 +360,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -411,9 +423,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.6.1
+- Its path: ../libs/commands/releases/0.6.2
 - Serves: A shipment runs elsewhere as it runs here
 
 ### documents
@@ -422,9 +434,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.6.1
+- Its path: ../libs/documents/releases/0.6.2
 - Serves: A shipment runs elsewhere as it runs here
 
 ### std
@@ -433,9 +445,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.35.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.34.0
+- Its path: ../std/releases/0.35.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine
