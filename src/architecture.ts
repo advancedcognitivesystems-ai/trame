@@ -230,6 +230,8 @@ export interface SyntaxTrees {
   read(grammar: Grammar, text: string, queries: readonly string[]): SyntaxReading
   /** The predicates of a query that tree-sitter does not evaluate (it keeps them aside: they filter nothing), as it parsed them. */
   aside(grammar: Grammar, query: string): string[]
+  /** The names a query captures, as tree-sitter parsed it (since g144): what a language's queries can give. */
+  captures(grammar: Grammar, query: string): string[]
 }
 
 /** The effects of a port, checked by TypeScript against the vocabulary. */

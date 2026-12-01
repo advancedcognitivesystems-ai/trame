@@ -504,6 +504,19 @@
       }
     },
     {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-01",
+        "what": "Commands and the families of obligations from the judgment library (P4), on std 0.35.0",
+        "fingerprint": "fc6e6c5e1c6d8381",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.DataChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
@@ -799,7 +812,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -875,7 +888,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of data",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2059,6 +2072,11 @@
     },
     {
       "from": "releases.R0_5_1",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },

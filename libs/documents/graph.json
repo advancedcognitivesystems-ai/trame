@@ -940,7 +940,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.AttributeSelector",
@@ -1000,7 +1002,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.ClassSelector",
@@ -1046,7 +1050,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.CssDeclaration",
@@ -1231,7 +1237,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.Doctype",
@@ -1269,7 +1277,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.EscapedText",
@@ -1490,7 +1500,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.HtmlElement",
@@ -1533,7 +1545,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.HtmlEndTag",
@@ -1626,7 +1640,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.HtmlStartTag",
@@ -2082,7 +2098,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "html.SelectorList",
@@ -2389,7 +2407,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.BacktickString",
@@ -2600,7 +2620,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.BlockQuote",
@@ -3019,7 +3041,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.Emphasis",
@@ -3196,7 +3220,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.ListItem",
@@ -3377,7 +3403,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.Small",
@@ -3420,7 +3448,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.StrongEmphasis",
@@ -3529,7 +3559,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "markdown.TableCell",
@@ -4495,7 +4527,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "mermaid.NodeStyle",
@@ -4624,7 +4658,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "mermaid.Subgraph",
@@ -4809,7 +4845,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.Brand",
@@ -4887,7 +4925,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.CompilationState",
@@ -4923,7 +4963,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.DatePicker",
@@ -5106,7 +5148,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.DocumentPicker",
@@ -5234,7 +5278,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.FontLinks",
@@ -5302,7 +5348,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.GraphPacking",
@@ -5418,7 +5466,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.MachineHighlighting",
@@ -5547,7 +5597,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.NarrowScreenRule",
@@ -5592,7 +5644,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.NarrowScreenStyle",
@@ -5606,7 +5660,9 @@
           "language": "css"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code"
+      ]
     },
     {
       "id": "page.Navigation",
@@ -5652,7 +5708,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.PackedGraph",
@@ -5873,7 +5931,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.PageRegions",
@@ -6003,7 +6063,9 @@
           "language": "css"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code"
+      ]
     },
     {
       "id": "page.PageWords",
@@ -6106,7 +6168,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.SheetsBesideTheLibrary",
@@ -6312,7 +6376,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.SideBar",
@@ -6454,7 +6520,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "page.StandaloneStyle",
@@ -6872,6 +6940,21 @@
         "date": "2026-11-29",
         "what": "The documents' choices, taken whole: the decision named apart from the commands'",
         "fingerprint": "ad3d7e0eae9154bb",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "dca8771fd500836d",
         "language": "shared"
       },
       "diagnostics": []
@@ -8412,7 +8495,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:61",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8729,9 +8812,7 @@
           "text.TreeBranch"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The renderers of documents is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -8826,7 +8907,7 @@
       "kind": "artifact",
       "title": "The renderers of documents",
       "source": "src/sdlc.ts:21",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8836,9 +8917,7 @@
         "path": "src",
         "code": "171b71a7"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -8872,7 +8951,9 @@
         "joins": "library",
         "at": "../commands/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
+      ]
     },
     {
       "id": "taken.CommandsTaken",
@@ -9000,7 +9081,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "text.Columns",
@@ -9113,7 +9196,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "text.ItemLine",
@@ -12245,6 +12330,16 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },

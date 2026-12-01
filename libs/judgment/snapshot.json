@@ -833,6 +833,19 @@
       }
     },
     {
+      "id": "releases.R0_1_0",
+      "kind": "release",
+      "title": "Version 0.1.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.0",
+        "date": "2026-12-01",
+        "what": "Everything that judges, out of std (P4): the families of obligations, the rules, the ways of judging harder (Hardening, Raising), the effects (Effects, PlatformEffects, Commands) and the seal of evidence (Signatures, Attribution)",
+        "fingerprint": "0b873adac2fa8bc0",
+        "language": "shared"
+      }
+    },
+    {
       "id": "rules.Directions",
       "kind": "vocabulary",
       "title": "Directions",
@@ -1163,7 +1176,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1210,7 +1223,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-pull-request.yml",
@@ -1229,7 +1242,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1239,7 +1252,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1552,6 +1565,31 @@
     },
     {
       "from": "packages.StandardLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

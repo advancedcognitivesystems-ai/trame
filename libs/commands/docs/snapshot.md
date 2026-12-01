@@ -369,6 +369,18 @@ Release · `R0_6_1`
 - Language: shared
 - Serves: Commands every project runs, written once
 
+### Version 0.6.2
+
+Release · `R0_6_2`
+
+- Released by: trame
+- Version: 0.6.2
+- Released on: 2026-12-01
+- What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
+- Fingerprint: 1c6f5d14144a3f04
+- Language: shared
+- Serves: Commands every project runs, written once
+
 ## Commands · Scenarios
 
 ### The small project's page
@@ -609,7 +621,7 @@ Scenario · `PlanWithoutABuild` · **held**
 Scenario · `SnapshotTaken` · **held**
 
 - Owner: trame
-- Parameters: { snapshot: commands.Snapshot, project: std/engine.TheProject, files: std/tooling.Files, written: documents/rendering.FileRendering, say: commands.CommandWords, checks: scenarios.ScenarioWords, exit: std/system.ExitStatus, sequences: std/algebra.Sequences }
+- Parameters: { snapshot: commands.Snapshot, project: std/engine.TheProject, files: std/tooling.Files, written: documents/rendering.FileRendering, say: commands.CommandWords, checks: scenarios.ScenarioWords, exit: std/system.ExitStatus }
 - Verifies: Snapshot, Which project the scenarios compile
 - In: Test
 - Depends on: Snapshot, What the commands say, What the scenarios check

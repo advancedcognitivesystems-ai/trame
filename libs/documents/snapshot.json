@@ -4977,6 +4977,19 @@
       }
     },
     {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "dca8771fd500836d",
+        "language": "shared"
+      }
+    },
+    {
       "id": "rendering.AnswersAtATerminal",
       "kind": "function",
       "title": "Documents at a terminal",
@@ -6330,7 +6343,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6406,7 +6419,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The renderers of documents",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8661,6 +8674,16 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },

@@ -12,7 +12,7 @@ import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
 import { PageLoading } from "#std/platform"
 import { PackageSources } from "#std/tooling"
 import { Http } from "#std/web"
-import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, EsbuildPackage, NpmLockfile } from "./packages"
+import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
 import { Iso8601 } from "#std/measures"
 import { UnifiedDiff, TextFile } from "#std/text"
@@ -111,7 +111,7 @@ export const RealTypeScript = implementation({
 export const WebTreeSitter = implementation({
   owner: "trame", implements: [SyntaxTrees],
   // The grammars of the languages std declares, which the engine reads for every project (since g129).
-  packages: [WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar],
+  packages: [WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar],
   deps: { messages: PlatformMessages },
   body: code.file("./code/platform/web-tree-sitter.ts"),
 })

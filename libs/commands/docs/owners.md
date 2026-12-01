@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 78 |
+| trame | 0 | 0 | 4 | 79 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `package-newer` | documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it | [The renderers of documents](packages.md#Documents) | trame |  |
 | warning | `package-newer` | trame 143 is out, the reference names 142: trame upgrade trame moves it | [Trame](packages.md#Language) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
@@ -54,6 +55,7 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
+| [Version 0.6.2](releases.md#R0_6_2) | Release |  |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | Scenario | **held** |
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |

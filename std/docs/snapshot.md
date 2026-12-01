@@ -1419,6 +1419,18 @@ Release · `R0_34_0`
 - Language: shared
 - Serves: Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.35.0
+
+Release · `R0_35_0`
+
+- Released by: trame
+- Version: 0.35.0
+- Released on: 2026-12-01
+- What changes: What judges left std for the judgment library (P4): the families of obligations, the rules, the ways of judging, the effects and the seal; what is left of obligations leads the generations frozen with std 0.34.0 to it. Its languages say how their drivers answer the checks every body owes
+- Fingerprint: c5fbcfd17737157d
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -2544,9 +2556,9 @@ Function · `CommandLineRead` · **held**
 Function · `CommandLines` · **held**
 
 - Owner: trame
-- Parameters: { read: tooling.CommandLineRead, formats: tooling.AnswerFormats, long: tooling.LongOptions, standard: tooling.StandardOptions, exit: system.ExitStatus, values: algebra.ValueTypes, sequences: algebra.Sequences, counts: algebra.Counts, say: tooling.LineWords }
+- Parameters: { read: tooling.CommandLineRead, formats: tooling.AnswerFormats, long: tooling.LongOptions, standard: tooling.StandardOptions, exit: system.ExitStatus, values: algebra.ValueTypes, sequences: algebra.Sequences, say: tooling.LineWords }
 - Serves: Ports of the platform, realized once
-- Depends on: A command's line, read, Formats of an answer, Long options, The options of every command, Exit status, Types of values, Sequences, Counts, What std's exposures say of a line
+- Depends on: A command's line, read, Formats of an answer, Long options, The options of every command, Exit status, Types of values, Sequences, What std's exposures say of a line
 
 ### Files kept in memory
 

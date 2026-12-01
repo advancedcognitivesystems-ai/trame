@@ -106,7 +106,7 @@ Consequences: libs/documents' decision of the language the documents are written
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:351` · status: **held**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:352` · status: **held**
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -127,7 +127,7 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:369` · status: **held**
+`LawsAreRequirements` · `src/engine.ts:370` · status: **held**
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -172,7 +172,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:889` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:905` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -968,7 +968,7 @@ Consequences: Trame's commands use the library's renderers as they use std's str
 
 ### Every language is read alike, with tree-sitter
 
-`ReadLanguagesAlike` · `src/syntax.ts:296` · status: **held**
+`ReadLanguagesAlike` · `src/syntax.ts:341` · status: **held**
 
 A language is a node of the graph: its grammar, its queries, the escapes of its texts, examples of what must be found. One reader reads every body with it, and knows the captures of the queries, not the node types of any grammar.
 
@@ -989,7 +989,7 @@ Consequences: The checks of a body are the same for every language; the queries 
 
 ### tree-sitter says what it keeps aside
 
-`PredicatesAsTreeSitterReadsThem` · `src/syntax.ts:313` · status: **held**
+`PredicatesAsTreeSitterReadsThem` · `src/syntax.ts:358` · status: **held**
 
 The predicates of a query that tree-sitter does not evaluate are those tree-sitter itself keeps aside when it compiles the query: no pattern of Trame's looks for them.
 

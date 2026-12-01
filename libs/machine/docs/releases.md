@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Release
+## Releases
 
 <a id="R0_1_0"></a>
 
@@ -17,6 +17,22 @@ The questions of the machine (E3): the system among those the project runs on, N
 - Version: `0.1.0`
 - Released on: 25 November 2026
 - Fingerprint: `050324449fb6a4b7`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [The machine is asked once](product.md#AskedOnce)
+
+<a id="R0_1_1"></a>
+
+### Version 0.1.1
+
+`R0_1_1` · `src/releases.ts:25`
+
+Its versions are judged by the judgment library's families (P4), on std 0.35.0
+
+- Version: `0.1.1`
+- Released on: 1 December 2026
+- Fingerprint: `01bd214724f83a15`
 - Language: the repository's, shared
 
 - Released by: trame

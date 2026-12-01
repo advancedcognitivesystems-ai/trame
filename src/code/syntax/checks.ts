@@ -56,6 +56,8 @@ const body = ({ prelude, specifiers, gnu, sequences, messages }: Deps) => {
         seen.add(g.name)
         platform(g.line, g.name)
       }
+      // Code made of a text, where a language's reader catches it (a shell's eval, since g144): what it runs cannot be read.
+      for (const t of reading.textAsCode) error(t.line, HoleCode.textAsCodeRead, messages.textAsCode(t.name))
       const issues = found.sort((a, b) => a.line - b.line).map((f) => f.issue)
       if (ctx.entry && !reading.entry) issues.push({ severity: Severity.error, code: HoleCode.bodyWithoutDefaultExport, what: messages.noDefaultExport() })
       return issues

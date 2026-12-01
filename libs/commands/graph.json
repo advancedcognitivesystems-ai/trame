@@ -451,7 +451,9 @@
         "from": "path",
         "at": "../documents/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
+      ]
     },
     {
       "id": "packages.Judgment",
@@ -654,6 +656,21 @@
         "date": "2026-11-29",
         "what": "The commands, taken whole: the decision named apart from the documents'; documents 0.6.1",
         "fingerprint": "c2c8697989e35673",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "source": "src/releases.ts:129",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "1c6f5d14144a3f04",
         "language": "shared"
       },
       "diagnostics": []
@@ -1085,8 +1102,7 @@
           "written": "documents/rendering.FileRendering",
           "say": "commands.CommandWords",
           "checks": "scenarios.ScenarioWords",
-          "exit": "std/system.ExitStatus",
-          "sequences": "std/algebra.Sequences"
+          "exit": "std/system.ExitStatus"
         },
         "body": "(function)"
       },
@@ -1500,7 +1516,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9b2feafe"
+        "code": "4e1d5939"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2280,6 +2296,11 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
@@ -3066,11 +3087,6 @@
     {
       "from": "scenarios.SnapshotTaken",
       "to": "std/system.ExitStatus",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.SnapshotTaken",
-      "to": "std/algebra.Sequences",
       "kind": "deps"
     },
     {

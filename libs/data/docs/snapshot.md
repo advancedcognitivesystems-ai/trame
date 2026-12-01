@@ -339,6 +339,18 @@ Release · `R0_5_1`
 - Language: shared
 - Serves: Data described once
 
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-01
+- What changes: Commands and the families of obligations from the judgment library (P4), on std 0.35.0
+- Fingerprint: fc6e6c5e1c6d8381
+- Language: shared
+- Serves: Data described once
+
 ## Data · Scenarios
 
 ### What the library's scenarios are given
@@ -486,7 +498,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of data
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -494,7 +506,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

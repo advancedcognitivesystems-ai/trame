@@ -1118,7 +1118,9 @@
           "language": "hcl"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, hcl, leaves unanswered what every body owes: gives, text-as-code"
+      ]
     },
     {
       "id": "infra.Production",

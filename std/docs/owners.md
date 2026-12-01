@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 301 |
+| trame | 0 | 0 | 5 | 302 |
 
 <a id="trame"></a>
 
@@ -14,6 +14,8 @@
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
+| warning | `package-newer` | commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it | [commands](taken.md#commandsLibrary) | trame |  |
+| warning | `package-newer` | documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it | [documents](taken.md#documentsLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -147,6 +149,7 @@
 | [Version 0.32.0](releases.md#R0_32_0) | Release |  |
 | [Version 0.33.0](releases.md#R0_33_0) | Release |  |
 | [Version 0.34.0](releases.md#R0_34_0) | Release |  |
+| [Version 0.35.0](releases.md#R0_35_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |

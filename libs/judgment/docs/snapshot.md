@@ -332,6 +332,20 @@ Goal · `VersionsThatHold`
 
 - Owner: trame
 
+## Judgment · Releases
+
+### Version 0.1.0
+
+Release · `R0_1_0`
+
+- Released by: trame
+- Version: 0.1.0
+- Released on: 2026-12-01
+- What changes: Everything that judges, out of std (P4): the families of obligations, the rules, the ways of judging harder (Hardening, Raising), the effects (Effects, PlatformEffects, Commands) and the seal of evidence (Signatures, Attribution)
+- Fingerprint: 0b873adac2fa8bc0
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
 ## Judgment · Rules
 
 ### As many links as asked
@@ -546,7 +560,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/judgment-pull-request.yml
@@ -556,7 +570,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -564,7 +578,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -573,7 +587,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

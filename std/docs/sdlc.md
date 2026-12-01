@@ -87,7 +87,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 29 November 2026 by claude, fingerprint `8a1b9cb91a81186d4664dc552cd726dece66a50977f92d4d192f8765bc47032f`.
+Built 1 December 2026 by claude, fingerprint `5160923f00320768fd53d6ed691eb7f3d9ea9acaaba89f2fb06ad81a192f1c1e`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -141,6 +141,8 @@ Shipped by [The next version](#NextVersion) 28 November 2026, fingerprint `0bd06
 
 Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `8a1b9cb91a81186d4664dc552cd726dece66a50977f92d4d192f8765bc47032f`.
 
+Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `5160923f00320768fd53d6ed691eb7f3d9ea9acaaba89f2fb06ad81a192f1c1e`.
+
 - Owner: trame
 - A version of the project: true
 - Shipped by: [The next version](#NextVersion)
@@ -189,7 +191,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A browser kept in memory](tooling.md#BrowserInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-29-b0e0f1c6.json`.
+Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-01-ef0a6c30.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)

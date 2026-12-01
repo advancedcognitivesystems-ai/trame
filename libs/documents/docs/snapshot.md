@@ -1716,6 +1716,18 @@ Release · `R0_6_1`
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
+### Version 0.6.2
+
+Release · `R0_6_2`
+
+- Released by: trame
+- Version: 0.6.2
+- Released on: 2026-12-01
+- What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
+- Fingerprint: dca8771fd500836d
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
 ## Documents · Rendering
 
 ### Names of the documents
@@ -2178,7 +2190,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The renderers of documents
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2186,7 +2198,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

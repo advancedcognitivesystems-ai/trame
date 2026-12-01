@@ -165,3 +165,19 @@ The documents' choices, taken whole: the decision named apart from the commands'
 
 - Released by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_6_2"></a>
+
+### Version 0.6.2
+
+`R0_6_2` · `src/releases.ts:142`
+
+Its versions are judged by the judgment library's families (P4), on std 0.35.0
+
+- Version: `0.6.2`
+- Released on: 1 December 2026
+- Fingerprint: `dca8771fd500836d`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)

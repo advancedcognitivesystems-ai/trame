@@ -523,7 +523,7 @@ By what the command declares: the words before any option are its arguments, in 
 What std's exposures do with each command: its line read by what it declares (refused when it lacks an argument or names an option nobody declares), then, when it answers documents, its answer written in the format the line names.
 
 - Owner: trame
-- Parameters: `read` ← [A command's line, read](#CommandLineRead) · `formats` ← [Formats of an answer](#AnswerFormats) · `long` ← [Long options](#LongOptions) · `standard` ← [The options of every command](#StandardOptions) · `exit` ← [Exit status](system.md#ExitStatus) · `values` ← [Types of values](algebra.md#ValueTypes) · `sequences` ← [Sequences](algebra.md#Sequences) · `counts` ← [Counts](algebra.md#Counts) · `say` ← [What std's exposures say of a line](#LineWords)
+- Parameters: `read` ← [A command's line, read](#CommandLineRead) · `formats` ← [Formats of an answer](#AnswerFormats) · `long` ← [Long options](#LongOptions) · `standard` ← [The options of every command](#StandardOptions) · `exit` ← [Exit status](system.md#ExitStatus) · `values` ← [Types of values](algebra.md#ValueTypes) · `sequences` ← [Sequences](algebra.md#Sequences) · `say` ← [What std's exposures say of a line](#LineWords)
 - Body: `./code/tooling/command-lines.ts` (typescript)
 - Effects: asynchronous
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)

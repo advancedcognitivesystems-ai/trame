@@ -89,6 +89,8 @@ export interface Emitted {
   launches?: boolean
   /** The values written in it, in the order of the text: read back by the reader of its language, they must come back. */
   values?: readonly unknown[]
+  /** The modules it calls, in the order of the text (since g144): read back, they must come back as what it imports. */
+  imports?: readonly string[]
 }
 
 export interface Deps {

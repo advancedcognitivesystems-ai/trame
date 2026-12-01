@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 234 |
+| trame | 0 | 0 | 4 | 235 |
 
 <a id="trame"></a>
 
@@ -12,9 +12,10 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style sheet of a narrow screen](page.md#NarrowScreenStyle) | trame |  |
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style sheet of the page](page.md#PageStyle) | trame |  |
 | warning | `package-newer` | trame 143 is out, the reference names 142: trame upgrade trame moves it | [Trame](packages.md#Language) | trame |  |
-| warning | `shipment-awaits` | To ship: The renderers of documents is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The renderers of documents](sdlc.md#TheLibrary) | trame |  |
+| warning | `package-newer` | commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it | [commands](taken.md#commandsLibrary) | trame |  |
 
 ### Owns
 
@@ -179,6 +180,7 @@
 | [Version 0.5.2](releases.md#R0_5_2) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
+| [Version 0.6.2](releases.md#R0_6_2) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |
@@ -230,13 +232,13 @@
 | [A page made](scenarios.md#ThePageIsMade) | Scenario | **held** |
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
-| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
-| [The renderers of documents](sdlc.md#TheLibrary) | Artefact | **unknown** |
+| [The renderers of documents](sdlc.md#TheLibrary) | Artefact | **held** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [commands](taken.md#commandsLibrary) | Package |  |
@@ -254,3 +256,42 @@
 | [Lines of the terminal](text.md#TerminalLines) | Syntax element | **held** |
 | [Terminal text](text.md#TerminalText) | Decision |  |
 | [Tree branch](text.md#TreeBranch) | Syntax element | **held** |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Attribute presence](html.md#AttributePresence) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Attribute selector](html.md#AttributeSelector) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Class selector](html.md#ClassSelector) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Custom property](html.md#CustomProperty) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [DOCTYPE](html.md#Doctype) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Element over several lines](html.md#HtmlBlock) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [HTML element](html.md#HtmlElement) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Heading of a rank](html.md#HtmlHeading) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Script](html.md#ScriptElement) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Anchor](markdown.md#Anchor) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Blank line](markdown.md#BlankLine) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Collapsible block](markdown.md#Details) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Link](markdown.md#Link) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Relative reference](markdown.md#RelativeReference) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Small text](markdown.md#Small) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Table](markdown.md#Table) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Milestone](mermaid.md#Milestone) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Style properties](mermaid.md#StyleProperties) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Banner](page.md#Banner) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Brand](page.md#Brand) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [State of the compilation](page.md#CompilationState) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Head of the document](page.md#DocumentHead) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Arrowheads of the figures](page.md#FigureMarkers) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Fonts](page.md#FontLinks) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Logo](page.md#Logo) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Main area](page.md#MainArea) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Rules of a narrow screen](page.md#NarrowScreenRule) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Navigation](page.md#Navigation) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Document of the page](page.md#PageDocument) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Choice of rendering](page.md#RenderingToggle) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Shell](page.md#Shell) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Side bar](page.md#SideBar) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Code lines](text.md#CodeLines) | to be assigned |  |
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Columns](text.md#Columns) | to be assigned |  |

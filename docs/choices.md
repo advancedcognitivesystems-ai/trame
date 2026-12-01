@@ -827,7 +827,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:387` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:390` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 
@@ -1137,7 +1137,7 @@ Consequences: Each record carries its seal; the compiler counts a record only wh
 
 ### std's languages, read by the engine
 
-`StdLanguagesRead` · `src/syntax.ts:333` · status: **held**
+`StdLanguagesRead` · `src/syntax.ts:378` · status: **held**
 
 Where Trame's build evaluates, the languages std declares for every project (HTML, CSS: their examples, and what Trame's syntax elements write in them) are read by the engine that compiles Trame, through std's port (since g129): the engine's reader, which its own languages name directly. On a machine, what the page writes is read back by the engine that writes it (since g137), which runs while it does.
 

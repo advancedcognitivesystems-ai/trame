@@ -280,11 +280,18 @@ const body = (deps: Deps) => {
       .map((c): GlobalRead => ({ name: c.text, line: lineOf(c.start.row) }))
 
     const declared = (name: string) => caught(p, name, r).map((c) => ({ name: c.text, line: lineOf(c.start.row) }))
+    // A parameter with the type it declares, when a match of its queries catches it beside (since g144).
+    const parameters = caught(p, names.parameter, r).map((c) => {
+      const type = besides(p, c, names.parameterType)?.text
+      return { name: c.text, line: lineOf(c.start.row), ...(type === undefined ? {} : { type }) }
+    })
     return {
       literals, imports, globals,
       entry: any(caught(p, names.entry, r)),
-      parameters: declared(names.parameter),
+      parameters,
       outputs: declared(names.output),
+      effects: declared(names.effect),
+      textAsCode: declared(names.codeText),
       errors: p.errors.filter((e) => r.start <= e.offset && e.offset <= r.end)
         .map((e) => ({ line: lineOf(e.row), column: e.column - treeSitter.firstColumn + gnu.firstColumn })),
     }
@@ -298,7 +305,7 @@ const body = (deps: Deps) => {
     return found && rangeOf(found)
   }
 
-  const nothing = (): Reading => ({ literals: [], imports: [], globals: [], entry: false, parameters: [], outputs: [], errors: [] })
+  const nothing = (): Reading => ({ literals: [], imports: [], globals: [], entry: false, parameters: [], outputs: [], effects: [], textAsCode: [], errors: [] })
 
   /** The files already parsed in the process, by language and path: parsed again only when their text changed. */
   function parsedFile(language: LanguageDescription, file: string): Parsed {
@@ -363,6 +370,9 @@ const body = (deps: Deps) => {
 
     readSource,
 
+    /** The names a language's queries capture, all of them, as tree-sitter parsed them (since g144). */
+    captures: (language: LanguageDescription): string[] =>
+      [...new Set(Object.values(language.queries).flatMap((query) => trees.captures(language.grammar, query)))],
     /** The predicates each query of a language uses that tree-sitter keeps aside, as tree-sitter parsed the query. */
     aside: (language: LanguageDescription): [string, string][] =>
       Object.entries(language.queries).flatMap(([name, query]) => trees.aside(language.grammar, query).map((operator): [string, string] => [name, operator])),
@@ -387,6 +397,7 @@ const body = (deps: Deps) => {
         entry: r.entry,
         parameters: r.parameters.map((x) => x.name),
         outputs: r.outputs.map((x) => x.name),
+        effects: r.effects.map((x) => x.name),
         errors: r.errors.length,
       }
       kept.set(id, reading)

@@ -191,7 +191,9 @@
           "language": "css"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code"
+      ]
     },
     {
       "id": "app.PoseliaPage",
@@ -7218,7 +7220,7 @@
       },
       "result": {
         "path": "src",
-        "code": "4496d7a2"
+        "code": "ddec26b2"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -7980,13 +7982,11 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../../libs/commands/releases/0.6.1"
+        "at": "../../libs/commands/releases/0.6.2"
       },
-      "diagnostics": [
-        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "taken.CommandsTaken",
@@ -8008,13 +8008,11 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
-        "at": "../../libs/documents/releases/0.6.1"
+        "at": "../../libs/documents/releases/0.6.2"
       },
-      "diagnostics": [
-        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "taken.PageTaken",

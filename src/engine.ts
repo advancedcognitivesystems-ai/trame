@@ -40,6 +40,7 @@ import { TypeScriptSyntax } from "#std/typescript"
 import { VersionOrder } from "./packages"
 import { LibraryOfAModule } from "./libraries"
 import { Advancement, EnginePin } from "./generations"
+import { AnsweredByQueries, AnalysesOfTheEngine, Captures } from "./syntax"
 
 /**
  * References
@@ -275,7 +276,7 @@ export const Compiler = fn({
     positions: Positions, loader: ModuleLoader, reading: FileReading, paths: Paths, analysis: StaticAnalysis, project: Project, graph: GraphApi,
     wiring: Wiring, drivers: Drivers, prelude: Prelude, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
     fingerprints: Fingerprints, signatures: Signatures, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects, names: LanguageNames,
-    packages: PackageSources, judged: JudgedHarder,
+    packages: PackageSources, judged: JudgedHarder, answeredByQueries: AnsweredByQueries, analyses: AnalysesOfTheEngine, captures: Captures,
   },
   body: code.file<typeof import("./code/engine/compiler").default>("./code/engine/compiler.ts"),
 })

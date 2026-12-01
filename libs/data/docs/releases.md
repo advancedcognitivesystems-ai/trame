@@ -117,3 +117,19 @@ the decision behind the library's choices for its scenarios
 
 - Released by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
+
+<a id="R0_6_0"></a>
+
+### Version 0.6.0
+
+`R0_6_0` · `src/releases.ts:103`
+
+Commands and the families of obligations from the judgment library (P4), on std 0.35.0
+
+- Version: `0.6.0`
+- Released on: 1 December 2026
+- Fingerprint: `fc6e6c5e1c6d8381`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Data described once](product.md#DataDescribedOnce)

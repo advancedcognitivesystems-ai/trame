@@ -87,6 +87,8 @@ export interface ExampleReading {
   entry: boolean
   parameters: string[]
   outputs: string[]
+  /** What it asks a platform to make or read, by its type (since g144; an older reader gives none). */
+  effects?: string[]
   errors: number
 }
 

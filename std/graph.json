@@ -4002,6 +4002,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_35_0",
+      "kind": "release",
+      "title": "Version 0.35.0",
+      "source": "src/releases.ts:532",
+      "fields": {
+        "owner": "trame",
+        "version": "0.35.0",
+        "date": "2026-12-01",
+        "what": "What judges left std for the judgment library (P4): the families of obligations, the rules, the ways of judging, the effects and the seal; what is left of obligations leads the generations frozen with std 0.34.0 to it. Its languages say how their drivers answer the checks every body owes",
+        "fingerprint": "c5fbcfd17737157d",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_4_0",
       "kind": "release",
       "title": "Version 0.4.0",
@@ -6560,7 +6575,7 @@
       },
       "result": {
         "path": "src",
-        "code": "646758a4"
+        "code": "e4d98418"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -6914,7 +6929,9 @@
         "joins": "library",
         "at": "../libs/commands/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
+      ]
     },
     {
       "id": "taken.CommandsTaken",
@@ -6940,7 +6957,9 @@
         "joins": "library",
         "at": "../libs/documents/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
+      ]
     },
     {
       "id": "taken.Local",
@@ -7237,7 +7256,6 @@
           "exit": "system.ExitStatus",
           "values": "algebra.ValueTypes",
           "sequences": "algebra.Sequences",
-          "counts": "algebra.Counts",
           "say": "tooling.LineWords"
         },
         "body": {
@@ -11369,6 +11387,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_35_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_35_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_4_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -13361,11 +13419,6 @@
     {
       "from": "tooling.CommandLines",
       "to": "algebra.Sequences",
-      "kind": "deps"
-    },
-    {
-      "from": "tooling.CommandLines",
-      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

@@ -14,7 +14,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "effects.Effects",
@@ -427,7 +429,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "hardening.EveryWarning",
@@ -442,7 +446,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "hardening.Hardening",
@@ -529,7 +535,9 @@
           "draws": 100
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.Applied",
@@ -541,7 +549,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.AppliedCriteria",
@@ -580,7 +590,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.CheckedCriteria",
@@ -629,6 +641,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “What people decided is published” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so",
         "warning: Computes the same kind of answer from the same kind of arguments as “The data a shipment carries is reviewed” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
@@ -669,7 +682,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.PrecededCriteria",
@@ -708,6 +723,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “Who calls a shipment's programs is identified” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so",
         "warning: Computes the same kind of answer from the same kind of arguments as “The data a shipment carries is reviewed” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
@@ -756,6 +772,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “Who calls a shipment's programs is identified” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so",
         "warning: Computes the same kind of answer from the same kind of arguments as “What people decided is published” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
@@ -792,7 +809,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.RuledCriteria",
@@ -822,7 +841,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.SafeCriteria",
@@ -852,7 +873,9 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.ServedCriteria",
@@ -889,7 +912,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "obligations.VerifiedCriteria",
@@ -937,7 +962,9 @@
         "joins": "library",
         "at": "../commands/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
+      ]
     },
     {
       "id": "packages.ContinuousIntegration",
@@ -966,7 +993,9 @@
         "joins": "library",
         "at": "../documents/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
+      ]
     },
     {
       "id": "packages.Language",
@@ -980,7 +1009,9 @@
         "joins": "language",
         "at": "../../generations/g142"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
+      ]
     },
     {
       "id": "packages.People",
@@ -1009,7 +1040,9 @@
         "joins": "library",
         "at": "../../std/releases/0.34.0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: std 0.35.0 is out, the reference names 0.34.0: trame upgrade std moves it"
+      ]
     },
     {
       "id": "product.EffectsSaidOnce",
@@ -1062,6 +1095,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_1_0",
+      "kind": "release",
+      "title": "Version 0.1.0",
+      "source": "src/releases.ts:12",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.0",
+        "date": "2026-12-01",
+        "what": "Everything that judges, out of std (P4): the families of obligations, the rules, the ways of judging harder (Hardening, Raising), the effects (Effects, PlatformEffects, Commands) and the seal of evidence (Signatures, Attribution)",
+        "fingerprint": "0b873adac2fa8bc0",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "rules.Directions",
       "kind": "vocabulary",
       "title": "Directions",
@@ -1088,7 +1136,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "rules.LinkedCriteria",
@@ -1126,6 +1176,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1158,6 +1209,7 @@
         "body": "(function)"
       },
       "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1196,7 +1248,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "rules.WithoutEffectsCriteria",
@@ -1229,7 +1283,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "rules.WordsOfCriteria",
@@ -1275,7 +1331,9 @@
           "status": "passed"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "scenarios.HowTheScenariosRun",
@@ -1313,7 +1371,9 @@
           "status": "passed"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "scenarios.JudgedStrictly",
@@ -1335,7 +1395,9 @@
           "status": "passed"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "scenarios.LanguageJudgment",
@@ -1374,7 +1436,9 @@
           "status": "passed"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "scenarios.ScenarioChecks",
@@ -1385,7 +1449,9 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "scenarios.ScenarioData",
@@ -1519,7 +1585,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:64",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1729,9 +1795,7 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The judgment is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -1779,7 +1843,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:89",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/judgment-pull-request.yml",
@@ -1789,9 +1853,7 @@
         "path": "../../.github/workflows/judgment-pull-request.yml",
         "code": "65effaee"
       },
-      "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1808,7 +1870,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:103",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1821,16 +1883,14 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:22",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1840,9 +1900,7 @@
         "path": "src",
         "code": "670681d0"
       },
-      "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -1872,7 +1930,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Its language, typescript, leaves unanswered what every body owes: grammar, literals, imports, platform, effects, parameters, gives, types, text-as-code, read-back"
+      ]
     },
     {
       "id": "seals.SealedWithWhatItSays",
@@ -2188,6 +2248,31 @@
     },
     {
       "from": "packages.StandardLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

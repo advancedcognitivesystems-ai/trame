@@ -5,7 +5,7 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 6 | 0 |
-| trame | 0 | 0 | 16 | 595 |
+| trame | 0 | 0 | 16 | 602 |
 
 <a id="Trame's maintainers"></a>
 
@@ -120,6 +120,8 @@
 | [The projects of the repository the scenarios enter](command-scenarios.md#ScenarioProjects) | Decision |  |
 | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | Scenario | **held** |
 | [Stages shipped in order](command-scenarios.md#StagesShipped) | Scenario | **held** |
+| [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | Scenario | **held** |
+| [Terraform modules to check](command-scenarios.md#TerraformSamples) | Decision |  |
 | [A value amended](command-scenarios.md#ValueAmended) | Scenario | **held** |
 | [Views asked of the example](command-scenarios.md#ViewSamples) | Decision |  |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | Function | **held** |
@@ -624,6 +626,8 @@
 | [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) | Decision |  |
 | [tree-sitter API](standards.md#TreeSitterApi) | Standard |  |
 | [TypeScript compiler API](standards.md#TypeScriptApi) | Standard |  |
+| [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) | Decision |  |
+| [What a check answered by a query reads](syntax.md#AnsweredByQueries) | Decision |  |
 | [Checks of a body](syntax.md#BodyChecks) | Function | **held** |
 | [Captures](syntax.md#Captures) | Standard |  |
 | [Categories of literals](syntax.md#LiteralCategories) | Decision |  |
@@ -640,7 +644,16 @@
 | [Value](terraform.md#HclValue) | Syntax element | **held** |
 | [Module call](terraform.md#ModuleBlock) | Syntax element | **held** |
 | [Terraform](terraform.md#Terraform) | Language | **held** |
+| [Checks of a Terraform module](terraform.md#TerraformChecks) | Function | **held** |
+| [What Terraform's resources may do](terraform.md#TerraformEffects) | Decision |  |
 | [Terraform modules](terraform.md#TerraformModules) | Standard |  |
+| [Terraform's types](terraform.md#TerraformTypes) | Standard |  |
 | [Terraform writer](terraform.md#TerraformWriter) | Function | **held** |
 | [Names of a program](typescript.md#ProgramNames) | Decision |  |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | Function | **held** |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `dependency-unused` | The graph passes it "standard", which it never uses: remove the dependency, or use it | [Style of a delivered page](delivery.md#DeliveredStyle) | to be assigned |  |

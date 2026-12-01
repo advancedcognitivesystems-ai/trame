@@ -47,7 +47,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../../.github/workflows/commands-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 30 November 2026 by claude, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
+Built 1 December 2026 by claude, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 26 November 2026, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
 
@@ -58,6 +58,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 28 November 2026, 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 29 November 2026, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 30 November 2026, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
@@ -75,7 +77,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 29 November 2026 by claude, fingerprint `da8ab1776da522147522d0bbaaf52c1fd06636e243382f48c8e5fae27a0e3c54`.
+Built 1 December 2026 by claude, fingerprint `96f2763e6fd52cf80b1568d8685d39d2170c334e00cd090d5ebf4f01490eaf67`.
 
 Shipped by [The next version](#NextVersion) 26 November 2026, fingerprint `440585b54dad37fd83f2a6a529523e8b4bd6eff94a1fc4bd17f7b483ba28d312`.
 
@@ -94,6 +96,8 @@ Shipped by [The next version](#NextVersion) 28 November 2026, fingerprint `499f4
 Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `018eb052530825f1f8f8bdb290451fd84ca26668f5c6e52db4d80c5037a86e11`.
 
 Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `da8ab1776da522147522d0bbaaf52c1fd06636e243382f48c8e5fae27a0e3c54`.
+
+Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `96f2763e6fd52cf80b1568d8685d39d2170c334e00cd090d5ebf4f01490eaf67`.
 
 - Owner: trame
 - A version of the project: true
@@ -127,7 +131,7 @@ A version of the commands, for the projects that import it: shipped by trame rel
 | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Its decisions applied](#DecisionsApplied), for [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Shipped 29 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-29-bf61e6e8.json`.
+Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-01-7a6afc9e.json`.
 
 - Owner: trame
 - Ships: [The commands of every project](#TheLibrary)
@@ -148,7 +152,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 30 November 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-11-30-8decd49d.json`.
+Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-01-b7d50a09.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

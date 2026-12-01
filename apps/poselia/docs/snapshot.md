@@ -1946,9 +1946,9 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../../libs/commands/releases/0.6.1
+- Its path: ../../libs/commands/releases/0.6.2
 - Serves: Practise yoga on one's own, guided
 
 ### documents
@@ -1957,9 +1957,9 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
-- Its path: ../../libs/documents/releases/0.6.1
+- Its path: ../../libs/documents/releases/0.6.2
 - Serves: Practise yoga on one's own, guided
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -643,7 +643,7 @@ The small project's snapshot, taken in memory: snapshot.json what the engine giv
 </details>
 
 - Owner: trame
-- Parameters: `snapshot` ← [Snapshot](commands.md#Snapshot) · `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `say` ← [What the commands say](commands.md#CommandWords) · `checks` ← [What the scenarios check](#ScenarioWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences)
+- Parameters: `snapshot` ← [Snapshot](commands.md#Snapshot) · `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `say` ← [What the commands say](commands.md#CommandWords) · `checks` ← [What the scenarios check](#ScenarioWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
 - Effects: asynchronous, read, write
 - Verifies: [Snapshot](commands.md#Snapshot), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [Which project the scenarios compile](#TheSmallProject)

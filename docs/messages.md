@@ -30,7 +30,7 @@ The language Trame speaks to people: British English. Its catalogs are written i
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:889` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:905` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -53,7 +53,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 ### Messages of an advance
 
-`AdvanceMessages` · `src/messages.ts:800`
+`AdvanceMessages` · `src/messages.ts:816`
 
 What trame advance says as it goes, and what a generation says of itself.
 
@@ -152,7 +152,7 @@ What trame advance says as it goes, and what a generation says of itself.
 
 ### Messages of the commands
 
-`CommandMessages` · `src/messages.ts:340`
+`CommandMessages` · `src/messages.ts:352`
 
 What the commands print: summaries, usage, refusals.
 
@@ -478,6 +478,13 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
     inlineBodyIssue: (what: string) => `inline body: ${what}`,
     fileBodyIssue: (file: string, what: string) => `${file}: ${what}`,
     noDriverForLanguage: (language: string) => `No driver for the language "${language}": this body is not checked`,
+    // The body's contract (P4, since g144).
+    checksUnanswered: (language: string, checks: string[]) => `Its language, ${language}, leaves unanswered what every body owes: ${checks.join(", ")}`,
+    answerByQueryUnkept: (check: string, captures: string[]) =>
+      `Answers ${check} by a query, and none of its queries catches what that check reads (${captures.join(", ") || "nothing a query catches"})`,
+    answerByAnalysisUnkept: (check: string, language: string) => `Answers ${check} by an analysis, and the engine has none of ${language} that answers it`,
+    answerByToolUnkept: (check: string) => `Answers ${check} by a tool of the language, and no tool of a language runs yet`,
+    dependencyNeverUsed: (name: string) => `The graph passes it "${name}", which it never uses: remove the dependency, or use it`,
     /** Values written in a body without anything declaring them: each is an error. */
     literalsInBody: (places: { value: string; where: string }[]) =>
       `${plural(places.length, { one: "literal", other: "literals" })} in the body, to declare in the graph (a standard, a decision, a structure, a catalog): ${places.map((p) => `${p.value} (${p.where})`).join(", ")}`,
@@ -561,7 +568,7 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
 
 ### Messages of the drivers
 
-`DriverMessages` · `src/messages.ts:169`
+`DriverMessages` · `src/messages.ts:176`
 
 What the drivers say about a body: hidden dependencies, access to the platform, a missing file; and the comments of the programs they write.
 
@@ -586,6 +593,11 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
     moduleNotFound: (file: string) => `Module not found: ${file}`,
     undeclaredVariable: (name: string) => `The module does not declare the variable "${name}", which the graph passes to it`,
     unusedVariable: (name: string) => `The variable "${name}" of the module receives nothing from the graph`,
+    // The body's contract (P4, since g144).
+    parameterTypeMismatch: (name: string, type: string, value: string) => `The variable "${name}" declares ${type}, and the graph passes it ${value}`,
+    parameterTypeUnread: (name: string, type: string) => `The type the variable "${name}" declares, ${type}, is not one Trame reads: what the graph passes it is not checked`,
+    moduleCalledIssue: (module: string, what: string) => `In the module it calls, ${module}: ${what}`,
+    textAsCode: (what: string) => `Code made of a text ("${what}"): what it runs cannot be read`,
     declarationNotFound: (title: string) => `"${title}": declaration not found`,
 
     // The comments of the programs they write, without the comment marker of the language.
@@ -613,14 +625,14 @@ What the drivers say about a body: hidden dependencies, access to the platform, 
 
 - Owner: trame
 - Written in: [Language](#Language)
-- Used by: [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [Drivers](languages.md#Drivers), [Checks of a body](syntax.md#BodyChecks), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
+- Used by: [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [Drivers](languages.md#Drivers), [Checks of a body](syntax.md#BodyChecks), [Checks of a Terraform module](terraform.md#TerraformChecks), [Terraform writer](terraform.md#TerraformWriter), [TypeScript writer](typescript.md#TypeScriptWriter)
 - Applies: [The words are in catalogs](principles.md#WordsInCatalogs)
 
 <a id="EngineViewWords"></a>
 
 ### Words of Trame's views
 
-`EngineViewWords` · `src/messages.ts:615`
+`EngineViewWords` · `src/messages.ts:627`
 
 What the views of Trame's own graph say: the catalogue of literals, the versions of the engine.
 
@@ -633,7 +645,7 @@ The messages are written in `../engine-views/words.ts`.
 
 ### Words of the kinds
 
-`KindWords` · `src/messages.ts:595`
+`KindWords` · `src/messages.ts:607`
 
 What the kinds say: their labels, the labels of their fields and edges, what their holes say, what they render. The kinds are files of the language, outside the graph: their words are a catalog all the same, which they call; a kind writes no text of its own.
 
@@ -646,7 +658,7 @@ The messages are written in `../kinds/words.ts`.
 
 ### Messages of the laws
 
-`LawMessages` · `src/messages.ts:217`
+`LawMessages` · `src/messages.ts:229`
 
 What the laws of kinds and views report when one does not hold.
 
@@ -702,7 +714,7 @@ What the laws of kinds and views report when one does not hold.
 
 ### Messages of the outputs
 
-`OutputMessages` · `src/messages.ts:313`
+`OutputMessages` · `src/messages.ts:325`
 
 What the machine outputs, the lock, the payload, the date bundle, the differences and the page say.
 
@@ -740,7 +752,7 @@ What the machine outputs, the lock, the payload, the date bundle, the difference
 
 ### Messages of the platform
 
-`PlatformMessages` · `src/messages.ts:625`
+`PlatformMessages` · `src/messages.ts:637`
 
 What the implementations of the ports say (the command line, the terminal, the processes).
 
@@ -777,7 +789,7 @@ What the implementations of the ports say (the command line, the terminal, the p
 
 ### Messages of the scenarios
 
-`ScenarioMessages` · `src/messages.ts:651`
+`ScenarioMessages` · `src/messages.ts:663`
 
 The names of the checks that the engine's scenarios make.
 
@@ -822,6 +834,10 @@ The names of the checks that the engine's scenarios make.
     globalRefusedUnlessAmbient: (global: string) => `A body that reaches the platform through ${global} is refused, unless its kind may touch it`,
     silentBodyRefused: () => "A file body that exports nothing is refused",
     brokenBodyRefused: () => "A text that does not follow the grammar is refused, with its places",
+    resourcesAsked: () => "What a Terraform module asks for may do what the table of Terraform's resources says; a type it does not describe, nothing known",
+    typesHeld: () => "The values the graph passes a module's variables have the types the variables declare",
+    typeRefused: (name: string) => `A value that has not the type ${name} declares is refused`,
+    typeUnread: (name: string) => `A type Trame does not read, ${name}'s, is said rather than passed over`,
     adoptionByAnotherRefused: (who: string) => `${who}, who does not own the decision, cannot adopt for it: refused, nothing recorded`,
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
@@ -930,14 +946,14 @@ The names of the checks that the engine's scenarios make.
 - Owner: trame
 - Parameters: `language` ← [Language](#Language)
 - Written in: [Language](#Language)
-- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
+- Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
 - Applies: [A catalog counts in its language](#CountsInTheLanguage), [The words are in catalogs](principles.md#WordsInCatalogs)
 
 <a id="ViewMessages"></a>
 
 ### Messages of the views
 
-`ViewMessages` · `src/messages.ts:262`
+`ViewMessages` · `src/messages.ts:274`
 
 What the loading of views and the compilation API say.
 
@@ -999,7 +1015,7 @@ What the loading of views and the compilation API say.
 
 ### Words of the views
 
-`ViewWords` · `src/messages.ts:605`
+`ViewWords` · `src/messages.ts:617`
 
 What the views say: their titles, their introductions, their headings, what they say of the graph.
 

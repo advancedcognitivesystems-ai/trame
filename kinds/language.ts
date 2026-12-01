@@ -33,6 +33,8 @@ export interface LanguageExample {
   parameters?: string[]
   /** What it gives back (Terraform's outputs). */
   outputs?: string[]
+  /** What it asks a platform to make or read, by its type (Terraform's resources, since g144). */
+  effects?: string[]
   /**
    * The places where the code does not follow the grammar, for a gap of the grammar itself (none, when it is not said):
    * an example that states them keeps the gap in sight.
@@ -73,6 +75,7 @@ const stated = (x: LanguageExample, r: ExampleReading) => ({
   ...(x.entry !== undefined && { entry: r.entry }),
   ...(x.parameters && { parameters: r.parameters }),
   ...(x.outputs && { outputs: r.outputs }),
+  ...(x.effects && { effects: r.effects }),
   ...(r.errors && { errors: r.errors }),
 })
 
@@ -86,6 +89,7 @@ const holds = (x: LanguageExample, r: ExampleReading, { counts }: Lib) =>
   (x.entry === undefined || x.entry === r.entry) &&
   (x.parameters === undefined || show(x.parameters) === show(r.parameters)) &&
   (x.outputs === undefined || show(x.outputs) === show(r.outputs)) &&
+  (x.effects === undefined || show(x.effects) === show(r.effects)) &&
   r.errors === (x.errors ?? counts.zero)
 
 const isRecord = (v: unknown, { values }: Lib): v is Record<string, unknown> => values.isObject(v) && !Array.isArray(v) && !isHole(v)

@@ -62,6 +62,18 @@ export const HtmlGrammar = pkg({ owner: "trame", packageName: "tree-sitter-html"
 export const CssGrammar = pkg({ owner: "trame", packageName: "tree-sitter-css", version: "0.25.0", url: "https://www.npmjs.com/package/tree-sitter-css", declaredEffects: [] })
 
 /**
+ * Grammar of Bash
+ * The grammar the engine reads std's Bash with (since g144): the scripts ci's writers write are read back in it.
+ */
+export const BashGrammar = pkg({ owner: "trame", packageName: "tree-sitter-bash", version: "0.25.1", url: "https://www.npmjs.com/package/tree-sitter-bash", declaredEffects: [] })
+
+/**
+ * Grammar of YAML
+ * The grammar the engine reads std's YAML with (since g144): the workflows ci's writers write are read back in it.
+ */
+export const YamlGrammar = pkg({ owner: "trame", packageName: "@tree-sitter-grammars/tree-sitter-yaml", version: "0.7.1", url: "https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml", declaredEffects: [] })
+
+/**
  * Grammar of HCL
  * The grammar Terraform's modules are read with.
  */

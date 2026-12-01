@@ -167,6 +167,8 @@ Escape sequences open with `\`; numeric: `\` then 1 to 6 digits in base 16 (one 
 | `@import url(theme.css); @media (max-width: 920px) { .d { flex: none; } } ` | literals ["920px"] · roles ["condition"] · globals ["@import","url"] | held |
 | `.e { --gap: var(--space-md); margin: var(--gap) var(--edge, var(--gap)); }` | literals [] · parameters ["--space-md","--gap","--edge","--gap"] · outputs ["--gap"] | held |
 
+How its driver answers each check every body owes
+
 | Check | Answered by |
 |---|---|
 | `grammar` | `query` |
@@ -245,6 +247,8 @@ Escape sequences open with `&`; named: `&amp;` "&", `&lt;` "<", `&gt;` ">", `&qu
 | `<p title="a &amp; b &eacute;">T &lt; U &#x2192; V</p>` | literals ["\"a &amp; b &eacute;\"","T","&lt;","U","&#x2192;","V"] · values ["a & b &eacute;","T","<","U","→","V"] | held |
 | `<button class="chip" aria-pressed="true" hidden>x</button>` | literals ["\"true\"","x"] · roles ["attribute value","content of an element"] | held |
 | `<!DOCTYPE html> <style>.a { margin: 0 }</style> <script>const x = 1</script> ` | literals [] | held |
+
+How its driver answers each check every body owes
 
 | Check | Answered by |
 |---|---|
@@ -453,6 +457,8 @@ Escape sequences open with `\`; named: `\0` "\u0000", `\n` "\n", `\t` "\t", `\r`
 | `export default body` | literals [] · entry true | held |
 | `interface E {   on: T   in: Node<"c"> }` | literals ["\"c\""] · errors 2 | held |
 | `interface E {   on: T;   in: Node<"c"> }` | literals [] | held |
+
+How its driver answers each check every body owes
 
 | Check | Answered by |
 |---|---|

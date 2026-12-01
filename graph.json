@@ -5,7 +5,7 @@
       "id": "architecture.AmendmentPlace",
       "kind": "port",
       "title": "Where an amendment goes",
-      "source": "src/architecture.ts:250",
+      "source": "src/architecture.ts:252",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -21,7 +21,7 @@
       "id": "architecture.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/architecture.ts:436",
+      "source": "src/architecture.ts:438",
       "fields": {
         "owner": "trame"
       },
@@ -31,7 +31,7 @@
       "id": "architecture.Bundler",
       "kind": "port",
       "title": "Bundler",
-      "source": "src/architecture.ts:369",
+      "source": "src/architecture.ts:371",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -44,7 +44,7 @@
       "id": "architecture.Clock",
       "kind": "port",
       "title": "Clock",
-      "source": "src/architecture.ts:363",
+      "source": "src/architecture.ts:365",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -58,7 +58,7 @@
       "id": "architecture.CommandLine",
       "kind": "port",
       "title": "Command line",
-      "source": "src/architecture.ts:406",
+      "source": "src/architecture.ts:408",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -71,7 +71,7 @@
       "id": "architecture.FileReading",
       "kind": "port",
       "title": "File reading",
-      "source": "src/architecture.ts:255",
+      "source": "src/architecture.ts:257",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -84,7 +84,7 @@
       "id": "architecture.FileTrees",
       "kind": "port",
       "title": "File trees",
-      "source": "src/architecture.ts:394",
+      "source": "src/architecture.ts:396",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -116,7 +116,7 @@
       "id": "architecture.FileWriting",
       "kind": "port",
       "title": "File writing",
-      "source": "src/architecture.ts:260",
+      "source": "src/architecture.ts:262",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -129,7 +129,7 @@
       "id": "architecture.Hashing",
       "kind": "port",
       "title": "Hashing",
-      "source": "src/architecture.ts:293",
+      "source": "src/architecture.ts:295",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -140,7 +140,7 @@
       "id": "architecture.KeptResults",
       "kind": "port",
       "title": "Results kept",
-      "source": "src/architecture.ts:320",
+      "source": "src/architecture.ts:322",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -151,7 +151,7 @@
       "id": "architecture.KeptRuns",
       "kind": "port",
       "title": "Runs kept",
-      "source": "src/architecture.ts:329",
+      "source": "src/architecture.ts:331",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -165,7 +165,7 @@
       "id": "architecture.KnownEffects",
       "kind": "rule",
       "title": "Effects come from the vocabulary",
-      "source": "src/architecture.ts:514",
+      "source": "src/architecture.ts:516",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -190,7 +190,7 @@
       "id": "architecture.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/architecture.ts:414",
+      "source": "src/architecture.ts:416",
       "fields": {
         "owner": "trame"
       },
@@ -200,7 +200,7 @@
       "id": "architecture.ModuleLoader",
       "kind": "port",
       "title": "Module loader",
-      "source": "src/architecture.ts:272",
+      "source": "src/architecture.ts:274",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -220,7 +220,7 @@
       "id": "architecture.OnlyCommandsWrite",
       "kind": "rule",
       "title": "Only commands write",
-      "source": "src/architecture.ts:465",
+      "source": "src/architecture.ts:467",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -243,7 +243,7 @@
       "id": "architecture.PackageInstalls",
       "kind": "port",
       "title": "Packages installed",
-      "source": "src/architecture.ts:382",
+      "source": "src/architecture.ts:384",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -258,7 +258,7 @@
       "id": "architecture.PackageReports",
       "kind": "port",
       "title": "Reports on packages",
-      "source": "src/architecture.ts:375",
+      "source": "src/architecture.ts:377",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -272,7 +272,7 @@
       "id": "architecture.Paths",
       "kind": "port",
       "title": "Paths",
-      "source": "src/architecture.ts:266",
+      "source": "src/architecture.ts:268",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -283,7 +283,7 @@
       "id": "architecture.Prelude",
       "kind": "port",
       "title": "Prelude",
-      "source": "src/architecture.ts:242",
+      "source": "src/architecture.ts:244",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -296,7 +296,7 @@
       "id": "architecture.Process",
       "kind": "port",
       "title": "Process",
-      "source": "src/architecture.ts:342",
+      "source": "src/architecture.ts:344",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -340,7 +340,7 @@
       "id": "architecture.ProcessLog",
       "kind": "port",
       "title": "Process log",
-      "source": "src/architecture.ts:506",
+      "source": "src/architecture.ts:508",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -351,7 +351,7 @@
       "id": "architecture.Programs",
       "kind": "port",
       "title": "Programs",
-      "source": "src/architecture.ts:388",
+      "source": "src/architecture.ts:390",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -366,7 +366,7 @@
       "id": "architecture.RenderingWithoutGraph",
       "kind": "rule",
       "title": "Rendering does not read the graph",
-      "source": "src/architecture.ts:454",
+      "source": "src/architecture.ts:456",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -396,7 +396,7 @@
       "id": "architecture.RunStore",
       "kind": "port",
       "title": "Where runs are kept",
-      "source": "src/architecture.ts:336",
+      "source": "src/architecture.ts:338",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -410,7 +410,7 @@
       "id": "architecture.Session",
       "kind": "environment",
       "title": "A session of Claude Code",
-      "source": "src/architecture.ts:421",
+      "source": "src/architecture.ts:423",
       "fields": {
         "owner": "trame"
       },
@@ -420,7 +420,7 @@
       "id": "architecture.SyntaxTrees",
       "kind": "port",
       "title": "Syntax trees",
-      "source": "src/architecture.ts:282",
+      "source": "src/architecture.ts:284",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -434,7 +434,7 @@
       "id": "architecture.Terminal",
       "kind": "port",
       "title": "Terminal",
-      "source": "src/architecture.ts:355",
+      "source": "src/architecture.ts:357",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -461,7 +461,7 @@
       "id": "architecture.TerminalLog",
       "kind": "port",
       "title": "Terminal log",
-      "source": "src/architecture.ts:500",
+      "source": "src/architecture.ts:502",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -472,7 +472,7 @@
       "id": "architecture.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/architecture.ts:430",
+      "source": "src/architecture.ts:432",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -483,7 +483,7 @@
       "id": "architecture.TrameCli",
       "kind": "component",
       "title": "Trame on the command line",
-      "source": "src/architecture.ts:442",
+      "source": "src/architecture.ts:444",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -497,7 +497,7 @@
       "id": "architecture.TypeScriptCompiler",
       "kind": "port",
       "title": "TypeScript compiler",
-      "source": "src/architecture.ts:288",
+      "source": "src/architecture.ts:290",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -510,7 +510,7 @@
       "id": "architecture.WriteLog",
       "kind": "port",
       "title": "Write log",
-      "source": "src/architecture.ts:494",
+      "source": "src/architecture.ts:496",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -552,7 +552,7 @@
       "id": "command-scenarios.AdoptionRecorded",
       "kind": "scenario",
       "title": "An adoption recorded",
-      "source": "src/command-scenarios.ts:740",
+      "source": "src/command-scenarios.ts:786",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -588,7 +588,7 @@
       "id": "command-scenarios.AdoptionSamples",
       "kind": "decision",
       "title": "What an adoption is checked with",
-      "source": "src/command-scenarios.ts:730",
+      "source": "src/command-scenarios.ts:776",
       "fields": {
         "owner": "trame",
         "value": {
@@ -603,7 +603,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1168",
+      "source": "src/command-scenarios.ts:1214",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1154",
+      "source": "src/command-scenarios.ts:1200",
       "fields": {
         "owner": "trame",
         "value": {
@@ -674,7 +674,7 @@
       "id": "command-scenarios.AmendmentSamples",
       "kind": "decision",
       "title": "What an amendment is checked with",
-      "source": "src/command-scenarios.ts:194",
+      "source": "src/command-scenarios.ts:240",
       "fields": {
         "owner": "trame",
         "value": {
@@ -705,7 +705,7 @@
       "id": "command-scenarios.AssemblySamples",
       "kind": "decision",
       "title": "What the example is assembled for",
-      "source": "src/command-scenarios.ts:119",
+      "source": "src/command-scenarios.ts:165",
       "fields": {
         "owner": "trame",
         "value": {
@@ -805,7 +805,7 @@
       "id": "command-scenarios.CommandLineChooses",
       "kind": "scenario",
       "title": "The command line",
-      "source": "src/command-scenarios.ts:607",
+      "source": "src/command-scenarios.ts:653",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -841,7 +841,7 @@
       "id": "command-scenarios.ComponentAssembled",
       "kind": "scenario",
       "title": "A component assembled",
-      "source": "src/command-scenarios.ts:137",
+      "source": "src/command-scenarios.ts:183",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -884,7 +884,7 @@
       "id": "command-scenarios.ComponentRun",
       "kind": "scenario",
       "title": "A component run",
-      "source": "src/command-scenarios.ts:586",
+      "source": "src/command-scenarios.ts:632",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -915,7 +915,7 @@
       "id": "command-scenarios.DeclarationsPublished",
       "kind": "scenario",
       "title": "Declarations published",
-      "source": "src/command-scenarios.ts:247",
+      "source": "src/command-scenarios.ts:293",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -949,7 +949,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1127",
+      "source": "src/command-scenarios.ts:1173",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -984,7 +984,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:856",
+      "source": "src/command-scenarios.ts:902",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1030,7 +1030,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:769",
+      "source": "src/command-scenarios.ts:815",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1070,7 +1070,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:962",
+      "source": "src/command-scenarios.ts:1008",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1102,7 +1102,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:979",
+      "source": "src/command-scenarios.ts:1025",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1127,7 +1127,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1028",
+      "source": "src/command-scenarios.ts:1074",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1165,7 +1165,7 @@
       "id": "command-scenarios.LawsTested",
       "kind": "scenario",
       "title": "The laws, tested by their command",
-      "source": "src/command-scenarios.ts:172",
+      "source": "src/command-scenarios.ts:218",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1194,7 +1194,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:998",
+      "source": "src/command-scenarios.ts:1044",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1227,7 +1227,7 @@
       "id": "command-scenarios.LibraryReleased",
       "kind": "scenario",
       "title": "A library released",
-      "source": "src/command-scenarios.ts:489",
+      "source": "src/command-scenarios.ts:535",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1273,7 +1273,7 @@
       "id": "command-scenarios.ManifestWritten",
       "kind": "scenario",
       "title": "The manifest written",
-      "source": "src/command-scenarios.ts:525",
+      "source": "src/command-scenarios.ts:571",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1317,7 +1317,7 @@
       "id": "command-scenarios.PackagesAudited",
       "kind": "scenario",
       "title": "The packages audited",
-      "source": "src/command-scenarios.ts:465",
+      "source": "src/command-scenarios.ts:511",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1347,7 +1347,7 @@
       "id": "command-scenarios.PackagesUpgraded",
       "kind": "scenario",
       "title": "The packages upgraded",
-      "source": "src/command-scenarios.ts:557",
+      "source": "src/command-scenarios.ts:603",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1379,7 +1379,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:893",
+      "source": "src/command-scenarios.ts:939",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1404,7 +1404,7 @@
       "id": "command-scenarios.PageDelivered",
       "kind": "scenario",
       "title": "The page delivered",
-      "source": "src/command-scenarios.ts:647",
+      "source": "src/command-scenarios.ts:693",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1434,7 +1434,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:810",
+      "source": "src/command-scenarios.ts:856",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1490,7 +1490,7 @@
       "id": "command-scenarios.ProjectRepaired",
       "kind": "scenario",
       "title": "A project repaired",
-      "source": "src/command-scenarios.ts:435",
+      "source": "src/command-scenarios.ts:481",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1532,7 +1532,7 @@
       "id": "command-scenarios.ProjectSamples",
       "kind": "decision",
       "title": "What the scenarios ask of those projects",
-      "source": "src/command-scenarios.ts:312",
+      "source": "src/command-scenarios.ts:358",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1634,7 +1634,7 @@
       "id": "command-scenarios.ProjectStarted",
       "kind": "scenario",
       "title": "A project started",
-      "source": "src/command-scenarios.ts:391",
+      "source": "src/command-scenarios.ts:437",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1696,7 +1696,7 @@
       "id": "command-scenarios.PublishedValueChanged",
       "kind": "scenario",
       "title": "A published value changed",
-      "source": "src/command-scenarios.ts:271",
+      "source": "src/command-scenarios.ts:317",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1734,7 +1734,7 @@
       "id": "command-scenarios.RegistryFilled",
       "kind": "scenario",
       "title": "The registry filled",
-      "source": "src/command-scenarios.ts:368",
+      "source": "src/command-scenarios.ts:414",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1763,7 +1763,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:923",
+      "source": "src/command-scenarios.ts:969",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1781,7 +1781,7 @@
       "id": "command-scenarios.RunSamples",
       "kind": "decision",
       "title": "What a program run in a scenario answers",
-      "source": "src/command-scenarios.ts:580",
+      "source": "src/command-scenarios.ts:626",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1795,7 +1795,7 @@
       "id": "command-scenarios.ScenarioProjects",
       "kind": "decision",
       "title": "The projects of the repository the scenarios enter",
-      "source": "src/command-scenarios.ts:301",
+      "source": "src/command-scenarios.ts:347",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1811,7 +1811,7 @@
       "id": "command-scenarios.ShipmentsRun",
       "kind": "scenario",
       "title": "Shipments run, evidence given",
-      "source": "src/command-scenarios.ts:673",
+      "source": "src/command-scenarios.ts:719",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1878,7 +1878,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1078",
+      "source": "src/command-scenarios.ts:1124",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1923,10 +1923,83 @@
       "diagnostics": []
     },
     {
+      "id": "command-scenarios.TerraformModulesChecked",
+      "kind": "scenario",
+      "title": "A Terraform module is checked",
+      "source": "src/command-scenarios.ts:127",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "reader": "syntax.SyntaxReader",
+          "terraform": "terraform.Terraform",
+          "checks": "terraform.TerraformChecks",
+          "samples": "command-scenarios.TerraformSamples",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "What a Terraform module asks for may do what the table of Terraform's resources says; a type it does not describe, nothing known",
+          "status": "passed"
+        },
+        {
+          "name": "The values the graph passes a module's variables have the types the variables declare",
+          "status": "passed"
+        },
+        {
+          "name": "A type Trame does not read, later's, is said rather than passed over",
+          "status": "passed"
+        },
+        {
+          "name": "A value that has not the type size declares is refused",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "command-scenarios.TerraformSamples",
+      "kind": "decision",
+      "title": "Terraform modules to check",
+      "source": "src/command-scenarios.ts:106",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "module": "variable \"size\" {\n  type = object({ cpu = number, disk = optional(number, 10) })\n}\n\nvariable \"tags\" {\n  type = map(string)\n}\n\nvariable \"zones\" {\n  type = tuple([string, bool])\n}\n\nvariable \"later\" {\n  type = function(string)\n}\n\nresource \"terraform_data\" \"a\" {\n  input = var.size\n}\n\nresource \"cloud_thing\" \"b\" {\n  input = var.tags\n}\n",
+          "described": "terraform_data",
+          "undescribed": "cloud_thing",
+          "passed": {
+            "size": {
+              "cpu": 2
+            },
+            "tags": {
+              "team": "trame"
+            },
+            "zones": [
+              "north",
+              true
+            ],
+            "later": "x"
+          },
+          "wrong": {
+            "name": "size",
+            "value": {
+              "disk": 4
+            }
+          },
+          "unread": "later"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "command-scenarios.ValueAmended",
       "kind": "scenario",
       "title": "A value amended",
-      "source": "src/command-scenarios.ts:218",
+      "source": "src/command-scenarios.ts:264",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1966,7 +2039,7 @@
       "id": "command-scenarios.ViewSamples",
       "kind": "decision",
       "title": "Views asked of the example",
-      "source": "src/command-scenarios.ts:106",
+      "source": "src/command-scenarios.ts:152",
       "fields": {
         "owner": "trame",
         "value": {
@@ -3681,7 +3754,9 @@
           "held": true
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "warning: The graph passes it \"standard\", which it never uses: remove the dependency, or use it"
+      ]
     },
     {
       "id": "delivery.NamesLed",
@@ -4042,7 +4117,7 @@
       "id": "engine.Assembly",
       "kind": "function",
       "title": "Assembly",
-      "source": "src/engine.ts:502",
+      "source": "src/engine.ts:503",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4071,7 +4146,7 @@
       "id": "engine.CompilationApi",
       "kind": "function",
       "title": "Compilation API",
-      "source": "src/engine.ts:399",
+      "source": "src/engine.ts:400",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4103,7 +4178,7 @@
       "id": "engine.Compiler",
       "kind": "function",
       "title": "Compiler",
-      "source": "src/engine.ts:271",
+      "source": "src/engine.ts:272",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4136,7 +4211,10 @@
           "platform": "judgment/effects.PlatformEffects",
           "names": "conventions.LanguageNames",
           "packages": "std/tooling.PackageSources",
-          "judged": "engine.JudgedHarder"
+          "judged": "engine.JudgedHarder",
+          "answeredByQueries": "syntax.AnsweredByQueries",
+          "analyses": "syntax.AnalysesOfTheEngine",
+          "captures": "syntax.Captures"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -4149,7 +4227,7 @@
       "id": "engine.Cycles",
       "kind": "function",
       "title": "Cycles",
-      "source": "src/engine.ts:124",
+      "source": "src/engine.ts:125",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4167,7 +4245,7 @@
       "id": "engine.DateBundle",
       "kind": "function",
       "title": "Date bundle",
-      "source": "src/engine.ts:469",
+      "source": "src/engine.ts:470",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4192,7 +4270,7 @@
       "id": "engine.EditorLeftovers",
       "kind": "decision",
       "title": "Files an editor leaves",
-      "source": "src/engine.ts:481",
+      "source": "src/engine.ts:482",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4209,7 +4287,7 @@
       "id": "engine.EngineFingerprint",
       "kind": "function",
       "title": "The fingerprint of an engine",
-      "source": "src/engine.ts:242",
+      "source": "src/engine.ts:243",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4240,7 +4318,7 @@
       "id": "engine.Fingerprint",
       "kind": "decision",
       "title": "Length of a fingerprint",
-      "source": "src/engine.ts:217",
+      "source": "src/engine.ts:218",
       "fields": {
         "owner": "trame",
         "value": 16
@@ -4251,7 +4329,7 @@
       "id": "engine.Fingerprints",
       "kind": "function",
       "title": "Fingerprints",
-      "source": "src/engine.ts:147",
+      "source": "src/engine.ts:148",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4286,7 +4364,7 @@
       "id": "engine.Generator",
       "kind": "function",
       "title": "Pseudo-random generator",
-      "source": "src/engine.ts:135",
+      "source": "src/engine.ts:136",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4307,7 +4385,7 @@
       "id": "engine.GraphApi",
       "kind": "function",
       "title": "Graph",
-      "source": "src/engine.ts:163",
+      "source": "src/engine.ts:164",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4347,7 +4425,7 @@
       "id": "engine.JudgedHarder",
       "kind": "function",
       "title": "Judged harder",
-      "source": "src/engine.ts:259",
+      "source": "src/engine.ts:260",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4366,7 +4444,7 @@
       "id": "engine.KeptRunsScope",
       "kind": "decision",
       "title": "What tells a project's runs apart",
-      "source": "src/engine.ts:291",
+      "source": "src/engine.ts:292",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4389,7 +4467,7 @@
       "id": "engine.Laws",
       "kind": "function",
       "title": "Laws",
-      "source": "src/engine.ts:319",
+      "source": "src/engine.ts:320",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4436,7 +4514,7 @@
       "id": "engine.LawsAreRequirements",
       "kind": "adr",
       "title": "The laws are requirements",
-      "source": "src/engine.ts:369",
+      "source": "src/engine.ts:370",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4453,7 +4531,7 @@
       "id": "engine.Lock",
       "kind": "function",
       "title": "Lock",
-      "source": "src/engine.ts:427",
+      "source": "src/engine.ts:428",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4480,7 +4558,7 @@
       "id": "engine.MachineOutputs",
       "kind": "function",
       "title": "Machine outputs",
-      "source": "src/engine.ts:414",
+      "source": "src/engine.ts:415",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4503,7 +4581,7 @@
       "id": "engine.PageHistory",
       "kind": "decision",
       "title": "The days of history a page offers",
-      "source": "src/engine.ts:441",
+      "source": "src/engine.ts:442",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4521,7 +4599,7 @@
       "id": "engine.PayloadBuilder",
       "kind": "function",
       "title": "Payload",
-      "source": "src/engine.ts:455",
+      "source": "src/engine.ts:456",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4550,7 +4628,7 @@
       "id": "engine.Positions",
       "kind": "function",
       "title": "Positions",
-      "source": "src/engine.ts:108",
+      "source": "src/engine.ts:109",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4566,7 +4644,7 @@
       "id": "engine.Project",
       "kind": "function",
       "title": "Project",
-      "source": "src/engine.ts:224",
+      "source": "src/engine.ts:225",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4593,7 +4671,7 @@
       "id": "engine.ProjectRuns",
       "kind": "function",
       "title": "The runs of a project",
-      "source": "src/engine.ts:306",
+      "source": "src/engine.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4617,7 +4695,7 @@
       "id": "engine.References",
       "kind": "function",
       "title": "References",
-      "source": "src/engine.ts:49",
+      "source": "src/engine.ts:50",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4634,7 +4712,7 @@
       "id": "engine.ShipmentPipeline",
       "kind": "function",
       "title": "A shipment's pipeline",
-      "source": "src/engine.ts:388",
+      "source": "src/engine.ts:389",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4654,7 +4732,7 @@
       "id": "engine.StaticAnalysis",
       "kind": "function",
       "title": "Static reading",
-      "source": "src/engine.ts:187",
+      "source": "src/engine.ts:188",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4699,7 +4777,7 @@
       "id": "engine.TheLanguageReceivesTheGraph",
       "kind": "adr",
       "title": "The language receives the graph's values",
-      "source": "src/engine.ts:351",
+      "source": "src/engine.ts:352",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4716,7 +4794,7 @@
       "id": "engine.TypeScriptOptions",
       "kind": "decision",
       "title": "Options of the static reading",
-      "source": "src/engine.ts:180",
+      "source": "src/engine.ts:181",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4731,7 +4809,7 @@
       "id": "engine.Views",
       "kind": "function",
       "title": "Views",
-      "source": "src/engine.ts:336",
+      "source": "src/engine.ts:337",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4765,7 +4843,7 @@
       "id": "engine.Watching",
       "kind": "function",
       "title": "Watching a project",
-      "source": "src/engine.ts:491",
+      "source": "src/engine.ts:492",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4788,7 +4866,7 @@
       "id": "engine.Wiring",
       "kind": "function",
       "title": "Wiring",
-      "source": "src/engine.ts:206",
+      "source": "src/engine.ts:207",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5002,6 +5080,7 @@
           "terraform": "terraform.Terraform",
           "modules": "terraform.TerraformModules",
           "terraformWriter": "terraform.TerraformWriter",
+          "terraformChecks": "terraform.TerraformChecks",
           "loader": "architecture.ModuleLoader",
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
@@ -5543,7 +5622,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:800",
+      "source": "src/messages.ts:816",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5557,7 +5636,7 @@
       "id": "messages.CommandMessages",
       "kind": "catalog",
       "title": "Messages of the commands",
-      "source": "src/messages.ts:340",
+      "source": "src/messages.ts:352",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5586,7 +5665,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:889",
+      "source": "src/messages.ts:905",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5603,7 +5682,7 @@
       "id": "messages.DriverMessages",
       "kind": "catalog",
       "title": "Messages of the drivers",
-      "source": "src/messages.ts:169",
+      "source": "src/messages.ts:176",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -5614,7 +5693,7 @@
       "id": "messages.EngineViewWords",
       "kind": "catalog",
       "title": "Words of Trame's views",
-      "source": "src/messages.ts:615",
+      "source": "src/messages.ts:627",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -5628,7 +5707,7 @@
       "id": "messages.KindWords",
       "kind": "catalog",
       "title": "Words of the kinds",
-      "source": "src/messages.ts:595",
+      "source": "src/messages.ts:607",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -5659,7 +5738,7 @@
       "id": "messages.LawMessages",
       "kind": "catalog",
       "title": "Messages of the laws",
-      "source": "src/messages.ts:217",
+      "source": "src/messages.ts:229",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -5670,7 +5749,7 @@
       "id": "messages.OutputMessages",
       "kind": "catalog",
       "title": "Messages of the outputs",
-      "source": "src/messages.ts:313",
+      "source": "src/messages.ts:325",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -5681,7 +5760,7 @@
       "id": "messages.PlatformMessages",
       "kind": "catalog",
       "title": "Messages of the platform",
-      "source": "src/messages.ts:625",
+      "source": "src/messages.ts:637",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -5692,7 +5771,7 @@
       "id": "messages.ScenarioMessages",
       "kind": "catalog",
       "title": "Messages of the scenarios",
-      "source": "src/messages.ts:651",
+      "source": "src/messages.ts:663",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5706,7 +5785,7 @@
       "id": "messages.ViewMessages",
       "kind": "catalog",
       "title": "Messages of the views",
-      "source": "src/messages.ts:262",
+      "source": "src/messages.ts:274",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5720,7 +5799,7 @@
       "id": "messages.ViewWords",
       "kind": "catalog",
       "title": "Words of the views",
-      "source": "src/messages.ts:605",
+      "source": "src/messages.ts:617",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -10256,7 +10335,7 @@
       "id": "scenarios.AddOnsInOrder",
       "kind": "scenario",
       "title": "Add-ons, in the order chosen",
-      "source": "src/scenarios.ts:400",
+      "source": "src/scenarios.ts:403",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10375,7 +10454,7 @@
       "id": "scenarios.DocumentWords",
       "kind": "scenario",
       "title": "The documents write in the decided language",
-      "source": "src/scenarios.ts:333",
+      "source": "src/scenarios.ts:336",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10434,7 +10513,7 @@
       "id": "scenarios.DocumentWordsData",
       "kind": "decision",
       "title": "How the documents write what they show, checked",
-      "source": "src/scenarios.ts:298",
+      "source": "src/scenarios.ts:301",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10524,7 +10603,7 @@
     {
       "id": "scenarios.EngineReckons",
       "kind": "scenario",
-      "source": "src/scenarios.ts:255",
+      "source": "src/scenarios.ts:258",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10603,7 +10682,10 @@
       "source": "src/scenarios.ts:133",
       "fields": {
         "owner": "trame",
-        "value": {}
+        "value": {
+          "graph.json": "g144 holds every body to its language's contract (P4): a check a language leaves unanswered warns on each body, a dependency passed and never used too",
+          "snapshot.json": "g144 holds every body to its language's contract (P4): the warnings it adds are counted"
+        }
       },
       "diagnostics": []
     },
@@ -10611,7 +10693,7 @@
       "id": "scenarios.ExtensionSamples",
       "kind": "decision",
       "title": "The names the sample add-ons give, and the order a choice gives them in: the second first.",
-      "source": "src/scenarios.ts:361",
+      "source": "src/scenarios.ts:364",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10625,7 +10707,7 @@
       "id": "scenarios.FirstSampleAddOn",
       "kind": "function",
       "title": "The first sample add-on",
-      "source": "src/scenarios.ts:370",
+      "source": "src/scenarios.ts:373",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10640,7 +10722,7 @@
       "id": "scenarios.GraphLikeBefore",
       "kind": "scenario",
       "title": "The graph as before",
-      "source": "src/scenarios.ts:145",
+      "source": "src/scenarios.ts:148",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10669,7 +10751,7 @@
       "id": "scenarios.JudgingData",
       "kind": "decision",
       "title": "What the scenario of the judgment answers",
-      "source": "src/scenarios.ts:214",
+      "source": "src/scenarios.ts:217",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10683,7 +10765,7 @@
       "id": "scenarios.JudgingHarder",
       "kind": "scenario",
       "title": "A project judges harder, never softer",
-      "source": "src/scenarios.ts:226",
+      "source": "src/scenarios.ts:229",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10736,7 +10818,7 @@
       "id": "scenarios.ReckoningData",
       "kind": "decision",
       "title": "What the engine's reckoning is checked with",
-      "source": "src/scenarios.ts:170",
+      "source": "src/scenarios.ts:173",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10854,7 +10936,7 @@
       "id": "scenarios.SampleAddOns",
       "kind": "port",
       "title": "A sample extension point",
-      "source": "src/scenarios.ts:367",
+      "source": "src/scenarios.ts:370",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -10868,7 +10950,7 @@
       "id": "scenarios.SampleAddOnsInOrder",
       "kind": "binding",
       "title": "The sample add-ons, second first",
-      "source": "src/scenarios.ts:387",
+      "source": "src/scenarios.ts:390",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10880,7 +10962,7 @@
       "id": "scenarios.SecondSampleAddOn",
       "kind": "function",
       "title": "The second sample add-on",
-      "source": "src/scenarios.ts:377",
+      "source": "src/scenarios.ts:380",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11069,7 +11151,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "e51c91b9"
+        "code": "ff32ee95"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11085,7 +11167,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "f52d3c03"
+        "code": "feb29f0f"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11142,7 +11224,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "6545e7d6"
+        "code": "6d70b367"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -11529,6 +11611,11 @@
             "node": "sdlc.OurCommandsSettled",
             "via": "sdlc.OurPropagation",
             "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "command-scenarios.TerraformModulesChecked",
+            "via": "terraform.TerraformChecks",
+            "obligation": "sdlc.EngineVerified"
           }
         ],
         "gaps": [],
@@ -11606,6 +11693,8 @@
           "command-scenarios.ScenarioProjects",
           "command-scenarios.ShipmentsRun",
           "command-scenarios.StagesShipped",
+          "command-scenarios.TerraformModulesChecked",
+          "command-scenarios.TerraformSamples",
           "command-scenarios.ValueAmended",
           "command-scenarios.ViewSamples",
           "commands.AddOns",
@@ -11966,6 +12055,8 @@
           "shipping.ShippingRecords",
           "standards.TreeSitterApi",
           "standards.TypeScriptApi",
+          "syntax.AnalysesOfTheEngine",
+          "syntax.AnsweredByQueries",
           "syntax.BodyChecks",
           "syntax.Captures",
           "syntax.LiteralCategories",
@@ -11982,7 +12073,10 @@
           "terraform.HclValue",
           "terraform.ModuleBlock",
           "terraform.Terraform",
+          "terraform.TerraformChecks",
+          "terraform.TerraformEffects",
           "terraform.TerraformModules",
+          "terraform.TerraformTypes",
           "terraform.TerraformWriter",
           "typescript.ProgramNames",
           "typescript.TypeScriptWriter"
@@ -12382,6 +12476,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "command-scenarios.TerraformModulesChecked",
+            "via": "terraform.TerraformChecks",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "command-scenarios.DoctorAsks",
             "via": "engine.ProjectRuns",
             "obligation": "sdlc.EngineVerified"
@@ -12671,6 +12770,9 @@
           "terraform.HclAttribute",
           "terraform.ModuleBlock",
           "terraform.TerraformWriter",
+          "terraform.TerraformTypes",
+          "terraform.TerraformEffects",
+          "terraform.TerraformChecks",
           "languages.Drivers",
           "engine.Wiring",
           "engine.ProjectRuns",
@@ -12681,6 +12783,8 @@
           "platform.LocalRegistry",
           "platform.PackagesByOrigin",
           "engine.JudgedHarder",
+          "syntax.AnsweredByQueries",
+          "syntax.AnalysesOfTheEngine",
           "engine.Compiler",
           "conventions.DefaultRank",
           "messages.ViewMessages",
@@ -13419,7 +13523,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6d28fbf3"
+        "code": "fe2ae394"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13662,10 +13766,73 @@
       "diagnostics": []
     },
     {
+      "id": "syntax.AnalysesOfTheEngine",
+      "kind": "decision",
+      "title": "What the engine's analyses answer",
+      "source": "src/syntax.ts:331",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "typescript": [
+            "effects",
+            "parameters",
+            "types",
+            "text-as-code"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "syntax.AnsweredByQueries",
+      "kind": "decision",
+      "title": "What a check answered by a query reads",
+      "source": "src/syntax.ts:308",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "grammar": [],
+          "literals": [
+            "literalText",
+            "literalNumber"
+          ],
+          "imports": [
+            "importValue",
+            "importType",
+            "importComputed"
+          ],
+          "platform": [
+            "global",
+            "effect"
+          ],
+          "effects": [
+            "effect"
+          ],
+          "parameters": [
+            "parameter"
+          ],
+          "gives": [
+            "entry"
+          ],
+          "types": [
+            "parameterType"
+          ],
+          "text-as-code": [
+            "codeText"
+          ],
+          "read-back": [
+            "literalText",
+            "literalNumber"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "syntax.BodyChecks",
       "kind": "function",
       "title": "Checks of a body",
-      "source": "src/syntax.ts:284",
+      "source": "src/syntax.ts:295",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13687,7 +13854,7 @@
       "id": "syntax.Captures",
       "kind": "standard",
       "title": "Captures",
-      "source": "src/syntax.ts:138",
+      "source": "src/syntax.ts:146",
       "fields": {
         "owner": "trame",
         "source": "Trame, the contract between the language nodes and the syntax reader; local.definition follows tree-sitter's locals convention",
@@ -13781,9 +13948,21 @@
             "value": "parameter",
             "meaning": "A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it"
           },
+          "parameterType": {
+            "value": "parameter.type",
+            "meaning": "In the match of a parameter, the type it declares: what the graph passes must have it (since g144)"
+          },
           "output": {
             "value": "output",
             "meaning": "What the body gives back by name (a Terraform output)"
+          },
+          "effect": {
+            "value": "effect",
+            "meaning": "What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144)"
+          },
+          "codeText": {
+            "value": "code.text",
+            "meaning": "Code made of a text (a shell's eval): refused wherever it is (since g144)"
           }
         }
       },
@@ -13793,7 +13972,7 @@
       "id": "syntax.LiteralCategories",
       "kind": "decision",
       "title": "Categories of literals",
-      "source": "src/syntax.ts:228",
+      "source": "src/syntax.ts:239",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13900,7 +14079,7 @@
       "id": "syntax.LiteralDisplay",
       "kind": "decision",
       "title": "How a literal is shown",
-      "source": "src/syntax.ts:251",
+      "source": "src/syntax.ts:262",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13920,7 +14099,7 @@
       "id": "syntax.LiteralRoles",
       "kind": "catalog",
       "title": "Roles of a literal",
-      "source": "src/syntax.ts:175",
+      "source": "src/syntax.ts:186",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -13931,7 +14110,7 @@
       "id": "syntax.PredicatesAsTreeSitterReadsThem",
       "kind": "adr",
       "title": "tree-sitter says what it keeps aside",
-      "source": "src/syntax.ts:313",
+      "source": "src/syntax.ts:358",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13949,7 +14128,7 @@
       "id": "syntax.ReadLanguagesAlike",
       "kind": "adr",
       "title": "Every language is read alike, with tree-sitter",
-      "source": "src/syntax.ts:296",
+      "source": "src/syntax.ts:341",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13966,7 +14145,7 @@
       "id": "syntax.StdLanguagesRead",
       "kind": "binding",
       "title": "std's languages, read by the engine",
-      "source": "src/syntax.ts:333",
+      "source": "src/syntax.ts:378",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13978,7 +14157,7 @@
       "id": "syntax.SyntaxReader",
       "kind": "function",
       "title": "Syntax reader",
-      "source": "src/syntax.ts:266",
+      "source": "src/syntax.ts:277",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14015,7 +14194,7 @@
       "id": "terraform.HclAttribute",
       "kind": "syntax",
       "title": "Attribute",
-      "source": "src/terraform.ts:254",
+      "source": "src/terraform.ts:341",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14075,7 +14254,7 @@
       "id": "terraform.HclComment",
       "kind": "syntax",
       "title": "Comment",
-      "source": "src/terraform.ts:142",
+      "source": "src/terraform.ts:229",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14117,7 +14296,7 @@
       "id": "terraform.HclString",
       "kind": "syntax",
       "title": "Text",
-      "source": "src/terraform.ts:161",
+      "source": "src/terraform.ts:248",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14187,7 +14366,7 @@
       "id": "terraform.HclSyntax",
       "kind": "standard",
       "title": "HCL",
-      "source": "src/terraform.ts:31",
+      "source": "src/terraform.ts:33",
       "fields": {
         "owner": "trame",
         "source": "HCL Native Syntax Specification (hashicorp/hcl v2, hclsyntax/spec.md); Terraform: style conventions (terraform fmt)",
@@ -14228,6 +14407,22 @@
           "quote": {
             "value": "\"",
             "meaning": "Opens and closes a quoted template, a block's label"
+          },
+          "openParenthesis": {
+            "value": "(",
+            "meaning": "Opens the arguments of a function, of a type constructor"
+          },
+          "closeParenthesis": {
+            "value": ")",
+            "meaning": "Closes what ( opened"
+          },
+          "openBracket": {
+            "value": "[",
+            "meaning": "Opens a tuple"
+          },
+          "closeBracket": {
+            "value": "]",
+            "meaning": "Closes what [ opened"
           }
         }
       },
@@ -14237,7 +14432,7 @@
       "id": "terraform.HclValue",
       "kind": "syntax",
       "title": "Value",
-      "source": "src/terraform.ts:211",
+      "source": "src/terraform.ts:298",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14384,7 +14579,7 @@
       "id": "terraform.ModuleBlock",
       "kind": "syntax",
       "title": "Module call",
-      "source": "src/terraform.ts:273",
+      "source": "src/terraform.ts:360",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14452,7 +14647,7 @@
       "id": "terraform.Terraform",
       "kind": "language",
       "title": "Terraform",
-      "source": "src/terraform.ts:69",
+      "source": "src/terraform.ts:119",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14481,8 +14676,16 @@
             "meaning": "What is written like a value but names something: the labels of a block, a key of an object"
           },
           "declarations": {
-            "value": "\n((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type \"variable\"))\n((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type \"output\"))",
-            "meaning": "What a module declares: its variables, the parameters the graph passes; its outputs, what it gives back"
+            "value": "\n((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type \"variable\"))\n((block (identifier) @_type (string_lit (template_literal) @parameter) (body (attribute (identifier) @_attribute (expression) @parameter.type)))\n  (#eq? @_type \"variable\") (#eq? @_attribute \"type\"))\n((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type \"output\"))",
+            "meaning": "What a module declares: its variables, the parameters the graph passes, each with the type it declares; its outputs, what it gives back"
+          },
+          "imports": {
+            "value": "\n((block (identifier) @_type (body (attribute (identifier) @_attribute (expression (literal_value (string_lit) @import.value)))))\n  (#eq? @_type \"module\") (#eq? @_attribute \"source\"))",
+            "meaning": "The modules a module calls, by their source: a local path is read and checked with it, any other reaches outside"
+          },
+          "effects": {
+            "value": "\n((block (identifier) @_type . (string_lit (template_literal) @effect)) (#match? @_type \"^(resource|data)$\"))",
+            "meaning": "What a module asks the platform to make or read: the type of each resource and data source, whose effects the table of Terraform's resources says"
           },
           "roles": {
             "value": "\n(attribute (expression (literal_value) @role.initial))\n(attribute (expression (template_expr) @role.initial))\n(object_elem val: (expression) @role.property)\n(tuple (expression) @role.element)\n(template_interpolation (expression) @role.template)\n(function_call (identifier) @callee (function_arguments (expression) @role.argument))",
@@ -14568,8 +14771,45 @@
               "element of a list",
               "element of a list"
             ]
+          },
+          {
+            "code": "variable \"size\" {\n  type = object({ cpu = number })\n}\n",
+            "parameters": [
+              "size"
+            ],
+            "literals": []
+          },
+          {
+            "code": "module \"db\" {\n  source = \"./db\"\n}\n",
+            "imports": [
+              {
+                "module": "./db",
+                "typeOnly": false
+              }
+            ],
+            "literals": []
+          },
+          {
+            "code": "resource \"terraform_data\" \"x\" {\n  input = 1\n}\n\ndata \"local_file\" \"y\" {\n  filename = var.f\n}\n",
+            "effects": [
+              "terraform_data",
+              "local_file"
+            ],
+            "literals": [
+              "1"
+            ]
           }
-        ]
+        ],
+        "answers": {
+          "grammar": "query",
+          "literals": "query",
+          "imports": "query",
+          "platform": "query",
+          "effects": "query",
+          "parameters": "query",
+          "types": "query",
+          "read-back": "query"
+        }
       },
       "result": {
         "examples": [
@@ -14595,6 +14835,7 @@
               "outputs": [
                 "url"
               ],
+              "effects": [],
               "errors": 0
             }
           },
@@ -14622,6 +14863,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -14643,6 +14885,7 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
               "errors": 0
             }
           },
@@ -14667,6 +14910,71 @@
               "entry": false,
               "parameters": [],
               "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "variable \"size\" {\n  type = object({ cpu = number })\n}\n",
+            "held": true,
+            "found": {
+              "literals": [],
+              "roles": [],
+              "values": [],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [
+                "size"
+              ],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "module \"db\" {\n  source = \"./db\"\n}\n",
+            "held": true,
+            "found": {
+              "literals": [],
+              "roles": [],
+              "values": [],
+              "imports": [
+                {
+                  "module": "./db",
+                  "typeOnly": false
+                }
+              ],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [],
+              "errors": 0
+            }
+          },
+          {
+            "code": "resource \"terraform_data\" \"x\" {\n  input = 1\n}\n\ndata \"local_file\" \"y\" {\n  filename = var.f\n}\n",
+            "held": true,
+            "found": {
+              "literals": [
+                "1"
+              ],
+              "roles": [
+                "initial value"
+              ],
+              "values": [
+                1
+              ],
+              "imports": [],
+              "globals": [],
+              "entry": false,
+              "parameters": [],
+              "outputs": [],
+              "effects": [
+                "terraform_data",
+                "local_file"
+              ],
               "errors": 0
             }
           }
@@ -14676,10 +14984,65 @@
       "diagnostics": []
     },
     {
+      "id": "terraform.TerraformChecks",
+      "kind": "function",
+      "title": "Checks of a Terraform module",
+      "source": "src/terraform.ts:216",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "types": "terraform.TerraformTypes",
+          "hcl": "terraform.HclSyntax",
+          "resources": "terraform.TerraformEffects",
+          "texts": "std/algebra.Texts",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes",
+          "messages": "messages.DriverMessages"
+        },
+        "body": {
+          "file": "./code/terraform/checks.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "terraform.TerraformEffects",
+      "kind": "decision",
+      "title": "What Terraform's resources may do",
+      "source": "src/terraform.ts:82",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "terraform_data": [],
+          "null_resource": [],
+          "local_file": [
+            "read",
+            "write"
+          ],
+          "local_sensitive_file": [
+            "read",
+            "write"
+          ],
+          "random_id": [
+            "random"
+          ],
+          "random_password": [
+            "random"
+          ],
+          "time_sleep": [
+            "time"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "terraform.TerraformModules",
       "kind": "standard",
       "title": "Terraform modules",
-      "source": "src/terraform.ts:52",
+      "source": "src/terraform.ts:100",
       "fields": {
         "owner": "trame",
         "source": "Terraform: Standard Module Structure; Module Blocks (the source meta-argument, local paths)",
@@ -14696,6 +15059,68 @@
           "source": {
             "value": "source",
             "meaning": "The meta-argument of a module block that says where the module is: a local path starts with ./ or ../"
+          },
+          "local": {
+            "value": "./",
+            "meaning": "Opens a local path to a called module, from the directory of the module that calls it"
+          },
+          "parent": {
+            "value": "../",
+            "meaning": "Opens a local path to a called module above the directory of the module that calls it"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "terraform.TerraformTypes",
+      "kind": "standard",
+      "title": "Terraform's types",
+      "source": "src/terraform.ts:58",
+      "fields": {
+        "owner": "trame",
+        "source": "Terraform: Type Constraints (primitive types, complex types, optional object type attributes)",
+        "url": "https://developer.hashicorp.com/terraform/language/expressions/type-constraints",
+        "constants": {
+          "string": {
+            "value": "string",
+            "meaning": "A sequence of characters"
+          },
+          "number": {
+            "value": "number",
+            "meaning": "A numeric value, whole or not"
+          },
+          "bool": {
+            "value": "bool",
+            "meaning": "true or false"
+          },
+          "any": {
+            "value": "any",
+            "meaning": "A value of any type, which Terraform decides when it is given"
+          },
+          "list": {
+            "value": "list",
+            "meaning": "A sequence of values of one type: list(string)"
+          },
+          "set": {
+            "value": "set",
+            "meaning": "A collection of unique values of one type, unordered: set(string)"
+          },
+          "map": {
+            "value": "map",
+            "meaning": "Values of one type, each under a name: map(number)"
+          },
+          "object": {
+            "value": "object",
+            "meaning": "Named attributes, each of its own type: object({ cpu = number })"
+          },
+          "tuple": {
+            "value": "tuple",
+            "meaning": "A sequence of values, each of its own type: tuple([string, number])"
+          },
+          "optional": {
+            "value": "optional",
+            "meaning": "An attribute of an object that may be left out: optional(number), or optional(number, 1)"
           }
         }
       },
@@ -14705,7 +15130,7 @@
       "id": "terraform.TerraformWriter",
       "kind": "function",
       "title": "Terraform writer",
-      "source": "src/terraform.ts:297",
+      "source": "src/terraform.ts:384",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17048,6 +17473,46 @@
     },
     {
       "from": "command-scenarios.StagesShipped",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "terraform.TerraformChecks",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "syntax.SyntaxReader",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "terraform.Terraform",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "terraform.TerraformChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "command-scenarios.TerraformSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.TerraformModulesChecked",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -20562,6 +21027,21 @@
       "kind": "deps"
     },
     {
+      "from": "engine.Compiler",
+      "to": "syntax.AnsweredByQueries",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Compiler",
+      "to": "syntax.AnalysesOfTheEngine",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Compiler",
+      "to": "syntax.Captures",
+      "kind": "deps"
+    },
+    {
       "from": "engine.Cycles",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -21809,6 +22289,11 @@
     {
       "from": "languages.Drivers",
       "to": "terraform.TerraformWriter",
+      "kind": "deps"
+    },
+    {
+      "from": "languages.Drivers",
+      "to": "terraform.TerraformChecks",
       "kind": "deps"
     },
     {
@@ -28527,6 +29012,46 @@
       "kind": "packages"
     },
     {
+      "from": "terraform.TerraformChecks",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "terraform.TerraformTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "terraform.HclSyntax",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "terraform.TerraformEffects",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "terraform.TerraformChecks",
+      "to": "messages.DriverMessages",
+      "kind": "deps"
+    },
+    {
       "from": "terraform.TerraformWriter",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -28815,6 +29340,12 @@
     {
       "from": "architecture.RenderingWithoutGraph",
       "to": "architecture.Prelude",
+      "kind": "uses",
+      "inferred": true
+    },
+    {
+      "from": "syntax.AnsweredByQueries",
+      "to": "syntax.Captures",
       "kind": "uses",
       "inferred": true
     },

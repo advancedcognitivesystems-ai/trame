@@ -132,7 +132,10 @@ export const KindLaws = scenario({
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
-  value: {},
+  value: {
+    "graph.json": "g144 holds every body to its language's contract (P4): a check a language leaves unanswered warns on each body, a dependency passed and never used too",
+    "snapshot.json": "g144 holds every body to its language's contract (P4): the warnings it adds are counted",
+  },
 })
 
 /**

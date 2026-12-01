@@ -35,6 +35,11 @@ export interface Analysis {
    * parameter used otherwise (passed on, kept whole) is left out: all of it is used.
    */
   uses: Map<string, Record<string, Record<string, string[]>>>
+  /**
+   * The parameters each node's bodies refer to (since g144), by the property that holds each body: what the graph
+   * passes a body and it never refers to is warned. A body that hands its parameters on together is left out.
+   */
+  referenced: Map<string, Record<string, string[]>>
   /** Code made of a text while the program runs (eval, the Function constructor, a value's constructor): each refuses the build (since g82). */
   textAsCode: string[]
   /** What each node's bodies reach outside them (since g83): the modules they import, the globals they read. */
@@ -167,8 +172,8 @@ const body = (deps: Deps) => {
     const readKey = digest(JSON.stringify([[ts.version, root, modules, paths]]))
     const keptReading = keptUnder<Reading, WrittenReading>(root, readKey, readReading)
     const keptCheck = keptUnder<Checked, Checked>(root, checkKey, (checked) => checked)
-    if (keptReading && keptCheck?.uses && keptCheck.textAsCode && keptCheck.reaches && keptCheck.forgedCommands) {
-      return { ...keptReading, ...keptCheck, uses: new Map(keptCheck.uses), reaches: new Map(keptCheck.reaches) }
+    if (keptReading && keptCheck?.uses && keptCheck.referenced && keptCheck.textAsCode && keptCheck.reaches && keptCheck.forgedCommands) {
+      return { ...keptReading, ...keptCheck, uses: new Map(keptCheck.uses), referenced: new Map(keptCheck.referenced), reaches: new Map(keptCheck.reaches) }
     }
     const program = ts.createProgram([...files, ...extra], {
       target: ts.ScriptTarget.ES2022,
@@ -194,13 +199,13 @@ const body = (deps: Deps) => {
         return messages.typeError(first, where)
       })
     const quantityErrors = keptCheck?.quantityErrors ?? mixedQuantities(program, modules, root, reading.infos)
-    const uses = keptCheck?.uses ?? usesOf(program, exportedOf(program, modules))
+    const { uses, referenced } = keptCheck?.uses && keptCheck.referenced ? keptCheck : usesOf(program, exportedOf(program, modules))
     const textAsCode = keptCheck?.textAsCode ?? textAsCodeIn(program, root)
     const reaches = keptCheck?.reaches ?? reachesOf(program, exportedOf(program, modules), root)
     const forgedCommands = keptCheck?.forgedCommands ?? forgedCommandsIn(program, root)
-    const checked: Checked = { typeErrors, quantityErrors, uses, textAsCode, reaches, forgedCommands }
-    if (!keptCheck) keep(root, checkKey, digestsOf(program.getSourceFiles().map((sf) => sf.fileName)), checked, checked)
-    return { ...reading, typeErrors, quantityErrors, textAsCode, forgedCommands, uses: new Map(uses), reaches: new Map(reaches) }
+    const checked: Checked = { typeErrors, quantityErrors, uses, referenced, textAsCode, reaches, forgedCommands }
+    if (!keptCheck?.referenced) keep(root, checkKey, digestsOf(program.getSourceFiles().map((sf) => sf.fileName)), checked, checked)
+    return { ...reading, typeErrors, quantityErrors, textAsCode, forgedCommands, uses: new Map(uses), referenced: new Map(referenced), reaches: new Map(reaches) }
   }
 
   /** What the check of a program finds: TypeScript's errors, the quantities it lets mix, what bodies use, text run as code. */
@@ -208,6 +213,11 @@ const body = (deps: Deps) => {
     typeErrors: string[]
     quantityErrors: string[]
     uses: [string, Record<string, Record<string, string[]>>][]
+    /**
+     * The parameters each body refers to, by the property of its declaration that holds it (since g144): what the graph
+     * passes it and it never refers to is warned. Left out when a body hands its parameters on together.
+     */
+    referenced: [string, Record<string, string[]>][]
     textAsCode: string[]
     reaches: [string, Reached[]][]
     forgedCommands: string[]
@@ -243,9 +253,9 @@ const body = (deps: Deps) => {
    * as long as it does nothing else with it; a parameter passed on, kept or spread is used whole, and so are all of
    * them when the body hands its parameters on together.
    */
-  function usesIn(checker: ts.TypeChecker, fn: ts.SignatureDeclaration): Record<string, string[]> {
+  function usesIn(checker: ts.TypeChecker, fn: ts.SignatureDeclaration): { uses: Record<string, string[]>; referenced?: string[] } {
     const param = head(fn.parameters)
-    if (!param) return {}
+    if (!param) return { uses: {}, referenced: [] }
     const nodes: ts.Node[] = []
     const walk = (n: ts.Node): void => {
       nodes.push(n)
@@ -260,6 +270,8 @@ const body = (deps: Deps) => {
     }
     const found = new Map<string, Set<string>>()
     const whole = new Set<string>()
+    /** The parameters the body refers to, read or bound and then read (since g144). */
+    const referenced = new Set<string>()
     let handedOn = false
     const add = (key: string, member?: string) => {
       const known = found.get(key) ?? new Set<string>()
@@ -268,6 +280,7 @@ const body = (deps: Deps) => {
     }
     const members = (p: ts.ObjectBindingPattern, key: string) => {
       add(key)
+      referenced.add(key)
       for (const e of p.elements) {
         if (e.dotDotDotToken || !ts.isIdentifier(e.propertyName ?? e.name)) whole.add(key)
         else add(key, (e.propertyName ?? e.name).getText())
@@ -289,41 +302,58 @@ const body = (deps: Deps) => {
         const key = (e.propertyName ?? e.name).getText()
         if (ts.isIdentifier(e.name)) {
           add(key)
-          for (const r of refsTo(e.name)) used(r, key)
+          const refs = refsTo(e.name)
+          if (refs.length) referenced.add(key)
+          for (const r of refs) used(r, key)
         } else if (ts.isObjectBindingPattern(e.name)) members(e.name, key)
-        else whole.add(key)
+        else {
+          whole.add(key)
+          referenced.add(key)
+        }
       }
     }
     if (ts.isObjectBindingPattern(param.name)) bound(param.name)
     else if (ts.isIdentifier(param.name)) {
       for (const r of refsTo(param.name)) {
         const up = r.parent
-        if (ts.isPropertyAccessExpression(up) && up.expression === r) used(up, up.name.text)
+        if (ts.isPropertyAccessExpression(up) && up.expression === r) {
+          referenced.add(up.name.text)
+          used(up, up.name.text)
+        }
         else if (ts.isVariableDeclaration(up) && up.initializer === r && ts.isObjectBindingPattern(up.name)) bound(up.name)
         else handedOn = true
       }
     } else handedOn = true
-    if (handedOn) return {}
-    return Object.fromEntries([...found].filter(([key]) => !whole.has(key)).map(([key, ms]) => [key, [...ms].sort()]))
+    if (handedOn) return { uses: {} }
+    return {
+      uses: Object.fromEntries([...found].filter(([key]) => !whole.has(key)).map(([key, ms]) => [key, [...ms].sort()])),
+      referenced: [...referenced].sort(),
+    }
   }
 
   /** What the bodies of each node use of their parameters, by the property of its declaration that holds each body. */
-  function usesOf(program: ts.Program, exported: ReadonlyMap<ts.Node, string>): Checked["uses"] {
+  function usesOf(program: ts.Program, exported: ReadonlyMap<ts.Node, string>): Pick<Checked, "uses" | "referenced"> {
     const checker = program.getTypeChecker()
-    const out: Checked["uses"] = []
+    const uses: Checked["uses"] = []
+    const referenced: Checked["referenced"] = []
     for (const [decl, ref] of exported) {
       const init = (decl as ts.VariableDeclaration).initializer
       const arg = init && ts.isCallExpression(init) ? head(init.arguments) : undefined
       if (!arg || !ts.isObjectLiteralExpression(arg)) continue
       const byProperty: Record<string, Record<string, string[]>> = {}
+      const named: Record<string, string[]> = {}
       for (const p of arg.properties) {
         if (!ts.isPropertyAssignment(p)) continue
         const fn = bodyFunction(program, p.initializer)
-        if (fn) byProperty[p.name.getText()] = usesIn(checker, fn)
+        if (!fn) continue
+        const found = usesIn(checker, fn)
+        byProperty[p.name.getText()] = found.uses
+        if (found.referenced) named[p.name.getText()] = found.referenced
       }
-      if (Object.keys(byProperty).length) out.push([ref, byProperty])
+      if (Object.keys(byProperty).length) uses.push([ref, byProperty])
+      if (Object.keys(named).length) referenced.push([ref, named])
     }
-    return out
+    return { uses, referenced }
   }
 
   /**

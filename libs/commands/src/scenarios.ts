@@ -15,7 +15,7 @@ import { ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, Mac
 import { Http } from "#std/web"
 import { Strategy, Adapter, Bridge } from "#std/patterns"
 import { ExitStatus } from "#std/system"
-import { Counts, Sequences } from "#std/algebra"
+import { Counts } from "#std/algebra"
 import { DocumentName, ViewGroup, ViewName } from "#trame/kernel"
 import type { Places } from "#trame/kernel"
 import { MarkdownSyntax, MermaidDiagrams, PlainTextSyntax, TextFigures, HtmlSyntax, SvgFigures, FileRendering, TerminalRendering, OneRendererManySyntaxes } from "#documents/rendering"
@@ -456,7 +456,7 @@ export const SnapshotTaken = scenario({
   owner: "trame",
   verifies: [Snapshot, ProjectCompiledHere, TheSmallProject],
   env: Test,
-  deps: { snapshot: Snapshot, project: TheProject, files: Files, written: FileRendering, say: CommandWords, checks: ScenarioWords, exit: ExitStatus, sequences: Sequences },
+  deps: { snapshot: Snapshot, project: TheProject, files: Files, written: FileRendering, say: CommandWords, checks: ScenarioWords, exit: ExitStatus },
   body: ({ snapshot, project, files, written, say, checks, exit }) => async (check) => {
     const answered = await snapshot({ params: {}, body: { args: [] } })
     const compiled = await project.compiled()

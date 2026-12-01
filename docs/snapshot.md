@@ -332,6 +332,36 @@ Decision · `ScenarioProjects`
 - Decided by: trame
 - Value: { library: ci, application: apps/poselia, started: examples/started, carrier: examples/kept }
 
+### Terraform modules to check
+
+Decision · `TerraformSamples`
+
+- Decided by: trame
+- Value: { module: variable "size" {
+  type = object({ cpu = number, disk = optional(number, 10) })
+}
+
+variable "tags" {
+  type = map(string)
+}
+
+variable "zones" {
+  type = tuple([string, bool])
+}
+
+variable "later" {
+  type = function(string)
+}
+
+resource "terraform_data" "a" {
+  input = var.size
+}
+
+resource "cloud_thing" "b" {
+  input = var.tags
+}
+, described: terraform_data, undescribed: cloud_thing, passed: { size: { cpu: 2 }, tags: { team: trame }, zones: north, true, later: x }, wrong: { name: size, value: { disk: 4 } }, unread: later }
+
 ### Views asked of the example
 
 Decision · `ViewSamples`
@@ -618,6 +648,16 @@ Scenario · `StagesShipped` · **held**
 - Verifies: Ship, A shipment's pipeline
 - In: Test
 - Depends on: Ship, Process log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, A shipment's pipeline, Messages of the commands, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
+
+### A Terraform module is checked
+
+Scenario · `TerraformModulesChecked` · **held**
+
+- Owner: trame
+- Parameters: { reader: syntax.SyntaxReader, terraform: terraform.Terraform, checks: terraform.TerraformChecks, samples: command-scenarios.TerraformSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Checks of a Terraform module
+- In: Test
+- Depends on: Syntax reader, Terraform, Checks of a Terraform module, Terraform modules to check, Messages of the scenarios
 
 ### A value amended
 
@@ -1303,9 +1343,9 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures }
 - Serves: A specification that runs
-- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder
+- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures
 
 ### Cycles
 
@@ -1561,9 +1601,9 @@ Architecture decision · `ReadBackWhatIsWritten` · **held**
 Function · `Drivers` · **held**
 
 - Owner: trame
-- Parameters: { reader: syntax.SyntaxReader, checks: syntax.BodyChecks, graph: std/languages.TypeScript, sheets: std/languages.CssStyleSheets, typeScriptWriter: typescript.TypeScriptWriter, terraform: terraform.Terraform, modules: terraform.TerraformModules, terraformWriter: terraform.TerraformWriter, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, values: std/algebra.ValueTypes, gnu: std/text.GnuPositions, messages: messages.DriverMessages }
+- Parameters: { reader: syntax.SyntaxReader, checks: syntax.BodyChecks, graph: std/languages.TypeScript, sheets: std/languages.CssStyleSheets, typeScriptWriter: typescript.TypeScriptWriter, terraform: terraform.Terraform, modules: terraform.TerraformModules, terraformWriter: terraform.TerraformWriter, terraformChecks: terraform.TerraformChecks, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, values: std/algebra.ValueTypes, gnu: std/text.GnuPositions, messages: messages.DriverMessages }
 - Serves: A specification that runs
-- Depends on: Syntax reader, Checks of a body, TypeScript writer, Terraform, Terraform modules, Terraform writer, Module loader, File reading, Paths, Messages of the drivers
+- Depends on: Syntax reader, Checks of a body, TypeScript writer, Terraform, Terraform modules, Terraform writer, Checks of a Terraform module, Module loader, File reading, Paths, Messages of the drivers
 
 ## Trame · Laws
 
@@ -5165,7 +5205,7 @@ Decision · `ExampleShape`
 Decision · `ExpectedDifferences`
 
 - Decided by: trame
-- Value: {  }
+- Value: { graph.json: g144 holds every body to its language's contract (P4): a check a language leaves unanswered warns on each body, a dependency passed and never used too, snapshot.json: g144 holds every body to its language's contract (P4): the warnings it adds are counted }
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
@@ -5890,7 +5930,22 @@ Standard · `Captures`
 - Maintained by: trame
 - Source: Trame, the contract between the language nodes and the syntax reader; local.definition follows tree-sitter's locals convention
 - Address: https://tree-sitter.github.io/tree-sitter/4-code-navigation.html
-- Constants: { literalText: { value: literal.text, meaning: A text written as a value. Its value is its parts, escape sequences decoded }, literalNumber: { value: literal.number, meaning: A number, its minus sign included: -1 is one literal }, literalRegex: { value: literal.regex, meaning: A regular expression }, literalTemplate: { value: literal.template, meaning: A text with substitutions; without any, it is a text. What it substitutes is read on its own }, literalKey: { value: literal.key, meaning: A key that is not an identifier: a value written where a name goes. No name capture removes it }, literalPart: { value: literal.part, meaning: A fixed part of a text or a template, as written }, literalEscape: { value: literal.escape, meaning: An escape sequence of a text or a template, decoded as the language's escapes say }, literalSubstitution: { value: literal.substitution, meaning: What a template substitutes: shown as an ellipsis, read as code }, name: { value: name, meaning: Written like a value but names something (an identifier key, a module, a type): no literal, import or global inside it counts }, importValue: { value: import.value, meaning: A module imported as a value. It wins over import.type for the same module }, importType: { value: import.type, meaning: A module imported: for its types only, unless import.value names it too }, importComputed: { value: import.computed, meaning: An import whose path is computed: no reading can tell what it loads }, localDefinition: { value: local.definition, meaning: A name the body defines (tree-sitter's locals convention). It hides a global of the same name }, global: { value: global, meaning: What may reach outside the body: an identifier, a member, a construction }, globalName: { value: global.name, meaning: In the match of a global, the name a local definition would hide (Date, in Date.now) }, entry: { value: entry, meaning: What the body gives: its default export }, declaration: { value: declaration, meaning: A declaration of a module: an inline body is looked for in the one on its line }, body: { value: body, meaning: In a declaration, the value of a property: the body, when the property is the body's field }, bodyName: { value: body.name, meaning: In the match of a body, the name of its property }, rolePrefix: { value: role., meaning: Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles }, callee: { value: callee, meaning: In the match of a role.argument, the name of the function called }, parameter: { value: parameter, meaning: A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it }, output: { value: output, meaning: What the body gives back by name (a Terraform output) } }
+- Constants: { literalText: { value: literal.text, meaning: A text written as a value. Its value is its parts, escape sequences decoded }, literalNumber: { value: literal.number, meaning: A number, its minus sign included: -1 is one literal }, literalRegex: { value: literal.regex, meaning: A regular expression }, literalTemplate: { value: literal.template, meaning: A text with substitutions; without any, it is a text. What it substitutes is read on its own }, literalKey: { value: literal.key, meaning: A key that is not an identifier: a value written where a name goes. No name capture removes it }, literalPart: { value: literal.part, meaning: A fixed part of a text or a template, as written }, literalEscape: { value: literal.escape, meaning: An escape sequence of a text or a template, decoded as the language's escapes say }, literalSubstitution: { value: literal.substitution, meaning: What a template substitutes: shown as an ellipsis, read as code }, name: { value: name, meaning: Written like a value but names something (an identifier key, a module, a type): no literal, import or global inside it counts }, importValue: { value: import.value, meaning: A module imported as a value. It wins over import.type for the same module }, importType: { value: import.type, meaning: A module imported: for its types only, unless import.value names it too }, importComputed: { value: import.computed, meaning: An import whose path is computed: no reading can tell what it loads }, localDefinition: { value: local.definition, meaning: A name the body defines (tree-sitter's locals convention). It hides a global of the same name }, global: { value: global, meaning: What may reach outside the body: an identifier, a member, a construction }, globalName: { value: global.name, meaning: In the match of a global, the name a local definition would hide (Date, in Date.now) }, entry: { value: entry, meaning: What the body gives: its default export }, declaration: { value: declaration, meaning: A declaration of a module: an inline body is looked for in the one on its line }, body: { value: body, meaning: In a declaration, the value of a property: the body, when the property is the body's field }, bodyName: { value: body.name, meaning: In the match of a body, the name of its property }, rolePrefix: { value: role., meaning: Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles }, callee: { value: callee, meaning: In the match of a role.argument, the name of the function called }, parameter: { value: parameter, meaning: A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it }, parameterType: { value: parameter.type, meaning: In the match of a parameter, the type it declares: what the graph passes must have it (since g144) }, output: { value: output, meaning: What the body gives back by name (a Terraform output) }, effect: { value: effect, meaning: What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144) }, codeText: { value: code.text, meaning: Code made of a text (a shell's eval): refused wherever it is (since g144) } }
+
+### What the engine's analyses answer
+
+Decision · `AnalysesOfTheEngine`
+
+- Decided by: trame
+- Value: { typescript: effects, parameters, types, text-as-code }
+
+### What a check answered by a query reads
+
+Decision · `AnsweredByQueries`
+
+- Decided by: trame
+- Value: { grammar: , literals: literalText, literalNumber, imports: importValue, importType, importComputed, platform: global, effect, effects: effect, parameters: parameter, gives: entry, types: parameterType, text-as-code: codeText, read-back: literalText, literalNumber }
+- Depends on: Captures
 
 ### Categories of literals
 
@@ -5972,7 +6027,7 @@ Standard · `HclSyntax`
 - Source: HCL Native Syntax Specification (hashicorp/hcl v2, hclsyntax/spec.md); Terraform: style conventions (terraform fmt)
 - Address: https://github.com/hashicorp/hcl/blob/main/hclsyntax/spec.md
 - Constants: { endOfLine: { value: 
-, meaning: Ends each line of a file, refines: { node: std/text.TextFile, name: endOfLine } }, space: { value:  , meaning: Separates two tokens where the layout wants it }, indent: { value:   , meaning: Begins each line of a block's body: two spaces }, equals: { value: =, meaning: Gives an attribute, or an element of an object, its value }, comma: { value: ,, meaning: Separates the elements of a tuple or of an object written on one line }, openBrace: { value: {, meaning: Opens a block's body, an object }, closeBrace: { value: }, meaning: Closes what { opened }, quote: { value: ", meaning: Opens and closes a quoted template, a block's label } }
+, meaning: Ends each line of a file, refines: { node: std/text.TextFile, name: endOfLine } }, space: { value:  , meaning: Separates two tokens where the layout wants it }, indent: { value:   , meaning: Begins each line of a block's body: two spaces }, equals: { value: =, meaning: Gives an attribute, or an element of an object, its value }, comma: { value: ,, meaning: Separates the elements of a tuple or of an object written on one line }, openBrace: { value: {, meaning: Opens a block's body, an object }, closeBrace: { value: }, meaning: Closes what { opened }, quote: { value: ", meaning: Opens and closes a quoted template, a block's label }, openParenthesis: { value: (, meaning: Opens the arguments of a function, of a type constructor }, closeParenthesis: { value: ), meaning: Closes what ( opened }, openBracket: { value: [, meaning: Opens a tuple }, closeBracket: { value: ], meaning: Closes what [ opened } }
 
 ### Terraform modules
 
@@ -5981,7 +6036,16 @@ Standard · `TerraformModules`
 - Maintained by: trame
 - Source: Terraform: Standard Module Structure; Module Blocks (the source meta-argument, local paths)
 - Address: https://developer.hashicorp.com/terraform/language/modules/develop/structure
-- Constants: { main: { value: main.tf, meaning: The file of a module's main content: a module named by its directory is read there }, module: { value: module, meaning: The type of the block that calls a module }, source: { value: source, meaning: The meta-argument of a module block that says where the module is: a local path starts with ./ or ../ } }
+- Constants: { main: { value: main.tf, meaning: The file of a module's main content: a module named by its directory is read there }, module: { value: module, meaning: The type of the block that calls a module }, source: { value: source, meaning: The meta-argument of a module block that says where the module is: a local path starts with ./ or ../ }, local: { value: ./, meaning: Opens a local path to a called module, from the directory of the module that calls it }, parent: { value: ../, meaning: Opens a local path to a called module above the directory of the module that calls it } }
+
+### Terraform's types
+
+Standard · `TerraformTypes`
+
+- Maintained by: trame
+- Source: Terraform: Type Constraints (primitive types, complex types, optional object type attributes)
+- Address: https://developer.hashicorp.com/terraform/language/expressions/type-constraints
+- Constants: { string: { value: string, meaning: A sequence of characters }, number: { value: number, meaning: A numeric value, whole or not }, bool: { value: bool, meaning: true or false }, any: { value: any, meaning: A value of any type, which Terraform decides when it is given }, list: { value: list, meaning: A sequence of values of one type: list(string) }, set: { value: set, meaning: A collection of unique values of one type, unordered: set(string) }, map: { value: map, meaning: Values of one type, each under a name: map(number) }, object: { value: object, meaning: Named attributes, each of its own type: object({ cpu = number }) }, tuple: { value: tuple, meaning: A sequence of values, each of its own type: tuple([string, number]) }, optional: { value: optional, meaning: An attribute of an object that may be left out: optional(number), or optional(number, 1) } }
 
 ### Attribute
 
@@ -6079,7 +6143,12 @@ Language · `Terraform` · **held**
 (block (string_lit) @name)
 (object_elem key: (expression (literal_value (string_lit) @name))), meaning: What is written like a value but names something: the labels of a block, a key of an object }, declarations: { value: 
 ((block (identifier) @_type (string_lit (template_literal) @parameter)) (#eq? @_type "variable"))
-((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type "output")), meaning: What a module declares: its variables, the parameters the graph passes; its outputs, what it gives back }, roles: { value: 
+((block (identifier) @_type (string_lit (template_literal) @parameter) (body (attribute (identifier) @_attribute (expression) @parameter.type)))
+  (#eq? @_type "variable") (#eq? @_attribute "type"))
+((block (identifier) @_type (string_lit (template_literal) @output)) (#eq? @_type "output")), meaning: What a module declares: its variables, the parameters the graph passes, each with the type it declares; its outputs, what it gives back }, imports: { value: 
+((block (identifier) @_type (body (attribute (identifier) @_attribute (expression (literal_value (string_lit) @import.value)))))
+  (#eq? @_type "module") (#eq? @_attribute "source")), meaning: The modules a module calls, by their source: a local path is read and checked with it, any other reaches outside }, effects: { value: 
+((block (identifier) @_type . (string_lit (template_literal) @effect)) (#match? @_type "^(resource|data)$")), meaning: What a module asks the platform to make or read: the type of each resource and data source, whose effects the table of Terraform's resources says }, roles: { value: 
 (attribute (expression (literal_value) @role.initial))
 (attribute (expression (template_expr) @role.initial))
 (object_elem val: (expression) @role.property)
@@ -6099,10 +6168,40 @@ output "url" {
 , literals: 2, "memory gb", -4.5, values: 2, memory gb, -4.5, roles: property value, other, property value }, { code: url = "postgres://${var.name}:5432 $${kept}"
 , literals: "postgres://${…}:5432 $${kept}", values: postgres://…:5432 ${kept} }, { code: list = ["a\n\u00e9", 3]
 , values: a
-é, 3, roles: element of a list, element of a list }
+é, 3, roles: element of a list, element of a list }, { code: variable "size" {
+  type = object({ cpu = number })
+}
+, parameters: size, literals:  }, { code: module "db" {
+  source = "./db"
+}
+, imports: { module: ./db, typeOnly: false }, literals:  }, { code: resource "terraform_data" "x" {
+  input = 1
+}
+
+data "local_file" "y" {
+  filename = var.f
+}
+, effects: terraform_data, local_file, literals: 1 }
+- How its driver answers each check every body owes: { grammar: query, literals: query, imports: query, platform: query, effects: query, parameters: query, types: query, read-back: query }
 - Defined by: HCL
 - Read by: Syntax reader
 - Uses: Grammar of HCL
+
+### What Terraform's resources may do
+
+Decision · `TerraformEffects`
+
+- Decided by: trame
+- Value: { terraform_data: , null_resource: , local_file: read, write, local_sensitive_file: read, write, random_id: random, random_password: random, time_sleep: time }
+
+### Checks of a Terraform module
+
+Function · `TerraformChecks` · **held**
+
+- Owner: trame
+- Parameters: { types: terraform.TerraformTypes, hcl: terraform.HclSyntax, resources: terraform.TerraformEffects, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.DriverMessages }
+- Serves: A specification that runs
+- Depends on: Terraform's types, HCL, What Terraform's resources may do, Messages of the drivers
 
 ### Terraform writer
 

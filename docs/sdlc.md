@@ -1251,6 +1251,7 @@ A pull request into main: it merges once it holds, as the repository's settings 
 | [The repository is set as the graph decides](#SettingTheRepository) | **held** | [The engine is verified](#EngineVerified), for [Set the repository's settings](#ApplyTheRepositorySettings) |
 | [The graph page is opened as a person would](#OpeningTheGraphPage) | **held** | [The engine is verified](#EngineVerified), for [What the graph page is asked](#GraphPageSelectors) |
 | [Trame's settings, as std's commands read them](#OurCommandsSettled) | **held** | [The engine is verified](#EngineVerified), for [How a version is carried across Trame's repository](#OurPropagation) |
+| [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | **held** | [The engine is verified](#EngineVerified), for [Checks of a Terraform module](terraform.md#TerraformChecks) |
 
 Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/IntoMain-2026-11-19-6a9aa3c4.json`.
 
@@ -1332,6 +1333,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | **held** | [The engine is verified](#EngineVerified), for [tree-sitter in WebAssembly](platform.md#WebTreeSitter) |
 | [A component assembled](command-scenarios.md#ComponentAssembled) | **held** | [The engine is verified](#EngineVerified), for [TypeScript writer](typescript.md#TypeScriptWriter) |
 | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | **held** | [The engine is verified](#EngineVerified), for [TypeScript writer](typescript.md#TypeScriptWriter) |
+| [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | **held** | [The engine is verified](#EngineVerified), for [Checks of a Terraform module](terraform.md#TerraformChecks) |
 | [The doctor](command-scenarios.md#DoctorAsks) | **held** | [The engine is verified](#EngineVerified), for [The runs of a project](engine.md#ProjectRuns) |
 | [The manifest written](command-scenarios.md#ManifestWritten) | **held** | [The engine is verified](#EngineVerified), for [Packages by their local path](platform.md#LocalPaths) |
 | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | **held** | [The engine is verified](#EngineVerified), for [Packages by their local path](platform.md#LocalPaths) |

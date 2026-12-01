@@ -589,6 +589,19 @@
       }
     },
     {
+      "id": "releases.R0_6_2",
+      "kind": "release",
+      "title": "Version 0.6.2",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.2",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "1c6f5d14144a3f04",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
@@ -895,8 +908,7 @@
           "written": "documents/rendering.FileRendering",
           "say": "commands.CommandWords",
           "checks": "scenarios.ScenarioWords",
-          "exit": "std/system.ExitStatus",
-          "sequences": "std/algebra.Sequences"
+          "exit": "std/system.ExitStatus"
         },
         "body": "(function)"
       }
@@ -1451,6 +1463,11 @@
     },
     {
       "from": "releases.R0_6_1",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_2",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },

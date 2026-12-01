@@ -241,11 +241,26 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_1_1",
+      "kind": "release",
+      "title": "Version 0.1.1",
+      "source": "src/releases.ts:25",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.1",
+        "date": "2026-12-01",
+        "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
+        "fingerprint": "01bd214724f83a15",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:39",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -284,9 +299,7 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The questions of the machine is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -371,7 +384,7 @@
       "kind": "artifact",
       "title": "The questions of the machine",
       "source": "src/sdlc.ts:20",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -381,9 +394,7 @@
         "path": "src",
         "code": "0ff06dfc"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -417,7 +428,9 @@
         "joins": "library",
         "at": "../commands/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
+      ]
     },
     {
       "id": "taken.CommandsTaken",
@@ -443,7 +456,9 @@
         "joins": "library",
         "at": "../documents/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
+      ]
     },
     {
       "id": "taken.Local",
@@ -587,6 +602,11 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.AskedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_1",
       "to": "product.AskedOnce",
       "kind": "serves"
     },

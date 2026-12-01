@@ -6,7 +6,7 @@
 import { TriggerType } from "#trame/kernel"
 import type { ProvidedBy } from "#trame/kernel"
 import type { Route } from "#trame/kinds/component"
-import type { Counts, Sequences, ValueTypes } from "../../algebra"
+import type { Sequences, ValueTypes } from "../../algebra"
 import type { ExitStatus } from "../../system"
 import type { AnswerFormat, DocumentsAnswer, LineWords, LongOptions, StandardOptions } from "../../tooling"
 import type { Api as LineReading } from "./command-line"
@@ -19,7 +19,6 @@ export interface Deps {
   exit: ProvidedBy<typeof ExitStatus>
   values: ProvidedBy<typeof ValueTypes>
   sequences: ProvidedBy<typeof Sequences>
-  counts: ProvidedBy<typeof Counts>
   say: ProvidedBy<typeof LineWords>
 }
 

@@ -3,7 +3,7 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Payload, Pipeline } from "../trame/kernel"
-import { AmendmentField, BundleMode, EvidenceSource, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { AmendmentField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine } from "./architecture"
@@ -19,7 +19,7 @@ import { SyntaxReader, BodyChecks } from "./syntax"
 import { TypeScriptWriter } from "./typescript"
 import { TypeScript } from "#std/languages"
 import { StringLiteral } from "#std/typescript"
-import { TerraformWriter } from "./terraform"
+import { TerraformWriter, TerraformChecks, Terraform } from "./terraform"
 import { BuildComparison, PayloadDifferences, CommandWords, DevDebounce } from "#commands/commands"
 import { ServerKept, Waiting, ServerInMemory, MachineTimers } from "#std/running"
 import { Drivers } from "./languages"
@@ -95,6 +95,52 @@ export const BodiesReadAndChecked = scenario({
     const [first] = checks.check(broken, body)
     check(messages.brokenBodyRefused(), counts.any(broken.errors) && first?.severity === Severity.error &&
       first.what === driver.notTheLanguage(typescript.name, broken.errors.map((e) => e.line + gnu.separator + e.column)))
+  },
+})
+
+/**
+ * Terraform modules to check
+ * A module whose variables declare their types, and which asks for a resource the table describes and one it does not;
+ * values that have those types, then a value that has not one of them; a type Trame does not read.
+ */
+export const TerraformSamples = decision<{
+  module: string; described: string; undescribed: string; passed: Record<string, unknown>
+  wrong: { name: string; value: unknown }; unread: string
+}>({
+  owner: "trame",
+  value: {
+    module: "variable \"size\" {\n  type = object({ cpu = number, disk = optional(number, 10) })\n}\n\nvariable \"tags\" {\n  type = map(string)\n}\n\nvariable \"zones\" {\n  type = tuple([string, bool])\n}\n\nvariable \"later\" {\n  type = function(string)\n}\n\nresource \"terraform_data\" \"a\" {\n  input = var.size\n}\n\nresource \"cloud_thing\" \"b\" {\n  input = var.tags\n}\n",
+    described: "terraform_data",
+    undescribed: "cloud_thing",
+    passed: { size: { cpu: 2 }, tags: { team: "trame" }, zones: ["north", true], later: "x" },
+    wrong: { name: "size", value: { disk: 4 } },
+    unread: "later",
+  },
+})
+
+/**
+ * A Terraform module is checked
+ * What a module asks a platform for may do what the table of Terraform's resources says, and nothing is known of a type
+ * the table does not describe; the values the graph passes its variables have the types they declare, an object's
+ * optional attribute left out; a value of another type is refused, and a type Trame does not read is said.
+ */
+export const TerraformModulesChecked = scenario({
+  owner: "trame",
+  verifies: [TerraformChecks],
+  env: Test,
+  deps: { reader: SyntaxReader, terraform: Terraform, checks: TerraformChecks, samples: TerraformSamples, counts: Counts, messages: ScenarioMessages },
+  body: ({ reader, terraform, checks, samples, counts, messages }) => async (check) => {
+    await reader.load(terraform)
+    const read = reader.read(terraform, samples.module)
+    const asked = checks.asked(read)
+    const described = asked.find((a) => a.name === samples.described)
+    const undescribed = asked.find((a) => a.name === samples.undescribed)
+    check(messages.resourcesAsked(), described?.effects !== undefined && counts.isEmpty(described.effects) && undescribed !== undefined && undescribed.effects === undefined)
+    const issues = checks.types(read, samples.passed)
+    check(messages.typesHeld(), issues.every((i) => i.code === HoleCode.parameterTypeUnread))
+    check(messages.typeUnread(samples.unread), issues.some((i) => i.code === HoleCode.parameterTypeUnread && i.severity === Severity.warning))
+    const refused = checks.types(read, { ...samples.passed, [samples.wrong.name]: samples.wrong.value })
+    check(messages.typeRefused(samples.wrong.name), refused.some((i) => i.code === HoleCode.parameterTypeMismatch && i.severity === Severity.error))
   },
 })
 

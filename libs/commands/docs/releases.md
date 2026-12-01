@@ -149,3 +149,19 @@ The commands, taken whole: the decision named apart from the documents'; documen
 
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
+<a id="R0_6_2"></a>
+
+### Version 0.6.2
+
+`R0_6_2` · `src/releases.ts:129`
+
+Its versions are judged by the judgment library's families (P4), on std 0.35.0
+
+- Version: `0.6.2`
+- Released on: 1 December 2026
+- Fingerprint: `1c6f5d14144a3f04`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)

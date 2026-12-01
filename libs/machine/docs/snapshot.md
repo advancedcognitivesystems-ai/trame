@@ -141,6 +141,18 @@ Release · `R0_1_0`
 - Language: shared
 - Serves: The machine is asked once
 
+### Version 0.1.1
+
+Release · `R0_1_1`
+
+- Released by: trame
+- Version: 0.1.1
+- Released on: 2026-12-01
+- What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
+- Fingerprint: 01bd214724f83a15
+- Language: shared
+- Serves: The machine is asked once
+
 ## Machine · SDLC
 
 ### How a pull request is checked on GitHub
@@ -163,7 +175,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The questions of the machine
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -171,7 +183,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

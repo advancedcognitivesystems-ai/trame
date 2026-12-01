@@ -154,6 +154,12 @@ export const HoleCode = {
   checkUnanswered: "check-unanswered",
   /** A language says it answers a check in a way the engine cannot keep (P4, since g144). */
   answerUnkept: "answer-unkept",
+  /** What the graph passes a variable has not the type it declares (P4, since g144). */
+  parameterTypeMismatch: "parameter-type-mismatch",
+  /** A variable declares a type Trame does not read: what the graph passes it is not checked (P4, since g144). */
+  parameterTypeUnread: "parameter-type-unread",
+  /** Code made of a text, caught by a language's reader (a shell's eval; P4, since g144). */
+  textAsCodeRead: "text-as-code-read",
   // What verifies code.
   scenarioFailed: "scenario-failed",
   verifiesUnrun: "verifies-unrun",
@@ -501,6 +507,12 @@ export const ReviewEdge = { of: "of", by: "by" } as const
 export const ShipmentField = { target: "target" } as const
 /** Where the build evaluates (an environment), and what a technical choice chooses: the engine reads them (C4, g112). */
 export const EnvironmentField = { evaluates: "evaluates" } as const
+
+/** A language's fields the engine reads (P4, since g144): the name bodies give it, how its driver answers each check. */
+export const LanguageField = { tag: "tag", answers: "answers", queries: "queries" } as const
+
+/** A decision's field the engine reads (since g144): its value, which a module's variable receives. */
+export const DecisionField = { value: "value" } as const
 export const BindingEdge = { chooses: "chooses", takes: "takes" } as const
 /** The reasons a decision or a choice gives, and what an architecture decision adopts: trame init writes them (since g139). */
 export const ReasonField = { context: "context", consequences: "consequences", rejected: "rejected" } as const
