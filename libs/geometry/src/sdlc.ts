@@ -4,7 +4,7 @@ import { artifact } from "#trame/kinds/artifact"
 import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
 import { shipment } from "#trame/kinds/shipment"
-import { Applied, Safe } from "#std/obligations"
+import { Applied, Safe } from "#judgment/obligations"
 import { GeometryWrittenOnce } from "./product"
 
 // How a version of the library becomes available (C1): it ships through the library's own graph, as Trame ships its

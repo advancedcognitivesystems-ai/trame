@@ -32,7 +32,19 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.8.0",
+        "version": "0.9.0",
+        "joins": "library",
+        "from": "registry"
+      }
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
         "joins": "library",
         "from": "registry"
       }
@@ -44,7 +56,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "142",
+        "version": "145",
         "joins": "language",
         "from": "registry"
       }
@@ -68,7 +80,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.36.1",
         "joins": "library",
         "from": "registry"
       }
@@ -167,7 +179,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "registry"
       }
@@ -189,7 +201,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "registry"
       }
@@ -351,6 +363,11 @@
     },
     {
       "from": "packages.ContinuousIntegration",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
       "to": "product.GeometryWrittenOnce",
       "kind": "serves"
     },

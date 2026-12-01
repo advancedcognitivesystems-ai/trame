@@ -72,7 +72,7 @@ Shipped 18 November 2026 by claude; its dossier: `evidence/shipments/NextVersion
 Every architecture decision the library's nodes apply holds: a vector is three numbers, an angle a quantity.
 
 - Owner: ghalaax
-- Applies the family: [The decisions a shipment applies hold](../.trame/std/docs/obligations.md#Applied)
+- Applies the family: [The decisions a shipment applies hold](../.trame/judgment/docs/obligations.md#Applied)
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
 - In the policies: [How a version is made](#VersionMode)
 
@@ -85,7 +85,7 @@ Every architecture decision the library's nodes apply holds: a vector is three n
 Every package the library's code uses is installed at its version, without a known vulnerability.
 
 - Owner: ghalaax
-- Applies the family: [The packages a shipment uses are safe](../.trame/std/docs/obligations.md#Safe)
+- Applies the family: [The packages a shipment uses are safe](../.trame/judgment/docs/obligations.md#Safe)
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
 - In the policies: [How a version is made](#VersionMode)
 
