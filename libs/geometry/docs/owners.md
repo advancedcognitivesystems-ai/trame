@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 3 | 25 |
+| ghalaax | 0 | 0 | 7 | 25 |
 
 <a id="ghalaax"></a>
 
@@ -12,8 +12,12 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `package-newer` | trame 143 is out, the reference names 142: trame upgrade trame moves it | [Trame](packages.md#Language) | ghalaax |  |
+| warning | `package-newer` | std 0.35.0 is out, the reference names 0.34.0: trame upgrade std moves it | [The standard library](packages.md#StandardLibrary) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The library of geometry is unknown | [The next version](sdlc.md#NextVersion) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of geometry](sdlc.md#TheLibrary) | ghalaax |  |
+| warning | `package-newer` | commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it | [commands](taken.md#commandsLibrary) | ghalaax |  |
+| warning | `package-newer` | documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it | [documents](taken.md#documentsLibrary) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
 
 ### Owns

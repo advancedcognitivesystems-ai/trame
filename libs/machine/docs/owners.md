@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 27 |
+| trame | 0 | 0 | 4 | 28 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `port-unrealized` | No realization, in any environment | [What the machine runs](machine.md#WhatTheMachineRuns) | trame |  |
+| warning | `package-newer` | trame 143 is out, the reference names 142: trame upgrade trame moves it | [Trame](packages.md#Language) | trame |  |
 | warning | `shipment-awaits` | To ship: The questions of the machine is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The questions of the machine](sdlc.md#TheLibrary) | trame |  |
 
@@ -28,6 +29,7 @@
 | [The system, one the project runs on](machine.md#SystemSupported) | Implementation |  |
 | [What the machine runs](machine.md#WhatTheMachineRuns) | Port |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
+| [The judgment](packages.md#Judgment) | Package |  |
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [std](packages.md#StandardLibrary) | Package |  |

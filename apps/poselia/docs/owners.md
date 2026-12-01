@@ -1,12 +1,13 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 November 2026, and what they own.*
+*What each person must decide, settle or watch on 1 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
-| ghalaax | 0 | 0 | 16 | 231 |
+| ghalaax | 0 | 0 | 19 | 231 |
+| trame | 0 | 0 | 0 | 1 |
 
 <a id="A teacher who practises"></a>
 
@@ -48,6 +49,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `package-newer` | trame 143 is out, the reference names 142: trame upgrade trame moves it | [Trame](packages.md#Language) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |
@@ -63,6 +65,8 @@
 | warning | `shipment-awaits` | To ship: Said aloud, the screen awake is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `role-empty` | Nobody holds this role yet | [A teacher who practises](sdlc.md#Teachers) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia](sdlc.md#ThePoseliaApp) | ghalaax |  |
+| warning | `package-newer` | commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it | [commands](taken.md#commandsLibrary) | ghalaax |  |
+| warning | `package-newer` | documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it | [documents](taken.md#documentsLibrary) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
 
 ### Owns
@@ -300,3 +304,15 @@
 | [documents](taken.md#documentsLibrary) | Package |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **unknown** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **unknown** |
+
+<a id="trame"></a>
+
+## trame
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [The judgment](packages.md#Judgment) | Package |  |

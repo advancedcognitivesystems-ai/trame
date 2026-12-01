@@ -9,13 +9,17 @@
       "at": ".trame/documents",
       "version": "0.6.1"
     },
+    "judgment": {
+      "at": ".trame/judgment",
+      "version": "0.1.0"
+    },
     "team": {
       "at": ".trame/team",
       "version": "0.1.0"
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.34.0"
+      "version": "0.35.0"
     }
   },
   "engine": ".trame/trame"

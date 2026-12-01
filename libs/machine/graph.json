@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -156,6 +156,21 @@
       "diagnostics": []
     },
     {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:45",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.1.0"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "packages.Language",
       "kind": "package",
       "title": "Trame",
@@ -167,7 +182,9 @@
         "joins": "language",
         "at": "../../generations/g142"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
+      ]
     },
     {
       "id": "packages.People",
@@ -192,9 +209,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.35.0",
         "joins": "library",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.35.0"
       },
       "diagnostics": []
     },
@@ -247,6 +264,7 @@
           "machine.SystemSupported",
           "machine.WhatTheMachineRuns",
           "packages.ContinuousIntegration",
+          "packages.Judgment",
           "packages.Language",
           "packages.People",
           "packages.StandardLibrary",
@@ -361,7 +379,7 @@
       },
       "result": {
         "path": "src",
-        "code": "a52e506f"
+        "code": "0ff06dfc"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -548,6 +566,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.Judgment",
+      "to": "product.AskedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "packages.Language",
       "to": "product.AskedOnce",
       "kind": "serves"
@@ -579,7 +602,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "std/obligations.Safe",
+      "to": "judgment/obligations.Safe",
       "kind": "applies"
     },
     {

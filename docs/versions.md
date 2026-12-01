@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 1 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **142 releases of 1 component; 95 releases on a language of their own**
+> **143 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 143](releases.md#G143) | 1 December 2026 | The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up | [Generation 142](releases.md#G142) | shared |
 | [Generation 142](releases.md#G142) | 30 November 2026 | One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own | [Generation 141](releases.md#G141) | shared |
 | [Generation 141](releases.md#G141) | 30 November 2026 | An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with | [Generation 140](releases.md#G140) | shared |
 | [Generation 140](releases.md#G140) | 29 November 2026 | The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands' | [Generation 139](releases.md#G139) | shared |

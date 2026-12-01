@@ -21,9 +21,9 @@ import { scenario } from "#trame/kinds/scenario"
 import {
   ProgramCommands, CommandsInTheEngine, Files, FilesKept, MachineFiles, FilesInMemory, HeadlessBrowser, PlaywrightBrowser, BrowserScripted, BrowserInMemory,
 } from "#std/tooling"
-import { Reaches, Linked } from "#std/rules"
+import { Reaches, Linked } from "#judgment/rules"
 import { Migrated } from "#data/obligations"
-import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Published } from "#std/obligations"
+import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Published } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { ShellScript } from "#ci/shell"
 import { Adapter, Strategy } from "#std/patterns"

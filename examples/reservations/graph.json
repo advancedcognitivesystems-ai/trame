@@ -1394,7 +1394,7 @@
       "fields": {
         "owner": "karim",
         "deps": {
-          "raising": "std/judgment.Raising",
+          "raising": "judgment/hardening.Raising",
           "raised": "judgment.CodesWeRaise"
         },
         "body": "(function)"
@@ -1410,7 +1410,7 @@
       "fields": {
         "owner": "karim",
         "deps": {
-          "judge": "std/judgment.Hardening",
+          "judge": "judgment/hardening.Hardening",
           "checks": "judgment.JudgmentChecks"
         },
         "body": "(function)"
@@ -1537,7 +1537,7 @@
         }
       },
       "result": {
-        "adopted": "3dd779b0"
+        "adopted": "735d74a0"
       },
       "diagnostics": [
         "warning: Adopts A project judges harder than the language, never softer: its owner has not adopted it yet (trame evidence principles.JudgedHarder adopted --by karim)"
@@ -1758,7 +1758,7 @@
         "owner": "karim",
         "deps": {
           "database": "data/records.SqlDatabase",
-          "commands": "std/effects.Commands",
+          "commands": "judgment/effects.Commands",
           "dialect": "data/records.TableDialect",
           "records": "data/records.Records",
           "reservations": "data.KeptReservation",
@@ -2125,7 +2125,7 @@
       },
       "result": {
         "path": "out/local/reservations-api.ts",
-        "code": "f1f52c31"
+        "code": "757b5dce"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -2198,8 +2198,8 @@
       "result": {
         "derived": [
           {
-            "node": "std/scenarios.CommandsMade",
-            "via": "std/effects.Commands",
+            "node": "judgment/scenarios.CommandsMade",
+            "via": "judgment/effects.Commands",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -2315,8 +2315,8 @@
           "data/sql.DropColumn",
           "data/sql.ColumnEquals",
           "data/sql.ColumnIsNull",
-          "std/effects.Effects",
-          "std/effects.Commands",
+          "judgment/effects.Effects",
+          "judgment/effects.Commands",
           "data/records.VersionsTable",
           "std/algebra.Counts",
           "data/records.SqliteTables",
@@ -2523,7 +2523,7 @@
       },
       "result": {
         "path": "out/production/reservations-api.ts",
-        "code": "4959f159"
+        "code": "f70697bb"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -2615,8 +2615,8 @@
       "result": {
         "derived": [
           {
-            "node": "std/scenarios.CommandsMade",
-            "via": "std/effects.Commands",
+            "node": "judgment/scenarios.CommandsMade",
+            "via": "judgment/effects.Commands",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -2751,8 +2751,8 @@
           "data/sql.DropColumn",
           "data/sql.ColumnEquals",
           "data/sql.ColumnIsNull",
-          "std/effects.Effects",
-          "std/effects.Commands",
+          "judgment/effects.Effects",
+          "judgment/effects.Commands",
           "data/records.VersionsTable",
           "std/algebra.Counts",
           "data/records.PostgresTables",
@@ -2863,7 +2863,7 @@
       },
       "result": {
         "path": "src",
-        "code": "4a05d7ac"
+        "code": "4d11beca"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -3132,7 +3132,7 @@
     },
     {
       "from": "architecture.ReadWithoutWrite",
-      "to": "std/rules.WithoutEffects",
+      "to": "judgment/rules.WithoutEffects",
       "kind": "applies"
     },
     {
@@ -3142,12 +3142,12 @@
     },
     {
       "from": "architecture.ThirdPartiesVerified",
-      "to": "std/rules.Linked",
+      "to": "judgment/rules.Linked",
       "kind": "applies"
     },
     {
       "from": "architecture.UtilitiesWithoutWorld",
-      "to": "std/rules.WithoutEffects",
+      "to": "judgment/rules.WithoutEffects",
       "kind": "applies"
     },
     {
@@ -3713,12 +3713,12 @@
     },
     {
       "from": "judgment.OurJudgment",
-      "to": "std/judgment.Hardening",
+      "to": "judgment/hardening.Hardening",
       "kind": "implements"
     },
     {
       "from": "judgment.OurJudgment",
-      "to": "std/judgment.Raising",
+      "to": "judgment/hardening.Raising",
       "kind": "deps"
     },
     {
@@ -3738,7 +3738,7 @@
     },
     {
       "from": "judgment.OurJudgmentApplied",
-      "to": "std/judgment.Hardening",
+      "to": "judgment/hardening.Hardening",
       "kind": "deps"
     },
     {
@@ -3799,7 +3799,7 @@
     },
     {
       "from": "principles.JudgedHarder",
-      "to": "std/judgment.HarderNeverSofter",
+      "to": "judgment/hardening.HarderNeverSofter",
       "kind": "adopts"
     },
     {
@@ -4089,7 +4089,7 @@
     },
     {
       "from": "scenarios.ReadsNeverWrite",
-      "to": "std/effects.Commands",
+      "to": "judgment/effects.Commands",
       "kind": "deps"
     },
     {
@@ -4234,7 +4234,7 @@
     },
     {
       "from": "sdlc.CallersIdentified",
-      "to": "std/obligations.Identified",
+      "to": "judgment/obligations.Identified",
       "kind": "applies"
     },
     {
@@ -4244,7 +4244,7 @@
     },
     {
       "from": "sdlc.CodeVerified",
-      "to": "std/obligations.Verified",
+      "to": "judgment/obligations.Verified",
       "kind": "applies"
     },
     {
@@ -4269,7 +4269,7 @@
     },
     {
       "from": "sdlc.DecisionsApplied",
-      "to": "std/obligations.Applied",
+      "to": "judgment/obligations.Applied",
       "kind": "applies"
     },
     {
@@ -4279,7 +4279,7 @@
     },
     {
       "from": "sdlc.EveryCheck",
-      "to": "std/obligations.Checked",
+      "to": "judgment/obligations.Checked",
       "kind": "applies"
     },
     {
@@ -4289,7 +4289,7 @@
     },
     {
       "from": "sdlc.GoalServed",
-      "to": "std/obligations.Served",
+      "to": "judgment/obligations.Served",
       "kind": "applies"
     },
     {
@@ -4449,7 +4449,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "std/obligations.Safe",
+      "to": "judgment/obligations.Safe",
       "kind": "applies"
     },
     {
@@ -4504,7 +4504,7 @@
     },
     {
       "from": "sdlc.PublishedBeforeMerging",
-      "to": "std/obligations.Published",
+      "to": "judgment/obligations.Published",
       "kind": "applies"
     },
     {
@@ -4634,7 +4634,7 @@
     },
     {
       "from": "sdlc.RulesHeld",
-      "to": "std/obligations.Ruled",
+      "to": "judgment/obligations.Ruled",
       "kind": "applies"
     },
     {

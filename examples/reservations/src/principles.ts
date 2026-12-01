@@ -11,7 +11,7 @@ import {
 import { JudgedOurWay } from "./judgment"
 import { CommandsOnThisMachine, PullRequestsOpened } from "./sdlc"
 import { DescribedOnce } from "#data/principles"
-import { HarderNeverSofter } from "#std/judgment"
+import { HarderNeverSofter } from "#judgment/hardening"
 import { ToolingAsPorts } from "#std/tooling"
 import { CommandsOfALibrary } from "#std/commands"
 import { RepeatedCancellationScenario } from "./scenarios"

@@ -19,7 +19,7 @@ export const Language = pkg({
  * The structures, standards, ports of the device and of the SDLC Poselia builds on.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.34.0", joins: "library", from: "path", at: "../../std/releases/0.34.0",
+  owner: "ghalaax", packageName: "std", version: "0.35.0", joins: "library", from: "path", at: "../../std/releases/0.35.0",
   serves: [PractiseGuided],
 })
 
@@ -46,7 +46,7 @@ export const Geometry = pkg({
  * What the app keeps on the device, described once: the person's breath.
  */
 export const Data = pkg({
-  owner: "ghalaax", packageName: "data", version: "0.5.1", joins: "library", from: "path", at: "../../libs/data/releases/0.5.1",
+  owner: "ghalaax", packageName: "data", version: "0.6.0", joins: "library", from: "path", at: "../../libs/data/releases/0.6.0",
   serves: [PractiseGuided],
 })
 
@@ -58,3 +58,10 @@ export const People = pkg({
   owner: "ghalaax", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../../libs/team/releases/0.1.0",
   serves: [PractiseGuided],
 })
+
+/**
+ * The judgment
+ * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
+ * library, which left std at 0.35.0 (P4), at the version the project uses.
+ */
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../../libs/judgment/releases/0.1.0", serves: [PractiseGuided] })

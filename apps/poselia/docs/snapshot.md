@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -831,10 +831,10 @@ Package · `Data`
 
 - Owner: ghalaax
 - Name: data
-- Version: 0.5.1
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/data/releases/0.5.1
+- Its path: ../../libs/data/releases/0.6.0
 - Serves: Practise yoga on one's own, guided
 
 ### Geometry
@@ -847,6 +847,18 @@ Package · `Geometry`
 - How it joins the graph: library
 - Where it comes from: path
 - Its path: ../../libs/geometry/releases/0.2.0
+- Serves: Practise yoga on one's own, guided
+
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../../libs/judgment/releases/0.1.0
 - Serves: Practise yoga on one's own, guided
 
 ### Trame
@@ -879,10 +891,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.34.0
+- Version: 0.35.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.35.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice

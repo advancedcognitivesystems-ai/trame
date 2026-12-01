@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 30 November 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 1 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **7 architecture decisions, 6 held by the nodes that apply them**
 
@@ -58,6 +58,7 @@ Consequences: A project takes a composition by a choice of its own, in its envir
 - Decided by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
 - Applied by: [In the language decided](compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](compositions.md#DocumentsInTheirSyntaxes), [Answers in every format](compositions.md#AnswersInEveryFormat), [The page made on a machine](compositions.md#ThePageOnAMachine), [The page in a browser](compositions.md#ThePageInABrowser)
+- Adopted by: [Taken from the libraries](../.trame/judgment/docs/taken.md#TakenFromTheLibraries), [Taken from the libraries](../.trame/std/docs/taken.md#TakenFromTheLibraries)
 
 ## Documents · Language
 

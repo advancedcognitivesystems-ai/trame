@@ -603,7 +603,7 @@ Decision · `CodesWeRaise`
 Function · `OurJudgment` · **held**
 
 - Owner: karim
-- Parameters: { raising: std/judgment.Raising, raised: judgment.CodesWeRaise }
+- Parameters: { raising: judgment/hardening.Raising, raised: judgment.CodesWeRaise }
 - Serves: Cancel without stress
 - Depends on: The problems the service will not leave
 
@@ -628,7 +628,7 @@ Technical choice · `JudgedOurWay` · **held**
 Scenario · `OurJudgmentApplied` · **held**
 
 - Owner: karim
-- Parameters: { judge: std/judgment.Hardening, checks: judgment.JudgmentChecks }
+- Parameters: { judge: judgment/hardening.Hardening, checks: judgment.JudgmentChecks }
 - Verifies: Judged our way
 - In: Test
 - Depends on: What the scenario of the judgment checks
@@ -826,7 +826,7 @@ Scenario · `ReadScenario` · **held**
 Scenario · `ReadsNeverWrite` · **held**
 
 - Owner: karim
-- Parameters: { database: data/records.SqlDatabase, commands: std/effects.Commands, dialect: data/records.TableDialect, records: data/records.Records, reservations: data.KeptReservation, cancelled: infra.CancelledStatus, says: messages.ScenarioChecks }
+- Parameters: { database: data/records.SqlDatabase, commands: judgment/effects.Commands, dialect: data/records.TableDialect, records: data/records.Records, reservations: data.KeptReservation, cancelled: infra.CancelledStatus, says: messages.ScenarioChecks }
 - In: Test
 - Depends on: A reservation, Status of a cancelled reservation, Checks of the scenarios
 

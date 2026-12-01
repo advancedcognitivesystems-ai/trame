@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-30",
+  "at": "2026-12-01",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -4665,10 +4665,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.6.1"
+        "at": "libs/documents/releases/0.6.2"
       }
     },
     {
@@ -4695,10 +4695,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.1",
+        "version": "0.6.2",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.6.1"
+        "at": "libs/commands/releases/0.6.2"
       }
     },
     {
@@ -4747,10 +4747,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "machine",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/machine/releases/0.1.0"
+        "at": "libs/machine/releases/0.1.1"
       }
     },
     {
@@ -4828,10 +4828,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.35.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.34.0"
+        "at": "std/releases/0.35.0"
       }
     },
     {
@@ -7150,6 +7150,20 @@
         "fingerprint": "0122c331c02e4802",
         "language": "shared",
         "archive": "cbbda95ca5e115af"
+      }
+    },
+    {
+      "id": "releases.G143",
+      "kind": "release",
+      "title": "Generation 143",
+      "fields": {
+        "owner": "trame",
+        "version": "g143",
+        "date": "2026-12-01",
+        "what": "The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up",
+        "fingerprint": "a47d1536f620800b",
+        "language": "shared",
+        "archive": "a77025c524957559"
       }
     },
     {
@@ -18196,6 +18210,16 @@
     {
       "from": "releases.G142",
       "to": "releases.G141",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G143",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G143",
+      "to": "releases.G142",
       "kind": "assembledBy"
     },
     {

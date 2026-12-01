@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -73,6 +73,18 @@ Package · `ContinuousIntegration`
 - Its path: ../../ci/releases/0.8.0
 - Serves: The machine is asked once
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.1.0
+- Serves: The machine is asked once
+
 ### Trame
 
 Package · `Language`
@@ -102,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.35.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.35.0
 - Serves: The machine is asked once
 
 ## Machine · Product

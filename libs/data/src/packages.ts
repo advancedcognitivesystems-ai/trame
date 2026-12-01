@@ -15,7 +15,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "14
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.34.0", joins: "library", at: "../../std/releases/0.34.0", serves: [DataDescribedOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.35.0", joins: "library", at: "../../std/releases/0.35.0", serves: [DataDescribedOnce] })
 
 /**
  * The library of continuous integration
@@ -35,3 +35,10 @@ export const People = pkg({
   owner: "trame", packageName: "team", version: "0.1.0", joins: "library", from: "path", at: "../team/releases/0.1.0",
   serves: [DataDescribedOnce],
 })
+
+/**
+ * The judgment
+ * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
+ * library, which left std at 0.35.0 (P4), at the version the project uses.
+ */
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../judgment/releases/0.1.0", serves: [DataDescribedOnce] })

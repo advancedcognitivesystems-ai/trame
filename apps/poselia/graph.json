@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4386,10 +4386,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "data",
-        "version": "0.5.1",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/data/releases/0.5.1"
+        "at": "../../libs/data/releases/0.6.0"
       },
       "diagnostics": []
     },
@@ -4409,6 +4409,21 @@
       "diagnostics": []
     },
     {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "source": "src/packages.ts:67",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../libs/judgment/releases/0.1.0"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "packages.Language",
       "kind": "package",
       "title": "Trame",
@@ -4421,7 +4436,9 @@
         "from": "path",
         "at": "../../generations/g142"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
+      ]
     },
     {
       "id": "packages.People",
@@ -4446,10 +4463,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.34.0",
+        "version": "0.35.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.34.0"
+        "at": "../../std/releases/0.35.0"
       },
       "diagnostics": []
     },
@@ -5864,6 +5881,7 @@
           "packages.ContinuousIntegration",
           "packages.Data",
           "packages.Geometry",
+          "packages.Judgment",
           "packages.Language",
           "packages.People",
           "packages.StandardLibrary",
@@ -7200,7 +7218,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e87f829e"
+        "code": "4496d7a2"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -7966,7 +7984,9 @@
         "joins": "library",
         "at": "../../libs/commands/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
+      ]
     },
     {
       "id": "taken.CommandsTaken",
@@ -7992,7 +8012,9 @@
         "joins": "library",
         "at": "../../libs/documents/releases/0.6.1"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
+      ]
     },
     {
       "id": "taken.PageTaken",
@@ -9283,6 +9305,11 @@
     },
     {
       "from": "packages.Geometry",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
       "to": "product.PractiseGuided",
       "kind": "serves"
     },
@@ -10578,12 +10605,12 @@
     },
     {
       "from": "sdlc.AdrsServeTheProduct",
-      "to": "std/rules.Linked",
+      "to": "judgment/rules.Linked",
       "kind": "applies"
     },
     {
       "from": "sdlc.AfterThePreview",
-      "to": "std/obligations.Preceded",
+      "to": "judgment/obligations.Preceded",
       "kind": "applies"
     },
     {
@@ -10593,7 +10620,7 @@
     },
     {
       "from": "sdlc.AllChecks",
-      "to": "std/obligations.Checked",
+      "to": "judgment/obligations.Checked",
       "kind": "applies"
     },
     {
@@ -10603,12 +10630,12 @@
     },
     {
       "from": "sdlc.CodeServesTheProduct",
-      "to": "std/rules.Reaches",
+      "to": "judgment/rules.Reaches",
       "kind": "applies"
     },
     {
       "from": "sdlc.CodeVerified",
-      "to": "std/obligations.Verified",
+      "to": "judgment/obligations.Verified",
       "kind": "applies"
     },
     {
@@ -10618,7 +10645,7 @@
     },
     {
       "from": "sdlc.CodeVerifiedSaid",
-      "to": "std/obligations.Verified",
+      "to": "judgment/obligations.Verified",
       "kind": "applies"
     },
     {
@@ -10643,7 +10670,7 @@
     },
     {
       "from": "sdlc.ContentSeen",
-      "to": "std/obligations.Reviewed",
+      "to": "judgment/obligations.Reviewed",
       "kind": "applies"
     },
     {
@@ -10653,7 +10680,7 @@
     },
     {
       "from": "sdlc.DecisionsApplied",
-      "to": "std/obligations.Applied",
+      "to": "judgment/obligations.Applied",
       "kind": "applies"
     },
     {
@@ -10878,7 +10905,7 @@
     },
     {
       "from": "sdlc.PackagesSafe",
-      "to": "std/obligations.Safe",
+      "to": "judgment/obligations.Safe",
       "kind": "applies"
     },
     {
@@ -11158,7 +11185,7 @@
     },
     {
       "from": "sdlc.ProductServed",
-      "to": "std/obligations.Served",
+      "to": "judgment/obligations.Served",
       "kind": "applies"
     },
     {
@@ -11168,7 +11195,7 @@
     },
     {
       "from": "sdlc.ProgramChecks",
-      "to": "std/obligations.Checked",
+      "to": "judgment/obligations.Checked",
       "kind": "applies"
     },
     {
@@ -11243,7 +11270,7 @@
     },
     {
       "from": "sdlc.PublishedBeforeMerging",
-      "to": "std/obligations.Published",
+      "to": "judgment/obligations.Published",
       "kind": "applies"
     },
     {
@@ -11268,7 +11295,7 @@
     },
     {
       "from": "sdlc.RulesHeld",
-      "to": "std/obligations.Ruled",
+      "to": "judgment/obligations.Ruled",
       "kind": "applies"
     },
     {

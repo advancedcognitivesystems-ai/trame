@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -55,7 +55,9 @@
         "joins": "language",
         "from": "registry"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: trame 143 is out, the reference names 142: trame upgrade trame moves it"
+      ]
     },
     {
       "id": "packages.People",
@@ -83,7 +85,9 @@
         "joins": "library",
         "from": "registry"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: std 0.35.0 is out, the reference names 0.34.0: trame upgrade std moves it"
+      ]
     },
     {
       "id": "product.GeometryWrittenOnce",
@@ -251,7 +255,9 @@
         "joins": "library",
         "from": "registry"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: commands 0.6.2 is out, the reference names 0.6.1: trame upgrade commands moves it"
+      ]
     },
     {
       "id": "taken.CommandsTaken",
@@ -277,7 +283,9 @@
         "joins": "library",
         "from": "registry"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: documents 0.6.2 is out, the reference names 0.6.1: trame upgrade documents moves it"
+      ]
     },
     {
       "id": "taken.Local",

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 November 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Commands · Commands
 
@@ -205,6 +205,18 @@ Package · `Documents`
 - Its path: ../documents/releases/0.6.1
 - Serves: Commands every project runs, written once
 
+### The judgment
+
+Package · `Judgment`
+
+- Owner: trame
+- Name: judgment
+- Version: 0.1.0
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: ../judgment/releases/0.1.0
+- Serves: Commands every project runs, written once
+
 ### Trame
 
 Package · `Language`
@@ -234,9 +246,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.35.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.34.0
+- Its path: ../../std/releases/0.35.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product

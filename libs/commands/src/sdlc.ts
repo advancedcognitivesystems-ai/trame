@@ -6,7 +6,7 @@ import { policy } from "#trame/kinds/policy"
 import { shipment } from "#trame/kinds/shipment"
 import { decision } from "#trame/kinds/decision"
 import { KindName, Severity } from "#trame/kernel"
-import { Verified, Served, Applied, Safe, Identified } from "#std/obligations"
+import { Verified, Served, Applied, Safe, Identified } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { WrittenOnce } from "./product"
 

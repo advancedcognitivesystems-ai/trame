@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -1928,10 +1928,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.6.1
+- Its path: libs/documents/releases/0.6.2
 - Serves: A single source of truth
 
 ### esbuild
@@ -1950,10 +1950,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.1
+- Version: 0.6.2
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.6.1
+- Its path: libs/commands/releases/0.6.2
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -1994,10 +1994,10 @@ Package · `Machine`
 
 - Owner: trame
 - Name: machine
-- Version: 0.1.0
+- Version: 0.1.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/machine/releases/0.1.0
+- Its path: libs/machine/releases/0.1.1
 - Serves: A single source of truth
 
 ### Types of Node.js
@@ -2030,10 +2030,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.34.0
+- Version: 0.35.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.34.0
+- Its path: std/releases/0.35.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3737,6 +3737,20 @@ Release · `G142`
 - Language archived: cbbda95ca5e115af
 - Releases: Trame on the command line
 - Assembled by: Generation 141
+
+### Generation 143
+
+Release · `G143`
+
+- Released by: trame
+- Version: g143
+- Released on: 2026-12-01
+- What changes: The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up
+- Fingerprint: a47d1536f620800b
+- Language: shared
+- Language archived: a77025c524957559
+- Releases: Trame on the command line
+- Assembled by: Generation 142
 
 ### Generation 15
 

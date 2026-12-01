@@ -5,7 +5,7 @@ import { obligation } from "#trame/kinds/obligation"
 import { policy } from "#trame/kinds/policy"
 import { shipment } from "#trame/kinds/shipment"
 import { decision } from "#trame/kinds/decision"
-import { Safe } from "#std/obligations"
+import { Safe } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { AskedOnce } from "./product"
 

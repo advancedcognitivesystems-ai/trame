@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "14
  * The library the commands are written with: the ports of the engine (the project at hand), of the files and of the
  * program's command line, its structures and standards.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.34.0", joins: "library", at: "../../std/releases/0.34.0", serves: [WrittenOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.35.0", joins: "library", at: "../../std/releases/0.35.0", serves: [WrittenOnce] })
 
 /**
  * The library of continuous integration
@@ -47,3 +47,10 @@ export const Documents = pkg({
   owner: "trame", packageName: "documents", version: "0.6.1", joins: "library", from: "path", at: "../documents/releases/0.6.1",
   serves: [WrittenOnce],
 })
+
+/**
+ * The judgment
+ * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
+ * library, which left std at 0.35.0 (P4), at the version the project uses.
+ */
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../judgment/releases/0.1.0", serves: [WrittenOnce] })
