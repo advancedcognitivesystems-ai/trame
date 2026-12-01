@@ -564,3 +564,16 @@ export const R0_36_1 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.37.0
+ */
+export const R0_37_0 = release({
+  owner: "trame",
+  version: "0.37.0",
+  date: "2026-12-01",
+  what: "The module that led the generations frozen with std 0.34.0 to the judgment's obligations is gone: every project runs a generation frozen with 0.35.0 or later",
+  fingerprint: "a418b6676526197d",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

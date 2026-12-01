@@ -23,7 +23,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 18 November 2026 by claude, fingerprint `2b2c6fc37499dd0f38c88d52db68bb5be2f2fbb836f8f8938ab339064d34d226`.
+Built 1 December 2026 by claude, fingerprint `7cfaa515706b88adc954c400a7fed79683e034992cb905a22d09e8e50b6aff20`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `d8b2c17306d579baa8c70bec5be06ba4d85373de4c3aeaf3023163b07e3ab4e5`.
 
@@ -32,6 +32,8 @@ Shipped by [The next version](#NextVersion) 12 November 2026, fingerprint `7d672
 Shipped by [The next version](#NextVersion) 18 November 2026, fingerprint `9017270695c7cb965194911559acf33ff5c3e1863ef38fd5c65319746f9eb035`.
 
 Shipped by [The next version](#NextVersion) 18 November 2026, fingerprint `2b2c6fc37499dd0f38c88d52db68bb5be2f2fbb836f8f8938ab339064d34d226`.
+
+Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `7cfaa515706b88adc954c400a7fed79683e034992cb905a22d09e8e50b6aff20`.
 
 - Owner: ghalaax
 - A version of the project: true
@@ -55,7 +57,7 @@ A version of the library of geometry, for the projects that import it: shipped b
 | [A vector is three numbers](vectors.md#VectorsAsTriples) | **held** | [Its decisions applied](#DecisionsApplied), for [Angle](angles.md#Angle) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Shipped 18 November 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-11-18-5c4c6161.json`.
+Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-01-f0aec408.json`.
 
 - Owner: ghalaax
 - Ships: [The library of geometry](#TheLibrary)

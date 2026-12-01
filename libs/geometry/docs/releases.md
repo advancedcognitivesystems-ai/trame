@@ -37,3 +37,19 @@ On g101 and std 0.16.0; the library ships its versions through its own graph: Ne
 
 - Released by: ghalaax
 - Serves: [Geometry written once](product.md#GeometryWrittenOnce)
+
+<a id="R0_2_1"></a>
+
+### Version 0.2.1
+
+`R0_2_1` · `src/releases.ts:38`
+
+On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obligations (P4), its commands and page taken from the libraries
+
+- Version: `0.2.1`
+- Released on: 1 December 2026
+- Fingerprint: `67a3dd14df7f4096`
+- Language: the repository's, shared
+
+- Released by: ghalaax
+- Serves: [Geometry written once](product.md#GeometryWrittenOnce)

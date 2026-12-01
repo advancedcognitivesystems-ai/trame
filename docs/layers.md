@@ -68,7 +68,7 @@ flowchart TB
     n56["The packages audited<br/><small>Scenario</small>"]:::held
     n57["The packages upgraded<br/><small>Scenario</small>"]:::held
     n58["The example's page, as it assembles it<br/><small>Scenario</small>"]:::held
-    n59["The page delivered<br/><small>Scenario</small>"]:::held
+    n59["The page delivered<br/><small>Scenario</small>"]:::violated
     n60["A command of the project<br/><small>Scenario</small>"]:::held
     n61["A project repaired<br/><small>Scenario</small>"]:::held
     n62["What the scenarios ask of those projects<br/><small>Decision</small>"]:::neutral
@@ -78,8 +78,8 @@ flowchart TB
     n66["Declarations rewritten<br/><small>Decision</small>"]:::neutral
     n67["What a program run in a scenario answers<br/><small>Decision</small>"]:::neutral
     n68["The projects of the repository the scenarios enter<br/><small>Decision</small>"]:::neutral
-    n69["Shipments run, evidence given<br/><small>Scenario</small>"]:::held
-    n70["Stages shipped in order<br/><small>Scenario</small>"]:::held
+    n69["Shipments run, evidence given<br/><small>Scenario</small>"]:::violated
+    n70["Stages shipped in order<br/><small>Scenario</small>"]:::violated
     n71["A Terraform module is checked<br/><small>Scenario</small>"]:::held
     n72["Terraform modules to check<br/><small>Decision</small>"]:::neutral
     n73["A value amended<br/><small>Scenario</small>"]:::held
@@ -94,7 +94,7 @@ flowchart TB
     n80["Assembler<br/><small>Function</small>"]:::held
     n81["Audit the packages<br/><small>Entry point</small>"]:::held
     n82["A command of the project, or a view<br/><small>Entry point</small>"]:::held
-    n83["Deliver<br/><small>Entry point</small>"]:::held
+    n83["Deliver<br/><small>Entry point</small>"]:::violated
     n84["Ask the machine<br/><small>Entry point</small>"]:::held
     n85["Rewriting an example<br/><small>Function</small>"]:::held
     n86["Examples<br/><small>Entry point</small>"]:::held
@@ -104,13 +104,13 @@ flowchart TB
     n90["The project's commands<br/><small>Function</small>"]:::held
     n91["The project's page<br/><small>Function</small>"]:::held
     n92["Publish<br/><small>Entry point</small>"]:::held
-    n93["Record evidence<br/><small>Entry point</small>"]:::held
+    n93["Record evidence<br/><small>Entry point</small>"]:::violated
     n94["A module of references<br/><small>Function</small>"]:::held
     n95["Fill the registry<br/><small>Entry point</small>"]:::held
     n96["Release a version<br/><small>Entry point</small>"]:::held
     n97["Render a view<br/><small>Function</small>"]:::held
     n98["Run a component<br/><small>Entry point</small>"]:::held
-    n99["Ship<br/><small>Entry point</small>"]:::held
+    n99["Ship<br/><small>Entry point</small>"]:::violated
     n100["What a project takes, written<br/><small>Function</small>"]:::held
     n101["Test the laws<br/><small>Entry point</small>"]:::held
     n102["Upgrade<br/><small>Entry point</small>"]:::held
@@ -135,7 +135,7 @@ flowchart TB
   subgraph delivery["Trame · Delivery"]
     n118["How a bundle is led<br/><small>Decision</small>"]:::neutral
     n119["Style of a delivered page<br/><small>Syntax element</small>"]:::held
-    n120["The names a bundle is led by<br/><small>Function</small>"]:::held
+    n120["The names a bundle is led by<br/><small>Function</small>"]:::violated
   end
   subgraph doctor["Trame · Doctor"]
     n121["Asking<br/><small>Function</small>"]:::held
@@ -165,7 +165,7 @@ flowchart TB
     n141["Cycles<br/><small>Function</small>"]:::held
     n142["Date bundle<br/><small>Function</small>"]:::held
     n143["Files an editor leaves<br/><small>Decision</small>"]:::neutral
-    n144["The fingerprint of an engine<br/><small>Function</small>"]:::held
+    n144["The fingerprint of an engine<br/><small>Function</small>"]:::violated
     n145["Length of a fingerprint<br/><small>Decision</small>"]:::neutral
     n146["Fingerprints<br/><small>Function</small>"]:::held
     n147["Pseudo-random generator<br/><small>Function</small>"]:::held
@@ -182,7 +182,7 @@ flowchart TB
     n158["Project<br/><small>Function</small>"]:::held
     n159["The runs of a project<br/><small>Function</small>"]:::held
     n160["References<br/><small>Function</small>"]:::held
-    n161["A shipment's pipeline<br/><small>Function</small>"]:::held
+    n161["A shipment's pipeline<br/><small>Function</small>"]:::violated
     n162["Static reading<br/><small>Function</small>"]:::held
     n163["The language receives the graph's values<br/><small>Architecture decision</small>"]:::held
     n164["Options of the static reading<br/><small>Decision</small>"]:::neutral
@@ -301,10 +301,10 @@ flowchart TB
     n261["Temporary directories in memory<br/><small>Decision</small>"]:::neutral
     n262["Terminal in memory<br/><small>Function</small>"]:::held
     n263["Command line<br/><small>Implementation</small>"]:::held
-    n264["SHA-256 hashes<br/><small>Implementation</small>"]:::held
+    n264["SHA-256 hashes<br/><small>Implementation</small>"]:::violated
     n265["On a machine, Node.js reads, writes and runs<br/><small>Technical choice</small>"]:::held
     n266["Node paths<br/><small>Implementation</small>"]:::held
-    n267["NodePlatform<br/><small>Technical choice</small>"]:::held
+    n267["NodePlatform<br/><small>Technical choice</small>"]:::violated
     n268["Node process<br/><small>Implementation</small>"]:::held
     n269["Node programs<br/><small>Implementation</small>"]:::held
     n270["Node terminal<br/><small>Implementation</small>"]:::held
@@ -338,11 +338,11 @@ flowchart TB
     n296["A change to a node is a claim<br/><small>Architecture decision</small>"]:::held
     n297["Trame runs the commands libraries offer<br/><small>Architecture decision</small>"]:::unknown
     n298["The data a product carries is a dataset<br/><small>Architecture decision</small>"]:::held
-    n299["A product is delivered by a node of the graph<br/><small>Architecture decision</small>"]:::held
+    n299["A product is delivered by a node of the graph<br/><small>Architecture decision</small>"]:::violated
     n300["The engine: a graph like any product's<br/><small>Architecture decision</small>"]:::held
     n301["The engine is a provider, for Trame too<br/><small>Architecture decision</small>"]:::unknown
     n302["A literal in a body is an error<br/><small>Architecture decision</small>"]:::held
-    n303["Evidence is sealed<br/><small>Architecture decision</small>"]:::held
+    n303["Evidence is sealed<br/><small>Architecture decision</small>"]:::violated
     n304["Generations: frozen engines<br/><small>Architecture decision</small>"]:::held
     n305["The graph is written in TypeScript<br/><small>Architecture decision</small>"]:::held
     n306["The graph: the description of a product<br/><small>Architecture decision</small>"]:::held
@@ -361,8 +361,8 @@ flowchart TB
     n319["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
     n320["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::held
     n321["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n322["A version ships through the graph<br/><small>Architecture decision</small>"]:::held
-    n323["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
+    n322["A version ships through the graph<br/><small>Architecture decision</small>"]:::violated
+    n323["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::violated
     n324["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
     n325["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
     n326["Without evidence, a status is unknown<br/><small>Architecture decision</small>"]:::held
@@ -624,10 +624,10 @@ flowchart TB
   end
   subgraph shipping["Trame · Shipping"]
     n572["The fingerprint of a program<br/><small>Decision</small>"]:::neutral
-    n573["Evidence of the SDLC<br/><small>Function</small>"]:::held
-    n574["Evidence sealed by attribution<br/><small>Technical choice</small>"]:::held
-    n575["The plan of a run elsewhere<br/><small>Function</small>"]:::held
-    n576["Ship only what holds<br/><small>Requirement</small>"]:::held
+    n573["Evidence of the SDLC<br/><small>Function</small>"]:::violated
+    n574["Evidence sealed by attribution<br/><small>Technical choice</small>"]:::violated
+    n575["The plan of a run elsewhere<br/><small>Function</small>"]:::violated
+    n576["Ship only what holds<br/><small>Requirement</small>"]:::violated
     n577["Criteria of shipping only what holds<br/><small>Acceptance criteria</small>"]:::held
     n578["Where the SDLC's evidence is kept<br/><small>Decision</small>"]:::neutral
   end

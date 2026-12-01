@@ -93,7 +93,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
         "from": "registry"
       },
@@ -135,6 +135,21 @@
         "date": "2026-11-04",
         "what": "On g101 and std 0.16.0; the library ships its versions through its own graph: NextVersion, its decisions applied and its packages safe",
         "fingerprint": "541c5d013c8f9a50",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_2_1",
+      "kind": "release",
+      "title": "Version 0.2.1",
+      "source": "src/releases.ts:38",
+      "fields": {
+        "owner": "ghalaax",
+        "version": "0.2.1",
+        "date": "2026-12-01",
+        "what": "On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obligations (P4), its commands and page taken from the libraries",
+        "fingerprint": "67a3dd14df7f4096",
         "language": "shared"
       },
       "diagnostics": []
@@ -228,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "0807df7b"
+        "code": "34cc3edd"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -535,6 +550,11 @@
     },
     {
       "from": "releases.R0_2_0",
+      "to": "product.GeometryWrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_1",
       "to": "product.GeometryWrittenOnce",
       "kind": "serves"
     },

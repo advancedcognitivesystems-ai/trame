@@ -19,7 +19,7 @@ export const Language = pkg({
  * The structures, standards, ports of the device and of the SDLC Poselia builds on.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.36.1", joins: "library", from: "path", at: "../../std/releases/0.36.1",
+  owner: "ghalaax", packageName: "std", version: "0.37.0", joins: "library", from: "path", at: "../../std/releases/0.37.0",
   serves: [PractiseGuided],
 })
 
@@ -37,7 +37,7 @@ export const ContinuousIntegration = pkg({
  * The vectors and the angles the body computes with.
  */
 export const Geometry = pkg({
-  owner: "ghalaax", packageName: "geometry", version: "0.2.0", joins: "library", from: "path", at: "../../libs/geometry/releases/0.2.0",
+  owner: "ghalaax", packageName: "geometry", version: "0.2.1", joins: "library", from: "path", at: "../../libs/geometry/releases/0.2.1",
   serves: [PractiseGuided],
 })
 

@@ -15,7 +15,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "14
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.36.1", joins: "library", at: "../../std/releases/0.36.1", serves: [DataDescribedOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.37.0", joins: "library", at: "../../std/releases/0.37.0", serves: [DataDescribedOnce] })
 
 /**
  * The library of continuous integration

@@ -1024,7 +1024,7 @@
       "id": "command-scenarios.PageDelivered",
       "kind": "scenario",
       "title": "The page delivered",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1315,7 +1315,7 @@
       "id": "command-scenarios.ShipmentsRun",
       "kind": "scenario",
       "title": "Shipments run, evidence given",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1350,7 +1350,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1730,7 +1730,7 @@
       "id": "commands.Deliver",
       "kind": "entry",
       "title": "Deliver",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2056,7 +2056,7 @@
       "id": "commands.RecordEvidence",
       "kind": "entry",
       "title": "Record evidence",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2239,7 +2239,7 @@
       "id": "commands.Ship",
       "kind": "entry",
       "title": "Ship",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -3053,7 +3053,7 @@
       "id": "delivery.NamesLed",
       "kind": "function",
       "title": "The names a bundle is led by",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -3527,7 +3527,7 @@
       "id": "engine.EngineFingerprint",
       "kind": "function",
       "title": "The fingerprint of an engine",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -3918,7 +3918,7 @@
       "id": "engine.ShipmentPipeline",
       "kind": "function",
       "title": "A shipment's pipeline",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4898,10 +4898,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.36.1"
+        "at": "std/releases/0.37.0"
       }
     },
     {
@@ -5406,7 +5406,7 @@
       "id": "platform.NodeHashing",
       "kind": "implementation",
       "title": "SHA-256 hashes",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5445,7 +5445,7 @@
     {
       "id": "platform.NodePlatform",
       "kind": "binding",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.",
@@ -5935,7 +5935,7 @@
       "id": "principles.DeliveredByTheGraph",
       "kind": "adr",
       "title": "A product is delivered by a node of the graph",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "An application is opened in a browser, then installed on phones: the steps from the graph to what people open (assemble, bundle, wrap in a document, then a web application and Capacitor) were nowhere, and each product would have written them in a script.",
@@ -5990,7 +5990,7 @@
       "id": "principles.EvidenceSealed",
       "kind": "adr",
       "title": "Evidence is sealed",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).",
@@ -6262,7 +6262,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -6278,7 +6278,7 @@
       "id": "principles.TechnologyInOneNode",
       "kind": "adr",
       "title": "A technology is chosen in one node",
-      "status": "unknown",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -10059,7 +10059,7 @@
       "id": "shipping.SdlcEvidence",
       "kind": "function",
       "title": "Evidence of the SDLC",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10084,7 +10084,7 @@
       "id": "shipping.SealedByAttribution",
       "kind": "binding",
       "title": "Evidence sealed by attribution",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.",
@@ -10099,7 +10099,7 @@
       "id": "shipping.ShipmentRunPlan",
       "kind": "function",
       "title": "The plan of a run elsewhere",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10128,7 +10128,7 @@
       "id": "shipping.ShipOnlyWhatHolds",
       "kind": "requirement",
       "title": "Ship only what holds",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {

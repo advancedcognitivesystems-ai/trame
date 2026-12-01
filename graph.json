@@ -1405,7 +1405,7 @@
       "kind": "scenario",
       "title": "The page delivered",
       "source": "src/command-scenarios.ts:693",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1424,11 +1424,14 @@
       },
       "result": [
         {
-          "name": "trame deliver writes the page of PoseliaPage, one document",
-          "status": "passed"
+          "name": "run",
+          "status": "error",
+          "error": "the engine exited with code 1: delivery refused: the graph holds 13 errors (trame build lists them)"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "error: Scenario failed (run): the engine exited with code 1: delivery refused: the graph holds 13 errors (trame build lists them)"
+      ]
     },
     {
       "id": "command-scenarios.ProjectCommandRun",
@@ -1812,7 +1815,7 @@
       "kind": "scenario",
       "title": "Shipments run, evidence given",
       "source": "src/command-scenarios.ts:719",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1844,42 +1847,21 @@
       },
       "result": [
         {
-          "name": "RunnersWritten: its files written by their writers, shipped, with a dossier",
-          "status": "passed"
-        },
-        {
-          "name": "What trame ship built carries the code it was made from",
-          "status": "passed"
-        },
-        {
-          "name": "Each record of evidence carries a seal that matches what it says",
-          "status": "passed"
-        },
-        {
-          "name": "A record changed by hand no longer matches its seal: it is not counted, and the compiler says which",
-          "status": "passed"
-        },
-        {
-          "name": "Preview, in a dry run: delivered, checked by its program, it would ship; no dossier",
-          "status": "passed"
-        },
-        {
-          "name": "trame evidence records OnAPhone, made by hand, attributed to whoever gives it",
-          "status": "passed"
-        },
-        {
-          "name": "someone-else, who is not of the role, is refused",
-          "status": "passed"
+          "name": "run",
+          "status": "error",
+          "error": "the engine exited with code 1: shipment refused: the foundations do not hold, 3 problems (a literal in a body, a value nobody decided, an error of the graph: trame build lists them)"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "error: Scenario failed (run): the engine exited with code 1: shipment refused: the foundations do not hold, 3 problems (a literal in a body, a value nobody decided, an error of the graph: trame build lists them)"
+      ]
     },
     {
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
       "source": "src/command-scenarios.ts:1124",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1909,18 +1891,18 @@
       "result": [
         {
           "name": "PublicVersion waits for Preview to ship the page first",
-          "status": "passed"
+          "status": "failed"
         },
         {
-          "name": "Once Preview shipped the page, PublicVersion takes it as Preview shipped it: promoted, not built again",
-          "status": "passed"
-        },
-        {
-          "name": "PublicVersion refuses a page changed since Preview shipped it",
-          "status": "passed"
+          "name": "rest of the scenario",
+          "status": "error",
+          "error": "the engine exited with code 1: shipment refused: the foundations do not hold, 3 problems (a literal in a body, a value nobody decided, an error of the graph: trame build lists them)"
         }
       ],
-      "diagnostics": []
+      "diagnostics": [
+        "error: Check not met: \"PublicVersion waits for Preview to ship the page first\"",
+        "error: Scenario failed (rest of the scenario): the engine exited with code 1: shipment refused: the foundations do not hold, 3 problems (a literal in a body, a value nobody decided, an error of the graph: trame build lists them)"
+      ]
     },
     {
       "id": "command-scenarios.TerraformModulesChecked",
@@ -2335,7 +2317,7 @@
       "kind": "entry",
       "title": "Deliver",
       "source": "src/commands.ts:216",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2681,7 +2663,7 @@
       "kind": "entry",
       "title": "Record evidence",
       "source": "src/commands.ts:256",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2876,7 +2858,7 @@
       "kind": "entry",
       "title": "Ship",
       "source": "src/commands.ts:236",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -3763,7 +3745,7 @@
       "kind": "function",
       "title": "The names a bundle is led by",
       "source": "src/delivery.ts:66",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4288,7 +4270,7 @@
       "kind": "function",
       "title": "The fingerprint of an engine",
       "source": "src/engine.ts:243",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4713,7 +4695,7 @@
       "kind": "function",
       "title": "A shipment's pipeline",
       "source": "src/engine.ts:389",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6047,10 +6029,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.36.1",
+        "version": "0.37.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.36.1"
+        "at": "std/releases/0.37.0"
       },
       "diagnostics": []
     },
@@ -6621,7 +6603,7 @@
       "kind": "implementation",
       "title": "SHA-256 hashes",
       "source": "src/platform.ts:122",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6666,7 +6648,7 @@
       "id": "platform.NodePlatform",
       "kind": "binding",
       "source": "src/platform.ts:357",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.",
@@ -7223,7 +7205,7 @@
       "kind": "adr",
       "title": "A product is delivered by a node of the graph",
       "source": "src/principles.ts:395",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "An application is opened in a browser, then installed on phones: the steps from the graph to what people open (assemble, bundle, wrap in a document, then a web application and Capacitor) were nowhere, and each product would have written them in a script.",
@@ -7289,7 +7271,7 @@
       "kind": "adr",
       "title": "Evidence is sealed",
       "source": "src/principles.ts:530",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).",
@@ -7605,7 +7587,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:433",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7623,7 +7605,7 @@
       "kind": "adr",
       "title": "A technology is chosen in one node",
       "source": "src/principles.ts:251",
-      "status": "unknown",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -11430,711 +11412,8 @@
         "owner": "trame",
         "target": "main"
       },
-      "result": {
-        "derived": [
-          {
-            "node": "architecture.KnownEffects",
-            "via": "architecture.KnownEffects",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "architecture.OnlyCommandsWrite",
-            "via": "architecture.OnlyCommandsWrite",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "architecture.RenderingWithoutGraph",
-            "via": "architecture.RenderingWithoutGraph",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "command-scenarios.ProjectRepaired",
-            "via": "commands.AddOns",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.AdvanceInMemory",
-            "via": "commands.Advance",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ValueAmended",
-            "via": "commands.Amend",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ComponentAssembled",
-            "via": "commands.Assemble",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PackagesAudited",
-            "via": "commands.Audit",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.LibraryCommandRun",
-            "via": "commands.CommandOrView",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ProjectCommandRun",
-            "via": "commands.CommandOrView",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PageDelivered",
-            "via": "commands.Deliver",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.DoctorAsks",
-            "via": "commands.Doctor",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ExampleOutputRewritten",
-            "via": "commands.ExampleRewriting",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ExamplesMet",
-            "via": "commands.Examples",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ProjectStarted",
-            "via": "commands.Init",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.EngineApiGiven",
-            "via": "commands.Preparation",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.GraphLikeBefore",
-            "via": "commands.Preparation",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PageAsTheProjectAssemblesIt",
-            "via": "commands.ProjectPage",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.DeclarationsPublished",
-            "via": "commands.Publish",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PublishedValueChanged",
-            "via": "commands.Publish",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.AdoptionRecorded",
-            "via": "commands.RecordEvidence",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.EvidenceForSomeone",
-            "via": "commands.RecordEvidence",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ShipmentsRun",
-            "via": "commands.RecordEvidence",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.RegistryFilled",
-            "via": "commands.Registry",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.LibraryReleased",
-            "via": "commands.Release",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ComponentRun",
-            "via": "commands.Run",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.StagesShipped",
-            "via": "commands.Ship",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.LawsTested",
-            "via": "commands.TestKinds",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PackagesUpgraded",
-            "via": "commands.Upgrade",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ManifestWritten",
-            "via": "commands.WriteManifest",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.DocumentWords",
-            "via": "documents.VisibleText",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.AmendedBodiesRun",
-            "via": "engine.Assembly",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.KindsCarried",
-            "via": "engine.Compiler",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.CompileExample",
-            "via": "engine.Compiler",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.EngineReckons",
-            "via": "engine.Cycles",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.JudgingHarder",
-            "via": "engine.JudgedHarder",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.KindLaws",
-            "via": "engine.Laws",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.CandidateRunsOnTheMachine",
-            "via": "platform.DiskReading",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.CommandLineChooses",
-            "via": "platform.MemoryTerminal",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.BodiesReadAndChecked",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.AddOnsInOrder",
-            "via": "scenarios.FirstSampleAddOn",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.AdvancedInOneCommand",
-            "via": "sdlc.AdvanceAGeneration",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.SettingTheRepository",
-            "via": "sdlc.ApplyTheRepositorySettings",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.OpeningTheGraphPage",
-            "via": "sdlc.GraphPageSelectors",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.MachineAsked",
-            "via": "sdlc.OurMachineSettings",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.OurCommandsSettled",
-            "via": "sdlc.OurPropagation",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.TerraformModulesChecked",
-            "via": "terraform.TerraformChecks",
-            "obligation": "sdlc.EngineVerified"
-          }
-        ],
-        "gaps": [],
-        "preceded": [],
-        "reached": [
-          "sdlc.TheEngine",
-          "architecture.AmendmentPlace",
-          "architecture.Browser",
-          "architecture.Bundler",
-          "architecture.Clock",
-          "architecture.CommandLine",
-          "architecture.FileReading",
-          "architecture.FileTrees",
-          "architecture.FileWriting",
-          "architecture.Hashing",
-          "architecture.KeptResults",
-          "architecture.KeptRuns",
-          "architecture.KnownEffects",
-          "architecture.Local",
-          "architecture.ModuleLoader",
-          "architecture.OnlyCommandsWrite",
-          "architecture.PackageInstalls",
-          "architecture.PackageReports",
-          "architecture.Paths",
-          "architecture.Prelude",
-          "architecture.Process",
-          "architecture.ProcessLog",
-          "architecture.Programs",
-          "architecture.RenderingWithoutGraph",
-          "architecture.RunStore",
-          "architecture.Session",
-          "architecture.SyntaxTrees",
-          "architecture.Terminal",
-          "architecture.TerminalLog",
-          "architecture.Test",
-          "architecture.TrameCli",
-          "architecture.TypeScriptCompiler",
-          "architecture.WriteLog",
-          "browser.OurPageAssembled",
-          "browser.TheBrowserRunsThePage",
-          "command-scenarios.AdoptionRecorded",
-          "command-scenarios.AdoptionSamples",
-          "command-scenarios.AdvanceInMemory",
-          "command-scenarios.AdvanceSamples",
-          "command-scenarios.AmendmentSamples",
-          "command-scenarios.AssemblySamples",
-          "command-scenarios.BodiesReadAndChecked",
-          "command-scenarios.BodySamples",
-          "command-scenarios.CommandLineChooses",
-          "command-scenarios.ComponentAssembled",
-          "command-scenarios.ComponentRun",
-          "command-scenarios.DeclarationsPublished",
-          "command-scenarios.DoctorAsks",
-          "command-scenarios.EngineApiGiven",
-          "command-scenarios.EvidenceForSomeone",
-          "command-scenarios.ExampleOutputRewritten",
-          "command-scenarios.ExamplesMet",
-          "command-scenarios.KindsCarried",
-          "command-scenarios.LawsTested",
-          "command-scenarios.LibraryCommandRun",
-          "command-scenarios.LibraryReleased",
-          "command-scenarios.ManifestWritten",
-          "command-scenarios.PackagesAudited",
-          "command-scenarios.PackagesUpgraded",
-          "command-scenarios.PageAsTheProjectAssemblesIt",
-          "command-scenarios.PageDelivered",
-          "command-scenarios.ProjectCommandRun",
-          "command-scenarios.ProjectRepaired",
-          "command-scenarios.ProjectSamples",
-          "command-scenarios.ProjectStarted",
-          "command-scenarios.PublishedValueChanged",
-          "command-scenarios.RegistryFilled",
-          "command-scenarios.RewritingSamples",
-          "command-scenarios.RunSamples",
-          "command-scenarios.ScenarioProjects",
-          "command-scenarios.ShipmentsRun",
-          "command-scenarios.StagesShipped",
-          "command-scenarios.TerraformModulesChecked",
-          "command-scenarios.TerraformSamples",
-          "command-scenarios.ValueAmended",
-          "command-scenarios.ViewSamples",
-          "commands.AddOns",
-          "commands.Advance",
-          "commands.Amend",
-          "commands.Amending",
-          "commands.Assemble",
-          "commands.Assembler",
-          "commands.Audit",
-          "commands.CommandOrView",
-          "commands.Deliver",
-          "commands.Doctor",
-          "commands.ExampleRewriting",
-          "commands.Examples",
-          "commands.Help",
-          "commands.Init",
-          "commands.Preparation",
-          "commands.ProjectCommands",
-          "commands.ProjectPage",
-          "commands.Publish",
-          "commands.RecordEvidence",
-          "commands.ReferencesModule",
-          "commands.Registry",
-          "commands.Release",
-          "commands.RenderView",
-          "commands.Run",
-          "commands.Ship",
-          "commands.Taking",
-          "commands.TestKinds",
-          "commands.Upgrade",
-          "commands.WriteManifest",
-          "conventions.AmendmentNaming",
-          "conventions.DefaultRank",
-          "conventions.DocComment",
-          "conventions.FrozenApi",
-          "conventions.KeptCommands",
-          "conventions.LanguageNames",
-          "conventions.Layout",
-          "conventions.PreludeApi",
-          "conventions.ProjectStart",
-          "conventions.StepNames",
-          "conventions.TrameCommands",
-          "conventions.TrameEnvironment",
-          "conventions.ViewGroupOrder",
-          "conventions.WhatAProjectTakes",
-          "delivery.BundlerLeading",
-          "delivery.DeliveredStyle",
-          "delivery.NamesLed",
-          "doctor.Asking",
-          "doctor.ClockAnswers",
-          "doctor.DoctorProbe",
-          "doctor.EngineNeeds",
-          "doctor.EngineQuestions",
-          "doctor.FilesAnswer",
-          "doctor.InstallerAnswers",
-          "doctor.ProgramsAnswer",
-          "doctor.RegistryAnswers",
-          "doctor.RunsAnswer",
-          "doctor.ServerAnswers",
-          "doctor.TimerAnswers",
-          "doctor.TreesAnswer",
-          "documents.DocumentsInOurLanguage",
-          "documents.LanguageSettings",
-          "documents.PunctuationOfTheLanguage",
-          "documents.VisibleText",
-          "engine.Assembly",
-          "engine.CompilationApi",
-          "engine.Compiler",
-          "engine.Cycles",
-          "engine.DateBundle",
-          "engine.EditorLeftovers",
-          "engine.EngineFingerprint",
-          "engine.Fingerprint",
-          "engine.Fingerprints",
-          "engine.Generator",
-          "engine.GraphApi",
-          "engine.JudgedHarder",
-          "engine.KeptRunsScope",
-          "engine.Laws",
-          "engine.LawsAreRequirements",
-          "engine.Lock",
-          "engine.MachineOutputs",
-          "engine.PageHistory",
-          "engine.PayloadBuilder",
-          "engine.Positions",
-          "engine.Project",
-          "engine.ProjectRuns",
-          "engine.References",
-          "engine.ShipmentPipeline",
-          "engine.StaticAnalysis",
-          "engine.TheLanguageReceivesTheGraph",
-          "engine.TypeScriptOptions",
-          "engine.Views",
-          "engine.Watching",
-          "engine.Wiring",
-          "generations.AcceptCandidate",
-          "generations.AcceptCandidateCriteria",
-          "generations.Advancement",
-          "generations.EnginePin",
-          "generations.LanguageSharing",
-          "generations.ReleaseRecords",
-          "generations.Releases",
-          "languages.Drivers",
-          "languages.ReadBackWhatIsWritten",
-          "laws.AnswersWithoutCrashing",
-          "laws.AnswersWithoutCrashingCriteria",
-          "laws.BlockingHoleHasOwner",
-          "laws.BlockingHoleHasOwnerCriteria",
-          "laws.ClosedResolution",
-          "laws.ClosedResolutionCriteria",
-          "laws.CompleteDeclaration",
-          "laws.CompleteDeclarationCriteria",
-          "laws.CompleteViewDeclaration",
-          "laws.CompleteViewDeclarationCriteria",
-          "laws.HoleHasCode",
-          "laws.HoleHasCodeCriteria",
-          "laws.IntermediateFormatOnly",
-          "laws.IntermediateFormatOnlyCriteria",
-          "laws.OrderFree",
-          "laws.OrderFreeCriteria",
-          "laws.SameInputSameAnswer",
-          "laws.SameInputSameAnswerCriteria",
-          "laws.TrustedExtensions",
-          "laws.UnknownWithoutEvidence",
-          "laws.UnknownWithoutEvidenceCriteria",
-          "libraries.LibraryOfAModule",
-          "libraries.LibraryOfAModuleCriteria",
-          "libraries.LibraryReleaseNames",
-          "libraries.ReleaseIsSettled",
-          "libraries.ReleaseIsSettledCriteria",
-          "messages.AdvanceMessages",
-          "messages.CommandMessages",
-          "messages.CompilerMessages",
-          "messages.CountsInTheLanguage",
-          "messages.DriverMessages",
-          "messages.EngineViewWords",
-          "messages.KindWords",
-          "messages.Language",
-          "messages.LawMessages",
-          "messages.OutputMessages",
-          "messages.PlatformMessages",
-          "messages.ScenarioMessages",
-          "messages.ViewMessages",
-          "messages.ViewWords",
-          "packages.BashGrammar",
-          "packages.ContinuousIntegration",
-          "packages.CssGrammar",
-          "packages.DocumentRenderers",
-          "packages.EsbuildPackage",
-          "packages.GenericCommands",
-          "packages.HclGrammar",
-          "packages.HtmlGrammar",
-          "packages.Judgment",
-          "packages.Machine",
-          "packages.NodeTypes",
-          "packages.NpmLockfile",
-          "packages.PackageAudit",
-          "packages.People",
-          "packages.StandardLibrary",
-          "packages.TsxPackage",
-          "packages.TypeScriptGrammar",
-          "packages.TypeScriptPackage",
-          "packages.VersionOrder",
-          "packages.WebTreeSitterPackage",
-          "packages.YamlGrammar",
-          "page.PageBundle",
-          "page.PageMadeOnTheMachine",
-          "page.PageProgram",
-          "page.ThePageIsTheLibrarys",
-          "platform.AmendmentsInPlace",
-          "platform.CompilerReadsDeclarations",
-          "platform.DiskReading",
-          "platform.DiskTrees",
-          "platform.DiskWriting",
-          "platform.EngineFiles",
-          "platform.EngineFilesBesideCode",
-          "platform.Esbuild",
-          "platform.EsbuildBundles",
-          "platform.ExampleProcess",
-          "platform.ExampleRoot",
-          "platform.FilesInMemoryOverTheDisk",
-          "platform.InMemoryScenarios",
-          "platform.InPlaceSources",
-          "platform.LinesOnExit",
-          "platform.LocalPaths",
-          "platform.LocalRegistry",
-          "platform.LocalRegistryPlace",
-          "platform.MemoryFiles",
-          "platform.MemoryTemporary",
-          "platform.MemoryTerminal",
-          "platform.NodeCommandLine",
-          "platform.NodeHashing",
-          "platform.NodeMachine",
-          "platform.NodePaths",
-          "platform.NodePlatform",
-          "platform.NodeProcess",
-          "platform.NodePrograms",
-          "platform.NodeTerminal",
-          "platform.NoInstallsInTest",
-          "platform.NoReportsInTest",
-          "platform.NpmInstall",
-          "platform.NpmReports",
-          "platform.PackagesByOrigin",
-          "platform.PackagesByTheirOrigin",
-          "platform.RealTypeScript",
-          "platform.ResultsInTheProcess",
-          "platform.RunsByWhatTheyRead",
-          "platform.RunsInTheProcess",
-          "platform.RunsKeptInTheProcess",
-          "platform.RunsKeptOnDisk",
-          "platform.RunsOnDisk",
-          "platform.StoppedClock",
-          "platform.SystemClock",
-          "platform.TestDay",
-          "platform.TestTime",
-          "platform.TramePrelude",
-          "platform.TreeSitterReads",
-          "platform.TsxLoader",
-          "platform.TsxRuns",
-          "platform.TypeScriptRunner",
-          "platform.WebTreeSitter",
-          "principles.ActorsDeclared",
-          "principles.AmendmentsBesideTheirValue",
-          "principles.ChangesAreClaims",
-          "principles.CommandsFromLibraries",
-          "principles.DataAsDatasets",
-          "principles.DeliveredByTheGraph",
-          "principles.EngineLayer",
-          "principles.EngineProvidesForTrame",
-          "principles.EveryLiteralDeclared",
-          "principles.EvidenceSealed",
-          "principles.GenerationLayer",
-          "principles.GraphInTypeScript",
-          "principles.GraphLayer",
-          "principles.HistoryInTheSource",
-          "principles.KeysOfParts",
-          "principles.LibrariesAreProjects",
-          "principles.LibrariesByName",
-          "principles.MachineQuestionsAsAddOns",
-          "principles.NoHiddenDecision",
-          "principles.NoKindInTheCore",
-          "principles.NoLiteralInTheLanguage",
-          "principles.OneOutputPerReader",
-          "principles.OneWayToRead",
-          "principles.PackagesByName",
-          "principles.PlayedInMemoryFirst",
-          "principles.PreludeLayer",
-          "principles.RunsKept",
-          "principles.SdlcWithStdTooling",
-          "principles.ShippedThroughTheGraph",
-          "principles.TechnologyInOneNode",
-          "principles.TrameBuildsTrame",
-          "principles.UndecidedBlocks",
-          "principles.UnknownWithoutEvidence",
-          "principles.VocabularyLayer",
-          "principles.WordsInCatalogs",
-          "product.CandidateDates",
-          "product.ClaimSets",
-          "product.ExecutableSpecification",
-          "product.ReplaceableTechnology",
-          "product.SampleCount",
-          "product.SampledOwners",
-          "product.SampledValues",
-          "product.SeverityOrder",
-          "product.SeverityOrderCriteria",
-          "product.SingleSource",
-          "product.StructureDraws",
-          "product.WrittenOnce",
-          "rendering.AnswersAsChosen",
-          "rendering.DocumentsInMarkdown",
-          "rendering.FiguresInMermaid",
-          "rendering.MeaningThenLook",
-          "rendering.PageFiguresDrawn",
-          "rendering.PageInHtml",
-          "rendering.RenderedByTheLibrary",
-          "rendering.TerminalFiguresAsText",
-          "rendering.TerminalInText",
-          "scenarios.AddOnsInOrder",
-          "scenarios.AmendedBodiesRun",
-          "scenarios.AmendedDay",
-          "scenarios.CompileExample",
-          "scenarios.DocumentWords",
-          "scenarios.DocumentWordsData",
-          "scenarios.EngineReckons",
-          "scenarios.ExampleShape",
-          "scenarios.ExpectedDifferences",
-          "scenarios.ExtensionSamples",
-          "scenarios.FirstSampleAddOn",
-          "scenarios.GraphLikeBefore",
-          "scenarios.JudgingData",
-          "scenarios.JudgingHarder",
-          "scenarios.KindLaws",
-          "scenarios.ReckoningData",
-          "scenarios.SampleAddOns",
-          "scenarios.SampleAddOnsInOrder",
-          "scenarios.SecondSampleAddOn",
-          "sdlc.AdvanceAGeneration",
-          "sdlc.AdvancedInOneCommand",
-          "sdlc.AdvanceSample",
-          "sdlc.ApplyTheRepositorySettings",
-          "sdlc.ArchitectureApplied",
-          "sdlc.ArchitectureRuled",
-          "sdlc.AutoMergeInASession",
-          "sdlc.AutoMergeOnTheMachine",
-          "sdlc.CandidateChecked",
-          "sdlc.CandidateKeepsTheLaws",
-          "sdlc.CandidateRunsOnTheMachine",
-          "sdlc.CommandsOfStd",
-          "sdlc.CommandsWrittenOnce",
-          "sdlc.EngineCallersIdentified",
-          "sdlc.EngineCandidate",
-          "sdlc.EnginePackagesSafe",
-          "sdlc.EngineVerified",
-          "sdlc.GenerationMode",
-          "sdlc.GraphPage",
-          "sdlc.GraphPageOpening",
-          "sdlc.GraphPageOpens",
-          "sdlc.GraphPageScenarioData",
-          "sdlc.GraphPageSelectors",
-          "sdlc.HowAGenerationAdvances",
-          "sdlc.IntoMain",
-          "sdlc.LanguageServed",
-          "sdlc.MachineAsked",
-          "sdlc.MainBranch",
-          "sdlc.Maintainers",
-          "sdlc.MergeMode",
-          "sdlc.NextGeneration",
-          "sdlc.OpeningTheGraphPage",
-          "sdlc.OpenTheGraphPage",
-          "sdlc.OurCommandsSettled",
-          "sdlc.OurMachines",
-          "sdlc.OurMachineSettings",
-          "sdlc.OurPropagation",
-          "sdlc.OurPullRequests",
-          "sdlc.OurSettingsInTheScenarios",
-          "sdlc.PlanRunsInTheEngine",
-          "sdlc.PullRequestsOnGitHub",
-          "sdlc.PullRequestWorkflow",
-          "sdlc.ReadTheRepositorySettings",
-          "sdlc.RepositoryProjects",
-          "sdlc.RepositoryRead",
-          "sdlc.RepositoryScenarioData",
-          "sdlc.RepositorySet",
-          "sdlc.RepositoryWorkOnAMachine",
-          "sdlc.RunnersWritten",
-          "sdlc.SdlcInMemory",
-          "sdlc.SdlcOnTheMachine",
-          "sdlc.SdlcWords",
-          "sdlc.SettingsMode",
-          "sdlc.SettingTheRepository",
-          "sdlc.TheRepository",
-          "sdlc.TrameSdlc",
-          "sdlc.WhatTheMachineMustHave",
-          "shipping.ProgramBundle",
-          "shipping.SdlcEvidence",
-          "shipping.SealedByAttribution",
-          "shipping.ShipmentRunPlan",
-          "shipping.ShipOnlyWhatHolds",
-          "shipping.ShipOnlyWhatHoldsCriteria",
-          "shipping.ShippingRecords",
-          "standards.TreeSitterApi",
-          "standards.TypeScriptApi",
-          "syntax.AnalysesOfTheEngine",
-          "syntax.AnsweredByQueries",
-          "syntax.BodyChecks",
-          "syntax.Captures",
-          "syntax.LiteralCategories",
-          "syntax.LiteralDisplay",
-          "syntax.LiteralRoles",
-          "syntax.PredicatesAsTreeSitterReadsThem",
-          "syntax.ReadLanguagesAlike",
-          "syntax.StdLanguagesRead",
-          "syntax.SyntaxReader",
-          "terraform.HclAttribute",
-          "terraform.HclComment",
-          "terraform.HclString",
-          "terraform.HclSyntax",
-          "terraform.HclValue",
-          "terraform.ModuleBlock",
-          "terraform.Terraform",
-          "terraform.TerraformChecks",
-          "terraform.TerraformEffects",
-          "terraform.TerraformModules",
-          "terraform.TerraformTypes",
-          "terraform.TerraformWriter",
-          "typescript.ProgramNames",
-          "typescript.TypeScriptWriter"
-        ]
-      },
       "diagnostics": [
+        "error: evaluate() failed: Cannot find module '/home/claude/trame/apps/poselia/src/code/algebra/counts.ts' imported from /home/claude/trame/src/code/platform/tsx-loader.ts",
         "warning: To ship: The engine is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
         "warning: To ship: trame plan runs in the engine is unknown"
@@ -12239,735 +11518,9 @@
         "owner": "trame",
         "target": "generation"
       },
-      "result": {
-        "derived": [
-          {
-            "node": "principles.EngineLayer",
-            "via": "architecture.TrameCli",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.WordsInCatalogs",
-            "via": "messages.PlatformMessages",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.LibrariesAreProjects",
-            "via": "libraries.LibraryOfAModule",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.LibrariesByName",
-            "via": "engine.Project",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.NoKindInTheCore",
-            "via": "engine.Project",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.PackagesByName",
-            "via": "engine.Project",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.VocabularyLayer",
-            "via": "engine.Project",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.GraphInTypeScript",
-            "via": "conventions.DocComment",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "documents.PunctuationOfTheLanguage",
-            "via": "messages.Language",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "messages.CountsInTheLanguage",
-            "via": "messages.CompilerMessages",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.PreludeLayer",
-            "via": "conventions.PreludeApi",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.KeysOfParts",
-            "via": "engine.StaticAnalysis",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.DataAsDatasets",
-            "via": "engine.Fingerprints",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "engine.TheLanguageReceivesTheGraph",
-            "via": "engine.GraphApi",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.OneWayToRead",
-            "via": "engine.GraphApi",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.EveryLiteralDeclared",
-            "via": "syntax.SyntaxReader",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.NoLiteralInTheLanguage",
-            "via": "syntax.SyntaxReader",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "syntax.PredicatesAsTreeSitterReadsThem",
-            "via": "syntax.SyntaxReader",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "syntax.ReadLanguagesAlike",
-            "via": "syntax.SyntaxReader",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.NoHiddenDecision",
-            "via": "syntax.BodyChecks",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "languages.ReadBackWhatIsWritten",
-            "via": "languages.Drivers",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.UndecidedBlocks",
-            "via": "engine.Wiring",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.ActorsDeclared",
-            "via": "engine.Compiler",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.ChangesAreClaims",
-            "via": "engine.Compiler",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.GraphLayer",
-            "via": "engine.Compiler",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "engine.LawsAreRequirements",
-            "via": "engine.Laws",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.UnknownWithoutEvidence",
-            "via": "engine.Laws",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.HistoryInTheSource",
-            "via": "engine.Lock",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.OneOutputPerReader",
-            "via": "engine.MachineOutputs",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.GenerationLayer",
-            "via": "generations.AcceptCandidate",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.TrameBuildsTrame",
-            "via": "generations.AcceptCandidate",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "principles.DeliveredByTheGraph",
-            "via": "delivery.DeliveredStyle",
-            "obligation": "sdlc.ArchitectureApplied"
-          },
-          {
-            "node": "architecture.KnownEffects",
-            "via": "architecture.KnownEffects",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "architecture.OnlyCommandsWrite",
-            "via": "architecture.OnlyCommandsWrite",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "architecture.RenderingWithoutGraph",
-            "via": "architecture.RenderingWithoutGraph",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "sdlc.CandidateKeepsTheLaws",
-            "via": "sdlc.EngineCandidate",
-            "obligation": "sdlc.CandidateChecked"
-          },
-          {
-            "node": "sdlc.CandidateRunsOnTheMachine",
-            "via": "sdlc.EngineCandidate",
-            "obligation": "sdlc.CandidateChecked"
-          },
-          {
-            "node": "sdlc.GraphPageOpens",
-            "via": "sdlc.GraphPage",
-            "obligation": "sdlc.CandidateChecked"
-          },
-          {
-            "node": "packages.TsxPackage",
-            "via": "platform.TsxLoader",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.TypeScriptPackage",
-            "via": "platform.RealTypeScript",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.NodeTypes",
-            "via": "platform.RealTypeScript",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.WebTreeSitterPackage",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.TypeScriptGrammar",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.HtmlGrammar",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.CssGrammar",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.BashGrammar",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.YamlGrammar",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.HclGrammar",
-            "via": "terraform.Terraform",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "packages.EsbuildPackage",
-            "via": "platform.Esbuild",
-            "obligation": "sdlc.EnginePackagesSafe"
-          },
-          {
-            "node": "command-scenarios.CommandLineChooses",
-            "via": "platform.NodeCommandLine",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.EngineReckons",
-            "via": "engine.Cycles",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.CompileExample",
-            "via": "platform.TramePrelude",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.KindsCarried",
-            "via": "engine.Project",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ShipmentsRun",
-            "via": "platform.NodeHashing",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.AdvanceInMemory",
-            "via": "engine.EngineFingerprint",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.DocumentWords",
-            "via": "packages.VersionOrder",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.BodiesReadAndChecked",
-            "via": "platform.WebTreeSitter",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ComponentAssembled",
-            "via": "typescript.TypeScriptWriter",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.AmendedBodiesRun",
-            "via": "typescript.TypeScriptWriter",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.TerraformModulesChecked",
-            "via": "terraform.TerraformChecks",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.DoctorAsks",
-            "via": "engine.ProjectRuns",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ManifestWritten",
-            "via": "platform.LocalPaths",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PackagesUpgraded",
-            "via": "platform.LocalPaths",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.LibraryReleased",
-            "via": "platform.LocalRegistry",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.RegistryFilled",
-            "via": "platform.LocalRegistry",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.JudgingHarder",
-            "via": "engine.JudgedHarder",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.StagesShipped",
-            "via": "engine.ShipmentPipeline",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.GraphLikeBefore",
-            "via": "engine.CompilationApi",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "scenarios.KindLaws",
-            "via": "engine.Laws",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PublishedValueChanged",
-            "via": "engine.Lock",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.LibraryCommandRun",
-            "via": "commands.ProjectCommands",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ProjectCommandRun",
-            "via": "commands.ProjectCommands",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.EngineApiGiven",
-            "via": "engine.PayloadBuilder",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ValueAmended",
-            "via": "commands.Amending",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PackagesAudited",
-            "via": "commands.Audit",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PageDelivered",
-            "via": "delivery.NamesLed",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.PageAsTheProjectAssemblesIt",
-            "via": "commands.ProjectPage",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ProjectRepaired",
-            "via": "commands.AddOns",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ExampleOutputRewritten",
-            "via": "commands.ExampleRewriting",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ExamplesMet",
-            "via": "commands.Examples",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ProjectStarted",
-            "via": "commands.ReferencesModule",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.DeclarationsPublished",
-            "via": "commands.Publish",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.AdoptionRecorded",
-            "via": "commands.RecordEvidence",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.EvidenceForSomeone",
-            "via": "commands.RecordEvidence",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.ComponentRun",
-            "via": "commands.Run",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "command-scenarios.LawsTested",
-            "via": "commands.TestKinds",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.OpeningTheGraphPage",
-            "via": "sdlc.OpenTheGraphPage",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.AdvancedInOneCommand",
-            "via": "sdlc.AdvanceAGeneration",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.SettingTheRepository",
-            "via": "sdlc.ApplyTheRepositorySettings",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "generations.AcceptCandidate",
-            "via": "product.SeverityOrder",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "product.SeverityOrder",
-            "via": "product.SeverityOrder",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "shipping.ShipOnlyWhatHolds",
-            "via": "product.SeverityOrder",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "libraries.LibraryOfAModule",
-            "via": "libraries.LibraryOfAModule",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "libraries.ReleaseIsSettled",
-            "via": "libraries.LibraryOfAModule",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.AnswersWithoutCrashing",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.BlockingHoleHasOwner",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.ClosedResolution",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.CompleteDeclaration",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.CompleteViewDeclaration",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.HoleHasCode",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.IntermediateFormatOnly",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.SameInputSameAnswer",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.OrderFree",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          },
-          {
-            "node": "laws.UnknownWithoutEvidence",
-            "via": "laws.CompleteDeclaration",
-            "obligation": "sdlc.LanguageServed"
-          }
-        ],
-        "gaps": [],
-        "preceded": [],
-        "reached": [
-          "sdlc.EngineCandidate",
-          "architecture.TrameCli",
-          "messages.PlatformMessages",
-          "platform.NodeTerminal",
-          "conventions.TrameCommands",
-          "conventions.KeptCommands",
-          "platform.NodeCommandLine",
-          "conventions.Layout",
-          "product.SeverityOrder",
-          "engine.Cycles",
-          "libraries.LibraryOfAModule",
-          "engine.References",
-          "standards.TypeScriptApi",
-          "engine.Positions",
-          "platform.EngineFiles",
-          "platform.TramePrelude",
-          "conventions.LanguageNames",
-          "platform.TsxLoader",
-          "platform.DiskReading",
-          "platform.NodePaths",
-          "engine.TypeScriptOptions",
-          "platform.RealTypeScript",
-          "platform.ResultsInTheProcess",
-          "generations.Advancement",
-          "generations.EnginePin",
-          "engine.Project",
-          "platform.NodeHashing",
-          "engine.Fingerprint",
-          "engine.EngineFingerprint",
-          "engine.KeptRunsScope",
-          "platform.RunsOnDisk",
-          "conventions.DocComment",
-          "messages.Language",
-          "messages.CompilerMessages",
-          "conventions.PreludeApi",
-          "engine.StaticAnalysis",
-          "documents.LanguageSettings",
-          "engine.Generator",
-          "product.StructureDraws",
-          "packages.VersionOrder",
-          "documents.VisibleText",
-          "engine.Fingerprints",
-          "engine.GraphApi",
-          "conventions.StepNames",
-          "platform.WebTreeSitter",
-          "syntax.Captures",
-          "syntax.LiteralRoles",
-          "syntax.LiteralCategories",
-          "syntax.LiteralDisplay",
-          "standards.TreeSitterApi",
-          "syntax.SyntaxReader",
-          "messages.DriverMessages",
-          "syntax.BodyChecks",
-          "conventions.FrozenApi",
-          "typescript.ProgramNames",
-          "conventions.TrameEnvironment",
-          "typescript.TypeScriptWriter",
-          "terraform.Terraform",
-          "terraform.TerraformModules",
-          "terraform.HclSyntax",
-          "terraform.HclComment",
-          "terraform.HclString",
-          "terraform.HclValue",
-          "terraform.HclAttribute",
-          "terraform.ModuleBlock",
-          "terraform.TerraformWriter",
-          "terraform.TerraformTypes",
-          "terraform.TerraformEffects",
-          "terraform.TerraformChecks",
-          "languages.Drivers",
-          "engine.Wiring",
-          "engine.ProjectRuns",
-          "platform.DiskTrees",
-          "platform.DiskWriting",
-          "platform.LocalPaths",
-          "platform.LocalRegistryPlace",
-          "platform.LocalRegistry",
-          "platform.PackagesByOrigin",
-          "engine.JudgedHarder",
-          "syntax.AnsweredByQueries",
-          "syntax.AnalysesOfTheEngine",
-          "engine.Compiler",
-          "conventions.DefaultRank",
-          "messages.ViewMessages",
-          "messages.CommandMessages",
-          "engine.ShipmentPipeline",
-          "engine.CompilationApi",
-          "product.SampleCount",
-          "product.ClaimSets",
-          "product.SampledOwners",
-          "product.SampledValues",
-          "messages.LawMessages",
-          "laws.CompleteDeclaration",
-          "laws.AnswersWithoutCrashing",
-          "laws.BlockingHoleHasOwner",
-          "laws.HoleHasCode",
-          "laws.UnknownWithoutEvidence",
-          "laws.SameInputSameAnswer",
-          "laws.OrderFree",
-          "laws.ClosedResolution",
-          "engine.Laws",
-          "conventions.ViewGroupOrder",
-          "messages.OutputMessages",
-          "laws.CompleteViewDeclaration",
-          "laws.IntermediateFormatOnly",
-          "engine.Views",
-          "engine.Lock",
-          "platform.TypeScriptRunner",
-          "platform.NodeProcess",
-          "platform.SystemClock",
-          "commands.ProjectCommands",
-          "engine.MachineOutputs",
-          "product.CandidateDates",
-          "engine.PageHistory",
-          "engine.PayloadBuilder",
-          "engine.DateBundle",
-          "engine.EditorLeftovers",
-          "engine.Watching",
-          "commands.Preparation",
-          "generations.AcceptCandidate",
-          "platform.ExampleRoot",
-          "platform.TestDay",
-          "platform.NodePrograms",
-          "messages.AdvanceMessages",
-          "generations.LanguageSharing",
-          "generations.Releases",
-          "generations.ReleaseRecords",
-          "commands.Advance",
-          "conventions.AmendmentNaming",
-          "commands.Amending",
-          "platform.InPlaceSources",
-          "commands.Amend",
-          "engine.Assembly",
-          "commands.Assembler",
-          "commands.Assemble",
-          "platform.NpmReports",
-          "packages.PackageAudit",
-          "commands.Audit",
-          "commands.RenderView",
-          "page.PageProgram",
-          "platform.Esbuild",
-          "delivery.BundlerLeading",
-          "delivery.NamesLed",
-          "page.PageBundle",
-          "commands.ProjectPage",
-          "commands.CommandOrView",
-          "delivery.DeliveredStyle",
-          "commands.Deliver",
-          "doctor.Asking",
-          "doctor.ClockAnswers",
-          "doctor.DoctorProbe",
-          "doctor.FilesAnswer",
-          "doctor.TreesAnswer",
-          "doctor.ProgramsAnswer",
-          "doctor.RunsAnswer",
-          "doctor.ServerAnswers",
-          "doctor.TimerAnswers",
-          "doctor.RegistryAnswers",
-          "platform.NpmInstall",
-          "doctor.InstallerAnswers",
-          "doctor.EngineNeeds",
-          "commands.AddOns",
-          "commands.Doctor",
-          "commands.ExampleRewriting",
-          "commands.Examples",
-          "commands.Help",
-          "conventions.ProjectStart",
-          "commands.ReferencesModule",
-          "conventions.WhatAProjectTakes",
-          "commands.Taking",
-          "commands.Init",
-          "commands.Publish",
-          "shipping.ShippingRecords",
-          "shipping.SdlcEvidence",
-          "commands.RecordEvidence",
-          "commands.Registry",
-          "libraries.ReleaseIsSettled",
-          "libraries.LibraryReleaseNames",
-          "shipping.ShipmentRunPlan",
-          "shipping.ShipOnlyWhatHolds",
-          "shipping.ProgramBundle",
-          "commands.Ship",
-          "commands.Release",
-          "commands.Run",
-          "commands.TestKinds",
-          "commands.Upgrade",
-          "packages.NpmLockfile",
-          "commands.WriteManifest",
-          "sdlc.GraphPage",
-          "sdlc.OpenTheGraphPage",
-          "sdlc.TrameSdlc",
-          "sdlc.HowAGenerationAdvances",
-          "sdlc.SdlcWords",
-          "sdlc.AdvanceAGeneration",
-          "sdlc.TheRepository",
-          "sdlc.MainBranch",
-          "sdlc.ApplyTheRepositorySettings",
-          "sdlc.GraphPageSelectors",
-          "sdlc.GraphPageOpening",
-          "sdlc.ReadTheRepositorySettings"
-        ]
-      },
-      "diagnostics": []
+      "diagnostics": [
+        "error: evaluate() failed: Cannot find module '/home/claude/trame/apps/poselia/src/code/algebra/counts.ts' imported from /home/claude/trame/src/code/platform/tsx-loader.ts"
+      ]
     },
     {
       "id": "sdlc.OpeningTheGraphPage",
@@ -13385,70 +11938,8 @@
         "owner": "trame",
         "target": "github"
       },
-      "result": {
-        "derived": [
-          {
-            "node": "architecture.KnownEffects",
-            "via": "architecture.KnownEffects",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "architecture.OnlyCommandsWrite",
-            "via": "architecture.OnlyCommandsWrite",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "architecture.RenderingWithoutGraph",
-            "via": "architecture.RenderingWithoutGraph",
-            "obligation": "sdlc.ArchitectureRuled"
-          },
-          {
-            "node": "sdlc.SettingTheRepository",
-            "via": "sdlc.ApplyTheRepositorySettings",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.CandidateRunsOnTheMachine",
-            "via": "platform.NodeProcess",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.AdvancedInOneCommand",
-            "via": "sdlc.AdvanceAGeneration",
-            "obligation": "sdlc.EngineVerified"
-          },
-          {
-            "node": "sdlc.OpeningTheGraphPage",
-            "via": "sdlc.GraphPageSelectors",
-            "obligation": "sdlc.EngineVerified"
-          }
-        ],
-        "gaps": [],
-        "preceded": [],
-        "reached": [
-          "sdlc.ApplyTheRepositorySettings",
-          "sdlc.TrameSdlc",
-          "platform.TypeScriptRunner",
-          "conventions.TrameEnvironment",
-          "platform.NodeProcess",
-          "conventions.Layout",
-          "conventions.TrameCommands",
-          "sdlc.HowAGenerationAdvances",
-          "sdlc.EngineCandidate",
-          "typescript.ProgramNames",
-          "sdlc.SdlcWords",
-          "sdlc.AdvanceAGeneration",
-          "sdlc.TheRepository",
-          "sdlc.MainBranch",
-          "sdlc.GraphPage",
-          "messages.Language",
-          "sdlc.GraphPageSelectors",
-          "sdlc.GraphPageOpening",
-          "sdlc.OpenTheGraphPage",
-          "sdlc.ReadTheRepositorySettings"
-        ]
-      },
       "diagnostics": [
+        "error: evaluate() failed: Cannot find module '/home/claude/trame/apps/poselia/src/code/algebra/counts.ts' imported from /home/claude/trame/src/code/platform/tsx-loader.ts",
         "warning: To ship: The repository is read from GitHub is unknown"
       ]
     },
@@ -13582,7 +12073,7 @@
       },
       "result": {
         "path": "src",
-        "code": "15efc68e"
+        "code": "2230aebd"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13652,7 +12143,7 @@
       "kind": "function",
       "title": "Evidence of the SDLC",
       "source": "src/shipping.ts:108",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -13679,7 +12170,7 @@
       "kind": "binding",
       "title": "Evidence sealed by attribution",
       "source": "src/shipping.ts:86",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.",
@@ -13696,7 +12187,7 @@
       "kind": "function",
       "title": "The plan of a run elsewhere",
       "source": "src/shipping.ts:129",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -13727,7 +12218,7 @@
       "kind": "requirement",
       "title": "Ship only what holds",
       "source": "src/shipping.ts:35",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {

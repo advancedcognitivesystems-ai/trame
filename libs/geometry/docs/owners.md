@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| ghalaax | 0 | 0 | 3 | 25 |
+| ghalaax | 0 | 0 | 3 | 26 |
 | trame | 0 | 0 | 0 | 1 |
 
 <a id="ghalaax"></a>
@@ -30,6 +30,7 @@
 | [Geometry written once](product.md#GeometryWrittenOnce) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [Version 0.2.1](releases.md#R0_2_1) | Release |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |

@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.36.1
+- Version: 0.37.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -109,6 +109,18 @@ Release · `R0_2_0`
 - Released on: 2026-11-04
 - What changes: On g101 and std 0.16.0; the library ships its versions through its own graph: NextVersion, its decisions applied and its packages safe
 - Fingerprint: 541c5d013c8f9a50
+- Language: shared
+- Serves: Geometry written once
+
+### Version 0.2.1
+
+Release · `R0_2_1`
+
+- Released by: ghalaax
+- Version: 0.2.1
+- Released on: 2026-12-01
+- What changes: On g145, std 0.36.1 and the judgment: its versions judged by the judgment's obligations (P4), its commands and page taken from the libraries
+- Fingerprint: 67a3dd14df7f4096
 - Language: shared
 - Serves: Geometry written once
 
