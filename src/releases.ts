@@ -2163,3 +2163,18 @@ export const G145 = release({
   archive: "c26fd2dff0531a1e",
   assembledBy: G144,
 })
+
+/**
+ * Generation 146
+ */
+export const G146 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g146",
+  date: "2026-12-04",
+  what: "The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes",
+  fingerprint: "91d9f0f2472f8805",
+  language: "shared",
+  archive: "ea8ac455a5f06264",
+  assembledBy: G145,
+})

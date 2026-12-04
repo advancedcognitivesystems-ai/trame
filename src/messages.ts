@@ -306,6 +306,12 @@ export const ViewMessages = catalog({
     refiningMeaning: (meaning: string, refined: string) => `${meaning} (refines ${refined})`,
     /** Where the body of a node is, when it is not in a file. */
     inlineBody: () => "inline, in the declaration",
+    // The verdicts a person may give from the page (since g146), as the form says them.
+    givePassed: () => "Passed",
+    giveFailed: () => "Failed",
+    giveApproves: () => "Approves",
+    giveAsksChanges: () => "Asks for changes",
+    giveAdopts: () => "Adopts the library's decisions as they say now",
     bodyLabel: () => "Body",
     provisioningLabel: () => "Provisioning",
     parametersLabel: () => "Parameters",

@@ -247,18 +247,31 @@ export const Ship = entryPoint({
 })
 
 /**
+ * Evidence given
+ * What a person gives, attributed to them, on what is there now: a check made by hand (for the artefacts as last built),
+ * a review (each row of a dataset in each language, or a node as it is written), where an artefact was deployed, an
+ * adoption of a library's decisions by their owner. Refused to someone not of the role that signs it, or who reviews
+ * their own work when the role forbids it. It writes nothing: trame evidence and the page, through trame dev, record
+ * what it gives (since g146).
+ */
+export const EvidenceGiving = fn({
+  owner: "trame",
+  serves: [ShipOnlyWhatHolds],
+  deps: { line: TrameCommands, sdlc: SdlcEvidence, sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages },
+  body: code.file<typeof import("./code/commands/giving").default>("./code/commands/giving.ts"),
+})
+
+/**
  * Record evidence
- * trame evidence <node> passed|failed --by <name>: what a person gives, attributed to them, on what is there now: a
- * check made by hand (for the artefacts as last built), a review (each row of a dataset in each language, or a node as
- * it is written), where an artefact was deployed. Refused to someone not of the role that signs it, or who reviews their
- * own work when the role forbids it.
+ * trame evidence <node> passed|failed|adopted --by <name>: records what a person gives, as the function that gives
+ * evidence says it.
  */
 export const RecordEvidence = entryPoint({
   owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
   trigger: command(commandNames.evidence),
   deps: {
-    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, sdlc: SdlcEvidence, writing: FileWriting, paths: Paths, terminal: Terminal,
-    sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages,
+    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, giving: EvidenceGiving, sdlc: SdlcEvidence, writing: FileWriting, paths: Paths,
+    terminal: Terminal, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/evidence").default>("./code/commands/evidence.ts"),
 })
@@ -453,6 +466,7 @@ export const CommandOrView = entryPoint({
     line: TrameCommands, exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView, compiler: Compiler, views: Views,
     assembler: Assembler, projectCommands: ProjectCommands, writing: FileWriting, paths: Paths, currentProcess: Process, posix: Posix, events: NodeEvents,
     terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace, page: ProjectPage,
+    giving: EvidenceGiving, sdlc: SdlcEvidence, file: TextFile,
   },
   body: code.file<typeof import("./code/commands/command-or-view").default>("./code/commands/command-or-view.ts"),
 })

@@ -5,12 +5,15 @@
 // CommandsInTheEngine runs in the engine's process, with the engine's modules; another is started as its own program.
 
 import type { Api as ProjectPageApi } from "../page/project-page"
-import type { ProvidedBy } from "../../../trame/kernel"
+import type { EvidenceAnswer, EvidenceAsked, ProvidedBy } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
 import type { AmendmentPlace, FileWriting, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
-import type { Api as PreparationApi } from "./preparation"
+import type { Api as PreparationApi, Ctx, Options } from "./preparation"
 import type { Api as AmendingApi } from "./amending"
+import type { Api as GivingApi } from "./giving"
+import type { Api as SdlcApi } from "./sdlc-evidence"
+import type { TextFile } from "#std/text"
 import type { Api as RenderViewApi } from "./render-view"
 import type { Api as AssemblerApi } from "./assembler"
 import type { Api as ProjectCommandsApi } from "./project-commands"
@@ -42,8 +45,25 @@ export interface Deps {
   /** What amends the project a command runs for, which the engine's API gives it (since g136). */
   amending: AmendingApi
   place: AmendmentPlace
+  /** What records evidence a person gives on that project, which the engine's API gives it too (since g146). */
+  giving: GivingApi
+  sdlc: SdlcApi
+  file: ProvidedBy<typeof TextFile>
   /** The page's program as the project assembles it, which the engine's API gives (since g139). */
   page: ProjectPageApi
+}
+
+/**
+ * Evidence a person gives from the page, recorded as trame evidence records it, the day the project was prepared at:
+ * refused with what refuses it, or how many records it added to which file.
+ */
+const recording = (deps: Deps, o: Options, ctx: Ctx) => async (asked: EvidenceAsked): Promise<EvidenceAnswer> => {
+  const gives = deps.giving.give(ctx, { ...asked, today: o.today })
+  if (gives.refused !== undefined) return { refused: gives.refused.join(deps.file.endOfLine) }
+  const { file, text } = deps.sdlc.added(o.root, gives.entries)
+  deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
+  deps.writing.writeFileSync(file, text)
+  return { recorded: gives.entries.length, file: deps.paths.relative(o.root, file) }
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -111,7 +131,9 @@ const body = (deps: Deps): Handler => async (req) => {
   // dispatch prepared it (since g124).
   if (deps.projectCommands.inTheEngine(ctx.c, assembly)) {
     const program = (files.find((f) => !f.launches) ?? first).path
-    return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({ o, ctx, amend: (asked) => deps.amending.amend(o, asked, deps.place), page: () => deps.page.script(o, ctx) })), body: undefined }
+    return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({
+      o, ctx, acts: { amend: (asked) => deps.amending.amend(o, asked, deps.place), evidence: recording(deps, o, ctx) }, page: () => deps.page.script(o, ctx),
+    })), body: undefined }
   }
   // As its own program: its launcher, which leads the names of packages first (since g99).
   const program = (files.find((f) => f.launches) ?? first).path

@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 1 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **37 technical choices for 67 ports, in 4 environments**
 
@@ -89,7 +89,7 @@
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
@@ -239,7 +239,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:376` · status: **held**
+`NodeMachine` · `src/platform.ts:376` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -371,7 +371,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:443` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:443` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -451,7 +451,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:487` · status: **held**
+`TreeSitterReads` · `src/platform.ts:487` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 

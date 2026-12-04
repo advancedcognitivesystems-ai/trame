@@ -185,6 +185,28 @@ export interface AmendmentAsked {
 }
 
 /**
+ * Evidence a person gives from the page (since g146), as trame evidence takes it: on which node, its verdict (a word of
+ * the command line: passed, failed, adopted), who gives it and for whom, the row and language of a dataset reviewed, a
+ * note.
+ */
+export interface EvidenceAsked {
+  readonly node: string
+  readonly verdict: string
+  readonly by: string
+  readonly for?: string
+  readonly subject?: string
+  readonly language?: string
+  readonly note?: string
+}
+
+/** What evidence given does: why it is refused, or how many records it added and to which file. */
+export interface EvidenceAnswer {
+  readonly refused?: string
+  readonly recorded?: number
+  readonly file?: string
+}
+
+/**
  * What an amendment does: why it is refused, or what it changes (a heading, then its lines), the file it was recorded
  * in, whose approval it awaits.
  */
@@ -241,6 +263,11 @@ export interface CompiledProject {
    * refused or only previewed (since g136): given on the project a command runs for.
    */
   amend?(asked: AmendmentAsked): Promise<AmendmentAnswer>
+  /**
+   * Records evidence a person gives, as trame evidence does, on the project at the day it was prepared, unless it is
+   * refused (since g146): given on the project a command runs for.
+   */
+  evidence?(asked: EvidenceAsked): Promise<EvidenceAnswer>
 }
 
 /** What a command reaches of the engine that runs it (since g124). */

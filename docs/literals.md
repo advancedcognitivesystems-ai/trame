@@ -1,8 +1,8 @@
 # Literals
 
-*The values written in code bodies, found by the syntax reader with the queries of each language, on 1 December 2026.*
+*The values written in code bodies, found by the syntax reader with the queries of each language, on 30 October 2026.*
 
-> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 1945 declared by a catalog**
+> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 1950 declared by a catalog**
 
 A literal written in a body is an error of its node: its value belongs in the graph, with its meaning (a standard, a decision, a structure, a catalog), and the body receives it as a parameter. The text of a message catalog is what the catalog declares.
 
@@ -45,8 +45,8 @@ The text written in a message catalog is what the catalog declares: words said t
 | [Messages of the compiler](messages.md#CompilerMessages) | 115 | `` `${…} without a name: export it` `` `` `The required edge "${…}" is missing` `` `` `"${…}" must point to ${…}, not ${…}` `` |
 | [Messages of an advance](messages.md#AdvanceMessages) | 76 | `` `No generation in ${…}: see its README` `` `` `Generation in place: ${…}` `` `` `1. ${…} builds the library ${…}: the reference` `` |
 | [Words of Trame's views](messages.md#EngineViewWords) | 72 | `"en-GB"` `"Literals"` `"This engine does not record literals."` |
+| [Messages of the views](messages.md#ViewMessages) | 37 | `"?"` `"Complete declaration"` `"Answers on this graph, without crashing"` |
 | [Messages of the drivers](messages.md#DriverMessages) | 36 | `` `Access to the platform ("${…}"): reserved for implementations; go … `` `` `Hidden dependency: the body imports "${…}"; declare it as a parame… `` `"import() of a computed path"` |
-| [Messages of the views](messages.md#ViewMessages) | 32 | `"?"` `"Complete declaration"` `"Answers on this graph, without crashing"` |
 | [Messages of the laws](messages.md#LawMessages) | 27 | `"Complete declaration"` `"Answers on any value, without crashing"` `"A blocking hole has an owner"` |
 | [Roles of a literal](syntax.md#LiteralRoles) | 21 | `"index"` `"concatenation"` `"arithmetic"` |
 | [What the programs of Trame's SDLC say](sdlc.md#SdlcWords) | 17 | `` `Say who advances: trame advance ${…} <name> [${…}] [${…} "what cha… `` `` `The generation in place assembles ${…}` `` `` `The advance stopped: ${…} could not be assembled` `` |
