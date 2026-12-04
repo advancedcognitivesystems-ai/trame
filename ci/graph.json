@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-04",
   "nodes": [
     {
       "id": "github.GitHubActions",
@@ -790,10 +790,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "146",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g145"
+        "at": "../generations/g146"
       },
       "diagnostics": []
     },
@@ -1095,7 +1095,7 @@
       },
       "result": {
         "path": "src",
-        "code": "3a4d0301"
+        "code": "21e89aff"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1298,9 +1298,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.6.2"
+        "at": "../libs/commands/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -1324,9 +1324,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../libs/documents/releases/0.6.2"
+        "at": "../libs/documents/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -2094,6 +2094,11 @@
     {
       "from": "taken.PageTaken",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

@@ -10,7 +10,7 @@ import { RenderedOnce } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: the one whose views give
  * the documents the library renders.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "145", joins: "language", at: "../../generations/g145", serves: [RenderedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "146", joins: "language", at: "../../generations/g146", serves: [RenderedOnce] })
 
 /**
  * std

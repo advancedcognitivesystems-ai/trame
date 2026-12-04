@@ -42,7 +42,11 @@ export interface Markup {
   /** Before the key of a vocabulary value: the class of an outcome, a validity, a severity (a status: the page's). */
   prefixes: { outcome: string; validity: string; severity: string }
   /** What the page's script reads: the node a reference leads to, the document, the view a button opens, a figure to draw. */
-  attributes: { reference: string; doc: string; view: string; node: string; figure: string; amend: string; value: string; way: string; units: string }
+  attributes: {
+    reference: string; doc: string; view: string; node: string; figure: string; amend: string; value: string; way: string; units: string
+    /** The button that gives evidence on a card, and what evidence it takes (since documents 0.7.0). */
+    give: string; givable: string
+  }
   /** The rank of each heading: the title, a section at the top of a document, a card, a section further down. */
   headings: { title: number; section: number; card: number; nested: number }
 }
@@ -67,7 +71,7 @@ export const DocumentMarkup = decision<Markup>({
     prefixes: { outcome: "oc-", validity: "va-", severity: "sev-" },
     attributes: {
       reference: "data-ref", doc: "data-doc", view: "data-view", node: "data-node", figure: "data-figure",
-      amend: "data-amend", value: "data-value", way: "data-way", units: "data-units",
+      amend: "data-amend", value: "data-value", way: "data-way", units: "data-units", give: "data-give", givable: "data-givable",
     },
     headings: { title: 1, section: 2, card: 3, nested: 4 },
   },
@@ -158,12 +162,16 @@ export interface Around {
   json: { key: string; text: string; literal: string; number: string }
   /** The date a button of the side bar shows. */
   /** The date a button shows; the form that amends a value and its buttons, the fields it reads (since g86). */
-  attributes: { date: string; amendForm: string; preview: string; record: string; field: string }
+  attributes: { date: string; amendForm: string; preview: string; record: string; field: string; giveForm: string }
   /** The parts of that form: its result; its fields, named as trame dev reads what the page posts. */
   amend: {
     form: string
     result: string
     fields: { node: string; path: string; value: string; unit: string; why: string; by: string; from: string; source: string; dryRun: string }
+  }
+  /** The form that gives evidence (since documents 0.7.0): its fields, named as trame dev reads what the page posts. */
+  give: {
+    fields: { node: string; verdict: string; by: string; for: string; subject: string; language: string; note: string; signers: string }
   }
 }
 
@@ -182,10 +190,13 @@ export const AroundMarkup = decision<Around>({
       source: "source", terminal: "term", prompt: "t-prompt", json: "json", flash: "flash",
     },
     json: { key: "j-key", text: "j-str", literal: "j-lit", number: "j-num" },
-    attributes: { date: "data-date", amendForm: "data-amend-form", preview: "data-preview", record: "data-record", field: "data-field" },
+    attributes: { date: "data-date", amendForm: "data-amend-form", preview: "data-preview", record: "data-record", field: "data-field", giveForm: "data-give-form" },
     amend: {
       form: "amend", result: "amend-result",
       fields: { node: "node", path: "path", value: "value", unit: "unit", why: "why", by: "by", from: "from", source: "source", dryRun: "dryRun" },
+    },
+    give: {
+      fields: { node: "node", verdict: "verdict", by: "by", for: "for", subject: "subject", language: "language", note: "note", signers: "signers" },
     },
   },
 })

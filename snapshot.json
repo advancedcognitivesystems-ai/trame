@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-30",
+  "at": "2026-12-04",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -4716,7 +4716,7 @@
       "id": "packages.BashGrammar",
       "kind": "package",
       "title": "Grammar of Bash",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -4758,10 +4758,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.6.2"
+        "at": "libs/documents/releases/0.7.0"
       }
     },
     {
@@ -4788,10 +4788,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.6.2"
+        "at": "libs/commands/releases/0.7.0"
       }
     },
     {
@@ -5007,7 +5007,7 @@
       "id": "packages.YamlGrammar",
       "kind": "package",
       "title": "Grammar of YAML",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -5810,7 +5810,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -5868,7 +5868,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7299,6 +7299,20 @@
         "fingerprint": "ea41695685b31e27",
         "language": "shared",
         "archive": "c26fd2dff0531a1e"
+      }
+    },
+    {
+      "id": "releases.G146",
+      "kind": "release",
+      "title": "Generation 146",
+      "fields": {
+        "owner": "trame",
+        "version": "g146",
+        "date": "2026-12-04",
+        "what": "The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes",
+        "fingerprint": "91d9f0f2472f8805",
+        "language": "shared",
+        "archive": "ea8ac455a5f06264"
       }
     },
     {
@@ -9784,7 +9798,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -9951,7 +9965,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -18748,6 +18762,16 @@
     {
       "from": "releases.G145",
       "to": "releases.G144",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G146",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G146",
+      "to": "releases.G145",
       "kind": "assembledBy"
     },
     {

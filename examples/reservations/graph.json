@@ -2865,7 +2865,7 @@
       },
       "result": {
         "path": "src",
-        "code": "4d11beca"
+        "code": "61601dd2"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -4827,6 +4827,11 @@
     {
       "from": "taken.PageTaken",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

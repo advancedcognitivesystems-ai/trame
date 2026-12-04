@@ -1,8 +1,8 @@
 # Technical choices
 
-*What answers each port in each environment on 1 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 4 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **12 technical choices for 28 ports, in 4 environments**
+> **12 technical choices for 29 ports, in 4 environments**
 
 | Port | Test | Served | Local | Browser |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@
 | [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
 | [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
 | [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
+| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | — | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
 | [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
 | [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
 | [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
@@ -159,7 +160,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### Files in Markdown, the terminal in text
 
-`DocumentsAsFiles` · `src/scenarios.ts:214` · status: **held**
+`DocumentsAsFiles` · `src/scenarios.ts:215` · status: **held**
 
 In the library's scenarios, the documents a command writes as files are in Markdown with Mermaid figures, and what it prints is plain text with figures as text, as libs/documents plays them.
 
@@ -183,7 +184,7 @@ Context: A command writes its documents with the renderers of libs/documents, in
 
 ### Figures in Mermaid and in text
 
-`FiguresOfTheDocuments` · `src/scenarios.ts:227` · status: **held**
+`FiguresOfTheDocuments` · `src/scenarios.ts:228` · status: **held**
 
 In the library's scenarios, the figures of the files are Mermaid diagrams, those of the terminal lines of text.
 
@@ -207,7 +208,7 @@ Context: Each syntax reaches its figures through a port of its own, chosen apart
 
 ### In the language libs/documents decided
 
-`DocumentsLanguage` · `src/scenarios.ts:240` · status: **held**
+`DocumentsLanguage` · `src/scenarios.ts:241` · status: **held**
 
 In the library's scenarios, the documents are written in the language libs/documents decides, as in every project.
 
@@ -230,7 +231,7 @@ Context: The documents speak the views' language, which libs/documents decides (
 
 ### The page, as a project makes it
 
-`PageAsAProjectMakesIt` · `src/scenarios.ts:258` · status: **held**
+`PageAsAProjectMakesIt` · `src/scenarios.ts:259` · status: **held**
 
 In the library's scenarios, a document in the page is written in HTML with its figures in SVG; the page's style sheets are read beside libs/documents, the graph it carries packed with gzip, what it writes read back by the engine that plays the scenarios; the server, the clock and the lines a command prints as it goes are kept in memory, a wait is the machine's.
 
@@ -257,7 +258,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### The page's files and its reading, as on a machine
 
-`PageFilesAsOnAMachine` · `src/scenarios.ts:272` · status: **held**
+`PageFilesAsOnAMachine` · `src/scenarios.ts:273` · status: **held**
 
 In the library's scenarios, the page's style sheets are read beside libs/documents, the graph it carries is packed with gzip, and what it writes is read back by the engine that plays the scenarios.
 
@@ -282,7 +283,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### Waiting as a person would
 
-`WaitingOnTheMachine` · `src/scenarios.ts:285` · status: **held**
+`WaitingOnTheMachine` · `src/scenarios.ts:286` · status: **held**
 
 In the library's scenarios, a wait is the machine's: trame dev waits before it compiles again.
 
@@ -305,7 +306,7 @@ Context: A wait kept in memory would call at once what trame dev waits for.
 
 ### The small project, served
 
-`ServedFromTheSmallProject` · `src/scenarios.ts:320` · status: **held**
+`ServedFromTheSmallProject` · `src/scenarios.ts:324` · status: **held**
 
 In the scenarios of the page's commands, the project at hand is the small project made for a page.
 
@@ -392,6 +393,7 @@ Takes [The page in a browser](../.trame/documents/docs/compositions.md#ThePageIn
 |---|---|---|
 | [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) | an implementation |
 | [Decompression](../.trame/documents/docs/browser.md#Decompression) | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) | an implementation |
+| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) | an implementation |
 | [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) | an implementation |
 | [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) | an implementation |
 | [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) | an implementation |
@@ -401,7 +403,7 @@ Takes [The page in a browser](../.trame/documents/docs/compositions.md#ThePageIn
 Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 
 - Decided by: trame
-- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading), [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow), [Local storage](../.trame/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments), [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression)
+- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading), [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow), [Local storage](../.trame/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence), [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression)
 - Takes: [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser)
 - In: [Browser](taken.md#Browser)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

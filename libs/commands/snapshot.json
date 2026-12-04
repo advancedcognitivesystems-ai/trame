@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01",
+  "at": "2026-12-04",
   "nodes": [
     {
       "id": "commands.Build",
@@ -407,10 +407,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../documents/releases/0.6.2"
+        "at": "../documents/releases/0.7.0"
       }
     },
     {
@@ -433,9 +433,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "146",
         "joins": "language",
-        "at": "../../generations/g145"
+        "at": "../../generations/g146"
       }
     },
     {
@@ -602,6 +602,19 @@
       }
     },
     {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-04",
+        "what": "trame dev records the evidence the page gives, through the engine's API (g146), at its address of evidence",
+        "fingerprint": "cae8a482c20f7588",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
@@ -742,6 +755,7 @@
             "trame.lock"
           ],
           "refused": "amended nowhere in a scenario",
+          "unrecorded": "recorded nowhere in a scenario",
           "port": "4171"
         }
       }
@@ -1031,7 +1045,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1078,7 +1092,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -1097,7 +1111,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1107,7 +1121,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1468,6 +1482,11 @@
     },
     {
       "from": "releases.R0_6_2",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },

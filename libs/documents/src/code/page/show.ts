@@ -9,9 +9,9 @@ import {
   BlockType, BundleMode, ChangeWay, DateRole, EvidenceSource, FigureType, ViewGroup, ViewScope,
   addDays, formatDate, formatDateShort, fullDate, movedTo,
 } from "#trame/kernel"
-import type { Bundle, Document, Figure, Payload, ProvidedBy } from "#trame/kernel"
+import type { Bundle, Document, Figure, GivableEvidence, Payload, ProvidedBy } from "#trame/kernel"
 import type { Handler } from "#trame/kinds/entry-point"
-import type { PageWindow, PageMemory, GraphFeed, Decompression, PageAmendments } from "../../browser"
+import type { PageWindow, PageMemory, GraphFeed, Decompression, PageAmendments, PageEvidence } from "../../browser"
 import type { Html, Aria } from "#std/html"
 import type { AttributeSelector, AttributePresence, SelectorList, ClassSelector } from "../../html"
 import type { HtmlElement, EscapedText } from "../../html"
@@ -37,6 +37,7 @@ export interface Deps {
   feed: GraphFeed
   unpacking: Decompression
   amendments: PageAmendments
+  evidence: PageEvidence
   explorer: ExplorerApi
   common: CommonApi
   page: ProvidedBy<typeof ThePage>
@@ -71,7 +72,7 @@ export interface Deps {
 }
 
 const body = (deps: Deps): Handler => {
-  const { window, memory, feed, unpacking, amendments, explorer, common, page, regions, modes, highlighting, markup, around, ids, slots, html, aria, events, view, iso, file } = deps
+  const { window, memory, feed, unpacking, amendments, evidence, explorer, common, page, regions, modes, highlighting, markup, around, ids, slots, html, aria, events, view, iso, file } = deps
   const { element, escape, attribute, presence, selectors, classSelector, words } = deps
   const { classes: em, attributes: ea, ids: explorerIds } = deps.explorerMarkup
   const { parts } = deps.punctuation
@@ -219,6 +220,8 @@ const body = (deps: Deps): Handler => {
     drawFigures(el, d)
     // In trame dev, a value of a card may be amended.
     if (amendments.available()) el.querySelectorAll<HTMLElement>(presence(markup.attributes.amend)).forEach((b) => (b.hidden = false))
+    // In trame dev, evidence may be given on a check by hand, a review, an adoption (since documents 0.7.0).
+    if (evidence.available()) el.querySelectorAll<HTMLElement>(presence(markup.attributes.give)).forEach((b) => (b.hidden = false))
   }
 
   // Amending a value, in trame dev (since g86): a form under the card's buttons, which trame dev answers. -------------
@@ -283,6 +286,63 @@ const body = (deps: Deps): Handler => {
       ...(answer.file ? [words.amendRecorded(answer.file)] : []),
       ...(answer.awaits ? [words.amendAwaits(answer.awaits)] : []),
     ]
+    if (out) out.textContent = lines.join(file.endOfLine)
+  }
+
+  // Giving evidence, in trame dev (since documents 0.7.0): a form under the card's buttons, which trame dev records. ----
+
+  const given = around.give.fields
+  const choice = (name: string, options: readonly { value: string; label: string }[]) =>
+    element(html.select, { [html.name]: name }, concat(options.map((x) => element(html.option, { [html.value]: escape(x.value) }, escape(x.label)))))
+  const entry = (label: string, control: string) => element(html.dt, none, element(html.label, none, escape(label))) + element(html.dd, none, control)
+
+  function openEvidence(button: HTMLElement) {
+    const holder = button.parentElement
+    const next = holder?.nextElementSibling
+    if (next?.hasAttribute(around.attributes.giveForm)) return void next.remove()
+    const givable = JSON.parse(optional(button.getAttribute(markup.attributes.givable))) as GivableEvidence
+    const signers = givable.signers.map((s) => element(html.option, { [html.value]: escape(s) }, empty))
+    const listed = optional(button.getAttribute(markup.attributes.node)) + given.signers
+    const subjects = givable.subjects ?? []
+    const form = element(html.form, {
+      [html.class]: around.amend.form, [around.attributes.giveForm]: true, [markup.attributes.node]: escape(optional(button.getAttribute(markup.attributes.node))),
+    }, concat([
+      element(html.dl, { [html.class]: markup.classes.facts }, concat([
+        entry(words.giveVerdict(), choice(given.verdict, givable.verdicts.map((v) => ({ value: v.verdict, label: v.label })))),
+        entry(words.giveBy(), element(html.input, { [html.name]: given.by, [html.type]: html.textType, [html.list]: escape(listed) }, empty) +
+          element(html.datalist, { [html.id]: escape(listed) }, concat(signers))),
+        entry(words.giveFor(), element(html.input, { [html.name]: given.for, [html.type]: html.textType }, empty)),
+        any(subjects)
+          ? entry(words.giveRow(), choice(given.subject, [
+            { value: empty, label: words.giveEveryRow() },
+            ...subjects.map((s) => ({ value: JSON.stringify(s), label: concat([s.row, ...(s.language === undefined ? [] : [html.space, s.language])]) })),
+          ]))
+          : empty,
+        entry(words.giveNote(), element(html.input, { [html.name]: given.note, [html.type]: html.textType }, empty)),
+      ])),
+      element(html.button, { [html.type]: html.buttonType, [html.class]: markup.classes.viewButton, [around.attributes.record]: true }, escape(words.giveRecord())),
+      element(html.pre, { [html.class]: around.amend.result }, empty),
+    ]))
+    const made = doc.createElement(html.div)
+    made.innerHTML = form
+    const [built] = made.children
+    if (built) holder?.after(built)
+  }
+
+  async function sendEvidence(form: HTMLElement) {
+    const read = (name: string) => form.querySelector<HTMLInputElement>(attribute(html.name, name))?.value
+    const out = form.querySelector<HTMLElement>(classSelector(around.amend.result))
+    if (out) out.textContent = words.giveSending()
+    const row = read(given.subject)
+    const subject = row ? (JSON.parse(row) as { row: string; language?: string }) : undefined
+    const forWhom = read(given.for)
+    const note = read(given.note)
+    const answer = await evidence.give({
+      [given.node]: form.getAttribute(markup.attributes.node), [given.verdict]: read(given.verdict), [given.by]: read(given.by),
+      ...(forWhom ? { [given.for]: forWhom } : {}), ...(note ? { [given.note]: note } : {}),
+      ...(subject ? { [given.subject]: subject.row, ...(subject.language === undefined ? {} : { [given.language]: subject.language }) } : {}),
+    })
+    const lines = [...(answer.refused ? [answer.refused] : []), ...(answer.file ? [words.giveRecorded(answer.file)] : [])]
     if (out) out.textContent = lines.join(file.endOfLine)
   }
 
@@ -589,10 +649,20 @@ const body = (deps: Deps): Handler => {
       openAmendment(amend)
       return true
     }
+    const give = near(target, markup.attributes.give)
+    if (give) {
+      openEvidence(give)
+      return true
+    }
     const asked = near(target, around.attributes.preview) ?? near(target, around.attributes.record)
     const form = asked?.closest<HTMLElement>(presence(around.attributes.amendForm))
     if (asked && form) {
       void sendAmendment(form, asked.hasAttribute(around.attributes.preview))
+      return true
+    }
+    const giving = asked?.closest<HTMLElement>(presence(around.attributes.giveForm))
+    if (asked && giving) {
+      void sendEvidence(giving)
       return true
     }
     const ref = near(target, markup.attributes.reference)

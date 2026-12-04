@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -1951,7 +1951,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **unknown**
+Package · `BashGrammar` · **held**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -1987,10 +1987,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.6.2
+- Its path: libs/documents/releases/0.7.0
 - Serves: A single source of truth
 
 ### esbuild
@@ -2009,10 +2009,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.6.2
+- Its path: libs/commands/releases/0.7.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2139,7 +2139,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **unknown**
+Package · `YamlGrammar` · **held**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2484,7 +2484,7 @@ Implementation · `TsxLoader` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **unknown**
+Implementation · `WebTreeSitter` · **held**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2635,7 +2635,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **unknown**
+Technical choice · `TreeSitterReads` · **held**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -3849,6 +3849,20 @@ Release · `G145`
 - Language archived: c26fd2dff0531a1e
 - Releases: Trame on the command line
 - Assembled by: Generation 144
+
+### Generation 146
+
+Release · `G146`
+
+- Released by: trame
+- Version: g146
+- Released on: 2026-12-04
+- What changes: The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes
+- Fingerprint: 91d9f0f2472f8805
+- Language: shared
+- Language archived: ea8ac455a5f06264
+- Releases: Trame on the command line
+- Assembled by: Generation 145
 
 ### Generation 15
 
@@ -5716,7 +5730,7 @@ Artefact · `GraphPage` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -5819,7 +5833,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

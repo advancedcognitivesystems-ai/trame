@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-04",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -65,7 +65,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "145",
+        "version": "146",
         "joins": "language",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "34cc3edd"
+        "code": "532a14e0"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -277,7 +277,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "registry"
       },
@@ -303,7 +303,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "registry"
       },
@@ -781,6 +781,11 @@
     {
       "from": "taken.PageTaken",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

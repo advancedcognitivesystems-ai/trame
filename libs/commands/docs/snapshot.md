@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Commands · Commands
 
@@ -199,10 +199,10 @@ Package · `Documents`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../documents/releases/0.6.2
+- Its path: ../documents/releases/0.7.0
 - Serves: Commands every project runs, written once
 
 ### The judgment
@@ -223,9 +223,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 145
+- Version: 146
 - How it joins the graph: language
-- Its path: ../../generations/g145
+- Its path: ../../generations/g146
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -381,6 +381,18 @@ Release · `R0_6_2`
 - Language: shared
 - Serves: Commands every project runs, written once
 
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-04
+- What changes: trame dev records the evidence the page gives, through the engine's API (g146), at its address of evidence
+- Fingerprint: cae8a482c20f7588
+- Language: shared
+- Serves: Commands every project runs, written once
+
 ## Commands · Scenarios
 
 ### The small project's page
@@ -388,7 +400,7 @@ Release · `R0_6_2`
 Decision · `PageSample`
 
 - Decided by: trame
-- Value: { program: trame, script: start(), instant: 2026-11-26T08:00:00.000Z, watched: src/, trame.lock, refused: amended nowhere in a scenario, port: 4171 }
+- Value: { program: trame, script: start(), instant: 2026-11-26T08:00:00.000Z, watched: src/, trame.lock, refused: amended nowhere in a scenario, unrecorded: recorded nowhere in a scenario, port: 4171 }
 
 ### Views the scenarios ask for
 
@@ -648,7 +660,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/commands-pull-request.yml
@@ -658,7 +670,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -666,7 +678,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -675,7 +687,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

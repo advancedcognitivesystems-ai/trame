@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 145
+- Version: 146
 - How it joins the graph: language
-- Its path: ../../generations/g145
+- Its path: ../../generations/g146
 - Serves: Data described once
 
 ### The people of the repository
@@ -819,9 +819,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.2
+- Its path: ../commands/releases/0.7.0
 - Serves: Data described once
 
 ### documents
@@ -830,9 +830,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.6.2
+- Its path: ../documents/releases/0.7.0
 - Serves: Data described once
 
 ### What the libraries offer, taken: CommandsOnAMachine

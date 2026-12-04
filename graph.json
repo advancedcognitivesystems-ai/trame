@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-30",
+  "generated": "2026-12-04",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -534,9 +534,7 @@
       "result": {
         "adopted": "86a21de0"
       },
-      "diagnostics": [
-        "warning: Adopts The page is assembled and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence browser.OurPageAssembled adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "browser.TheBrowserRunsThePage",
@@ -642,7 +640,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g146 |   ✓ reservations runs g146 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g147 |   ✓ reservations runs g147 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -4119,9 +4117,7 @@
       "result": {
         "adopted": "3227d2c7"
       },
-      "diagnostics": [
-        "warning: Adopts The documents' choices, taken whole and The documents speak the views' language: its owner has not adopted it yet (trame evidence documents.PunctuationOfTheLanguage adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "documents.VisibleText",
@@ -5843,7 +5839,7 @@
       "kind": "package",
       "title": "Grammar of Bash",
       "source": "src/packages.ts:68",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -5851,9 +5847,7 @@
         "url": "https://www.npmjs.com/package/tree-sitter-bash",
         "declaredEffects": []
       },
-      "diagnostics": [
-        "warning: No report yet: trame audit asks the registry"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.ContinuousIntegration",
@@ -5893,10 +5887,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.6.2"
+        "at": "libs/documents/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -5927,10 +5921,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.6.2"
+        "at": "libs/commands/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -6176,7 +6170,7 @@
       "kind": "package",
       "title": "Grammar of YAML",
       "source": "src/packages.ts:74",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -6184,9 +6178,7 @@
         "url": "https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml",
         "declaredEffects": []
       },
-      "diagnostics": [
-        "warning: No report yet: trame audit asks the registry"
-      ]
+      "diagnostics": []
     },
     {
       "id": "page.PageBundle",
@@ -7085,7 +7077,7 @@
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
       "source": "src/platform.ts:487",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -7151,7 +7143,7 @@
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
       "source": "src/platform.ts:111",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7231,9 +7223,7 @@
       "result": {
         "adopted": "00c7505b"
       },
-      "diagnostics": [
-        "warning: Adopts The commands, taken whole and A library offers commands, a project chooses them: its owner has not adopted it yet (trame evidence principles.CommandsFromLibraries adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.DataAsDatasets",
@@ -7300,9 +7290,7 @@
       "result": {
         "adopted": "bff16b86"
       },
-      "diagnostics": [
-        "warning: Adopts The engine is a provider: its owner has not adopted it yet (trame evidence principles.EngineProvidesForTrame adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.EveryLiteralDeclared",
@@ -7339,9 +7327,7 @@
       "result": {
         "adopted": "8086158a"
       },
-      "diagnostics": [
-        "warning: Adopts A record is sealed with what it says: its owner has not adopted it yet (trame evidence principles.EvidenceSealed adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.GenerationLayer",
@@ -7637,9 +7623,7 @@
       "result": {
         "adopted": "77fb40f5"
       },
-      "diagnostics": [
-        "warning: Adopts A repository is set by its project's graph and The SDLC's tooling is realized once: its owner has not adopted it yet (trame evidence principles.SdlcWithStdTooling adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.ShippedThroughTheGraph",
@@ -8810,6 +8794,22 @@
         "fingerprint": "ea41695685b31e27",
         "language": "shared",
         "archive": "c26fd2dff0531a1e"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.G146",
+      "kind": "release",
+      "title": "Generation 146",
+      "source": "src/releases.ts:2170",
+      "fields": {
+        "owner": "trame",
+        "version": "g146",
+        "date": "2026-12-04",
+        "what": "The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes",
+        "fingerprint": "91d9f0f2472f8805",
+        "language": "shared",
+        "archive": "ea8ac455a5f06264"
       },
       "diagnostics": []
     },
@@ -10400,9 +10400,7 @@
       "result": {
         "adopted": "dd7e8853"
       },
-      "diagnostics": [
-        "warning: Adopts One renderer, its syntax a choice: its owner has not adopted it yet (trame evidence rendering.RenderedByTheLibrary adopted --by trame)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rendering.TerminalFiguresAsText",
@@ -11254,7 +11252,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "440036a8"
+        "code": "5300cc7b"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11270,7 +11268,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "063f3022"
+        "code": "45e63941"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11327,7 +11325,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "93dc291d"
+        "code": "dbabc7fe"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -11383,7 +11381,7 @@
       },
       "result": {
         "path": "trame-page.html",
-        "code": "d0f828d1"
+        "code": "1a44727d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -11412,7 +11410,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "43586d0d"
+        "code": "afdbacfe"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -12219,7 +12217,7 @@
         "code": "1b5a8d9f"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -13028,9 +13026,7 @@
         "warning: To ship: The graph page is unknown",
         "warning: To ship: The candidate plays the laws is unknown",
         "warning: To ship: The candidate runs on the machine is unknown",
-        "warning: To ship: The graph page opens is unknown",
-        "warning: To ship: Grammar of Bash is unknown",
-        "warning: To ship: Grammar of YAML is unknown"
+        "warning: To ship: The graph page opens is unknown"
       ]
     },
     {
@@ -13230,10 +13226,10 @@
         "owner": "trame"
       },
       "result": {
-        "code": "51afa6d3"
+        "code": "a7b1c45b"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -13276,7 +13272,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:440",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -13286,9 +13282,7 @@
         "path": ".github/workflows/trame-pull-request.yml",
         "code": "3870fce1"
       },
-      "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ReadTheRepositorySettings",
@@ -13407,10 +13401,10 @@
         "owner": "trame"
       },
       "result": {
-        "code": "ce1e5642"
+        "code": "4355f061"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -13534,7 +13528,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:580",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -13547,9 +13541,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SdlcInMemory",
@@ -13647,10 +13639,10 @@
       },
       "result": {
         "path": "src",
-        "code": "05eda5b4"
+        "code": "b1535c14"
       },
       "diagnostics": [
-        "warning: Not built yet: trame ship builds it"
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
       ]
     },
     {
@@ -15438,6 +15430,11 @@
     {
       "from": "browser.TheBrowserRunsThePage",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "browser.TheBrowserRunsThePage",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {
@@ -25503,6 +25500,16 @@
     {
       "from": "releases.G145",
       "to": "releases.G144",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G146",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G146",
+      "to": "releases.G145",
       "kind": "assembledBy"
     },
     {

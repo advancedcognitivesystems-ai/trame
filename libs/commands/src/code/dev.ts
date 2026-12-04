@@ -1,7 +1,7 @@
 // trame dev: the page served, the project compiled at each date in a fresh process, again after each save, the open page
 // told on a stream of events. A compilation refused erases nothing: the page keeps the last valid graph and shows the
 // error. The page may amend a chosen value: the engine prepares the amendment, then records it unless refused or only
-// previewed. The server stays open: the command answers once the first compilation is done, the program keeps serving.
+// previewed; and give evidence, which the engine records as trame evidence does (since commands 0.7.0). The server stays open: the command answers once the first compilation is done, the program keeps serving.
 
 import { BlockType, BundleMode } from "#trame/kernel"
 import type { BodyOf, Bundle, Payload } from "#trame/kernel"
@@ -89,6 +89,23 @@ const body: BodyOf<typeof Dev> = (deps) => async (req) => {
         })().catch((e: unknown) => {
           res.writeHead(h.serverError, { [h.contentType]: media.jsonUtf8 })
           res.end(JSON.stringify({ refused: (e as Error).message, lines: [] }))
+        })
+      })
+      return
+    }
+    // Evidence the page gives (since commands 0.7.0): recorded by the engine as trame evidence records it.
+    if (url === service.evidence && request.method === h.post && compiled.evidence) {
+      const give = compiled.evidence
+      const chunks: string[] = []
+      request.on(node.data, (chunk) => void chunks.push(String(chunk)))
+      request.on(node.end, () => {
+        void (async () => {
+          const answer = await give(JSON.parse(concat(chunks)))
+          res.writeHead(h.ok, { [h.contentType]: media.jsonUtf8 })
+          res.end(JSON.stringify(answer))
+        })().catch((e: unknown) => {
+          res.writeHead(h.serverError, { [h.contentType]: media.jsonUtf8 })
+          res.end(JSON.stringify({ refused: (e as Error).message }))
         })
       })
       return

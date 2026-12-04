@@ -123,7 +123,9 @@ const body = (deps: Deps): DocumentSyntax => {
       ])
       // A value a person may amend: a button that carries it, which the page shows where it can amend (in trame dev).
       const amendable = c.amendable ?? []
-      const views = any(c.views) || any(amendable)
+      // Evidence a person may give on it (a check by hand, a review, an adoption): a button that carries what it takes.
+      const givable = c.givable
+      const views = any(c.views) || any(amendable) || givable !== undefined
         ? classed(html.div, classes.views, concat([
           ...c.views.map((v) => element(html.button,
             { [html.type]: html.buttonType, [html.class]: classes.viewButton, [attributes.view]: escape(v.name), [attributes.node]: escape(c.ref) },
@@ -133,6 +135,10 @@ const body = (deps: Deps): DocumentSyntax => {
             [attributes.amend]: escape(a.field), [attributes.node]: escape(c.ref), [attributes.way]: escape(a.way),
             [attributes.value]: escape(JSON.stringify(a.value ?? null)), [attributes.units]: escape(JSON.stringify(a.units ?? [])),
           }, escape(messages.amendButton(a.label)))),
+          when(givable, (g) => element(html.button, {
+            [html.type]: html.buttonType, [html.class]: classes.viewButton + html.space + classes.amendButton, [html.hidden]: true,
+            [attributes.give]: escape(c.ref), [attributes.node]: escape(c.ref), [attributes.givable]: escape(JSON.stringify(g)),
+          }, escape(messages.giveButton()))),
         ]))
         : empty
       const facts = [

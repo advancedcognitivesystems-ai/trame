@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 1 December 2026, and what they own.*
+*What each person must decide, settle or watch on 4 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 235 |
+| trame | 0 | 0 | 4 | 238 |
 
 <a id="trame"></a>
 
@@ -37,6 +37,7 @@
 | [Typography](appearance.md#Typography) | Decision |  |
 | [Amendments sent to trame dev](browser.md#BrowserAmendments) | Implementation |  |
 | [The browser's gzip](browser.md#BrowserDecompression) | Implementation |  |
+| [Evidence sent to trame dev](browser.md#BrowserEvidence) | Implementation |  |
 | [The globals of the page, and trame dev](browser.md#BrowserFeed) | Implementation |  |
 | [Local storage](browser.md#BrowserMemory) | Implementation |  |
 | [The browser's window](browser.md#BrowserWindow) | Implementation |  |
@@ -45,6 +46,7 @@
 | [Feed of the graph](browser.md#GraphFeed) | Port |  |
 | [Amendments from the page](browser.md#PageAmendments) | Port |  |
 | [The page in a browser](browser.md#PageApp) | Component |  |
+| [Evidence from the page](browser.md#PageEvidence) | Port |  |
 | [Memory of the page](browser.md#PageMemory) | Port |  |
 | [Window of the page](browser.md#PageWindow) | Port |  |
 | [Show the graph](browser.md#ShowGraph) | Entry point | **unknown** |
@@ -181,6 +183,7 @@
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
 | [Version 0.6.2](releases.md#R0_6_2) | Release |  |
+| [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [Documents at a terminal](rendering.md#AnswersAtATerminal) | Function | **held** |
 | [Documents in Markdown](rendering.md#AnswersInMarkdown) | Function | **held** |
 | [Common rendering](rendering.md#Common) | Function | **held** |

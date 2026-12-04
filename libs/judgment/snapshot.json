@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01",
+  "at": "2026-12-04",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -725,9 +725,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../commands/releases/0.6.2"
+        "at": "../commands/releases/0.7.0"
       }
     },
     {
@@ -750,9 +750,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../documents/releases/0.6.2"
+        "at": "../documents/releases/0.7.0"
       }
     },
     {
@@ -762,9 +762,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "146",
         "joins": "language",
-        "at": "../../generations/g145"
+        "at": "../../generations/g146"
       }
     },
     {

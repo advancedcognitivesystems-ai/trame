@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -144,6 +144,13 @@ Port · `PageAmendments`
 - Owner: trame
 - Declared effects: { available: display, send: network, asynchronous }
 
+### Evidence from the page
+
+Port · `PageEvidence`
+
+- Owner: trame
+- Declared effects: { available: display, give: network, asynchronous }
+
 ### Memory of the page
 
 Port · `PageMemory`
@@ -173,10 +180,10 @@ Entry point · `ShowGraph` · **unknown**
 
 - Owner: trame
 - Trigger: { type: load }
-- Parameters: { window: browser.PageWindow, memory: browser.PageMemory, feed: browser.GraphFeed, unpacking: browser.Decompression, amendments: browser.PageAmendments, explorer: browser.ExplorerFigures, common: rendering.Common, page: page.ThePage, regions: page.PageRegions, modes: page.RenderingModes, highlighting: page.MachineHighlighting, markup: markup.DocumentMarkup, around: markup.AroundMarkup, explorerMarkup: markup.ExplorerMarkup, drawing: appearance.ExplorerDrawing, ids: rendering.DocumentIds, slots: rendering.SentenceSlots, punctuation: language.Punctuation, language: language.DocumentLanguage, html: std/html.Html, aria: std/html.Aria, events: std/web.UiEvents, view: std/web.CssomView, iso: std/measures.Iso8601, file: std/text.TextFile, element: html.HtmlElement, escape: html.EscapedText, attribute: html.AttributeSelector, presence: html.AttributePresence, selectors: html.SelectorList, classSelector: html.ClassSelector, words: page.PageWords, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Parameters: { window: browser.PageWindow, memory: browser.PageMemory, feed: browser.GraphFeed, unpacking: browser.Decompression, amendments: browser.PageAmendments, evidence: browser.PageEvidence, explorer: browser.ExplorerFigures, common: rendering.Common, page: page.ThePage, regions: page.PageRegions, modes: page.RenderingModes, highlighting: page.MachineHighlighting, markup: markup.DocumentMarkup, around: markup.AroundMarkup, explorerMarkup: markup.ExplorerMarkup, drawing: appearance.ExplorerDrawing, ids: rendering.DocumentIds, slots: rendering.SentenceSlots, punctuation: language.Punctuation, language: language.DocumentLanguage, html: std/html.Html, aria: std/html.Aria, events: std/web.UiEvents, view: std/web.CssomView, iso: std/measures.Iso8601, file: std/text.TextFile, element: html.HtmlElement, escape: html.EscapedText, attribute: html.AttributeSelector, presence: html.AttributePresence, selectors: html.SelectorList, classSelector: html.ClassSelector, words: page.PageWords, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: A graph shown in a page, for every project
 - Part of: The page in a browser
-- Depends on: Window of the page, Memory of the page, Feed of the graph, Decompression, Amendments from the page, Explorer of a graph, Common rendering, The page, Regions of the page, The renderings of a document, Files for tools in the page, Documents in the page, Around the documents, The explorer of a graph, Drawing of the explorer, Names of the documents, Places in a sentence, Punctuation, The language of the documents, HTML element, Escaped text, Attribute selector, Attribute presence, Selector list, Class selector, Words of the page
+- Depends on: Window of the page, Memory of the page, Feed of the graph, Decompression, Amendments from the page, Evidence from the page, Explorer of a graph, Common rendering, The page, Regions of the page, The renderings of a document, Files for tools in the page, Documents in the page, Around the documents, The explorer of a graph, Drawing of the explorer, Names of the documents, Places in a sentence, Punctuation, The language of the documents, HTML element, Escaped text, Attribute selector, Attribute presence, Selector list, Class selector, Words of the page
 
 ### Amendments sent to trame dev
 
@@ -195,6 +202,15 @@ Implementation · `BrowserDecompression`
 - Parameters: { packing: page.PackedGraph, ecma: std/ecmascript.EcmaScript }
 - Implements: Decompression
 - Depends on: A page carries its graph compressed
+
+### Evidence sent to trame dev
+
+Implementation · `BrowserEvidence`
+
+- Owner: trame
+- Parameters: { page: page.ThePage, service: page.DevService, http: std/web.Http, media: std/web.MediaTypes }
+- Implements: Evidence from the page
+- Depends on: The page, What trame dev serves
 
 ### The globals of the page, and trame dev
 
@@ -273,7 +289,7 @@ Technical choice · `ThePageInABrowser`
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 - Consequences: The browser's globals appear only in these implementations.
 - Rejected: A framework for the page, a dependency, and its own way of writing the page, for a page that writes HTML strings and listens to a few events; Libraries for storage and decompression, every browser the page targets has local storage and gzip
-- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, The browser's gzip
+- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, Evidence sent to trame dev, The browser's gzip
 - Takes: In the language decided
 - Serves: A graph shown in a page, for every project
 
@@ -928,14 +944,14 @@ Syntax element · `TableRow` · **held**
 Decision · `AroundMarkup`
 
 - Decided by: trame
-- Value: { classes: { busy: busy, failed: failed, dot: dot, badge: badge, zero: zero, title: t, file: f, nodePick: node-pick, nodeViews: node-views, error: error, changes: changes, wide: wide, source: source, terminal: term, prompt: t-prompt, json: json, flash: flash }, json: { key: j-key, text: j-str, literal: j-lit, number: j-num }, attributes: { date: data-date, amendForm: data-amend-form, preview: data-preview, record: data-record, field: data-field }, amend: { form: amend, result: amend-result, fields: { node: node, path: path, value: value, unit: unit, why: why, by: by, from: from, source: source, dryRun: dryRun } } }
+- Value: { classes: { busy: busy, failed: failed, dot: dot, badge: badge, zero: zero, title: t, file: f, nodePick: node-pick, nodeViews: node-views, error: error, changes: changes, wide: wide, source: source, terminal: term, prompt: t-prompt, json: json, flash: flash }, json: { key: j-key, text: j-str, literal: j-lit, number: j-num }, attributes: { date: data-date, amendForm: data-amend-form, preview: data-preview, record: data-record, field: data-field, giveForm: data-give-form }, amend: { form: amend, result: amend-result, fields: { node: node, path: path, value: value, unit: unit, why: why, by: by, from: from, source: source, dryRun: dryRun } }, give: { fields: { node: node, verdict: verdict, by: by, for: for, subject: subject, language: language, note: note, signers: signers } } }
 
 ### Documents in the page
 
 Decision · `DocumentMarkup`
 
 - Decided by: trame
-- Value: { classes: { reference: ref, open: open, rule: rule, pill: pill, published: pub, severity: sev, person: person, card: card, history: history, repealed: repealed, meta: meta, views: views, viewButton: chip-btn, nature: nature, inactive: inactive, facts: facts, resolution: resolution, child: child, tableWrap: table-wrap, code: code, codeSource: code-source, checksTitle: checks-title, validity: validity, summary: summary, intro: intro, figure: figure, figureScroll: figure-scroll, amendButton: amend-btn }, prefixes: { outcome: oc-, validity: va-, severity: sev- }, attributes: { reference: data-ref, doc: data-doc, view: data-view, node: data-node, figure: data-figure, amend: data-amend, value: data-value, way: data-way, units: data-units }, headings: { title: 1, section: 2, card: 3, nested: 4 } }
+- Value: { classes: { reference: ref, open: open, rule: rule, pill: pill, published: pub, severity: sev, person: person, card: card, history: history, repealed: repealed, meta: meta, views: views, viewButton: chip-btn, nature: nature, inactive: inactive, facts: facts, resolution: resolution, child: child, tableWrap: table-wrap, code: code, codeSource: code-source, checksTitle: checks-title, validity: validity, summary: summary, intro: intro, figure: figure, figureScroll: figure-scroll, amendButton: amend-btn }, prefixes: { outcome: oc-, validity: va-, severity: sev- }, attributes: { reference: data-ref, doc: data-doc, view: data-view, node: data-node, figure: data-figure, amend: data-amend, value: data-value, way: data-way, units: data-units, give: data-give, givable: data-givable }, headings: { title: 1, section: 2, card: 3, nested: 4 } }
 - Rejected: Inline styles, the page's themes and its narrow screen change the look, which a style sheet does once; One heading rank per level, below a card, the ranks run out, and the outline of a long document is unreadable
 
 ### The explorer of a graph
@@ -1164,9 +1180,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 145
+- Version: 146
 - How it joins the graph: language
-- Its path: ../../generations/g145
+- Its path: ../../generations/g146
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1457,7 +1473,7 @@ Syntax element · `Theme` · **held**
 Decision · `DevService`
 
 - Decided by: trame
-- Value: { page: /, /index.html, bundle: /bundle.json, events: /events, amend: /amend, compiling: compiling, ready: bundle, host: localhost }
+- Value: { page: /, /index.html, bundle: /bundle.json, events: /events, amend: /amend, evidence: /evidence, compiling: compiling, ready: bundle, host: localhost }
 
 ### Files for tools in the page
 
@@ -1725,6 +1741,18 @@ Release · `R0_6_2`
 - Released on: 2026-12-01
 - What changes: Its versions are judged by the judgment library's families (P4), on std 0.35.0
 - Fingerprint: dca8771fd500836d
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-04
+- What changes: Evidence given from the page in trame dev: a button on a check made by hand, a review or an adoption, a form whose verdicts and signers the card gives, sent to trame dev's address of evidence through the port Evidence from the page
+- Fingerprint: 95821a7332efcba4
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
@@ -2267,9 +2295,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.6.2
+- Its path: ../commands/releases/0.7.0
 - Serves: Documents rendered once, for every project
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -2287,7 +2315,7 @@ Technical choice · `PageTaken` · **held**
 
 - Decided by: trame
 - Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
-- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, The browser's gzip
+- Chooses: In the language decided, The browser's window, Local storage, The globals of the page, and trame dev, Amendments sent to trame dev, Evidence sent to trame dev, The browser's gzip
 - Takes: The page in a browser
 - In: Browser
 

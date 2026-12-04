@@ -230,10 +230,10 @@ export const PageWords = catalog({
  * The paths the page is asked at, the bundle of the graph, the stream of its changes, the address of amendments; the
  * events of that stream; the host it answers on: what the page in trame dev and the server it follows share.
  */
-export const DevService = decision<{ page: readonly string[]; bundle: string; events: string; amend: string; compiling: string; ready: string; host: string }>({
+export const DevService = decision<{ page: readonly string[]; bundle: string; events: string; amend: string; evidence: string; compiling: string; ready: string; host: string }>({
   owner: "trame",
   value: {
-    page: ["/", "/index.html"], bundle: "/bundle.json", events: "/events", amend: "/amend",
+    page: ["/", "/index.html"], bundle: "/bundle.json", events: "/events", amend: "/amend", evidence: "/evidence",
     compiling: "compiling", ready: "bundle", host: "localhost",
   },
 })

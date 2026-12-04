@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 145
+- Version: 146
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g145
+- Its path: ../../generations/g146
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -1561,7 +1561,7 @@ Artefact · `PreviewWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-pull-request.yml
@@ -2004,9 +2004,9 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../../libs/commands/releases/0.6.2
+- Its path: ../../libs/commands/releases/0.7.0
 - Serves: Practise yoga on one's own, guided
 
 ### documents
@@ -2015,9 +2015,9 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
-- Its path: ../../libs/documents/releases/0.6.2
+- Its path: ../../libs/documents/releases/0.7.0
 - Serves: Practise yoga on one's own, guided
 
 ### What the libraries offer, taken: CommandsOnAMachine

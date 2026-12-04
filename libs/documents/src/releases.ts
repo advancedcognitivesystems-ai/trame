@@ -148,3 +148,16 @@ export const R0_6_2 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-04",
+  what: "Evidence given from the page in trame dev: a button on a check made by hand, a review or an adoption, a form whose verdicts and signers the card gives, sent to trame dev's address of evidence through the port Evidence from the page",
+  fingerprint: "95821a7332efcba4",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})
