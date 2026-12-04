@@ -4,8 +4,8 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| Trame's maintainers | 0 | 0 | 6 | 0 |
-| trame | 0 | 0 | 14 | 608 |
+| Trame's maintainers | 0 | 0 | 4 | 0 |
+| trame | 0 | 0 | 12 | 608 |
 
 <a id="Trame's maintainers"></a>
 
@@ -18,8 +18,6 @@
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The graph page opens](sdlc.md#GraphPageOpens) | Trame's maintainers |  |
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
 
 <a id="trame"></a>
@@ -31,8 +29,6 @@
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The candidate engine](sdlc.md#EngineCandidate) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The graph page](sdlc.md#GraphPage) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate engine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The graph page is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
@@ -359,7 +355,7 @@
 | [A key is made of its parts](principles.md#KeysOfParts) | Architecture decision | **held** |
 | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | Architecture decision | **held** |
 | [A library is imported by its name](principles.md#LibrariesByName) | Architecture decision | **held** |
-| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | Architecture decision | **unknown** |
+| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | Architecture decision | **held** |
 | [Code holds no hidden decision](principles.md#NoHiddenDecision) | Architecture decision | **held** |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | Architecture decision | **held** |
 | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | Architecture decision | **held** |
@@ -589,7 +585,7 @@
 | [How a generation advances](sdlc.md#HowAGenerationAdvances) | Decision |  |
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
 | [The language serves what it says](sdlc.md#LanguageServed) | Obligation |  |
-| [The machine has what Trame needs](sdlc.md#MachineAsked) | Check | **unknown** |
+| [The machine has what Trame needs](sdlc.md#MachineAsked) | Check | **held** |
 | [How the repository merges into main](sdlc.md#MainBranch) | Decision |  |
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
@@ -598,11 +594,11 @@
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | Entry point | **held** |
 | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | Scenario | **held** |
 | [The machines Trame runs on](sdlc.md#OurMachines) | Decision |  |
-| [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | Function | **unknown** |
+| [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | Function | **held** |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | Function | **held** |
 | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | Function | **held** |
 | [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios) | Technical choice | **held** |
-| [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
+| [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **held** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | Entry point | **held** |
@@ -620,7 +616,7 @@
 | [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
-| [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |
+| [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **held** |
 | [The fingerprint of a program](shipping.md#ProgramBundle) | Decision |  |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | Function | **held** |
 | [Evidence sealed by attribution](shipping.md#SealedByAttribution) | Technical choice | **held** |

@@ -351,7 +351,7 @@ flowchart TB
     n309["A key is made of its parts<br/><small>Architecture decision</small>"]:::held
     n310["A library is a Trame project, imported by path<br/><small>Architecture decision</small>"]:::held
     n311["A library is imported by its name<br/><small>Architecture decision</small>"]:::held
-    n312["Every question of the machine is an add-on<br/><small>Architecture decision</small>"]:::unknown
+    n312["Every question of the machine is an add-on<br/><small>Architecture decision</small>"]:::held
     n313["Code holds no hidden decision<br/><small>Architecture decision</small>"]:::held
     n314["The prelude and the compiler know no kind of node<br/><small>Architecture decision</small>"]:::held
     n315["A literal in a kind or a view is an error<br/><small>Architecture decision</small>"]:::held
@@ -591,7 +591,7 @@ flowchart TB
     n539["How a generation advances<br/><small>Decision</small>"]:::neutral
     n540["Into the main branch<br/><small>Shipment</small>"]:::unknown
     n541["The language serves what it says<br/><small>Obligation</small>"]:::neutral
-    n542["The machine has what Trame needs<br/><small>Check</small>"]:::unknown
+    n542["The machine has what Trame needs<br/><small>Check</small>"]:::held
     n543["How the repository merges into main<br/><small>Decision</small>"]:::neutral
     n544["Trame's maintainers<br/><small>Role</small>"]:::neutral
     n545["How a change merges<br/><small>Policy</small>"]:::neutral
@@ -600,11 +600,11 @@ flowchart TB
     n548["Open the graph page<br/><small>Entry point</small>"]:::held
     n549["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
     n550["The machines Trame runs on<br/><small>Decision</small>"]:::neutral
-    n551["What the machine runs, for Trame<br/><small>Function</small>"]:::unknown
+    n551["What the machine runs, for Trame<br/><small>Function</small>"]:::held
     n552["How a version is carried across Trame's repository<br/><small>Function</small>"]:::held
     n553["How Trame's pull requests are opened<br/><small>Function</small>"]:::held
     n554["Trame's settings in the scenarios<br/><small>Technical choice</small>"]:::held
-    n555["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
+    n555["trame plan runs in the engine<br/><small>Check</small>"]:::held
     n556["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n557["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n558["Read the repository's settings<br/><small>Entry point</small>"]:::held
@@ -622,7 +622,7 @@ flowchart TB
     n570["The engine<br/><small>Artefact</small>"]:::unknown
     n571["Trame's repository<br/><small>Decision</small>"]:::neutral
     n572["Trame's SDLC<br/><small>Component</small>"]:::neutral
-    n573["What the machine must also have<br/><small>Technical choice</small>"]:::unknown
+    n573["What the machine must also have<br/><small>Technical choice</small>"]:::held
   end
   subgraph shipping["Trame · Shipping"]
     n574["The fingerprint of a program<br/><small>Decision</small>"]:::neutral

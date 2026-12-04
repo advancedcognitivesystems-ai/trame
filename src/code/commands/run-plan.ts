@@ -70,7 +70,11 @@ const body = ({ line, project, layout, pin, reading, paths, encodings, values, s
       const entries = comp.from(c).in(EdgeName.partOf).where((v) => v.kind === KindName.entry).nodes()
       return comp.plan([...c.dependencies.map((d) => d.node), ...entries], environment).steps.map((s) => s.node)
     }) : []
-    const packages = [...new Map(wired.flatMap((n) => comp.from(n).out(EdgeName.packages).nodes()).map((p) => [p.ref, p])).values()]
+    // What a command the engine keeps asks of the machine (trame doctor's add-ons, since g147): the nodes a check that runs
+    // it verifies, whose packages the machine is prepared with too (Playwright's browser, for the question that asks it).
+    const asked = pipeline.steps.filter((s) => s.stage === PipelineStage.check && s.command !== undefined)
+      .flatMap((s) => comp.from(s.node).out(EdgeName.verifies).nodes())
+    const packages = [...new Map([...wired, ...asked].flatMap((n) => comp.from(n).out(EdgeName.packages).nodes()).map((p) => [p.ref, p])).values()]
     // A package is prepared where it is installed: in its library when the library installs its own (it has a
     // lockfile, as std as it is), in the project otherwise (a library at a version, whose packages the project installs).
     const home = (v: View) => {

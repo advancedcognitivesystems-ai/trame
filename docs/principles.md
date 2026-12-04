@@ -356,7 +356,7 @@ Consequences: trame.json names each library by a path, or by a path and a versio
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:562` · status: **unknown**
+`MachineQuestionsAsAddOns` · `src/principles.ts:562` · status: **held**
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 
