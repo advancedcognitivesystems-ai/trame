@@ -106,7 +106,7 @@ The main branch of the repository receives nothing but pull requests, and is nev
 | Case | Value |
 |---|---|
 | branch | main |
-| checks | trame, std, ci, data, team, machine, commands, documents, reservations, poselia |
+| checks | trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia |
 | upToDate | false |
 | approvals | 0 |
 | method | merge |
@@ -1152,7 +1152,7 @@ Passed 4 December 2026 by claude.
 - Checks: [The graph page](#GraphPage)
 - Run by: [Open the graph page](#OpenTheGraphPage)
 - Signed by: [Trame's maintainers](#Maintainers)
-- Verifies: [Show the graph](../libs/documents/releases/0.7.0/docs/browser.md#ShowGraph), [Explorer of a graph](../libs/documents/releases/0.7.0/docs/browser.md#ExplorerFigures), [The browser loads the page](../std/releases/0.37.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserAmendments), [The browser's gzip](../libs/documents/releases/0.7.0/docs/browser.md#BrowserDecompression), [Commands run in the engine](../std/releases/0.37.0/docs/tooling.md#CommandsInTheEngine), [Chromium, driven by Playwright](../std/releases/0.37.0/docs/tooling.md#PlaywrightBrowser)
+- Verifies: [Show the graph](../libs/documents/releases/0.7.0/docs/browser.md#ShowGraph), [Explorer of a graph](../libs/documents/releases/0.7.0/docs/browser.md#ExplorerFigures), [The browser loads the page](../std/releases/0.37.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserEvidence), [The browser's gzip](../libs/documents/releases/0.7.0/docs/browser.md#BrowserDecompression), [Commands run in the engine](../std/releases/0.37.0/docs/tooling.md#CommandsInTheEngine), [Chromium, driven by Playwright](../std/releases/0.37.0/docs/tooling.md#PlaywrightBrowser)
 
 <a id="MachineAsked"></a>
 

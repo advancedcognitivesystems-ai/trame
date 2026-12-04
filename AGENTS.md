@@ -162,7 +162,10 @@ deploying entry points in order (passing on `--promote`, `--accept`) and writes 
 (named by the shipment, the day and its fingerprint). `--dry-run` stops before deploying. The engine computes each
 shipment's pipeline once (`Compilation.pipeline`): the command runs it, `docs/pipelines.md` shows it step by step, with
 what runs each step, its status and its latest evidence: read it to see what a shipment still lacks. `trame evidence`
-records what a person gives, refused to someone not of the role (or the author, when the role says `notAuthor`). Each
+records what a person gives, refused to someone not of the role (or the author, when the role says `notAuthor`); in
+`trame dev`, the page gives it too (C4, g146, documents and commands 0.7.0): a card of a check made by hand, a review or
+an adoption carries what it takes (`givable`: its verdicts, its signers, a dataset's rows), and its form is recorded by
+the engine's API (`evidence`) as the command records it. Each
 record either writes is sealed (g72: the judgment's port `Signatures`, realized by its `Attribution`: the SHA-256 of what the record says): a
 record changed afterwards no longer matches its seal, is not counted, and is an error naming it. Never write `evidence/`
 by hand, and never record evidence in someone else's name: attribute what you run to yourself. An agent gives

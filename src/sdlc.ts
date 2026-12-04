@@ -39,7 +39,7 @@ import { PageRegions } from "#documents/page"
 import { DocumentMarkup } from "#documents/markup"
 import { AttributeSelector } from "#documents/html"
 import { Language, ScenarioMessages } from "./messages"
-import { PageApp, ShowGraph, ExplorerFigures, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserDecompression } from "#documents/browser"
+import { PageApp, ShowGraph, ExplorerFigures, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserEvidence, BrowserDecompression } from "#documents/browser"
 import { Verified, Served, Applied, Checked, Ruled, Safe, Identified } from "#judgment/obligations"
 import { TrameCli, Local, Session, Process, ProcessLog } from "./architecture"
 import { ProgramNames } from "./typescript"
@@ -339,7 +339,7 @@ export const OpenTheGraphPage = entryPoint({
  */
 export const GraphPageOpens = check({
   owner: "trame", on: [GraphPage], runs: OpenTheGraphPage, by: Maintainers,
-  verifies: [ShowGraph, ExplorerFigures, BrowserLoading, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserDecompression, CommandsInTheEngine, PlaywrightBrowser],
+  verifies: [ShowGraph, ExplorerFigures, BrowserLoading, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserEvidence, BrowserDecompression, CommandsInTheEngine, PlaywrightBrowser],
 })
 
 /**
@@ -457,7 +457,7 @@ export const PullRequestWorkflow = artifact({
 export const MainBranch = decision<RepositorySettings>({
   owner: "trame",
   value: {
-    branch: "main", checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "reservations", "poselia"], upToDate: false, approvals: 0,
+    branch: "main", checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "reservations", "poselia"], upToDate: false, approvals: 0,
     method: "merge", autoMerge: true, deletesMerged: true, pages: false,
   },
   rejected: {
