@@ -577,3 +577,16 @@ export const R0_37_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.38.0
+ */
+export const R0_38_0 = release({
+  owner: "trame",
+  version: "0.38.0",
+  date: "2026-12-05",
+  what: "A repository's deployment environments (D2): who approves a job that deploys there and from which branch, set through RepositoryApi and read back (EnvironmentCompared), with the places an actor's identity is kept",
+  fingerprint: "f8d808ceb6bcd87c",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

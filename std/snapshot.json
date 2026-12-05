@@ -2508,10 +2508,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.9.0"
+        "at": "../ci/releases/0.10.0"
       }
     },
     {
@@ -2534,10 +2534,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "148",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g147"
+        "at": "../generations/g148"
       }
     },
     {
@@ -3643,6 +3643,32 @@
       }
     },
     {
+      "id": "repository.EnvironmentCompared",
+      "kind": "function",
+      "title": "An environment compared with its settings",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "parts": "repository.EnvironmentParts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.EnvironmentParts",
+      "kind": "vocabulary",
+      "title": "The parts of an environment",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "exists": "Whether the environment exists",
+          "reviewers": "Who must approve a job that deploys to it",
+          "branches": "The branches it deploys from: only the one decided"
+        }
+      }
+    },
+    {
       "id": "repository.GitCliBranches",
       "kind": "implementation",
       "title": "Git's branches",
@@ -3979,7 +4005,7 @@
       "title": "GitHub's API for a repository",
       "fields": {
         "owner": "trame",
-        "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input)",
+        "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
         "url": "https://docs.github.com/en/rest/repos/rules",
         "constants": {
           "program": {
@@ -4164,8 +4190,67 @@
           },
           "id": {
             "value": "id",
-            "meaning": "The identifier of a ruleset"
+            "meaning": "The identifier of a ruleset, or of a user"
+          },
+          "environments": {
+            "value": "/environments/",
+            "meaning": "After the repository, before an environment's name: a deployment environment"
+          },
+          "branchPolicies": {
+            "value": "/deployment-branch-policies",
+            "meaning": "After an environment: the branches it deploys from"
+          },
+          "users": {
+            "value": "users/",
+            "meaning": "Before a login: a user of GitHub"
+          },
+          "reviewers": {
+            "value": "reviewers",
+            "meaning": "Who must approve a job that deploys to an environment"
+          },
+          "reviewer": {
+            "value": "reviewer",
+            "meaning": "In a rule that protects an environment: one who approves"
+          },
+          "user": {
+            "value": "User",
+            "meaning": "The type of a reviewer who is a person"
+          },
+          "login": {
+            "value": "login",
+            "meaning": "A user's login"
+          },
+          "protectionRules": {
+            "value": "protection_rules",
+            "meaning": "What protects an environment, as GitHub gives it"
+          },
+          "branchPolicy": {
+            "value": "deployment_branch_policy",
+            "meaning": "From which branches an environment deploys"
+          },
+          "protectedBranches": {
+            "value": "protected_branches",
+            "meaning": "Whether it deploys from every protected branch"
+          },
+          "customPolicies": {
+            "value": "custom_branch_policies",
+            "meaning": "Whether it deploys from the branches its policies name"
+          },
+          "policies": {
+            "value": "branch_policies",
+            "meaning": "The policies listed, as GitHub gives them"
           }
+        }
+      }
+    },
+    {
+      "id": "repository.IdentityPlaces",
+      "kind": "vocabulary",
+      "title": "Where an identity is kept",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "github": "Its login on GitHub"
         }
       }
     },
@@ -4264,6 +4349,16 @@
             "asynchronous"
           ],
           "read": [
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "environment": [
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "readEnvironment": [
             "process",
             "network",
             "asynchronous"
@@ -4555,6 +4650,23 @@
           "data": "scenarios.ScenarioData",
           "counts": "algebra.Counts",
           "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.EnvironmentInMemoryKeeps",
+      "kind": "scenario",
+      "title": "An environment kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "repository": "repository.RepositoryApi",
+          "compared": "repository.EnvironmentCompared",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts"
         },
         "body": "(function)"
       }
@@ -4941,6 +5053,27 @@
               "checks"
             ]
           },
+          "environment": {
+            "settings": {
+              "name": "public",
+              "reviewers": [
+                "someone"
+              ],
+              "branch": "main"
+            },
+            "other": {
+              "name": "public",
+              "reviewers": [
+                "someone",
+                "else"
+              ],
+              "branch": "release"
+            },
+            "differs": [
+              "reviewers",
+              "branches"
+            ]
+          },
           "pullRequest": {
             "way": {
               "repository": "owner/project",
@@ -5213,6 +5346,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -5228,7 +5362,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -5255,7 +5389,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -9879,6 +10013,21 @@
       "kind": "implements"
     },
     {
+      "from": "repository.EnvironmentCompared",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.EnvironmentCompared",
+      "to": "repository.EnvironmentParts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.EnvironmentParts",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "repository.GitCliBranches",
       "to": "repository.Branches",
       "kind": "implements"
@@ -10019,6 +10168,11 @@
       "kind": "serves"
     },
     {
+      "from": "repository.IdentityPlaces",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "repository.MergeMethods",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -10101,6 +10255,21 @@
     {
       "from": "repository.RepositoryThroughItsApi",
       "to": "repository.RepositoryCompared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RepositoryThroughItsApi",
+      "to": "repository.EnvironmentParts",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RepositoryThroughItsApi",
+      "to": "repository.EnvironmentCompared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RepositoryThroughItsApi",
+      "to": "repository.IdentityPlaces",
       "kind": "appliedBy"
     },
     {
@@ -10376,6 +10545,46 @@
     {
       "from": "scenarios.DrawsKeepTheirPromise",
       "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.RepositoryInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.EnvironmentCompared",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.RepositoryApi",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.EnvironmentCompared",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

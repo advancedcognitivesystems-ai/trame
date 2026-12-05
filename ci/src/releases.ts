@@ -122,3 +122,16 @@ export const R0_9_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.10.0
+ */
+export const R0_10_0 = release({
+  owner: "trame",
+  version: "0.10.0",
+  date: "2026-12-05",
+  what: "A workflow runs the stages after its shipment, a job each behind its GitHub environment, the approval recorded as the approver's; the runner records as itself for the person who started it; GitHub attests what a job made (D2)",
+  fingerprint: "7fbd9911a55d981e",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

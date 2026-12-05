@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 309 |
+| trame | 0 | 0 | 5 | 313 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,8 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
@@ -167,6 +169,8 @@
 | [The branches](repository.md#Branches) | Port |  |
 | [Branches kept in memory](repository.md#BranchesInMemory) | Function | **held** |
 | [The branches a scenario keeps](repository.md#BranchesKept) | Port |  |
+| [An environment compared with its settings](repository.md#EnvironmentCompared) | Function | **held** |
+| [The parts of an environment](repository.md#EnvironmentParts) | Vocabulary |  |
 | [Git's branches](repository.md#GitCliBranches) | Implementation |  |
 | [Git's command line](repository.md#GitCommandLine) | Standard |  |
 | [GitHub's ways of asking a merge once it holds](repository.md#GitHubAutoMerge) | Standard |  |
@@ -174,6 +178,7 @@
 | [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
 | [GitHub's API for pull requests](repository.md#GitHubPullRequestsApi) | Standard |  |
 | [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
+| [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
 | [How GitHub merges a pull request](repository.md#MergeMethods) | Vocabulary |  |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
@@ -202,6 +207,7 @@
 | [Timers](running.md#Waiting) | Port |  |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
+| [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | Technical choice | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
@@ -231,10 +237,10 @@
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |
