@@ -454,7 +454,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -468,7 +468,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -776,6 +776,30 @@
           "line": "conventions.TrameCommands",
           "layout": "conventions.Layout",
           "typescript": "std/languages.TypeScript",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.EvidenceBroughtBack",
+      "kind": "scenario",
+      "title": "Evidence brought back",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "bringing": "commands.EvidenceBringing",
+          "sdlc": "shipping.SdlcEvidence",
+          "writing": "architecture.FileWriting",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "signatures": "judgment/seals.Signatures",
+          "clock": "architecture.Clock",
+          "samples": "command-scenarios.AdoptionSamples",
+          "projects": "command-scenarios.ProjectSamples",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -1720,6 +1744,7 @@
           "place": "architecture.AmendmentPlace",
           "page": "commands.ProjectPage",
           "giving": "commands.EvidenceGiving",
+          "bringing": "commands.EvidenceBringing",
           "sdlc": "shipping.SdlcEvidence",
           "file": "std/text.TextFile"
         },
@@ -1789,6 +1814,28 @@
         },
         "body": {
           "file": "./code/commands/doctor.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.EvidenceBringing",
+      "kind": "function",
+      "title": "Evidence brought back",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sdlc": "shipping.SdlcEvidence",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "encodings": "std/system.NodeEncodings",
+          "signatures": "judgment/seals.Signatures",
+          "values": "std/algebra.ValueTypes",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/bringing.ts",
           "language": "typescript"
         }
       }
@@ -4732,10 +4779,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.9.0"
+        "at": "ci/releases/0.11.0"
       }
     },
     {
@@ -4921,10 +4968,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.39.1",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.37.0"
+        "at": "std/releases/0.39.1"
       }
     },
     {
@@ -6285,7 +6332,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7327,6 +7374,34 @@
         "fingerprint": "666e55baecb8f8ef",
         "language": "shared",
         "archive": "ea8ac455a5f06264"
+      }
+    },
+    {
+      "id": "releases.G148",
+      "kind": "release",
+      "title": "Generation 148",
+      "fields": {
+        "owner": "trame",
+        "version": "g148",
+        "date": "2026-12-05",
+        "what": "An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone",
+        "fingerprint": "43d6599415f11596",
+        "language": "shared",
+        "archive": "a4d3a00a3ace66b9"
+      }
+    },
+    {
+      "id": "releases.G149",
+      "kind": "release",
+      "title": "Generation 149",
+      "fields": {
+        "owner": "trame",
+        "version": "g149",
+        "date": "2026-12-05",
+        "what": "The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers",
+        "fingerprint": "6d84ab871951099e",
+        "language": "shared",
+        "archive": "01254cf04a5f24ec"
       }
     },
     {
@@ -9445,7 +9520,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -9467,7 +9542,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -9595,6 +9670,18 @@
         "people": [
           "ghalaax",
           "claude"
+        ],
+        "delegations": [
+          {
+            "agent": "github-actions",
+            "for": "ghalaax",
+            "until": "2027-06-30"
+          },
+          {
+            "agent": "github-actions",
+            "for": "claude",
+            "until": "2027-06-30"
+          }
         ]
       }
     },
@@ -9610,7 +9697,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -9797,6 +9884,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -11965,6 +12053,71 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "commands.EvidenceBringing",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "shipping.SdlcEvidence",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "commands.EvidenceBringing",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "architecture.FileWriting",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "command-scenarios.AdoptionSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "command-scenarios.ProjectSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.EvidenceBroughtBack",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.EvidenceForSomeone",
       "to": "commands.RecordEvidence",
       "kind": "verifies"
@@ -13751,6 +13904,11 @@
     },
     {
       "from": "commands.CommandOrView",
+      "to": "commands.EvidenceBringing",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.CommandOrView",
       "to": "shipping.SdlcEvidence",
       "kind": "deps"
     },
@@ -13857,6 +14015,31 @@
     {
       "from": "commands.Doctor",
       "to": "commands.AddOns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceBringing",
+      "to": "shipping.ShipOnlyWhatHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.EvidenceBringing",
+      "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceBringing",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceBringing",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceBringing",
+      "to": "messages.CommandMessages",
       "kind": "deps"
     },
     {
@@ -18797,6 +18980,26 @@
     {
       "from": "releases.G147",
       "to": "releases.G146",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G148",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G148",
+      "to": "releases.G147",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G149",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G149",
+      "to": "releases.G148",
       "kind": "assembledBy"
     },
     {

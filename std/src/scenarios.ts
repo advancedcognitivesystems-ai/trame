@@ -18,20 +18,22 @@ import type { Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
-  OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, type PullRequestWay, type Propagation,
+  OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings,
+  type PullRequestWay, type Propagation, type BringingBackWay,
 } from "./commands"
-import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, type PullRequestOpen } from "./repository"
+import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
 import { Strategy, Adapter, Plugin } from "./patterns"
-import { ReadByTheEngine, LanguageReading } from "./engine"
+import { ReadByTheEngine, LanguageReading, EvidenceInMemory, EvidenceKept } from "./engine"
+import type { BroughtAnswer } from "#trame/kernel"
 import { TheClock, Waiting, HttpServing, LinesPrinted, ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, MachineTimers, ScenarioInstant } from "./running"
 import { NodeEvents } from "./system"
 import { Texts } from "./algebra"
 import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
-import { ExitStatus } from "./system"
-import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared } from "./repository"
+import { ExitStatus, Posix } from "./system"
+import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { AsTheLanguageSays } from "#judgment/hardening"
-import type { RepositorySettings, RepositoryState } from "./repository"
+import type { EnvironmentSettings, RepositorySettings, RepositoryState } from "./repository"
 
 // What the library offers to scenarios is code like the rest: its realizations kept in memory are played here, against
 // the contract of their ports, and its draws against what they promise. Its realizations on a device or a machine are
@@ -51,7 +53,7 @@ export const InMemory = binding({
   owner: "trame",
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
-    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory,
+    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -118,6 +120,10 @@ export const ScenarioChecks = catalog({
     languageRead: (language: string) => `The engine loads ${language}'s grammar and its queries, which use only the predicates tree-sitter evaluates`,
     textReadBack: () => "A style sheet written is read back: the variables it uses are those it writes; one cut short does not follow the grammar",
     clockStopped: () => "The clock of the scenarios shows one instant, always",
+    runRefused: () => "A run that cannot be read, or that kept nothing, is refused in the library's words",
+    unattestedRefused: () => "A run one of whose files GitHub does not attest for the repository is refused, and nothing reaches the engine",
+    runBroughtBack: () => "An attested run hands each artefact's files to the engine, and says what it added in all",
+    engineRefusalStops: () => "A refusal of the engine stops the command at the artefact it refused",
     served: () => "A server started in memory listens on the port it was given",
     servedPosted: () => "A text posted reaches the server, which answers it once it has read it all: its status, its headers and what it wrote",
     waitedFor: () => "A function waited for is called once the time has passed; one given up never is",
@@ -133,6 +139,9 @@ export const ScenarioChecks = catalog({
     pageShown: () => "A page scripted shows what it was given: its elements, their text, its errors; the clicks and the choices are kept",
     repositoryLeft: () => "A repository left by hand is read back as it was left, and differs from the settings where it does",
     repositoryApplied: () => "Settings applied are kept, and the repository read back holds them all, its pages when asked",
+    environmentMissing: () => "An environment nobody set is missing",
+    environmentSet: () => "An environment set is read back as set, and holds its settings",
+    environmentDiffers: () => "An environment with other reviewers and branches differs from the settings in both",
     pullRequestMerging: () => "A branch that changes nothing people decided is pushed, its pull request opened into the base, and GitHub asked to merge it once it holds",
     pullRequestDecided: () => "A branch that changes a project's lock gets its pull request, which a person merges: GitHub is not asked",
     pullRequestFound: () => "A branch whose pull request is open finds it, and opens no other",
@@ -161,8 +170,10 @@ export const ScenarioData = decision<{
   file: { path: string; text: string; copy: string }
   page: { path: string; selector: string; count: number; text: string; error: string; language: string }
   repository: { name: string; settings: RepositorySettings; left: RepositoryState; differs: string[] }
+  environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[] }
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
+  bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
   sheet: { written: string; cut: string }
   served: { port: number; path: string; status: number; header: string; media: string; text: string; wait: number }
 }>({
@@ -180,6 +191,11 @@ export const ScenarioData = decision<{
       settings: { branch: "main", checks: ["project", "library"], upToDate: false, approvals: 1, method: "merge", autoMerge: true, deletesMerged: true, pages: true },
       left: { methods: ["merge", "squash"], autoMerge: false, deletesMerged: true, protected: false, checks: ["library"], upToDate: false },
       differs: ["methods", "autoMerge", "protected", "approvals", "checks"],
+    },
+    environment: {
+      settings: { name: "public", reviewers: ["someone"], branch: "main" },
+      other: { name: "public", reviewers: ["someone", "else"], branch: "release" },
+      differs: ["reviewers", "branches"],
     },
     pullRequest: {
       way: {
@@ -212,6 +228,16 @@ export const ScenarioData = decision<{
       order: ["app", "lib", "example", "project"],
       moves: { dir: "apps/app", path: "apps/app/trame.json", to: "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}" },
     },
+    bringing: {
+      way: { repository: "owner/project" },
+      run: "41", unread: "40", empty: "42", doubted: "43", refused: "44",
+      kept: [
+        { artefact: "preview-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }, { path: "shipments/Preview.json", text: "{}", attested: true }] },
+        { artefact: "public-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }] },
+      ],
+      answers: [{ records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }],
+      refusal: "a seal is broken",
+    },
     sheet: { written: ":root { --ink: black; } p { color: var(--ink); }", cut: "p { color: var(--ink" },
     served: { port: 4173, path: "/", status: 200, header: "content-type", media: "text/plain", text: "a page", wait: 10 },
   },
@@ -238,12 +264,22 @@ export const ScenarioPropagation = fn({
 })
 
 /**
+ * Where the scenarios' runs are brought back from
+ * The settings of bring-back in the library's scenarios: a repository, and the artefacts that hold evidence.
+ */
+export const ScenarioBringingBack = fn({
+  owner: "trame", implements: [BringingBackSettings], serves: [RealizedOnce],
+  deps: { data: ScenarioData },
+  body: ({ data }) => data.bringing.way,
+})
+
+/**
  * The scenarios' settings
  * Where the library's scenarios run, its commands read the settings the scenarios give.
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -330,6 +366,55 @@ export const MergedOnceItHolds = scenario({
 })
 
 /**
+ * A run brought back only when GitHub attests it
+ * A run that cannot be read, that kept nothing, or one of whose files GitHub does not attest for the repository, is
+ * refused, and nothing reaches the engine; an attested run hands each artefact's files to the engine, and says what it
+ * added; a refusal of the engine stops it there.
+ */
+export const RunsBroughtBackWhenAttested = scenario({
+  owner: "trame",
+  verifies: [BringBack, RunsInMemory, EvidenceInMemory, ScenarioBringingBack],
+  env: Test,
+  deps: {
+    bring: BringBack, runs: RunsKept, evidence: EvidenceKept, data: ScenarioData, say: CommandWords, checks: ScenarioChecks, counts: Counts,
+    texts: Texts, exit: ExitStatus, posix: Posix,
+  },
+  body: ({ bring, runs, evidence, data, say, checks, counts, texts, exit, posix }) => async (check) => {
+    const { way, run, unread, empty, doubted, refused, kept, answers, refusal } = data.bringing
+    const asked = (id: string) => ({ params: { command: run }, body: { args: [id], arguments: { run: id } } })
+    const unreadSaid = await bring(asked(unread))
+    runs.keep(way.repository, empty, [])
+    const emptySaid = await bring(asked(empty))
+    check(checks.runRefused(), unreadSaid.status === exit.failure && JSON.stringify(unreadSaid.body) === JSON.stringify([say.runUnread(unread)]) &&
+      emptySaid.status === exit.failure && JSON.stringify(emptySaid.body) === JSON.stringify([say.runKeptNothing(empty)]))
+    const [first, ...others] = kept
+    const [file, ...rest] = first?.files ?? []
+    if (first === undefined || file === undefined) return
+    runs.keep(way.repository, doubted, [{ ...first, files: [{ ...file, attested: false }, ...rest] }, ...others])
+    const doubtedSaid = await bring(asked(doubted))
+    check(checks.unattestedRefused(), doubtedSaid.status === exit.failure && counts.isEmpty(evidence.handed()) &&
+      JSON.stringify(doubtedSaid.body) === JSON.stringify([say.notAttested(doubted, texts.concat([first.artefact, posix.slash, file.path]), counts.one)]))
+    runs.keep(way.repository, run, kept)
+    for (const answer of answers) evidence.answer(answer)
+    const broughtSaid = await bring(asked(run))
+    let records: number = counts.zero
+    let dossiers: number = counts.zero
+    for (const a of answers) {
+      records += a.records ?? counts.zero
+      dossiers += a.dossiers ?? counts.zero
+    }
+    const handed = [...evidence.handed()]
+    check(checks.runBroughtBack(), broughtSaid.status === exit.success && JSON.stringify(broughtSaid.body) === JSON.stringify([say.broughtBack(run, records, dossiers)]) &&
+      JSON.stringify(handed) === JSON.stringify(kept.map((k) => ({ files: k.files.map(({ path, text }) => ({ path, text })) }))))
+    runs.keep(way.repository, refused, kept)
+    evidence.answer({ refused: refusal })
+    const refusedSaid = await bring(asked(refused))
+    check(checks.engineRefusalStops(), refusedSaid.status === exit.failure && JSON.stringify(refusedSaid.body) === JSON.stringify([refusal]) &&
+      evidence.handed().length === handed.length + counts.one)
+  },
+})
+
+/**
  * A version carried across the projects
  * Each project is carried after the libraries it imports and the projects it reads, built at its day when it has one;
  * its files that run elsewhere are written again where the upgrade moved a reference, and only there; a step that fails
@@ -390,6 +475,29 @@ export const RepositoryInMemoryKeeps = scenario({
     const [applied] = kept.applied()
     check(checks.repositoryApplied(), failed === undefined && after !== undefined && after.pages === settings.pages &&
       counts.isEmpty(compared(settings, after)) && applied?.repository === name && counts.single(kept.applied()))
+  },
+})
+
+/**
+ * An environment kept in memory
+ * An environment nobody set is missing; set, it is read back as set and holds its settings; set otherwise (another
+ * reviewer, another branch), it differs from them in both.
+ */
+export const EnvironmentInMemoryKeeps = scenario({
+  owner: "trame",
+  verifies: [RepositoryInMemory, EnvironmentCompared],
+  env: Test,
+  deps: { repository: RepositoryApi, compared: EnvironmentCompared, data: ScenarioData, checks: ScenarioChecks, counts: Counts },
+  body: ({ repository, compared, data, checks, counts }) => async (check) => {
+    const { name } = data.repository
+    const { settings, other, differs } = data.environment
+    const [missing] = compared(settings, await repository.readEnvironment(name, settings.name))
+    check(checks.environmentMissing(), missing !== undefined && counts.single(compared(settings, undefined)))
+    const failed = await repository.environment(name, settings)
+    check(checks.environmentSet(), failed === undefined && counts.isEmpty(compared(settings, await repository.readEnvironment(name, settings.name))))
+    await repository.environment(name, other)
+    const found = compared(settings, await repository.readEnvironment(name, settings.name)).map((d) => d.part)
+    check(checks.environmentDiffers(), JSON.stringify(found) === JSON.stringify(differs))
   },
 })
 

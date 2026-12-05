@@ -4763,10 +4763,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.9.0"
+        "at": "../../ci/releases/0.11.0"
       },
       "diagnostics": []
     },
@@ -4793,9 +4793,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "149",
         "joins": "language",
-        "at": "../../generations/g147"
+        "at": "../../generations/g149"
       },
       "diagnostics": []
     },
@@ -4822,9 +4822,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.39.1",
         "joins": "library",
-        "at": "../../std/releases/0.37.0"
+        "at": "../../std/releases/0.39.1"
       },
       "diagnostics": []
     },
@@ -8245,9 +8245,11 @@
         }
       },
       "result": {
-        "adopted": "bff16b86"
+        "adopted": "49d3d0ac"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.HowTheScenariosRender adopted --by trame), or to decide otherwise"
+      ]
     },
     {
       "id": "scenarios.InTheScenariosLanguage",
@@ -8852,6 +8854,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -8877,7 +8880,7 @@
       },
       "result": {
         "path": "../../.github/workflows/documents-pull-request.yml",
-        "code": "a49faf39"
+        "code": "9ea35010"
       },
       "diagnostics": []
     },
@@ -8924,7 +8927,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d91bc518"
+        "code": "b6f0d145"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

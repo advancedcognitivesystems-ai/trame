@@ -29,7 +29,7 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.9.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -51,7 +51,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 147
+- Version: 149
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.37.0
+- Version: 0.39.1
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

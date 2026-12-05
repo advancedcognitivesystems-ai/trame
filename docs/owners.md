@@ -4,8 +4,8 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| Trame's maintainers | 0 | 0 | 3 | 0 |
-| trame | 0 | 0 | 7 | 609 |
+| Trame's maintainers | 0 | 0 | 4 | 0 |
+| trame | 0 | 0 | 12 | 613 |
 
 <a id="Trame's maintainers"></a>
 
@@ -15,6 +15,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The graph page opens](sdlc.md#GraphPageOpens) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
@@ -25,9 +26,14 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence principles.EngineProvidesForTrame adopted --by trame), or to decide otherwise | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | trame |  |
+| warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence principles.SdlcWithStdTooling adopted --by trame), or to decide otherwise | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The graph page](sdlc.md#GraphPage) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
+| warning | `shipment-awaits` | To ship: The graph page is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
+| warning | `shipment-awaits` | To ship: The graph page opens is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
@@ -69,8 +75,8 @@
 | [Trame on the command line](architecture.md#TrameCli) | Component |  |
 | [TypeScript compiler](architecture.md#TypeScriptCompiler) | Port |  |
 | [Write log](architecture.md#WriteLog) | Port |  |
-| [Trame's page, assembled](browser.md#OurPageAssembled) | Architecture decision | **held** |
-| [The browser runs the page](browser.md#TheBrowserRunsThePage) | Technical choice | **held** |
+| [Trame's page, assembled](browser.md#OurPageAssembled) | Architecture decision | **unknown** |
+| [The browser runs the page](browser.md#TheBrowserRunsThePage) | Technical choice | **unknown** |
 | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | Scenario | **held** |
 | [What an adoption is checked with](command-scenarios.md#AdoptionSamples) | Decision |  |
 | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | Scenario | **held** |
@@ -85,6 +91,7 @@
 | [Declarations published](command-scenarios.md#DeclarationsPublished) | Scenario | **held** |
 | [The doctor](command-scenarios.md#DoctorAsks) | Scenario | **held** |
 | [The engine's API](command-scenarios.md#EngineApiGiven) | Scenario | **held** |
+| [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | Scenario | **held** |
 | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | Scenario | **held** |
 | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | Scenario | **held** |
 | [The examples of a project, met](command-scenarios.md#ExamplesMet) | Scenario | **held** |
@@ -122,6 +129,7 @@
 | [A command of the project, or a view](commands.md#CommandOrView) | Entry point | **held** |
 | [Deliver](commands.md#Deliver) | Entry point | **held** |
 | [Ask the machine](commands.md#Doctor) | Entry point | **held** |
+| [Evidence brought back](commands.md#EvidenceBringing) | Function | **held** |
 | [Evidence given](commands.md#EvidenceGiving) | Function | **held** |
 | [Rewriting an example](commands.md#ExampleRewriting) | Function | **held** |
 | [Examples](commands.md#Examples) | Entry point | **held** |
@@ -360,7 +368,7 @@
 | [The prelude: the runtime of the language](principles.md#PreludeLayer) | Architecture decision | **held** |
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **held** |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | Architecture decision | **unknown** |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **held** |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **unknown** |
 | [A technology is chosen in one node](principles.md#TechnologyInOneNode) | Architecture decision | **unknown** |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | Architecture decision | **held** |
 | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | Architecture decision | **held** |
@@ -433,6 +441,8 @@
 | [Generation 145](releases.md#G145) | Release |  |
 | [Generation 146](releases.md#G146) | Release |  |
 | [Generation 147](releases.md#G147) | Release |  |
+| [Generation 148](releases.md#G148) | Release |  |
+| [Generation 149](releases.md#G149) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
@@ -572,9 +582,9 @@
 | [The packages are safe](sdlc.md#EnginePackagesSafe) | Obligation |  |
 | [The engine is verified](sdlc.md#EngineVerified) | Obligation |  |
 | [How a generation is made](sdlc.md#GenerationMode) | Policy |  |
-| [The graph page](sdlc.md#GraphPage) | Artefact | **held** |
+| [The graph page](sdlc.md#GraphPage) | Artefact | **unknown** |
 | [How the graph page is opened](sdlc.md#GraphPageOpening) | Decision |  |
-| [The graph page opens](sdlc.md#GraphPageOpens) | Check | **held** |
+| [The graph page opens](sdlc.md#GraphPageOpens) | Check | **unknown** |
 | [What the scenario of the graph page shows](sdlc.md#GraphPageScenarioData) | Decision |  |
 | [What the graph page is asked](sdlc.md#GraphPageSelectors) | Function | **held** |
 | [How a generation advances](sdlc.md#HowAGenerationAdvances) | Decision |  |
@@ -584,7 +594,7 @@
 | [How the repository merges into main](sdlc.md#MainBranch) | Decision |  |
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
-| [The next generation](sdlc.md#NextGeneration) | Shipment | **held** |
+| [The next generation](sdlc.md#NextGeneration) | Shipment | **unknown** |
 | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | Scenario | **held** |
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | Entry point | **held** |
 | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | Scenario | **held** |

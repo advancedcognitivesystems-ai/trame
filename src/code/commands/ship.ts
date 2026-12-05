@@ -9,7 +9,7 @@
 
 import {
   KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, SignatureType, TriggerType, PipelineStage,
-  type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
+  CheckEdge, RoleField, daysBetween, type Delegation, type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
 } from "../../../trame/kernel"
 import type { GnuPositions } from "#std/text"
 import type { Api as ProjectPageApi } from "../page/project-page"
@@ -105,6 +105,22 @@ const body = (deps: Deps): Handler => async (req) => {
   if (pipeline.errors.length) return refuse(o, [...pipeline.errors])
   const { environment } = pipeline
 
+  // Given for someone (--for, C4): a check a role signs is theirs only if they hold the role, and the agent who runs it
+  // acts for them under a delegation of the role still in force (since g148: a runner of GitHub, D2), as trame evidence asks.
+  if (o.for !== undefined) {
+    for (const step of stepsOf(pipeline, PipelineStage.check)) {
+      const role = head(out(step.node, CheckEdge.by))
+      if (!role) continue
+      const people = role.field(RoleField.people)
+      const listed = Array.isArray(people) ? people.filter(deps.values.isText) : []
+      if (!listed.includes(o.for)) return refuse(o, [messages.notOfTheRole(o.for, role.title, listed)])
+      const declared = role.field(RoleField.delegations)
+      const delegations = (Array.isArray(declared) ? declared : []) as Delegation[]
+      const inForce = delegations.filter((d) => d.agent === by && d.for === o.for && deps.values.isText(d.until) && daysBetween(o.today, d.until) >= zero)
+      if (!inForce.length) return refuse(o, [messages.notDelegated(by, o.for, role.title)])
+    }
+  }
+
   // The foundations first, which no policy chooses: no literal in a body, a sound graph. What an obligation finds wrong
   // (a check that failed, a rule broken) is judged after the checks run again.
   const foundations = (p: Pipeline) => stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems ?? zero
@@ -195,7 +211,10 @@ const body = (deps: Deps): Handler => async (req) => {
       const wired = await comp.wire([{ name: producer.ref, node: producer }, ...(settings ? [{ name: settings.ref, node: settings }] : [])], undefined)
       const write = wired[producer.ref] as (plan: RunPlan, settings: unknown) => string
       const file = join(o.root, step.path!)
-      const text = write(deps.runPlan(o.root, comp, pipelineOf(comp, runs), step.node, file), settings ? wired[settings.ref] : undefined)
+      // The stages that follow (D2, since g148), each with its own plan, in the order the artefact names them.
+      const plan = (shipment: View) => deps.runPlan(o.root, comp, pipelineOf(comp, shipment), step.node, file)
+      const then = out(step.node, ArtifactEdge.thenRuns).map(plan)
+      const text = write({ ...plan(runs), ...(then.length ? { then } : {}) }, settings ? wired[settings.ref] : undefined)
       // What it writes in a language Trame reads (YAML, Bash: std's since 0.36.0) is read back before it is written, as the
       // examples of its writer are (P4, since g145): a file that does not follow the language's grammar is refused.
       const [language] = out(producer, EdgeName.language)

@@ -2,7 +2,7 @@
 
 *The releases of the components on 5 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **147 releases of 1 component; 95 releases on a language of their own**
+> **149 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,8 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 149](releases.md#G149) | 5 December 2026 | The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers | [Generation 148](releases.md#G148) | shared |
+| [Generation 148](releases.md#G148) | 5 December 2026 | An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone | [Generation 147](releases.md#G147) | shared |
 | [Generation 147](releases.md#G147) | 5 December 2026 | The run plan prepares the machine for what a check that runs trame doctor verifies: Playwright's browser, for the question that asks it | [Generation 146](releases.md#G146) | shared |
 | [Generation 146](releases.md#G146) | 4 December 2026 | The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes | [Generation 145](releases.md#G145) | shared |
 | [Generation 145](releases.md#G145) | 1 December 2026 | trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0 | [Generation 144](releases.md#G144) | shared |

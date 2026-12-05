@@ -373,7 +373,7 @@ Context: The build of the service evaluates in Test: its way of judging applies 
 
 ### Commands on this machine
 
-`CommandsOnThisMachine` · `src/sdlc.ts:75` · status: **unknown**
+`CommandsOnThisMachine` · `src/sdlc.ts:76` · status: **unknown**
 
 The programs of the SDLC offer their commands to the engine that runs them, in its own process, as the standard library realizes it: trame ship runs the ones that deploy, a person types one through trame.
 
@@ -395,7 +395,7 @@ Context: trame ship runs the programs that deploy, and a person their commands, 
 
 ### Pull requests opened by the library
 
-`PullRequestsOpened` · `src/sdlc.ts:326` · status: **unknown**
+`PullRequestsOpened` · `src/sdlc.ts:327` · status: **unknown**
 
 The service takes std's pull-request, on the machine, with its own settings; Git's and GitHub's command lines answer it there.
 

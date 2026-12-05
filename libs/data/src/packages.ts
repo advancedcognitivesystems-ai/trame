@@ -9,13 +9,13 @@ import { DataDescribedOnce } from "./product"
  * Trame
  * The language the project is written in, at the generation that started it: its owner moves it by an amendment.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "147", joins: "language", at: "../../generations/g147", serves: [DataDescribedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "149", joins: "language", at: "../../generations/g149", serves: [DataDescribedOnce] })
 
 /**
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.37.0", joins: "library", at: "../../std/releases/0.37.0", serves: [DataDescribedOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.39.1", joins: "library", at: "../../std/releases/0.39.1", serves: [DataDescribedOnce] })
 
 /**
  * The library of continuous integration
@@ -23,7 +23,7 @@ export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.9.0", joins: "library", from: "path", at: "../../ci/releases/0.9.0",
+  owner: "trame", packageName: "ci", version: "0.11.0", joins: "library", from: "path", at: "../../ci/releases/0.11.0",
   serves: [DataDescribedOnce],
 })
 

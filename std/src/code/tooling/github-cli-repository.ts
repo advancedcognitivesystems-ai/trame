@@ -3,10 +3,12 @@
 // created or replaced when one of its name exists; the pages built by a workflow, created or replaced. Read back: the
 // repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is
 // answered by its path; read back, a repository that cannot be read is nothing, pages GitHub does not have are not built.
+// A deployment environment (std 0.38.0): created or replaced with its reviewers, found by their logins, and the one
+// branch it deploys from, added to its policies when missing; read back with its reviewers and branches.
 
 import { spawn } from "node:child_process"
 import type { BodyOf } from "#trame/kernel"
-import type { GitHubCliRepository, MergeMethod, RepositorySettings, RepositoryState } from "../../repository"
+import type { EnvironmentSettings, EnvironmentState, GitHubCliRepository, MergeMethod, RepositorySettings, RepositoryState } from "../../repository"
 
 type Json = { readonly [key: string]: unknown }
 
@@ -49,7 +51,39 @@ const body: BodyOf<typeof GitHubCliRepository> = ({ api, cli, events, exit, meth
     ],
   })
 
+  /** Each element of a list GitHub gives under a key, as objects. */
+  const listed = (found: Json | undefined, key: string): readonly Json[] => (found?.[key] as readonly Json[] | undefined) ?? []
+  const environmentAt = (repository: string, name: string) => repos(repository, texts.concat([api.environments, name]))
+
   return {
+    environment: async (repository: string, settings: EnvironmentSettings) => {
+      const ids: number[] = []
+      for (const login of settings.reviewers) {
+        const user = texts.concat([api.users, login])
+        const id = parsed<Json>(await call([user]))?.[api.id]
+        if (!values.isNumber(id)) return user
+        ids.push(id)
+      }
+      const at = environmentAt(repository, settings.name)
+      const made = {
+        [api.reviewers]: ids.map((id) => ({ [api.type]: api.user, [api.id]: id })),
+        [api.branchPolicy]: { [api.protectedBranches]: false, [api.customPolicies]: true },
+      }
+      if ((await call([api.method, api.put, at], made)) === undefined) return at
+      const policies = texts.concat([at, api.branchPolicies])
+      const present = listed(parsed<Json>(await call([policies])), api.policies).map((x) => x[api.name])
+      if (present.includes(settings.branch)) return undefined
+      return (await call([api.method, api.post, policies], { [api.name]: settings.branch, [api.type]: api.branchTarget })) === undefined ? policies : undefined
+    },
+    readEnvironment: async (repository: string, name: string): Promise<EnvironmentState | undefined> => {
+      const at = environmentAt(repository, name)
+      const found = parsed<Json>(await call([at]))
+      if (found === undefined) return undefined
+      const reviewers = listed(found, api.protectionRules).flatMap((rule) => listed(rule, api.reviewers))
+        .map((x) => (x[api.reviewer] as Json | undefined)?.[api.login]).filter(values.isText)
+      const branches = listed(parsed<Json>(await call([texts.concat([at, api.branchPolicies])])), api.policies).map((x) => x[api.name]).filter(values.isText)
+      return { reviewers, branches }
+    },
     apply: async (repository: string, settings: RepositorySettings) => {
       const flags = {
         [api.allowMerge]: settings.method === merge, [api.allowSquash]: settings.method === squash, [api.allowRebase]: settings.method === rebase,

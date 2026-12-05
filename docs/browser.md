@@ -10,7 +10,7 @@
 
 ### Trame's page, assembled
 
-`OurPageAssembled` · `src/browser.ts:30` · status: **held**
+`OurPageAssembled` · `src/browser.ts:30` · status: **unknown**
 
 Trame assembles the library's page for its environment Browser, as the command line for a machine.
 
@@ -33,7 +33,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
@@ -50,12 +50,12 @@ Takes [The page in a browser](../libs/documents/releases/0.7.0/docs/compositions
 | [Memory of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageMemory) | [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory) | an implementation |
 | [Window of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageWindow) | [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow) | an implementation |
 | [The language of the documents](../libs/documents/releases/0.7.0/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | a function |
-| [Loading of a page](../std/releases/0.37.0/docs/platform.md#PageLoading) | [The browser loads the page](../std/releases/0.37.0/docs/platform.md#BrowserLoading) | an implementation |
+| [Loading of a page](../std/releases/0.39.1/docs/platform.md#PageLoading) | [The browser loads the page](../std/releases/0.39.1/docs/platform.md#BrowserLoading) | an implementation |
 
 Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
 
 - Decided by: trame
-- Chooses: [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../std/releases/0.37.0/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserEvidence), [The browser's gzip](../libs/documents/releases/0.7.0/docs/browser.md#BrowserDecompression)
+- Chooses: [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../std/releases/0.39.1/docs/platform.md#BrowserLoading), [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow), [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserEvidence), [The browser's gzip](../libs/documents/releases/0.7.0/docs/browser.md#BrowserDecompression)
 - Takes: [The page in a browser](../libs/documents/releases/0.7.0/docs/compositions.md#ThePageInABrowser)
 - In: [Browser](architecture.md#Browser)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)

@@ -1123,6 +1123,11 @@ export interface RunPlan {
   readonly project: string
   /** The words that ship it, run from the project's directory, up to the option the person's name follows. */
   readonly command: readonly string[]
+  /**
+   * The option the name of whom the shipment is given for follows (since g148): a runner gives it as itself, for the
+   * person who started it, under a delegation of the role that signs what it records (C4, D2).
+   */
+  readonly for?: string
   /** The words that install the packages the pinned generation was frozen with, when they are not Trame's. */
   readonly restore?: readonly string[]
   /** The file the writer writes, and the way from its directory back to the repository's root. */
@@ -1156,6 +1161,8 @@ export interface RunPlan {
    * top of the file: to change what it says, change those nodes, then ship.
    */
   readonly from: { readonly artefact: string; readonly settings?: string; readonly declared?: string }
+  /** The stages that follow (D2, since g148), in order: each runs once the one before shipped, with its own plan. */
+  readonly then?: readonly RunPlan[]
 }
 
 /** The compiled graph, as a view sees it: the traversal API, plus what the compilation found. */

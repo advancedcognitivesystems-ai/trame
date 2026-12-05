@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](#NextVersion) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](#TheLibrary) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](#RunnersWritten) | trame |  |
 
 ## Decision
 
@@ -28,6 +28,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runsOn | ubuntu-24.04 |
 | node | 22 |
 | artefacts | { days: 30 } |
+| runner | github-actions |
 | pullRequest | { review: false, merge: onceItHoldsUnlessDecided } |
 
 - Decided by: trame
@@ -40,14 +41,14 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:113` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:113` · status: **unknown**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
 - Path: `../.github/workflows/std-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 5 December 2026 by claude, fingerprint `affe3599c3badf486efd761950bf042e61ac0ad85dab9eefe82a14618e878845`.
+Built 5 December 2026 by claude, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `822da0f07b6f23d43a3f7567285ff69d3934c9fe04db4e84df4ed9e9d8459667`.
 
@@ -75,6 +76,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 4 December 2026, f
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `affe3599c3badf486efd761950bf042e61ac0ad85dab9eefe82a14618e878845`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `3d09d233f4465885d57867c9386637f158d2accf0b610d0ec0dafe86fdc4e958`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [The next version](#NextVersion)
@@ -85,13 +88,13 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, f
 
 ### The standard library
 
-`TheLibrary` · `src/sdlc.ts:22` · status: **unknown**
+`TheLibrary` · `src/sdlc.ts:22` · status: **held**
 
 The library as its people write it: what a version freezes, and what projects import at that version.
 
 - Path: `src`
 
-Built 1 December 2026 by claude, fingerprint `5f8e3f0e4a9f0eedabd8267b00839aedd32fab9147f06dfc901d22cad28385a0`.
+Built 5 December 2026 by claude, fingerprint `d243f3a778b873e89e1c72a025b3ad0e9a18760f549e1adece8e6963a3aa3f0f`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -153,6 +156,12 @@ Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `a4d118
 
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `5f8e3f0e4a9f0eedabd8267b00839aedd32fab9147f06dfc901d22cad28385a0`.
 
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `e1a3e77a05ff663026ebce269f440e89f5a1a16260315e4c74d93f0089aea0fd`.
+
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `4f6a86046b5704fe5ab26a3fc85a63f26f8c3635293c1444163cdbdd2b3fa6d8`.
+
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `d243f3a778b873e89e1c72a025b3ad0e9a18760f549e1adece8e6963a3aa3f0f`.
+
 - Owner: trame
 - A version of the project: true
 - Shipped by: [The next version](#NextVersion)
@@ -163,7 +172,7 @@ Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `5f8e3f
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:87` · status: **unknown**
+`NextVersion` · `src/sdlc.ts:87` · status: **held**
 
 A version of the standard library, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -171,16 +180,18 @@ A version of the standard library, for the projects that import it: shipped by t
 
 | Obligation | Status | Why |
 |---|---|---|
-| [The standard library](#TheLibrary) | **unknown** | shipped |
+| [The standard library](#TheLibrary) | **held** | shipped |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [Its decisions applied](#DecisionsApplied), for [The library's commands](commands.md#LibraryCommands) |
-| [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Its decisions applied](#DecisionsApplied), for [Reading a language](engine.md#LanguageReading) |
+| [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Its decisions applied](#DecisionsApplied), for [Evidence kept in memory](engine.md#EvidenceInMemory) |
 | [The device's services, as ports](platform.md#DeviceAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [Animation frames](platform.md#AnimationFrames) |
-| [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [Its decisions applied](#DecisionsApplied), for [GitHub's command line](repository.md#GitHubCliRepository) |
+| [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [Its decisions applied](#DecisionsApplied), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
+| [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [Its decisions applied](#DecisionsApplied), for [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A clock stopped](running.md#ClockStopped) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Its decisions applied](#DecisionsApplied), for [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 | [The SDLC's tooling is realized once](tooling.md#ToolingAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A browser kept in memory](tooling.md#BrowserInMemory) |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | **held** | [Its functions verified](#FunctionsVerified), for [Seeded draws](algorithms.md#SeededDraws) |
+| [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | **held** | [Its functions verified](#FunctionsVerified), for [Bring a run back](commands.md#BringBack) |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | **held** | [Its functions verified](#FunctionsVerified), for [Merge a pull request](commands.md#MergePullRequest) |
 | [A pull request opened](scenarios.md#PullRequestOpened) | **held** | [Its functions verified](#FunctionsVerified), for [Open a pull request](commands.md#OpenPullRequest) |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | **held** | [Its functions verified](#FunctionsVerified), for [Propagate](commands.md#Propagate) |
@@ -194,6 +205,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [The device, in memory](scenarios.md#DeviceInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [The screen kept awake, in memory](platform.md#AwakeInMemory) |
+| [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | **held** | [Its functions verified](#FunctionsVerified), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
 | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | **held** | [Its functions verified](#FunctionsVerified), for [A repository compared with its settings](repository.md#RepositoryCompared) |
 | [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
 | [Running, in memory](scenarios.md#RunningInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
@@ -201,7 +213,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A browser kept in memory](tooling.md#BrowserInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-01-a737d86b.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-05-c533e7a6.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)
@@ -212,7 +224,7 @@ Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:127` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:127` · status: **unknown**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -220,9 +232,9 @@ The workflow that checks each pull request, written by trame ship from the graph
 
 | Obligation | Status | Why |
 |---|---|---|
-| [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
+| [The pull requests' workflow](#PullRequestWorkflow) | **unknown** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-7db803d4.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-40150e19.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

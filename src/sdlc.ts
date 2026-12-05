@@ -63,9 +63,14 @@ import type { RepositorySettings, RepositoryState } from "#std/repository"
 
 /**
  * Trame's maintainers
- * Who changes Trame's engine and language, and ships its generations.
+ * Who changes Trame's engine and language, and ships its generations. The runner of GitHub records what it checks for
+ * the one who started the workflow, until the day said (D2): as itself, never in their name.
  */
-export const Maintainers = role({ owner: "trame", people: ["ghalaax", "claude"] })
+export const Maintainers = role({
+  owner: "trame",
+  people: ["ghalaax", "claude"],
+  delegations: [{ agent: "github-actions", for: "ghalaax", until: "2027-06-30" }, { agent: "github-actions", for: "claude", until: "2027-06-30" }],
+})
 
 /**
  * The candidate engine
@@ -422,7 +427,7 @@ export const IntoMain = shipment({ owner: "trame", target: "main", ships: [TheEn
 export const PullRequestsOnGitHub = decision<WorkflowSettings>({
   owner: "trame",
   value: {
-    on: { pullRequests: ["main"] }, job: "trame", alsoInstalls: ["apps/poselia"], runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 },
+    on: { pullRequests: ["main"] }, job: "trame", alsoInstalls: ["apps/poselia"], runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 }, runner: "github-actions",
     pullRequest: { review: false, merge: "onceItHoldsUnlessDecided" },
   },
   rejected: {

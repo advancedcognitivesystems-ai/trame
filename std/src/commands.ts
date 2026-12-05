@@ -12,10 +12,11 @@ import type { MergeWay } from "#ci/github"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
 import { ProgramCommands, Files, ProgramRuns, CommandLanguage } from "./tooling"
-import { Branches, PullRequests } from "./repository"
+import { Branches, PullRequests, Runs } from "./repository"
 import type { MergeMethod } from "./repository"
 import { ExitStatus, Posix } from "./system"
 import { Counts, Sequences, Texts, ValueTypes } from "./algebra"
+import { ProjectEvidence } from "./engine"
 import { Command } from "./patterns"
 
 // The commands the library offers (E3, std 0.22.0). A project runs one when a technical choice of its own chooses it,
@@ -93,6 +94,18 @@ export interface Propagation {
  */
 export const PropagationSettings = port<Propagation>({ owner: "trame", declaredEffects: [] })
 
+/** Where a project's runs are brought back from: what it decides (D2, std 0.39.0). */
+export interface BringingBackWay {
+  /** The repository on GitHub, owner/name. */
+  readonly repository: string
+}
+
+/**
+ * How runs are brought back
+ * The settings of the command bring-back: a project answers it with its own decisions.
+ */
+export const BringingBackSettings = port<BringingBackWay>({ owner: "trame", declaredEffects: [] })
+
 /**
  * What the library's commands say
  */
@@ -138,6 +151,13 @@ export const CommandWords = catalog({
     building: (name: string, day?: string) => (day ? `${name}: built at ${day}` : `${name}: built`),
     propagationStopped: (name: string, step: string) => `Propagation stopped in ${name}, when ${step}`,
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
+    bringBackUsage: () => "Name the run on GitHub: trame bring-back <run>",
+    runUnread: (run: string) => `The run ${run} could not be read on GitHub, or kept no evidence there`,
+    runKeptNothing: (run: string) => `The run ${run} kept no evidence`,
+    notAttested: (run: string, first: string, count: number) =>
+      `GitHub does not attest what the run ${run} kept (${first}; files not attested: ${count}): nothing is brought back`,
+    broughtBack: (run: string, records: number, dossiers: number) =>
+      `From the run ${run}, brought back: records of evidence, ${records}; dossiers, ${dossiers}. A pull request brings them into main`,
   }),
 })
 
@@ -190,6 +210,25 @@ export const Propagate = entryPoint({
   trigger: command("propagate"),
   deps: { settings: PropagationSettings, files: Files, programs: ProgramRuns, say: CommandWords, exit: ExitStatus, sequences: Sequences, posix: Posix, texts: Texts },
   body: code.file("./code/commands/propagate.ts"),
+})
+
+/**
+ * Bring a run back
+ * trame bring-back <run>: the evidence a run of the project's workflows kept on GitHub (D2), artefact by artefact. It is
+ * refused while a file is not attested by GitHub for the repository; otherwise each artefact's files go to the engine,
+ * which adds the records the project does not hold, sealed as they were, and the dossiers not there yet. A pull
+ * request then brings them into main, as any change.
+ */
+export const BringBack = entryPoint({
+  owner: "trame",
+  in: LibraryCommands, for: TheOperators,
+  serves: [ChosenCommands],
+  trigger: command("bring-back", {
+    help: "The evidence a run on GitHub kept, verified, added to the project's",
+    arguments: [{ name: "run", meaning: "The run's identifier on GitHub" }],
+  }),
+  deps: { settings: BringingBackSettings, runs: Runs, evidence: ProjectEvidence, say: CommandWords, exit: ExitStatus, counts: Counts, texts: Texts, posix: Posix },
+  body: code.file("./code/commands/bring-back.ts"),
 })
 
 /**

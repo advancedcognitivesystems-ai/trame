@@ -1156,10 +1156,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.9.0
+- Its path: ../../ci/releases/0.11.0
 - Serves: Documents rendered once, for every project
 
 ### The judgment
@@ -1180,9 +1180,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 147
+- Version: 149
 - How it joins the graph: language
-- Its path: ../../generations/g147
+- Its path: ../../generations/g149
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1203,9 +1203,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.37.0
+- Version: 0.39.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.37.0
+- Its path: ../../std/releases/0.39.1
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -2203,7 +2203,7 @@ Scenario · `ThePageIsMade` · **held**
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: documents, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: documents, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
 ### The pull requests' workflow

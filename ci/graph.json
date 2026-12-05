@@ -5,10 +5,10 @@
       "id": "github.GitHubActions",
       "kind": "standard",
       "title": "GitHub Actions",
-      "source": "src/github.ts:75",
+      "source": "src/github.ts:93",
       "fields": {
         "owner": "trame",
-        "source": "GitHub Docs, Workflow syntax for GitHub Actions; Contexts reference (github.actor, steps.<id>.outputs); Expressions (always()); actions/upload-artifact v4, outputs (artifact-url)",
+        "source": "GitHub Docs, Workflow syntax for GitHub Actions (needs, environment, permissions); Contexts reference (github.actor, steps.<id>.outputs); Expressions (always()); actions/upload-artifact and actions/download-artifact v4, outputs (artifact-url); Using artifact attestations (actions/attest v4, subject-path); REST API, Workflow runs: approvals of a run",
         "url": "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions",
         "constants": {
           "name": {
@@ -154,6 +154,30 @@
           "number": {
             "value": "${{ github.event.pull_request.number }}",
             "meaning": "The number of the pull request that started it"
+          },
+          "needs": {
+            "value": "needs",
+            "meaning": "The job that must have succeeded before this one starts"
+          },
+          "environment": {
+            "value": "environment",
+            "meaning": "The environment a job deploys to: it waits for its required reviewers"
+          },
+          "actions": {
+            "value": "actions",
+            "meaning": "The workflow runs and what they hold, as a permission of the token"
+          },
+          "idToken": {
+            "value": "id-token",
+            "meaning": "The token of the workflow's identity (OpenID Connect), as a permission: what signs an attestation"
+          },
+          "attestations": {
+            "value": "attestations",
+            "meaning": "The attestations of the repository, as a permission of the token"
+          },
+          "subjectPath": {
+            "value": "subject-path",
+            "meaning": "What actions/attest attests: one path or pattern a line"
           }
         }
       },
@@ -163,7 +187,7 @@
       "id": "github.GitHubWorkflow",
       "kind": "syntax",
       "title": "A workflow of GitHub Actions",
-      "source": "src/github.ts:144",
+      "source": "src/github.ts:171",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -238,14 +262,6 @@
             "value": "delivered",
             "meaning": "The name of the step that uploads what the shipment ships, whose address is recorded after it"
           },
-          "evidence": {
-            "value": "evidence",
-            "meaning": "After the shipment's name: the name of the artefact that keeps its evidence"
-          },
-          "joint": {
-            "value": "-",
-            "meaning": "Between the shipment's name and that word"
-          },
           "space": {
             "value": " ",
             "meaning": "Separates the words of a command"
@@ -281,6 +297,30 @@
           "named": {
             "value": "·",
             "meaning": "Between the job and the shipment, in the workflow's name"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Separates the directories of a path, in a workflow"
+          },
+          "allFiles": {
+            "value": "**",
+            "meaning": "After a directory: every file under it, as the patterns of actions/attest read it"
+          },
+          "passing": {
+            "value": 1,
+            "meaning": "How many days GitHub keeps the evidence a stage passes to the next, when the settings keep none"
+          },
+          "approver": {
+            "value": "who=\"$(gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals\" --jq '[.[] | select(.state == \"approved\")][0].user.login // empty')\"",
+            "meaning": "Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run)"
+          },
+          "approved": {
+            "value": "test -n \"$who\"",
+            "meaning": "Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved"
+          },
+          "approverVariable": {
+            "value": "$who",
+            "meaning": "The variable that holds who approved it"
           }
         },
         "deps": {
@@ -288,10 +328,145 @@
           "yaml": "yaml.YamlDocument",
           "npm": "npm.Npm",
           "actions": "github.PinnedActions",
-          "ways": "github.MergeWays"
+          "ways": "github.MergeWays",
+          "kept": "std/repository.EvidenceArtefacts"
         },
         "write": "(function)",
         "examples": [
+          {
+            "input": [
+              {
+                "shipment": "Preview",
+                "title": "A preview",
+                "project": "apps/poselia",
+                "command": [
+                  "../../trame.sh",
+                  "ship",
+                  "Preview",
+                  "--by"
+                ],
+                "for": "--for",
+                "file": ".github/workflows/poselia-preview.yml",
+                "toRoot": "../..",
+                "installs": [
+                  ".",
+                  "apps/poselia"
+                ],
+                "prepares": [
+                  {
+                    "dir": "apps/poselia",
+                    "run": "npx playwright install --with-deps chromium"
+                  }
+                ],
+                "delivers": [
+                  {
+                    "artifact": "PageFile",
+                    "path": "apps/poselia/dist/poselia.html"
+                  }
+                ],
+                "evidence": "apps/poselia/evidence",
+                "deployed": {
+                  "command": [
+                    "../../trame.sh",
+                    "evidence"
+                  ],
+                  "verdict": "passed",
+                  "by": "--by",
+                  "url": "--url"
+                },
+                "review": {
+                  "command": [
+                    "../../trame.sh",
+                    "view",
+                    "review",
+                    "--format",
+                    "md"
+                  ],
+                  "lock": "trame.lock"
+                },
+                "from": {
+                  "artefact": "sdlc.TheFile",
+                  "settings": "sdlc.TheSettings",
+                  "declared": "apps/poselia/src/sdlc.ts"
+                },
+                "then": [
+                  {
+                    "shipment": "PublicVersion",
+                    "title": "A public version",
+                    "project": "apps/poselia",
+                    "command": [
+                      "../../trame.sh",
+                      "ship",
+                      "PublicVersion",
+                      "--by"
+                    ],
+                    "for": "--for",
+                    "file": ".github/workflows/poselia-preview.yml",
+                    "toRoot": "../..",
+                    "installs": [
+                      ".",
+                      "apps/poselia"
+                    ],
+                    "prepares": [],
+                    "delivers": [
+                      {
+                        "artifact": "PageFile",
+                        "path": "apps/poselia/dist/poselia.html"
+                      }
+                    ],
+                    "evidence": "apps/poselia/evidence",
+                    "deployed": {
+                      "command": [
+                        "../../trame.sh",
+                        "evidence"
+                      ],
+                      "verdict": "passed",
+                      "by": "--by",
+                      "url": "--url"
+                    },
+                    "review": {
+                      "command": [
+                        "../../trame.sh",
+                        "view",
+                        "review",
+                        "--format",
+                        "md"
+                      ],
+                      "lock": "trame.lock"
+                    },
+                    "from": {
+                      "artefact": "sdlc.TheFile",
+                      "settings": "sdlc.TheSettings",
+                      "declared": "apps/poselia/src/sdlc.ts"
+                    }
+                  }
+                ]
+              },
+              {
+                "on": {
+                  "manual": true,
+                  "branches": [
+                    "main"
+                  ]
+                },
+                "runsOn": "ubuntu-24.04",
+                "node": 22,
+                "artefacts": {
+                  "days": 30
+                },
+                "runner": "github-actions",
+                "attest": true,
+                "stages": {
+                  "PublicVersion": {
+                    "job": "public",
+                    "environment": "poselia-public",
+                    "approval": "ApprovedForThePublic"
+                  }
+                }
+              }
+            ],
+            "output": "# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  actions: read\n  id-token: write\n  attestations: write\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npx playwright install --with-deps chromium\n        working-directory: apps/poselia\n      - run: \"../../trame.sh ship Preview --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: Preview\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/attest@v4\n        with:\n          subject-path: |\n            apps/poselia/evidence/**\n            apps/poselia/dist/poselia.html\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n          retention-days: 1\n  public:\n    needs: ship\n    environment: poselia-public\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - uses: actions/download-artifact@v4\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n      - uses: actions/download-artifact@v4\n        with:\n          name: Preview\n          path: apps/poselia/dist\n      - run: |\n          who=\"$(gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals\" --jq '[.[] | select(.state == \"approved\")][0].user.login // empty')\"\n          test -n \"$who\"\n          ../../trame.sh evidence ApprovedForThePublic passed --by github-actions --for \"$who\"\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n      - run: \"../../trame.sh ship PublicVersion --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: PublicVersion\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/attest@v4\n        with:\n          subject-path: |\n            apps/poselia/evidence/**\n            apps/poselia/dist/poselia.html\n"
+          },
           {
             "input": [
               {
@@ -499,6 +674,143 @@
         ]
       },
       "result": [
+        {
+          "input": [
+            {
+              "shipment": "Preview",
+              "title": "A preview",
+              "project": "apps/poselia",
+              "command": [
+                "../../trame.sh",
+                "ship",
+                "Preview",
+                "--by"
+              ],
+              "for": "--for",
+              "file": ".github/workflows/poselia-preview.yml",
+              "toRoot": "../..",
+              "installs": [
+                ".",
+                "apps/poselia"
+              ],
+              "prepares": [
+                {
+                  "dir": "apps/poselia",
+                  "run": "npx playwright install --with-deps chromium"
+                }
+              ],
+              "delivers": [
+                {
+                  "artifact": "PageFile",
+                  "path": "apps/poselia/dist/poselia.html"
+                }
+              ],
+              "evidence": "apps/poselia/evidence",
+              "deployed": {
+                "command": [
+                  "../../trame.sh",
+                  "evidence"
+                ],
+                "verdict": "passed",
+                "by": "--by",
+                "url": "--url"
+              },
+              "review": {
+                "command": [
+                  "../../trame.sh",
+                  "view",
+                  "review",
+                  "--format",
+                  "md"
+                ],
+                "lock": "trame.lock"
+              },
+              "from": {
+                "artefact": "sdlc.TheFile",
+                "settings": "sdlc.TheSettings",
+                "declared": "apps/poselia/src/sdlc.ts"
+              },
+              "then": [
+                {
+                  "shipment": "PublicVersion",
+                  "title": "A public version",
+                  "project": "apps/poselia",
+                  "command": [
+                    "../../trame.sh",
+                    "ship",
+                    "PublicVersion",
+                    "--by"
+                  ],
+                  "for": "--for",
+                  "file": ".github/workflows/poselia-preview.yml",
+                  "toRoot": "../..",
+                  "installs": [
+                    ".",
+                    "apps/poselia"
+                  ],
+                  "prepares": [],
+                  "delivers": [
+                    {
+                      "artifact": "PageFile",
+                      "path": "apps/poselia/dist/poselia.html"
+                    }
+                  ],
+                  "evidence": "apps/poselia/evidence",
+                  "deployed": {
+                    "command": [
+                      "../../trame.sh",
+                      "evidence"
+                    ],
+                    "verdict": "passed",
+                    "by": "--by",
+                    "url": "--url"
+                  },
+                  "review": {
+                    "command": [
+                      "../../trame.sh",
+                      "view",
+                      "review",
+                      "--format",
+                      "md"
+                    ],
+                    "lock": "trame.lock"
+                  },
+                  "from": {
+                    "artefact": "sdlc.TheFile",
+                    "settings": "sdlc.TheSettings",
+                    "declared": "apps/poselia/src/sdlc.ts"
+                  }
+                }
+              ]
+            },
+            {
+              "on": {
+                "manual": true,
+                "branches": [
+                  "main"
+                ]
+              },
+              "runsOn": "ubuntu-24.04",
+              "node": 22,
+              "artefacts": {
+                "days": 30
+              },
+              "runner": "github-actions",
+              "attest": true,
+              "stages": {
+                "PublicVersion": {
+                  "job": "public",
+                  "environment": "poselia-public",
+                  "approval": "ApprovedForThePublic"
+                }
+              }
+            }
+          ],
+          "expected": "# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  actions: read\n  id-token: write\n  attestations: write\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npx playwright install --with-deps chromium\n        working-directory: apps/poselia\n      - run: \"../../trame.sh ship Preview --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: Preview\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/attest@v4\n        with:\n          subject-path: |\n            apps/poselia/evidence/**\n            apps/poselia/dist/poselia.html\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n          retention-days: 1\n  public:\n    needs: ship\n    environment: poselia-public\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - uses: actions/download-artifact@v4\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n      - uses: actions/download-artifact@v4\n        with:\n          name: Preview\n          path: apps/poselia/dist\n      - run: |\n          who=\"$(gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals\" --jq '[.[] | select(.state == \"approved\")][0].user.login // empty')\"\n          test -n \"$who\"\n          ../../trame.sh evidence ApprovedForThePublic passed --by github-actions --for \"$who\"\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n      - run: \"../../trame.sh ship PublicVersion --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: PublicVersion\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/attest@v4\n        with:\n          subject-path: |\n            apps/poselia/evidence/**\n            apps/poselia/dist/poselia.html\n",
+          "actual": "# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  actions: read\n  id-token: write\n  attestations: write\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npx playwright install --with-deps chromium\n        working-directory: apps/poselia\n      - run: \"../../trame.sh ship Preview --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: Preview\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/attest@v4\n        with:\n          subject-path: |\n            apps/poselia/evidence/**\n            apps/poselia/dist/poselia.html\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n          retention-days: 1\n  public:\n    needs: ship\n    environment: poselia-public\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - uses: actions/download-artifact@v4\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n      - uses: actions/download-artifact@v4\n        with:\n          name: Preview\n          path: apps/poselia/dist\n      - run: |\n          who=\"$(gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals\" --jq '[.[] | select(.state == \"approved\")][0].user.login // empty')\"\n          test -n \"$who\"\n          ../../trame.sh evidence ApprovedForThePublic passed --by github-actions --for \"$who\"\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n      - run: \"../../trame.sh ship PublicVersion --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: PublicVersion\n          path: |\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/attest@v4\n        with:\n          subject-path: |\n            apps/poselia/evidence/**\n            apps/poselia/dist/poselia.html\n",
+          "parses": true,
+          "held": true
+        },
         {
           "input": [
             {
@@ -719,7 +1031,7 @@
       "id": "github.MergeWays",
       "kind": "vocabulary",
       "title": "How a pull request is merged",
-      "source": "src/github.ts:26",
+      "source": "src/github.ts:30",
       "fields": {
         "owner": "trame",
         "words": {
@@ -734,13 +1046,15 @@
       "id": "github.PinnedActions",
       "kind": "decision",
       "title": "The actions a workflow uses",
-      "source": "src/github.ts:125",
+      "source": "src/github.ts:149",
       "fields": {
         "owner": "trame",
         "value": {
           "checkout": "actions/checkout@v4",
           "setupNode": "actions/setup-node@v4",
-          "upload": "actions/upload-artifact@v4"
+          "upload": "actions/upload-artifact@v4",
+          "download": "actions/download-artifact@v4",
+          "attest": "actions/attest@v4"
         },
         "rejected": {
           "Pinned by the commit": "a moved tag could not change them, but a review reads a hash; a later decision, when a project ships to the public",
@@ -790,10 +1104,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "149",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g147"
+        "at": "../generations/g149"
       },
       "diagnostics": []
     },
@@ -843,6 +1157,36 @@
         "date": "2026-10-28",
         "what": "Writers that run a shipment elsewhere: a workflow of GitHub Actions and a Bash script, from the plan of the run the engine computes; a YAML document from nodes",
         "fingerprint": "1067bfe6fbe29aea",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_10_0",
+      "kind": "release",
+      "title": "Version 0.10.0",
+      "source": "src/releases.ts:129",
+      "fields": {
+        "owner": "trame",
+        "version": "0.10.0",
+        "date": "2026-12-05",
+        "what": "A workflow runs the stages after its shipment, a job each behind its GitHub environment, the approval recorded as the approver's; the runner records as itself for the person who started it; GitHub attests what a job made (D2)",
+        "fingerprint": "7fbd9911a55d981e",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_11_0",
+      "kind": "release",
+      "title": "Version 0.11.0",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.11.0",
+        "date": "2026-12-05",
+        "what": "The artefact that keeps a shipment's evidence is named as std's EvidenceArtefacts says, which bring-back reads too",
+        "fingerprint": "00c33ed676a673a1",
         "language": "shared"
       },
       "diagnostics": []
@@ -1032,6 +1376,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -1057,7 +1402,7 @@
       },
       "result": {
         "path": "../.github/workflows/ci-pull-request.yml",
-        "code": "21d5b77e"
+        "code": "de6fb9a4"
       },
       "diagnostics": []
     },
@@ -1095,7 +1440,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e60b0b94"
+        "code": "e5f26301"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1360,9 +1705,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.39.1",
         "joins": "library",
-        "at": "../std/releases/0.37.0"
+        "at": "../std/releases/0.39.1"
       },
       "diagnostics": []
     },
@@ -1737,6 +2082,11 @@
       "kind": "deps"
     },
     {
+      "from": "github.GitHubWorkflow",
+      "to": "std/repository.EvidenceArtefacts",
+      "kind": "deps"
+    },
+    {
       "from": "github.MergeWays",
       "to": "product.OneWriterPerPlace",
       "kind": "serves"
@@ -1768,6 +2118,26 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_10_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_10_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_11_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_11_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

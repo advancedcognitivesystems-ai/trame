@@ -1137,6 +1137,48 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 146](#G146)
+- Assembled: [Generation 148](#G148)
+
+<a id="G148"></a>
+
+### Generation 148
+
+`G148` · `src/releases.ts:2200`
+
+An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 147](#G147).
+
+- Version: `g148`
+- Released on: 5 December 2026
+- Fingerprint: `43d6599415f11596`
+- Language: the repository's, shared
+- Language archived: `a4d3a00a3ace66b9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 147](#G147)
+- Assembled: [Generation 149](#G149)
+
+<a id="G149"></a>
+
+### Generation 149
+
+`G149` · `src/releases.ts:2215`
+
+The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 148](#G148).
+
+- Version: `g149`
+- Released on: 5 December 2026
+- Fingerprint: `6d84ab871951099e`
+- Language: the repository's, shared
+- Language archived: `01254cf04a5f24ec`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 148](#G148)
 
 <a id="G15"></a>
 

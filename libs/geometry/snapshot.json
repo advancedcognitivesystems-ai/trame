@@ -32,7 +32,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "registry"
       }
@@ -56,7 +56,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "147",
+        "version": "149",
         "joins": "language",
         "from": "registry"
       }
@@ -80,7 +80,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.39.1",
         "joins": "library",
         "from": "registry"
       }

@@ -9,10 +9,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.9.0"
+        "at": "../../ci/releases/0.11.0"
       },
       "diagnostics": []
     },
@@ -39,10 +39,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "149",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g147"
+        "at": "../../generations/g149"
       },
       "diagnostics": []
     },
@@ -186,6 +186,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -211,7 +212,7 @@
       },
       "result": {
         "path": "../../.github/workflows/team-pull-request.yml",
-        "code": "fb27414f"
+        "code": "f34a5838"
       },
       "diagnostics": []
     },
@@ -248,7 +249,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ebba8d6d"
+        "code": "e92f9e4d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -334,9 +335,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.39.1",
         "joins": "library",
-        "at": "../../std/releases/0.37.0"
+        "at": "../../std/releases/0.39.1"
       },
       "diagnostics": []
     },

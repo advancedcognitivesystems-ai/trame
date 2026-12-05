@@ -24,6 +24,9 @@ const edges = {
     { label: say.artifactProducedBy(), inverse: say.artifactProduces() },
   )),
   [ArtifactEdge.runs]: optionalEdge(edge.one([KindName.shipment], { label: say.artifactRuns(), inverse: say.artifactRunElsewhereBy() })),
+  // The stages that follow, in order (D2, since g148): each runs once the one before shipped, where the settings say (a
+  // job behind a GitHub environment).
+  [ArtifactEdge.thenRuns]: optionalEdge(edge.many([KindName.shipment], { label: say.artifactThenRuns(), inverse: say.artifactRunAfterBy() })),
   [ArtifactEdge.settings]: optionalEdge(edge.one([KindName.decision], { label: say.artifactSettings(), inverse: say.artifactSets() })),
   [ArtifactEdge.publishes]: optionalEdge(edge.many([KindName.artifact], { label: say.artifactPublishes(), inverse: say.artifactPublishedBy() })),
   // The programs it carries, assembled for where they run (a page carries the component that shows it, for the browser),
@@ -101,7 +104,7 @@ const madeOf = (self: View, g: Graph): View[] => {
     delivered && producer ? program(entriesOf(delivered), delivered, g.from(producer).out(EdgeName.environment).nodes())
     : producer?.kind === KindName.component ? program(entriesOf(producer), producer, where)
     : producer?.kind === KindName.entry ? program([producer], g.from(producer).out(EdgeName.partOf).first(), where)
-    : [...g.from(self).out(ArtifactEdge.runs).nodes(), ...g.from(self).out(ArtifactEdge.settings).nodes()]
+    : [...g.from(self).out(ArtifactEdge.runs).nodes(), ...g.from(self).out(ArtifactEdge.thenRuns).nodes(), ...g.from(self).out(ArtifactEdge.settings).nodes()]
   const carried = g.from(self).out(ArtifactEdge.carries).nodes().flatMap((c) => program(entriesOf(c), c, environments))
   // A version of the project is made of all its code.
   const version = isVersion(self) ? ownNodes(g, self) : []
@@ -141,6 +144,7 @@ const kind = defineKind({
     !isVersion(self) && !g.from(self).out(E.producedBy).exists() && hole.error(HoleCode.artifactWithoutProducer, say.artifactWithoutProducer(), self.owner),
     isVersion(self) && g.from(self).out(E.producedBy).exists() && hole.error(HoleCode.artifactVersionProduced, say.artifactVersionProduced(), self.owner),
     g.from(self).out(E.producedBy).first()?.kind === KindName.syntax && !g.from(self).out(E.runs).exists() && hole.error(HoleCode.artifactRunsNothing, say.artifactRunsNothing(), self.owner),
+    g.from(self).out(E.thenRuns).exists() && !g.from(self).out(E.runs).exists() && hole.error(HoleCode.artifactRunsNothing, say.artifactRunsNothing(), self.owner),
     g.from(self).out(E.publishes).exists() && g.from(self).out(E.producedBy).first()?.kind !== KindName.syntax && hole.error(HoleCode.artifactPublishesWithoutWriter, say.artifactPublishesWithoutWriter(), self.owner),
     builtFingerprint(self) === undefined && hole.warning(HoleCode.artifactNotBuilt, say.artifactNotBuilt(), self.owner),
     builtFingerprint(self) !== undefined && builtNow(self, g) === undefined && hole.warning(HoleCode.artifactStale, say.artifactBuiltFromOlderCode(), self.owner),
@@ -176,6 +180,8 @@ interface Produced {
   version?: never
   /** Written by a writer: the shipment whose plan it writes, to run it elsewhere. */
   runs?: Node<typeof KindName.shipment>
+  /** Written by a writer: the stages that follow, in order, each once the one before shipped (D2). */
+  thenRuns?: readonly Node<typeof KindName.shipment>[]
   /** Written by a writer: the settings it is given (when it runs, on what, with which runtime, what it keeps). */
   settings?: Node<typeof KindName.decision>
   /** Written by a writer: what that place makes available once the shipment shipped; nothing unless named here. */

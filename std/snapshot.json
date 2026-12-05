@@ -375,6 +375,49 @@
       }
     },
     {
+      "id": "commands.BringBack",
+      "kind": "entry",
+      "title": "Bring a run back",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "bring-back",
+          "help": "The evidence a run on GitHub kept, verified, added to the project's",
+          "arguments": [
+            {
+              "name": "run",
+              "meaning": "The run's identifier on GitHub"
+            }
+          ]
+        },
+        "deps": {
+          "settings": "commands.BringingBackSettings",
+          "runs": "repository.Runs",
+          "evidence": "engine.ProjectEvidence",
+          "say": "commands.CommandWords",
+          "exit": "system.ExitStatus",
+          "counts": "algebra.Counts",
+          "texts": "algebra.Texts",
+          "posix": "system.Posix"
+        },
+        "body": {
+          "file": "./code/commands/bring-back.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.BringingBackSettings",
+      "kind": "port",
+      "title": "How runs are brought back",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "commands.CommandsOfALibrary",
       "kind": "adr",
       "title": "A library offers commands, a project chooses them",
@@ -703,6 +746,43 @@
       }
     },
     {
+      "id": "engine.EvidenceInMemory",
+      "kind": "function",
+      "title": "Evidence kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "engine.EvidenceInTheEngine",
+      "kind": "implementation",
+      "title": "Recorded by the engine",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "say": "engine.EngineWords"
+        },
+        "body": {
+          "file": "./code/engine/evidence-in-the-engine.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "engine.EvidenceKept",
+      "kind": "port",
+      "title": "The evidence a scenario keeps",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "engine.LanguageReading",
       "kind": "port",
       "title": "Reading a language",
@@ -728,6 +808,21 @@
         "body": {
           "file": "./code/engine/project-compiled-here.ts",
           "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "engine.ProjectEvidence",
+      "kind": "port",
+      "title": "The project's evidence",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "bringBack": [
+            "read",
+            "write",
+            "asynchronous"
+          ]
         }
       }
     },
@@ -2508,10 +2603,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.9.0"
+        "at": "../ci/releases/0.11.0"
       }
     },
     {
@@ -2534,10 +2629,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "149",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g147"
+        "at": "../generations/g149"
       }
     },
     {
@@ -3460,6 +3555,45 @@
       }
     },
     {
+      "id": "releases.R0_38_0",
+      "kind": "release",
+      "title": "Version 0.38.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.38.0",
+        "date": "2026-12-05",
+        "what": "A repository's deployment environments (D2): who approves a job that deploys there and from which branch, set through RepositoryApi and read back (EnvironmentCompared), with the places an actor's identity is kept",
+        "fingerprint": "f8d808ceb6bcd87c",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_39_0",
+      "kind": "release",
+      "title": "Version 0.39.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.39.0",
+        "date": "2026-12-05",
+        "what": "bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence",
+        "fingerprint": "75cf6366c48bd0f6",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_39_1",
+      "kind": "release",
+      "title": "Version 0.39.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.39.1",
+        "date": "2026-12-05",
+        "what": "bring-back's refusal names the first file GitHub does not attest and counts them; std reads ci 0.11.0",
+        "fingerprint": "ddab2127d51a7c58",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_4_0",
       "kind": "release",
       "title": "Version 0.4.0",
@@ -3640,6 +3774,48 @@
       "fields": {
         "owner": "trame",
         "declaredEffects": []
+      }
+    },
+    {
+      "id": "repository.EnvironmentCompared",
+      "kind": "function",
+      "title": "An environment compared with its settings",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "parts": "repository.EnvironmentParts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.EnvironmentParts",
+      "kind": "vocabulary",
+      "title": "The parts of an environment",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "exists": "Whether the environment exists",
+          "reviewers": "Who must approve a job that deploys to it",
+          "branches": "The branches it deploys from: only the one decided"
+        }
+      }
+    },
+    {
+      "id": "repository.EvidenceArtefacts",
+      "kind": "decision",
+      "title": "The artefact that keeps a shipment's evidence",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "joint": "-",
+          "word": "evidence"
+        },
+        "rejected": {
+          "The shipment's name alone": "it names the artefact that holds what the shipment ships",
+          "A name each project decides": "bring-back would have to be told, for each project, what its writer already knows"
+        }
       }
     },
     {
@@ -3834,6 +4010,27 @@
       }
     },
     {
+      "id": "repository.GitHubCliRuns",
+      "kind": "implementation",
+      "title": "GitHub's command line, for runs",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "gh": "repository.GitHubRunsCli",
+          "named": "repository.EvidenceArtefacts",
+          "cli": "system.NodeCli",
+          "events": "system.NodeEvents",
+          "exit": "system.ExitStatus",
+          "encodings": "system.NodeEncodings",
+          "texts": "algebra.Texts"
+        },
+        "body": {
+          "file": "./code/tooling/github-cli-runs.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "repository.GitHubPullRequestsApi",
       "kind": "standard",
       "title": "GitHub's API for pull requests",
@@ -3979,7 +4176,7 @@
       "title": "GitHub's API for a repository",
       "fields": {
         "owner": "trame",
-        "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input)",
+        "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
         "url": "https://docs.github.com/en/rest/repos/rules",
         "constants": {
           "program": {
@@ -4164,8 +4361,119 @@
           },
           "id": {
             "value": "id",
-            "meaning": "The identifier of a ruleset"
+            "meaning": "The identifier of a ruleset, or of a user"
+          },
+          "environments": {
+            "value": "/environments/",
+            "meaning": "After the repository, before an environment's name: a deployment environment"
+          },
+          "branchPolicies": {
+            "value": "/deployment-branch-policies",
+            "meaning": "After an environment: the branches it deploys from"
+          },
+          "users": {
+            "value": "users/",
+            "meaning": "Before a login: a user of GitHub"
+          },
+          "reviewers": {
+            "value": "reviewers",
+            "meaning": "Who must approve a job that deploys to an environment"
+          },
+          "reviewer": {
+            "value": "reviewer",
+            "meaning": "In a rule that protects an environment: one who approves"
+          },
+          "user": {
+            "value": "User",
+            "meaning": "The type of a reviewer who is a person"
+          },
+          "login": {
+            "value": "login",
+            "meaning": "A user's login"
+          },
+          "protectionRules": {
+            "value": "protection_rules",
+            "meaning": "What protects an environment, as GitHub gives it"
+          },
+          "branchPolicy": {
+            "value": "deployment_branch_policy",
+            "meaning": "From which branches an environment deploys"
+          },
+          "protectedBranches": {
+            "value": "protected_branches",
+            "meaning": "Whether it deploys from every protected branch"
+          },
+          "customPolicies": {
+            "value": "custom_branch_policies",
+            "meaning": "Whether it deploys from the branches its policies name"
+          },
+          "policies": {
+            "value": "branch_policies",
+            "meaning": "The policies listed, as GitHub gives them"
           }
+        }
+      }
+    },
+    {
+      "id": "repository.GitHubRunsCli",
+      "kind": "standard",
+      "title": "GitHub's runs and attestations",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
+        "url": "https://cli.github.com/manual/gh_attestation_verify",
+        "constants": {
+          "program": {
+            "value": "gh",
+            "meaning": "GitHub's command line, with the token of whoever runs it"
+          },
+          "run": {
+            "value": "run",
+            "meaning": "The runs of workflows"
+          },
+          "download": {
+            "value": "download",
+            "meaning": "Downloads a run's artefacts, each into a directory named after it"
+          },
+          "repo": {
+            "value": "--repo",
+            "meaning": "The repository, owner/name"
+          },
+          "pattern": {
+            "value": "--pattern",
+            "meaning": "The artefacts whose names match, as a glob"
+          },
+          "dir": {
+            "value": "--dir",
+            "meaning": "Where they are downloaded"
+          },
+          "attestation": {
+            "value": "attestation",
+            "meaning": "The attestations of artefacts"
+          },
+          "verify": {
+            "value": "verify",
+            "meaning": "Verifies a file's attestation: it ends well when GitHub attested it for the repository"
+          },
+          "any": {
+            "value": "*",
+            "meaning": "In a pattern of names, any characters (a glob, as gh run download --pattern reads it)"
+          },
+          "prefix": {
+            "value": "trame-run-",
+            "meaning": "Before the name of the directory a run is downloaded into, in the machine's temporary directory"
+          }
+        }
+      }
+    },
+    {
+      "id": "repository.IdentityPlaces",
+      "kind": "vocabulary",
+      "title": "Where an identity is kept",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "github": "Its login on GitHub"
         }
       }
     },
@@ -4267,6 +4575,16 @@
             "process",
             "network",
             "asynchronous"
+          ],
+          "environment": [
+            "process",
+            "network",
+            "asynchronous"
+          ],
+          "readEnvironment": [
+            "process",
+            "network",
+            "asynchronous"
           ]
         }
       }
@@ -4334,6 +4652,57 @@
           "A script the graph writes, which an administrator runs": "nothing reads the repository back, and nothing records who set it",
           "A writer in ci": "a program that calls GitHub is code a project runs and verifies, not a file a place runs"
         }
+      }
+    },
+    {
+      "id": "repository.Runs",
+      "kind": "port",
+      "title": "The runs of a repository",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "kept": [
+            "process",
+            "network",
+            "read",
+            "write",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "repository.RunsBroughtBack",
+      "kind": "adr",
+      "title": "What a run kept comes back by a pull request",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.",
+        "consequences": "The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.",
+        "rejected": {
+          "A branch only the runner writes": "the engine would read evidence from two places, and nothing would review what it adds",
+          "A pull request the runner opens": "a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it"
+        }
+      }
+    },
+    {
+      "id": "repository.RunsInMemory",
+      "kind": "function",
+      "title": "Runs kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.RunsKept",
+      "kind": "port",
+      "title": "The runs a scenario keeps",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -4560,6 +4929,23 @@
       }
     },
     {
+      "id": "scenarios.EnvironmentInMemoryKeeps",
+      "kind": "scenario",
+      "title": "An environment kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "repository": "repository.RepositoryApi",
+          "compared": "repository.EnvironmentCompared",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
@@ -4758,6 +5144,41 @@
       }
     },
     {
+      "id": "scenarios.RunsBroughtBackWhenAttested",
+      "kind": "scenario",
+      "title": "A run brought back only when GitHub attests it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "bring": "commands.BringBack",
+          "runs": "repository.RunsKept",
+          "evidence": "engine.EvidenceKept",
+          "data": "scenarios.ScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts",
+          "texts": "algebra.Texts",
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioBringingBack",
+      "kind": "function",
+      "title": "Where the scenarios' runs are brought back from",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.ScenarioData"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
@@ -4941,6 +5362,27 @@
               "checks"
             ]
           },
+          "environment": {
+            "settings": {
+              "name": "public",
+              "reviewers": [
+                "someone"
+              ],
+              "branch": "main"
+            },
+            "other": {
+              "name": "public",
+              "reviewers": [
+                "someone",
+                "else"
+              ],
+              "branch": "release"
+            },
+            "differs": [
+              "reviewers",
+              "branches"
+            ]
+          },
           "pullRequest": {
             "way": {
               "repository": "owner/project",
@@ -5036,6 +5478,54 @@
               "path": "apps/app/trame.json",
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
             }
+          },
+          "bringing": {
+            "way": {
+              "repository": "owner/project"
+            },
+            "run": "41",
+            "unread": "40",
+            "empty": "42",
+            "doubted": "43",
+            "refused": "44",
+            "kept": [
+              {
+                "artefact": "preview-evidence",
+                "files": [
+                  {
+                    "path": "sdlc.json",
+                    "text": "{\"records\":[]}",
+                    "attested": true
+                  },
+                  {
+                    "path": "shipments/Preview.json",
+                    "text": "{}",
+                    "attested": true
+                  }
+                ]
+              },
+              {
+                "artefact": "public-evidence",
+                "files": [
+                  {
+                    "path": "sdlc.json",
+                    "text": "{\"records\":[]}",
+                    "attested": true
+                  }
+                ]
+              }
+            ],
+            "answers": [
+              {
+                "records": 2,
+                "dossiers": 1
+              },
+              {
+                "records": 1,
+                "dossiers": 0
+              }
+            ],
+            "refusal": "a seal is broken"
           },
           "sheet": {
             "written": ":root { --ink: black; } p { color: var(--ink); }",
@@ -5181,7 +5671,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -5213,6 +5703,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -5228,7 +5719,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -5255,7 +5746,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -5265,7 +5756,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7729,6 +8220,61 @@
       "kind": "serves"
     },
     {
+      "from": "commands.BringBack",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "commands.LibraryCommands",
+      "kind": "in"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "commands.BringingBackSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "repository.Runs",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "engine.ProjectEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
       "from": "commands.CommandsOfALibrary",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -7990,6 +8536,26 @@
     },
     {
       "from": "engine.EngineAsAProvider",
+      "to": "engine.ProjectEvidence",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
+      "to": "engine.EvidenceInTheEngine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
+      "to": "engine.EvidenceKept",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
+      "to": "engine.EvidenceInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
       "to": "engine.LanguageReading",
       "kind": "appliedBy"
     },
@@ -8002,6 +8568,36 @@
       "from": "engine.EngineWords",
       "to": "tooling.CommandLanguage",
       "kind": "language"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "engine.ProjectEvidence",
+      "kind": "implements"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "engine.EvidenceKept",
+      "kind": "implements"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.EvidenceInTheEngine",
+      "to": "engine.ProjectEvidence",
+      "kind": "implements"
+    },
+    {
+      "from": "engine.EvidenceInTheEngine",
+      "to": "engine.EngineWords",
+      "kind": "deps"
     },
     {
       "from": "engine.ProjectCompiledHere",
@@ -9659,6 +10255,126 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_38_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_38_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_4_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -9879,6 +10595,21 @@
       "kind": "implements"
     },
     {
+      "from": "repository.EnvironmentCompared",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.EnvironmentCompared",
+      "to": "repository.EnvironmentParts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.EnvironmentParts",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "repository.GitCliBranches",
       "to": "repository.Branches",
       "kind": "implements"
@@ -10009,6 +10740,46 @@
       "kind": "deps"
     },
     {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.Runs",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.GitHubRunsCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.EvidenceArtefacts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.NodeEncodings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
       "from": "repository.GitHubPullRequestsApi",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -10016,6 +10787,16 @@
     {
       "from": "repository.GitHubRepositoryApi",
       "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRunsCli",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.IdentityPlaces",
+      "to": "product.RealizedOnce",
       "kind": "serves"
     },
     {
@@ -10105,6 +10886,21 @@
     },
     {
       "from": "repository.RepositoryThroughItsApi",
+      "to": "repository.EnvironmentParts",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RepositoryThroughItsApi",
+      "to": "repository.EnvironmentCompared",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RepositoryThroughItsApi",
+      "to": "repository.IdentityPlaces",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RepositoryThroughItsApi",
       "to": "repository.RepositoryApi",
       "kind": "appliedBy"
     },
@@ -10122,6 +10918,51 @@
       "from": "repository.RepositoryThroughItsApi",
       "to": "repository.RepositoryInMemory",
       "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.EvidenceArtefacts",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.Runs",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.GitHubCliRuns",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.RunsKept",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.RunsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.RunsInMemory",
+      "to": "repository.Runs",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.RunsInMemory",
+      "to": "repository.RunsKept",
+      "kind": "implements"
     },
     {
       "from": "running.ClockStopped",
@@ -10379,6 +11220,46 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.RepositoryInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.EnvironmentCompared",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.RepositoryApi",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.EnvironmentCompared",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.FormatsOfTheScenarios",
       "to": "tooling.AnswersInJson",
       "kind": "chooses"
@@ -10496,6 +11377,16 @@
     {
       "from": "scenarios.InMemory",
       "to": "running.LinesInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "repository.RunsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "engine.EvidenceInMemory",
       "kind": "chooses"
     },
     {
@@ -10989,6 +11880,96 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "commands.BringBack",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "repository.RunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "engine.EvidenceInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.ScenarioBringingBack",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "commands.BringBack",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "repository.RunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "engine.EvidenceKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioBringingBack",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioBringingBack",
+      "to": "commands.BringingBackSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioBringingBack",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioChecks",
       "to": "scenarios.ScenarioLanguage",
       "kind": "language"
@@ -11031,6 +12012,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioPropagation",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioBringingBack",
       "kind": "chooses"
     },
     {

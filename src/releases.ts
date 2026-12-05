@@ -2193,3 +2193,33 @@ export const G147 = release({
   archive: "ea8ac455a5f06264",
   assembledBy: G146,
 })
+
+/**
+ * Generation 148
+ */
+export const G148 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g148",
+  date: "2026-12-05",
+  what: "An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone",
+  fingerprint: "43d6599415f11596",
+  language: "shared",
+  archive: "a4d3a00a3ace66b9",
+  assembledBy: G147,
+})
+
+/**
+ * Generation 149
+ */
+export const G149 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g149",
+  date: "2026-12-05",
+  what: "The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers",
+  fingerprint: "6d84ab871951099e",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G148,
+})

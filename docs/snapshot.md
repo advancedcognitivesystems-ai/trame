@@ -230,7 +230,7 @@ Environment · `Test`
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **held**
+Architecture decision · `OurPageAssembled` · **unknown**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -241,7 +241,7 @@ Architecture decision · `OurPageAssembled` · **held**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **held**
+Technical choice · `TheBrowserRunsThePage` · **unknown**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -458,6 +458,16 @@ Scenario · `EngineApiGiven` · **held**
 - Verifies: Preparation, Payload, Date bundle, Watching a project
 - In: Test
 - Depends on: Preparation, Trame's commands, Project layout, Messages of the scenarios
+
+### Evidence brought back
+
+Scenario · `EvidenceBroughtBack` · **held**
+
+- Owner: trame
+- Parameters: { bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, signatures: judgment/seals.Signatures, clock: architecture.Clock, samples: command-scenarios.AdoptionSamples, projects: command-scenarios.ProjectSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Evidence brought back, Evidence of the SDLC
+- In: Test
+- Depends on: Evidence brought back, Evidence of the SDLC, File writing, Process, Paths, Project layout, Clock, What an adoption is checked with, What the scenarios ask of those projects, Messages of the scenarios
 
 ### Evidence given for someone
 
@@ -698,6 +708,15 @@ Function · `Assembler` · **held**
 - Serves: A specification that runs
 - Depends on: Preparation, Assembly, Messages of the commands
 
+### Evidence brought back
+
+Function · `EvidenceBringing` · **held**
+
+- Owner: trame
+- Parameters: { sdlc: shipping.SdlcEvidence, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, signatures: judgment/seals.Signatures, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Serves: Ship only what holds
+- Depends on: Evidence of the SDLC, File reading, Paths, Messages of the commands
+
 ### Evidence given
 
 Function · `EvidenceGiving` · **held**
@@ -819,10 +838,10 @@ Entry point · `CommandOrView` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
-- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, file: std/text.TextFile }
+- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, file: std/text.TextFile }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page, Evidence given, Evidence of the SDLC
+- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page, Evidence given, Evidence brought back, Evidence of the SDLC
 
 ### Deliver
 
@@ -1965,10 +1984,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.9.0
+- Its path: ci/releases/0.11.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -2089,10 +2108,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.37.0
+- Version: 0.39.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.37.0
+- Its path: std/releases/0.39.1
 - Serves: A single source of truth
 
 ### tsx
@@ -2964,7 +2983,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -3877,6 +3896,34 @@ Release · `G147`
 - Language archived: ea8ac455a5f06264
 - Releases: Trame on the command line
 - Assembled by: Generation 146
+
+### Generation 148
+
+Release · `G148`
+
+- Released by: trame
+- Version: g148
+- Released on: 2026-12-05
+- What changes: An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone
+- Fingerprint: 43d6599415f11596
+- Language: shared
+- Language archived: a4d3a00a3ace66b9
+- Releases: Trame on the command line
+- Assembled by: Generation 147
+
+### Generation 149
+
+Release · `G149`
+
+- Released by: trame
+- Version: g149
+- Released on: 2026-12-05
+- What changes: The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers
+- Fingerprint: 6d84ab871951099e
+- Language: shared
+- Language archived: 01254cf04a5f24ec
+- Releases: Trame on the command line
+- Assembled by: Generation 148
 
 ### Generation 15
 
@@ -5481,7 +5528,7 @@ Decision · `OurMachines`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
 
 ### The repository's projects
@@ -5725,6 +5772,7 @@ Role · `Maintainers`
 
 - Owner: trame
 - People: ghalaax, claude
+- Delegations: { agent: github-actions, for: ghalaax, until: 2027-06-30 }, { agent: github-actions, for: claude, until: 2027-06-30 }
 
 ### The candidate engine
 
@@ -5736,7 +5784,7 @@ Artefact · `EngineCandidate` · **held**
 
 ### The graph page
 
-Artefact · `GraphPage` · **held**
+Artefact · `GraphPage` · **unknown**
 
 - Owner: trame
 - Path: trame-page.html
@@ -5781,7 +5829,7 @@ Check · `CandidateRunsOnTheMachine` · **held**
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **held**
+Check · `GraphPageOpens` · **unknown**
 
 - Owner: trame
 - Checks: The graph page
@@ -5825,7 +5873,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

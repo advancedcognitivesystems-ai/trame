@@ -819,10 +819,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.9.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.9.0
+- Its path: ../../ci/releases/0.11.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 147
+- Version: 149
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g147
+- Its path: ../../generations/g149
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.37.0
+- Version: 0.39.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.37.0
+- Its path: ../../std/releases/0.39.1
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1338,20 +1338,35 @@ Decision · `PageOpening`
 - Decided by: ghalaax
 - Value: { settle: 1, play: 5 }
 
+### Poselia's repository
+
+Decision · `PoseliaRepository`
+
+- Decided by: ghalaax
+- Value: { name: advancedcognitivesystems-ai/trame }
+
 ### When the preview runs on GitHub, and what it keeps there
 
 Decision · `PreviewOnGitHub`
 
 - Decided by: ghalaax
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30, evidence: { days: 90 } } }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30, evidence: { days: 90 } }, attest: true, runner: github-actions, stages: { PublicVersion: { approval: ApprovedForThePublic, environment: poselia-public, job: public } } }
 - Rejected: At each pull request, a preview is placed where it is served: a pull request would place a page nobody merged; On a schedule, nothing changes the page between two pushes; The evidence not kept, what was checked, by whom and on which page would stay on a machine GitHub throws away; GitHub's ninety days for the page too, a preview replaced every push need not stay three months
+
+### Where the public version is shipped from on GitHub
+
+Decision · `PublicEnvironment`
+
+- Decided by: ghalaax
+- Value: { name: poselia-public, branch: main }
+- Rejected: Every protected branch, only what reached main through a pull request goes public
 
 ### How a pull request is checked on GitHub
 
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: ghalaax
-- Value: { on: { pullRequests: main }, job: poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true, merge: onceItHoldsUnlessDecided }, runner: github-actions }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
 ### What the scenarios of the SDLC write
@@ -1379,6 +1394,17 @@ Architecture decision · `MachineAskedFirst` · **unknown**
 - Rejected: Questions of Poselia's own, each would be written again beside the library that already asks it, and a provider's version would move without them
 - Serves: Practise yoga on one's own, guided
 - Applied by: What the machine must have, The machine has what Poselia needs
+
+### The evidence of a run on GitHub comes back
+
+Architecture decision · `RunsComeBack` · **unknown**
+
+- Decided by: ghalaax
+- Context: Since D2 the public version is approved and shipped on GitHub: its evidence stayed on a runner GitHub throws away, and the graph did not know it had shipped.
+- Consequences: After a run, bring-back <run> adds what it recorded, refused unless GitHub attests each file; the pull request that brings it into main is reviewed as any change.
+- Rejected: Shipping the public version from a machine only, the approval of a publisher would be nowhere but in the words of whoever shipped it
+- Serves: Practise yoga on one's own, guided
+- Applied by: Where Poselia's runs are brought back from, What a run on GitHub recorded, brought back
 
 ### The SDLC is in the graph
 
@@ -1411,6 +1437,24 @@ Architecture rule · `AdrsServeTheProduct` · **held**
 Architecture rule · `CodeServesTheProduct` · **held**
 
 - Owner: ghalaax
+
+### The environment, as decided
+
+Function · `EnvironmentDecided` · **held**
+
+- Owner: ghalaax
+- Parameters: { environment: sdlc.PublicEnvironment, publishers: sdlc.Publishers, places: std/repository.IdentityPlaces }
+- Serves: Practise yoga on one's own, guided
+- Depends on: Where the public version is shipped from on GitHub, Who publishes Poselia
+
+### Where Poselia's runs are brought back from
+
+Function · `OurBringingBack` · **unknown**
+
+- Owner: ghalaax
+- Parameters: { where: sdlc.PoseliaRepository }
+- Serves: Practise yoga on one's own, guided
+- Depends on: Poselia's repository
 
 ### What the machine runs, for Poselia
 
@@ -1451,6 +1495,42 @@ Entry point · `PlaceThePage` · **held**
 - Part of: Poselia's SDLC
 - Depends on: Poselia's page, Where the page is served, What the programs of the SDLC say
 
+### Read the public environment
+
+Entry point · `ReadThePublicEnvironment` · **held**
+
+- Owner: ghalaax
+- Trigger: { type: command, name: read-public-environment }
+- Parameters: { repository: std/repository.RepositoryApi, where: sdlc.PoseliaRepository, decided: sdlc.EnvironmentDecided, compared: std/repository.EnvironmentCompared, say: sdlc.EnvironmentWords, exit: std/system.ExitStatus }
+- Serves: Practise yoga on one's own, guided
+- Part of: Poselia's SDLC
+- Depends on: Poselia's repository, The environment, as decided, What the environment's programs say
+
+### Set the public environment
+
+Entry point · `SetThePublicEnvironment` · **held**
+
+- Owner: ghalaax
+- Trigger: { type: command, name: set-public-environment }
+- Parameters: { repository: std/repository.RepositoryApi, where: sdlc.PoseliaRepository, decided: sdlc.EnvironmentDecided, compared: std/repository.EnvironmentCompared, say: sdlc.EnvironmentWords, exit: std/system.ExitStatus }
+- Serves: Practise yoga on one's own, guided
+- Part of: Poselia's SDLC
+- Depends on: Poselia's repository, The environment, as decided, What the environment's programs say
+
+### What the environment's scenario checks
+
+Message catalog · `EnvironmentChecks`
+
+- Owner: ghalaax
+- Written in: English
+
+### What the environment's programs say
+
+Message catalog · `EnvironmentWords`
+
+- Owner: ghalaax
+- Written in: English
+
 ### What the scenarios of the SDLC check
 
 Message catalog · `SdlcChecks`
@@ -1465,12 +1545,21 @@ Message catalog · `SdlcWords`
 - Owner: ghalaax
 - Written in: English
 
+### What a run on GitHub recorded, brought back
+
+Technical choice · `BringingBackOnTheMachine` · **unknown**
+
+- Decided by: ghalaax
+- Context: The public version is approved and shipped on GitHub, by a runner Poselia's graph never sees.
+- Chooses: Where Poselia's runs are brought back from
+- In: A machine
+
 ### On the machine
 
 Technical choice · `OnTheMachine` · **unknown**
 
 - Decided by: ghalaax
-- Context: A check must open the page a person opens: the file delivered, in a real browser.
+- Context: A check must open the page a person opens: the file delivered, in a real browser; the environment the public version waits behind is set on GitHub as it is, with the token of whoever sets it.
 - In: A machine
 
 ### The SDLC in memory
@@ -1516,12 +1605,30 @@ Scenario · `PlacingThePage` · **held**
 - In: Test
 - Depends on: Place the page, Poselia's page, Where the page is served, What the scenarios of the SDLC write, What the scenarios of the SDLC check
 
+### The public environment is set as decided
+
+Scenario · `SettingThePublicEnvironment` · **held**
+
+- Owner: ghalaax
+- Parameters: { read: sdlc.ReadThePublicEnvironment, set: sdlc.SetThePublicEnvironment, decided: sdlc.EnvironmentDecided, environment: sdlc.PublicEnvironment, exit: std/system.ExitStatus, say: sdlc.EnvironmentWords, checks: sdlc.EnvironmentChecks, counts: std/algebra.Counts }
+- Verifies: Read the public environment, Set the public environment, The environment, as decided
+- In: Test
+- Depends on: Read the public environment, Set the public environment, The environment, as decided, Where the public version is shipped from on GitHub, What the environment's programs say, What the environment's scenario checks
+
 ### People who try it on a phone
 
 Role · `PhoneTesters`
 
 - Owner: ghalaax
 - People: ghalaax
+
+### Who publishes Poselia
+
+Role · `Publishers`
+
+- Owner: ghalaax
+- People: ghalaax
+- Delegations: { agent: github-actions, for: ghalaax, until: 2027-06-30 }
 
 ### A teacher who practises
 
@@ -1541,7 +1648,7 @@ Artefact · `PageFile` · **unknown**
 
 ### The preview's script
 
-Artefact · `PreviewScript` · **held**
+Artefact · `PreviewScript` · **unknown**
 
 - Owner: ghalaax
 - Path: scripts/ship-preview.sh
@@ -1550,18 +1657,19 @@ Artefact · `PreviewScript` · **held**
 
 ### The preview's workflow
 
-Artefact · `PreviewWorkflow` · **held**
+Artefact · `PreviewWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-preview.yml
 - Media type: application/yaml
 - Runs elsewhere: A preview
+- Then runs, each once the one before shipped: A public version
 - Its writer's settings: When the preview runs on GitHub, and what it keeps there
 - Makes available, once shipped: Poselia's page
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-pull-request.yml
@@ -1576,6 +1684,15 @@ Artefact · `ThePoseliaApp` · **unknown**
 - Owner: ghalaax
 - Path: src
 - A version of the project: true
+
+### Approved for the public
+
+Check · `ApprovedForThePublic` · **unknown**
+
+- Owner: ghalaax
+- Steps: Open the page the preview shipped, from its run on GitHub, and read it, Approve the deployment of the public version, on the environment the run waits for
+- Checks: Poselia's page
+- Signed by: Who publishes Poselia
 
 ### The machine has what Poselia needs
 
@@ -1604,6 +1721,13 @@ Check · `PageOpens` · **unknown**
 - Run by: Open the page
 - Verifies: The browser's screen, The browser's stage
 
+### The public environment, read
+
+Check · `PublicEnvironmentRead` · **unknown**
+
+- Owner: ghalaax
+- Run by: Read the public environment
+
 ### The content, reviewed
 
 Review · `ContentReviewed` · **unknown**
@@ -1611,6 +1735,17 @@ Review · `ContentReviewed` · **unknown**
 - Owner: ghalaax
 - Reviews: Poses, Sequences
 - By the role: A teacher who practises
+
+### The public environment, set
+
+Shipment · `EnvironmentSet` · **unknown**
+
+- Owner: ghalaax
+- Target: github
+- Requires: The public environment, read
+- Deployed by: Set the public environment
+- Programs assembled for: A machine
+- Follows the policy: The way of a setting
 
 ### Into the main branch
 
@@ -1647,7 +1782,7 @@ Shipment · `PublicVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: ghalaax
 - Target: repository
@@ -1764,6 +1899,13 @@ Policy · `PublicMode`
 
 - Owner: ghalaax
 - Its obligations: After the preview, The code shown is verified, The product holds, The decisions hold, The content is reviewed by a teacher, The page is checked, by hand too, The rules of the app hold, The packages are safe, What the device keeps, migrated
+
+### The way of a setting
+
+Policy · `SettingMode`
+
+- Owner: ghalaax
+- Its obligations: The page is checked by programs
 
 ## Poselia · Settings
 

@@ -85,6 +85,8 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -124,6 +126,8 @@ The current time.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -163,6 +167,8 @@ Serves entry points on a port.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -202,6 +208,8 @@ Refunds a driver. One call per idempotency key.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -241,6 +249,8 @@ The calls made to the provider. It exists only where the provider is simulated.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -279,6 +289,8 @@ Finds a reservation by its identifier.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
