@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -190,10 +190,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 146
+- Version: 147
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g146
+- Its path: ../generations/g147
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository

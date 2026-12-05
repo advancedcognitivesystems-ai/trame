@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -51,7 +51,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 146
+- Version: 147
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once

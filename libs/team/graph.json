@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "packages.ContinuousIntegration",
@@ -39,10 +39,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "146",
+        "version": "147",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g146"
+        "at": "../../generations/g147"
       },
       "diagnostics": []
     },
@@ -248,7 +248,7 @@
       },
       "result": {
         "path": "src",
-        "code": "706f9939"
+        "code": "ebba8d6d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

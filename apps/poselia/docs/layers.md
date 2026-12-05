@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 4 December 2026, ordered by distance to the goals.*
+*The graph in force on 5 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -217,17 +217,17 @@ flowchart TB
     n183["A preview<br/><small>Shipment</small>"]:::unknown
     n184["The way of a preview<br/><small>Policy</small>"]:::neutral
     n185["When the preview runs on GitHub, and what it keeps there<br/><small>Decision</small>"]:::neutral
-    n186["The preview's script<br/><small>Artefact</small>"]:::unknown
-    n187["The preview's workflow<br/><small>Artefact</small>"]:::unknown
+    n186["The preview's script<br/><small>Artefact</small>"]:::held
+    n187["The preview's workflow<br/><small>Artefact</small>"]:::held
     n188["The product holds<br/><small>Obligation</small>"]:::neutral
     n189["The page is checked by programs<br/><small>Obligation</small>"]:::neutral
     n190["The way of a public version<br/><small>Policy</small>"]:::neutral
     n191["A public version<br/><small>Shipment</small>"]:::unknown
     n192["What people decided, published<br/><small>Obligation</small>"]:::neutral
     n193["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n194["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n194["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n195["The rules of the app hold<br/><small>Obligation</small>"]:::neutral
-    n196["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n196["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n197["What the scenarios of the SDLC check<br/><small>Message catalog</small>"]:::neutral
     n198["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n199["The SDLC is in the graph<br/><small>Architecture decision</small>"]:::unknown

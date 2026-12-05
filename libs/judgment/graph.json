@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -967,9 +967,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "146",
+        "version": "147",
         "joins": "language",
-        "at": "../../generations/g146"
+        "at": "../../generations/g147"
       },
       "diagnostics": []
     },
@@ -1845,7 +1845,7 @@
       },
       "result": {
         "path": "src",
-        "code": "7e51486e"
+        "code": "e8efd37e"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

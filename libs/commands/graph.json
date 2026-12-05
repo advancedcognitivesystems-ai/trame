@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "commands.Build",
@@ -476,9 +476,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "146",
+        "version": "147",
         "joins": "language",
-        "at": "../../generations/g146"
+        "at": "../../generations/g147"
       },
       "diagnostics": []
     },
@@ -1280,7 +1280,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:68",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1427,7 +1427,9 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The commands of every project is unknown"
+      ]
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -1475,7 +1477,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:93",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -1485,9 +1487,7 @@
         "path": "../../.github/workflows/commands-pull-request.yml",
         "code": "af955926"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1504,7 +1504,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:107",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1517,16 +1517,14 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
       "source": "src/sdlc.ts:21",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1534,9 +1532,11 @@
       },
       "result": {
         "path": "src",
-        "code": "c0f18267"
+        "code": "a406ad15"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

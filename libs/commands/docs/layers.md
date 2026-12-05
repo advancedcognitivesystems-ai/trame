@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 4 December 2026, ordered by distance to the goals.*
+*The graph in force on 5 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -84,13 +84,13 @@ flowchart TB
     n64["Its callers identified<br/><small>Obligation</small>"]:::neutral
     n65["Its code verified<br/><small>Obligation</small>"]:::neutral
     n66["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n67["The next version<br/><small>Shipment</small>"]:::held
+    n67["The next version<br/><small>Shipment</small>"]:::unknown
     n68["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n69["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n70["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n70["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n71["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n72["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n73["The commands of every project<br/><small>Artefact</small>"]:::held
+    n72["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n73["The commands of every project<br/><small>Artefact</small>"]:::unknown
     n74["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Commands · What it takes"]
