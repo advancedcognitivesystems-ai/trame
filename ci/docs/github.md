@@ -10,7 +10,7 @@
 
 ### GitHub Actions
 
-`GitHubActions` · `src/github.ts:93`
+`GitHubActions` · `src/github.ts:99`
 
 The words of a workflow file: what starts it, what it may do, its jobs, the machine of a job, its steps (an action used and what it is given, a command run and where), the condition of a step; the expression that names the person who started it.
 
@@ -60,6 +60,9 @@ Source: GitHub Docs, Workflow syntax for GitHub Actions (needs, environment, per
 | `idToken` | `id-token` | The token of the workflow's identity (OpenID Connect), as a permission: what signs an attestation |
 | `attestations` | `attestations` | The attestations of the repository, as a permission of the token |
 | `subjectPath` | `subject-path` | What actions/attest attests: one path or pattern a line |
+| `pages` | `pages` | The repository's site on GitHub Pages, as a permission of the token: what deploys it |
+| `pagesEnvironment` | `github-pages` | The environment GitHub keeps for the site: the job that deploys it runs there |
+| `pageUrl` | `page_url` | What deploy-pages gives: the address of the site it deployed |
 
 - Maintained by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace)
@@ -92,7 +95,7 @@ Once the checks a repository requires hold, a pull request is merged as the proj
 
 ### A workflow of GitHub Actions
 
-`GitHubWorkflow` · `src/github.ts:171` · status: **held**
+`GitHubWorkflow` · `src/github.ts:194` · status: **held**
 
 The workflow that runs a shipment on GitHub: started as its settings say, its token reading the repository only; one job on the machine they name, whose steps check the repository out, install Node.js, install the packages of each directory of the plan, install the generation's own packages when it has its own, run what the packages ask once installed, and ship with the person who started it. Shipped, what the workflow's artefact publishes in the graph is uploaded as an artefact of GitHub (the deployment, on GitHub), kept as many days as the settings say, and its address recorded as evidence of each artefact, attributed to that person; when the settings keep the evidence, it is uploaded as a second artefact, whatever the shipment answered. It publishes and keeps nothing the graph does not name.
 
@@ -132,6 +135,7 @@ Section: Workflow syntax: on, permissions, jobs.<job_id>.runs-on, jobs.<job_id>.
 | `approver` | `who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] \| select(.state == "approved")][0].user.login // empty')"` | Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run) |
 | `approved` | `test -n "$who"` | Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved |
 | `approverVariable` | `$who` | The variable that holds who approved it |
+| `deployment` | `deployment` | The name of the step that deploys the site, whose address is recorded after it |
 
 | Input | Writes | Checked |
 |---|---|---|
@@ -139,22 +143,40 @@ Section: Workflow syntax: on, permissions, jobs.<job_id>.runs-on, jobs.<job_id>.
 | `{"shipment":"Preview","title":"A preview","project":"apps/poselia","command":["../../trame.sh","ship","Preview","--by"],"file":".github/workflows/poselia-preview.yml","toRoot":"../..","installs":[".","std","apps/poselia"],"prepares":[{"dir":"std","run":"npx playwright install --with-deps chromium"}],"delivers":[{"artifact":"PageFile","path":"apps/poselia/dist/poselia.html"}],"evidence":"apps/poselia/evidence","deployed":{"command":["../../trame.sh","evidence"],"verdict":"passed","by":"--by","url":"--url"},"review":{"command":["../../trame.sh","view","review","--format","md"],"lock":"trame.lock"},"from":{"artefact":"sdlc.TheFile","settings":"sdlc.TheSettings","declared":"apps/poselia/src/sdlc.ts"}}, {"on":{"manual":true,"branches":["main"]},"runsOn":"ubuntu-24.04","node":22,"artefacts":{"days":30,"evidence":{"days":90}}}` | `"# Written by trame ship from the graph, for the shipment \"A preview\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: std\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npx playwright install --with-deps chromium\n        working-directory: std\n      - run: \"../../trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n      - id: delivered\n        uses: actions/upload-artifact@v4\n        with:\n          name: Preview\n          path: \|\n            apps/poselia/dist/poselia.html\n          retention-days: 30\n      - run: \"../../trame.sh evidence PageFile passed --by \\\"${{ github.actor }}\\\" --url \\\"${{ steps.delivered.outputs.artifact-url }}\\\"\"\n        working-directory: apps/poselia\n      - uses: actions/upload-artifact@v4\n        if: \"always()\"\n        with:\n          name: Preview-evidence\n          path: apps/poselia/evidence\n          retention-days: 90\n"` | held, read as YAML documents |
 | `{"shipment":"Preview","title":"A preview","project":".","command":["./trame.sh","ship","Preview","--by"],"file":".github/workflows/preview.yml","toRoot":"../..","installs":["."],"prepares":[],"delivers":[],"evidence":"evidence","deployed":{"command":["./trame.sh","evidence"],"verdict":"passed","by":"--by","url":"--url"},"review":{"command":["./trame.sh","view","review","--format","md"],"lock":"trame.lock"},"from":{"artefact":"sdlc.TheFile","settings":"sdlc.TheSettings","declared":"apps/poselia/src/sdlc.ts"}}, {"on":{"schedule":"0 6 * * 1"},"runsOn":"ubuntu-24.04","node":22,"artefacts":{"days":30}}` | `"# Written by trame ship from the graph, for the shipment \"A preview\" of .\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: A preview\non:\n  schedule:\n    - cron: \"0 6 * * 1\"\npermissions:\n  contents: read\njobs:\n  ship:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: \"./trame.sh ship Preview --by \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n"` | held, read as YAML documents |
 | `{"shipment":"IntoMain","title":"Into the main branch","project":"apps/poselia","command":["../../trame.sh","ship","IntoMain","--by"],"file":".github/workflows/poselia-merge.yml","toRoot":"../..","installs":[".","apps/poselia"],"prepares":[],"delivers":[],"evidence":"apps/poselia/evidence","deployed":{"command":["../../trame.sh","evidence"],"verdict":"passed","by":"--by","url":"--url"},"review":{"command":["../../trame.sh","view","review","--format","md"],"lock":"trame.lock"},"from":{"artefact":"sdlc.TheFile","settings":"sdlc.TheSettings","declared":"apps/poselia/src/sdlc.ts"}}, {"on":{"pullRequests":["main"]},"job":"poselia","alsoInstalls":["libs/geometry","apps/poselia"],"runsOn":"ubuntu-24.04","node":22,"artefacts":{"days":30},"pullRequest":{"review":true,"merge":"onceItHoldsUnlessDecided"}}` | `"# Written by trame ship from the graph, for the shipment \"Into the main branch\" of apps/poselia\n# From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: \"poselia · Into the main branch\"\non:\n  pull_request:\n    branches:\n      - main\npermissions:\n  contents: read\n  pull-requests: write\njobs:\n  poselia:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: npm ci\n        working-directory: libs/geometry\n      - run: \"git fetch --depth=1 origin \\\"$GITHUB_BASE_REF\\\"\"\n        working-directory: apps/poselia\n      - run: \|\n          git show \"FETCH_HEAD:./$LOCK\" > \"$LOCK\" \|\| rm -f \"$LOCK\"\n          ../../trame.sh view review --format md > \"$RUNNER_TEMP/review.md\"\n          git checkout -- \"$LOCK\" \|\| rm -f \"$LOCK\"\n          printf '%s\\n\\n' \"$MARKER\" \| cat - \"$RUNNER_TEMP/review.md\" > \"$RUNNER_TEMP/comment.md\"\n          id=\"$(gh api \"repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments\" --paginate --jq '[.[] \| select(.body \| startswith(env.MARKER))][0].id // empty')\"\n          if [ -n \"$id\" ]; then gh api --method PATCH \"repos/$GITHUB_REPOSITORY/issues/comments/$id\" -F \"body=@$RUNNER_TEMP/comment.md\" > /dev/null; else gh pr comment \"$NUMBER\" --body-file \"$RUNNER_TEMP/comment.md\"; fi\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of apps/poselia -->\"\n      - run: \|\n          git diff --quiet FETCH_HEAD -- \"$LOCK\" \|\| gh pr merge \"$NUMBER\" --disable-auto \|\| true\n        working-directory: apps/poselia\n        env:\n          GH_TOKEN: \"${{ github.token }}\"\n          NUMBER: \"${{ github.event.pull_request.number }}\"\n          LOCK: trame.lock\n          MARKER: \"<!-- The review of apps/poselia -->\"\n      - run: \"../../trame.sh ship IntoMain --by \\\"${{ github.actor }}\\\"\"\n        working-directory: apps/poselia\n"` | held, read as YAML documents |
+| `{"shipment":"SiteOnPages","title":"The site","project":".","command":["./trame.sh","ship","SiteOnPages","--by"],"for":"--for","file":".github/workflows/trame-site.yml","toRoot":".","installs":[".","std"],"prepares":[],"delivers":[{"artifact":"TheSite","path":"site"}],"evidence":"evidence","deployed":{"command":["./trame.sh","evidence"],"verdict":"passed","by":"--by","url":"--url"},"review":{"command":["./trame.sh","view","review","--format","md"],"lock":"trame.lock"},"from":{"artefact":"sdlc.TheSite","settings":"sdlc.SiteOnGitHub","declared":"src/sdlc.ts"}}, {"on":{"manual":true,"branches":["main"]},"runsOn":"ubuntu-24.04","node":22,"artefacts":{"days":1},"runner":"github-actions","alsoInstalls":["apps/poselia"],"pages":true}` | `"# Written by trame ship from the graph, for the shipment \"The site\" of .\n# From the artefact sdlc.TheSite and its settings sdlc.SiteOnGitHub declared in src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: The site\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  pages: write\n  id-token: write\njobs:\n  ship:\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: std\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: \"./trame.sh ship SiteOnPages --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: site\n          retention-days: 1\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"./trame.sh evidence TheSite passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n"` | held, read as YAML documents |
 
 - Owner: trame
-- Parameters: `standard` ← [GitHub Actions](#GitHubActions) · `yaml` ← [A YAML document](yaml.md#YamlDocument) · `npm` ← [npm](npm.md#Npm) · `actions` ← [The actions a workflow uses](#PinnedActions) · `ways` ← [How a pull request is merged](#MergeWays) · `kept` ← [The artefact that keeps a shipment's evidence](../.trame/std/docs/repository.md#EvidenceArtefacts)
+- Parameters: `standard` ← [GitHub Actions](#GitHubActions) · `yaml` ← [A YAML document](yaml.md#YamlDocument) · `npm` ← [npm](npm.md#Npm) · `actions` ← [The actions a workflow uses](#PinnedActions) · `ways` ← [How a pull request is merged](#MergeWays) · `kept` ← [The artefact that keeps a shipment's evidence](../.trame/std/docs/repository.md#EvidenceArtefacts) · `site` ← [The actions that publish a site](#PagesActions)
 - Body: inline, in the declaration
 - Defined by: [GitHub Actions](#GitHubActions)
 - Read in: [YAML documents](../.trame/std/docs/languages.md#YamlDocuments)
 - Produces: [The pull requests' workflow](../.trame/commands/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/documents/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/judgment/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/std/docs/sdlc.md#PullRequestWorkflow), [The pull requests' workflow](../.trame/team/docs/sdlc.md#PullRequestWorkflow)
 - Required by: [The next version](sdlc.md#NextVersion)
 
-## Decision
+## Decisions
+
+<a id="PagesActions"></a>
+
+### The actions that publish a site
+
+`PagesActions` · `src/github.ts:158`
+
+The actions of GitHub that upload a directory as the site's artefact and deploy it on GitHub Pages, each at the major version a workflow names (ci 0.12.0).
+
+| Case | Value |
+|---|---|
+| upload | actions/upload-pages-artifact@v3 |
+| deploy | actions/deploy-pages@v4 |
+
+- Decided by: trame
+- Rejected: A branch the site is pushed to (gh-pages), every deployment would be a commit, and the repository would hold what a build makes; Pinned by the commit, as the other actions: a later decision, when a project ships to the public
+- Used by: [A workflow of GitHub Actions](#GitHubWorkflow)
 
 <a id="PinnedActions"></a>
 
 ### The actions a workflow uses
 
-`PinnedActions` · `src/github.ts:149`
+`PinnedActions` · `src/github.ts:172`
 
 The actions of GitHub that check the repository out, install Node.js, keep files and give them to a later job, and attest what a job made, each at the major version a workflow names.
 

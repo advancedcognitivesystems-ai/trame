@@ -43,7 +43,7 @@ artefact `publishes` in the graph (on GitHub, that is the deployment), kept as m
 the address of each as evidence (`trame evidence <artefact> passed --url …`), attributed to the person who started it; it
 keeps the evidence as a second artefact only when its settings say `evidence`, whatever the shipment answered, named as
 std's decision `EvidenceArtefacts` says (the shipment's name, then `-evidence`; ci 0.11.0), which std's `bring-back`
-reads too. A workflow whose artefact publishes nothing and whose settings keep no evidence uploads nothing (the writer's
+reads too. With `pages: true` (ci 0.12.0) what it publishes is the repository's site on GitHub Pages: the directory uploaded with actions/upload-pages-artifact and deployed with actions/deploy-pages (`PagesActions`), the job in the environment GitHub keeps for Pages, the site's address recorded as evidence. A workflow whose artefact publishes nothing and whose settings keep no evidence uploads nothing (the writer's
 second example).
 
 ## Modules
