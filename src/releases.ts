@@ -2238,3 +2238,18 @@ export const G150 = release({
   archive: "01254cf04a5f24ec",
   assembledBy: G149,
 })
+
+/**
+ * Generation 151
+ */
+export const G151 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g151",
+  date: "2026-12-05",
+  what: "the page's program is found in the library that offers it, as its own graph names it",
+  fingerprint: "8ae303b26796fc27",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G150,
+})
