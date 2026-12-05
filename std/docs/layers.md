@@ -278,10 +278,10 @@ flowchart TB
     n236["The next version<br/><small>Shipment</small>"]:::unknown
     n237["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n238["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n239["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n239["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n240["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n241["Its rules held<br/><small>Obligation</small>"]:::neutral
-    n242["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n242["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n243["The standard library<br/><small>Artefact</small>"]:::unknown
     n244["How a version is made<br/><small>Policy</small>"]:::neutral
   end

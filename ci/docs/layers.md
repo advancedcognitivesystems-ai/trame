@@ -38,11 +38,11 @@ flowchart TB
     n22["Version 0.9.0<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Continuous integration · SDLC"]
-    n23["The next version<br/><small>Shipment</small>"]:::held
+    n23["The next version<br/><small>Shipment</small>"]:::unknown
     n24["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n25["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n26["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n27["The library of writers<br/><small>Artefact</small>"]:::held
+    n25["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n26["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n27["The library of writers<br/><small>Artefact</small>"]:::unknown
   end
   subgraph shell["Continuous integration · Shell"]
     n28["A script of Bash<br/><small>Syntax element</small>"]:::held
