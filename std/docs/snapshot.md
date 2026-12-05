@@ -823,10 +823,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.10.0
+- Its path: ../ci/releases/0.11.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -1632,6 +1632,18 @@ Release · `R0_39_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.39.1
+
+Release · `R0_39_1`
+
+- Released by: trame
+- Version: 0.39.1
+- Released on: 2026-12-05
+- What changes: bring-back's refusal names the first file GitHub does not attest and counts them; std reads ci 0.11.0
+- Fingerprint: ddab2127d51a7c58
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -2397,7 +2409,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2405,7 +2417,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

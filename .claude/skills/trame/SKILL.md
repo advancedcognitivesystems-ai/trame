@@ -239,7 +239,9 @@ Run it:
 
 Attribute what you run to yourself (`--by claude`), never to the user: a check by hand, a review or a phone test is
 theirs to give with `trame evidence`, or from the page in `trame dev` (g146: "Give evidence" on its card). A runner of
-GitHub records as itself (`--by github-actions --for <who started it>`), under a delegation of the role (g148). Record where you published an artefact (`trame evidence <artifact> passed --url
+GitHub records as itself (`--by github-actions --for <who started it>`), under a delegation of the role (g148); what a
+run recorded there comes back by `trame bring-back <run>` (std 0.39.0: every file attested by GitHub, or nothing), then a
+pull request, never by copying `evidence/` by hand. Record where you published an artefact (`trame evidence <artifact> passed --url
 <where>`), after the shipment that built it.
 
 ## Checking

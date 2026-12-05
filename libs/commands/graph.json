@@ -431,10 +431,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.10.0"
+        "at": "../../ci/releases/0.11.0"
       },
       "diagnostics": []
     },
@@ -476,9 +476,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "148",
+        "version": "149",
         "joins": "language",
-        "at": "../../generations/g148"
+        "at": "../../generations/g149"
       },
       "diagnostics": []
     },
@@ -505,9 +505,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.38.0",
+        "version": "0.39.1",
         "joins": "library",
-        "at": "../../std/releases/0.38.0"
+        "at": "../../std/releases/0.39.1"
       },
       "diagnostics": []
     },
@@ -1027,9 +1027,11 @@
         }
       },
       "result": {
-        "adopted": "bff16b86"
+        "adopted": "49d3d0ac"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.PlayedOnARealGraph adopted --by trame), or to decide otherwise"
+      ]
     },
     {
       "id": "scenarios.PlayedOnASmallProject",
@@ -1460,6 +1462,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -1485,7 +1488,7 @@
       },
       "result": {
         "path": "../../.github/workflows/commands-pull-request.yml",
-        "code": "48e189bf"
+        "code": "9a171937"
       },
       "diagnostics": []
     },
@@ -1532,7 +1535,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ba4281f3"
+        "code": "0233012a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

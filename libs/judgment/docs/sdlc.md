@@ -28,6 +28,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runsOn | ubuntu-24.04 |
 | node | 22 |
 | artefacts | { days: 30 } |
+| runner | github-actions |
 | pullRequest | { review: false, merge: onceItHoldsUnlessDecided } |
 
 - Decided by: trame
@@ -47,13 +48,15 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../../.github/workflows/judgment-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 5 December 2026 by claude, fingerprint `00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e`.
+Built 5 December 2026 by claude, fingerprint `40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, fingerprint `00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 4 December 2026, fingerprint `00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `40f1332fa01d49c3b7a3a16456e17209891e258a1a81774bd6f37cedf84061ba`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
@@ -140,7 +143,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-547748f9.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-20812742.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

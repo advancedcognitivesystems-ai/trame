@@ -284,10 +284,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 148
+- Version: 149
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g148
+- Its path: ../generations/g149
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -339,6 +339,18 @@ Release · `R0_10_0`
 - Released on: 2026-12-05
 - What changes: A workflow runs the stages after its shipment, a job each behind its GitHub environment, the approval recorded as the approver's; the runner records as itself for the person who started it; GitHub attests what a job made (D2)
 - Fingerprint: 7fbd9911a55d981e
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
+### Version 0.11.0
+
+Release · `R0_11_0`
+
+- Released by: trame
+- Version: 0.11.0
+- Released on: 2026-12-05
+- What changes: The artefact that keeps a shipment's evidence is named as std's EvidenceArtefacts says, which bring-back reads too
+- Fingerprint: 00c33ed676a673a1
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
@@ -450,7 +462,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -478,7 +490,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -551,9 +563,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.39.0
+- Version: 0.39.1
 - How it joins the graph: library
-- Its path: ../std/releases/0.39.0
+- Its path: ../std/releases/0.39.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -431,7 +431,10 @@ of the role, or to the author when the role reviews only others' work. In `trame
 card of a check made by hand, a review or an adoption shows "Give evidence", whose form the engine records as the
 command does. A workflow of GitHub Actions runs the stages after its shipment, a job each behind a GitHub environment
 whose approval is the evidence of a check made by hand; the runner records as itself for the person who started it,
-under a delegation of the role, and GitHub attests what a job made (D2, g148, ci 0.10.0, std 0.38.0).
+under a delegation of the role, and GitHub attests what a job made (D2, g148, ci 0.10.0, std 0.38.0). What a run
+recorded there comes back by std's command `trame bring-back <run>` (g149, std 0.39.0): each artefact that keeps a
+shipment's evidence is downloaded, refused unless GitHub attests every file for the repository, and handed to the
+engine, which adds the records the project does not hold, sealed as they were; a pull request brings them into main.
 
 The pipeline is computed once, by the engine (g63, `ShipmentPipeline`, given to the views as `Compilation.pipeline`):
 `trame ship` runs it, and the view **pipelines** (`docs/pipelines.md`, and the page) shows it for each shipment: a

@@ -41,6 +41,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh <command> [args] [--env <e>] # a command of the project (E3, g116): its component assembled, its program run, in the engine's process when it is std's CommandsInTheEngine (g119); named like a command of the engine, it replaces it
 ./trame.sh pull-request "Title" ["What it changes"] --env Local|Session   # std's command Trame takes (g117): pushes, opens, merges once it holds unless a lock changed
 ./trame.sh merge [number] --env Local|Session   # std's command Trame takes (std 0.23.0): merges a pull request once its checks passed, then checks the base out
+./trame.sh bring-back <run>            # std's command Poselia takes (std 0.39.0): the evidence a run on GitHub kept, attested, added to the project's
 ./trame.sh propagate --by <name> --env Local|Session   # std's command Trame takes (g117): each project of the repository upgraded, its workflow written again, built
 ./trame.sh examples [--accept]         # the examples of the syntax elements not met; written again in their declarations with --accept (g118)
 ./trame.sh dev [--port <port>]         # the page, recompiled at each change (libs/commands' since g140)
@@ -158,8 +159,15 @@ waiting behind the GitHub environment its settings name (`stages: { PublicVersio
 and recording the approval as evidence of the check made by hand they name, as the approver's (Poselia's
 `ApprovedForThePublic`, signed by its `Publishers`); the environment and its reviewers (the role's people, by their
 logins on GitHub, which a role gives wired since g148) are set by a shipment an administrator ships (Poselia's
-`EnvironmentSet`, through std's `RepositoryApi.environment`, std 0.38.0). Only a deployment recorded in the repository
-counts for now: the evidence of a stage shipped on GitHub comes back with the rest of D2. A new family is a requirement of
+`EnvironmentSet`, through std's `RepositoryApi.environment`, std 0.38.0). What a run on GitHub recorded comes back by
+std's command `bring-back <run>` (g149, std 0.39.0, ci 0.11.0): the workflow keeps each stage's evidence as an artefact
+named as std's decision `EvidenceArtefacts` says (`<shipment>-evidence`, which ci's writer reads), attested by GitHub
+(`attest: true`); a project that takes the command (Poselia's `BringingBackOnTheMachine`: std's `BringBack`, its
+`BringingBackSettings` answered with its repository, `GitHubCliRuns`, `EvidenceInTheEngine`) downloads them, refuses the
+whole run unless GitHub attests each file for the repository, and hands each artefact to the engine (std's port
+`ProjectEvidence`, the API's `bringBack`), which adds the records the project does not hold, sealed as they were, and
+the dossiers not there yet, refusing a broken seal. A person then opens the pull request that brings them into main
+(a pull request a workflow's token opened would start no check). A new family is a requirement of
 `#judgment/obligations` whose rule is `(sketch, reach, params) => { obliged, gaps }`, with acceptance criteria.
 
 `trame ship <shipment> --by <name>` produces the artefacts (a delivery is delivered, an entry point run, a component

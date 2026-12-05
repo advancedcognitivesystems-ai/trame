@@ -3534,14 +3534,12 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.10.0"
+        "at": "../ci/releases/0.11.0"
       },
-      "diagnostics": [
-        "warning: ci 0.11.0 is out, the reference names 0.10.0: trame upgrade ci moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.Judgment",
@@ -4668,6 +4666,21 @@
         "date": "2026-12-05",
         "what": "bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence",
         "fingerprint": "75cf6366c48bd0f6",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_39_1",
+      "kind": "release",
+      "title": "Version 0.39.1",
+      "source": "src/releases.ts:610",
+      "fields": {
+        "owner": "trame",
+        "version": "0.39.1",
+        "date": "2026-12-05",
+        "what": "bring-back's refusal names the first file GitHub does not attest and counts them; std reads ci 0.11.0",
+        "fingerprint": "ddab2127d51a7c58",
         "language": "shared"
       },
       "diagnostics": []
@@ -7111,7 +7124,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:87",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -7568,9 +7581,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -7627,7 +7638,7 @@
       },
       "result": {
         "path": "../.github/workflows/std-pull-request.yml",
-        "code": "8a33b923"
+        "code": "a1322615"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -7680,7 +7691,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:22",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7688,11 +7699,9 @@
       },
       "result": {
         "path": "src",
-        "code": "2490a722"
+        "code": "2453d832"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -12877,6 +12886,46 @@
     },
     {
       "from": "releases.R0_39_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

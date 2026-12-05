@@ -28,6 +28,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runsOn | ubuntu-24.04 |
 | node | 22 |
 | artefacts | { days: 30 } |
+| runner | github-actions |
 | pullRequest | { review: false, merge: onceItHoldsUnlessDecided } |
 
 - Decided by: trame
@@ -47,7 +48,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../../.github/workflows/machine-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 5 December 2026 by claude, fingerprint `7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170`.
+Built 5 December 2026 by claude, fingerprint `62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 25 November 2026, fingerprint `7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170`.
 
@@ -66,6 +67,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, f
 Shipped by [The files that run it elsewhere](#RunnersWritten) 4 December 2026, fingerprint `7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
@@ -130,7 +133,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-2db40fb6.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-a98681d2.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

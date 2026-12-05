@@ -314,7 +314,7 @@ On GitHub, a workflow keeps the evidence of a shipment in an artefact named afte
 
 - Decided by: trame
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
-- Used by: [GitHub's command line, for runs](#GitHubCliRuns)
+- Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [GitHub's command line, for runs](#GitHubCliRuns)
 - Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
 
 ## Architecture decisions

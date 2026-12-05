@@ -15,14 +15,14 @@
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.10.0`
+- Version: `0.11.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.10.0`
+- Its path: `../../ci/releases/0.11.0`
 
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)
@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `148`
+- Version: `149`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g148`
+- Its path: `../../generations/g149`
 
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)
@@ -98,13 +98,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the questions are written with: its extension point MachineNeeds, which they realize, and what it says of the platform and of Git.
 
 - Name: `std`
-- Version: `0.38.0`
+- Version: `0.39.1`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.38.0`
+- Its path: `../../std/releases/0.39.1`
 
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)

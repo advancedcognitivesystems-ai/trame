@@ -1104,14 +1104,12 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "148",
+        "version": "149",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g148"
+        "at": "../generations/g149"
       },
-      "diagnostics": [
-        "warning: trame 149 is out, the reference names 148: trame upgrade trame moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.People",
@@ -1174,6 +1172,21 @@
         "date": "2026-12-05",
         "what": "A workflow runs the stages after its shipment, a job each behind its GitHub environment, the approval recorded as the approver's; the runner records as itself for the person who started it; GitHub attests what a job made (D2)",
         "fingerprint": "7fbd9911a55d981e",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_11_0",
+      "kind": "release",
+      "title": "Version 0.11.0",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.11.0",
+        "date": "2026-12-05",
+        "what": "The artefact that keeps a shipment's evidence is named as std's EvidenceArtefacts says, which bring-back reads too",
+        "fingerprint": "00c33ed676a673a1",
         "language": "shared"
       },
       "diagnostics": []
@@ -1381,7 +1394,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:54",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1391,16 +1404,14 @@
         "path": "../.github/workflows/ci-pull-request.yml",
         "code": "de6fb9a4"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:68",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1414,9 +1425,7 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1431,7 +1440,7 @@
       },
       "result": {
         "path": "src",
-        "code": "14a3c853"
+        "code": "e5f26301"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1696,9 +1705,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.39.0",
+        "version": "0.39.1",
         "joins": "library",
-        "at": "../std/releases/0.39.0"
+        "at": "../std/releases/0.39.1"
       },
       "diagnostics": []
     },
@@ -2119,6 +2128,16 @@
     },
     {
       "from": "releases.R0_10_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_11_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_11_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

@@ -38,6 +38,22 @@ A workflow runs the stages after its shipment, a job each behind its GitHub envi
 - Released by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
 
+<a id="R0_11_0"></a>
+
+### Version 0.11.0
+
+`R0_11_0` · `src/releases.ts:142`
+
+The artefact that keeps a shipment's evidence is named as std's EvidenceArtefacts says, which bring-back reads too
+
+- Version: `0.11.0`
+- Released on: 5 December 2026
+- Fingerprint: `00c33ed676a673a1`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0

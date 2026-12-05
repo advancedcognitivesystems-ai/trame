@@ -28,6 +28,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runsOn | ubuntu-24.04 |
 | node | 22 |
 | artefacts | { days: 30 } |
+| runner | github-actions |
 | pullRequest | { review: false, merge: onceItHoldsUnlessDecided } |
 
 - Decided by: trame
@@ -47,7 +48,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../../.github/workflows/data-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 5 December 2026 by claude, fingerprint `ce9a945be172ef688271adbdf5d7678a5cce78c589e48d7a677d339b52cb6aa0`.
+Built 5 December 2026 by claude, fingerprint `7a268ec30dbc88e3d28fc28644c0ab99790c04309e5525d84be204555baa5625`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `fdd03e46d04a50f0c4cbd7e58160fe589f92183012db0130dd19316d0d5add13`.
 
@@ -74,6 +75,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 1 December 2026, f
 Shipped by [The files that run it elsewhere](#RunnersWritten) 4 December 2026, fingerprint `ce9a945be172ef688271adbdf5d7678a5cce78c589e48d7a677d339b52cb6aa0`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `ce9a945be172ef688271adbdf5d7678a5cce78c589e48d7a677d339b52cb6aa0`.
+
+Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `7a268ec30dbc88e3d28fc28644c0ab99790c04309e5525d84be204555baa5625`.
 
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
@@ -164,7 +167,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-32b9a4c7.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-0de7b957.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

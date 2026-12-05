@@ -2603,10 +2603,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.10.0"
+        "at": "../ci/releases/0.11.0"
       }
     },
     {
@@ -3577,6 +3577,19 @@
         "date": "2026-12-05",
         "what": "bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence",
         "fingerprint": "75cf6366c48bd0f6",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_39_1",
+      "kind": "release",
+      "title": "Version 0.39.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.39.1",
+        "date": "2026-12-05",
+        "what": "bring-back's refusal names the first file GitHub does not attest and counts them; std reads ci 0.11.0",
+        "fingerprint": "ddab2127d51a7c58",
         "language": "shared"
       }
     },
@@ -5658,7 +5671,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -5743,7 +5756,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -10318,6 +10331,46 @@
     },
     {
       "from": "releases.R0_39_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_1",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
