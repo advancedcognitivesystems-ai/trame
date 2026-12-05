@@ -904,6 +904,11 @@ elements), a port answered differently in several environments is answered as in
   a runner of GitHub for Playwright's browser nobody had installed (Trame's merge, 4 December). An advance moves Trame's
   pin without writing its workflow again, nor does a propagation where no library moved: `./trame.sh ship
   RunnersWritten --by <name>` after a promotion.
+- Before g151 libs/documents' own page could not be exported: the engine looked for the page's program by the name
+  the projects that import the library give it (`documents/browser.PageApp`), which the library's own graph does not.
+- `make-site` run on a machine delivers each app again in its project (Poselia's `dist/poselia.html` and its program
+  under `out/`): where those files are committed, restore them (`git checkout -- apps/poselia/dist apps/poselia/out`)
+  unless a shipment of the app meant to change them. Its site (`site/`) is never committed.
 - A project's decision that adopts a library's names it by its package (`import { CommandsOfALibrary } from
   "#std/commands"`) and still applies its own bindings: adopting alone backs no choice of the project.
 
