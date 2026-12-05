@@ -36,8 +36,8 @@ flowchart TB
   subgraph sdlc["Continuous integration · SDLC"]
     n19["The next version<br/><small>Shipment</small>"]:::unknown
     n20["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n21["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n22["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n21["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n22["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
     n23["The library of writers<br/><small>Artefact</small>"]:::unknown
   end
   subgraph shell["Continuous integration · Shell"]

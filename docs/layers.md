@@ -282,9 +282,9 @@ flowchart TB
   subgraph platform["Trame · Platform"]
     n243["Amendments go in the sources<br/><small>Technical choice</small>"]:::held
     n244["The TypeScript compiler reads the declarations<br/><small>Technical choice</small>"]:::held
-    n245["System files, for reading<br/><small>Implementation</small>"]:::held
-    n246["Trees on disk<br/><small>Implementation</small>"]:::held
-    n247["System files, for writing<br/><small>Implementation</small>"]:::held
+    n245["System files, for reading<br/><small>Implementation</small>"]:::unknown
+    n246["Trees on disk<br/><small>Implementation</small>"]:::unknown
+    n247["System files, for writing<br/><small>Implementation</small>"]:::unknown
     n248["Where the engine's own files are<br/><small>Decision</small>"]:::neutral
     n249["The engine's own files sit beside its code<br/><small>Technical choice</small>"]:::held
     n250["esbuild<br/><small>Implementation</small>"]:::unknown
@@ -303,16 +303,16 @@ flowchart TB
     n263["Terminal in memory<br/><small>Function</small>"]:::held
     n264["Command line<br/><small>Implementation</small>"]:::held
     n265["SHA-256 hashes<br/><small>Implementation</small>"]:::held
-    n266["On a machine, Node.js reads, writes and runs<br/><small>Technical choice</small>"]:::held
+    n266["On a machine, Node.js reads, writes and runs<br/><small>Technical choice</small>"]:::unknown
     n267["Node paths<br/><small>Implementation</small>"]:::held
     n268["NodePlatform<br/><small>Technical choice</small>"]:::held
-    n269["Node process<br/><small>Implementation</small>"]:::held
-    n270["Node programs<br/><small>Implementation</small>"]:::held
-    n271["Node terminal<br/><small>Implementation</small>"]:::held
+    n269["Node process<br/><small>Implementation</small>"]:::unknown
+    n270["Node programs<br/><small>Implementation</small>"]:::unknown
+    n271["Node terminal<br/><small>Implementation</small>"]:::unknown
     n272["No installer in test<br/><small>Implementation</small>"]:::held
     n273["No registry in test<br/><small>Function</small>"]:::held
-    n274["npm installs<br/><small>Implementation</small>"]:::held
-    n275["npm's reports<br/><small>Implementation</small>"]:::held
+    n274["npm installs<br/><small>Implementation</small>"]:::unknown
+    n275["npm's reports<br/><small>Implementation</small>"]:::unknown
     n276["Packages by their origin<br/><small>Implementation</small>"]:::held
     n277["Each package comes from where its reference says<br/><small>Technical choice</small>"]:::held
     n278["TypeScript compiler<br/><small>Implementation</small>"]:::held
@@ -320,10 +320,10 @@ flowchart TB
     n280["A run is kept while what it reads is as it was<br/><small>Technical choice</small>"]:::held
     n281["Runs kept in the process<br/><small>Implementation</small>"]:::held
     n282["In the scenarios, runs are kept in the process<br/><small>Technical choice</small>"]:::held
-    n283["On a machine, runs are kept on disk<br/><small>Technical choice</small>"]:::held
-    n284["Runs kept on disk<br/><small>Implementation</small>"]:::held
+    n283["On a machine, runs are kept on disk<br/><small>Technical choice</small>"]:::unknown
+    n284["Runs kept on disk<br/><small>Implementation</small>"]:::unknown
     n285["Stopped clock<br/><small>Function</small>"]:::held
-    n286["System clock<br/><small>Implementation</small>"]:::held
+    n286["System clock<br/><small>Implementation</small>"]:::unknown
     n287["Day of the scenarios<br/><small>Decision</small>"]:::neutral
     n288["Time of the scenarios<br/><small>Decision</small>"]:::neutral
     n289["Trame's prelude<br/><small>Implementation</small>"]:::held
@@ -360,9 +360,9 @@ flowchart TB
     n318["A package is used by its name<br/><small>Architecture decision</small>"]:::held
     n319["What a command does is played in memory first<br/><small>Architecture decision</small>"]:::held
     n320["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
-    n321["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::held
+    n321["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::unknown
     n322["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n323["A version ships through the graph<br/><small>Architecture decision</small>"]:::held
+    n323["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
     n324["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
     n325["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
     n326["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
@@ -575,12 +575,12 @@ flowchart TB
     n523["GitHub merges once it holds, asked in a session<br/><small>Technical choice</small>"]:::unknown
     n524["GitHub merges once it holds, asked by its command line<br/><small>Technical choice</small>"]:::unknown
     n525["The candidate is checked by programs<br/><small>Obligation</small>"]:::neutral
-    n526["The candidate plays the laws<br/><small>Check</small>"]:::held
-    n527["The candidate runs on the machine<br/><small>Check</small>"]:::held
+    n526["The candidate plays the laws<br/><small>Check</small>"]:::unknown
+    n527["The candidate runs on the machine<br/><small>Check</small>"]:::unknown
     n528["The commands Trame takes from std<br/><small>Technical choice</small>"]:::held
     n529["The commands Trame takes from libs/commands<br/><small>Technical choice</small>"]:::unknown
     n530["Its callers identified<br/><small>Obligation</small>"]:::neutral
-    n531["The candidate engine<br/><small>Artefact</small>"]:::held
+    n531["The candidate engine<br/><small>Artefact</small>"]:::unknown
     n532["The packages are safe<br/><small>Obligation</small>"]:::neutral
     n533["The engine is verified<br/><small>Obligation</small>"]:::neutral
     n534["How a generation is made<br/><small>Policy</small>"]:::neutral
@@ -596,7 +596,7 @@ flowchart TB
     n544["How the repository merges into main<br/><small>Decision</small>"]:::neutral
     n545["Trame's maintainers<br/><small>Role</small>"]:::neutral
     n546["How a change merges<br/><small>Policy</small>"]:::neutral
-    n547["The next generation<br/><small>Shipment</small>"]:::held
+    n547["The next generation<br/><small>Shipment</small>"]:::unknown
     n548["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
     n549["Open the graph page<br/><small>Entry point</small>"]:::held
     n550["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
@@ -607,14 +607,14 @@ flowchart TB
     n555["Trame's settings in the scenarios<br/><small>Technical choice</small>"]:::held
     n556["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
     n557["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n558["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n558["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n559["Read the repository's settings<br/><small>Entry point</small>"]:::held
     n560["The repository's projects<br/><small>Decision</small>"]:::neutral
     n561["The repository is read from GitHub<br/><small>Check</small>"]:::unknown
     n562["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
     n563["The repository as decided<br/><small>Shipment</small>"]:::unknown
     n564["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
-    n565["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n565["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n566["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n567["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
     n568["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
