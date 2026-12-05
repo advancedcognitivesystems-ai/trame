@@ -42,6 +42,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh pull-request "Title" ["What it changes"] --env Local|Session   # std's command Trame takes (g117): pushes, opens, merges once it holds unless a lock changed
 ./trame.sh merge [number] --env Local|Session   # std's command Trame takes (std 0.23.0): merges a pull request once its checks passed, then checks the base out
 ./trame.sh bring-back <run>            # std's command Poselia takes (std 0.39.0): the evidence a run on GitHub kept, attested, added to the project's
+./trame.sh make-site --by <name>       # std's command Trame takes (std 0.40.0): the repository's site in site/, each graph exported, each app shipped to it
 ./trame.sh propagate --by <name> --env Local|Session   # std's command Trame takes (g117): each project of the repository upgraded, its workflow written again, built
 ./trame.sh examples [--accept]         # the examples of the syntax elements not met; written again in their declarations with --accept (g118)
 ./trame.sh dev [--port <port>]         # the page, recompiled at each change (libs/commands' since g140)
@@ -167,7 +168,15 @@ named as std's decision `EvidenceArtefacts` says (`<shipment>-evidence`, which c
 whole run unless GitHub attests each file for the repository, and hands each artefact to the engine (std's port
 `ProjectEvidence`, the API's `bringBack`), which adds the records the project does not hold, sealed as they were, and
 the dossiers not there yet, refusing a broken seal. A person then opens the pull request that brings them into main
-(a pull request a workflow's token opened would start no check). A new family is a requirement of
+(a pull request a workflow's token opened would start no check). The repository's site on GitHub Pages is Trame's
+graph too (D2, g150, std 0.40.0, ci 0.12.0): `SiteParts` says what it holds (Trame's graph at the root, each other
+graph GitHub's runners build under `graphs/<name>/`, Poselia under `poselia/`); std's `make-site` (chosen by `SiteOfStd`,
+settings `OurSite`) exports each graph, then delivers each app again and has its own project ship it to the site
+(Poselia's `OnTheSite`, which follows `PublicVersion` by `Preceded`: the page served is the file the public version
+shipped, or the site is refused); `SiteOnPages` ships the site, its workflow (`SiteWorkflow`, settings `pages: true`)
+deploys it with actions/deploy-pages at each push on main. A program `trame ship` runs (one that produces, checks or
+deploys) is given `--by` and `--for` when its line declares them (g150), so make-site ships each app for the same
+person. A new family is a requirement of
 `#judgment/obligations` whose rule is `(sketch, reach, params) => { obliged, gaps }`, with acceptance criteria.
 
 `trame ship <shipment> --by <name>` produces the artefacts (a delivery is delivered, an entry point run, a component
