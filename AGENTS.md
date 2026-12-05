@@ -872,6 +872,10 @@ elements), a port answered differently in several environments is answered as in
   handed to the function by the command that asks it (`amending.amend(o, asked, place)`).
 - A Markdown link is written from the document it is in (g131: the renderer gives the syntax the document's file,
   `Target.from`): a document without a file (a view printed with `--format md`) keeps the path from the project's root.
+- Before g147 the plan of a run prepared only what the shipment's programs wire: a check that runs `trame doctor` asked
+  a runner of GitHub for Playwright's browser nobody had installed (Trame's merge, 4 December). An advance moves Trame's
+  pin without writing its workflow again, nor does a propagation where no library moved: `./trame.sh ship
+  RunnersWritten --by <name>` after a promotion.
 - A project's decision that adopts a library's names it by its package (`import { CommandsOfALibrary } from
   "#std/commands"`) and still applies its own bindings: adopting alone backs no choice of the project.
 
