@@ -819,10 +819,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.11.0
+- Version: 0.12.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.11.0
+- Its path: ../../ci/releases/0.12.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 149
+- Version: 150
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g149
+- Its path: ../../generations/g150
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.39.1
+- Version: 0.40.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.39.1
+- Its path: ../../std/releases/0.40.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1756,6 +1756,16 @@ Shipment · `IntoMain` · **unknown**
 - Ships: Poselia
 - Follows the policy: How a change merges
 
+### On the repository's site
+
+Shipment · `OnTheSite` · **unknown**
+
+- Owner: ghalaax
+- Target: site
+- Ships: Poselia's page
+- Programs assembled for: A machine
+- Follows the policy: The way of the site
+
 ### A preview
 
 Shipment · `Preview` · **unknown**
@@ -1796,6 +1806,15 @@ Obligation · `AfterThePreview`
 - A gap weighs: error
 - Serves: Practise yoga on one's own, guided
 - Depends on: A preview
+
+### After the public version
+
+Obligation · `AfterThePublicVersion`
+
+- Owner: ghalaax
+- A gap weighs: error
+- Serves: Practise yoga on one's own, guided
+- Depends on: A public version
 
 ### The page is checked, by hand too
 
@@ -1906,6 +1925,13 @@ Policy · `SettingMode`
 
 - Owner: ghalaax
 - Its obligations: The page is checked by programs
+
+### The way of the site
+
+Policy · `SiteMode`
+
+- Owner: ghalaax
+- Its obligations: After the public version
 
 ## Poselia · Settings
 

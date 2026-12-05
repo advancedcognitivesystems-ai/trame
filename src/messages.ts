@@ -765,6 +765,7 @@ export const ScenarioMessages = catalog({
     advanceNeedsAName: () => "trame advance without a name assembles nothing and starts nothing",
     advanceAssemblesThenShips: () => "trame advance assembles the candidate and Trame's SDLC, then starts the candidate on the next generation's shipment with the rest of the line",
     ourPullRequestsSettled: () => "Trame's pull requests go into main, merged as the repository merges, by GitHub once they hold unless they change a lock of the repository's projects",
+    ourSiteSettled: () => "The site is made in its directory from the graph of each project GitHub's runners build, Trame's alone at its root, and from each app in its project's directory",
     ourPropagationSettled: () => "A version is carried by trame.sh with Trame's words across each project of the repository, the example at the day of the scenarios and it alone",
     outputWrittenAsText: () => "An example's output that is a text is written again as JSON, where its declaration has it, the rest as it was",
     outputWrittenAsLines: () => "An output written as lines joined keeps that form: each line on its own, at the indentation of the others",

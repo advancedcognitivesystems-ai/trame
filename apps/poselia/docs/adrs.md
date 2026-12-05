@@ -168,7 +168,7 @@ Consequences: A version that changes what is kept migrates it as the entity says
 
 ### The evidence of a run on GitHub comes back
 
-`RunsComeBack` · `src/sdlc.ts:757` · status: **unknown** · published
+`RunsComeBack` · `src/sdlc.ts:788` · status: **unknown** · published
 
 What the preview and the public version record on GitHub (the approval, the checks, the deployment) is brought back into Poselia's evidence by std's bring-back, then reaches main by a pull request.
 
@@ -188,7 +188,7 @@ Consequences: After a run, bring-back <run> adds what it recorded, refused unles
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:772` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:803` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -209,7 +209,7 @@ Consequences: trame ship refuses a version while a check, a review or a scenario
 
 ### The machine is asked first
 
-`MachineAskedFirst` · `src/sdlc.ts:793` · status: **unknown** · published
+`MachineAskedFirst` · `src/sdlc.ts:824` · status: **unknown** · published
 
 Before a version is checked and placed, trame doctor asks the machine it ships from what Poselia needs of it: a question each, an add-on a provider's adapter or libs/machine offers, chosen here with Poselia's decision about its machines.
 

@@ -3702,10 +3702,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.11.0",
+        "version": "0.12.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.11.0"
+        "at": "../../ci/releases/0.12.0"
       }
     },
     {
@@ -3754,10 +3754,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "149",
+        "version": "150",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g149"
+        "at": "../../generations/g150"
       }
     },
     {
@@ -3793,10 +3793,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.39.1",
+        "version": "0.40.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.39.1"
+        "at": "../../std/releases/0.40.0"
       }
     },
     {
@@ -4581,6 +4581,20 @@
       }
     },
     {
+      "id": "sdlc.AfterThePublicVersion",
+      "kind": "obligation",
+      "title": "After the public version",
+      "fields": {
+        "owner": "ghalaax",
+        "params": {
+          "by": [
+            "sdlc.PublicVersion"
+          ]
+        },
+        "gaps": "error"
+      }
+    },
+    {
       "id": "sdlc.AllChecks",
       "kind": "obligation",
       "title": "The page is checked, by hand too",
@@ -4824,6 +4838,16 @@
       "fields": {
         "owner": "ghalaax",
         "context": "A check must open the page a person opens: the file delivered, in a real browser; the environment the public version waits behind is set on GitHub as it is, with the token of whoever sets it."
+      }
+    },
+    {
+      "id": "sdlc.OnTheSite",
+      "kind": "shipment",
+      "title": "On the repository's site",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "target": "site"
       }
     },
     {
@@ -5432,6 +5456,14 @@
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "sdlc.SiteMode",
+      "kind": "policy",
+      "title": "The way of the site",
+      "fields": {
+        "owner": "ghalaax"
       }
     },
     {
@@ -8184,6 +8216,11 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.AfterThePublicVersion",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.AllChecks",
       "to": "product.PractiseGuided",
       "kind": "serves"
@@ -8347,6 +8384,21 @@
       "from": "sdlc.OnTheMachine",
       "to": "sdlc.Machine",
       "kind": "environments"
+    },
+    {
+      "from": "sdlc.OnTheSite",
+      "to": "sdlc.PageFile",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.OnTheSite",
+      "to": "sdlc.Machine",
+      "kind": "environment"
+    },
+    {
+      "from": "sdlc.OnTheSite",
+      "to": "sdlc.SiteMode",
+      "kind": "policy"
     },
     {
       "from": "sdlc.OpeningThePage",
@@ -8974,6 +9026,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.SiteMode",
+      "to": "sdlc.AfterThePublicVersion",
+      "kind": "obligations"
+    },
+    {
       "from": "sdlc.WhatTheMachineMustHave",
       "to": "sdlc.OurMachineSettings",
       "kind": "chooses"
@@ -9381,6 +9438,11 @@
     {
       "from": "sdlc.AfterThePreview",
       "to": "sdlc.Preview",
+      "kind": "uses"
+    },
+    {
+      "from": "sdlc.AfterThePublicVersion",
+      "to": "sdlc.PublicVersion",
       "kind": "uses"
     }
   ],

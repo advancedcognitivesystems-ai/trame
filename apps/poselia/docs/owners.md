@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| ghalaax | 0 | 0 | 31 | 253 |
+| ghalaax | 0 | 0 | 33 | 256 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -82,6 +82,8 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: Poselia's page is unknown | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
+| warning | `shipment-not-preceded` | To ship: Poselia's page, shipped first by A public version as it is now | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The page opens](sdlc.md#PageOpens) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
@@ -268,6 +270,7 @@ Nothing to decide or watch.
 | [Moments of the settings a scenario looks at](scenarios.md#SettingsMoments) | Decision |  |
 | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | Architecture rule | **held** |
 | [After the preview](sdlc.md#AfterThePreview) | Obligation |  |
+| [After the public version](sdlc.md#AfterThePublicVersion) | Obligation |  |
 | [The page is checked, by hand too](sdlc.md#AllChecks) | Obligation |  |
 | [Approved for the public](sdlc.md#ApprovedForThePublic) | Check | **unknown** |
 | [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine) | Technical choice | **unknown** |
@@ -289,6 +292,7 @@ Nothing to decide or watch.
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
 | [On a phone](sdlc.md#OnAPhone) | Check | **unknown** |
 | [On the machine](sdlc.md#OnTheMachine) | Technical choice | **unknown** |
+| [On the repository's site](sdlc.md#OnTheSite) | Shipment | **unknown** |
 | [The page is opened as a person would](sdlc.md#OpeningThePage) | Scenario | **held** |
 | [Open the page](sdlc.md#OpenThePage) | Entry point | **held** |
 | [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack) | Function | **unknown** |
@@ -332,6 +336,7 @@ Nothing to decide or watch.
 | [Set the public environment](sdlc.md#SetThePublicEnvironment) | Entry point | **held** |
 | [The way of a setting](sdlc.md#SettingMode) | Policy |  |
 | [The public environment is set as decided](sdlc.md#SettingThePublicEnvironment) | Scenario | **held** |
+| [The way of the site](sdlc.md#SiteMode) | Policy |  |
 | [A teacher who practises](sdlc.md#Teachers) | Role |  |
 | [Poselia](sdlc.md#ThePoseliaApp) | Artefact | **unknown** |
 | [What the machine must have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |

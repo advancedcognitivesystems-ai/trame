@@ -583,6 +583,37 @@ export const PublicVersion = shipment({
 })
 
 /**
+ * After the public version
+ * The repository's site serves only the page the public version shipped: the same file, which a publisher approved.
+ */
+export const AfterThePublicVersion = obligation({
+  owner: "ghalaax",
+  applies: Preceded,
+  params: { by: [PublicVersion] },
+  gaps: Severity.error,
+  serves: [PractiseGuided],
+})
+
+/**
+ * The way of the site
+ * The page the public version shipped, nothing else: what made it public was proven then.
+ */
+export const SiteMode = policy({ owner: "ghalaax", obligations: [AfterThePublicVersion] })
+
+/**
+ * On the repository's site
+ * Poselia for anyone on the repository's site (D2), given to it by Trame's make-site at each push on main: the page
+ * delivered again from the code on main, promoted only if it is the file the public version shipped.
+ */
+export const OnTheSite = shipment({
+  owner: "ghalaax",
+  target: "site",
+  ships: [PageFile],
+  policy: SiteMode,
+  environment: Machine,
+})
+
+/**
  * When the preview runs on GitHub, and what it keeps there
  * By hand from GitHub, and at each push on main; on GitHub's Ubuntu 24.04 machine, with Node.js 22, the version Trame
  * runs on here (its types are those of Node 22). What it publishes (the page, as its workflow says) GitHub keeps thirty

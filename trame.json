@@ -5,8 +5,8 @@
   ],
   "libraries": {
     "ci": {
-      "at": "ci/releases/0.11.0",
-      "version": "0.11.0"
+      "at": "ci/releases/0.12.0",
+      "version": "0.12.0"
     },
     "documents": {
       "at": "libs/documents/releases/0.7.0",
@@ -29,8 +29,8 @@
       "version": "0.1.0"
     },
     "std": {
-      "at": "std/releases/0.39.1",
-      "version": "0.39.1"
+      "at": "std/releases/0.40.0",
+      "version": "0.40.0"
     }
   },
   "engine": "generations/g150"

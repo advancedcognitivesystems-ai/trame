@@ -71,6 +71,40 @@ flowchart TB
 
 `trame ship IntoMain --by <name>`
 
+<a id="OnTheSite"></a>
+
+## On the repository's site
+
+> **On the repository's site does not ship yet: 1 of 3 obligations holds.**
+
+For the target site; its programs are assembled for [A machine](sdlc.md#Machine).
+
+```mermaid
+flowchart TB
+  n0["Poselia's page<br/><small>Artefact</small>"]:::unknown
+  n1["A public version<br/><small>Shipment</small>"]:::unknown
+  n2["On the repository's site<br/><small>Shipment</small>"]:::unknown
+  n2 -->|Ships| n0
+  n1 -->|Ships| n0
+  classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
+  classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
+  classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
+  classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
+  classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
+```
+
+*Its steps, one rank per stage: produce, check, prove, deploy, record.*
+
+|  | Stage | Step | Run by | Why | Status | Latest evidence |
+|---|---|---|---|---|---|---|
+| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A public version](sdlc.md#PublicVersion) | — | **unknown** | 1 December 2026 by claude  |
+| 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
+| 3 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 4 | prove | [A public version](sdlc.md#PublicVersion) | — | [After the public version](sdlc.md#AfterThePublicVersion) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
+| 5 | record | [On the repository's site](sdlc.md#OnTheSite) | — | — | **unknown** |  |
+
+`trame ship OnTheSite --by <name>`
+
 <a id="Preview"></a>
 
 ## A preview

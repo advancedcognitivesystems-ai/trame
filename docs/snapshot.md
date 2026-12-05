@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -230,7 +230,7 @@ Environment · `Test`
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **unknown**
+Architecture decision · `OurPageAssembled` · **held**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -241,7 +241,7 @@ Architecture decision · `OurPageAssembled` · **unknown**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **unknown**
+Technical choice · `TheBrowserRunsThePage` · **held**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -1987,7 +1987,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **unknown**
+Package · `BashGrammar` · **held**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -2001,10 +2001,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.11.0
+- Version: 0.12.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.11.0
+- Its path: ci/releases/0.12.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -2125,10 +2125,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.39.1
+- Version: 0.40.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.39.1
+- Its path: std/releases/0.40.0
 - Serves: A single source of truth
 
 ### tsx
@@ -2175,7 +2175,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **unknown**
+Package · `YamlGrammar` · **held**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2520,7 +2520,7 @@ Implementation · `TsxLoader` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **unknown**
+Implementation · `WebTreeSitter` · **held**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2671,7 +2671,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **unknown**
+Technical choice · `TreeSitterReads` · **held**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -3954,6 +3954,20 @@ Release · `G15`
 - Language: own
 - Releases: Trame on the command line
 - Assembled by: Generation 14
+
+### Generation 150
+
+Release · `G150`
+
+- Released by: trame
+- Version: g150
+- Released on: 2026-12-05
+- What changes: trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for
+- Fingerprint: 28179197376e6311
+- Language: shared
+- Language archived: 01254cf04a5f24ec
+- Releases: Trame on the command line
+- Assembled by: Generation 149
 
 ### Generation 16
 
@@ -5563,12 +5577,39 @@ Decision · `RepositoryScenarioData`
 - Decided by: trame
 - Value: { left: { methods: merge, squash, rebase, autoMerge: false, deletesMerged: false, protected: false, checks: trame, upToDate: false } }
 
+### When the site is made on GitHub
+
+Decision · `SiteOnGitHub`
+
+- Decided by: trame
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, examples/reservations, apps/poselia }
+- Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
+
+### What the repository's site holds
+
+Decision · `SiteParts`
+
+- Decided by: trame
+- Value: { graphs: graphs, apps: { project: poselia, shipment: OnTheSite, file: dist/poselia.html, at: poselia } }
+- Rejected: A home page that lists every part, Trame's graph already leads to each project; Every graph under graphs/, Trame's too, the repository is Trame's: its address opens Trame's graph; Poselia's preview too, a preview is for the few its author shows it to; the site is for anyone
+
 ### Trame's repository
 
 Decision · `TheRepository`
 
 - Decided by: trame
 - Value: { name: advancedcognitivesystems-ai/trame }
+
+### One site, made from the graphs
+
+Architecture decision · `OneSiteFromTheGraphs` · **unknown**
+
+- Decided by: trame
+- Context: The graphs' pages and Poselia were shown by downloading an artefact of a run: nothing had an address, and nothing said which page of Poselia was public.
+- Consequences: Trame's graph says what the site holds; std's make-site exports each graph and has each app given by its own project's shipment, which follows the shipment that made it public; GitHub Pages serves what the workflow deploys. A site refused while an app is not the file its public version shipped.
+- Rejected: A branch the site is pushed to, every deployment would be a commit of what a build makes; The artefacts of the last runs, gathered, what GitHub keeps for thirty days would vanish from the site, and nothing would prove it is the approved file
+- Serves: A specification that runs
+- Applied by: How Trame's site is made, The site Trame takes from std, The site on GitHub Pages, The site's workflow
 
 ### Trame's SDLC
 
@@ -5612,6 +5653,15 @@ Function · `OurPullRequests` · **held**
 - Parameters: { repository: sdlc.TheRepository, main: sdlc.MainBranch, workflow: sdlc.PullRequestsOnGitHub, layout: conventions.Layout, projects: sdlc.RepositoryProjects, ways: ci/github.MergeWays }
 - Serves: A specification that runs
 - Depends on: Trame's repository, How the repository merges into main, How a pull request is checked on GitHub, Project layout, The repository's projects
+
+### How Trame's site is made
+
+Function · `OurSite` · **held**
+
+- Owner: trame
+- Parameters: { site: sdlc.SiteFiles, parts: sdlc.SiteParts, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, posix: std/system.Posix, texts: std/algebra.Texts }
+- Serves: A specification that runs
+- Depends on: The repository's site, What the repository's site holds, The repository's projects, Project layout, Trame's commands
 
 ### Advance
 
@@ -5707,7 +5757,7 @@ Technical choice · `OurSettingsInTheScenarios` · **held**
 
 - Decided by: trame
 - Context: What the settings give is played before a command of std reads them on the machine.
-- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository
+- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made
 - In: Test
 
 ### The repository's work on a machine
@@ -5733,6 +5783,17 @@ Technical choice · `SdlcOnTheMachine` · **unknown**
 - Decided by: trame
 - Context: The graph page must be opened as a person opens it: the file exported, in a real browser; the repository is set and read by GitHub's command line, with the token of whoever runs it.
 - In: Local, A session of Claude Code
+
+### The site Trame takes from std
+
+Technical choice · `SiteOfStd` · **held**
+
+- Decided by: trame
+- Context: The pages of the graphs were exported by hand, one project at a time, and nothing served them.
+- Rejected: A program of Trame's SDLC, any repository of Trame projects has a site: std writes it once, Trame chooses it
+- Chooses: How Trame's site is made
+- In: Local
+- Serves: A specification that runs
 
 ### What the machine must also have
 
@@ -5768,10 +5829,10 @@ Scenario · `OpeningTheGraphPage` · **held**
 Scenario · `OurCommandsSettled` · **held**
 
 - Owner: trame
-- Parameters: { pulls: std/commands.PullRequestSettings, carried: std/commands.PropagationSettings, repository: sdlc.TheRepository, main: sdlc.MainBranch, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, day: platform.TestDay, workflow: sdlc.PullRequestsOnGitHub, messages: messages.ScenarioMessages }
-- Verifies: How Trame's pull requests are opened, How a version is carried across Trame's repository
+- Parameters: { pulls: std/commands.PullRequestSettings, carried: std/commands.PropagationSettings, site: std/commands.SiteSettings, files: sdlc.SiteFiles, parts: sdlc.SiteParts, repository: sdlc.TheRepository, main: sdlc.MainBranch, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, day: platform.TestDay, workflow: sdlc.PullRequestsOnGitHub, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
+- Verifies: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made
 - In: Test
-- Depends on: Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, How a pull request is checked on GitHub, Messages of the scenarios
+- Depends on: The repository's site, What the repository's site holds, Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, How a pull request is checked on GitHub, Messages of the scenarios
 
 ### The repository is set as the graph decides
 
@@ -5801,7 +5862,7 @@ Artefact · `EngineCandidate` · **unknown**
 
 ### The graph page
 
-Artefact · `GraphPage` · **unknown**
+Artefact · `GraphPage` · **held**
 
 - Owner: trame
 - Path: trame-page.html
@@ -5816,6 +5877,24 @@ Artefact · `PullRequestWorkflow` · **unknown**
 - Media type: application/yaml
 - Runs elsewhere: Into the main branch
 - Its writer's settings: How a pull request is checked on GitHub
+
+### The repository's site
+
+Artefact · `SiteFiles` · **unknown**
+
+- Owner: trame
+- Path: site
+
+### The site's workflow
+
+Artefact · `SiteWorkflow` · **unknown**
+
+- Owner: trame
+- Path: .github/workflows/trame-site.yml
+- Media type: application/yaml
+- Runs elsewhere: The site on GitHub Pages
+- Its writer's settings: When the site is made on GitHub
+- Makes available, once shipped: The repository's site
 
 ### The engine
 
@@ -5846,7 +5925,7 @@ Check · `CandidateRunsOnTheMachine` · **unknown**
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **unknown**
+Check · `GraphPageOpens` · **held**
 
 - Owner: trame
 - Checks: The graph page
@@ -5916,7 +5995,17 @@ Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
-- Ships: The pull requests' workflow
+- Ships: The pull requests' workflow, The site's workflow
+
+### The site on GitHub Pages
+
+Shipment · `SiteOnPages` · **unknown**
+
+- Owner: trame
+- Target: pages
+- Ships: The repository's site
+- Programs assembled for: Local
+- Follows the policy: The way of the site
 
 ### The decisions of the architecture hold
 
@@ -5989,6 +6078,13 @@ Policy · `SettingsMode`
 
 - Owner: trame
 - Its obligations: The engine is verified, The rules of the architecture hold, Its callers identified
+
+### The way of the site
+
+Policy · `SiteMode`
+
+- Owner: trame
+- Its obligations: The rules of the architecture hold
 
 ## Trame · Shipping
 

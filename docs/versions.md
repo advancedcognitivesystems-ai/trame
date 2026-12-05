@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 5 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **149 releases of 1 component; 95 releases on a language of their own**
+> **150 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 150](releases.md#G150) | 5 December 2026 | trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for | [Generation 149](releases.md#G149) | shared |
 | [Generation 149](releases.md#G149) | 5 December 2026 | The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers | [Generation 148](releases.md#G148) | shared |
 | [Generation 148](releases.md#G148) | 5 December 2026 | An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone | [Generation 147](releases.md#G147) | shared |
 | [Generation 147](releases.md#G147) | 5 December 2026 | The run plan prepares the machine for what a check that runs trame doctor verifies: Playwright's browser, for the question that asks it | [Generation 146](releases.md#G146) | shared |
