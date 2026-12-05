@@ -2208,3 +2208,18 @@ export const G148 = release({
   archive: "a4d3a00a3ace66b9",
   assembledBy: G147,
 })
+
+/**
+ * Generation 149
+ */
+export const G149 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g149",
+  date: "2026-12-05",
+  what: "The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers",
+  fingerprint: "6d84ab871951099e",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G148,
+})
