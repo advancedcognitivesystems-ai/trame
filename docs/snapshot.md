@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -1987,7 +1987,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **held**
+Package · `BashGrammar` · **unknown**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -2175,7 +2175,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **held**
+Package · `YamlGrammar` · **unknown**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2520,7 +2520,7 @@ Implementation · `TsxLoader` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **held**
+Implementation · `WebTreeSitter` · **unknown**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2671,7 +2671,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **held**
+Technical choice · `TreeSitterReads` · **unknown**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.

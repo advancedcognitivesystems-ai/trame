@@ -2223,3 +2223,18 @@ export const G149 = release({
   archive: "01254cf04a5f24ec",
   assembledBy: G148,
 })
+
+/**
+ * Generation 150
+ */
+export const G150 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g150",
+  date: "2026-12-05",
+  what: "trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for",
+  fingerprint: "28179197376e6311",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G149,
+})

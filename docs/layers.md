@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 5 December 2026, ordered by distance to the goals.*
+*The graph in force on 30 October 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -255,7 +255,7 @@ flowchart TB
     n221["Words of the views<br/><small>Message catalog</small>"]:::neutral
   end
   subgraph packages["Trame · Packages"]
-    n222["Grammar of Bash<br/><small>Package</small>"]:::held
+    n222["Grammar of Bash<br/><small>Package</small>"]:::unknown
     n223["The library of continuous integration<br/><small>Package</small>"]:::neutral
     n224["Grammar of CSS<br/><small>Package</small>"]:::held
     n225["The renderers of documents<br/><small>Package</small>"]:::neutral
@@ -275,7 +275,7 @@ flowchart TB
     n239["TypeScript<br/><small>Package</small>"]:::held
     n240["Order of versions<br/><small>Function</small>"]:::held
     n241["web-tree-sitter<br/><small>Package</small>"]:::held
-    n242["Grammar of YAML<br/><small>Package</small>"]:::held
+    n242["Grammar of YAML<br/><small>Package</small>"]:::unknown
   end
   subgraph page["Trame · The page"]
     n243["Bundle of the page<br/><small>Decision</small>"]:::neutral
@@ -331,11 +331,11 @@ flowchart TB
     n291["Day of the scenarios<br/><small>Decision</small>"]:::neutral
     n292["Time of the scenarios<br/><small>Decision</small>"]:::neutral
     n293["Trame's prelude<br/><small>Implementation</small>"]:::held
-    n294["tree-sitter reads the bodies<br/><small>Technical choice</small>"]:::held
+    n294["tree-sitter reads the bodies<br/><small>Technical choice</small>"]:::unknown
     n295["tsx loader<br/><small>Implementation</small>"]:::held
     n296["tsx runs TypeScript<br/><small>Technical choice</small>"]:::held
     n297["Runner of TypeScript<br/><small>Decision</small>"]:::neutral
-    n298["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::held
+    n298["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::unknown
   end
   subgraph principles["Trame · Principles"]
     n299["Who acts is declared<br/><small>Architecture decision</small>"]:::held
