@@ -82,6 +82,12 @@ export interface WorkflowSettings {
    * evidence of, recorded as the approver's.
    */
   readonly stages?: Readonly<Record<string, { readonly job: string; readonly environment?: string; readonly approval?: string }>>
+  /**
+   * Whether what it publishes is the repository's site on GitHub Pages (ci 0.12.0): the directory of what it publishes,
+   * uploaded as the site's artefact and deployed, its address recorded as evidence; the job that publishes it runs in
+   * the environment GitHub keeps for its pages.
+   */
+  readonly pages?: boolean
 }
 
 /**
@@ -138,6 +144,23 @@ export const GitHubActions = standard({
     idToken: { value: "id-token", meaning: "The token of the workflow's identity (OpenID Connect), as a permission: what signs an attestation" },
     attestations: { value: "attestations", meaning: "The attestations of the repository, as a permission of the token" },
     subjectPath: { value: "subject-path", meaning: "What actions/attest attests: one path or pattern a line" },
+    pages: { value: "pages", meaning: "The repository's site on GitHub Pages, as a permission of the token: what deploys it" },
+    pagesEnvironment: { value: "github-pages", meaning: "The environment GitHub keeps for the site: the job that deploys it runs there" },
+    pageUrl: { value: "page_url", meaning: "What deploy-pages gives: the address of the site it deployed" },
+  },
+})
+
+/**
+ * The actions that publish a site
+ * The actions of GitHub that upload a directory as the site's artefact and deploy it on GitHub Pages, each at the
+ * major version a workflow names (ci 0.12.0).
+ */
+export const PagesActions = decision<{ upload: string; deploy: string }>({
+  owner: "trame",
+  value: { upload: "actions/upload-pages-artifact@v3", deploy: "actions/deploy-pages@v4" },
+  rejected: {
+    "A branch the site is pushed to (gh-pages)": "every deployment would be a commit, and the repository would hold what a build makes",
+    "Pinned by the commit": "as the other actions: a later decision, when a project ships to the public",
   },
 })
 
@@ -210,10 +233,11 @@ export const GitHubWorkflow = syntax({
     approver: { value: "who=\"$(gh api \"repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals\" --jq '[.[] | select(.state == \"approved\")][0].user.login // empty')\"", meaning: "Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run)" },
     approved: { value: "test -n \"$who\"", meaning: "Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved" },
     approverVariable: { value: "$who", meaning: "The variable that holds who approved it" },
+    deployment: { value: "deployment", meaning: "The name of the step that deploys the site, whose address is recorded after it" },
   },
-  deps: { yaml: YamlDocument, npm: Npm, actions: PinnedActions, ways: MergeWays, kept: EvidenceArtefacts },
+  deps: { yaml: YamlDocument, npm: Npm, actions: PinnedActions, ways: MergeWays, kept: EvidenceArtefacts, site: PagesActions },
   write: ({
-    standard: gh, job, delivered, space, quote, written, of, fromArtefact, andSettings, declaredIn, edit, named, yaml, npm, actions, ways, kept,
+    standard: gh, job, delivered, space, quote, written, of, fromArtefact, andSettings, declaredIn, edit, named, yaml, npm, actions, ways, kept, site, deployment,
     fetchBase, baseLock, toReview, branchLock, marked, findComment, writeComment, keepByHand, keepWhenDecided,
     tokenVariable, numberVariable, lockVariable, markerVariable, markOpen, markClose, separator, approver, approved, approverVariable, passing,
     allFiles,
@@ -221,6 +245,9 @@ export const GitHubWorkflow = syntax({
     const text = (t: string): YamlNode => ({ text: t })
     const person = quote + gh.actor + quote
     const address = quote + gh.openExpression + [gh.steps, delivered, gh.outputs, gh.artifactUrl].join(gh.dot) + gh.closeExpression + quote
+    const siteAddress = quote + gh.openExpression + [gh.steps, deployment, gh.outputs, gh.pageUrl].join(gh.dot) + gh.closeExpression + quote
+    // What publishes the site on GitHub Pages (ci 0.12.0): a job whose shipment publishes something.
+    const publishesSite = (p: RunPlan) => !!settings.pages && p.delivers.some(Boolean)
     const step = (...entries: (readonly [string, YamlNode])[]): YamlNode => ({ map: entries })
     const run = (words: readonly string[], dir: string) => step([gh.run, text(words.join(space))], [gh.workingDirectory, text(dir)])
     // Who records (D2, ci 0.10.0): the runner, as itself, for the person who started the workflow, when the settings name
@@ -278,7 +305,16 @@ export const GitHubWorkflow = syntax({
       run([...p.command, ...as(p, person)], p.project),
       // Shipped, what the graph says this place publishes is made available as an artefact of GitHub, and its address
       // recorded as evidence of each artefact; nothing when it publishes nothing.
-      ...[p.delivers].filter((ds) => ds.some(Boolean)).flatMap((ds) => [
+      // The site (ci 0.12.0): the directory of what it publishes, uploaded as the site's artefact, deployed, its address
+      // recorded.
+      ...[p.delivers].filter(() => publishesSite(p)).flatMap(([only, ...more]) => [
+        step([gh.uses, text(site.upload)], [gh.with, { map: [
+          [gh.path, text(more.length || !only ? holding(p.delivers.map((d) => d.path)) : only.path)], [gh.retentionDays, { number: settings.artefacts.days }],
+        ] }]),
+        step([gh.id, text(deployment)], [gh.uses, text(site.deploy)]),
+        ...p.delivers.map((d) => run([...p.deployed.command, d.artifact, p.deployed.verdict, p.deployed.by, ...as(p, person), p.deployed.url, siteAddress], p.project)),
+      ]),
+      ...[p.delivers].filter((ds) => !publishesSite(p) && ds.some(Boolean)).flatMap((ds) => [
         step([gh.id, text(delivered)], [gh.uses, text(actions.upload)], [gh.with, { map: [
           [gh.name, text(p.shipment)], [gh.path, { lines: ds.map((d) => d.path) }], [gh.retentionDays, { number: settings.artefacts.days }],
         ] }]),
@@ -310,14 +346,17 @@ export const GitHubWorkflow = syntax({
     const first: YamlNode[] = [...prepared(plan), ...reviewed, ...shipped(plan)]
     const name = settings.job ?? job
     const jobs: (readonly [string, YamlNode])[] = [
-      [name, { map: [[gh.runsOn, text(settings.runsOn)], [gh.steps, { list: first }]] }],
+      [name, { map: [
+        ...(publishesSite(plan) ? [[gh.environment, text(gh.pagesEnvironment)] as const] : []),
+        [gh.runsOn, text(settings.runsOn)], [gh.steps, { list: first }],
+      ] }],
       ...stages.map((p, i): readonly [string, YamlNode] => {
         const before = [plan, ...stages][i] ?? plan
         const said = settings.stages?.[p.shipment]
         const needs = before === plan ? name : settings.stages?.[before.shipment]?.job ?? before.shipment
         return [said?.job ?? p.shipment, { map: [
           [gh.needs, text(needs)],
-          ...(said?.environment ? [[gh.environment, text(said.environment)] as const] : []),
+          ...[said?.environment ?? (publishesSite(p) ? gh.pagesEnvironment : undefined)].filter((e) => e !== undefined).map((e) => [gh.environment, text(e!)] as const),
           [gh.runsOn, text(settings.runsOn)],
           [gh.steps, { list: [...prepared(p), ...received(before), ...(said?.approval ? [approval(p, said.approval)] : []), ...shipped(p)] }],
         ] }]
@@ -338,7 +377,10 @@ export const GitHubWorkflow = syntax({
         ...(pr ? [[gh.pullRequests, text(gh.write)] as const] : []),
         // Who approved a stage is read from the run (D2); an attestation is signed with the workflow's identity.
         ...(approves ? [[gh.actions, text(gh.read)] as const] : []),
-        ...(settings.attest ? [[gh.idToken, text(gh.write)] as const, [gh.attestations, text(gh.write)] as const] : []),
+        // The site is deployed with the workflow's identity too (ci 0.12.0).
+        ...(settings.pages ? [[gh.pages, text(gh.write)] as const] : []),
+        ...(settings.attest || settings.pages ? [[gh.idToken, text(gh.write)] as const] : []),
+        ...(settings.attest ? [[gh.attestations, text(gh.write)] as const] : []),
       ] }],
       [gh.jobs, { map: jobs }],
     ] })
@@ -535,6 +577,20 @@ export const GitHubWorkflow = syntax({
         "        working-directory: apps/poselia",
         "",
       ].join("\n"),
+    },
+    {
+      input: [
+        {
+          shipment: "SiteOnPages", title: "The site", project: ".", command: ["./trame.sh", "ship", "SiteOnPages", "--by"], for: "--for",
+          file: ".github/workflows/trame-site.yml", toRoot: ".", installs: [".", "std"], prepares: [],
+          delivers: [{ artifact: "TheSite", path: "site" }], evidence: "evidence",
+          deployed: { command: ["./trame.sh", "evidence"], verdict: "passed", by: "--by", url: "--url" },
+          review: { command: ["./trame.sh", "view", "review", "--format", "md"], lock: "trame.lock" },
+          from: { artefact: "sdlc.TheSite", settings: "sdlc.SiteOnGitHub", declared: "src/sdlc.ts" },
+        },
+        { on: { manual: true, branches: ["main"] }, runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 1 }, runner: "github-actions", alsoInstalls: ["apps/poselia"], pages: true },
+      ],
+      output: "# Written by trame ship from the graph, for the shipment \"The site\" of .\n# From the artefact sdlc.TheSite and its settings sdlc.SiteOnGitHub declared in src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: The site\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  pages: write\n  id-token: write\njobs:\n  ship:\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: std\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: \"./trame.sh ship SiteOnPages --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: site\n          retention-days: 1\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"./trame.sh evidence TheSite passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n",
     },
   ],
 })
