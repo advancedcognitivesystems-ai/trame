@@ -135,3 +135,16 @@ export const R0_10_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.11.0
+ */
+export const R0_11_0 = release({
+  owner: "trame",
+  version: "0.11.0",
+  date: "2026-12-05",
+  what: "The artefact that keeps a shipment's evidence is named as std's EvidenceArtefacts says, which bring-back reads too",
+  fingerprint: "00c33ed676a673a1",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

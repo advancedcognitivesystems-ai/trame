@@ -214,4 +214,4 @@ Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> 
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Programs run by Node](tooling.md#NodeProgramRuns)
+- Used by: [Bring a run back](commands.md#BringBack), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [Programs run by Node](tooling.md#NodeProgramRuns)

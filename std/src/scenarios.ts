@@ -30,7 +30,7 @@ import { NodeEvents } from "./system"
 import { Texts } from "./algebra"
 import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
-import { ExitStatus } from "./system"
+import { ExitStatus, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { AsTheLanguageSays } from "#judgment/hardening"
 import type { EnvironmentSettings, RepositorySettings, RepositoryState } from "./repository"
@@ -377,9 +377,9 @@ export const RunsBroughtBackWhenAttested = scenario({
   env: Test,
   deps: {
     bring: BringBack, runs: RunsKept, evidence: EvidenceKept, data: ScenarioData, say: CommandWords, checks: ScenarioChecks, counts: Counts,
-    texts: Texts, exit: ExitStatus,
+    texts: Texts, exit: ExitStatus, posix: Posix,
   },
-  body: ({ bring, runs, evidence, data, say, checks, counts, texts, exit }) => async (check) => {
+  body: ({ bring, runs, evidence, data, say, checks, counts, texts, exit, posix }) => async (check) => {
     const { way, run, unread, empty, doubted, refused, kept, answers, refusal } = data.bringing
     const asked = (id: string) => ({ params: { command: run }, body: { args: [id], arguments: { run: id } } })
     const unreadSaid = await bring(asked(unread))
@@ -393,7 +393,7 @@ export const RunsBroughtBackWhenAttested = scenario({
     runs.keep(way.repository, doubted, [{ ...first, files: [{ ...file, attested: false }, ...rest] }, ...others])
     const doubtedSaid = await bring(asked(doubted))
     check(checks.unattestedRefused(), doubtedSaid.status === exit.failure && counts.isEmpty(evidence.handed()) &&
-      JSON.stringify(doubtedSaid.body) === JSON.stringify([say.notAttested([texts.concat([first.artefact, texts.space, file.path])])]))
+      JSON.stringify(doubtedSaid.body) === JSON.stringify([say.notAttested(doubted, texts.concat([first.artefact, posix.slash, file.path]), counts.one)]))
     runs.keep(way.repository, run, kept)
     for (const answer of answers) evidence.answer(answer)
     const broughtSaid = await bring(asked(run))

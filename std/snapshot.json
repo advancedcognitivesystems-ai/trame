@@ -399,7 +399,8 @@
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "counts": "algebra.Counts",
-          "texts": "algebra.Texts"
+          "texts": "algebra.Texts",
+          "posix": "system.Posix"
         },
         "body": {
           "file": "./code/commands/bring-back.ts",
@@ -3567,6 +3568,19 @@
       }
     },
     {
+      "id": "releases.R0_39_0",
+      "kind": "release",
+      "title": "Version 0.39.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.39.0",
+        "date": "2026-12-05",
+        "what": "bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence",
+        "fingerprint": "75cf6366c48bd0f6",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_4_0",
       "kind": "release",
       "title": "Version 0.4.0",
@@ -5132,7 +5146,8 @@
           "checks": "scenarios.ScenarioChecks",
           "counts": "algebra.Counts",
           "texts": "algebra.Texts",
-          "exit": "system.ExitStatus"
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix"
         },
         "body": "(function)"
       }
@@ -8242,6 +8257,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.BringBack",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
       "from": "commands.CommandsOfALibrary",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -10262,6 +10282,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_39_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_4_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11834,6 +11894,11 @@
     {
       "from": "scenarios.RunsBroughtBackWhenAttested",
       "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "system.Posix",
       "kind": "deps"
     },
     {

@@ -590,3 +590,29 @@ export const R0_38_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.39.0
+ */
+export const R0_39_0 = release({
+  owner: "trame",
+  version: "0.39.0",
+  date: "2026-12-05",
+  what: "bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence",
+  fingerprint: "75cf6366c48bd0f6",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.39.1
+ */
+export const R0_39_1 = release({
+  owner: "trame",
+  version: "0.39.1",
+  date: "2026-12-05",
+  what: "bring-back's refusal names the first file GitHub does not attest and counts them; std reads ci 0.11.0",
+  fingerprint: "ddab2127d51a7c58",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

@@ -41,9 +41,10 @@ project names them under the shipment they run.
 What a workflow does with artefacts of GitHub is the project's choice, never a default: it publishes only what its
 artefact `publishes` in the graph (on GitHub, that is the deployment), kept as many days as its settings say, and records
 the address of each as evidence (`trame evidence <artefact> passed --url …`), attributed to the person who started it; it
-keeps the evidence as a second artefact only when its settings say `evidence`, whatever the shipment answered. A
-workflow whose artefact publishes nothing and whose settings keep no evidence uploads nothing (the writer's second
-example).
+keeps the evidence as a second artefact only when its settings say `evidence`, whatever the shipment answered, named as
+std's decision `EvidenceArtefacts` says (the shipment's name, then `-evidence`; ci 0.11.0), which std's `bring-back`
+reads too. A workflow whose artefact publishes nothing and whose settings keep no evidence uploads nothing (the writer's
+second example).
 
 ## Modules
 

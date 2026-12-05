@@ -6,14 +6,15 @@ import type { BodyOf } from "#trame/kernel"
 import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { BringBack } from "../../commands"
 
-const body: BodyOf<typeof BringBack> = ({ settings, runs, evidence, say, exit, counts, texts }) => async (req) => {
+const body: BodyOf<typeof BringBack> = ({ settings, runs, evidence, say, exit, counts, texts, posix }) => async (req) => {
   const run = (req as CommandRequest).body?.arguments?.run
   if (run === undefined) return { status: exit.failure, body: [say.bringBackUsage()] }
   const kept = await runs.kept(settings.repository, run)
   if (kept === undefined) return { status: exit.failure, body: [say.runUnread(run)] }
   if (counts.isEmpty(kept)) return { status: exit.failure, body: [say.runKeptNothing(run)] }
-  const unattested = kept.flatMap((k) => k.files.filter((f) => !f.attested).map((f) => texts.concat([k.artefact, texts.space, f.path])))
-  if (counts.any(unattested)) return { status: exit.failure, body: [say.notAttested(unattested)] }
+  const unattested = kept.flatMap((k) => k.files.filter((f) => !f.attested).map((f) => texts.concat([k.artefact, posix.slash, f.path])))
+  const [first] = unattested
+  if (first !== undefined) return { status: exit.failure, body: [say.notAttested(run, first, counts.count(unattested))] }
   let records: number = counts.zero
   let dossiers: number = counts.zero
   for (const k of kept) {

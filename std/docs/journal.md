@@ -2,13 +2,15 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (5 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **25 days · 45 versions released · 179 pieces of evidence**
+> **25 days · 46 versions released · 182 pieces of evidence**
 
 ## 5 December 2026
 
 | What | Node | By |
 |---|---|---|
 | Released as 0.38.0 | [Version 0.38.0](releases.md#R0_38_0) | trame |
+| Released as 0.39.0 | [Version 0.39.0](releases.md#R0_39_0) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
@@ -16,6 +18,8 @@
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The standard library](sdlc.md#TheLibrary) | claude |
+| Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
 | Built | [The standard library](sdlc.md#TheLibrary) | claude |
 | Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
 

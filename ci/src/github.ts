@@ -2,6 +2,7 @@
 
 import { standard } from "#trame/kinds/standard"
 import { YamlDocuments } from "#std/languages"
+import { EvidenceArtefacts } from "#std/repository"
 import { decision } from "#trame/kinds/decision"
 import { syntax } from "#trame/kinds/syntax"
 import { vocabulary } from "#trame/kinds/vocabulary"
@@ -193,8 +194,6 @@ export const GitHubWorkflow = syntax({
     markClose: { value: "-->", meaning: "Closes it" },
     job: { value: "ship", meaning: "The name of the one job" },
     delivered: { value: "delivered", meaning: "The name of the step that uploads what the shipment ships, whose address is recorded after it" },
-    evidence: { value: "evidence", meaning: "After the shipment's name: the name of the artefact that keeps its evidence" },
-    joint: { value: "-", meaning: "Between the shipment's name and that word" },
     space: { value: " ", meaning: "Separates the words of a command" },
     quote: { value: "\"", meaning: "Around the person's name, given to the shell as one word" },
     written: { value: "Written by trame ship from the graph, for the shipment", meaning: "What the workflow's first comment says" },
@@ -212,9 +211,9 @@ export const GitHubWorkflow = syntax({
     approved: { value: "test -n \"$who\"", meaning: "Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved" },
     approverVariable: { value: "$who", meaning: "The variable that holds who approved it" },
   },
-  deps: { yaml: YamlDocument, npm: Npm, actions: PinnedActions, ways: MergeWays },
+  deps: { yaml: YamlDocument, npm: Npm, actions: PinnedActions, ways: MergeWays, kept: EvidenceArtefacts },
   write: ({
-    standard: gh, job, delivered, evidence, joint, space, quote, written, of, fromArtefact, andSettings, declaredIn, edit, named, yaml, npm, actions, ways,
+    standard: gh, job, delivered, space, quote, written, of, fromArtefact, andSettings, declaredIn, edit, named, yaml, npm, actions, ways, kept,
     fetchBase, baseLock, toReview, branchLock, marked, findComment, writeComment, keepByHand, keepWhenDecided,
     tokenVariable, numberVariable, lockVariable, markerVariable, markOpen, markClose, separator, approver, approved, approverVariable, passing,
     allFiles,
@@ -292,13 +291,13 @@ export const GitHubWorkflow = syntax({
       // The evidence, whatever the shipment answered, when the settings keep it, or for the stage after it, a day.
       ...[settings.artefacts.evidence?.days ?? (p === final ? undefined : passing)].filter((days) => days !== undefined)
         .map((days) => step([gh.uses, text(actions.upload)], [gh.when, text(gh.always)], [gh.with, { map: [
-          [gh.name, text([p.shipment, evidence].join(joint))], [gh.path, text(p.evidence)], [gh.retentionDays, { number: days! }],
+          [gh.name, text([p.shipment, kept.word].join(kept.joint))], [gh.path, text(p.evidence)], [gh.retentionDays, { number: days! }],
         ] }])),
     ]
     // A stage after another (D2): it receives the evidence and the files the stage before shipped, waits behind its
     // environment, records the approval as the approver's when its settings name the check, then ships.
     const received = (before: RunPlan): YamlNode[] => [
-      step([gh.uses, text(actions.download)], [gh.with, { map: [[gh.name, text([before.shipment, evidence].join(joint))], [gh.path, text(before.evidence)]] }]),
+      step([gh.uses, text(actions.download)], [gh.with, { map: [[gh.name, text([before.shipment, kept.word].join(kept.joint))], [gh.path, text(before.evidence)]] }]),
       ...(before.delivers.length ? [step([gh.uses, text(actions.download)], [gh.with, { map: [
         [gh.name, text(before.shipment)], [gh.path, text(holding(before.delivers.map((d) => d.path)))],
       ] }])] : []),

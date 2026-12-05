@@ -154,7 +154,8 @@ export const CommandWords = catalog({
     bringBackUsage: () => "Name the run on GitHub: trame bring-back <run>",
     runUnread: (run: string) => `The run ${run} could not be read on GitHub, or kept no evidence there`,
     runKeptNothing: (run: string) => `The run ${run} kept no evidence`,
-    notAttested: (files: readonly string[]) => `GitHub did not attest ${files.join(", ")}: nothing is brought back`,
+    notAttested: (run: string, first: string, count: number) =>
+      `GitHub does not attest what the run ${run} kept (${first}; files not attested: ${count}): nothing is brought back`,
     broughtBack: (run: string, records: number, dossiers: number) =>
       `From the run ${run}, brought back: records of evidence, ${records}; dossiers, ${dossiers}. A pull request brings them into main`,
   }),
@@ -226,7 +227,7 @@ export const BringBack = entryPoint({
     help: "The evidence a run on GitHub kept, verified, added to the project's",
     arguments: [{ name: "run", meaning: "The run's identifier on GitHub" }],
   }),
-  deps: { settings: BringingBackSettings, runs: Runs, evidence: ProjectEvidence, say: CommandWords, exit: ExitStatus, counts: Counts, texts: Texts },
+  deps: { settings: BringingBackSettings, runs: Runs, evidence: ProjectEvidence, say: CommandWords, exit: ExitStatus, counts: Counts, texts: Texts, posix: Posix },
   body: code.file("./code/commands/bring-back.ts"),
 })
 

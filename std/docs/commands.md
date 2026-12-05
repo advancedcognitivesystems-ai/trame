@@ -10,7 +10,7 @@
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:238` · status: **held**
+`CommandsOfALibrary` · `src/commands.ts:239` · status: **held**
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -147,7 +147,7 @@ The settings of the command pull-request: a project answers it with its own deci
 
 ### Bring a run back
 
-`BringBack` · `src/commands.ts:221` · status: **held**
+`BringBack` · `src/commands.ts:222` · status: **held**
 
 trame bring-back <run>: the evidence a run of the project's workflows kept on GitHub (D2), artefact by artefact. It is refused while a file is not attested by GitHub for the repository; otherwise each artefact's files go to the engine, which adds the records the project does not hold, sealed as they were, and the dossiers not there yet. A pull request then brings them into main, as any change.
 
@@ -158,7 +158,7 @@ Triggered by `command bring-back`
 | `run` | The run's identifier on GitHub |
 
 - Owner: trame
-- Parameters: `settings` ← [How runs are brought back](#BringingBackSettings) · `runs` ← [The runs of a repository](repository.md#Runs) · `evidence` ← [The project's evidence](engine.md#ProjectEvidence) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `texts` ← [Texts](algebra.md#Texts)
+- Parameters: `settings` ← [How runs are brought back](#BringingBackSettings) · `runs` ← [The runs of a repository](repository.md#Runs) · `evidence` ← [The project's evidence](engine.md#ProjectEvidence) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `texts` ← [Texts](algebra.md#Texts) · `posix` ← [POSIX signals and errors](system.md#Posix)
 - Body: `./code/commands/bring-back.ts` (typescript)
 - Effects: asynchronous, network, process, read, write
 - Serves: [Commands chosen, not written again](product.md#ChosenCommands)
@@ -171,7 +171,7 @@ Triggered by `command bring-back`
 
 ### Merge a pull request
 
-`MergePullRequest` · `src/commands.ts:189` · status: **held**
+`MergePullRequest` · `src/commands.ts:190` · status: **held**
 
 trame merge [number]: the pull request of the branch checked out, or the one named by its number. Refused while no check ran on its last commit, or one failed or still runs; says whose decisions it changes (a project's lock); merges it now by the method decided; then, when its branch was the one checked out, checks the base out as the repository has it.
 
@@ -192,7 +192,7 @@ Triggered by `command merge`
 
 ### Open a pull request
 
-`OpenPullRequest` · `src/commands.ts:170` · status: **held**
+`OpenPullRequest` · `src/commands.ts:171` · status: **held**
 
 trame pull-request "Title" ["What it changes"]: pushes the branch checked out, opens its pull request into the base (or finds the one open), saying which projects it changes and whether it changes what people decided (a project's lock); then asks GitHub to merge it once it holds, unless it changes what people decided and the project's way says a person merges it then. Refused on the base itself.
 
@@ -213,7 +213,7 @@ Triggered by `command pull-request`
 
 ### Propagate
 
-`Propagate` · `src/commands.ts:205` · status: **held**
+`Propagate` · `src/commands.ts:206` · status: **held**
 
 trame propagate --by <name>: carries the versions published across the projects of the repository, each after the libraries it imports and the projects it reads (two that import each other: the one decided first): its packages at their newest versions, its files that run elsewhere written again when a reference moved, its documents built again (at its day, when it has one). It stops at the first step that fails, saying where.
 
@@ -283,7 +283,8 @@ Triggered by `command propagate`
     bringBackUsage: () => "Name the run on GitHub: trame bring-back <run>",
     runUnread: (run: string) => `The run ${run} could not be read on GitHub, or kept no evidence there`,
     runKeptNothing: (run: string) => `The run ${run} kept no evidence`,
-    notAttested: (files: readonly string[]) => `GitHub did not attest ${files.join(", ")}: nothing is brought back`,
+    notAttested: (run: string, first: string, count: number) =>
+      `GitHub does not attest what the run ${run} kept (${first}; files not attested: ${count}): nothing is brought back`,
     broughtBack: (run: string, records: number, dossiers: number) =>
       `From the run ${run}, brought back: records of evidence, ${records}; dossiers, ${dossiers}. A pull request brings them into main`,
   })

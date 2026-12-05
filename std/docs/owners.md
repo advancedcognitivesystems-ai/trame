@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 5 | 329 |
+| trame | 0 | 0 | 6 | 330 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `package-newer` | ci 0.11.0 is out, the reference names 0.10.0: trame upgrade ci moves it | [The library of continuous integration](packages.md#ContinuousIntegration) | trame |  |
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
@@ -164,6 +165,7 @@
 | [Version 0.36.1](releases.md#R0_36_1) | Release |  |
 | [Version 0.37.0](releases.md#R0_37_0) | Release |  |
 | [Version 0.38.0](releases.md#R0_38_0) | Release |  |
+| [Version 0.39.0](releases.md#R0_39_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |

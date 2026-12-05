@@ -28,8 +28,10 @@ import { Migrated } from "#data/obligations"
 import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Published } from "#judgment/obligations"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { ShellScript } from "#ci/shell"
-import { Adapter, Plugin, Strategy } from "#std/patterns"
-import { RepositoryApi, GitHubCliRepository, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, type EnvironmentSettings } from "#std/repository"
+import { Adapter, Plugin, Strategy, Command } from "#std/patterns"
+import { RepositoryApi, GitHubCliRepository, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, GitHubCliRuns, type EnvironmentSettings } from "#std/repository"
+import { BringBack, BringingBackSettings } from "#std/commands"
+import { EvidenceInTheEngine } from "#std/engine"
 import { Html, Css } from "#std/html"
 import { ExitStatus } from "#std/system"
 import { Counts } from "#std/algebra"
@@ -722,6 +724,43 @@ export const AdrsServeTheProduct = rule({
   owner: "ghalaax",
   applies: Linked,
   params: { nodes: { kinds: [KindName.adr] }, edge: EdgeName.serves, atLeast: 1 },
+})
+
+/**
+ * Where Poselia's runs are brought back from
+ * Its repository on GitHub, where its workflow keeps the evidence of the preview and of the public version.
+ */
+export const OurBringingBack = fn({
+  owner: "ghalaax", implements: [BringingBackSettings], serves: [PractiseGuided],
+  deps: { where: PoseliaRepository },
+  body: ({ where }) => ({ repository: where.name }),
+})
+
+/**
+ * What a run on GitHub recorded, brought back
+ * std's bring-back, on the machine: the evidence a run of Poselia's workflow kept, each file attested by GitHub,
+ * recorded by the engine in Poselia's evidence; a pull request brings it into main.
+ */
+export const BringingBackOnTheMachine = binding({
+  owner: "ghalaax",
+  chooses: [BringBack, OurBringingBack, GitHubCliRuns, EvidenceInTheEngine],
+  environments: [Machine],
+  follows: [Command],
+  context: "The public version is approved and shipped on GitHub, by a runner Poselia's graph never sees.",
+})
+
+/**
+ * The evidence of a run on GitHub comes back
+ * What the preview and the public version record on GitHub (the approval, the checks, the deployment) is brought back
+ * into Poselia's evidence by std's bring-back, then reaches main by a pull request.
+ */
+export const RunsComeBack = adr({
+  owner: "ghalaax",
+  context: "Since D2 the public version is approved and shipped on GitHub: its evidence stayed on a runner GitHub throws away, and the graph did not know it had shipped.",
+  consequences: "After a run, bring-back <run> adds what it recorded, refused unless GitHub attests each file; the pull request that brings it into main is reviewed as any change.",
+  rejected: { "Shipping the public version from a machine only": "the approval of a publisher would be nowhere but in the words of whoever shipped it" },
+  serves: [PractiseGuided],
+  appliedBy: [OurBringingBack, BringingBackOnTheMachine],
 })
 
 /**

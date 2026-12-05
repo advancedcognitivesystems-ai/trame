@@ -177,11 +177,11 @@ Entry point · `BringBack` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: bring-back, help: The evidence a run on GitHub kept, verified, added to the project's, arguments: { name: run, meaning: The run's identifier on GitHub } }
-- Parameters: { settings: commands.BringingBackSettings, runs: repository.Runs, evidence: engine.ProjectEvidence, say: commands.CommandWords, exit: system.ExitStatus, counts: algebra.Counts, texts: algebra.Texts }
+- Parameters: { settings: commands.BringingBackSettings, runs: repository.Runs, evidence: engine.ProjectEvidence, say: commands.CommandWords, exit: system.ExitStatus, counts: algebra.Counts, texts: algebra.Texts, posix: system.Posix }
 - Serves: Commands chosen, not written again
 - Part of: The library's commands
 - For: The operators
-- Depends on: How runs are brought back, The runs of a repository, The project's evidence, What the library's commands say, Exit status, Counts, Texts
+- Depends on: How runs are brought back, The runs of a repository, The project's evidence, What the library's commands say, Exit status, Counts, Texts, POSIX signals and errors
 
 ### Merge a pull request
 
@@ -1620,6 +1620,18 @@ Release · `R0_38_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.39.0
+
+Release · `R0_39_0`
+
+- Released by: trame
+- Version: 0.39.0
+- Released on: 2026-12-05
+- What changes: bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence
+- Fingerprint: 75cf6366c48bd0f6
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -2348,10 +2360,10 @@ Scenario · `RunningInMemory` · **held**
 Scenario · `RunsBroughtBackWhenAttested` · **held**
 
 - Owner: trame
-- Parameters: { bring: commands.BringBack, runs: repository.RunsKept, evidence: engine.EvidenceKept, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts, texts: algebra.Texts, exit: system.ExitStatus }
+- Parameters: { bring: commands.BringBack, runs: repository.RunsKept, evidence: engine.EvidenceKept, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts, texts: algebra.Texts, exit: system.ExitStatus, posix: system.Posix }
 - Verifies: Bring a run back, Runs kept in memory, Evidence kept in memory, Where the scenarios' runs are brought back from
 - In: Test
-- Depends on: Bring a run back, The runs a scenario keeps, The evidence a scenario keeps, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Texts, Exit status
+- Depends on: Bring a run back, The runs a scenario keeps, The evidence a scenario keeps, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Texts, Exit status, POSIX signals and errors
 
 ### The tooling, in memory
 

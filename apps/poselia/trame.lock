@@ -639,6 +639,9 @@
       "consequences": "3e98b6d5",
       "rejected": "b78fe65d"
     },
+    "sdlc.OurBringingBack": {
+      "constants": "6a09e667"
+    },
     "sdlc.OurMachines": {
       "statement": "979ba165",
       "value": "f83287e0",
@@ -714,6 +717,12 @@
       "until": "6a09e667",
       "patch": "69ebdd19",
       "amends": "de1514e2"
+    },
+    "sdlc.RunsComeBack": {
+      "statement": "1632b863",
+      "context": "678fed75",
+      "consequences": "b525437c",
+      "rejected": "67f69d28"
     },
     "sdlc.SdlcChecks": {
       "messages": "8ddc6190"

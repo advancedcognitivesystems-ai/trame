@@ -819,10 +819,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.10.0
+- Version: 0.11.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.10.0
+- Its path: ../../ci/releases/0.11.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 148
+- Version: 149
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g148
+- Its path: ../../generations/g149
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.38.0
+- Version: 0.39.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.38.0
+- Its path: ../../std/releases/0.39.1
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1395,6 +1395,17 @@ Architecture decision · `MachineAskedFirst` · **unknown**
 - Serves: Practise yoga on one's own, guided
 - Applied by: What the machine must have, The machine has what Poselia needs
 
+### The evidence of a run on GitHub comes back
+
+Architecture decision · `RunsComeBack` · **unknown**
+
+- Decided by: ghalaax
+- Context: Since D2 the public version is approved and shipped on GitHub: its evidence stayed on a runner GitHub throws away, and the graph did not know it had shipped.
+- Consequences: After a run, bring-back <run> adds what it recorded, refused unless GitHub attests each file; the pull request that brings it into main is reviewed as any change.
+- Rejected: Shipping the public version from a machine only, the approval of a publisher would be nowhere but in the words of whoever shipped it
+- Serves: Practise yoga on one's own, guided
+- Applied by: Where Poselia's runs are brought back from, What a run on GitHub recorded, brought back
+
 ### The SDLC is in the graph
 
 Architecture decision · `SdlcInTheGraph` · **unknown**
@@ -1435,6 +1446,15 @@ Function · `EnvironmentDecided` · **held**
 - Parameters: { environment: sdlc.PublicEnvironment, publishers: sdlc.Publishers, places: std/repository.IdentityPlaces }
 - Serves: Practise yoga on one's own, guided
 - Depends on: Where the public version is shipped from on GitHub, Who publishes Poselia
+
+### Where Poselia's runs are brought back from
+
+Function · `OurBringingBack` · **unknown**
+
+- Owner: ghalaax
+- Parameters: { where: sdlc.PoseliaRepository }
+- Serves: Practise yoga on one's own, guided
+- Depends on: Poselia's repository
 
 ### What the machine runs, for Poselia
 
@@ -1524,6 +1544,15 @@ Message catalog · `SdlcWords`
 
 - Owner: ghalaax
 - Written in: English
+
+### What a run on GitHub recorded, brought back
+
+Technical choice · `BringingBackOnTheMachine` · **unknown**
+
+- Decided by: ghalaax
+- Context: The public version is approved and shipped on GitHub, by a runner Poselia's graph never sees.
+- Chooses: Where Poselia's runs are brought back from
+- In: A machine
 
 ### On the machine
 
@@ -1619,7 +1648,7 @@ Artefact · `PageFile` · **unknown**
 
 ### The preview's script
 
-Artefact · `PreviewScript` · **held**
+Artefact · `PreviewScript` · **unknown**
 
 - Owner: ghalaax
 - Path: scripts/ship-preview.sh
@@ -1628,7 +1657,7 @@ Artefact · `PreviewScript` · **held**
 
 ### The preview's workflow
 
-Artefact · `PreviewWorkflow` · **held**
+Artefact · `PreviewWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-preview.yml
@@ -1640,7 +1669,7 @@ Artefact · `PreviewWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-pull-request.yml
@@ -1753,7 +1782,7 @@ Shipment · `PublicVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: ghalaax
 - Target: repository

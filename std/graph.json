@@ -528,7 +528,7 @@
       "id": "commands.BringBack",
       "kind": "entry",
       "title": "Bring a run back",
-      "source": "src/commands.ts:221",
+      "source": "src/commands.ts:222",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -550,7 +550,8 @@
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "counts": "algebra.Counts",
-          "texts": "algebra.Texts"
+          "texts": "algebra.Texts",
+          "posix": "system.Posix"
         },
         "body": {
           "file": "./code/commands/bring-back.ts",
@@ -574,7 +575,7 @@
       "id": "commands.CommandsOfALibrary",
       "kind": "adr",
       "title": "A library offers commands, a project chooses them",
-      "source": "src/commands.ts:238",
+      "source": "src/commands.ts:239",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -616,7 +617,7 @@
       "id": "commands.MergePullRequest",
       "kind": "entry",
       "title": "Merge a pull request",
-      "source": "src/commands.ts:189",
+      "source": "src/commands.ts:190",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -646,7 +647,7 @@
       "id": "commands.OpenPullRequest",
       "kind": "entry",
       "title": "Open a pull request",
-      "source": "src/commands.ts:170",
+      "source": "src/commands.ts:171",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -676,7 +677,7 @@
       "id": "commands.Propagate",
       "kind": "entry",
       "title": "Propagate",
-      "source": "src/commands.ts:205",
+      "source": "src/commands.ts:206",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3538,7 +3539,9 @@
         "from": "path",
         "at": "../ci/releases/0.10.0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: ci 0.11.0 is out, the reference names 0.10.0: trame upgrade ci moves it"
+      ]
     },
     {
       "id": "packages.Judgment",
@@ -4650,6 +4653,21 @@
         "date": "2026-12-05",
         "what": "A repository's deployment environments (D2): who approves a job that deploys there and from which branch, set through RepositoryApi and read back (EnvironmentCompared), with the places an actor's identity is kept",
         "fingerprint": "f8d808ceb6bcd87c",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_39_0",
+      "kind": "release",
+      "title": "Version 0.39.0",
+      "source": "src/releases.ts:597",
+      "fields": {
+        "owner": "trame",
+        "version": "0.39.0",
+        "date": "2026-12-05",
+        "what": "bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence",
+        "fingerprint": "75cf6366c48bd0f6",
         "language": "shared"
       },
       "diagnostics": []
@@ -6521,7 +6539,8 @@
           "checks": "scenarios.ScenarioChecks",
           "counts": "algebra.Counts",
           "texts": "algebra.Texts",
-          "exit": "system.ExitStatus"
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix"
         },
         "body": "(function)"
       },
@@ -7669,7 +7688,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6db66b8e"
+        "code": "2490a722"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -10792,6 +10811,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.BringBack",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
       "from": "commands.CommandsOfALibrary",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -12817,6 +12841,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_39_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_39_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_4_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14394,6 +14458,11 @@
     {
       "from": "scenarios.RunsBroughtBackWhenAttested",
       "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "system.Posix",
       "kind": "deps"
     },
     {

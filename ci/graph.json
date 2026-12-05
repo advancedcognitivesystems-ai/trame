@@ -5,7 +5,7 @@
       "id": "github.GitHubActions",
       "kind": "standard",
       "title": "GitHub Actions",
-      "source": "src/github.ts:92",
+      "source": "src/github.ts:93",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Workflow syntax for GitHub Actions (needs, environment, permissions); Contexts reference (github.actor, steps.<id>.outputs); Expressions (always()); actions/upload-artifact and actions/download-artifact v4, outputs (artifact-url); Using artifact attestations (actions/attest v4, subject-path); REST API, Workflow runs: approvals of a run",
@@ -187,7 +187,7 @@
       "id": "github.GitHubWorkflow",
       "kind": "syntax",
       "title": "A workflow of GitHub Actions",
-      "source": "src/github.ts:170",
+      "source": "src/github.ts:171",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -262,14 +262,6 @@
             "value": "delivered",
             "meaning": "The name of the step that uploads what the shipment ships, whose address is recorded after it"
           },
-          "evidence": {
-            "value": "evidence",
-            "meaning": "After the shipment's name: the name of the artefact that keeps its evidence"
-          },
-          "joint": {
-            "value": "-",
-            "meaning": "Between the shipment's name and that word"
-          },
           "space": {
             "value": " ",
             "meaning": "Separates the words of a command"
@@ -336,7 +328,8 @@
           "yaml": "yaml.YamlDocument",
           "npm": "npm.Npm",
           "actions": "github.PinnedActions",
-          "ways": "github.MergeWays"
+          "ways": "github.MergeWays",
+          "kept": "std/repository.EvidenceArtefacts"
         },
         "write": "(function)",
         "examples": [
@@ -1038,7 +1031,7 @@
       "id": "github.MergeWays",
       "kind": "vocabulary",
       "title": "How a pull request is merged",
-      "source": "src/github.ts:29",
+      "source": "src/github.ts:30",
       "fields": {
         "owner": "trame",
         "words": {
@@ -1053,7 +1046,7 @@
       "id": "github.PinnedActions",
       "kind": "decision",
       "title": "The actions a workflow uses",
-      "source": "src/github.ts:148",
+      "source": "src/github.ts:149",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1116,7 +1109,9 @@
         "from": "path",
         "at": "../generations/g148"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: trame 149 is out, the reference names 148: trame upgrade trame moves it"
+      ]
     },
     {
       "id": "packages.People",
@@ -1368,6 +1363,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -1385,7 +1381,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:54",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1393,16 +1389,18 @@
       },
       "result": {
         "path": "../.github/workflows/ci-pull-request.yml",
-        "code": "4252541d"
+        "code": "de6fb9a4"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:68",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1416,7 +1414,9 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1431,7 +1431,7 @@
       },
       "result": {
         "path": "src",
-        "code": "924353a6"
+        "code": "14a3c853"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1696,9 +1696,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.38.0",
+        "version": "0.39.0",
         "joins": "library",
-        "at": "../std/releases/0.38.0"
+        "at": "../std/releases/0.39.0"
       },
       "diagnostics": []
     },
@@ -2070,6 +2070,11 @@
     {
       "from": "github.GitHubWorkflow",
       "to": "github.MergeWays",
+      "kind": "deps"
+    },
+    {
+      "from": "github.GitHubWorkflow",
+      "to": "std/repository.EvidenceArtefacts",
       "kind": "deps"
     },
     {

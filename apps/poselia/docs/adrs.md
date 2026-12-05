@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 5 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **10 architecture decisions, 4 held by the nodes that apply them**
+> **11 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -13,6 +13,7 @@
 | [A page first, the phones after](principles.md#PageFirst) | **unknown** | [The browser's realizations](app.md#InTheBrowser), [Poselia's page](app.md#PoseliaPage), [Poselia in a browser](architecture.md#PoseliaApp), [The page opens](sdlc.md#PageOpens) |
 | [The app is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [The app in memory](scenarios.md#InMemory) |
 | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | **held** | [Kept in the preferences of the device](settings.md#KeptOnTheDevice) |
+| [The evidence of a run on GitHub comes back](sdlc.md#RunsComeBack) | **unknown** | [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine), [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack) |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | **unknown** | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct), [Code serves the product](sdlc.md#CodeServesTheProduct), [The content, reviewed](sdlc.md#ContentReviewed), [On a phone](sdlc.md#OnAPhone), [On the machine](sdlc.md#OnTheMachine), [Open the page](sdlc.md#OpenThePage), [The page opens](sdlc.md#PageOpens), [Place the page](sdlc.md#PlaceThePage), [A preview](sdlc.md#Preview), [The preview's script](sdlc.md#PreviewScript), [The preview's workflow](sdlc.md#PreviewWorkflow), [A public version](sdlc.md#PublicVersion), [The files that run it elsewhere](sdlc.md#RunnersWritten), [The SDLC in memory](sdlc.md#SdlcInMemory) |
 | [The machine is asked first](sdlc.md#MachineAskedFirst) | **unknown** | [The machine has what Poselia needs](sdlc.md#MachineAsked), [What the machine must have](sdlc.md#WhatTheMachineMustHave) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -163,11 +164,31 @@ Consequences: A version that changes what is kept migrates it as the entity says
 
 ## Poselia · SDLC
 
+<a id="RunsComeBack"></a>
+
+### The evidence of a run on GitHub comes back
+
+`RunsComeBack` · `src/sdlc.ts:757` · status: **unknown** · published
+
+What the preview and the public version record on GitHub (the approval, the checks, the deployment) is brought back into Poselia's evidence by std's bring-back, then reaches main by a pull request.
+
+Context: Since D2 the public version is approved and shipped on GitHub: its evidence stayed on a runner GitHub throws away, and the graph did not know it had shipped.
+
+Consequences: After a run, bring-back <run> adds what it recorded, refused unless GitHub attests each file; the pull request that brings it into main is reviewed as any change.
+
+| Rejected | Why |
+|---|---|
+| Shipping the public version from a machine only | the approval of a publisher would be nowhere but in the words of whoever shipped it |
+
+- Decided by: ghalaax
+- Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
+- Applied by: [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack), [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine)
+
 <a id="SdlcInTheGraph"></a>
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:733` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:772` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -188,7 +209,7 @@ Consequences: trame ship refuses a version while a check, a review or a scenario
 
 ### The machine is asked first
 
-`MachineAskedFirst` · `src/sdlc.ts:754` · status: **unknown** · published
+`MachineAskedFirst` · `src/sdlc.ts:793` · status: **unknown** · published
 
 Before a version is checked and placed, trame doctor asks the machine it ships from what Poselia needs of it: a question each, an add-on a provider's adapter or libs/machine offers, chosen here with Poselia's decision about its machines.
 

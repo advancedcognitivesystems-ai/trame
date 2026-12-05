@@ -3702,10 +3702,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.10.0"
+        "at": "../../ci/releases/0.11.0"
       }
     },
     {
@@ -3754,10 +3754,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "148",
+        "version": "149",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g148"
+        "at": "../../generations/g149"
       }
     },
     {
@@ -3793,10 +3793,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.38.0",
+        "version": "0.39.1",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.38.0"
+        "at": "../../std/releases/0.39.1"
       }
     },
     {
@@ -4605,6 +4605,16 @@
       }
     },
     {
+      "id": "sdlc.BringingBackOnTheMachine",
+      "kind": "binding",
+      "title": "What a run on GitHub recorded, brought back",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "The public version is approved and shipped on GitHub, by a runner Poselia's graph never sees."
+      }
+    },
+    {
       "id": "sdlc.CodeServesTheProduct",
       "kind": "rule",
       "title": "Code serves the product",
@@ -4868,6 +4878,19 @@
       }
     },
     {
+      "id": "sdlc.OurBringingBack",
+      "kind": "function",
+      "title": "Where Poselia's runs are brought back from",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "where": "sdlc.PoseliaRepository"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "sdlc.OurMachines",
       "kind": "decision",
       "title": "The machines Poselia is shipped from",
@@ -5091,7 +5114,7 @@
       "id": "sdlc.PreviewScript",
       "kind": "artifact",
       "title": "The preview's script",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -5102,7 +5125,7 @@
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -5231,7 +5254,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -5272,10 +5295,24 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.RunsComeBack",
+      "kind": "adr",
+      "title": "The evidence of a run on GitHub comes back",
+      "status": "unknown",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "Since D2 the public version is approved and shipped on GitHub: its evidence stayed on a runner GitHub throws away, and the graph did not know it had shipped.",
+        "consequences": "After a run, bring-back <run> adds what it recorded, refused unless GitHub attests each file; the pull request that brings it into main is reviewed as any change.",
+        "rejected": {
+          "Shipping the public version from a machine only": "the approval of a publisher would be nowhere but in the words of whoever shipped it"
+        }
       }
     },
     {
@@ -8162,6 +8199,16 @@
       "kind": "by"
     },
     {
+      "from": "sdlc.BringingBackOnTheMachine",
+      "to": "sdlc.OurBringingBack",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.BringingBackOnTheMachine",
+      "to": "sdlc.Machine",
+      "kind": "environments"
+    },
+    {
       "from": "sdlc.CodeVerified",
       "to": "product.PractiseGuided",
       "kind": "serves"
@@ -8384,6 +8431,16 @@
     {
       "from": "sdlc.OpenThePage",
       "to": "sdlc.SdlcWords",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurBringingBack",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurBringingBack",
+      "to": "sdlc.PoseliaRepository",
       "kind": "deps"
     },
     {
@@ -8725,6 +8782,21 @@
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
       "kind": "ships"
+    },
+    {
+      "from": "sdlc.RunsComeBack",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.RunsComeBack",
+      "to": "sdlc.OurBringingBack",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.RunsComeBack",
+      "to": "sdlc.BringingBackOnTheMachine",
+      "kind": "appliedBy"
     },
     {
       "from": "sdlc.SdlcChecks",

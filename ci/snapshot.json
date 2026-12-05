@@ -259,14 +259,6 @@
             "value": "delivered",
             "meaning": "The name of the step that uploads what the shipment ships, whose address is recorded after it"
           },
-          "evidence": {
-            "value": "evidence",
-            "meaning": "After the shipment's name: the name of the artefact that keeps its evidence"
-          },
-          "joint": {
-            "value": "-",
-            "meaning": "Between the shipment's name and that word"
-          },
           "space": {
             "value": " ",
             "meaning": "Separates the words of a command"
@@ -333,7 +325,8 @@
           "yaml": "yaml.YamlDocument",
           "npm": "npm.Npm",
           "actions": "github.PinnedActions",
-          "ways": "github.MergeWays"
+          "ways": "github.MergeWays",
+          "kept": "std/repository.EvidenceArtefacts"
         },
         "write": "(function)",
         "examples": [
@@ -939,6 +932,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -954,7 +948,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -965,7 +959,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1161,9 +1155,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.38.0",
+        "version": "0.39.0",
         "joins": "library",
-        "at": "../std/releases/0.38.0"
+        "at": "../std/releases/0.39.0"
       }
     },
     {
