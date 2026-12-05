@@ -969,7 +969,7 @@ Consequences: Trame's commands use the library's renderers as they use std's str
 
 ### One site, made from the graphs
 
-`OneSiteFromTheGraphs` · `src/sdlc.ts:735` · status: **unknown**
+`OneSiteFromTheGraphs` · `src/sdlc.ts:736` · status: **unknown**
 
 The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
 

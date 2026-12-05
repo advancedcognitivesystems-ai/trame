@@ -838,6 +838,18 @@
   {
     "node": "sdlc.PullRequestWorkflow",
     "at": "2026-12-05",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "14bb3aff7cb728ee5605c3fcb49934d10c19ece34c03bd04c33cb982f7cc3f53",
+    "code": "80aaf0aa",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "980c0c4efe3a2071",
+    "seal": "1d4fe4b1b2a62c918c91a6251c5acebeff42d4dcbaadbafc52d5d12b8e9450f4"
+  },
+  {
+    "node": "sdlc.PullRequestWorkflow",
+    "at": "2026-12-05",
     "source": "shipped",
     "value": 1,
     "fingerprint": "14bb3aff7cb728ee5605c3fcb49934d10c19ece34c03bd04c33cb982f7cc3f53",
@@ -889,5 +901,16 @@
     "by": "claude",
     "signature": "attribution",
     "seal": "fa6aa9c3ab6b50b91e189d6814a869dfb9610fb588c9d760e8ff9a60988051e2"
+  },
+  {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-05",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "53428833",
+    "url": "evidence/shipments/RunnersWritten-2026-12-05-53428833.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "55fda1cff340fe9d4942dfa48d8a49dad3f1e5e661c6beeff206494695ba0148"
   }
 ]

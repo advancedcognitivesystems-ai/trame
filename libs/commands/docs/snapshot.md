@@ -187,10 +187,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.11.0
+- Version: 0.12.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.11.0
+- Its path: ../../ci/releases/0.12.0
 - Serves: Commands every project runs, written once
 
 ### The renderers of documents
@@ -223,9 +223,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 149
+- Version: 150
 - How it joins the graph: language
-- Its path: ../../generations/g149
+- Its path: ../../generations/g150
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -246,9 +246,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.39.1
+- Version: 0.40.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.39.1
+- Its path: ../../std/releases/0.40.0
 - Serves: Commands every project runs, written once
 
 ## Commands · Product

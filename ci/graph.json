@@ -1376,6 +1376,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_12_0",
+      "kind": "release",
+      "title": "Version 0.12.0",
+      "source": "src/releases.ts:155",
+      "fields": {
+        "owner": "trame",
+        "version": "0.12.0",
+        "date": "2026-12-05",
+        "what": "A workflow publishes the repository's site on GitHub Pages (pages: true), its address recorded as evidence",
+        "fingerprint": "cf9a67cacb3a4113",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_2_0",
       "kind": "release",
       "title": "Version 0.2.0",
@@ -1500,7 +1515,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1538,9 +1553,7 @@
           "yaml.YamlDocument"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of writers is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PullRequestsOnGitHub",
@@ -1621,7 +1634,7 @@
       "kind": "artifact",
       "title": "The library of writers",
       "source": "src/sdlc.ts:19",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1631,9 +1644,7 @@
         "path": "src",
         "code": "6e747b77"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shell.ShellScript",
@@ -2332,6 +2343,16 @@
     },
     {
       "from": "releases.R0_11_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_12_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_12_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

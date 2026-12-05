@@ -54,6 +54,22 @@ The artefact that keeps a shipment's evidence is named as std's EvidenceArtefact
 - Released by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
 
+<a id="R0_12_0"></a>
+
+### Version 0.12.0
+
+`R0_12_0` · `src/releases.ts:155`
+
+A workflow publishes the repository's site on GitHub Pages (pages: true), its address recorded as evidence
+
+- Version: `0.12.0`
+- Released on: 5 December 2026
+- Fingerprint: `cf9a67cacb3a4113`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0

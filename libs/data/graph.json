@@ -160,10 +160,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.11.0",
+        "version": "0.12.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.11.0"
+        "at": "../../ci/releases/0.12.0"
       },
       "diagnostics": []
     },
@@ -190,9 +190,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "149",
+        "version": "150",
         "joins": "language",
-        "at": "../../generations/g149"
+        "at": "../../generations/g150"
       },
       "diagnostics": []
     },
@@ -219,9 +219,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.39.1",
+        "version": "0.40.0",
         "joins": "library",
-        "at": "../../std/releases/0.39.1"
+        "at": "../../std/releases/0.40.0"
       },
       "diagnostics": []
     },
@@ -1181,7 +1181,7 @@
       },
       "result": {
         "path": "../../.github/workflows/data-pull-request.yml",
-        "code": "269ff862"
+        "code": "18164b98"
       },
       "diagnostics": []
     },
@@ -1228,7 +1228,7 @@
       },
       "result": {
         "path": "src",
-        "code": "99fff0ae"
+        "code": "1d396b7c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

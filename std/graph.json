@@ -3589,10 +3589,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.11.0",
+        "version": "0.12.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.11.0"
+        "at": "../ci/releases/0.12.0"
       },
       "diagnostics": []
     },
@@ -4751,6 +4751,21 @@
         "date": "2026-10-26",
         "what": "The frames of the screen as a port (AnimationFrames, with the browser's and, for scenarios, frames turned by hand), what a voice said and whether the screen is kept awake for scenarios, the SVG namespace and the pointer-down event",
         "fingerprint": "9bc7811c6e6acfe9",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_40_0",
+      "kind": "release",
+      "title": "Version 0.40.0",
+      "source": "src/releases.ts:623",
+      "fields": {
+        "owner": "trame",
+        "version": "0.40.0",
+        "date": "2026-12-05",
+        "what": "make-site: the repository's site, each project's graph and each app as its project ships it to the site (D2); GitHubPagesSite; POSIX's dot-dot",
+        "fingerprint": "5093e7a890259ecb",
         "language": "shared"
       },
       "diagnostics": []
@@ -7820,7 +7835,7 @@
       },
       "result": {
         "path": "../.github/workflows/std-pull-request.yml",
-        "code": "a1322615"
+        "code": "f921acfb"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -7881,7 +7896,7 @@
       },
       "result": {
         "path": "src",
-        "code": "8cb440b9"
+        "code": "7d6478d8"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13200,6 +13215,46 @@
     {
       "from": "releases.R0_4_0",
       "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_40_0",
+      "to": "product.VersionsThatHold",
       "kind": "serves"
     },
     {

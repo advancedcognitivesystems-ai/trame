@@ -775,7 +775,7 @@ Function · `ProjectCommands` · **held**
 Function · `ProjectPage` · **held**
 
 - Owner: trame
-- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundler, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages, specifiers: std/system.NodeModuleSpecifiers }
+- Parameters: { program: page.PageProgram, assembler: commands.Assembler, assembly: engine.Assembly, bundler: architecture.Bundler, led: delivery.NamesLed, pageBundle: page.PageBundle, paths: architecture.Paths, messages: messages.CommandMessages, specifiers: std/system.NodeModuleSpecifiers, references: std/engine.ReferenceSyntax }
 - Serves: A specification that runs
 - Depends on: The page's program, Assembler, Assembly, Bundler, The names a bundle is led by, Bundle of the page, Paths, Messages of the commands
 
@@ -5543,7 +5543,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: false }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on
@@ -5870,7 +5870,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -5887,7 +5887,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -5991,7 +5991,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

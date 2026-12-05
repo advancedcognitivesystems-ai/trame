@@ -678,6 +678,22 @@ The frames of the screen as a port (AnimationFrames, with the browser's and, for
 - Released by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations)
 
+<a id="R0_40_0"></a>
+
+### Version 0.40.0
+
+`R0_40_0` · `src/releases.ts:623`
+
+make-site: the repository's site, each project's graph and each app as its project ships it to the site (D2); GitHubPagesSite; POSIX's dot-dot
+
+- Version: `0.40.0`
+- Released on: 5 December 2026
+- Fingerprint: `5093e7a890259ecb`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_5_0"></a>
 
 ### Version 0.5.0

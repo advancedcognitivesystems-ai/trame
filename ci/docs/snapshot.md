@@ -400,6 +400,18 @@ Release · `R0_11_0`
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
+### Version 0.12.0
+
+Release · `R0_12_0`
+
+- Released by: trame
+- Version: 0.12.0
+- Released on: 2026-12-05
+- What changes: A workflow publishes the repository's site on GitHub Pages (pages: true), its address recorded as evidence
+- Fingerprint: cf9a67cacb3a4113
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
 ### Version 0.2.0
 
 Release · `R0_2_0`
@@ -519,7 +531,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The library of writers
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -527,7 +539,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

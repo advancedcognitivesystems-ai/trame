@@ -842,10 +842,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.11.0
+- Version: 0.12.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.11.0
+- Its path: ../ci/releases/0.12.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -1674,6 +1674,18 @@ Release · `R0_4_0`
 - Fingerprint: 9bc7811c6e6acfe9
 - Language: shared
 - Serves: A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals
+
+### Version 0.40.0
+
+Release · `R0_40_0`
+
+- Released by: trame
+- Version: 0.40.0
+- Released on: 2026-12-05
+- What changes: make-site: the repository's site, each project's graph and each app as its project ships it to the site (D2); GitHubPagesSite; POSIX's dot-dot
+- Fingerprint: 5093e7a890259ecb
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
 ### Version 0.5.0
 

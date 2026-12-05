@@ -26,7 +26,7 @@ The realizations of one of its extension points (std's) that a choice of the pro
 
 ### An amendment prepared
 
-`Amending` · `src/commands.ts:338` · status: **held**
+`Amending` · `src/commands.ts:341` · status: **held**
 
 A chosen value of a node changed by an amendment, compiled first with the graph in memory, the day it comes into force: what it would change, or why it is refused (a value code is built on, a cited one without its source, a value of another type, an error raised). It writes nothing: trame amend and trame dev record it, through the port "Where an amendment goes".
 
@@ -58,7 +58,7 @@ The program of a component for an environment, and its infrastructure, ready to 
 
 ### Evidence brought back
 
-`EvidenceBringing` · `src/commands.ts:272` · status: **held**
+`EvidenceBringing` · `src/commands.ts:275` · status: **held**
 
 What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a command downloaded and whose attestation it verified: the records the project does not hold yet, refused whole when a seal does not match what a record says, and the dossiers of its shipments not there yet. It writes nothing: the command that asks records what it gives (since g149).
 
@@ -74,7 +74,7 @@ What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a comma
 
 ### Evidence given
 
-`EvidenceGiving` · `src/commands.ts:258` · status: **held**
+`EvidenceGiving` · `src/commands.ts:261` · status: **held**
 
 What a person gives, attributed to them, on what is there now: a check made by hand (for the artefacts as last built), a review (each row of a dataset in each language, or a node as it is written), where an artefact was deployed, an adoption of a library's decisions by their owner. Refused to someone not of the role that signs it, or who reviews their own work when the role forbids it. It writes nothing: trame evidence and the page, through trame dev, record what it gives (since g146).
 
@@ -90,7 +90,7 @@ What a person gives, attributed to them, on what is there now: a check made by h
 
 ### Rewriting an example
 
-`ExampleRewriting` · `src/commands.ts:493` · status: **held**
+`ExampleRewriting` · `src/commands.ts:496` · status: **held**
 
 An example's output written again where its element's declaration has it: as JSON, or as the lines its array joins.
 
@@ -143,7 +143,7 @@ The commands of a project (E3): the entry points a command triggers in the compo
 The page's program as the project assembles it, for the first of its environments where it can be (its environment of a browser, with the realizations it chooses there), bundled as a delivery is: what the engine's API gives a command that writes a page (since g139).
 
 - Owner: trame
-- Parameters: `program` ← [The page's program](page.md#PageProgram) · `assembler` ← [Assembler](#Assembler) · `assembly` ← [Assembly](engine.md#Assembly) · `bundler` ← [Bundler](architecture.md#Bundler) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `pageBundle` ← [Bundle of the page](page.md#PageBundle) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `specifiers` ← [Node.js module specifiers](../std/releases/0.40.0/docs/system.md#NodeModuleSpecifiers)
+- Parameters: `program` ← [The page's program](page.md#PageProgram) · `assembler` ← [Assembler](#Assembler) · `assembly` ← [Assembly](engine.md#Assembly) · `bundler` ← [Bundler](architecture.md#Bundler) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `pageBundle` ← [Bundle of the page](page.md#PageBundle) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `specifiers` ← [Node.js module specifiers](../std/releases/0.40.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.40.0/docs/engine.md#ReferenceSyntax)
 - Body: `./code/page/project-page.ts` (typescript)
 - Effects: execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -154,7 +154,7 @@ The page's program as the project assembles it, for the first of its environment
 
 ### A module of references
 
-`ReferencesModule` · `src/commands.ts:401` · status: **held**
+`ReferencesModule` · `src/commands.ts:404` · status: **held**
 
 Writes the packages of Trame a project uses as package nodes, as a person would: trame init writes the first, an advance the example's language.
 
@@ -185,7 +185,7 @@ A view, rendered for the terminal, in Markdown or in JSON.
 
 ### What a project takes, written
 
-`Taking` · `src/commands.ts:416` · status: **held**
+`Taking` · `src/commands.ts:419` · status: **held**
 
 What trame init writes into a project that does not take the libraries' compositions yet (since g139): in a module of its own, a choice that takes each in the project's environment where it belongs (or a new one), the packages of the libraries it lacks, and the decision that adopts the libraries' and applies the choices; never over a file.
 
@@ -203,7 +203,7 @@ What trame init writes into a project that does not take the libraries' composit
 
 ### Advance
 
-`Advance` · `src/commands.ts:132` · status: **held**
+`Advance` · `src/commands.ts:135` · status: **held**
 
 The generation in place builds Trame's libraries, the example and Trame's graph, assembles the candidate; the candidate builds them all as it did, reassembles itself to a fixed point, and the laws hold. The requirement "Accept a candidate" decides; with --promote, the candidate becomes the next generation, with a copy of the graph it was assembled from and of its libraries'.
 
@@ -225,7 +225,7 @@ Triggered by `command promote`
 
 ### Amend
 
-`Amend` · `src/commands.ts:355` · status: **held**
+`Amend` · `src/commands.ts:358` · status: **held**
 
 Changes a chosen value of a node by an amendment: who, why, from when, the value. What it would change is said first (statuses, issues raised, a criterion or a scenario that would fail); unless it raises an error (or --accept), it is recorded where the project's amendments go, and its owner's approval awaited when someone else wrote it. --dry-run only says. A cited value changes only with its source (--source); a value code is built on, never from here.
 
@@ -245,7 +245,7 @@ Triggered by `command amend`
 
 ### Assemble a component
 
-`Assemble` · `src/commands.ts:452` · status: **held**
+`Assemble` · `src/commands.ts:455` · status: **held**
 
 Triggered by `command assemble`
 
@@ -263,7 +263,7 @@ Triggered by `command assemble`
 
 ### Audit the packages
 
-`Audit` · `src/commands.ts:180` · status: **held**
+`Audit` · `src/commands.ts:183` · status: **held**
 
 Asks the registry about each package of the graph: its known vulnerabilities, its latest version.
 
@@ -283,7 +283,7 @@ Triggered by `command audit`
 
 ### A command of the project, or a view
 
-`CommandOrView` · `src/commands.ts:477` · status: **held**
+`CommandOrView` · `src/commands.ts:480` · status: **held**
 
 Any other word: the name of a view, or of a command of the project (E3), whose component is assembled for its environment and run with the rest of the line, as trame run would. A command of the engine it does not keep is asked here first (since g119): the project's of that name replaces it. A program whose commands run in the engine is imported in the engine's process, with the engine's modules.
 
@@ -303,7 +303,7 @@ Triggered by `command *`
 
 ### Deliver
 
-`Deliver` · `src/commands.ts:217` · status: **held**
+`Deliver` · `src/commands.ts:220` · status: **held**
 
 Writes the deliveries of the project, or the one named: for a page, the component assembled for its environment, its program bundled into one script with the bundler's settings of the page, its style sheets after the variables they use, in one document a browser opens as it is. Refused while the graph is in error.
 
@@ -324,7 +324,7 @@ Triggered by `command deliver`
 
 ### Ask the machine
 
-`Doctor` · `src/commands.ts:322` · status: **held**
+`Doctor` · `src/commands.ts:325` · status: **held**
 
 trame doctor: does this machine run Trame? It says the day, writes a file and reads it back, copies a directory and compares the copy, runs a program with the engine's loader, keeps a run until a file changes, serves HTTP on a port the system gives, waits, and asks the registry about the project's packages: one line for each, and the status of the whole. Run on a machine by a check of Trame's shipment, it proves the realizations no scenario in memory can run.
 
@@ -345,7 +345,7 @@ Triggered by `command doctor`
 
 ### Examples
 
-`Examples` · `src/commands.ts:505` · status: **held**
+`Examples` · `src/commands.ts:508` · status: **held**
 
 trame examples [--accept]: the examples of the project's syntax elements not met, with what they write; written again in their declarations with --accept.
 
@@ -365,7 +365,7 @@ Triggered by `command examples`
 
 ### Help
 
-`Help` · `src/commands.ts:520` · status: **held**
+`Help` · `src/commands.ts:523` · status: **held**
 
 What a person may type here: the commands of the engine, those of the project with the entry point and the component each runs, and the views.
 
@@ -385,7 +385,7 @@ Triggered by `command help`
 
 ### Start a project
 
-`Init` · `src/commands.ts:434` · status: **held**
+`Init` · `src/commands.ts:437` · status: **held**
 
 In an empty directory: its configuration (the generation that runs, the libraries the language's home uses), a first module with the goal it serves, the guide for agents and the skill, then its manifest, by a fresh engine.
 
@@ -406,7 +406,7 @@ Triggered by `command init`
 
 ### Publish
 
-`Publish` · `src/commands.ts:166` · status: **held**
+`Publish` · `src/commands.ts:169` · status: **held**
 
 The current declarations enter trame.lock and no longer change.
 
@@ -427,7 +427,7 @@ Triggered by `command publish`
 
 ### Record evidence
 
-`RecordEvidence` · `src/commands.ts:284` · status: **held**
+`RecordEvidence` · `src/commands.ts:287` · status: **held**
 
 trame evidence <node> passed|failed|adopted --by <name>: records what a person gives, as the function that gives evidence says it.
 
@@ -448,7 +448,7 @@ Triggered by `command evidence`
 
 ### Fill the registry
 
-`Registry` · `src/commands.ts:386` · status: **held**
+`Registry` · `src/commands.ts:389` · status: **held**
 
 Publishes to the registry of this machine the generations frozen in the language's home (each with its language) and the releases of its libraries; after a clone, what fills the registry again.
 
@@ -468,7 +468,7 @@ Triggered by `command registry`
 
 ### Release a version
 
-`Release` · `src/commands.ts:300` · status: **held**
+`Release` · `src/commands.ts:303` · status: **held**
 
 Freezes a version of a library under releases/<version>: its graph, its code, and its documents written at that version; links the language at the same place, so that the copy reaches it as the library does; then writes the release in the library's module of releases. Refused when something is left to decide or in error.
 
@@ -489,7 +489,7 @@ Triggered by `command release`
 
 ### Run a component
 
-`Run` · `src/commands.ts:463` · status: **held**
+`Run` · `src/commands.ts:466` · status: **held**
 
 Assembles, then runs the program and exits with its code.
 
@@ -509,7 +509,7 @@ Triggered by `command run`
 
 ### Ship
 
-`Ship` · `src/commands.ts:237` · status: **held**
+`Ship` · `src/commands.ts:240` · status: **held**
 
 trame ship <shipment> --by <name>: runs the shipment's pipeline as the engine computes it (the one the view of the pipelines shows): builds its artefacts (and those its checks read), runs the checks a program of the SDLC makes, records what they found as evidence attributed to the person who ships; compiles again, and refuses while an obligation does not hold, saying which and whose (requirement "Ship only what holds"); then runs the programs that deploy it, in order, and writes its dossier. --dry-run stops before deploying. The programs of the SDLC are assembled for the shipment's environment.
 
@@ -530,7 +530,7 @@ Triggered by `command ship`
 
 ### Test the laws
 
-`TestKinds` · `src/commands.ts:152` · status: **held**
+`TestKinds` · `src/commands.ts:155` · status: **held**
 
 The laws of kinds and views, and the imports.
 
@@ -551,7 +551,7 @@ Triggered by `command test-kinds`
 
 ### Upgrade
 
-`Upgrade` · `src/commands.ts:370` · status: **held**
+`Upgrade` · `src/commands.ts:373` · status: **held**
 
 Moves each package of Trame the project references, or those named, to the newest version its origin holds: the reference written again in its module, then the manifest (C1, since g100).
 
@@ -571,7 +571,7 @@ Triggered by `command upgrade`
 
 ### Write the manifest
 
-`WriteManifest` · `src/commands.ts:198` · status: **held**
+`WriteManifest` · `src/commands.ts:201` · status: **held**
 
 The packages of the graph, at the versions their nodes declare, written as the dependencies of package.json: the graph decides the versions, npm installs them. And the import map: where the name of each library the project imports leads (#std/* to its sources, or to a version it froze), and where the language's names lead (#trame/kernel, #trame/kinds/*: the generation it pins), each package placed by where it comes from.
 

@@ -27,42 +27,43 @@ flowchart TB
     n11["Version 0.1.0<br/><small>Release</small>"]:::neutral
     n12["Version 0.10.0<br/><small>Release</small>"]:::neutral
     n13["Version 0.11.0<br/><small>Release</small>"]:::neutral
-    n14["Version 0.2.0<br/><small>Release</small>"]:::neutral
-    n15["Version 0.3.0<br/><small>Release</small>"]:::neutral
-    n16["Version 0.4.0<br/><small>Release</small>"]:::neutral
-    n17["Version 0.5.0<br/><small>Release</small>"]:::neutral
-    n18["Version 0.6.0<br/><small>Release</small>"]:::neutral
-    n19["Version 0.7.0<br/><small>Release</small>"]:::neutral
-    n20["Version 0.8.0<br/><small>Release</small>"]:::neutral
-    n21["Version 0.9.0<br/><small>Release</small>"]:::neutral
+    n14["Version 0.12.0<br/><small>Release</small>"]:::neutral
+    n15["Version 0.2.0<br/><small>Release</small>"]:::neutral
+    n16["Version 0.3.0<br/><small>Release</small>"]:::neutral
+    n17["Version 0.4.0<br/><small>Release</small>"]:::neutral
+    n18["Version 0.5.0<br/><small>Release</small>"]:::neutral
+    n19["Version 0.6.0<br/><small>Release</small>"]:::neutral
+    n20["Version 0.7.0<br/><small>Release</small>"]:::neutral
+    n21["Version 0.8.0<br/><small>Release</small>"]:::neutral
+    n22["Version 0.9.0<br/><small>Release</small>"]:::neutral
   end
   subgraph sdlc["Continuous integration · SDLC"]
-    n22["The next version<br/><small>Shipment</small>"]:::unknown
-    n23["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n24["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n25["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n26["The library of writers<br/><small>Artefact</small>"]:::unknown
+    n23["The next version<br/><small>Shipment</small>"]:::held
+    n24["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n25["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n26["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n27["The library of writers<br/><small>Artefact</small>"]:::held
   end
   subgraph shell["Continuous integration · Shell"]
-    n27["A script of Bash<br/><small>Syntax element</small>"]:::held
+    n28["A script of Bash<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Continuous integration · What it takes"]
-    n28["Browser<br/><small>Environment</small>"]:::neutral
-    n29["commands<br/><small>Package</small>"]:::neutral
-    n30["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n31["documents<br/><small>Package</small>"]:::neutral
-    n32["Local<br/><small>Environment</small>"]:::neutral
-    n33["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n34["std<br/><small>Package</small>"]:::neutral
-    n35["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n29["Browser<br/><small>Environment</small>"]:::neutral
+    n30["commands<br/><small>Package</small>"]:::neutral
+    n31["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n32["documents<br/><small>Package</small>"]:::neutral
+    n33["Local<br/><small>Environment</small>"]:::neutral
+    n34["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n35["std<br/><small>Package</small>"]:::neutral
+    n36["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph yaml["Continuous integration · YAML"]
-    n36["A YAML document<br/><small>Syntax element</small>"]:::held
+    n37["A YAML document<br/><small>Syntax element</small>"]:::held
   end
   n0 -->|Serves| n9
   n1 -->|Defined by| n0
   n1 -->|Depends on| n0
-  n1 -->|Depends on| n36
+  n1 -->|Depends on| n37
   n1 -->|Depends on| n5
   n1 -->|Depends on| n4
   n1 -->|Depends on| n2
@@ -94,23 +95,25 @@ flowchart TB
   n20 -->|Serves| n10
   n21 -->|Serves| n9
   n21 -->|Serves| n10
-  n22 -->|Ships| n26
-  n22 -->|Requires| n36
-  n22 -->|Requires| n27
-  n22 -->|Requires| n1
-  n24 -->|Produced by| n1
-  n24 -->|Runs elsewhere| n22
-  n24 -->|Its writer's settings| n23
-  n25 -->|Ships| n24
-  n27 -->|Depends on| n5
-  n29 -->|Serves| n10
-  n30 -->|In| n32
-  n31 -->|Serves| n10
-  n33 -->|In| n28
-  n34 -->|Serves| n10
+  n22 -->|Serves| n9
+  n22 -->|Serves| n10
+  n23 -->|Ships| n27
+  n23 -->|Requires| n37
+  n23 -->|Requires| n28
+  n23 -->|Requires| n1
+  n25 -->|Produced by| n1
+  n25 -->|Runs elsewhere| n23
+  n25 -->|Its writer's settings| n24
+  n26 -->|Ships| n25
+  n28 -->|Depends on| n5
+  n30 -->|Serves| n10
+  n31 -->|In| n33
+  n32 -->|Serves| n10
+  n34 -->|In| n29
   n35 -->|Serves| n10
-  n35 -->|Applied by| n30
-  n35 -->|Applied by| n33
+  n36 -->|Serves| n10
+  n36 -->|Applied by| n31
+  n36 -->|Applied by| n34
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
