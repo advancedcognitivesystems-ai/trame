@@ -499,7 +499,7 @@ export interface Delegation {
   readonly until: string
 }
 export const ArtifactField = { path: "path", media: "media", version: "version" } as const
-export const ArtifactEdge = { producedBy: "producedBy", runs: "runs", settings: "settings", publishes: "publishes", carries: "carries" } as const
+export const ArtifactEdge = { producedBy: "producedBy", runs: "runs", thenRuns: "thenRuns", settings: "settings", publishes: "publishes", carries: "carries" } as const
 export const CheckField = { steps: "steps", command: "command" } as const
 export const CheckEdge = { on: "on", runs: "runs", by: "by" } as const
 export const ReviewField = { approvals: "approvals" } as const

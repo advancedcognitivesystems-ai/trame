@@ -17,6 +17,8 @@ gantt
     In force : 2026-11-10, 2027-03-31
   section Idempotent payment provider
     Check before : milestone, 2026-12-01, 0d
+  section D2, decided on 4 December  the runner records what it checks as itself, for the person who opened the pull request, never in their name
+    In force : 2026-12-05, 2027-03-31
   section Free cancellation period
     Review planned : milestone, 2027-03-01, 0d
   section Date of the graph

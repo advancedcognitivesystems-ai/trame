@@ -44,5 +44,5 @@ jobs:
           NUMBER: "${{ github.event.pull_request.number }}"
           LOCK: trame.lock
           MARKER: "<!-- The review of apps/poselia -->"
-      - run: "../../trame.sh ship IntoMain --by \"${{ github.actor }}\""
+      - run: "../../trame.sh ship IntoMain --by github-actions --for \"${{ github.actor }}\""
         working-directory: apps/poselia

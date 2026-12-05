@@ -4732,10 +4732,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.9.0"
+        "at": "ci/releases/0.10.0"
       }
     },
     {
@@ -4921,10 +4921,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.38.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.37.0"
+        "at": "std/releases/0.38.0"
       }
     },
     {
@@ -7330,6 +7330,20 @@
       }
     },
     {
+      "id": "releases.G148",
+      "kind": "release",
+      "title": "Generation 148",
+      "fields": {
+        "owner": "trame",
+        "version": "g148",
+        "date": "2026-12-05",
+        "what": "An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone",
+        "fingerprint": "43d6599415f11596",
+        "language": "shared",
+        "archive": "a4d3a00a3ace66b9"
+      }
+    },
+    {
       "id": "releases.G15",
       "kind": "release",
       "title": "Generation 15",
@@ -9595,6 +9609,18 @@
         "people": [
           "ghalaax",
           "claude"
+        ],
+        "delegations": [
+          {
+            "agent": "github-actions",
+            "for": "ghalaax",
+            "until": "2027-06-30"
+          },
+          {
+            "agent": "github-actions",
+            "for": "claude",
+            "until": "2027-06-30"
+          }
         ]
       }
     },
@@ -9797,6 +9823,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -9813,7 +9840,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -9980,7 +10007,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -18797,6 +18824,16 @@
     {
       "from": "releases.G147",
       "to": "releases.G146",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G148",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G148",
+      "to": "releases.G147",
       "kind": "assembledBy"
     },
     {

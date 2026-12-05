@@ -175,7 +175,7 @@ Context: The library raises nothing the language does not: its warnings are poin
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:244` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:253` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -199,7 +199,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:552` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:584` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 

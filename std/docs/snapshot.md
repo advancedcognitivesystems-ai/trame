@@ -771,10 +771,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.9.0
+- Its path: ../ci/releases/0.10.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -795,10 +795,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 147
+- Version: 148
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g147
+- Its path: ../generations/g148
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1556,6 +1556,18 @@ Release · `R0_37_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.38.0
+
+Release · `R0_38_0`
+
+- Released by: trame
+- Version: 0.38.0
+- Released on: 2026-12-05
+- What changes: A repository's deployment environments (D2): who approves a job that deploys there and from which branch, set through RepositoryApi and read back (EnvironmentCompared), with the places an actor's identity is kept
+- Fingerprint: f8d808ceb6bcd87c
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -1665,10 +1677,26 @@ Standard · `GitHubPullRequestsApi`
 Standard · `GitHubRepositoryApi`
 
 - Maintained by: trame
-- Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input)
+- Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)
 - Address: https://docs.github.com/en/rest/repos/rules
-- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of the person who runs it }, api: { value: api, meaning: Calls GitHub's API }, method: { value: --method, meaning: The method of the call }, patch: { value: PATCH, meaning: Changes what it names }, post: { value: POST, meaning: Creates }, put: { value: PUT, meaning: Replaces }, input: { value: --input, meaning: The body of the call, read from a file }, standardInput: { value: -, meaning: As a file: what the command is given }, repos: { value: repos/, meaning: Before the repository, owner/name }, rulesets: { value: /rulesets, meaning: After it: its rulesets }, branchRules: { value: /rules/branches/, meaning: After it, before a branch: the rules in force on the branch }, pages: { value: /pages, meaning: After it: its pages }, separator: { value: /, meaning: Between the steps of a path }, allowMerge: { value: allow_merge_commit, meaning: Whether a pull request may be merged with a merge commit }, allowSquash: { value: allow_squash_merge, meaning: Whether it may be squashed }, allowRebase: { value: allow_rebase_merge, meaning: Whether it may be rebased }, allowAutoMerge: { value: allow_auto_merge, meaning: Whether GitHub may merge it once it holds, when asked }, deleteBranch: { value: delete_branch_on_merge, meaning: Whether its branch is deleted once merged }, name: { value: name, meaning: The name of a ruleset }, target: { value: target, meaning: What a ruleset protects }, branchTarget: { value: branch, meaning: Branches }, enforcement: { value: enforcement, meaning: Whether a ruleset applies }, active: { value: active, meaning: It applies }, conditions: { value: conditions, meaning: Which branches it protects }, refName: { value: ref_name, meaning: By their names }, include: { value: include, meaning: Those it protects }, exclude: { value: exclude, meaning: Those it leaves out }, heads: { value: refs/heads/, meaning: Before a branch's name }, rules: { value: rules, meaning: Its rules }, type: { value: type, meaning: The kind of a rule }, parameters: { value: parameters, meaning: What a rule is given }, deletion: { value: deletion, meaning: The branch is never deleted }, nonFastForward: { value: non_fast_forward, meaning: The branch is never rewritten }, pullRequest: { value: pull_request, meaning: The branch receives nothing but pull requests }, approvals: { value: required_approving_review_count, meaning: How many approvals a pull request needs }, dismissStale: { value: dismiss_stale_reviews_on_push, meaning: Whether a push dismisses the approvals given (GitHub's default: no) }, codeOwners: { value: require_code_owner_review, meaning: Whether the owners of the files changed must approve (GitHub's default: no) }, lastPush: { value: require_last_push_approval, meaning: Whether the last push needs an approval of its own (GitHub's default: no) }, threads: { value: required_review_thread_resolution, meaning: Whether every thread of the review must be resolved (GitHub's default: no) }, methods: { value: allowed_merge_methods, meaning: How a pull request may be merged }, statusChecks: { value: required_status_checks, meaning: The checks a pull request must pass }, strict: { value: strict_required_status_checks_policy, meaning: Whether the branch must be up to date with the main one first }, context: { value: context, meaning: A check, by the name of the job that runs it }, buildType: { value: build_type, meaning: How the pages are built }, workflow: { value: workflow, meaning: By a workflow }, id: { value: id, meaning: The identifier of a ruleset } }
+- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of the person who runs it }, api: { value: api, meaning: Calls GitHub's API }, method: { value: --method, meaning: The method of the call }, patch: { value: PATCH, meaning: Changes what it names }, post: { value: POST, meaning: Creates }, put: { value: PUT, meaning: Replaces }, input: { value: --input, meaning: The body of the call, read from a file }, standardInput: { value: -, meaning: As a file: what the command is given }, repos: { value: repos/, meaning: Before the repository, owner/name }, rulesets: { value: /rulesets, meaning: After it: its rulesets }, branchRules: { value: /rules/branches/, meaning: After it, before a branch: the rules in force on the branch }, pages: { value: /pages, meaning: After it: its pages }, separator: { value: /, meaning: Between the steps of a path }, allowMerge: { value: allow_merge_commit, meaning: Whether a pull request may be merged with a merge commit }, allowSquash: { value: allow_squash_merge, meaning: Whether it may be squashed }, allowRebase: { value: allow_rebase_merge, meaning: Whether it may be rebased }, allowAutoMerge: { value: allow_auto_merge, meaning: Whether GitHub may merge it once it holds, when asked }, deleteBranch: { value: delete_branch_on_merge, meaning: Whether its branch is deleted once merged }, name: { value: name, meaning: The name of a ruleset }, target: { value: target, meaning: What a ruleset protects }, branchTarget: { value: branch, meaning: Branches }, enforcement: { value: enforcement, meaning: Whether a ruleset applies }, active: { value: active, meaning: It applies }, conditions: { value: conditions, meaning: Which branches it protects }, refName: { value: ref_name, meaning: By their names }, include: { value: include, meaning: Those it protects }, exclude: { value: exclude, meaning: Those it leaves out }, heads: { value: refs/heads/, meaning: Before a branch's name }, rules: { value: rules, meaning: Its rules }, type: { value: type, meaning: The kind of a rule }, parameters: { value: parameters, meaning: What a rule is given }, deletion: { value: deletion, meaning: The branch is never deleted }, nonFastForward: { value: non_fast_forward, meaning: The branch is never rewritten }, pullRequest: { value: pull_request, meaning: The branch receives nothing but pull requests }, approvals: { value: required_approving_review_count, meaning: How many approvals a pull request needs }, dismissStale: { value: dismiss_stale_reviews_on_push, meaning: Whether a push dismisses the approvals given (GitHub's default: no) }, codeOwners: { value: require_code_owner_review, meaning: Whether the owners of the files changed must approve (GitHub's default: no) }, lastPush: { value: require_last_push_approval, meaning: Whether the last push needs an approval of its own (GitHub's default: no) }, threads: { value: required_review_thread_resolution, meaning: Whether every thread of the review must be resolved (GitHub's default: no) }, methods: { value: allowed_merge_methods, meaning: How a pull request may be merged }, statusChecks: { value: required_status_checks, meaning: The checks a pull request must pass }, strict: { value: strict_required_status_checks_policy, meaning: Whether the branch must be up to date with the main one first }, context: { value: context, meaning: A check, by the name of the job that runs it }, buildType: { value: build_type, meaning: How the pages are built }, workflow: { value: workflow, meaning: By a workflow }, id: { value: id, meaning: The identifier of a ruleset, or of a user }, environments: { value: /environments/, meaning: After the repository, before an environment's name: a deployment environment }, branchPolicies: { value: /deployment-branch-policies, meaning: After an environment: the branches it deploys from }, users: { value: users/, meaning: Before a login: a user of GitHub }, reviewers: { value: reviewers, meaning: Who must approve a job that deploys to an environment }, reviewer: { value: reviewer, meaning: In a rule that protects an environment: one who approves }, user: { value: User, meaning: The type of a reviewer who is a person }, login: { value: login, meaning: A user's login }, protectionRules: { value: protection_rules, meaning: What protects an environment, as GitHub gives it }, branchPolicy: { value: deployment_branch_policy, meaning: From which branches an environment deploys }, protectedBranches: { value: protected_branches, meaning: Whether it deploys from every protected branch }, customPolicies: { value: custom_branch_policies, meaning: Whether it deploys from the branches its policies name }, policies: { value: branch_policies, meaning: The policies listed, as GitHub gives them } }
 - Serves: A published value is cited, not copied
+
+### The parts of an environment
+
+Vocabulary · `EnvironmentParts`
+
+- Owner: trame
+- Words: { exists: Whether the environment exists, reviewers: Who must approve a job that deploys to it, branches: The branches it deploys from: only the one decided }
+- Serves: Ports of the platform, realized once
+
+### Where an identity is kept
+
+Vocabulary · `IdentityPlaces`
+
+- Owner: trame
+- Words: { github: Its login on GitHub }
+- Serves: Ports of the platform, realized once
 
 ### How GitHub merges a pull request
 
@@ -1695,7 +1723,7 @@ Architecture decision · `RepositoryThroughItsApi` · **held**
 - Consequences: A project decides its settings (RepositorySettings) and applies them by a program of its SDLC that a shipment deploys, which reads them back and compares them (RepositoryCompared); its scenarios play that program with the repository kept in memory, and a check reads the repository as it is.
 - Rejected: A script the graph writes, which an administrator runs, nothing reads the repository back, and nothing records who set it; A writer in ci, a program that calls GitHub is code a project runs and verifies, not a file a place runs
 - Serves: Ports of the platform, realized once
-- Applied by: How GitHub merges a pull request, The parts of a repository's settings, A repository compared with its settings, A repository on GitHub, GitHub's command line, The repositories a scenario keeps, A repository kept in memory
+- Applied by: How GitHub merges a pull request, The parts of a repository's settings, A repository compared with its settings, The parts of an environment, An environment compared with its settings, Where an identity is kept, A repository on GitHub, GitHub's command line, The repositories a scenario keeps, A repository kept in memory
 
 ### The automatic merge
 
@@ -1737,7 +1765,7 @@ Port · `PullRequestsKept`
 Port · `RepositoryApi`
 
 - Owner: trame
-- Declared effects: { apply: process, network, asynchronous, read: process, network, asynchronous }
+- Declared effects: { apply: process, network, asynchronous, read: process, network, asynchronous, environment: process, network, asynchronous, readEnvironment: process, network, asynchronous }
 
 ### The repositories a scenario keeps
 
@@ -1753,6 +1781,15 @@ Function · `BranchesInMemory` · **held**
 - Owner: trame
 - Serves: Ports of the platform, realized once
 - Implements: The branches, The branches a scenario keeps
+
+### An environment compared with its settings
+
+Function · `EnvironmentCompared` · **held**
+
+- Owner: trame
+- Parameters: { parts: repository.EnvironmentParts }
+- Serves: Ports of the platform, realized once
+- Depends on: The parts of an environment
 
 ### Pull requests kept in memory
 
@@ -1965,7 +2002,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
 
 ### The language of the library's scenarios
 
@@ -2104,6 +2141,16 @@ Scenario · `DrawsKeepTheirPromise` · **held**
 - In: Test
 - Depends on: Seeded draws, What the library's scenarios are given, Counts, What the library's scenarios check
 
+### An environment kept in memory
+
+Scenario · `EnvironmentInMemoryKeeps` · **held**
+
+- Owner: trame
+- Parameters: { repository: repository.RepositoryApi, compared: repository.EnvironmentCompared, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
+- Verifies: A repository kept in memory, An environment compared with its settings
+- In: Test
+- Depends on: A repository on GitHub, An environment compared with its settings, What the library's scenarios are given, What the library's scenarios check, Counts
+
 ### The languages read by the engine
 
 Scenario · `LanguagesRead` · **held**
@@ -2191,12 +2238,12 @@ Scenario · `ToolingInMemory` · **held**
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: std, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: std, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -2206,7 +2253,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2214,7 +2261,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version
@@ -2223,7 +2270,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

@@ -737,10 +737,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.9.0"
+        "at": "../../ci/releases/0.10.0"
       }
     },
     {
@@ -762,9 +762,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "148",
         "joins": "language",
-        "at": "../../generations/g147"
+        "at": "../../generations/g148"
       }
     },
     {
@@ -787,9 +787,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.38.0",
         "joins": "library",
-        "at": "../../std/releases/0.37.0"
+        "at": "../../std/releases/0.38.0"
       }
     },
     {

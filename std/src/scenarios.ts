@@ -29,9 +29,9 @@ import { Texts } from "./algebra"
 import { HtmlMarkup, CssStyleSheets, TypeScript } from "./languages"
 import { Counts, Sequences } from "./algebra"
 import { ExitStatus } from "./system"
-import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared } from "./repository"
+import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { AsTheLanguageSays } from "#judgment/hardening"
-import type { RepositorySettings, RepositoryState } from "./repository"
+import type { EnvironmentSettings, RepositorySettings, RepositoryState } from "./repository"
 
 // What the library offers to scenarios is code like the rest: its realizations kept in memory are played here, against
 // the contract of their ports, and its draws against what they promise. Its realizations on a device or a machine are
@@ -133,6 +133,9 @@ export const ScenarioChecks = catalog({
     pageShown: () => "A page scripted shows what it was given: its elements, their text, its errors; the clicks and the choices are kept",
     repositoryLeft: () => "A repository left by hand is read back as it was left, and differs from the settings where it does",
     repositoryApplied: () => "Settings applied are kept, and the repository read back holds them all, its pages when asked",
+    environmentMissing: () => "An environment nobody set is missing",
+    environmentSet: () => "An environment set is read back as set, and holds its settings",
+    environmentDiffers: () => "An environment with other reviewers and branches differs from the settings in both",
     pullRequestMerging: () => "A branch that changes nothing people decided is pushed, its pull request opened into the base, and GitHub asked to merge it once it holds",
     pullRequestDecided: () => "A branch that changes a project's lock gets its pull request, which a person merges: GitHub is not asked",
     pullRequestFound: () => "A branch whose pull request is open finds it, and opens no other",
@@ -161,6 +164,7 @@ export const ScenarioData = decision<{
   file: { path: string; text: string; copy: string }
   page: { path: string; selector: string; count: number; text: string; error: string; language: string }
   repository: { name: string; settings: RepositorySettings; left: RepositoryState; differs: string[] }
+  environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[] }
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
   sheet: { written: string; cut: string }
@@ -180,6 +184,11 @@ export const ScenarioData = decision<{
       settings: { branch: "main", checks: ["project", "library"], upToDate: false, approvals: 1, method: "merge", autoMerge: true, deletesMerged: true, pages: true },
       left: { methods: ["merge", "squash"], autoMerge: false, deletesMerged: true, protected: false, checks: ["library"], upToDate: false },
       differs: ["methods", "autoMerge", "protected", "approvals", "checks"],
+    },
+    environment: {
+      settings: { name: "public", reviewers: ["someone"], branch: "main" },
+      other: { name: "public", reviewers: ["someone", "else"], branch: "release" },
+      differs: ["reviewers", "branches"],
     },
     pullRequest: {
       way: {
@@ -390,6 +399,29 @@ export const RepositoryInMemoryKeeps = scenario({
     const [applied] = kept.applied()
     check(checks.repositoryApplied(), failed === undefined && after !== undefined && after.pages === settings.pages &&
       counts.isEmpty(compared(settings, after)) && applied?.repository === name && counts.single(kept.applied()))
+  },
+})
+
+/**
+ * An environment kept in memory
+ * An environment nobody set is missing; set, it is read back as set and holds its settings; set otherwise (another
+ * reviewer, another branch), it differs from them in both.
+ */
+export const EnvironmentInMemoryKeeps = scenario({
+  owner: "trame",
+  verifies: [RepositoryInMemory, EnvironmentCompared],
+  env: Test,
+  deps: { repository: RepositoryApi, compared: EnvironmentCompared, data: ScenarioData, checks: ScenarioChecks, counts: Counts },
+  body: ({ repository, compared, data, checks, counts }) => async (check) => {
+    const { name } = data.repository
+    const { settings, other, differs } = data.environment
+    const [missing] = compared(settings, await repository.readEnvironment(name, settings.name))
+    check(checks.environmentMissing(), missing !== undefined && counts.single(compared(settings, undefined)))
+    const failed = await repository.environment(name, settings)
+    check(checks.environmentSet(), failed === undefined && counts.isEmpty(compared(settings, await repository.readEnvironment(name, settings.name))))
+    await repository.environment(name, other)
+    const found = compared(settings, await repository.readEnvironment(name, settings.name)).map((d) => d.part)
+    check(checks.environmentDiffers(), JSON.stringify(found) === JSON.stringify(differs))
   },
 })
 

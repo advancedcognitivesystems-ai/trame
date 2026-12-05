@@ -36,14 +36,14 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the writers are written in, at the generation the library pins: reached by its path in Trame's repository.
 
 - Name: `trame`
-- Version: `147`
+- Version: `148`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
 - Where it comes from: `path`
-- Its path: `../generations/g147`
+- Its path: `../generations/g148`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)

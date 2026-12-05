@@ -31,5 +31,5 @@ jobs:
           NUMBER: "${{ github.event.pull_request.number }}"
           LOCK: trame.lock
           MARKER: "<!-- The review of libs/commands -->"
-      - run: "../../trame.sh ship NextVersion --by \"${{ github.actor }}\""
+      - run: "../../trame.sh ship NextVersion --by github-actions --for \"${{ github.actor }}\""
         working-directory: libs/commands

@@ -74,13 +74,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `std`
-- Version: `0.37.0`
+- Version: `0.38.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../std/releases/0.37.0`
+- Its path: `../std/releases/0.38.0`
 
 - Owner: trame
 - Serves: [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)

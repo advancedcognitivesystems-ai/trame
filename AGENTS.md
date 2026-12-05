@@ -152,7 +152,14 @@ obligation of the family `Preceded` names them (`params: { by: [Preview] }`, sev
 ships an artefact the shipment ships must have shipped it first, the same file as it was last built; an artefact none of
 them ships is a gap. `trame ship` promotes such an artefact instead of building it again (the file as it is must be the
 one last built, which they shipped), and once deployed records on each artefact which shipment shipped it, as which
-file. Only a deployment recorded in the repository counts for now: a stage shipped on GitHub comes back with D2. A new family is a requirement of
+file. A file written by a writer may run the stages after its shipment (`thenRuns: [PublicVersion]`, D2, g148): the
+workflow writes a job per stage, each receiving the evidence and the files the one before shipped (GitHub artefacts),
+waiting behind the GitHub environment its settings name (`stages: { PublicVersion: { job, environment, approval } }`),
+and recording the approval as evidence of the check made by hand they name, as the approver's (Poselia's
+`ApprovedForThePublic`, signed by its `Publishers`); the environment and its reviewers (the role's people, by their
+logins on GitHub, which a role gives wired since g148) are set by a shipment an administrator ships (Poselia's
+`EnvironmentSet`, through std's `RepositoryApi.environment`, std 0.38.0). Only a deployment recorded in the repository
+counts for now: the evidence of a stage shipped on GitHub comes back with the rest of D2. A new family is a requirement of
 `#judgment/obligations` whose rule is `(sketch, reach, params) => { obliged, gaps }`, with acceptance criteria.
 
 `trame ship <shipment> --by <name>` produces the artefacts (a delivery is delivered, an entry point run, a component
@@ -174,7 +181,11 @@ evidence for one of a role's people only under a delegation of that role still i
 names who acts, RFC 8693); without the delegation, or once its day is past, it is refused; `notAuthor` holds for both.
 `trame ship --for` names the person a shipment is given for the same way. A delegation is decided, frozen by a
 publication; one without a day, or for someone who does not hold the role, is an error, one past its day a warning.
-How a runner of GitHub signs comes with D2. `docs/owners.md` says who
+A runner of GitHub records as itself, for the person who started the workflow (D2, g148, ci 0.10.0): a workflow's
+settings name the runner (`runner: "github-actions"`, libs/team's actor), the writer writes `--by github-actions --for
+"${{ github.actor }}"`, and `trame ship` refuses a check a role signs unless the role delegates to the runner for that
+person (Trame's maintainers, Poselia's publishers, until 30 June 2027); `attest: true` has GitHub attest what a job
+recorded and published (artifact attestations, Sigstore). `docs/owners.md` says who
 holds each role and, for each piece of evidence a role awaits, the command that gives it.
 
 **A change reaches main by a pull request** (D1, g109, ci 0.5.0). The merge into main is a shipment of each project,
@@ -872,6 +883,10 @@ elements), a port answered differently in several environments is answered as in
   handed to the function by the command that asks it (`amending.amend(o, asked, place)`).
 - A Markdown link is written from the document it is in (g131: the renderer gives the syntax the document's file,
   `Target.from`): a document without a file (a view printed with `--format md`) keeps the path from the project's root.
+- Before g147 the plan of a run prepared only what the shipment's programs wire: a check that runs `trame doctor` asked
+  a runner of GitHub for Playwright's browser nobody had installed (Trame's merge, 4 December). An advance moves Trame's
+  pin without writing its workflow again, nor does a propagation where no library moved: `./trame.sh ship
+  RunnersWritten --by <name>` after a promotion.
 - A project's decision that adopts a library's names it by its package (`import { CommandsOfALibrary } from
   "#std/commands"`) and still applies its own bindings: adopting alone backs no choice of the project.
 

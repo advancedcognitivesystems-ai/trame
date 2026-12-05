@@ -1965,10 +1965,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.9.0
+- Its path: ci/releases/0.10.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -2089,10 +2089,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.37.0
+- Version: 0.38.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.37.0
+- Its path: std/releases/0.38.0
 - Serves: A single source of truth
 
 ### tsx
@@ -3878,6 +3878,20 @@ Release · `G147`
 - Releases: Trame on the command line
 - Assembled by: Generation 146
 
+### Generation 148
+
+Release · `G148`
+
+- Released by: trame
+- Version: g148
+- Released on: 2026-12-05
+- What changes: An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone
+- Fingerprint: 43d6599415f11596
+- Language: shared
+- Language archived: a4d3a00a3ace66b9
+- Releases: Trame on the command line
+- Assembled by: Generation 147
+
 ### Generation 15
 
 Release · `G15`
@@ -5481,7 +5495,7 @@ Decision · `OurMachines`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
 
 ### The repository's projects
@@ -5725,6 +5739,7 @@ Role · `Maintainers`
 
 - Owner: trame
 - People: ghalaax, claude
+- Delegations: { agent: github-actions, for: ghalaax, until: 2027-06-30 }, { agent: github-actions, for: claude, until: 2027-06-30 }
 
 ### The candidate engine
 
@@ -5744,7 +5759,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -5847,7 +5862,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

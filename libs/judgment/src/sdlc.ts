@@ -72,7 +72,7 @@ export const NextVersion = shipment({ owner: "trame", target: "version", ships: 
 export const PullRequestsOnGitHub = decision<WorkflowSettings>({
   owner: "trame",
   value: {
-    on: { pullRequests: ["main"] }, job: "judgment", runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 },
+    on: { pullRequests: ["main"] }, job: "judgment", runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 }, runner: "github-actions",
     pullRequest: { review: false, merge: "onceItHoldsUnlessDecided" },
   },
   rejected: {

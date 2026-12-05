@@ -5,7 +5,7 @@
     "data": "../../libs/data",
     "ci": {
       "path": "../../ci",
-      "version": "0.7.0"
+      "version": "0.10.0"
     },
     "team": {
       "path": "../../libs/team",
@@ -15,5 +15,5 @@
     "documents": "../../libs/documents",
     "judgment": "../../libs/judgment"
   },
-  "engine": "../../generations/g147"
+  "engine": "../../generations/g148"
 }

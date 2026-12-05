@@ -93,7 +93,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 1 December 2026 by claude, fingerprint `d7396878dfe93b324b041874ef50d3770984ada7cfea9c2da11347fcd97981ec`.
+Built 5 December 2026 by claude, fingerprint `1e4d5bb69c72048e4fe7b9c108a9439ad8ac6ad6c7dde2650fbac7cf65c94b2c`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `7062b1ff96ea931545cd68533926942458ca5021f1a282cc24383a01b878080f`.
 
@@ -114,6 +114,8 @@ Shipped by [The next version](#NextVersion) 19 November 2026, fingerprint `d471c
 Shipped by [The next version](#NextVersion) 22 November 2026, fingerprint `0317422654508510fbb6b2298478abeea5b52acba207c7814891f84205b96641`.
 
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `d7396878dfe93b324b041874ef50d3770984ada7cfea9c2da11347fcd97981ec`.
+
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `1e4d5bb69c72048e4fe7b9c108a9439ad8ac6ad6c7dde2650fbac7cf65c94b2c`.
 
 - Owner: trame
 - A version of the project: true
@@ -138,7 +140,7 @@ A version of the library of writers, for the projects that import it: shipped by
 | [A script of Bash](shell.md#ShellScript) | **held** | required |
 | [A YAML document](yaml.md#YamlDocument) | **held** | required |
 
-Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-01-239caaaa.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-05-5d880afa.json`.
 
 - Owner: trame
 - Ships: [The library of writers](#TheLibrary)
@@ -159,7 +161,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-d5de79ea.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-732fa207.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 34 |
+| trame | 0 | 0 | 2 | 35 |
 
 <a id="trame"></a>
 
@@ -30,6 +30,7 @@
 | [Each place is a writer](product.md#OneWriterPerPlace) | Goal |  |
 | [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
+| [Version 0.10.0](releases.md#R0_10_0) | Release |  |
 | [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |

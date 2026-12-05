@@ -128,6 +128,77 @@ export const RepositoryCompared = fn({
   },
 })
 
+/**
+ * A deployment environment of a repository on GitHub, as a project decides it (D2, std 0.38.0): its name, who must
+ * approve a job that deploys to it (their logins on GitHub), the one branch it deploys from.
+ */
+export interface EnvironmentSettings {
+  readonly name: string
+  readonly reviewers: readonly string[]
+  readonly branch: string
+}
+
+/** An environment as it is, read back: who must approve a job that deploys to it, the branches it deploys from. */
+export interface EnvironmentState {
+  readonly reviewers: readonly string[]
+  readonly branches: readonly string[]
+}
+
+/**
+ * The parts of an environment
+ * What an environment read back is compared on, each with what it says.
+ */
+export const EnvironmentParts = vocabulary({
+  owner: "trame",
+  serves: [RealizedOnce],
+  words: {
+    exists: "Whether the environment exists",
+    reviewers: "Who must approve a job that deploys to it",
+    branches: "The branches it deploys from: only the one decided",
+  },
+})
+export type EnvironmentPart = ProvidedBy<typeof EnvironmentParts>[number]
+
+/** A part of an environment that the repository does not hold as decided: what was decided, what was found. */
+export interface EnvironmentDifference {
+  readonly part: EnvironmentPart
+  readonly decided: unknown
+  readonly found: unknown
+}
+
+/**
+ * An environment compared with its settings
+ * The parts of an environment read back that do not hold as decided: it exists, the same reviewers in any order, and
+ * the one branch decided. Nothing when it holds them all.
+ */
+export const EnvironmentCompared = fn({
+  owner: "trame",
+  serves: [RealizedOnce],
+  deps: { parts: EnvironmentParts },
+  body: ({ parts }) => {
+    const [exists, reviewers, branches] = parts
+    const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x))
+    return (settings: EnvironmentSettings, state: EnvironmentState | undefined): readonly EnvironmentDifference[] => {
+      if (state === undefined) return [{ part: exists, decided: settings.name, found: undefined }]
+      return [
+        ...(sameSet(settings.reviewers, state.reviewers) ? [] : [{ part: reviewers, decided: settings.reviewers, found: state.reviewers }]),
+        ...(sameSet([settings.branch], state.branches) ? [] : [{ part: branches, decided: [settings.branch], found: state.branches }]),
+      ]
+    }
+  },
+})
+
+/**
+ * Where an identity is kept
+ * The places an actor of the graph is known elsewhere, as its identities name them (libs/team: a person's login on
+ * GitHub): what a program reads to name a person to a platform.
+ */
+export const IdentityPlaces = vocabulary({
+  owner: "trame",
+  serves: [RealizedOnce],
+  words: { github: "Its login on GitHub" },
+})
+
 /** What a repository on GitHub is asked: to take the settings a project decides, and what its settings are. */
 export interface Repository {
   /**
@@ -137,6 +208,13 @@ export interface Repository {
   apply(repository: string, settings: RepositorySettings): Promise<string | undefined>
   /** The repository's settings as they are, for the branch, its pages when asked; nothing when they cannot be read. */
   read(repository: string, branch: string, pages: boolean): Promise<RepositoryState | undefined>
+  /**
+   * Sets a deployment environment as its settings say (D2, std 0.38.0): who must approve a job that deploys to it, the
+   * one branch it deploys from. The call that failed, by its path; nothing when every call was made.
+   */
+  environment(repository: string, settings: EnvironmentSettings): Promise<string | undefined>
+  /** A deployment environment as it is; nothing when it does not exist or cannot be read. */
+  readEnvironment(repository: string, name: string): Promise<EnvironmentState | undefined>
 }
 
 /**
@@ -146,7 +224,10 @@ export interface Repository {
  */
 export const RepositoryApi = port<Repository>({
   owner: "trame",
-  declaredEffects: { apply: ["process", "network", "asynchronous"], read: ["process", "network", "asynchronous"] },
+  declaredEffects: {
+    apply: ["process", "network", "asynchronous"], read: ["process", "network", "asynchronous"],
+    environment: ["process", "network", "asynchronous"], readEnvironment: ["process", "network", "asynchronous"],
+  },
 })
 
 /**
@@ -159,7 +240,7 @@ export const RepositoryApi = port<Repository>({
 export const GitHubRepositoryApi = standard({
   owner: "trame",
   serves: [CitedNotCopied],
-  source: "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input)",
+  source: "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
   url: "https://docs.github.com/en/rest/repos/rules",
   constants: {
     program: { value: "gh", meaning: "GitHub's command line, with the token of the person who runs it" },
@@ -207,7 +288,19 @@ export const GitHubRepositoryApi = standard({
     context: { value: "context", meaning: "A check, by the name of the job that runs it" },
     buildType: { value: "build_type", meaning: "How the pages are built" },
     workflow: { value: "workflow", meaning: "By a workflow" },
-    id: { value: "id", meaning: "The identifier of a ruleset" },
+    id: { value: "id", meaning: "The identifier of a ruleset, or of a user" },
+    environments: { value: "/environments/", meaning: "After the repository, before an environment's name: a deployment environment" },
+    branchPolicies: { value: "/deployment-branch-policies", meaning: "After an environment: the branches it deploys from" },
+    users: { value: "users/", meaning: "Before a login: a user of GitHub" },
+    reviewers: { value: "reviewers", meaning: "Who must approve a job that deploys to an environment" },
+    reviewer: { value: "reviewer", meaning: "In a rule that protects an environment: one who approves" },
+    user: { value: "User", meaning: "The type of a reviewer who is a person" },
+    login: { value: "login", meaning: "A user's login" },
+    protectionRules: { value: "protection_rules", meaning: "What protects an environment, as GitHub gives it" },
+    branchPolicy: { value: "deployment_branch_policy", meaning: "From which branches an environment deploys" },
+    protectedBranches: { value: "protected_branches", meaning: "Whether it deploys from every protected branch" },
+    customPolicies: { value: "custom_branch_policies", meaning: "Whether it deploys from the branches its policies name" },
+    policies: { value: "branch_policies", meaning: "The policies listed, as GitHub gives them" },
   },
 })
 
@@ -244,7 +337,7 @@ export const RepositoryKept = port<RepositoryScript>({ owner: "trame", declaredE
  * In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the
  * deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said,
  * the pages as said; reading gives back what the repository is, protected by nothing until something was applied or
- * set, its pages only when asked.
+ * set, its pages only when asked; an environment set is read back as set, none before.
  */
 export const RepositoryInMemory = fn({
   owner: "trame", implements: [RepositoryApi, RepositoryKept], serves: [RealizedOnce],
@@ -252,7 +345,13 @@ export const RepositoryInMemory = fn({
     const states = new Map<string, RepositoryState>()
     const applied: { repository: string; settings: RepositorySettings }[] = []
     const none: RepositoryState = { methods: [], autoMerge: false, deletesMerged: false, protected: false, checks: [], upToDate: false }
+    const environments = new Map<string, EnvironmentState>()
     return {
+      environment: async (repository: string, settings: EnvironmentSettings) => {
+        environments.set(repository + settings.name, { reviewers: settings.reviewers, branches: [settings.branch] })
+        return undefined
+      },
+      readEnvironment: async (repository: string, name: string) => environments.get(repository + name),
       apply: async (repository: string, settings: RepositorySettings) => {
         applied.push({ repository, settings })
         const { method, autoMerge, deletesMerged, approvals, checks, upToDate, pages } = settings
@@ -624,7 +723,8 @@ export const PullRequestsInMemory = fn({
 /**
  * A repository is set by its project's graph
  * The settings of a repository are a decision of the project's graph, applied through a port of the library and read
- * back: realized once for a machine (GitHub's command line) and once in memory.
+ * back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments
+ * (std 0.38.0): who approves a job that deploys there, and from which branch.
  */
 export const RepositoryThroughItsApi = adr({
   owner: "trame",
@@ -635,5 +735,5 @@ export const RepositoryThroughItsApi = adr({
     "A writer in ci": "a program that calls GitHub is code a project runs and verifies, not a file a place runs",
   },
   serves: [RealizedOnce],
-  appliedBy: [MergeMethods, RepositoryParts, RepositoryCompared, RepositoryApi, GitHubCliRepository, RepositoryKept, RepositoryInMemory],
+  appliedBy: [MergeMethods, RepositoryParts, RepositoryCompared, EnvironmentParts, EnvironmentCompared, IdentityPlaces, RepositoryApi, GitHubCliRepository, RepositoryKept, RepositoryInMemory],
 })
