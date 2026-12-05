@@ -99,6 +99,7 @@ const body = ({ line, project, layout, pin, reading, paths, encodings, values, s
       title: pipeline.shipment.title,
       project: from(root),
       command: [launcher, line.ship, pipeline.shipment.id, line.by],
+      for: line.for,
       ...(generationLock !== undefined && generationLock !== repositoryLock ? { restore: [launcher, line.restore] } : {}),
       file: from(file),
       toRoot: from(repository, dirname(file)),

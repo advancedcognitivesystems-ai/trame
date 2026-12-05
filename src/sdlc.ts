@@ -10,6 +10,7 @@ import { code, EngineCommand, KindName, Severity, ViewName } from "../trame/kern
 import { component } from "../kinds/component"
 import { binding } from "../kinds/binding"
 import { fn } from "../kinds/function"
+import { adr } from "../kinds/adr"
 import { catalog } from "../kinds/catalog"
 import { decision } from "../kinds/decision"
 import { scenario } from "../kinds/scenario"
@@ -20,7 +21,7 @@ import {
 } from "#std/tooling"
 import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
-import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings } from "#std/commands"
+import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings } from "#std/commands"
 import { ProjectInTheEngine } from "#std/engine"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
@@ -51,6 +52,7 @@ import { TheOperators } from "#std/access"
 import { GitHubWorkflow, MergeWays, type WorkflowSettings, type MergeWay } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
+import { amend } from "../kinds/amendment"
 
 // How a new version of Trame becomes the one projects run, in Trame's graph. The engine described by the graph is
 // assembled into a program (the candidate); it plays the laws of the kinds and the views; the rules of the
@@ -63,9 +65,14 @@ import type { RepositorySettings, RepositoryState } from "#std/repository"
 
 /**
  * Trame's maintainers
- * Who changes Trame's engine and language, and ships its generations.
+ * Who changes Trame's engine and language, and ships its generations. The runner of GitHub records what it checks for
+ * the one who started the workflow, until the day said (D2): as itself, never in their name.
  */
-export const Maintainers = role({ owner: "trame", people: ["ghalaax", "claude"] })
+export const Maintainers = role({
+  owner: "trame",
+  people: ["ghalaax", "claude"],
+  delegations: [{ agent: "github-actions", for: "ghalaax", until: "2027-06-30" }, { agent: "github-actions", for: "claude", until: "2027-06-30" }],
+})
 
 /**
  * The candidate engine
@@ -422,7 +429,7 @@ export const IntoMain = shipment({ owner: "trame", target: "main", ships: [TheEn
 export const PullRequestsOnGitHub = decision<WorkflowSettings>({
   owner: "trame",
   value: {
-    on: { pullRequests: ["main"] }, job: "trame", alsoInstalls: ["apps/poselia"], runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 },
+    on: { pullRequests: ["main"] }, job: "trame", alsoInstalls: ["apps/poselia"], runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 }, runner: "github-actions",
     pullRequest: { review: false, merge: "onceItHoldsUnlessDecided" },
   },
   rejected: {
@@ -572,16 +579,6 @@ export const RepositorySet = shipment({
   environment: Local,
 })
 
-/**
- * The files that run it elsewhere
- * The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where
- * GitHub finds it.
- */
-export const RunnersWritten = shipment({
-  owner: "trame",
-  target: "repository",
-  ships: [PullRequestWorkflow],
-})
 
 // The commands Trame takes from std (E3, P2a) ---------------------------------------------------------------------------
 
@@ -626,6 +623,137 @@ export const RepositoryProjects = decision<readonly RepositoryProject[]>({
     "Found on the disk, by their trame.json": "a generation keeps a copy of the example, which is not a project of the repository",
     "In the order they are carried": "the order follows from the libraries each one imports; what one reads besides is said",
   },
+})
+
+// The repository's site (D2, std 0.40.0, ci 0.12.0) -------------------------------------------------------------------
+
+/**
+ * The repository's site
+ * The directory std's make-site makes the site in, from the repository's root: what its workflow publishes on GitHub
+ * Pages.
+ */
+export const SiteFiles = artifact({ owner: "trame", path: "site", producedBy: MakeSite })
+
+/**
+ * What the repository's site holds
+ * On GitHub Pages, one site made again at each push on main (decided on 5 December): the page of Trame's graph at its
+ * root, the page of each other project's graph under graphs/<its name>/, and Poselia under poselia/, the page its public
+ * version shipped, which its shipment OnTheSite gives the site. The graphs are those of the projects GitHub's runners
+ * build: geometry runs from the registry of a machine.
+ */
+export const SiteParts = decision<{ graphs: string; apps: readonly { project: string; shipment: string; file: string; at: string }[] }>({
+  owner: "trame",
+  value: { graphs: "graphs", apps: [{ project: "poselia", shipment: "OnTheSite", file: "dist/poselia.html", at: "poselia" }] },
+  rejected: {
+    "A home page that lists every part": "Trame's graph already leads to each project",
+    "Every graph under graphs/, Trame's too": "the repository is Trame's: its address opens Trame's graph",
+    "Poselia's preview too": "a preview is for the few its author shows it to; the site is for anyone",
+  },
+})
+
+/**
+ * How Trame's site is made
+ * By trame.sh at the repository's root, with the words of Trame's command line: the graph of each project GitHub's
+ * runners build, Trame's at the root of the site, then each app as its project's shipment gives it.
+ */
+export const OurSite = fn({
+  owner: "trame", implements: [SiteSettings], serves: [ExecutableSpecification],
+  deps: { site: SiteFiles, parts: SiteParts, projects: RepositoryProjects, layout: Layout, line: TrameCommands, posix: Posix, texts: Texts },
+  body: ({ site, parts, projects, layout, line, posix, texts }) => ({
+    engine: { launcher: layout.launcher, export: line.export, deliver: line.deliver, ship: line.ship, by: line.by, for: line.for },
+    dir: site.path,
+    graphs: projects
+      .filter((p) => p.runners !== undefined)
+      .map((p) => ({ dir: p.dir, at: p.dir === posix.currentDirectory ? texts.empty : texts.concat([parts.graphs, posix.slash, p.name]) })),
+    apps: parts.apps.map((a) => ({ dir: projects.find((p) => p.name === a.project)?.dir ?? a.project, shipment: a.shipment, file: a.file, at: a.at })),
+  }),
+})
+
+/**
+ * The site Trame takes from std
+ * make-site, on the machine, with Trame's settings.
+ */
+export const SiteOfStd = binding({
+  owner: "trame",
+  chooses: [MakeSite, OurSite],
+  environments: [Local],
+  follows: [Command],
+  serves: [ExecutableSpecification],
+  context: "The pages of the graphs were exported by hand, one project at a time, and nothing served them.",
+  rejected: { "A program of Trame's SDLC": "any repository of Trame projects has a site: std writes it once, Trame chooses it" },
+})
+
+/**
+ * The way of the site
+ * What the site proves besides the foundations: the rules hold. Each app proves itself, by its own project's shipment,
+ * which make-site runs.
+ */
+export const SiteMode = policy({ owner: "trame", obligations: [ArchitectureRuled] })
+
+/**
+ * The site on GitHub Pages
+ * The repository's site, made by make-site for whoever ships (trame ship gives it who, since g150), published on GitHub
+ * Pages by its workflow.
+ */
+export const SiteOnPages = shipment({ owner: "trame", target: "pages", ships: [SiteFiles], policy: SiteMode, environment: Local })
+
+/**
+ * When the site is made on GitHub
+ * At each push on main, and by hand, on GitHub's Ubuntu 24.04 machine with Node.js 22; the runner records as itself for
+ * whoever pushed. It installs the packages of every project whose graph it exports, and Poselia's, whose page it
+ * delivers again. The site's artefact is kept a day: GitHub serves it once deployed.
+ */
+export const SiteOnGitHub = decision<WorkflowSettings>({
+  owner: "trame",
+  value: {
+    on: { manual: true, branches: ["main"] }, runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 1 }, runner: "github-actions", pages: true,
+    alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "examples/reservations", "apps/poselia"],
+  },
+  rejected: {
+    "On a schedule": "the site would show main as it was hours before",
+    "The site kept as an artefact for days": "GitHub serves it once deployed: the artefact is only how it reaches Pages",
+  },
+})
+
+/**
+ * The site's workflow
+ * The workflow that makes the site on GitHub and publishes it on Pages, written from the pipeline of its shipment.
+ */
+export const SiteWorkflow = artifact({
+  owner: "trame",
+  path: ".github/workflows/trame-site.yml",
+  media: "application/yaml",
+  producedBy: GitHubWorkflow,
+  runs: SiteOnPages,
+  settings: SiteOnGitHub,
+  publishes: [SiteFiles],
+})
+
+/**
+ * One site, made from the graphs
+ * The repository's site on GitHub Pages is described by Trame's graph and made again at each push on main.
+ */
+export const OneSiteFromTheGraphs = adr({
+  owner: "trame",
+  context: "The graphs' pages and Poselia were shown by downloading an artefact of a run: nothing had an address, and nothing said which page of Poselia was public.",
+  consequences: "Trame's graph says what the site holds; std's make-site exports each graph and has each app given by its own project's shipment, which follows the shipment that made it public; GitHub Pages serves what the workflow deploys. A site refused while an app is not the file its public version shipped.",
+  rejected: {
+    "A branch the site is pushed to": "every deployment would be a commit of what a build makes",
+    "The artefacts of the last runs, gathered": "what GitHub keeps for thirty days would vanish from the site, and nothing would prove it is the approved file",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [OurSite, SiteOfStd, SiteOnPages, SiteWorkflow],
+})
+
+/**
+ * The files that run it elsewhere
+ * The workflows that check each pull request and make the site, written by trame ship from the graph and kept in the
+ * repository where GitHub finds them.
+ */
+export const RunnersWritten = shipment({
+  owner: "trame",
+  target: "repository",
+  ships: [PullRequestWorkflow, SiteWorkflow],
 })
 
 /**
@@ -742,7 +870,7 @@ export const AutoMergeInASession = binding({
  */
 export const OurSettingsInTheScenarios = binding({
   owner: "trame",
-  chooses: [OurPullRequests, OurPropagation],
+  chooses: [OurPullRequests, OurPropagation, OurSite],
   environments: [Test],
   follows: [Strategy],
   context: "What the settings give is played before a command of std reads them on the machine.",
@@ -752,17 +880,18 @@ export const OurSettingsInTheScenarios = binding({
  * Trame's settings, as std's commands read them
  * A pull request goes into main, merged as the repository merges, by GitHub once it holds unless it changes a lock of
  * one of the repository's projects; a version is carried by trame.sh with Trame's words, across each project, the
- * example at the day of the scenarios and it alone.
+ * example at the day of the scenarios and it alone; the site is made in its directory from the graph of each project
+ * GitHub's runners build, Trame's alone at its root, and from each app as its project gives it.
  */
 export const OurCommandsSettled = scenario({
   owner: "trame",
-  verifies: [OurPullRequests, OurPropagation],
+  verifies: [OurPullRequests, OurPropagation, OurSite],
   env: Test,
   deps: {
-    pulls: PullRequestSettings, carried: PropagationSettings, repository: TheRepository, main: MainBranch, projects: RepositoryProjects, layout: Layout,
-    line: TrameCommands, day: TestDay, workflow: PullRequestsOnGitHub, messages: ScenarioMessages,
+    pulls: PullRequestSettings, carried: PropagationSettings, site: SiteSettings, files: SiteFiles, parts: SiteParts, repository: TheRepository, main: MainBranch,
+    projects: RepositoryProjects, layout: Layout, line: TrameCommands, day: TestDay, workflow: PullRequestsOnGitHub, texts: Texts, messages: ScenarioMessages,
   },
-  body: ({ pulls, carried, repository, main, projects, layout, line, day, workflow, messages }) => async (check) => {
+  body: ({ pulls, carried, site, files, parts, repository, main, projects, layout, line, day, workflow, texts, messages }) => async (check) => {
     check(messages.ourPullRequestsSettled(), pulls.repository === repository.name && pulls.base === main.branch && pulls.method === main.method &&
       pulls.merge === workflow.pullRequest?.merge && pulls.lock === layout.lock && pulls.projects.length === projects.length)
     const dated = carried.projects.filter((p) => p.day !== undefined)
@@ -770,6 +899,11 @@ export const OurCommandsSettled = scenario({
     check(messages.ourPropagationSettled(), carried.engine.launcher === layout.launcher && carried.engine.upgrade === line.upgrade &&
       carried.configuration === layout.configuration && carried.projects.length === projects.length &&
       dated.length === [scenarios].length && dated.every((p) => p.day === day && p.name === scenarios?.name))
+    const built = projects.filter((p) => p.runners !== undefined)
+    const atTheRoot = site.graphs.filter((g) => g.at === texts.empty)
+    check(messages.ourSiteSettled(), site.dir === files.path && site.engine.launcher === layout.launcher && site.engine.by === line.by &&
+      site.graphs.length === built.length && atTheRoot.length === [layout].length && site.apps.length === parts.apps.length &&
+      site.apps.every((a) => projects.some((p) => p.dir === a.dir)))
   },
 })
 
@@ -851,3 +985,8 @@ export const AdvancedInOneCommand = scenario({
       JSON.stringify(started?.args) === JSON.stringify([line.ship, advancing.shipment, ...rest]) && !!started?.program.includes(names.launcher))
   },
 })
+
+/**
+ * D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)
+ */
+export const MainBranchAmendment = amend(MainBranch, { value: { pages: true } }, { owner: "claude", why: "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)", from: "2026-12-05" })

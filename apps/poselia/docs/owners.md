@@ -6,7 +6,9 @@
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
-| ghalaax | 0 | 0 | 20 | 237 |
+| Who publishes Poselia | 0 | 0 | 1 | 0 |
+| claude | 0 | 0 | 0 | 2 |
+| ghalaax | 0 | 0 | 27 | 256 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -41,31 +43,65 @@
 |---|---|---|---|---|---|
 | warning | `check-awaited` | To check by hand and sign: Open the page in Chrome on an Android phone, and in Safari on an iPhone, Play the sun salutation: the voice says the breath and the cues, the screen stays awake, Hold the poses: the bowl rings at each change, the voice says each pose, The landmarks follow the body, in the flow and in the holds | [On a phone](sdlc.md#OnAPhone) | People who try it on a phone |  |
 
+<a id="Who publishes Poselia"></a>
+
+## Who publishes Poselia
+
+- Held by: ghalaax
+
+### What it awaits, and how to give it
+
+- [Approved for the public](sdlc.md#ApprovedForThePublic): `trame evidence ApprovedForThePublic passed --by ghalaax`
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `check-awaited` | To check by hand and sign: Open the page the preview shipped, from its run on GitHub, and read it, Approve the deployment of the public version, on the environment the run waits for | [Approved for the public](sdlc.md#ApprovedForThePublic) | Who publishes Poselia |  |
+
+<a id="claude"></a>
+
+## claude
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia](sdlc.md#PreviewOnGitHubAmendment) | Amendment | in force |
+| [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | Amendment | in force |
+
 <a id="ghalaax"></a>
 
 ## ghalaax
 
-- Holds the roles: [People who try it on a phone](sdlc.md#PhoneTesters)
+- Holds the roles: [People who try it on a phone](sdlc.md#PhoneTesters) and [Who publishes Poselia](sdlc.md#Publishers)
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: Poselia's page is unknown | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
+| warning | `shipment-not-preceded` | To ship: Poselia's page, shipped first by A public version as it is now | [On the repository's site](sdlc.md#OnTheSite) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The page opens](sdlc.md#PageOpens) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “When the preview runs on GitHub, and what it keeps there” | [D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia](sdlc.md#PreviewOnGitHubAmendment) | ghalaax |  |
+| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The public environment, read](sdlc.md#PublicEnvironmentRead) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-not-preceded` | To ship: Poselia's page, shipped first by A preview as it is now | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
+| warning | `shipment-awaits` | To ship: Approved for the public is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: On a phone is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content, reviewed is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: A page first, the phones after is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content is data, behind a port is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Said aloud, the screen awake is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “How a pull request is checked on GitHub” | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | ghalaax |  |
 | warning | `role-empty` | Nobody holds this role yet | [A teacher who practises](sdlc.md#Teachers) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia](sdlc.md#ThePoseliaApp) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
@@ -228,13 +264,20 @@
 | [Moments of the settings a scenario looks at](scenarios.md#SettingsMoments) | Decision |  |
 | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | Architecture rule | **held** |
 | [After the preview](sdlc.md#AfterThePreview) | Obligation |  |
+| [After the public version](sdlc.md#AfterThePublicVersion) | Obligation |  |
 | [The page is checked, by hand too](sdlc.md#AllChecks) | Obligation |  |
+| [Approved for the public](sdlc.md#ApprovedForThePublic) | Check | **unknown** |
+| [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine) | Technical choice | **unknown** |
 | [Code serves the product](sdlc.md#CodeServesTheProduct) | Architecture rule | **held** |
 | [The code shown is verified](sdlc.md#CodeVerified) | Obligation |  |
 | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) | Obligation |  |
 | [The content, reviewed](sdlc.md#ContentReviewed) | Review | **unknown** |
 | [The content is reviewed by a teacher](sdlc.md#ContentSeen) | Obligation |  |
 | [The decisions hold](sdlc.md#DecisionsApplied) | Obligation |  |
+| [What the environment's scenario checks](sdlc.md#EnvironmentChecks) | Message catalog |  |
+| [The environment, as decided](sdlc.md#EnvironmentDecided) | Function | **held** |
+| [The public environment, set](sdlc.md#EnvironmentSet) | Shipment | **unknown** |
+| [What the environment's programs say](sdlc.md#EnvironmentWords) | Message catalog |  |
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
 | [What the device keeps, migrated](sdlc.md#KeptMigrates) | Obligation |  |
 | [A machine](sdlc.md#Machine) | Environment |  |
@@ -243,8 +286,10 @@
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
 | [On a phone](sdlc.md#OnAPhone) | Check | **unknown** |
 | [On the machine](sdlc.md#OnTheMachine) | Technical choice | **unknown** |
+| [On the repository's site](sdlc.md#OnTheSite) | Shipment | **unknown** |
 | [The page is opened as a person would](sdlc.md#OpeningThePage) | Scenario | **held** |
 | [Open the page](sdlc.md#OpenThePage) | Entry point | **held** |
+| [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack) | Function | **unknown** |
 | [The machines Poselia is shipped from](sdlc.md#OurMachines) | Decision |  |
 | [What the machine runs, for Poselia](sdlc.md#OurMachineSettings) | Function | **unknown** |
 | [The packages are safe](sdlc.md#PackagesSafe) | Obligation |  |
@@ -255,6 +300,7 @@
 | [People who try it on a phone](sdlc.md#PhoneTesters) | Role |  |
 | [Place the page](sdlc.md#PlaceThePage) | Entry point | **held** |
 | [The page is placed where it is served](sdlc.md#PlacingThePage) | Scenario | **held** |
+| [Poselia's repository](sdlc.md#PoseliaRepository) | Decision |  |
 | [Poselia's SDLC](sdlc.md#PoseliaSdlc) | Component |  |
 | [A preview](sdlc.md#Preview) | Shipment | **unknown** |
 | [The way of a preview](sdlc.md#PreviewMode) | Policy |  |
@@ -263,19 +309,28 @@
 | [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **held** |
 | [The product holds](sdlc.md#ProductServed) | Obligation |  |
 | [The page is checked by programs](sdlc.md#ProgramChecks) | Obligation |  |
+| [Where the public version is shipped from on GitHub](sdlc.md#PublicEnvironment) | Decision |  |
+| [The public environment, read](sdlc.md#PublicEnvironmentRead) | Check | **unknown** |
 | [The way of a public version](sdlc.md#PublicMode) | Policy |  |
 | [A public version](sdlc.md#PublicVersion) | Shipment | **unknown** |
 | [What people decided, published](sdlc.md#PublishedBeforeMerging) | Obligation |  |
+| [Who publishes Poselia](sdlc.md#Publishers) | Role |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [Read the public environment](sdlc.md#ReadThePublicEnvironment) | Entry point | **held** |
 | [The rules of the app hold](sdlc.md#RulesHeld) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The evidence of a run on GitHub comes back](sdlc.md#RunsComeBack) | Architecture decision | **unknown** |
 | [What the scenarios of the SDLC check](sdlc.md#SdlcChecks) | Message catalog |  |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | Architecture decision | **unknown** |
 | [What the scenarios of the SDLC write](sdlc.md#SdlcScenarioData) | Decision |  |
 | [What the programs of the SDLC say](sdlc.md#SdlcWords) | Message catalog |  |
 | [Where the page is served](sdlc.md#ServedPage) | Decision |  |
+| [Set the public environment](sdlc.md#SetThePublicEnvironment) | Entry point | **held** |
+| [The way of a setting](sdlc.md#SettingMode) | Policy |  |
+| [The public environment is set as decided](sdlc.md#SettingThePublicEnvironment) | Scenario | **held** |
+| [The way of the site](sdlc.md#SiteMode) | Policy |  |
 | [A teacher who practises](sdlc.md#Teachers) | Role |  |
 | [Poselia](sdlc.md#ThePoseliaApp) | Artefact | **unknown** |
 | [What the machine must have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |

@@ -1,4 +1,7 @@
-import { defineKind, field, optional, hole, doc, keysOf, daysBetween, KindName, RoleField, ChangeWay, type Delegation, type Node, type SignatureType, HoleCode } from "../trame/kernel"
+import {
+  defineKind, field, optional, hole, doc, keysOf, daysBetween, KindName, RoleField, ChangeWay, ActorField, type Delegation, type Node, type SignatureType, type Provides,
+  HoleCode,
+} from "../trame/kernel"
 import { declaredHandles } from "./actor"
 import words from "./words"
 
@@ -38,6 +41,19 @@ const kind = defineKind({
   edges: {},
   // Who holds it, and who may act for them in it until when (C4): what people decide, which a publication freezes.
   changes: { [F.people]: ChangeWay.chosen, [F.notAuthor]: ChangeWay.chosen, [F.delegations]: ChangeWay.chosen },
+
+  // Wired, a role gives its people with the identities each has elsewhere (D2, since g148): a program of the SDLC names
+  // them to a platform (who approves a GitHub environment) without copying them. None known without the graph.
+  provide: (self, ctx) => {
+    const isText = (x: unknown): x is string => ctx.g?.lib.values.isText(x) ?? false
+    const actors = ctx.g?.all(KindName.actor).nodes() ?? []
+    return {
+      [F.people]: peopleOf(self, isText).map((handle) => {
+        const identities = actors.find((a) => a.field(ActorField.handle) === handle)?.field(ActorField.identities)
+        return { handle, identities: ctx.g?.lib.values.isObject(identities) ? (identities as Readonly<Record<string, string>>) : {} }
+      }),
+    }
+  },
 
   holes: (self, g) => {
     const { counts, values, texts, lists, dates } = g.lib
@@ -94,8 +110,13 @@ interface RoleInput {
   delegations?: readonly Delegation[]
 }
 
+/** A role as a program receives it: its people, each with its identities elsewhere (its login on GitHub). */
+export interface RoleGiven {
+  readonly people: readonly { readonly handle: string; readonly identities: Readonly<Record<string, string>> }[]
+}
+
 /** `role({ owner, people: ["Anne"], notAuthor: true, delegations: [{ agent: "Ben", for: "Anne", until: "2026-12-31" }] })` */
-export function role(input: RoleInput): Node<typeof KindName.role> {
+export function role(input: RoleInput): Node<typeof KindName.role> & Provides<RoleGiven> {
   return kind(input as never) as never
 }
 

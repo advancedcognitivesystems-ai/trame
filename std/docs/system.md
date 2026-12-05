@@ -23,13 +23,13 @@ Source: POSIX.1-2017, exit(); ISO C, EXIT_SUCCESS and EXIT_FAILURE · `https://p
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Build](../.trame/commands/docs/commands.md#Build), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [Commands, their lines read and their answers written](tooling.md#CommandLines), [Commands run in the engine](tooling.md#CommandsInTheEngine), [Node's command line](tooling.md#NodeProgramCommands), [Programs run by Node](tooling.md#NodeProgramRuns), [Programs run in memory](tooling.md#ProgramRunsInMemory)
+- Used by: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Build](../.trame/commands/docs/commands.md#Build), [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Payload](../.trame/commands/docs/commands.md#Payload), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [View](../.trame/commands/docs/commands.md#View), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [A payload of the graph](../.trame/commands/docs/scenarios.md#PayloadOfTheSmallProject), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [Without a build, a plan says so](../.trame/commands/docs/scenarios.md#PlanWithoutABuild), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A view answers its document](../.trame/commands/docs/scenarios.md#ViewAnswersItsDocument), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects), [Commands, their lines read and their answers written](tooling.md#CommandLines), [Commands run in the engine](tooling.md#CommandsInTheEngine), [Node's command line](tooling.md#NodeProgramCommands), [Programs run by Node](tooling.md#NodeProgramRuns), [Programs run in memory](tooling.md#ProgramRunsInMemory)
 
 <a id="NodeArguments"></a>
 
 ### Node.js process arguments
 
-`NodeArguments` · `src/system.ts:46`
+`NodeArguments` · `src/system.ts:47`
 
 What process.argv holds: the path of Node, then the path of the script being run, then the arguments given to it.
 
@@ -48,7 +48,7 @@ Source: Node.js documentation, process.argv · `https://nodejs.org/api/process.h
 
 ### Node.js command line and child processes
 
-`NodeCli` · `src/system.ts:98`
+`NodeCli` · `src/system.ts:99`
 
 How a program is run by Node: a module imported before it, the warnings silenced; how a child shares the terminal.
 
@@ -64,13 +64,13 @@ Source: Node.js documentation: Command-line API (--import, NODE_NO_WARNINGS), ch
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [Programs run by Node](tooling.md#NodeProgramRuns)
+- Used by: [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [Programs run by Node](tooling.md#NodeProgramRuns)
 
 <a id="NodeEncodings"></a>
 
 ### Node.js character encodings
 
-`NodeEncodings` · `src/system.ts:136`
+`NodeEncodings` · `src/system.ts:137`
 
 The names Node gives to the encodings in which it reads and writes text (fs.readFileSync, Buffer).
 
@@ -83,13 +83,13 @@ Source: Node.js documentation, Buffer: buffers and character encodings · `https
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [Attribution](../.trame/judgment/docs/seals.md#Attribution), [The machine's files](tooling.md#MachineFiles)
+- Used by: [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [Attribution](../.trame/judgment/docs/seals.md#Attribution), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The machine's files](tooling.md#MachineFiles)
 
 <a id="NodeEvents"></a>
 
 ### Node.js events
 
-`NodeEvents` · `src/system.ts:78`
+`NodeEvents` · `src/system.ts:79`
 
 The events a program listens to on Node's streams, child processes, requests and process.
 
@@ -107,13 +107,13 @@ Source: Node.js documentation: stream.Readable ('data', 'close', 'error'), Child
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [A server in memory](running.md#ServerInMemory), [Running, in memory](scenarios.md#RunningInMemory), [Programs run by Node](tooling.md#NodeProgramRuns)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [The automatic merge, by GitHub's command line](repository.md#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](repository.md#AutoMergeInAClaudeSession), [Git's branches](repository.md#GitCliBranches), [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests), [GitHub's command line](repository.md#GitHubCliRepository), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [A server in memory](running.md#ServerInMemory), [Running, in memory](scenarios.md#RunningInMemory), [Programs run by Node](tooling.md#NodeProgramRuns)
 
 <a id="NodeModuleSpecifiers"></a>
 
 ### Node.js module specifiers
 
-`NodeModuleSpecifiers` · `src/system.ts:117`
+`NodeModuleSpecifiers` · `src/system.ts:118`
 
 How an import names a module: a relative specifier starts from the importing file; any other names a package, a built-in module (node:fs) or an import map entry (#trame/kernel).
 
@@ -135,7 +135,7 @@ Source: Node.js documentation, ECMAScript modules: Terminology (relative, bare a
 
 ### Node.js process and console
 
-`NodeProcessApi` · `src/system.ts:61`
+`NodeProcessApi` · `src/system.ts:62`
 
 What a program reads and sets on Node's process, and how it prints a line.
 
@@ -155,7 +155,7 @@ Source: Node.js documentation: process (process.exitCode), console (console.log)
 
 ### npm's command line
 
-`NpmCli` · `src/system.ts:151`
+`NpmCli` · `src/system.ts:152`
 
 The registry's reports, asked of npm in a project: its audit and its outdated packages, in JSON.
 
@@ -178,7 +178,7 @@ Source: npm documentation: npm install, npm audit, npm outdated (--json) · `htt
 
 ### npm's manifest
 
-`NpmManifest` · `src/system.ts:172`
+`NpmManifest` · `src/system.ts:173`
 
 The file where a project names the packages it depends on, each at its version, for npm to install them, and its import map: where the specifiers it opens with # lead.
 
@@ -202,16 +202,17 @@ Source: npm documentation: package.json (dependencies); Node.js documentation, P
 
 The signals a program forwards to the one it runs, and the error that says the reader of its output went away.
 
-Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot) · `https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html`
+Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot, dot-dot) · `https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html`
 
 | Constant | Value | Meaning |
 |---|---|---|
 | `currentDirectory` | `.` | The directory a path starts from: a command in it is run as ./name |
 | `slash` | `/` | Separates the components of a pathname: a directory and what it holds |
+| `parentDirectory` | `..` | The directory above, as a component of a path (dot-dot) |
 | `interrupt` | `SIGINT` | The interruption asked from the terminal (Ctrl-C) |
 | `terminate` | `SIGTERM` | The polite request to end |
 | `brokenPipe` | `EPIPE` | Writing to a pipe that nobody reads any more (the output piped into head, say) |
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
-- Used by: [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Programs run by Node](tooling.md#NodeProgramRuns)
+- Used by: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [Programs run by Node](tooling.md#NodeProgramRuns)

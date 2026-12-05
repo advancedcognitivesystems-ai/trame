@@ -1,0 +1,54 @@
+# Written by trame ship from the graph, for the shipment "The site on GitHub Pages" of .
+# From the artefact sdlc.SiteWorkflow and its settings sdlc.SiteOnGitHub declared in src/sdlc.ts
+# Do not edit: change those nodes, then ship.
+name: The site on GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  ship:
+    environment: github-pages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - run: npm ci
+        working-directory: std
+      - run: npm ci
+        working-directory: ci
+      - run: npm ci
+        working-directory: libs/team
+      - run: npm ci
+        working-directory: libs/data
+      - run: npm ci
+        working-directory: libs/machine
+      - run: npm ci
+        working-directory: libs/judgment
+      - run: npm ci
+        working-directory: libs/commands
+      - run: npm ci
+        working-directory: libs/documents
+      - run: npm ci
+        working-directory: examples/reservations
+      - run: npm ci
+        working-directory: apps/poselia
+      - run: "./trame.sh ship SiteOnPages --by github-actions --for \"${{ github.actor }}\""
+        working-directory: "."
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - run: "./trame.sh evidence SiteFiles passed --by github-actions --for \"${{ github.actor }}\" --url \"${{ steps.deployment.outputs.page_url }}\""
+        working-directory: "."

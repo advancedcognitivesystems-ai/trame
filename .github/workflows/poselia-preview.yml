@@ -9,6 +9,9 @@ on:
       - main
 permissions:
   contents: read
+  actions: read
+  id-token: write
+  attestations: write
 jobs:
   ship:
     runs-on: ubuntu-24.04
@@ -23,7 +26,7 @@ jobs:
         working-directory: apps/poselia
       - run: npx playwright install --with-deps chromium
         working-directory: apps/poselia
-      - run: "../../trame.sh ship Preview --by \"${{ github.actor }}\""
+      - run: "../../trame.sh ship Preview --by github-actions --for \"${{ github.actor }}\""
         working-directory: apps/poselia
       - id: delivered
         uses: actions/upload-artifact@v4
@@ -32,11 +35,68 @@ jobs:
           path: |
             apps/poselia/dist/poselia.html
           retention-days: 30
-      - run: "../../trame.sh evidence PageFile passed --by \"${{ github.actor }}\" --url \"${{ steps.delivered.outputs.artifact-url }}\""
+      - run: "../../trame.sh evidence PageFile passed --by github-actions --for \"${{ github.actor }}\" --url \"${{ steps.delivered.outputs.artifact-url }}\""
         working-directory: apps/poselia
+      - uses: actions/attest@v4
+        with:
+          subject-path: |
+            apps/poselia/evidence/**
+            apps/poselia/dist/poselia.html
       - uses: actions/upload-artifact@v4
         if: "always()"
         with:
           name: Preview-evidence
+          path: apps/poselia/evidence
+          retention-days: 90
+  public:
+    needs: ship
+    environment: poselia-public
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: "."
+      - run: npm ci
+        working-directory: apps/poselia
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/poselia
+      - uses: actions/download-artifact@v4
+        with:
+          name: Preview-evidence
+          path: apps/poselia/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: Preview
+          path: apps/poselia/dist
+      - run: |
+          who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] | select(.state == "approved")][0].user.login // empty')"
+          test -n "$who"
+          ../../trame.sh evidence ApprovedForThePublic passed --by github-actions --for "$who"
+        working-directory: apps/poselia
+        env:
+          GH_TOKEN: "${{ github.token }}"
+      - run: "../../trame.sh ship PublicVersion --by github-actions --for \"${{ github.actor }}\""
+        working-directory: apps/poselia
+      - id: delivered
+        uses: actions/upload-artifact@v4
+        with:
+          name: PublicVersion
+          path: |
+            apps/poselia/dist/poselia.html
+          retention-days: 30
+      - run: "../../trame.sh evidence PageFile passed --by github-actions --for \"${{ github.actor }}\" --url \"${{ steps.delivered.outputs.artifact-url }}\""
+        working-directory: apps/poselia
+      - uses: actions/attest@v4
+        with:
+          subject-path: |
+            apps/poselia/evidence/**
+            apps/poselia/dist/poselia.html
+      - uses: actions/upload-artifact@v4
+        if: "always()"
+        with:
+          name: PublicVersion-evidence
           path: apps/poselia/evidence
           retention-days: 90

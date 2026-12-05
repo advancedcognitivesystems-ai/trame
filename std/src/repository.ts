@@ -8,7 +8,8 @@ import { port } from "#trame/kinds/port"
 import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { adr } from "#trame/kinds/adr"
-import { NodeCli, NodeEvents, ExitStatus } from "./system"
+import { decision } from "#trame/kinds/decision"
+import { NodeCli, NodeEvents, ExitStatus, NodeEncodings } from "./system"
 import { Texts, ValueTypes } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
@@ -128,6 +129,77 @@ export const RepositoryCompared = fn({
   },
 })
 
+/**
+ * A deployment environment of a repository on GitHub, as a project decides it (D2, std 0.38.0): its name, who must
+ * approve a job that deploys to it (their logins on GitHub), the one branch it deploys from.
+ */
+export interface EnvironmentSettings {
+  readonly name: string
+  readonly reviewers: readonly string[]
+  readonly branch: string
+}
+
+/** An environment as it is, read back: who must approve a job that deploys to it, the branches it deploys from. */
+export interface EnvironmentState {
+  readonly reviewers: readonly string[]
+  readonly branches: readonly string[]
+}
+
+/**
+ * The parts of an environment
+ * What an environment read back is compared on, each with what it says.
+ */
+export const EnvironmentParts = vocabulary({
+  owner: "trame",
+  serves: [RealizedOnce],
+  words: {
+    exists: "Whether the environment exists",
+    reviewers: "Who must approve a job that deploys to it",
+    branches: "The branches it deploys from: only the one decided",
+  },
+})
+export type EnvironmentPart = ProvidedBy<typeof EnvironmentParts>[number]
+
+/** A part of an environment that the repository does not hold as decided: what was decided, what was found. */
+export interface EnvironmentDifference {
+  readonly part: EnvironmentPart
+  readonly decided: unknown
+  readonly found: unknown
+}
+
+/**
+ * An environment compared with its settings
+ * The parts of an environment read back that do not hold as decided: it exists, the same reviewers in any order, and
+ * the one branch decided. Nothing when it holds them all.
+ */
+export const EnvironmentCompared = fn({
+  owner: "trame",
+  serves: [RealizedOnce],
+  deps: { parts: EnvironmentParts },
+  body: ({ parts }) => {
+    const [exists, reviewers, branches] = parts
+    const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x))
+    return (settings: EnvironmentSettings, state: EnvironmentState | undefined): readonly EnvironmentDifference[] => {
+      if (state === undefined) return [{ part: exists, decided: settings.name, found: undefined }]
+      return [
+        ...(sameSet(settings.reviewers, state.reviewers) ? [] : [{ part: reviewers, decided: settings.reviewers, found: state.reviewers }]),
+        ...(sameSet([settings.branch], state.branches) ? [] : [{ part: branches, decided: [settings.branch], found: state.branches }]),
+      ]
+    }
+  },
+})
+
+/**
+ * Where an identity is kept
+ * The places an actor of the graph is known elsewhere, as its identities name them (libs/team: a person's login on
+ * GitHub): what a program reads to name a person to a platform.
+ */
+export const IdentityPlaces = vocabulary({
+  owner: "trame",
+  serves: [RealizedOnce],
+  words: { github: "Its login on GitHub" },
+})
+
 /** What a repository on GitHub is asked: to take the settings a project decides, and what its settings are. */
 export interface Repository {
   /**
@@ -137,6 +209,13 @@ export interface Repository {
   apply(repository: string, settings: RepositorySettings): Promise<string | undefined>
   /** The repository's settings as they are, for the branch, its pages when asked; nothing when they cannot be read. */
   read(repository: string, branch: string, pages: boolean): Promise<RepositoryState | undefined>
+  /**
+   * Sets a deployment environment as its settings say (D2, std 0.38.0): who must approve a job that deploys to it, the
+   * one branch it deploys from. The call that failed, by its path; nothing when every call was made.
+   */
+  environment(repository: string, settings: EnvironmentSettings): Promise<string | undefined>
+  /** A deployment environment as it is; nothing when it does not exist or cannot be read. */
+  readEnvironment(repository: string, name: string): Promise<EnvironmentState | undefined>
 }
 
 /**
@@ -146,7 +225,10 @@ export interface Repository {
  */
 export const RepositoryApi = port<Repository>({
   owner: "trame",
-  declaredEffects: { apply: ["process", "network", "asynchronous"], read: ["process", "network", "asynchronous"] },
+  declaredEffects: {
+    apply: ["process", "network", "asynchronous"], read: ["process", "network", "asynchronous"],
+    environment: ["process", "network", "asynchronous"], readEnvironment: ["process", "network", "asynchronous"],
+  },
 })
 
 /**
@@ -159,7 +241,7 @@ export const RepositoryApi = port<Repository>({
 export const GitHubRepositoryApi = standard({
   owner: "trame",
   serves: [CitedNotCopied],
-  source: "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input)",
+  source: "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
   url: "https://docs.github.com/en/rest/repos/rules",
   constants: {
     program: { value: "gh", meaning: "GitHub's command line, with the token of the person who runs it" },
@@ -207,7 +289,19 @@ export const GitHubRepositoryApi = standard({
     context: { value: "context", meaning: "A check, by the name of the job that runs it" },
     buildType: { value: "build_type", meaning: "How the pages are built" },
     workflow: { value: "workflow", meaning: "By a workflow" },
-    id: { value: "id", meaning: "The identifier of a ruleset" },
+    id: { value: "id", meaning: "The identifier of a ruleset, or of a user" },
+    environments: { value: "/environments/", meaning: "After the repository, before an environment's name: a deployment environment" },
+    branchPolicies: { value: "/deployment-branch-policies", meaning: "After an environment: the branches it deploys from" },
+    users: { value: "users/", meaning: "Before a login: a user of GitHub" },
+    reviewers: { value: "reviewers", meaning: "Who must approve a job that deploys to an environment" },
+    reviewer: { value: "reviewer", meaning: "In a rule that protects an environment: one who approves" },
+    user: { value: "User", meaning: "The type of a reviewer who is a person" },
+    login: { value: "login", meaning: "A user's login" },
+    protectionRules: { value: "protection_rules", meaning: "What protects an environment, as GitHub gives it" },
+    branchPolicy: { value: "deployment_branch_policy", meaning: "From which branches an environment deploys" },
+    protectedBranches: { value: "protected_branches", meaning: "Whether it deploys from every protected branch" },
+    customPolicies: { value: "custom_branch_policies", meaning: "Whether it deploys from the branches its policies name" },
+    policies: { value: "branch_policies", meaning: "The policies listed, as GitHub gives them" },
   },
 })
 
@@ -244,7 +338,7 @@ export const RepositoryKept = port<RepositoryScript>({ owner: "trame", declaredE
  * In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the
  * deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said,
  * the pages as said; reading gives back what the repository is, protected by nothing until something was applied or
- * set, its pages only when asked.
+ * set, its pages only when asked; an environment set is read back as set, none before.
  */
 export const RepositoryInMemory = fn({
   owner: "trame", implements: [RepositoryApi, RepositoryKept], serves: [RealizedOnce],
@@ -252,7 +346,13 @@ export const RepositoryInMemory = fn({
     const states = new Map<string, RepositoryState>()
     const applied: { repository: string; settings: RepositorySettings }[] = []
     const none: RepositoryState = { methods: [], autoMerge: false, deletesMerged: false, protected: false, checks: [], upToDate: false }
+    const environments = new Map<string, EnvironmentState>()
     return {
+      environment: async (repository: string, settings: EnvironmentSettings) => {
+        environments.set(repository + settings.name, { reviewers: settings.reviewers, branches: [settings.branch] })
+        return undefined
+      },
+      readEnvironment: async (repository: string, name: string) => environments.get(repository + name),
       apply: async (repository: string, settings: RepositorySettings) => {
         applied.push({ repository, settings })
         const { method, autoMerge, deletesMerged, approvals, checks, upToDate, pages } = settings
@@ -624,7 +724,8 @@ export const PullRequestsInMemory = fn({
 /**
  * A repository is set by its project's graph
  * The settings of a repository are a decision of the project's graph, applied through a port of the library and read
- * back: realized once for a machine (GitHub's command line) and once in memory.
+ * back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments
+ * (std 0.38.0): who approves a job that deploys there, and from which branch.
  */
 export const RepositoryThroughItsApi = adr({
   owner: "trame",
@@ -635,5 +736,143 @@ export const RepositoryThroughItsApi = adr({
     "A writer in ci": "a program that calls GitHub is code a project runs and verifies, not a file a place runs",
   },
   serves: [RealizedOnce],
-  appliedBy: [MergeMethods, RepositoryParts, RepositoryCompared, RepositoryApi, GitHubCliRepository, RepositoryKept, RepositoryInMemory],
+  appliedBy: [MergeMethods, RepositoryParts, RepositoryCompared, EnvironmentParts, EnvironmentCompared, IdentityPlaces, RepositoryApi, GitHubCliRepository, RepositoryKept, RepositoryInMemory],
+})
+
+// The runs of a workflow (D2, std 0.39.0): what a run kept as evidence on GitHub, each file with whether GitHub attested
+// it was made by the repository's workflows, which a command brings back into the project through a pull request.
+
+/**
+ * A site on GitHub Pages
+ * What GitHub Pages serves a directory of a site by: the file it opens when an address names the directory.
+ */
+export const GitHubPagesSite = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source",
+  url: "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+  constants: {
+    index: { value: "index.html", meaning: "The file served for the address of a directory" },
+  },
+})
+
+/**
+ * The artefact that keeps a shipment's evidence
+ * On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then
+ * the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
+ */
+export const EvidenceArtefacts = decision<{ joint: string; word: string }>({
+  owner: "trame",
+  value: { joint: "-", word: "evidence" },
+  rejected: {
+    "The shipment's name alone": "it names the artefact that holds what the shipment ships",
+    "A name each project decides": "bring-back would have to be told, for each project, what its writer already knows",
+  },
+})
+
+/** A file a run kept: its path in its artefact, its text, and whether GitHub attested it for the repository. */
+export interface FileKept {
+  readonly path: string
+  readonly text: string
+  readonly attested: boolean
+}
+
+/** An artefact a run kept: its name and its files. */
+export interface RunKept {
+  readonly artefact: string
+  readonly files: readonly FileKept[]
+}
+
+/** What is asked of the runs of a repository's workflows. */
+export interface WorkflowRuns {
+  /**
+   * The artefacts of a run that keep a shipment's evidence (named as EvidenceArtefacts says), their files read, each
+   * with whether GitHub attested it for the repository; nothing when the run cannot be read or kept none.
+   */
+  kept(repository: string, run: string): Promise<readonly RunKept[] | undefined>
+}
+
+/**
+ * The runs of a repository
+ * What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
+ */
+export const Runs = port<WorkflowRuns>({ owner: "trame", declaredEffects: { kept: ["process", "network", "read", "write", "asynchronous"] } })
+
+/**
+ * GitHub's runs and attestations
+ * The commands that download the artefacts of a run, each into a directory named after it, and verify a file's
+ * attestation for a repository (Sigstore, GitHub's artifact attestations).
+ */
+export const GitHubRunsCli = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
+  url: "https://cli.github.com/manual/gh_attestation_verify",
+  constants: {
+    program: { value: "gh", meaning: "GitHub's command line, with the token of whoever runs it" },
+    run: { value: "run", meaning: "The runs of workflows" },
+    download: { value: "download", meaning: "Downloads a run's artefacts, each into a directory named after it" },
+    repo: { value: "--repo", meaning: "The repository, owner/name" },
+    pattern: { value: "--pattern", meaning: "The artefacts whose names match, as a glob" },
+    dir: { value: "--dir", meaning: "Where they are downloaded" },
+    attestation: { value: "attestation", meaning: "The attestations of artefacts" },
+    verify: { value: "verify", meaning: "Verifies a file's attestation: it ends well when GitHub attested it for the repository" },
+    any: { value: "*", meaning: "In a pattern of names, any characters (a glob, as gh run download --pattern reads it)" },
+    prefix: { value: "trame-run-", meaning: "Before the name of the directory a run is downloaded into, in the machine's temporary directory" },
+  },
+})
+
+/**
+ * GitHub's command line, for runs
+ * Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, in the machine's temporary directory, reads
+ * each file, verifies each file's attestation for the repository, then removes the directory.
+ */
+export const GitHubCliRuns = implementation({
+  owner: "trame", implements: [Runs],
+  deps: { gh: GitHubRunsCli, named: EvidenceArtefacts, cli: NodeCli, events: NodeEvents, exit: ExitStatus, encodings: NodeEncodings, texts: Texts },
+  body: code.file("./code/tooling/github-cli-runs.ts"),
+})
+
+/** What a scenario sets of the runs kept in memory: what a run kept. */
+export interface RunsScript {
+  keep(repository: string, run: string, kept: readonly RunKept[]): void
+}
+
+/**
+ * The runs a scenario keeps
+ * What a scenario sets of a run kept in memory.
+ */
+export const RunsKept = port<RunsScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Runs kept in memory
+ * In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
+ */
+export const RunsInMemory = fn({
+  owner: "trame", implements: [Runs, RunsKept], serves: [RealizedOnce],
+  body: () => {
+    const runs = new Map<string, readonly RunKept[]>()
+    return {
+      kept: async (repository: string, run: string) => runs.get(repository + run),
+      keep: (repository: string, run: string, kept: readonly RunKept[]) => void runs.set(repository + run, kept),
+    }
+  },
+})
+
+/**
+ * What a run kept comes back by a pull request
+ * The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back
+ * into the project, refused while a file is not attested for the repository, and the project's evidence reaches main
+ * by a pull request, as any change (D2).
+ */
+export const RunsBroughtBack = adr({
+  owner: "trame",
+  context: "A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.",
+  consequences: "The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.",
+  rejected: {
+    "A branch only the runner writes": "the engine would read evidence from two places, and nothing would review what it adds",
+    "A pull request the runner opens": "a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [EvidenceArtefacts, Runs, GitHubCliRuns, RunsKept, RunsInMemory],
 })

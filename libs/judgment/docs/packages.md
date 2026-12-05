@@ -35,14 +35,14 @@ The commands every project runs, which the library takes.
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.9.0`
+- Version: `0.12.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.9.0`
+- Its path: `../../ci/releases/0.12.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -76,13 +76,13 @@ The documents' renderers and page, which the library takes.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `147`
+- Version: `151`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g147`
+- Its path: `../../generations/g151`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -117,13 +117,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards its seal cites.
 
 - Name: `std`
-- Version: `0.37.0`
+- Version: `0.40.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.37.0`
+- Its path: `../../std/releases/0.40.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

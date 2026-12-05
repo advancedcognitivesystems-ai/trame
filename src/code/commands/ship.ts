@@ -5,11 +5,12 @@
 // hold, it says which and refuses; otherwise it runs the programs that deploy it and writes the shipment's dossier. The
 // programs of the SDLC are assembled for the shipment's environment. An artefact a shipment that precedes this one
 // shipped first is promoted, not built again: the file as it is must be the one last built, which that shipment shipped
-// (C2, since g103); once deployed, each artefact records that this shipment shipped it, as which file.
+// (C2, since g103); once deployed, each artefact records that this shipment shipped it, as which file. A program it runs
+// is given the person who ships, and whom for, when its line declares them (since g150).
 
 import {
   KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, SignatureType, TriggerType, PipelineStage,
-  type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
+  CheckEdge, RoleField, daysBetween, type Delegation, type ProvidedBy, type View, type Compilation, type Pipeline, type RunPlan, type DeployedResult, type LanguageDescription,
 } from "../../../trame/kernel"
 import type { GnuPositions } from "#std/text"
 import type { Api as ProjectPageApi } from "../page/project-page"
@@ -27,10 +28,13 @@ import type { Api as EnginesApi } from "../engine/engine-fingerprint"
 import type { Api as RunPlanApi } from "./run-plan"
 import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as ReaderApi } from "../syntax/reader"
+import type { Api as PersonApi } from "./program-person"
 
 export interface Deps {
   /** The page's program as the project assembles it, which the engine's API gives a command that writes a page (since g139). */
   page: ProjectPageApi
+  /** What a program it runs is given of the person who ships, and whom for, when its line declares them (since g150). */
+  person: PersonApi
   /** The engine's reader: what a writer writes in a language Trame reads is read back before it is written (since g145). */
   reader: ReaderApi
   /** How a place in a text is written (line:column). */
@@ -105,6 +109,22 @@ const body = (deps: Deps): Handler => async (req) => {
   if (pipeline.errors.length) return refuse(o, [...pipeline.errors])
   const { environment } = pipeline
 
+  // Given for someone (--for, C4): a check a role signs is theirs only if they hold the role, and the agent who runs it
+  // acts for them under a delegation of the role still in force (since g148: a runner of GitHub, D2), as trame evidence asks.
+  if (o.for !== undefined) {
+    for (const step of stepsOf(pipeline, PipelineStage.check)) {
+      const role = head(out(step.node, CheckEdge.by))
+      if (!role) continue
+      const people = role.field(RoleField.people)
+      const listed = Array.isArray(people) ? people.filter(deps.values.isText) : []
+      if (!listed.includes(o.for)) return refuse(o, [messages.notOfTheRole(o.for, role.title, listed)])
+      const declared = role.field(RoleField.delegations)
+      const delegations = (Array.isArray(declared) ? declared : []) as Delegation[]
+      const inForce = delegations.filter((d) => d.agent === by && d.for === o.for && deps.values.isText(d.until) && daysBetween(o.today, d.until) >= zero)
+      if (!inForce.length) return refuse(o, [messages.notDelegated(by, o.for, role.title)])
+    }
+  }
+
   // The foundations first, which no policy chooses: no literal in a body, a sound graph. What an obligation finds wrong
   // (a check that failed, a rule broken) is judged after the checks run again.
   const foundations = (p: Pipeline) => stepsOf(p, PipelineStage.prove).find((s) => s.origin?.foundations)?.origin?.foundations?.problems ?? zero
@@ -151,7 +171,7 @@ const body = (deps: Deps): Handler => async (req) => {
     const component = head(out(entry, EdgeName.partOf))
     if (!component) return exitStatus.failure
     const trigger = entry.field(EntryField.trigger) as Trigger | undefined
-    const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...forwarded]
+    const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...deps.person.given(trigger, by, o.for), ...forwarded]
     const made = await assembledProgram(component)
     // A program whose commands run in the engine (since g119): imported here, with the engine's API (since g124).
     if (made.inTheEngine) return deps.currentProcess.runHere(made.program, args, deps.preparation.api({ o, ctx: { c, comp }, page: () => deps.page.script(o, { c, comp }) }))
@@ -195,7 +215,10 @@ const body = (deps: Deps): Handler => async (req) => {
       const wired = await comp.wire([{ name: producer.ref, node: producer }, ...(settings ? [{ name: settings.ref, node: settings }] : [])], undefined)
       const write = wired[producer.ref] as (plan: RunPlan, settings: unknown) => string
       const file = join(o.root, step.path!)
-      const text = write(deps.runPlan(o.root, comp, pipelineOf(comp, runs), step.node, file), settings ? wired[settings.ref] : undefined)
+      // The stages that follow (D2, since g148), each with its own plan, in the order the artefact names them.
+      const plan = (shipment: View) => deps.runPlan(o.root, comp, pipelineOf(comp, shipment), step.node, file)
+      const then = out(step.node, ArtifactEdge.thenRuns).map(plan)
+      const text = write({ ...plan(runs), ...(then.length ? { then } : {}) }, settings ? wired[settings.ref] : undefined)
       // What it writes in a language Trame reads (YAML, Bash: std's since 0.36.0) is read back before it is written, as the
       // examples of its writer are (P4, since g145): a file that does not follow the language's grammar is refused.
       const [language] = out(producer, EdgeName.language)

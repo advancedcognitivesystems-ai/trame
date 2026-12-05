@@ -28,6 +28,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runsOn | ubuntu-24.04 |
 | node | 22 |
 | artefacts | { days: 30 } |
+| runner | github-actions |
 | pullRequest | { review: false, merge: onceItHoldsUnlessDecided } |
 
 - Decided by: trame
@@ -47,7 +48,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Path: `../.github/workflows/ci-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 5 December 2026 by claude, fingerprint `8bb6276874b37e8ac039e45d1a6a7b2cff5f7a807930ad6365790a4bdd236d27`.
+Built 5 December 2026 by claude, fingerprint `df13f16c87aab4a3486b4a83b02366491282c2d9be8060485da967211572dba4`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `3e3ac63528412d53e6060a55f43590868dd88723beb6638063ef809b7d9bab55`.
 
@@ -77,6 +78,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 4 December 2026, f
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `8bb6276874b37e8ac039e45d1a6a7b2cff5f7a807930ad6365790a4bdd236d27`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `df13f16c87aab4a3486b4a83b02366491282c2d9be8060485da967211572dba4`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](github.md#GitHubWorkflow)
 - Runs elsewhere: [The next version](#NextVersion)
@@ -93,7 +96,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 1 December 2026 by claude, fingerprint `d7396878dfe93b324b041874ef50d3770984ada7cfea9c2da11347fcd97981ec`.
+Built 5 December 2026 by claude, fingerprint `92755b6f55e90194a6d83f4f7c597e603a144550b22468c60660f81f88a81d5f`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `7062b1ff96ea931545cd68533926942458ca5021f1a282cc24383a01b878080f`.
 
@@ -114,6 +117,12 @@ Shipped by [The next version](#NextVersion) 19 November 2026, fingerprint `d471c
 Shipped by [The next version](#NextVersion) 22 November 2026, fingerprint `0317422654508510fbb6b2298478abeea5b52acba207c7814891f84205b96641`.
 
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `d7396878dfe93b324b041874ef50d3770984ada7cfea9c2da11347fcd97981ec`.
+
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `1e4d5bb69c72048e4fe7b9c108a9439ad8ac6ad6c7dde2650fbac7cf65c94b2c`.
+
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `6b551f795232cfea64531bfc7db855dc394a97eed258a855f7591b35e55e6464`.
+
+Shipped by [The next version](#NextVersion) 5 December 2026, fingerprint `92755b6f55e90194a6d83f4f7c597e603a144550b22468c60660f81f88a81d5f`.
 
 - Owner: trame
 - A version of the project: true
@@ -138,7 +147,7 @@ A version of the library of writers, for the projects that import it: shipped by
 | [A script of Bash](shell.md#ShellScript) | **held** | required |
 | [A YAML document](yaml.md#YamlDocument) | **held** | required |
 
-Shipped 1 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-01-239caaaa.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-05-8e95fcb2.json`.
 
 - Owner: trame
 - Ships: [The library of writers](#TheLibrary)
@@ -159,7 +168,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-d5de79ea.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-7c350562.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

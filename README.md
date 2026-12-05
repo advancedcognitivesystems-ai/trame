@@ -429,7 +429,16 @@ each obligation with its status, its evidence and the obligation of the policy t
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
 of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a
 card of a check made by hand, a review or an adoption shows "Give evidence", whose form the engine records as the
-command does.
+command does. A workflow of GitHub Actions runs the stages after its shipment, a job each behind a GitHub environment
+whose approval is the evidence of a check made by hand; the runner records as itself for the person who started it,
+under a delegation of the role, and GitHub attests what a job made (D2, g148, ci 0.10.0, std 0.38.0). What a run
+recorded there comes back by std's command `trame bring-back <run>` (g149, std 0.39.0): each artefact that keeps a
+shipment's evidence is downloaded, refused unless GitHub attests every file for the repository, and handed to the
+engine, which adds the records the project does not hold, sealed as they were; a pull request brings them into main.
+The repository's site on GitHub Pages is described by Trame's graph (std 0.40.0, ci 0.12.0): std's command `make-site`
+exports each project's graph into it and has each app given to it by its own project's shipment, which follows the
+shipment that made it public (Poselia's `OnTheSite` after `PublicVersion`), and its workflow deploys it at each push on
+main; `trame ship` gives such a program the person who ships when its line declares `--by` and `--for` (g150).
 
 The pipeline is computed once, by the engine (g63, `ShipmentPipeline`, given to the views as `Compilation.pipeline`):
 `trame ship` runs it, and the view **pipelines** (`docs/pipelines.md`, and the page) shows it for each shipment: a

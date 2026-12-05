@@ -148,7 +148,7 @@ export const VersionOrder = fn({
  * repository, at the version it froze.
  */
 export const StandardLibrary = pkg({
-  owner: "trame", packageName: "std", version: "0.37.0", joins: "library", from: "path", at: "std/releases/0.37.0", serves: [SingleSource],
+  owner: "trame", packageName: "std", version: "0.40.0", joins: "library", from: "path", at: "std/releases/0.40.0", serves: [SingleSource],
 })
 
 /**
@@ -158,7 +158,7 @@ export const StandardLibrary = pkg({
  * Trame's graph (D1).
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.9.0", joins: "library", from: "path", at: "ci/releases/0.9.0", serves: [SingleSource],
+  owner: "trame", packageName: "ci", version: "0.12.0", joins: "library", from: "path", at: "ci/releases/0.12.0", serves: [SingleSource],
 })
 
 /**

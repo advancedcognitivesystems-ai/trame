@@ -2,7 +2,7 @@
 // It started as a port of the bootstrap's command line (trame/cli.ts): same options, same order of checks.
 
 import { ViewRefusal, ViewScope, withEngine } from "../../../trame/kernel"
-import type { AmendmentAnswer, AmendmentAsked, AnyNode, EvidenceAnswer, EvidenceAsked, Compilation, CompiledProject, Document, EngineApi, LanguageReader, TextReader, ProvidedBy, Severity, View, ViewAnswer } from "../../../trame/kernel"
+import type { AmendmentAnswer, AmendmentAsked, AnyNode, BroughtAnswer, BroughtBack, EvidenceAnswer, EvidenceAsked, Compilation, CompiledProject, Document, EngineApi, LanguageReader, TextReader, ProvidedBy, Severity, View, ViewAnswer } from "../../../trame/kernel"
 import type { Clock, FileReading, Layout, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { Api as CompilerApi, Compiled, Loaded } from "../engine/compiler"
@@ -81,10 +81,14 @@ export type Amending = (asked: AmendmentAsked) => Promise<AmendmentAnswer>
 /** What records evidence a person gives on the project a command runs for, which the dispatch gives the API (since g146). */
 export type Giving = (asked: EvidenceAsked) => Promise<EvidenceAnswer>
 
-/** What a person may do to the project a command runs for through the API: amend a value, give evidence. */
+/** What adds what a run elsewhere recorded to the project a command runs for (since g149, D2). */
+export type Bringing = (brought: BroughtBack) => Promise<BroughtAnswer>
+
+/** What a person may do to the project a command runs for through the API: amend a value, give evidence, bring it back. */
 export interface Acts {
   amend?: Amending
   evidence?: Giving
+  bringBack?: Bringing
 }
 
 export interface Options {
@@ -371,6 +375,7 @@ const body = (deps: Deps) => {
       },
       ...(acts.amend === undefined ? {} : { amend: acts.amend }),
       ...(acts.evidence === undefined ? {} : { evidence: acts.evidence }),
+      ...(acts.bringBack === undefined ? {} : { bringBack: acts.bringBack }),
     }
   }
 

@@ -42,6 +42,9 @@ const body = (deps: Deps) => {
     /** The file of the SDLC's evidence. */
     file: (root: string) => join(root, layout.evidence, records.evidence + layout.evidenceExtension),
 
+    /** Where the shipments' dossiers are. */
+    dossiers: (root: string) => join(root, layout.evidence, records.dossiers),
+
     /** Where a shipment's dossier is written: named by the shipment, the day and the dossier's fingerprint. */
     dossier: (root: string, shipment: string, at: string, fingerprint: string) =>
       join(root, layout.evidence, records.dossiers, [shipment, at, fingerprint].join(layout.wordJoint) + layout.evidenceExtension),

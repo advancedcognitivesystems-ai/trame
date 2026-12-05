@@ -116,6 +116,19 @@ export const SdlcEvidence = fn({
 })
 
 /**
+ * Who a program is given
+ * What trame ship gives a program it runs (one that produces, checks or deploys) of the person who ships, and of whom
+ * they ship for (since g150): the engine's options that name them, only when the program declares them on its line, as
+ * a person would type them (std's make-site has each app of a site shipped for the same person); nothing otherwise.
+ */
+export const ProgramPerson = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { line: TrameCommands, long: LongOptions },
+  body: code.file<typeof import("./code/commands/program-person").default>("./code/commands/program-person.ts"),
+})
+
+/**
  * The plan of a run elsewhere
  * What a runner elsewhere (a service of continuous integration, a script) needs to run a shipment as trame ship runs it
  * here, from the graph and the project: where the project is in Trame's repository, the words that ship it through the

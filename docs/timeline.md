@@ -7,6 +7,8 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   title Around 5 December 2026
+  section D2, decided on 4 and 5 December  the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)
+    In force : 2026-12-05, 2027-01-04
   section Date of the graph
     5 December 2026 : milestone, 2026-12-05, 0d
 ```

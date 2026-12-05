@@ -122,3 +122,42 @@ export const R0_9_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.10.0
+ */
+export const R0_10_0 = release({
+  owner: "trame",
+  version: "0.10.0",
+  date: "2026-12-05",
+  what: "A workflow runs the stages after its shipment, a job each behind its GitHub environment, the approval recorded as the approver's; the runner records as itself for the person who started it; GitHub attests what a job made (D2)",
+  fingerprint: "7fbd9911a55d981e",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})
+
+/**
+ * Version 0.11.0
+ */
+export const R0_11_0 = release({
+  owner: "trame",
+  version: "0.11.0",
+  date: "2026-12-05",
+  what: "The artefact that keeps a shipment's evidence is named as std's EvidenceArtefacts says, which bring-back reads too",
+  fingerprint: "00c33ed676a673a1",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})
+
+/**
+ * Version 0.12.0
+ */
+export const R0_12_0 = release({
+  owner: "trame",
+  version: "0.12.0",
+  date: "2026-12-05",
+  what: "A workflow publishes the repository's site on GitHub Pages (pages: true), its address recorded as evidence",
+  fingerprint: "cf9a67cacb3a4113",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

@@ -7,6 +7,10 @@ gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
   title Around 5 December 2026
+  section D2, decided on 4 December  the runner records what it checks as itself, for the person who opened the pull request, never in their name
+    In force : 2026-12-05, 2027-03-31
+  section D2, decided on 4 December  the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia
+    In force : 2026-12-05, 2027-03-31
   section The phone stays on the mat
     Check before : milestone, 2027-03-01, 0d
   section Date of the graph

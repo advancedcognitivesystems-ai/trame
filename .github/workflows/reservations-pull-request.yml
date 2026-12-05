@@ -20,9 +20,19 @@ jobs:
       - run: npm ci
         working-directory: "."
       - run: npm ci
+        working-directory: ci
+      - run: npm ci
+        working-directory: libs/commands
+      - run: npm ci
         working-directory: libs/data
       - run: npm ci
+        working-directory: libs/documents
+      - run: npm ci
+        working-directory: libs/judgment
+      - run: npm ci
         working-directory: std
+      - run: npm ci
+        working-directory: libs/team
       - run: npm ci
         working-directory: examples/reservations
       - run: "git fetch --depth=1 origin \"$GITHUB_BASE_REF\""
@@ -41,12 +51,12 @@ jobs:
           LOCK: trame.lock
           MARKER: "<!-- The review of examples/reservations -->"
       - run: |
-          git diff --quiet FETCH_HEAD -- ":(glob)**/$LOCK" || gh pr merge "$NUMBER" --disable-auto || true
+          git diff --quiet FETCH_HEAD -- "$LOCK" || gh pr merge "$NUMBER" --disable-auto || true
         working-directory: examples/reservations
         env:
           GH_TOKEN: "${{ github.token }}"
           NUMBER: "${{ github.event.pull_request.number }}"
           LOCK: trame.lock
           MARKER: "<!-- The review of examples/reservations -->"
-      - run: "../../trame.sh ship IntoMain --by \"${{ github.actor }}\""
+      - run: "../../trame.sh ship IntoMain --by github-actions --for \"${{ github.actor }}\""
         working-directory: examples/reservations

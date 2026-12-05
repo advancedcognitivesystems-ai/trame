@@ -7,6 +7,7 @@ import { entryPoint, command } from "../kinds/entry-point"
 import { ExecutableSpecification, SingleSource, SeverityOrder } from "./product"
 import { decision } from "../kinds/decision"
 import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler } from "./architecture"
+import { Signatures } from "#judgment/seals"
 import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
@@ -35,7 +36,7 @@ import { StringLiteral, TypeScriptSyntax, ModuleTitle, DocBlock, ExportDeclarati
 import { Drivers } from "./languages"
 import { Advancement, AcceptCandidate, EnginePin, LanguageSharing, Releases, ReleaseRecords } from "./generations"
 import { Punctuation } from "#documents/language"
-import { ShipOnlyWhatHolds, SdlcEvidence, ShipmentRunPlan, ProgramBundle } from "./shipping"
+import { ShipOnlyWhatHolds, SdlcEvidence, ShipmentRunPlan, ProgramBundle, ProgramPerson } from "./shipping"
 import { EngineNeeds } from "./doctor"
 import { Anyone } from "#std/access"
 
@@ -117,7 +118,10 @@ export const Assembler = fn({
 export const ProjectPage = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages, specifiers: NodeModuleSpecifiers },
+  deps: {
+    program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages,
+    specifiers: NodeModuleSpecifiers, references: ReferenceSyntax,
+  },
   body: code.file<typeof import("./code/page/project-page").default>("./code/page/project-page.ts"),
 })
 
@@ -241,7 +245,7 @@ export const Ship = entryPoint({
     holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
-    reader: SyntaxReader, gnu: GnuPositions,
+    reader: SyntaxReader, gnu: GnuPositions, person: ProgramPerson,
   },
   body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
 })
@@ -259,6 +263,20 @@ export const EvidenceGiving = fn({
   serves: [ShipOnlyWhatHolds],
   deps: { line: TrameCommands, sdlc: SdlcEvidence, sequences: Sequences, counts: Counts, values: ValueTypes, messages: CommandMessages },
   body: code.file<typeof import("./code/commands/giving").default>("./code/commands/giving.ts"),
+})
+
+/**
+ * Evidence brought back
+ * What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a command downloaded and whose attestation it
+ * verified: the records the project does not hold yet, refused whole when a seal does not match what a record says, and
+ * the dossiers of its shipments not there yet. It writes nothing: the command that asks records what it gives (since
+ * g149).
+ */
+export const EvidenceBringing = fn({
+  owner: "trame",
+  serves: [ShipOnlyWhatHolds],
+  deps: { sdlc: SdlcEvidence, reading: FileReading, paths: Paths, encodings: NodeEncodings, signatures: Signatures, values: ValueTypes, messages: CommandMessages },
+  body: code.file<typeof import("./code/commands/bringing").default>("./code/commands/bringing.ts"),
 })
 
 /**
@@ -466,7 +484,7 @@ export const CommandOrView = entryPoint({
     line: TrameCommands, exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView, compiler: Compiler, views: Views,
     assembler: Assembler, projectCommands: ProjectCommands, writing: FileWriting, paths: Paths, currentProcess: Process, posix: Posix, events: NodeEvents,
     terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace, page: ProjectPage,
-    giving: EvidenceGiving, sdlc: SdlcEvidence, file: TextFile,
+    giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, file: TextFile,
   },
   body: code.file<typeof import("./code/commands/command-or-view").default>("./code/commands/command-or-view.ts"),
 })

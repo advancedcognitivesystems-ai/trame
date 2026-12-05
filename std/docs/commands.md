@@ -10,7 +10,7 @@
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:200` · status: **held**
+`CommandsOfALibrary` · `src/commands.ts:295` · status: **held**
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -33,26 +33,57 @@ Consequences: The library's component LibraryCommands holds the commands; a proj
 
 ### The library's commands
 
-`LibraryCommands` · `src/commands.ts:31`
+`LibraryCommands` · `src/commands.ts:32`
 
 The component whose entry points are the commands the library offers: a program's command line, whose first argument names the command. It names no environment: a project assembles it where its choice holds.
 
-3 entry points: [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
+5 entry points: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
 
 - Owner: trame
 - Language: typescript
 - Startup: `exposure` ← [Commands of a program](tooling.md#ProgramCommands)
 - Effects: asynchronous, terminal
+- Exposes: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
 - Applies: [A library offers commands, a project chooses them](#CommandsOfALibrary)
-- Exposes: [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate)
 
 ## Ports
+
+<a id="BringingBackSettings"></a>
+
+### How runs are brought back
+
+`BringingBackSettings` · `src/commands.ts:107`
+
+The settings of the command bring-back: a project answers it with its own decisions.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Used by: [Bring a run back](#BringBack)
+- Implemented by: [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack)
 
 <a id="PropagationSettings"></a>
 
 ### How a version is carried
 
-`PropagationSettings` · `src/commands.ts:94`
+`PropagationSettings` · `src/commands.ts:95`
 
 The settings of the command propagate: the project at the repository's root answers it with its own decisions.
 
@@ -83,7 +114,7 @@ The settings of the command propagate: the project at the repository's root answ
 
 ### How pull requests are opened
 
-`PullRequestSettings` · `src/commands.ts:57`
+`PullRequestSettings` · `src/commands.ts:58`
 
 The settings of the command pull-request: a project answers it with its own decisions.
 
@@ -110,13 +141,93 @@ The settings of the command pull-request: a project answers it with its own deci
 - Used by: [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest)
 - Implemented by: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests)
 
+<a id="SiteSettings"></a>
+
+### How a site is made
+
+`SiteSettings` · `src/commands.ts:262`
+
+The settings of the command make-site: a project answers it with its own decisions.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Used by: [Make the repository's site](#MakeSite)
+- Implemented by: [How the scenarios' site is made](scenarios.md#ScenarioSite)
+
 ## Entry points
+
+<a id="BringBack"></a>
+
+### Bring a run back
+
+`BringBack` · `src/commands.ts:229` · status: **held**
+
+trame bring-back <run>: the evidence a run of the project's workflows kept on GitHub (D2), artefact by artefact. It is refused while a file is not attested by GitHub for the repository; otherwise each artefact's files go to the engine, which adds the records the project does not hold, sealed as they were, and the dossiers not there yet. A pull request then brings them into main, as any change.
+
+Triggered by `command bring-back`
+
+| Argument | Meaning |
+|---|---|
+| `run` | The run's identifier on GitHub |
+
+- Owner: trame
+- Parameters: `settings` ← [How runs are brought back](#BringingBackSettings) · `runs` ← [The runs of a repository](repository.md#Runs) · `evidence` ← [The project's evidence](engine.md#ProjectEvidence) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `texts` ← [Texts](algebra.md#Texts) · `posix` ← [POSIX signals and errors](system.md#Posix)
+- Body: `./code/commands/bring-back.ts` (typescript)
+- Effects: asynchronous, network, process, read, write
+- Serves: [Commands chosen, not written again](product.md#ChosenCommands)
+- Part of: [The library's commands](#LibraryCommands)
+- For: [The operators](access.md#TheOperators)
+- Verified by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
+- Used by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
+
+<a id="MakeSite"></a>
+
+### Make the repository's site
+
+`MakeSite` · `src/commands.ts:272` · status: **held**
+
+trame make-site --by <name> [--for <name>]: the site of a repository of Trame projects, made in its directory: the page of each project's graph (trame export), then each app, delivered again from its code as it is and given to the site by its project's shipment for the same person, which proves it is the file the shipment it follows made public; its file copied there. It stops at the first step that fails. A shipment that publishes the site runs it to produce it (since g150, trame ship gives it who ships).
+
+Triggered by `command make-site`
+
+| Option | Meaning |
+|---|---|
+| `by` | Who makes it: the person each app's shipment is attributed to; followed by a handle |
+| `for` | For whom, when an agent makes it under a delegation; followed by a handle |
+
+- Owner: trame
+- Parameters: `settings` ← [How a site is made](#SiteSettings) · `files` ← [Project files](tooling.md#Files) · `programs` ← [Programs run](tooling.md#ProgramRuns) · `pages` ← [A site on GitHub Pages](repository.md#GitHubPagesSite) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes) · `counts` ← [Counts](algebra.md#Counts)
+- Body: `./code/commands/make-site.ts` (typescript)
+- Effects: asynchronous, process, read, terminal, write
+- Serves: [Commands chosen, not written again](product.md#ChosenCommands)
+- Part of: [The library's commands](#LibraryCommands)
+- For: [The operators](access.md#TheOperators)
+- Verified by: [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
+- Used by: [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 
 <a id="MergePullRequest"></a>
 
 ### Merge a pull request
 
-`MergePullRequest` · `src/commands.ts:170` · status: **held**
+`MergePullRequest` · `src/commands.ts:197` · status: **held**
 
 trame merge [number]: the pull request of the branch checked out, or the one named by its number. Refused while no check ran on its last commit, or one failed or still runs; says whose decisions it changes (a project's lock); merges it now by the method decided; then, when its branch was the one checked out, checks the base out as the repository has it.
 
@@ -137,7 +248,7 @@ Triggered by `command merge`
 
 ### Open a pull request
 
-`OpenPullRequest` · `src/commands.ts:151` · status: **held**
+`OpenPullRequest` · `src/commands.ts:178` · status: **held**
 
 trame pull-request "Title" ["What it changes"]: pushes the branch checked out, opens its pull request into the base (or finds the one open), saying which projects it changes and whether it changes what people decided (a project's lock); then asks GitHub to merge it once it holds, unless it changes what people decided and the project's way says a person merges it then. Refused on the base itself.
 
@@ -158,7 +269,7 @@ Triggered by `command pull-request`
 
 ### Propagate
 
-`Propagate` · `src/commands.ts:186` · status: **held**
+`Propagate` · `src/commands.ts:213` · status: **held**
 
 trame propagate --by <name>: carries the versions published across the projects of the repository, each after the libraries it imports and the projects it reads (two that import each other: the one decided first): its packages at their newest versions, its files that run elsewhere written again when a reference moved, its documents built again (at its day, when it has one). It stops at the first step that fails, saying where.
 
@@ -181,7 +292,7 @@ Triggered by `command propagate`
 
 ### What the library's commands say
 
-`CommandWords` · `src/commands.ts:99`
+`CommandWords` · `src/commands.ts:112`
 
 <details><summary>The messages, in code</summary>
 
@@ -225,6 +336,20 @@ Triggered by `command propagate`
     building: (name: string, day?: string) => (day ? `${name}: built at ${day}` : `${name}: built`),
     propagationStopped: (name: string, step: string) => `Propagation stopped in ${name}, when ${step}`,
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
+    siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
+    exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
+    deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
+    shippingApp: (dir: string, shipment: string) => `${dir}: ${shipment}, which gives the app to the site`,
+    siteStopped: (step: string) => `The site is not made: ${step} failed`,
+    appMissing: (file: string) => `The app's file ${file} is not there after its shipment`,
+    siteMade: (dir: string, graphs: number, apps: number) => `Site made in ${dir}: graphs' pages, ${graphs}; apps, ${apps}`,
+    bringBackUsage: () => "Name the run on GitHub: trame bring-back <run>",
+    runUnread: (run: string) => `The run ${run} could not be read on GitHub, or kept no evidence there`,
+    runKeptNothing: (run: string) => `The run ${run} kept no evidence`,
+    notAttested: (run: string, first: string, count: number) =>
+      `GitHub does not attest what the run ${run} kept (${first}; files not attested: ${count}): nothing is brought back`,
+    broughtBack: (run: string, records: number, dossiers: number) =>
+      `From the run ${run}, brought back: records of evidence, ${records}; dossiers, ${dossiers}. A pull request brings them into main`,
   })
 ```
 
@@ -232,4 +357,4 @@ Triggered by `command propagate`
 
 - Owner: trame
 - Written in: [The language the library's commands and tools speak in.](tooling.md#CommandLanguage)
-- Used by: [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened)
+- Used by: [Bring a run back](#BringBack), [Make the repository's site](#MakeSite), [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest), [Propagate](#Propagate), [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A pull request opened](scenarios.md#PullRequestOpened), [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)

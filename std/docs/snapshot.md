@@ -150,6 +150,13 @@ Component · `LibraryCommands`
 - Startup: { exposure: tooling.ProgramCommands }
 - Depends on: Commands of a program
 
+### How runs are brought back
+
+Port · `BringingBackSettings`
+
+- Owner: trame
+- Declared effects: 
+
 ### How a version is carried
 
 Port · `PropagationSettings`
@@ -163,6 +170,37 @@ Port · `PullRequestSettings`
 
 - Owner: trame
 - Declared effects: 
+
+### How a site is made
+
+Port · `SiteSettings`
+
+- Owner: trame
+- Declared effects: 
+
+### Bring a run back
+
+Entry point · `BringBack` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: bring-back, help: The evidence a run on GitHub kept, verified, added to the project's, arguments: { name: run, meaning: The run's identifier on GitHub } }
+- Parameters: { settings: commands.BringingBackSettings, runs: repository.Runs, evidence: engine.ProjectEvidence, say: commands.CommandWords, exit: system.ExitStatus, counts: algebra.Counts, texts: algebra.Texts, posix: system.Posix }
+- Serves: Commands chosen, not written again
+- Part of: The library's commands
+- For: The operators
+- Depends on: How runs are brought back, The runs of a repository, The project's evidence, What the library's commands say, Exit status, Counts, Texts, POSIX signals and errors
+
+### Make the repository's site
+
+Entry point · `MakeSite` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: make-site, help: The repository's site: each project's graph, each app as its project ships it to the site, options: { name: by, meaning: Who makes it: the person each app's shipment is attributed to, takes: a handle }, { name: for, meaning: For whom, when an agent makes it under a delegation, takes: a handle } }
+- Parameters: { settings: commands.SiteSettings, files: tooling.Files, programs: tooling.ProgramRuns, pages: repository.GitHubPagesSite, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes, counts: algebra.Counts }
+- Serves: Commands chosen, not written again
+- Part of: The library's commands
+- For: The operators
+- Depends on: How a site is made, Project files, Programs run, A site on GitHub Pages, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values, Counts
 
 ### Merge a pull request
 
@@ -276,7 +314,14 @@ Architecture decision · `EngineAsAProvider` · **held**
 - Consequences: Every command reaches the engine the same way, through ports versioned with the library; the API they read is the language's, given by the engine, and it grows with a generation when a command needs more. A library's scenario compiles a project of its own through the engine that plays it.
 - Rejected: A library of contracts, a third place for types the language already defines (what a view receives) and the ports std already holds; The engine's modules, given as they are, what a command reads would change with each generation, unseen by the types
 - Serves: Ports of the platform, realized once
-- Applied by: The project at hand, The project of a scenario, The project the engine prepared, A project compiled by the engine that plays the scenario, Reading a language, Read by the engine
+- Applied by: The project at hand, The project of a scenario, The project the engine prepared, A project compiled by the engine that plays the scenario, The project's evidence, Recorded by the engine, The evidence a scenario keeps, Evidence kept in memory, Reading a language, Read by the engine
+
+### The evidence a scenario keeps
+
+Port · `EvidenceKept`
+
+- Owner: trame
+- Declared effects: 
 
 ### Reading a language
 
@@ -284,6 +329,13 @@ Port · `LanguageReading`
 
 - Owner: trame
 - Declared effects: read, asynchronous
+
+### The project's evidence
+
+Port · `ProjectEvidence`
+
+- Owner: trame
+- Declared effects: { bringBack: read, write, asynchronous }
 
 ### The project of a scenario
 
@@ -299,12 +351,31 @@ Port · `TheProject`
 - Owner: trame
 - Declared effects: read, asynchronous
 
+### Evidence kept in memory
+
+Function · `EvidenceInMemory` · **held**
+
+- Owner: trame
+- Parameters: { counts: algebra.Counts }
+- Serves: Ports of the platform, realized once
+- Implements: The project's evidence, The evidence a scenario keeps
+- Depends on: Counts
+
 ### What the engine's adapters say
 
 Message catalog · `EngineWords`
 
 - Owner: trame
 - Written in: The language the library's commands and tools speak in.
+
+### Recorded by the engine
+
+Implementation · `EvidenceInTheEngine`
+
+- Owner: trame
+- Parameters: { say: engine.EngineWords }
+- Implements: The project's evidence
+- Depends on: What the engine's adapters say
 
 ### A project compiled by the engine that plays the scenario
 
@@ -771,10 +842,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.12.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.9.0
+- Its path: ../ci/releases/0.12.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -795,10 +866,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 147
+- Version: 151
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g147
+- Its path: ../generations/g151
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1556,6 +1627,42 @@ Release · `R0_37_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.38.0
+
+Release · `R0_38_0`
+
+- Released by: trame
+- Version: 0.38.0
+- Released on: 2026-12-05
+- What changes: A repository's deployment environments (D2): who approves a job that deploys there and from which branch, set through RepositoryApi and read back (EnvironmentCompared), with the places an actor's identity is kept
+- Fingerprint: f8d808ceb6bcd87c
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.39.0
+
+Release · `R0_39_0`
+
+- Released by: trame
+- Version: 0.39.0
+- Released on: 2026-12-05
+- What changes: bring-back: the evidence a run kept on GitHub, attested, handed to the engine (D2); EvidenceArtefacts, Runs, ProjectEvidence
+- Fingerprint: 75cf6366c48bd0f6
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.39.1
+
+Release · `R0_39_1`
+
+- Released by: trame
+- Version: 0.39.1
+- Released on: 2026-12-05
+- What changes: bring-back's refusal names the first file GitHub does not attest and counts them; std reads ci 0.11.0
+- Fingerprint: ddab2127d51a7c58
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.4.0
 
 Release · `R0_4_0`
@@ -1567,6 +1674,18 @@ Release · `R0_4_0`
 - Fingerprint: 9bc7811c6e6acfe9
 - Language: shared
 - Serves: A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals
+
+### Version 0.40.0
+
+Release · `R0_40_0`
+
+- Released by: trame
+- Version: 0.40.0
+- Released on: 2026-12-05
+- What changes: make-site: the repository's site, each project's graph and each app as its project ships it to the site (D2); GitHubPagesSite; POSIX's dot-dot
+- Fingerprint: 5093e7a890259ecb
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
 ### Version 0.5.0
 
@@ -1650,6 +1769,16 @@ Standard · `GitHubAutoMerge`
 - Constants: { pr: { value: pr, meaning: The commands of pull requests }, merge: { value: merge, meaning: Merges one, or asks it merged }, auto: { value: --auto, meaning: Once it holds: its checks passed }, byMerge: { value: --merge, meaning: By a merge commit }, bySquash: { value: --squash, meaning: Squashed into one commit }, byRebase: { value: --rebase, meaning: Its commits rebased }, repo: { value: --repo, meaning: The repository, owner/name }, route: { value: /ccr/auto_merge, meaning: After the pull request: the route of the proxy that asks GitHub to merge it once it holds }, method: { value: merge_method, meaning: How it is merged, in the body of that route } }
 - Serves: A published value is cited, not copied
 
+### A site on GitHub Pages
+
+Standard · `GitHubPagesSite`
+
+- Maintained by: trame
+- Source: GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source
+- Address: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+- Constants: { index: { value: index.html, meaning: The file served for the address of a directory } }
+- Serves: A published value is cited, not copied
+
 ### GitHub's API for pull requests
 
 Standard · `GitHubPullRequestsApi`
@@ -1665,10 +1794,36 @@ Standard · `GitHubPullRequestsApi`
 Standard · `GitHubRepositoryApi`
 
 - Maintained by: trame
-- Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input)
+- Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)
 - Address: https://docs.github.com/en/rest/repos/rules
-- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of the person who runs it }, api: { value: api, meaning: Calls GitHub's API }, method: { value: --method, meaning: The method of the call }, patch: { value: PATCH, meaning: Changes what it names }, post: { value: POST, meaning: Creates }, put: { value: PUT, meaning: Replaces }, input: { value: --input, meaning: The body of the call, read from a file }, standardInput: { value: -, meaning: As a file: what the command is given }, repos: { value: repos/, meaning: Before the repository, owner/name }, rulesets: { value: /rulesets, meaning: After it: its rulesets }, branchRules: { value: /rules/branches/, meaning: After it, before a branch: the rules in force on the branch }, pages: { value: /pages, meaning: After it: its pages }, separator: { value: /, meaning: Between the steps of a path }, allowMerge: { value: allow_merge_commit, meaning: Whether a pull request may be merged with a merge commit }, allowSquash: { value: allow_squash_merge, meaning: Whether it may be squashed }, allowRebase: { value: allow_rebase_merge, meaning: Whether it may be rebased }, allowAutoMerge: { value: allow_auto_merge, meaning: Whether GitHub may merge it once it holds, when asked }, deleteBranch: { value: delete_branch_on_merge, meaning: Whether its branch is deleted once merged }, name: { value: name, meaning: The name of a ruleset }, target: { value: target, meaning: What a ruleset protects }, branchTarget: { value: branch, meaning: Branches }, enforcement: { value: enforcement, meaning: Whether a ruleset applies }, active: { value: active, meaning: It applies }, conditions: { value: conditions, meaning: Which branches it protects }, refName: { value: ref_name, meaning: By their names }, include: { value: include, meaning: Those it protects }, exclude: { value: exclude, meaning: Those it leaves out }, heads: { value: refs/heads/, meaning: Before a branch's name }, rules: { value: rules, meaning: Its rules }, type: { value: type, meaning: The kind of a rule }, parameters: { value: parameters, meaning: What a rule is given }, deletion: { value: deletion, meaning: The branch is never deleted }, nonFastForward: { value: non_fast_forward, meaning: The branch is never rewritten }, pullRequest: { value: pull_request, meaning: The branch receives nothing but pull requests }, approvals: { value: required_approving_review_count, meaning: How many approvals a pull request needs }, dismissStale: { value: dismiss_stale_reviews_on_push, meaning: Whether a push dismisses the approvals given (GitHub's default: no) }, codeOwners: { value: require_code_owner_review, meaning: Whether the owners of the files changed must approve (GitHub's default: no) }, lastPush: { value: require_last_push_approval, meaning: Whether the last push needs an approval of its own (GitHub's default: no) }, threads: { value: required_review_thread_resolution, meaning: Whether every thread of the review must be resolved (GitHub's default: no) }, methods: { value: allowed_merge_methods, meaning: How a pull request may be merged }, statusChecks: { value: required_status_checks, meaning: The checks a pull request must pass }, strict: { value: strict_required_status_checks_policy, meaning: Whether the branch must be up to date with the main one first }, context: { value: context, meaning: A check, by the name of the job that runs it }, buildType: { value: build_type, meaning: How the pages are built }, workflow: { value: workflow, meaning: By a workflow }, id: { value: id, meaning: The identifier of a ruleset } }
+- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of the person who runs it }, api: { value: api, meaning: Calls GitHub's API }, method: { value: --method, meaning: The method of the call }, patch: { value: PATCH, meaning: Changes what it names }, post: { value: POST, meaning: Creates }, put: { value: PUT, meaning: Replaces }, input: { value: --input, meaning: The body of the call, read from a file }, standardInput: { value: -, meaning: As a file: what the command is given }, repos: { value: repos/, meaning: Before the repository, owner/name }, rulesets: { value: /rulesets, meaning: After it: its rulesets }, branchRules: { value: /rules/branches/, meaning: After it, before a branch: the rules in force on the branch }, pages: { value: /pages, meaning: After it: its pages }, separator: { value: /, meaning: Between the steps of a path }, allowMerge: { value: allow_merge_commit, meaning: Whether a pull request may be merged with a merge commit }, allowSquash: { value: allow_squash_merge, meaning: Whether it may be squashed }, allowRebase: { value: allow_rebase_merge, meaning: Whether it may be rebased }, allowAutoMerge: { value: allow_auto_merge, meaning: Whether GitHub may merge it once it holds, when asked }, deleteBranch: { value: delete_branch_on_merge, meaning: Whether its branch is deleted once merged }, name: { value: name, meaning: The name of a ruleset }, target: { value: target, meaning: What a ruleset protects }, branchTarget: { value: branch, meaning: Branches }, enforcement: { value: enforcement, meaning: Whether a ruleset applies }, active: { value: active, meaning: It applies }, conditions: { value: conditions, meaning: Which branches it protects }, refName: { value: ref_name, meaning: By their names }, include: { value: include, meaning: Those it protects }, exclude: { value: exclude, meaning: Those it leaves out }, heads: { value: refs/heads/, meaning: Before a branch's name }, rules: { value: rules, meaning: Its rules }, type: { value: type, meaning: The kind of a rule }, parameters: { value: parameters, meaning: What a rule is given }, deletion: { value: deletion, meaning: The branch is never deleted }, nonFastForward: { value: non_fast_forward, meaning: The branch is never rewritten }, pullRequest: { value: pull_request, meaning: The branch receives nothing but pull requests }, approvals: { value: required_approving_review_count, meaning: How many approvals a pull request needs }, dismissStale: { value: dismiss_stale_reviews_on_push, meaning: Whether a push dismisses the approvals given (GitHub's default: no) }, codeOwners: { value: require_code_owner_review, meaning: Whether the owners of the files changed must approve (GitHub's default: no) }, lastPush: { value: require_last_push_approval, meaning: Whether the last push needs an approval of its own (GitHub's default: no) }, threads: { value: required_review_thread_resolution, meaning: Whether every thread of the review must be resolved (GitHub's default: no) }, methods: { value: allowed_merge_methods, meaning: How a pull request may be merged }, statusChecks: { value: required_status_checks, meaning: The checks a pull request must pass }, strict: { value: strict_required_status_checks_policy, meaning: Whether the branch must be up to date with the main one first }, context: { value: context, meaning: A check, by the name of the job that runs it }, buildType: { value: build_type, meaning: How the pages are built }, workflow: { value: workflow, meaning: By a workflow }, id: { value: id, meaning: The identifier of a ruleset, or of a user }, environments: { value: /environments/, meaning: After the repository, before an environment's name: a deployment environment }, branchPolicies: { value: /deployment-branch-policies, meaning: After an environment: the branches it deploys from }, users: { value: users/, meaning: Before a login: a user of GitHub }, reviewers: { value: reviewers, meaning: Who must approve a job that deploys to an environment }, reviewer: { value: reviewer, meaning: In a rule that protects an environment: one who approves }, user: { value: User, meaning: The type of a reviewer who is a person }, login: { value: login, meaning: A user's login }, protectionRules: { value: protection_rules, meaning: What protects an environment, as GitHub gives it }, branchPolicy: { value: deployment_branch_policy, meaning: From which branches an environment deploys }, protectedBranches: { value: protected_branches, meaning: Whether it deploys from every protected branch }, customPolicies: { value: custom_branch_policies, meaning: Whether it deploys from the branches its policies name }, policies: { value: branch_policies, meaning: The policies listed, as GitHub gives them } }
 - Serves: A published value is cited, not copied
+
+### GitHub's runs and attestations
+
+Standard · `GitHubRunsCli`
+
+- Maintained by: trame
+- Source: GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)
+- Address: https://cli.github.com/manual/gh_attestation_verify
+- Constants: { program: { value: gh, meaning: GitHub's command line, with the token of whoever runs it }, run: { value: run, meaning: The runs of workflows }, download: { value: download, meaning: Downloads a run's artefacts, each into a directory named after it }, repo: { value: --repo, meaning: The repository, owner/name }, pattern: { value: --pattern, meaning: The artefacts whose names match, as a glob }, dir: { value: --dir, meaning: Where they are downloaded }, attestation: { value: attestation, meaning: The attestations of artefacts }, verify: { value: verify, meaning: Verifies a file's attestation: it ends well when GitHub attested it for the repository }, any: { value: *, meaning: In a pattern of names, any characters (a glob, as gh run download --pattern reads it) }, prefix: { value: trame-run-, meaning: Before the name of the directory a run is downloaded into, in the machine's temporary directory } }
+- Serves: A published value is cited, not copied
+
+### The parts of an environment
+
+Vocabulary · `EnvironmentParts`
+
+- Owner: trame
+- Words: { exists: Whether the environment exists, reviewers: Who must approve a job that deploys to it, branches: The branches it deploys from: only the one decided }
+- Serves: Ports of the platform, realized once
+
+### Where an identity is kept
+
+Vocabulary · `IdentityPlaces`
+
+- Owner: trame
+- Words: { github: Its login on GitHub }
+- Serves: Ports of the platform, realized once
 
 ### How GitHub merges a pull request
 
@@ -1686,6 +1841,14 @@ Vocabulary · `RepositoryParts`
 - Words: { methods: The ways a pull request may be merged: only the one decided, autoMerge: Whether GitHub merges a pull request once it holds, when asked, deletesMerged: Whether the branch of a pull request is deleted once merged, protected: Whether the branch is never deleted nor rewritten, and receives nothing but pull requests, approvals: How many approvals a pull request needs, checks: The checks a pull request must pass, upToDate: Whether a pull request must be up to date with the branch first, pages: Whether the pages are built by a workflow }
 - Serves: Ports of the platform, realized once
 
+### The artefact that keeps a shipment's evidence
+
+Decision · `EvidenceArtefacts`
+
+- Decided by: trame
+- Value: { joint: -, word: evidence }
+- Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
+
 ### A repository is set by its project's graph
 
 Architecture decision · `RepositoryThroughItsApi` · **held**
@@ -1695,7 +1858,18 @@ Architecture decision · `RepositoryThroughItsApi` · **held**
 - Consequences: A project decides its settings (RepositorySettings) and applies them by a program of its SDLC that a shipment deploys, which reads them back and compares them (RepositoryCompared); its scenarios play that program with the repository kept in memory, and a check reads the repository as it is.
 - Rejected: A script the graph writes, which an administrator runs, nothing reads the repository back, and nothing records who set it; A writer in ci, a program that calls GitHub is code a project runs and verifies, not a file a place runs
 - Serves: Ports of the platform, realized once
-- Applied by: How GitHub merges a pull request, The parts of a repository's settings, A repository compared with its settings, A repository on GitHub, GitHub's command line, The repositories a scenario keeps, A repository kept in memory
+- Applied by: How GitHub merges a pull request, The parts of a repository's settings, A repository compared with its settings, The parts of an environment, An environment compared with its settings, Where an identity is kept, A repository on GitHub, GitHub's command line, The repositories a scenario keeps, A repository kept in memory
+
+### What a run kept comes back by a pull request
+
+Architecture decision · `RunsBroughtBack` · **held**
+
+- Decided by: trame
+- Context: A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.
+- Consequences: The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.
+- Rejected: A branch only the runner writes, the engine would read evidence from two places, and nothing would review what it adds; A pull request the runner opens, a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it
+- Serves: Ports of the platform, realized once
+- Applied by: The artefact that keeps a shipment's evidence, The runs of a repository, GitHub's command line, for runs, The runs a scenario keeps, Runs kept in memory
 
 ### The automatic merge
 
@@ -1737,11 +1911,25 @@ Port · `PullRequestsKept`
 Port · `RepositoryApi`
 
 - Owner: trame
-- Declared effects: { apply: process, network, asynchronous, read: process, network, asynchronous }
+- Declared effects: { apply: process, network, asynchronous, read: process, network, asynchronous, environment: process, network, asynchronous, readEnvironment: process, network, asynchronous }
 
 ### The repositories a scenario keeps
 
 Port · `RepositoryKept`
+
+- Owner: trame
+- Declared effects: 
+
+### The runs of a repository
+
+Port · `Runs`
+
+- Owner: trame
+- Declared effects: { kept: process, network, read, write, asynchronous }
+
+### The runs a scenario keeps
+
+Port · `RunsKept`
 
 - Owner: trame
 - Declared effects: 
@@ -1753,6 +1941,15 @@ Function · `BranchesInMemory` · **held**
 - Owner: trame
 - Serves: Ports of the platform, realized once
 - Implements: The branches, The branches a scenario keeps
+
+### An environment compared with its settings
+
+Function · `EnvironmentCompared` · **held**
+
+- Owner: trame
+- Parameters: { parts: repository.EnvironmentParts }
+- Serves: Ports of the platform, realized once
+- Depends on: The parts of an environment
 
 ### Pull requests kept in memory
 
@@ -1780,6 +1977,14 @@ Function · `RepositoryInMemory` · **held**
 - Owner: trame
 - Serves: Ports of the platform, realized once
 - Implements: A repository on GitHub, The repositories a scenario keeps
+
+### Runs kept in memory
+
+Function · `RunsInMemory` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: The runs of a repository, The runs a scenario keeps
 
 ### The automatic merge, by GitHub's command line
 
@@ -1825,6 +2030,15 @@ Implementation · `GitHubCliRepository`
 - Parameters: { api: repository.GitHubRepositoryApi, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, methods: repository.MergeMethods, texts: algebra.Texts, values: algebra.ValueTypes }
 - Implements: A repository on GitHub
 - Depends on: GitHub's API for a repository, Node.js command line and child processes, Node.js events, Exit status, How GitHub merges a pull request, Texts, Types of values
+
+### GitHub's command line, for runs
+
+Implementation · `GitHubCliRuns`
+
+- Owner: trame
+- Parameters: { gh: repository.GitHubRunsCli, named: repository.EvidenceArtefacts, cli: system.NodeCli, events: system.NodeEvents, exit: system.ExitStatus, encodings: system.NodeEncodings, texts: algebra.Texts }
+- Implements: The runs of a repository
+- Depends on: GitHub's runs and attestations, The artefact that keeps a shipment's evidence, Node.js command line and child processes, Node.js events, Exit status, Node.js character encodings, Texts
 
 ## Standard library · Running
 
@@ -1965,7 +2179,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
 
 ### The language of the library's scenarios
 
@@ -1985,6 +2199,16 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Serves: Ports of the platform, realized once
 - Applied by: In memory, Waiting on the machine, The scenarios' settings, Judged as the language says, Read by the engine that builds, The formats of the scenarios
 
+### Where the scenarios' runs are brought back from
+
+Function · `ScenarioBringingBack` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.ScenarioData }
+- Serves: Ports of the platform, realized once
+- Implements: How runs are brought back
+- Depends on: What the library's scenarios are given
+
 ### How the scenarios' versions are carried
 
 Function · `ScenarioPropagation` · **held**
@@ -2003,6 +2227,16 @@ Function · `ScenarioPullRequests` · **held**
 - Parameters: { data: scenarios.ScenarioData }
 - Serves: Ports of the platform, realized once
 - Implements: How pull requests are opened
+- Depends on: What the library's scenarios are given
+
+### How the scenarios' site is made
+
+Function · `ScenarioSite` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.ScenarioData }
+- Serves: Ports of the platform, realized once
+- Implements: How a site is made
 - Depends on: What the library's scenarios are given
 
 ### What the library's scenarios check
@@ -2029,7 +2263,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2061,7 +2295,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried
+- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2103,6 +2337,16 @@ Scenario · `DrawsKeepTheirPromise` · **held**
 - Verifies: Seeded draws
 - In: Test
 - Depends on: Seeded draws, What the library's scenarios are given, Counts, What the library's scenarios check
+
+### An environment kept in memory
+
+Scenario · `EnvironmentInMemoryKeeps` · **held**
+
+- Owner: trame
+- Parameters: { repository: repository.RepositoryApi, compared: repository.EnvironmentCompared, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks, counts: algebra.Counts }
+- Verifies: A repository kept in memory, An environment compared with its settings
+- In: Test
+- Depends on: A repository on GitHub, An environment compared with its settings, What the library's scenarios are given, What the library's scenarios check, Counts
 
 ### The languages read by the engine
 
@@ -2174,6 +2418,26 @@ Scenario · `RunningInMemory` · **held**
 - In: Test
 - Depends on: The clock, The instant of the scenarios, Serving HTTP, The server asked, Timers, Printing as it goes, The lines printed, Node.js events, Texts, What the library's scenarios are given, What the library's scenarios check
 
+### A run brought back only when GitHub attests it
+
+Scenario · `RunsBroughtBackWhenAttested` · **held**
+
+- Owner: trame
+- Parameters: { bring: commands.BringBack, runs: repository.RunsKept, evidence: engine.EvidenceKept, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, counts: algebra.Counts, texts: algebra.Texts, exit: system.ExitStatus, posix: system.Posix }
+- Verifies: Bring a run back, Runs kept in memory, Evidence kept in memory, Where the scenarios' runs are brought back from
+- In: Test
+- Depends on: Bring a run back, The runs a scenario keeps, The evidence a scenario keeps, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Texts, Exit status, POSIX signals and errors
+
+### A site made from its projects
+
+Scenario · `SiteMadeFromItsProjects` · **held**
+
+- Owner: trame
+- Parameters: { make: commands.MakeSite, files: tooling.Files, kept: tooling.FilesKept, runs: tooling.ProgramRunsKept, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, exit: system.ExitStatus }
+- Verifies: Make the repository's site, Programs run in memory, Files kept in memory, How the scenarios' site is made
+- In: Test
+- Depends on: Make the repository's site, Project files, Files written, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status
+
 ### The tooling, in memory
 
 Scenario · `ToolingInMemory` · **held**
@@ -2191,7 +2455,7 @@ Scenario · `ToolingInMemory` · **held**
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: std, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: std, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
 ### The pull requests' workflow
@@ -2385,9 +2649,9 @@ Standard · `NpmManifest`
 Standard · `Posix`
 
 - Maintained by: trame
-- Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot)
+- Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot, dot-dot)
 - Address: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html
-- Constants: { currentDirectory: { value: ., meaning: The directory a path starts from: a command in it is run as ./name }, slash: { value: /, meaning: Separates the components of a pathname: a directory and what it holds }, interrupt: { value: SIGINT, meaning: The interruption asked from the terminal (Ctrl-C) }, terminate: { value: SIGTERM, meaning: The polite request to end }, brokenPipe: { value: EPIPE, meaning: Writing to a pipe that nobody reads any more (the output piped into head, say) } }
+- Constants: { currentDirectory: { value: ., meaning: The directory a path starts from: a command in it is run as ./name }, slash: { value: /, meaning: Separates the components of a pathname: a directory and what it holds }, parentDirectory: { value: .., meaning: The directory above, as a component of a path (dot-dot) }, interrupt: { value: SIGINT, meaning: The interruption asked from the terminal (Ctrl-C) }, terminate: { value: SIGTERM, meaning: The polite request to end }, brokenPipe: { value: EPIPE, meaning: Writing to a pipe that nobody reads any more (the output piped into head, say) } }
 - Serves: A published value is cited, not copied
 
 ## Standard library · What it takes
