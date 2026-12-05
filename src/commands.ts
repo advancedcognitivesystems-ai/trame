@@ -118,7 +118,10 @@ export const Assembler = fn({
 export const ProjectPage = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages, specifiers: NodeModuleSpecifiers },
+  deps: {
+    program: PageProgram, assembler: Assembler, assembly: Assembly, bundler: Bundler, led: NamesLed, pageBundle: PageBundle, paths: Paths, messages: CommandMessages,
+    specifiers: NodeModuleSpecifiers, references: ReferenceSyntax,
+  },
   body: code.file<typeof import("./code/page/project-page").default>("./code/page/project-page.ts"),
 })
 
