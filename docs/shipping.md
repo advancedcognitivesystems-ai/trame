@@ -25,7 +25,7 @@ A shipment ships when it has obligations and every one of them holds: an obligat
 - Owner: trame
 - Parameters: `counts` ← [Counts](../std/releases/0.38.0/docs/algebra.md#Counts)
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
-- Served by: [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
+- Served by: [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Used by: [Ship](commands.md#Ship)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
 
@@ -94,8 +94,8 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 - Body: `./code/commands/sdlc-evidence.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Used by: [A library carries kinds](command-scenarios.md#KindsCarried), [A command of the project, or a view](commands.md#CommandOrView), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
-- Verified by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
+- Verified by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
+- Used by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [A library carries kinds](command-scenarios.md#KindsCarried), [A command of the project, or a view](commands.md#CommandOrView), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
 
 <a id="ShipmentRunPlan"></a>

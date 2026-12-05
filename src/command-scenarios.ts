@@ -3,7 +3,7 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Payload, Pipeline } from "../trame/kernel"
-import { AmendmentField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { AmendmentField, BundleMode, EvidenceSource, SignatureType, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine } from "./architecture"
@@ -11,7 +11,7 @@ import { Signatures, Attribution } from "#judgment/seals"
 import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
-  Deliver, Ship, RecordEvidence, EvidenceGiving, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
+  Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
   ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
@@ -805,6 +805,42 @@ export const AdoptionRecorded = scenario({
     const [entry] = recorded()
     check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
       entry.fingerprint !== undefined && entry.seal === d.signatures.seal({ ...entry }))
+  },
+})
+
+/**
+ * Evidence brought back
+ * In the example, a record a run sealed elsewhere (an adoption by its owner) and the dossier of its shipment are added
+ * once: the record keeps its seal; brought back again, nothing more is added. A record changed since it was sealed, or a
+ * dossier named like a path, refuses the whole (D2).
+ */
+export const EvidenceBroughtBack = scenario({
+  owner: "trame",
+  verifies: [EvidenceBringing, SdlcEvidence, Attribution],
+  env: Test,
+  deps: {
+    bringing: EvidenceBringing, sdlc: SdlcEvidence, writing: FileWriting, currentProcess: Process, paths: Paths, layout: Layout, signatures: Signatures,
+    clock: Clock, samples: AdoptionSamples, projects: ProjectSamples, counts: Counts, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { bringing, sdlc, paths, layout, samples, projects, counts, messages } = d
+    const root = d.currentProcess.cwd()
+    const record = { node: samples.decision, source: EvidenceSource.adopted, at: d.clock.today(), value: counts.one, by: samples.owner, signature: SignatureType.attribution }
+    const sealed = { ...record, seal: d.signatures.seal({ ...record }) }
+    const dossier = { name: projects.shipments.preview + layout.evidenceExtension, text: JSON.stringify(record) }
+    const first = bringing.bring(root, { evidence: JSON.stringify([sealed]), dossiers: [dossier] })
+    const [entry] = first.entries ?? []
+    if (first.entries?.length) {
+      const { file, text } = sdlc.added(root, first.entries)
+      d.writing.writeFileSync(file, text)
+    }
+    const again = bringing.bring(root, { evidence: JSON.stringify([sealed]), dossiers: [] })
+    check(messages.broughtBackAdded(), counts.single(first.entries ?? []) && counts.single(first.dossiers ?? []) && entry?.by === samples.owner &&
+      d.signatures.seal({ ...entry }) === sealed.seal && counts.isEmpty(again.entries ?? [sealed]))
+    const broken = bringing.bring(root, { evidence: JSON.stringify([{ ...sealed, by: samples.stranger }]), dossiers: [] })
+    check(messages.broughtBackBrokenRefused(), counts.single(broken.refused ?? []))
+    const misnamed = bringing.bring(root, { evidence: JSON.stringify([]), dossiers: [{ ...dossier, name: paths.join(layout.evidence, dossier.name) }] })
+    check(messages.broughtBackMisnamedRefused(), counts.single(misnamed.refused ?? []))
   },
 })
 

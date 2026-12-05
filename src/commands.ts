@@ -7,6 +7,7 @@ import { entryPoint, command } from "../kinds/entry-point"
 import { ExecutableSpecification, SingleSource, SeverityOrder } from "./product"
 import { decision } from "../kinds/decision"
 import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler } from "./architecture"
+import { Signatures } from "#judgment/seals"
 import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
@@ -262,6 +263,20 @@ export const EvidenceGiving = fn({
 })
 
 /**
+ * Evidence brought back
+ * What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a command downloaded and whose attestation it
+ * verified: the records the project does not hold yet, refused whole when a seal does not match what a record says, and
+ * the dossiers of its shipments not there yet. It writes nothing: the command that asks records what it gives (since
+ * g149).
+ */
+export const EvidenceBringing = fn({
+  owner: "trame",
+  serves: [ShipOnlyWhatHolds],
+  deps: { sdlc: SdlcEvidence, reading: FileReading, paths: Paths, encodings: NodeEncodings, signatures: Signatures, values: ValueTypes, messages: CommandMessages },
+  body: code.file<typeof import("./code/commands/bringing").default>("./code/commands/bringing.ts"),
+})
+
+/**
  * Record evidence
  * trame evidence <node> passed|failed|adopted --by <name>: records what a person gives, as the function that gives
  * evidence says it.
@@ -466,7 +481,7 @@ export const CommandOrView = entryPoint({
     line: TrameCommands, exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView, compiler: Compiler, views: Views,
     assembler: Assembler, projectCommands: ProjectCommands, writing: FileWriting, paths: Paths, currentProcess: Process, posix: Posix, events: NodeEvents,
     terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace, page: ProjectPage,
-    giving: EvidenceGiving, sdlc: SdlcEvidence, file: TextFile,
+    giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, file: TextFile,
   },
   body: code.file<typeof import("./code/commands/command-or-view").default>("./code/commands/command-or-view.ts"),
 })

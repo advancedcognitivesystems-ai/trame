@@ -199,6 +199,22 @@ export interface EvidenceAsked {
   readonly note?: string
 }
 
+/**
+ * What a run elsewhere recorded, brought back (D2, since g149): the text of its file of evidence, and its dossiers by
+ * their names, as a command of std downloaded them and verified their attestation.
+ */
+export interface BroughtBack {
+  readonly evidence: string
+  readonly dossiers: readonly { readonly name: string; readonly text: string }[]
+}
+
+/** What bringing evidence back does: why it is refused, or how many records and dossiers it added. */
+export interface BroughtAnswer {
+  readonly refused?: string
+  readonly records?: number
+  readonly dossiers?: number
+}
+
 /** What evidence given does: why it is refused, or how many records it added and to which file. */
 export interface EvidenceAnswer {
   readonly refused?: string
@@ -268,6 +284,11 @@ export interface CompiledProject {
    * refused (since g146): given on the project a command runs for.
    */
   evidence?(asked: EvidenceAsked): Promise<EvidenceAnswer>
+  /**
+   * Adds the evidence a run elsewhere recorded and the dossiers of its shipments, sealed as they were, unless a seal does
+   * not match (since g149, D2): given on the project a command runs for.
+   */
+  bringBack?(brought: BroughtBack): Promise<BroughtAnswer>
 }
 
 /** What a command reaches of the engine that runs it (since g124). */
