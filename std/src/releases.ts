@@ -616,3 +616,16 @@ export const R0_39_1 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.40.0
+ */
+export const R0_40_0 = release({
+  owner: "trame",
+  version: "0.40.0",
+  date: "2026-12-05",
+  what: "make-site: the repository's site, each project's graph and each app as its project ships it to the site (D2); GitHubPagesSite; POSIX's dot-dot",
+  fingerprint: "5093e7a890259ecb",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

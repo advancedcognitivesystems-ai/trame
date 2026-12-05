@@ -171,6 +171,13 @@ Port · `PullRequestSettings`
 - Owner: trame
 - Declared effects: 
 
+### How a site is made
+
+Port · `SiteSettings`
+
+- Owner: trame
+- Declared effects: 
+
 ### Bring a run back
 
 Entry point · `BringBack` · **held**
@@ -182,6 +189,18 @@ Entry point · `BringBack` · **held**
 - Part of: The library's commands
 - For: The operators
 - Depends on: How runs are brought back, The runs of a repository, The project's evidence, What the library's commands say, Exit status, Counts, Texts, POSIX signals and errors
+
+### Make the repository's site
+
+Entry point · `MakeSite` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: make-site, help: The repository's site: each project's graph, each app as its project ships it to the site, options: { name: by, meaning: Who makes it: the person each app's shipment is attributed to, takes: a handle }, { name: for, meaning: For whom, when an agent makes it under a delegation, takes: a handle } }
+- Parameters: { settings: commands.SiteSettings, files: tooling.Files, programs: tooling.ProgramRuns, pages: repository.GitHubPagesSite, say: commands.CommandWords, exit: system.ExitStatus, posix: system.Posix, texts: algebra.Texts, values: algebra.ValueTypes, counts: algebra.Counts }
+- Serves: Commands chosen, not written again
+- Part of: The library's commands
+- For: The operators
+- Depends on: How a site is made, Project files, Programs run, A site on GitHub Pages, What the library's commands say, Exit status, POSIX signals and errors, Texts, Types of values, Counts
 
 ### Merge a pull request
 
@@ -847,10 +866,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 149
+- Version: 150
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g149
+- Its path: ../generations/g150
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1738,6 +1757,16 @@ Standard · `GitHubAutoMerge`
 - Constants: { pr: { value: pr, meaning: The commands of pull requests }, merge: { value: merge, meaning: Merges one, or asks it merged }, auto: { value: --auto, meaning: Once it holds: its checks passed }, byMerge: { value: --merge, meaning: By a merge commit }, bySquash: { value: --squash, meaning: Squashed into one commit }, byRebase: { value: --rebase, meaning: Its commits rebased }, repo: { value: --repo, meaning: The repository, owner/name }, route: { value: /ccr/auto_merge, meaning: After the pull request: the route of the proxy that asks GitHub to merge it once it holds }, method: { value: merge_method, meaning: How it is merged, in the body of that route } }
 - Serves: A published value is cited, not copied
 
+### A site on GitHub Pages
+
+Standard · `GitHubPagesSite`
+
+- Maintained by: trame
+- Source: GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source
+- Address: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+- Constants: { index: { value: index.html, meaning: The file served for the address of a directory } }
+- Serves: A published value is cited, not copied
+
 ### GitHub's API for pull requests
 
 Standard · `GitHubPullRequestsApi`
@@ -2138,7 +2167,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
 
 ### The language of the library's scenarios
 
@@ -2186,6 +2215,16 @@ Function · `ScenarioPullRequests` · **held**
 - Parameters: { data: scenarios.ScenarioData }
 - Serves: Ports of the platform, realized once
 - Implements: How pull requests are opened
+- Depends on: What the library's scenarios are given
+
+### How the scenarios' site is made
+
+Function · `ScenarioSite` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.ScenarioData }
+- Serves: Ports of the platform, realized once
+- Implements: How a site is made
 - Depends on: What the library's scenarios are given
 
 ### What the library's scenarios check
@@ -2244,7 +2283,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from
+- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2377,6 +2416,16 @@ Scenario · `RunsBroughtBackWhenAttested` · **held**
 - In: Test
 - Depends on: Bring a run back, The runs a scenario keeps, The evidence a scenario keeps, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Texts, Exit status, POSIX signals and errors
 
+### A site made from its projects
+
+Scenario · `SiteMadeFromItsProjects` · **held**
+
+- Owner: trame
+- Parameters: { make: commands.MakeSite, files: tooling.Files, kept: tooling.FilesKept, runs: tooling.ProgramRunsKept, data: scenarios.ScenarioData, say: commands.CommandWords, checks: scenarios.ScenarioChecks, exit: system.ExitStatus }
+- Verifies: Make the repository's site, Programs run in memory, Files kept in memory, How the scenarios' site is made
+- In: Test
+- Depends on: Make the repository's site, Project files, Files written, The programs a scenario keeps: the file it says a program writes is written when that program runs., What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Exit status
+
 ### The tooling, in memory
 
 Scenario · `ToolingInMemory` · **held**
@@ -2409,7 +2458,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -2417,7 +2466,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -2588,9 +2637,9 @@ Standard · `NpmManifest`
 Standard · `Posix`
 
 - Maintained by: trame
-- Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot)
+- Source: POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot, dot-dot)
 - Address: https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html
-- Constants: { currentDirectory: { value: ., meaning: The directory a path starts from: a command in it is run as ./name }, slash: { value: /, meaning: Separates the components of a pathname: a directory and what it holds }, interrupt: { value: SIGINT, meaning: The interruption asked from the terminal (Ctrl-C) }, terminate: { value: SIGTERM, meaning: The polite request to end }, brokenPipe: { value: EPIPE, meaning: Writing to a pipe that nobody reads any more (the output piped into head, say) } }
+- Constants: { currentDirectory: { value: ., meaning: The directory a path starts from: a command in it is run as ./name }, slash: { value: /, meaning: Separates the components of a pathname: a directory and what it holds }, parentDirectory: { value: .., meaning: The directory above, as a component of a path (dot-dot) }, interrupt: { value: SIGINT, meaning: The interruption asked from the terminal (Ctrl-C) }, terminate: { value: SIGTERM, meaning: The polite request to end }, brokenPipe: { value: EPIPE, meaning: Writing to a pipe that nobody reads any more (the output piped into head, say) } }
 - Serves: A published value is cited, not copied
 
 ## Standard library · What it takes

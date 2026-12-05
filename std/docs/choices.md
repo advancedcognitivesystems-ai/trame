@@ -2,13 +2,14 @@
 
 *What answers each port in each environment on 5 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **8 technical choices for 53 ports, in 3 environments**
+> **8 technical choices for 54 ports, in 3 environments**
 
 | Port | Test | Local | Browser |
 |---|---|---|---|
 | [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | — | — |
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | — | — |
 | [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | — | — |
+| [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | — | — |
 | [The project at hand](engine.md#TheProject) | — | [The project the engine prepared](engine.md#ProjectInTheEngine) | — |
 | [The project's evidence](engine.md#ProjectEvidence) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — |
 | [The evidence a scenario keeps](engine.md#EvidenceKept) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — |
@@ -182,7 +183,7 @@ Context: The library raises nothing the language does not: its warnings are poin
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:280` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:305` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -193,11 +194,12 @@ In [Test](scenarios.md#Test):
 | [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | a function |
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | a function |
 | [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | a function |
+| [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | a function |
 
 Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
 
 - Decided by: trame
-- Chooses: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation), [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack)
+- Chooses: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation), [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack), [How the scenarios' site is made](scenarios.md#ScenarioSite)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](patterns.md#Strategy)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -207,7 +209,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:660` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:721` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 

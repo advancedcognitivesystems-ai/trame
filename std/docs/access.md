@@ -57,7 +57,7 @@ The people who run the product's machines and its deployments: they reach every 
 
 - Owner: trame
 - Serves: [Who calls, named once](product.md#CallersNamed)
-- May call: [Bring a run back](commands.md#BringBack), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate)
+- May call: [Bring a run back](commands.md#BringBack), [Make the repository's site](commands.md#MakeSite), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate)
 
 <a id="TheSystem"></a>
 

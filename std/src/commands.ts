@@ -12,7 +12,7 @@ import type { MergeWay } from "#ci/github"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
 import { ProgramCommands, Files, ProgramRuns, CommandLanguage } from "./tooling"
-import { Branches, PullRequests, Runs } from "./repository"
+import { Branches, PullRequests, Runs, GitHubPagesSite } from "./repository"
 import type { MergeMethod } from "./repository"
 import { ExitStatus, Posix } from "./system"
 import { Counts, Sequences, Texts, ValueTypes } from "./algebra"
@@ -151,6 +151,13 @@ export const CommandWords = catalog({
     building: (name: string, day?: string) => (day ? `${name}: built at ${day}` : `${name}: built`),
     propagationStopped: (name: string, step: string) => `Propagation stopped in ${name}, when ${step}`,
     propagated: (names: readonly string[]) => `Propagated: ${names.join(", ")}`,
+    siteUsage: (by: string) => `Say who makes the site: trame make-site ${by} <name>`,
+    exportingGraph: (dir: string, page: string) => `${dir}: its graph's page, into ${page}`,
+    deliveringApp: (dir: string) => `${dir}: the app delivered again from its code`,
+    shippingApp: (dir: string, shipment: string) => `${dir}: ${shipment}, which gives the app to the site`,
+    siteStopped: (step: string) => `The site is not made: ${step} failed`,
+    appMissing: (file: string) => `The app's file ${file} is not there after its shipment`,
+    siteMade: (dir: string, graphs: number, apps: number) => `Site made in ${dir}: graphs' pages, ${graphs}; apps, ${apps}`,
     bringBackUsage: () => "Name the run on GitHub: trame bring-back <run>",
     runUnread: (run: string) => `The run ${run} could not be read on GitHub, or kept no evidence there`,
     runKeptNothing: (run: string) => `The run ${run} kept no evidence`,
@@ -229,6 +236,55 @@ export const BringBack = entryPoint({
   }),
   deps: { settings: BringingBackSettings, runs: Runs, evidence: ProjectEvidence, say: CommandWords, exit: ExitStatus, counts: Counts, texts: Texts, posix: Posix },
   body: code.file("./code/commands/bring-back.ts"),
+})
+
+/** How a repository's site is made: what a project decides (std 0.40.0). */
+export interface SiteWay {
+  /** The engine's launcher, from the repository's root, and the words of the commands and options it runs. */
+  readonly engine: {
+    readonly launcher: string; readonly export: string; readonly deliver: string; readonly ship: string; readonly by: string; readonly for: string
+  }
+  /** The directory the site is made in, from the repository's root. */
+  readonly dir: string
+  /** The page of each project's graph: the project's directory, and where it goes in the site (the empty path: its root). */
+  readonly graphs: readonly { readonly dir: string; readonly at: string }[]
+  /**
+   * Each app the site serves: its project's directory, the shipment of that project that gives it to the site (one
+   * that follows the shipment that made it public), the file it serves from the project's directory, and where it goes.
+   */
+  readonly apps: readonly { readonly dir: string; readonly shipment: string; readonly file: string; readonly at: string }[]
+}
+
+/**
+ * How a site is made
+ * The settings of the command make-site: a project answers it with its own decisions.
+ */
+export const SiteSettings = port<SiteWay>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Make the repository's site
+ * trame make-site --by <name> [--for <name>]: the site of a repository of Trame projects, made in its directory: the page
+ * of each project's graph (trame export), then each app, delivered again from its code as it is and given to the site
+ * by its project's shipment for the same person, which proves it is the file the shipment it follows made public; its
+ * file copied there. It stops at the first step that fails. A shipment that publishes the site runs it to produce it
+ * (since g150, trame ship gives it who ships).
+ */
+export const MakeSite = entryPoint({
+  owner: "trame",
+  in: LibraryCommands, for: TheOperators,
+  serves: [ChosenCommands],
+  trigger: command("make-site", {
+    help: "The repository's site: each project's graph, each app as its project ships it to the site",
+    options: [
+      { name: "by", meaning: "Who makes it: the person each app's shipment is attributed to", takes: "a handle" },
+      { name: "for", meaning: "For whom, when an agent makes it under a delegation", takes: "a handle" },
+    ],
+  }),
+  deps: {
+    settings: SiteSettings, files: Files, programs: ProgramRuns, pages: GitHubPagesSite, say: CommandWords, exit: ExitStatus, posix: Posix, texts: Texts,
+    values: ValueTypes, counts: Counts,
+  },
+  body: code.file("./code/commands/make-site.ts"),
 })
 
 /**

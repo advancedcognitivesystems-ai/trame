@@ -18,8 +18,8 @@ import type { Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
-  OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings,
-  type PullRequestWay, type Propagation, type BringingBackWay,
+  OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings, MakeSite, SiteSettings,
+  type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
 import { Strategy, Adapter, Plugin } from "./patterns"
@@ -120,6 +120,9 @@ export const ScenarioChecks = catalog({
     languageRead: (language: string) => `The engine loads ${language}'s grammar and its queries, which use only the predicates tree-sitter evaluates`,
     textReadBack: () => "A style sheet written is read back: the variables it uses are those it writes; one cut short does not follow the grammar",
     clockStopped: () => "The clock of the scenarios shows one instant, always",
+    siteNeedsAPerson: () => "Without a person to make it for, no site is made, and the library says how to name them",
+    siteMade: () => "Each project's graph is exported into the site from its directory, then the app is delivered and shipped to the site for the same person, and its file is served there",
+    siteStops: () => "A step that fails stops the site there, and the library says which",
     runRefused: () => "A run that cannot be read, or that kept nothing, is refused in the library's words",
     unattestedRefused: () => "A run one of whose files GitHub does not attest for the repository is refused, and nothing reaches the engine",
     runBroughtBack: () => "An attested run hands each artefact's files to the engine, and says what it added in all",
@@ -173,6 +176,7 @@ export const ScenarioData = decision<{
   environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[] }
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
+  site: { settings: SiteWay; by: string; person: string; page: string; app: string; exports: { dir: string; page: string }[]; served: string }
   bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
   sheet: { written: string; cut: string }
   served: { port: number; path: string; status: number; header: string; media: string; text: string; wait: number }
@@ -228,6 +232,17 @@ export const ScenarioData = decision<{
       order: ["app", "lib", "example", "project"],
       moves: { dir: "apps/app", path: "apps/app/trame.json", to: "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}" },
     },
+    site: {
+      settings: {
+        engine: { launcher: "trame.sh", export: "export", deliver: "deliver", ship: "ship", by: "--by", for: "--for" },
+        dir: "site",
+        graphs: [{ dir: ".", at: "" }, { dir: "libs/lib", at: "graphs/lib" }],
+        apps: [{ dir: "apps/app", shipment: "OnTheSite", file: "dist/app.html", at: "app" }],
+      },
+      by: "a-runner", person: "ada", page: "<p>the app</p>", app: "apps/app/dist/app.html",
+      exports: [{ dir: ".", page: "site/index.html" }, { dir: "libs/lib", page: "../../site/graphs/lib/index.html" }],
+      served: "site/app/index.html",
+    },
     bringing: {
       way: { repository: "owner/project" },
       run: "41", unread: "40", empty: "42", doubted: "43", refused: "44",
@@ -274,12 +289,22 @@ export const ScenarioBringingBack = fn({
 })
 
 /**
+ * How the scenarios' site is made
+ * The settings of make-site in the library's scenarios: two projects' graphs, the root's and a library's, and one app.
+ */
+export const ScenarioSite = fn({
+  owner: "trame", implements: [SiteSettings], serves: [RealizedOnce],
+  deps: { data: ScenarioData },
+  body: ({ data }) => data.site.settings,
+})
+
+/**
  * The scenarios' settings
  * Where the library's scenarios run, its commands read the settings the scenarios give.
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -411,6 +436,42 @@ export const RunsBroughtBackWhenAttested = scenario({
     const refusedSaid = await bring(asked(refused))
     check(checks.engineRefusalStops(), refusedSaid.status === exit.failure && JSON.stringify(refusedSaid.body) === JSON.stringify([refusal]) &&
       evidence.handed().length === handed.length + counts.one)
+  },
+})
+
+/**
+ * A site made from its projects
+ * Each project's graph is exported into the site, from its directory, then each app is delivered again and shipped to
+ * the site for the person who makes it, and its file copied where the site serves it; a step that fails stops it there;
+ * without a person, nothing is made.
+ */
+export const SiteMadeFromItsProjects = scenario({
+  owner: "trame",
+  verifies: [MakeSite, ProgramRunsInMemory, FilesInMemory, ScenarioSite],
+  env: Test,
+  deps: {
+    make: MakeSite, files: Files, kept: FilesKept, runs: ProgramRunsKept, data: ScenarioData, say: CommandWords, checks: ScenarioChecks, exit: ExitStatus,
+  },
+  body: ({ make, files, kept, runs, data, say, checks, exit }) => async (check) => {
+    const { settings, by, person, page, exports, served, app } = data.site
+    const { engine, apps } = settings
+    const [only] = apps
+    if (!only) return
+    files.write(app, page)
+    const asked = (options: Readonly<Record<string, string>>) => ({ params: {}, body: { args: [], options } })
+    const nobody = await make(asked({}))
+    check(checks.siteNeedsAPerson(), nobody.status === exit.failure && JSON.stringify(nobody.body) === JSON.stringify([say.siteUsage(engine.by)]))
+    const made = await make(asked({ by, for: person }))
+    const ran = runs.runs()
+    const exported = ran.filter((r) => r.args.includes(engine.export)).map((r) => ({ dir: r.dir, page: r.args.find((a) => a !== engine.export) }))
+    const shipped = ran.find((r) => r.args.includes(engine.ship))
+    const delivered = ran.findIndex((r) => r.args.includes(engine.deliver))
+    check(checks.siteMade(), made.status === exit.success && JSON.stringify(exported) === JSON.stringify(exports) &&
+      delivered >= ran.findIndex((r) => r.args.includes(engine.export)) && shipped?.dir === only.dir &&
+      JSON.stringify(shipped?.args) === JSON.stringify([engine.ship, only.shipment, engine.by, by, engine.for, person]) && kept.written().get(served) === page)
+    runs.failIn(only.dir)
+    const stopped = await make(asked({ by }))
+    check(checks.siteStops(), stopped.status === exit.failure && JSON.stringify(stopped.body) === JSON.stringify([say.siteStopped(say.deliveringApp(only.dir))]))
   },
 })
 

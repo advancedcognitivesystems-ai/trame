@@ -454,6 +454,48 @@
       }
     },
     {
+      "id": "commands.MakeSite",
+      "kind": "entry",
+      "title": "Make the repository's site",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "make-site",
+          "help": "The repository's site: each project's graph, each app as its project ships it to the site",
+          "options": [
+            {
+              "name": "by",
+              "meaning": "Who makes it: the person each app's shipment is attributed to",
+              "takes": "a handle"
+            },
+            {
+              "name": "for",
+              "meaning": "For whom, when an agent makes it under a delegation",
+              "takes": "a handle"
+            }
+          ]
+        },
+        "deps": {
+          "settings": "commands.SiteSettings",
+          "files": "tooling.Files",
+          "programs": "tooling.ProgramRuns",
+          "pages": "repository.GitHubPagesSite",
+          "say": "commands.CommandWords",
+          "exit": "system.ExitStatus",
+          "posix": "system.Posix",
+          "texts": "algebra.Texts",
+          "values": "algebra.ValueTypes",
+          "counts": "algebra.Counts"
+        },
+        "body": {
+          "file": "./code/commands/make-site.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "commands.MergePullRequest",
       "kind": "entry",
       "title": "Merge a pull request",
@@ -549,6 +591,15 @@
       "id": "commands.PullRequestSettings",
       "kind": "port",
       "title": "How pull requests are opened",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "commands.SiteSettings",
+      "kind": "port",
+      "title": "How a site is made",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -2629,10 +2680,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "149",
+        "version": "150",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g149"
+        "at": "../generations/g150"
       }
     },
     {
@@ -4027,6 +4078,22 @@
         "body": {
           "file": "./code/tooling/github-cli-runs.ts",
           "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "repository.GitHubPagesSite",
+      "kind": "standard",
+      "title": "A site on GitHub Pages",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source",
+        "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+        "constants": {
+          "index": {
+            "value": "index.html",
+            "meaning": "The file served for the address of a directory"
+          }
         }
       }
     },
@@ -5479,6 +5546,52 @@
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
             }
           },
+          "site": {
+            "settings": {
+              "engine": {
+                "launcher": "trame.sh",
+                "export": "export",
+                "deliver": "deliver",
+                "ship": "ship",
+                "by": "--by",
+                "for": "--for"
+              },
+              "dir": "site",
+              "graphs": [
+                {
+                  "dir": ".",
+                  "at": ""
+                },
+                {
+                  "dir": "libs/lib",
+                  "at": "graphs/lib"
+                }
+              ],
+              "apps": [
+                {
+                  "dir": "apps/app",
+                  "shipment": "OnTheSite",
+                  "file": "dist/app.html",
+                  "at": "app"
+                }
+              ]
+            },
+            "by": "a-runner",
+            "person": "ada",
+            "page": "<p>the app</p>",
+            "app": "apps/app/dist/app.html",
+            "exports": [
+              {
+                "dir": ".",
+                "page": "site/index.html"
+              },
+              {
+                "dir": "libs/lib",
+                "page": "../../site/graphs/lib/index.html"
+              }
+            ],
+            "served": "site/app/index.html"
+          },
           "bringing": {
             "way": {
               "repository": "owner/project"
@@ -5591,6 +5704,39 @@
       }
     },
     {
+      "id": "scenarios.ScenarioSite",
+      "kind": "function",
+      "title": "How the scenarios' site is made",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.ScenarioData"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.SiteMadeFromItsProjects",
+      "kind": "scenario",
+      "title": "A site made from its projects",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "make": "commands.MakeSite",
+          "files": "tooling.Files",
+          "kept": "tooling.FilesKept",
+          "runs": "tooling.ProgramRunsKept",
+          "data": "scenarios.ScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.ScenarioChecks",
+          "exit": "system.ExitStatus"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
@@ -5671,7 +5817,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -5756,7 +5902,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -6041,7 +6187,7 @@
       "title": "POSIX signals and errors",
       "fields": {
         "owner": "trame",
-        "source": "POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot)",
+        "source": "POSIX.1-2017, Base Definitions: <signal.h> (SIGINT, SIGTERM), <errno.h> (EPIPE), § 3.271 Pathname (slash), § 4.13 Pathname Resolution (dot, dot-dot)",
         "url": "https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html",
         "constants": {
           "currentDirectory": {
@@ -6051,6 +6197,10 @@
           "slash": {
             "value": "/",
             "meaning": "Separates the components of a pathname: a directory and what it holds"
+          },
+          "parentDirectory": {
+            "value": "..",
+            "meaning": "The directory above, as a component of a path (dot-dot)"
           },
           "interrupt": {
             "value": "SIGINT",
@@ -8312,6 +8462,71 @@
     {
       "from": "commands.LibraryCommands",
       "to": "tooling.ProgramCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "commands.LibraryCommands",
+      "kind": "in"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "commands.SiteSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "tooling.Files",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "tooling.ProgramRuns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "repository.GitHubPagesSite",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MakeSite",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {
@@ -10780,6 +10995,11 @@
       "kind": "deps"
     },
     {
+      "from": "repository.GitHubPagesSite",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "repository.GitHubPullRequestsApi",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -12021,6 +12241,11 @@
     },
     {
       "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioSite",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -12033,6 +12258,86 @@
       "from": "scenarios.ScenarioSettings",
       "to": "product.RealizedOnce",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioSite",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioSite",
+      "to": "commands.SiteSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioSite",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "commands.MakeSite",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "tooling.ProgramRunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "tooling.FilesInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "scenarios.ScenarioSite",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "commands.MakeSite",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "tooling.Files",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "tooling.FilesKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "tooling.ProgramRunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SiteMadeFromItsProjects",
+      "to": "system.ExitStatus",
+      "kind": "deps"
     },
     {
       "from": "scenarios.ToolingInMemory",

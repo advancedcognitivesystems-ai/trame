@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 331 |
+| trame | 0 | 0 | 5 | 336 |
 
 <a id="trame"></a>
 
@@ -12,8 +12,10 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
 ### Owns
@@ -38,11 +40,13 @@
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | Architecture decision | **held** |
 | [What the library's commands say](commands.md#CommandWords) | Message catalog |  |
 | [The library's commands](commands.md#LibraryCommands) | Component |  |
+| [Make the repository's site](commands.md#MakeSite) | Entry point | **held** |
 | [Merge a pull request](commands.md#MergePullRequest) | Entry point | **held** |
 | [Open a pull request](commands.md#OpenPullRequest) | Entry point | **held** |
 | [Propagate](commands.md#Propagate) | Entry point | **held** |
 | [How a version is carried](commands.md#PropagationSettings) | Port |  |
 | [How pull requests are opened](commands.md#PullRequestSettings) | Port |  |
+| [How a site is made](commands.md#SiteSettings) | Port |  |
 | [ECMAScript](ecmascript.md#EcmaScript) | Standard |  |
 | [ECMAScript reserved words](ecmascript.md#EcmaScriptReservedWords) | Vocabulary |  |
 | [ECMAScript types](ecmascript.md#EcmaScriptTypes) | Standard |  |
@@ -185,6 +189,7 @@
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | Implementation |  |
 | [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | Implementation |  |
+| [A site on GitHub Pages](repository.md#GitHubPagesSite) | Standard |  |
 | [GitHub's API for pull requests](repository.md#GitHubPullRequestsApi) | Standard |  |
 | [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
 | [GitHub's runs and attestations](repository.md#GitHubRunsCli) | Standard |  |
@@ -243,6 +248,8 @@
 | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | Function | **held** |
 | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | Function | **held** |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | Technical choice | **held** |
+| [How the scenarios' site is made](scenarios.md#ScenarioSite) | Function | **held** |
+| [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | Scenario | **held** |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | Technical choice | **held** |
@@ -250,14 +257,14 @@
 | [Its data reviewed](sdlc.md#DataReviewed) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
-| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
-| [The standard library](sdlc.md#TheLibrary) | Artefact | **held** |
+| [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |
 | [Node.js process arguments](system.md#NodeArguments) | Standard |  |

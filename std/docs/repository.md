@@ -66,6 +66,24 @@ Source: GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --r
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [The automatic merge, by GitHub's command line](#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](#AutoMergeInAClaudeSession)
 
+<a id="GitHubPagesSite"></a>
+
+### A site on GitHub Pages
+
+`GitHubPagesSite` · `src/repository.ts:749`
+
+What GitHub Pages serves a directory of a site by: the file it opens when an address names the directory.
+
+Source: GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source · `https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `index` | `index.html` | The file served for the address of a directory |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Make the repository's site](commands.md#MakeSite)
+
 <a id="GitHubPullRequestsApi"></a>
 
 ### GitHub's API for pull requests
@@ -194,7 +212,7 @@ Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rul
 
 ### GitHub's runs and attestations
 
-`GitHubRunsCli` · `src/repository.ts:792`
+`GitHubRunsCli` · `src/repository.ts:806`
 
 The commands that download the artefacts of a run, each into a directory named after it, and verify a file's attestation for a repository (Sigstore, GitHub's artifact attestations).
 
@@ -303,7 +321,7 @@ What a repository read back is compared on, each with what it says.
 
 ### The artefact that keeps a shipment's evidence
 
-`EvidenceArtefacts` · `src/repository.ts:750`
+`EvidenceArtefacts` · `src/repository.ts:764`
 
 On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
 
@@ -344,7 +362,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:854` · status: **held**
+`RunsBroughtBack` · `src/repository.ts:868` · status: **held**
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -614,7 +632,7 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 
 ### The runs of a repository
 
-`Runs` · `src/repository.ts:785`
+`Runs` · `src/repository.ts:799`
 
 What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
 
@@ -651,7 +669,7 @@ What a run of a workflow kept, and whether GitHub attests that each file was mad
 
 ### The runs a scenario keeps
 
-`RunsKept` · `src/repository.ts:831`
+`RunsKept` · `src/repository.ts:845`
 
 What a scenario sets of a run kept in memory.
 
@@ -764,7 +782,7 @@ In a scenario, applying settings keeps them and makes the repository so: one met
 
 ### Runs kept in memory
 
-`RunsInMemory` · `src/repository.ts:837` · status: **held**
+`RunsInMemory` · `src/repository.ts:851` · status: **held**
 
 In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
 
@@ -849,7 +867,7 @@ Applies the settings by gh api, with the token of whoever runs it: the merge met
 
 ### GitHub's command line, for runs
 
-`GitHubCliRuns` · `src/repository.ts:816`
+`GitHubCliRuns` · `src/repository.ts:830`
 
 Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory.
 

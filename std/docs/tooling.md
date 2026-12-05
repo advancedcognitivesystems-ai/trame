@@ -239,7 +239,7 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 
 - Owner: trame
 - Effects: read, write
-- Used by: [Propagate](commands.md#Propagate), [Build](../.trame/commands/docs/commands.md#Build), [Export](../.trame/commands/docs/commands.md#Export), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A version carried across the projects](scenarios.md#PropagatedInOrder), [The tooling, in memory](scenarios.md#ToolingInMemory), [Programs run in memory](#ProgramRunsInMemory)
+- Used by: [Make the repository's site](commands.md#MakeSite), [Propagate](commands.md#Propagate), [Build](../.trame/commands/docs/commands.md#Build), [Export](../.trame/commands/docs/commands.md#Export), [Plan](../.trame/commands/docs/commands.md#Plan), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [After a build, nothing changes](../.trame/commands/docs/scenarios.md#PlanAfterTheSameBuild), [A plan says what a build would change](../.trame/commands/docs/scenarios.md#PlanSaysWhatChanges), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects), [The tooling, in memory](scenarios.md#ToolingInMemory), [Programs run in memory](#ProgramRunsInMemory)
 - Implemented by: [Files kept in memory](#FilesInMemory), [The machine's files](#MachineFiles)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -271,7 +271,7 @@ The files a check or a deployment wrote, for a scenario to read: realized togeth
 | [Local](taken.md#Local) | none | — |
 
 - Owner: trame
-- Used by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [The tooling, in memory](scenarios.md#ToolingInMemory)
+- Used by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects), [The tooling, in memory](scenarios.md#ToolingInMemory)
 - Implemented by: [Files kept in memory](#FilesInMemory)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
@@ -450,7 +450,7 @@ The programs a command of the library runs for a project, one after the other: t
 
 - Owner: trame
 - Effects: asynchronous, process, read, terminal, write
-- Used by: [Propagate](commands.md#Propagate)
+- Used by: [Make the repository's site](commands.md#MakeSite), [Propagate](commands.md#Propagate)
 - Implemented by: [Programs run by Node](#NodeProgramRuns), [Programs run in memory](#ProgramRunsInMemory)
 
 <a id="ProgramRunsKept"></a>
@@ -486,7 +486,7 @@ The programs a command of the library runs for a project, one after the other: t
 
 - Owner: trame
 - Effects: write
-- Used by: [A version carried across the projects](scenarios.md#PropagatedInOrder)
+- Used by: [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 - Implemented by: [Programs run in memory](#ProgramRunsInMemory)
 
 <a id="ProjectRepairs"></a>
@@ -609,7 +609,7 @@ In a scenario, the project's files are kept in memory, empty at first; a fingerp
 - Body: inline, in the declaration
 - Implements: [Project files](#Files), [Files written](#FilesKept)
 - Chosen by: [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [In memory](scenarios.md#InMemory)
-- Verified by: [The tooling, in memory](scenarios.md#ToolingInMemory)
+- Verified by: [A site made from its projects](scenarios.md#SiteMadeFromItsProjects), [The tooling, in memory](scenarios.md#ToolingInMemory)
 - Applies: [The SDLC's tooling is realized once](#ToolingAsPorts)
 
 <a id="ProgramRunsInMemory"></a>
@@ -627,7 +627,7 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [Programs run](#ProgramRuns), [The programs a scenario keeps: the file it says a program writes is written when that program runs.](#ProgramRunsKept)
 - Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [A version carried across the projects](scenarios.md#PropagatedInOrder)
+- Verified by: [A version carried across the projects](scenarios.md#PropagatedInOrder), [A site made from its projects](scenarios.md#SiteMadeFromItsProjects)
 
 ## Message catalogs
 

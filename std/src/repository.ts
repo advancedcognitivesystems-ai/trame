@@ -743,6 +743,20 @@ export const RepositoryThroughItsApi = adr({
 // it was made by the repository's workflows, which a command brings back into the project through a pull request.
 
 /**
+ * A site on GitHub Pages
+ * What GitHub Pages serves a directory of a site by: the file it opens when an address names the directory.
+ */
+export const GitHubPagesSite = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source",
+  url: "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+  constants: {
+    index: { value: "index.html", meaning: "The file served for the address of a directory" },
+  },
+})
+
+/**
  * The artefact that keeps a shipment's evidence
  * On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then
  * the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
