@@ -18,11 +18,13 @@ import type { Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import {
-  OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, type PullRequestWay, type Propagation,
+  OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, CommandWords, BringBack, BringingBackSettings,
+  type PullRequestWay, type Propagation, type BringingBackWay,
 } from "./commands"
-import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, type PullRequestOpen } from "./repository"
+import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
 import { Strategy, Adapter, Plugin } from "./patterns"
-import { ReadByTheEngine, LanguageReading } from "./engine"
+import { ReadByTheEngine, LanguageReading, EvidenceInMemory, EvidenceKept } from "./engine"
+import type { BroughtAnswer } from "#trame/kernel"
 import { TheClock, Waiting, HttpServing, LinesPrinted, ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, MachineTimers, ScenarioInstant } from "./running"
 import { NodeEvents } from "./system"
 import { Texts } from "./algebra"
@@ -51,7 +53,7 @@ export const InMemory = binding({
   owner: "trame",
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
-    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory,
+    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -118,6 +120,10 @@ export const ScenarioChecks = catalog({
     languageRead: (language: string) => `The engine loads ${language}'s grammar and its queries, which use only the predicates tree-sitter evaluates`,
     textReadBack: () => "A style sheet written is read back: the variables it uses are those it writes; one cut short does not follow the grammar",
     clockStopped: () => "The clock of the scenarios shows one instant, always",
+    runRefused: () => "A run that cannot be read, or that kept nothing, is refused in the library's words",
+    unattestedRefused: () => "A run one of whose files GitHub does not attest for the repository is refused, and nothing reaches the engine",
+    runBroughtBack: () => "An attested run hands each artefact's files to the engine, and says what it added in all",
+    engineRefusalStops: () => "A refusal of the engine stops the command at the artefact it refused",
     served: () => "A server started in memory listens on the port it was given",
     servedPosted: () => "A text posted reaches the server, which answers it once it has read it all: its status, its headers and what it wrote",
     waitedFor: () => "A function waited for is called once the time has passed; one given up never is",
@@ -167,6 +173,7 @@ export const ScenarioData = decision<{
   environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[] }
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
+  bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
   sheet: { written: string; cut: string }
   served: { port: number; path: string; status: number; header: string; media: string; text: string; wait: number }
 }>({
@@ -221,6 +228,16 @@ export const ScenarioData = decision<{
       order: ["app", "lib", "example", "project"],
       moves: { dir: "apps/app", path: "apps/app/trame.json", to: "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}" },
     },
+    bringing: {
+      way: { repository: "owner/project" },
+      run: "41", unread: "40", empty: "42", doubted: "43", refused: "44",
+      kept: [
+        { artefact: "preview-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }, { path: "shipments/Preview.json", text: "{}", attested: true }] },
+        { artefact: "public-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }] },
+      ],
+      answers: [{ records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }],
+      refusal: "a seal is broken",
+    },
     sheet: { written: ":root { --ink: black; } p { color: var(--ink); }", cut: "p { color: var(--ink" },
     served: { port: 4173, path: "/", status: 200, header: "content-type", media: "text/plain", text: "a page", wait: 10 },
   },
@@ -247,12 +264,22 @@ export const ScenarioPropagation = fn({
 })
 
 /**
+ * Where the scenarios' runs are brought back from
+ * The settings of bring-back in the library's scenarios: a repository, and the artefacts that hold evidence.
+ */
+export const ScenarioBringingBack = fn({
+  owner: "trame", implements: [BringingBackSettings], serves: [RealizedOnce],
+  deps: { data: ScenarioData },
+  body: ({ data }) => data.bringing.way,
+})
+
+/**
  * The scenarios' settings
  * Where the library's scenarios run, its commands read the settings the scenarios give.
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -335,6 +362,55 @@ export const MergedOnceItHolds = scenario({
       branches.checkedOut() === way.base)
     const again = await merge({ params: { command: name }, body: { args: [String(number)] } })
     check(checks.mergedOnce(), again.status === exit.failure && said(again).includes(say.notOpen(number)) && counts.single(pulls.merged()))
+  },
+})
+
+/**
+ * A run brought back only when GitHub attests it
+ * A run that cannot be read, that kept nothing, or one of whose files GitHub does not attest for the repository, is
+ * refused, and nothing reaches the engine; an attested run hands each artefact's files to the engine, and says what it
+ * added; a refusal of the engine stops it there.
+ */
+export const RunsBroughtBackWhenAttested = scenario({
+  owner: "trame",
+  verifies: [BringBack, RunsInMemory, EvidenceInMemory, ScenarioBringingBack],
+  env: Test,
+  deps: {
+    bring: BringBack, runs: RunsKept, evidence: EvidenceKept, data: ScenarioData, say: CommandWords, checks: ScenarioChecks, counts: Counts,
+    texts: Texts, exit: ExitStatus,
+  },
+  body: ({ bring, runs, evidence, data, say, checks, counts, texts, exit }) => async (check) => {
+    const { way, run, unread, empty, doubted, refused, kept, answers, refusal } = data.bringing
+    const asked = (id: string) => ({ params: { command: run }, body: { args: [id], arguments: { run: id } } })
+    const unreadSaid = await bring(asked(unread))
+    runs.keep(way.repository, empty, [])
+    const emptySaid = await bring(asked(empty))
+    check(checks.runRefused(), unreadSaid.status === exit.failure && JSON.stringify(unreadSaid.body) === JSON.stringify([say.runUnread(unread)]) &&
+      emptySaid.status === exit.failure && JSON.stringify(emptySaid.body) === JSON.stringify([say.runKeptNothing(empty)]))
+    const [first, ...others] = kept
+    const [file, ...rest] = first?.files ?? []
+    if (first === undefined || file === undefined) return
+    runs.keep(way.repository, doubted, [{ ...first, files: [{ ...file, attested: false }, ...rest] }, ...others])
+    const doubtedSaid = await bring(asked(doubted))
+    check(checks.unattestedRefused(), doubtedSaid.status === exit.failure && counts.isEmpty(evidence.handed()) &&
+      JSON.stringify(doubtedSaid.body) === JSON.stringify([say.notAttested([texts.concat([first.artefact, texts.space, file.path])])]))
+    runs.keep(way.repository, run, kept)
+    for (const answer of answers) evidence.answer(answer)
+    const broughtSaid = await bring(asked(run))
+    let records: number = counts.zero
+    let dossiers: number = counts.zero
+    for (const a of answers) {
+      records += a.records ?? counts.zero
+      dossiers += a.dossiers ?? counts.zero
+    }
+    const handed = [...evidence.handed()]
+    check(checks.runBroughtBack(), broughtSaid.status === exit.success && JSON.stringify(broughtSaid.body) === JSON.stringify([say.broughtBack(run, records, dossiers)]) &&
+      JSON.stringify(handed) === JSON.stringify(kept.map((k) => ({ files: k.files.map(({ path, text }) => ({ path, text })) }))))
+    runs.keep(way.repository, refused, kept)
+    evidence.answer({ refused: refusal })
+    const refusedSaid = await bring(asked(refused))
+    check(checks.engineRefusalStops(), refusedSaid.status === exit.failure && JSON.stringify(refusedSaid.body) === JSON.stringify([refusal]) &&
+      evidence.handed().length === handed.length + counts.one)
   },
 })
 

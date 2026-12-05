@@ -8,7 +8,8 @@ import { port } from "#trame/kinds/port"
 import { implementation } from "#trame/kinds/implementation"
 import { fn } from "#trame/kinds/function"
 import { adr } from "#trame/kinds/adr"
-import { NodeCli, NodeEvents, ExitStatus } from "./system"
+import { decision } from "#trame/kinds/decision"
+import { NodeCli, NodeEvents, ExitStatus, NodeEncodings } from "./system"
 import { Texts, ValueTypes } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
@@ -736,4 +737,128 @@ export const RepositoryThroughItsApi = adr({
   },
   serves: [RealizedOnce],
   appliedBy: [MergeMethods, RepositoryParts, RepositoryCompared, EnvironmentParts, EnvironmentCompared, IdentityPlaces, RepositoryApi, GitHubCliRepository, RepositoryKept, RepositoryInMemory],
+})
+
+// The runs of a workflow (D2, std 0.39.0): what a run kept as evidence on GitHub, each file with whether GitHub attested
+// it was made by the repository's workflows, which a command brings back into the project through a pull request.
+
+/**
+ * The artefact that keeps a shipment's evidence
+ * On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then
+ * the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
+ */
+export const EvidenceArtefacts = decision<{ joint: string; word: string }>({
+  owner: "trame",
+  value: { joint: "-", word: "evidence" },
+  rejected: {
+    "The shipment's name alone": "it names the artefact that holds what the shipment ships",
+    "A name each project decides": "bring-back would have to be told, for each project, what its writer already knows",
+  },
+})
+
+/** A file a run kept: its path in its artefact, its text, and whether GitHub attested it for the repository. */
+export interface FileKept {
+  readonly path: string
+  readonly text: string
+  readonly attested: boolean
+}
+
+/** An artefact a run kept: its name and its files. */
+export interface RunKept {
+  readonly artefact: string
+  readonly files: readonly FileKept[]
+}
+
+/** What is asked of the runs of a repository's workflows. */
+export interface WorkflowRuns {
+  /**
+   * The artefacts of a run that keep a shipment's evidence (named as EvidenceArtefacts says), their files read, each
+   * with whether GitHub attested it for the repository; nothing when the run cannot be read or kept none.
+   */
+  kept(repository: string, run: string): Promise<readonly RunKept[] | undefined>
+}
+
+/**
+ * The runs of a repository
+ * What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
+ */
+export const Runs = port<WorkflowRuns>({ owner: "trame", declaredEffects: { kept: ["process", "network", "read", "write", "asynchronous"] } })
+
+/**
+ * GitHub's runs and attestations
+ * The commands that download the artefacts of a run, each into a directory named after it, and verify a file's
+ * attestation for a repository (Sigstore, GitHub's artifact attestations).
+ */
+export const GitHubRunsCli = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
+  url: "https://cli.github.com/manual/gh_attestation_verify",
+  constants: {
+    program: { value: "gh", meaning: "GitHub's command line, with the token of whoever runs it" },
+    run: { value: "run", meaning: "The runs of workflows" },
+    download: { value: "download", meaning: "Downloads a run's artefacts, each into a directory named after it" },
+    repo: { value: "--repo", meaning: "The repository, owner/name" },
+    pattern: { value: "--pattern", meaning: "The artefacts whose names match, as a glob" },
+    dir: { value: "--dir", meaning: "Where they are downloaded" },
+    attestation: { value: "attestation", meaning: "The attestations of artefacts" },
+    verify: { value: "verify", meaning: "Verifies a file's attestation: it ends well when GitHub attested it for the repository" },
+    any: { value: "*", meaning: "In a pattern of names, any characters (a glob, as gh run download --pattern reads it)" },
+    prefix: { value: "trame-run-", meaning: "Before the name of the directory a run is downloaded into, in the machine's temporary directory" },
+  },
+})
+
+/**
+ * GitHub's command line, for runs
+ * Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, in the machine's temporary directory, reads
+ * each file, verifies each file's attestation for the repository, then removes the directory.
+ */
+export const GitHubCliRuns = implementation({
+  owner: "trame", implements: [Runs],
+  deps: { gh: GitHubRunsCli, named: EvidenceArtefacts, cli: NodeCli, events: NodeEvents, exit: ExitStatus, encodings: NodeEncodings, texts: Texts },
+  body: code.file("./code/tooling/github-cli-runs.ts"),
+})
+
+/** What a scenario sets of the runs kept in memory: what a run kept. */
+export interface RunsScript {
+  keep(repository: string, run: string, kept: readonly RunKept[]): void
+}
+
+/**
+ * The runs a scenario keeps
+ * What a scenario sets of a run kept in memory.
+ */
+export const RunsKept = port<RunsScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Runs kept in memory
+ * In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
+ */
+export const RunsInMemory = fn({
+  owner: "trame", implements: [Runs, RunsKept], serves: [RealizedOnce],
+  body: () => {
+    const runs = new Map<string, readonly RunKept[]>()
+    return {
+      kept: async (repository: string, run: string) => runs.get(repository + run),
+      keep: (repository: string, run: string, kept: readonly RunKept[]) => void runs.set(repository + run, kept),
+    }
+  },
+})
+
+/**
+ * What a run kept comes back by a pull request
+ * The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back
+ * into the project, refused while a file is not attested for the repository, and the project's evidence reaches main
+ * by a pull request, as any change (D2).
+ */
+export const RunsBroughtBack = adr({
+  owner: "trame",
+  context: "A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.",
+  consequences: "The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.",
+  rejected: {
+    "A branch only the runner writes": "the engine would read evidence from two places, and nothing would review what it adds",
+    "A pull request the runner opens": "a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [EvidenceArtefacts, Runs, GitHubCliRuns, RunsKept, RunsInMemory],
 })

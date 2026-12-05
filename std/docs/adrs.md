@@ -2,16 +2,17 @@
 
 *The choices that shape the product without being values, in force on 5 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **10 architecture decisions, 9 held by the nodes that apply them**
+> **11 architecture decisions, 10 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [An entry point says who may call it](access.md#SaysItsAudience) | **held** | [Who calls a shipment's programs is identified](../.trame/judgment/docs/obligations.md#Identified) |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [The library's commands](commands.md#LibraryCommands), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Command](patterns.md#Command) |
-| [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Reading a language](engine.md#LanguageReading), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [The project the engine prepared](engine.md#ProjectInTheEngine), [The project of a scenario](engine.md#ProjectOfTheScenario), [Read by the engine](engine.md#ReadByTheEngine), [The project at hand](engine.md#TheProject) |
+| [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Evidence kept in memory](engine.md#EvidenceInMemory), [Recorded by the engine](engine.md#EvidenceInTheEngine), [The evidence a scenario keeps](engine.md#EvidenceKept), [Reading a language](engine.md#LanguageReading), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [The project's evidence](engine.md#ProjectEvidence), [The project the engine prepared](engine.md#ProjectInTheEngine), [The project of a scenario](engine.md#ProjectOfTheScenario), [Read by the engine](engine.md#ReadByTheEngine), [The project at hand](engine.md#TheProject) |
 | [A component in a browser starts with its page](platform.md#StartsWithThePage) | unknown | [The browser loads the page](platform.md#BrowserLoading), [Loading of a page](platform.md#PageLoading) |
 | [The device's services, as ports](platform.md#DeviceAsPorts) | **held** | [Animation frames](platform.md#AnimationFrames), [The screen kept awake, in memory](platform.md#AwakeInMemory), [The browser's frames](platform.md#BrowserFrames), [The browser's languages](platform.md#BrowserLanguages), [The browser keeps the preferences](platform.md#BrowserPreferences), [The browser's voice](platform.md#BrowserSpeech), [The browser keeps the screen awake](platform.md#BrowserWakeLock), [Languages of the device](platform.md#DeviceLanguages), [Frames turned by hand](platform.md#FramesByHand), [Preferences kept in memory](platform.md#MemoryPreferences), [Preferences](platform.md#PreferencesStore), [Screen kept awake](platform.md#ScreenAwake), [Whether the screen is kept awake](platform.md#ScreenKeptAwake), [What was said](platform.md#SpeechHeard), [Speech](platform.md#SpeechVoice), [Time turned by hand](platform.md#TimeTurned), [A voice that writes down](platform.md#WrittenSpeech) |
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [An environment compared with its settings](repository.md#EnvironmentCompared), [The parts of an environment](repository.md#EnvironmentParts), [GitHub's command line](repository.md#GitHubCliRepository), [Where an identity is kept](repository.md#IdentityPlaces), [How GitHub merges a pull request](repository.md#MergeMethods), [A repository on GitHub](repository.md#RepositoryApi), [A repository compared with its settings](repository.md#RepositoryCompared), [A repository kept in memory](repository.md#RepositoryInMemory), [The repositories a scenario keeps](repository.md#RepositoryKept), [The parts of a repository's settings](repository.md#RepositoryParts) |
+| [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The runs of a repository](repository.md#Runs), [Runs kept in memory](repository.md#RunsInMemory), [The runs a scenario keeps](repository.md#RunsKept) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [A clock stopped](running.md#ClockStopped), [Serving HTTP](running.md#HttpServing), [Lines kept](running.md#LinesInMemory), [Printing as it goes](running.md#LinesPrinted), [The machine's clock](running.md#MachineClock), [The machine's timers](running.md#MachineTimers), [A server of Node.js](running.md#NodeHttpServing), [A server in memory](running.md#ServerInMemory), [The standard output](running.md#StandardOutput), [The clock](running.md#TheClock), [Timers](running.md#Waiting) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [In memory](scenarios.md#InMemory), [Judged as the language says](scenarios.md#LanguageJudgment), [Read by the engine that builds](scenarios.md#ReadInTheEngine), [The scenarios' settings](scenarios.md#ScenarioSettings), [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -47,7 +48,7 @@ Consequences: Every entry point names its audience (an error otherwise); an audi
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:200` · status: **held**
+`CommandsOfALibrary` · `src/commands.ts:238` · status: **held**
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -70,7 +71,7 @@ Consequences: The library's component LibraryCommands holds the commands; a proj
 
 ### The engine is a provider
 
-`EngineAsAProvider` · `src/engine.ts:130` · status: **held**
+`EngineAsAProvider` · `src/engine.ts:189` · status: **held**
 
 What a command needs of the engine (the project compiled at a date, with what a view receives; a language read; later the evidence, the assembly, the publication, the engine's identity) is a port of the library, realized by an adapter that reads the API the language defines; a command, or a language, of a library or a project reaches the engine only through them.
 
@@ -85,7 +86,7 @@ Consequences: Every command reaches the engine the same way, through ports versi
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [The project at hand](engine.md#TheProject), [The project of a scenario](engine.md#ProjectOfTheScenario), [The project the engine prepared](engine.md#ProjectInTheEngine), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [Reading a language](engine.md#LanguageReading), [Read by the engine](engine.md#ReadByTheEngine)
+- Applied by: [The project at hand](engine.md#TheProject), [The project of a scenario](engine.md#ProjectOfTheScenario), [The project the engine prepared](engine.md#ProjectInTheEngine), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [The project's evidence](engine.md#ProjectEvidence), [Recorded by the engine](engine.md#EvidenceInTheEngine), [The evidence a scenario keeps](engine.md#EvidenceKept), [Evidence kept in memory](engine.md#EvidenceInMemory), [Reading a language](engine.md#LanguageReading), [Read by the engine](engine.md#ReadByTheEngine)
 - Adopted by: [A command is played on a real graph](../.trame/commands/docs/scenarios.md#PlayedOnARealGraph), [The scenarios render as a project does](../.trame/documents/docs/scenarios.md#HowTheScenariosRender)
 
 ## Standard library · Platform
@@ -136,7 +137,7 @@ Consequences: Each service is a port with its effects; the browser's realization
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:729` · status: **held**
+`RepositoryThroughItsApi` · `src/repository.ts:730` · status: **held**
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -152,6 +153,27 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Applied by: [How GitHub merges a pull request](repository.md#MergeMethods), [The parts of a repository's settings](repository.md#RepositoryParts), [A repository compared with its settings](repository.md#RepositoryCompared), [The parts of an environment](repository.md#EnvironmentParts), [An environment compared with its settings](repository.md#EnvironmentCompared), [Where an identity is kept](repository.md#IdentityPlaces), [A repository on GitHub](repository.md#RepositoryApi), [GitHub's command line](repository.md#GitHubCliRepository), [The repositories a scenario keeps](repository.md#RepositoryKept), [A repository kept in memory](repository.md#RepositoryInMemory)
+
+<a id="RunsBroughtBack"></a>
+
+### What a run kept comes back by a pull request
+
+`RunsBroughtBack` · `src/repository.ts:854` · status: **held**
+
+The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
+
+Context: A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.
+
+Consequences: The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.
+
+| Rejected | Why |
+|---|---|
+| A branch only the runner writes | the engine would read evidence from two places, and nothing would review what it adds |
+| A pull request the runner opens | a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts), [The runs of a repository](repository.md#Runs), [GitHub's command line, for runs](repository.md#GitHubCliRuns), [The runs a scenario keeps](repository.md#RunsKept), [Runs kept in memory](repository.md#RunsInMemory)
 
 ## Standard library · Running
 
@@ -181,7 +203,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:670` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:746` · status: **held**
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 

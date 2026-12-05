@@ -7,7 +7,7 @@
 // commands: what it reaches of the engine is what the ports say. They grow as the engine's commands move out of it.
 
 import { code, refines } from "#trame/kernel"
-import type { CompiledProject, LanguageReader, ProjectLayout, TextReader } from "#trame/kernel"
+import type { BroughtAnswer, BroughtBack, CompiledProject, LanguageReader, ProjectLayout, TextReader } from "#trame/kernel"
 import { port } from "#trame/kinds/port"
 import { standard } from "#trame/kinds/standard"
 import { implementation } from "#trame/kinds/implementation"
@@ -15,7 +15,8 @@ import { catalog } from "#trame/kinds/catalog"
 import { adr } from "#trame/kinds/adr"
 import { RealizedOnce, CitedNotCopied } from "./product"
 import { CommandLanguage } from "./tooling"
-import { Texts } from "./algebra"
+import { Counts, Texts } from "./algebra"
+import { fn } from "#trame/kinds/function"
 
 /**
  * Trame references
@@ -75,6 +76,7 @@ export const EngineWords = catalog({
   messages: () => ({
     noEngine: () => "no engine runs this program: its commands are typed through trame, which runs them in its own process",
     nothingPrepared: () => "the engine prepared no project for this command: it runs it from a project's directory",
+    noWayBack: () => "the engine that runs this command brings no evidence back: it takes a generation since g149",
   }),
 })
 
@@ -99,6 +101,63 @@ export const ProjectCompiledHere = implementation({
   owner: "trame", implements: [TheProject],
   deps: { chosen: ProjectOfTheScenario, say: EngineWords },
   body: code.file("./code/engine/project-compiled-here.ts"),
+})
+
+/** The evidence of the project a command runs for: what the engine records (since 0.39.0). */
+export interface EvidenceOfTheProject {
+  /**
+   * What a run elsewhere kept (its evidence file, its dossiers), handed to the engine: it adds the records the project
+   * does not hold, sealed as they were, and the dossiers not there yet; refused whole when a seal is broken.
+   */
+  bringBack(brought: BroughtBack): Promise<BroughtAnswer>
+}
+
+/**
+ * The project's evidence
+ * What the engine records of the project a command runs for: so far, what a run elsewhere kept, brought back (D2).
+ */
+export const ProjectEvidence = port<EvidenceOfTheProject>({ owner: "trame", declaredEffects: { bringBack: ["read", "write", "asynchronous"] } })
+
+/**
+ * Recorded by the engine
+ * On a machine, the evidence of the project the engine prepared for the command is recorded by the engine, through its
+ * API (since g149). Run without an engine, or by one that brings nothing back, it says so.
+ */
+export const EvidenceInTheEngine = implementation({
+  owner: "trame", implements: [ProjectEvidence],
+  deps: { say: EngineWords },
+  body: code.file("./code/engine/evidence-in-the-engine.ts"),
+})
+
+/** What a scenario sets of the evidence kept in memory: what the engine answers, and what it was handed. */
+export interface EvidenceScript {
+  answer(answer: BroughtAnswer): void
+  handed(): readonly BroughtBack[]
+}
+
+/**
+ * The evidence a scenario keeps
+ * What a scenario sets of the project's evidence kept in memory, and reads of it.
+ */
+export const EvidenceKept = port<EvidenceScript>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Evidence kept in memory
+ * In a scenario, what is brought back is kept as it was handed, and answered as the scenario says, in its order; once
+ * its answers are spent, it adds nothing. What the engine does with it is played by the engine's own scenarios.
+ */
+export const EvidenceInMemory = fn({
+  owner: "trame", implements: [ProjectEvidence, EvidenceKept], serves: [RealizedOnce],
+  deps: { counts: Counts },
+  body: ({ counts }) => {
+    const handed: BroughtBack[] = []
+    const answers: BroughtAnswer[] = []
+    return {
+      bringBack: async (brought: BroughtBack) => (handed.push(brought), answers.shift() ?? { records: counts.zero, dossiers: counts.zero }),
+      answer: (answer: BroughtAnswer) => void answers.push(answer),
+      handed: () => [...handed],
+    }
+  },
 })
 
 /**
@@ -136,5 +195,5 @@ export const EngineAsAProvider = adr({
     "The engine's modules, given as they are": "what a command reads would change with each generation, unseen by the types",
   },
   serves: [RealizedOnce],
-  appliedBy: [TheProject, ProjectOfTheScenario, ProjectInTheEngine, ProjectCompiledHere, LanguageReading, ReadByTheEngine],
+  appliedBy: [TheProject, ProjectOfTheScenario, ProjectInTheEngine, ProjectCompiledHere, ProjectEvidence, EvidenceInTheEngine, EvidenceKept, EvidenceInMemory, LanguageReading, ReadByTheEngine],
 })

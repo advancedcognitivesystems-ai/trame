@@ -375,6 +375,48 @@
       }
     },
     {
+      "id": "commands.BringBack",
+      "kind": "entry",
+      "title": "Bring a run back",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "bring-back",
+          "help": "The evidence a run on GitHub kept, verified, added to the project's",
+          "arguments": [
+            {
+              "name": "run",
+              "meaning": "The run's identifier on GitHub"
+            }
+          ]
+        },
+        "deps": {
+          "settings": "commands.BringingBackSettings",
+          "runs": "repository.Runs",
+          "evidence": "engine.ProjectEvidence",
+          "say": "commands.CommandWords",
+          "exit": "system.ExitStatus",
+          "counts": "algebra.Counts",
+          "texts": "algebra.Texts"
+        },
+        "body": {
+          "file": "./code/commands/bring-back.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.BringingBackSettings",
+      "kind": "port",
+      "title": "How runs are brought back",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "commands.CommandsOfALibrary",
       "kind": "adr",
       "title": "A library offers commands, a project chooses them",
@@ -703,6 +745,43 @@
       }
     },
     {
+      "id": "engine.EvidenceInMemory",
+      "kind": "function",
+      "title": "Evidence kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "engine.EvidenceInTheEngine",
+      "kind": "implementation",
+      "title": "Recorded by the engine",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "say": "engine.EngineWords"
+        },
+        "body": {
+          "file": "./code/engine/evidence-in-the-engine.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "engine.EvidenceKept",
+      "kind": "port",
+      "title": "The evidence a scenario keeps",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
       "id": "engine.LanguageReading",
       "kind": "port",
       "title": "Reading a language",
@@ -728,6 +807,21 @@
         "body": {
           "file": "./code/engine/project-compiled-here.ts",
           "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "engine.ProjectEvidence",
+      "kind": "port",
+      "title": "The project's evidence",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "bringBack": [
+            "read",
+            "write",
+            "asynchronous"
+          ]
         }
       }
     },
@@ -2534,10 +2628,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "148",
+        "version": "149",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g148"
+        "at": "../generations/g149"
       }
     },
     {
@@ -3682,6 +3776,22 @@
       }
     },
     {
+      "id": "repository.EvidenceArtefacts",
+      "kind": "decision",
+      "title": "The artefact that keeps a shipment's evidence",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "joint": "-",
+          "word": "evidence"
+        },
+        "rejected": {
+          "The shipment's name alone": "it names the artefact that holds what the shipment ships",
+          "A name each project decides": "bring-back would have to be told, for each project, what its writer already knows"
+        }
+      }
+    },
+    {
       "id": "repository.GitCliBranches",
       "kind": "implementation",
       "title": "Git's branches",
@@ -3868,6 +3978,27 @@
         },
         "body": {
           "file": "./code/tooling/github-cli-repository.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "repository.GitHubCliRuns",
+      "kind": "implementation",
+      "title": "GitHub's command line, for runs",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "gh": "repository.GitHubRunsCli",
+          "named": "repository.EvidenceArtefacts",
+          "cli": "system.NodeCli",
+          "events": "system.NodeEvents",
+          "exit": "system.ExitStatus",
+          "encodings": "system.NodeEncodings",
+          "texts": "algebra.Texts"
+        },
+        "body": {
+          "file": "./code/tooling/github-cli-runs.ts",
           "language": "typescript"
         }
       }
@@ -4257,6 +4388,58 @@
       }
     },
     {
+      "id": "repository.GitHubRunsCli",
+      "kind": "standard",
+      "title": "GitHub's runs and attestations",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
+        "url": "https://cli.github.com/manual/gh_attestation_verify",
+        "constants": {
+          "program": {
+            "value": "gh",
+            "meaning": "GitHub's command line, with the token of whoever runs it"
+          },
+          "run": {
+            "value": "run",
+            "meaning": "The runs of workflows"
+          },
+          "download": {
+            "value": "download",
+            "meaning": "Downloads a run's artefacts, each into a directory named after it"
+          },
+          "repo": {
+            "value": "--repo",
+            "meaning": "The repository, owner/name"
+          },
+          "pattern": {
+            "value": "--pattern",
+            "meaning": "The artefacts whose names match, as a glob"
+          },
+          "dir": {
+            "value": "--dir",
+            "meaning": "Where they are downloaded"
+          },
+          "attestation": {
+            "value": "attestation",
+            "meaning": "The attestations of artefacts"
+          },
+          "verify": {
+            "value": "verify",
+            "meaning": "Verifies a file's attestation: it ends well when GitHub attested it for the repository"
+          },
+          "any": {
+            "value": "*",
+            "meaning": "In a pattern of names, any characters (a glob, as gh run download --pattern reads it)"
+          },
+          "prefix": {
+            "value": "trame-run-",
+            "meaning": "Before the name of the directory a run is downloaded into, in the machine's temporary directory"
+          }
+        }
+      }
+    },
+    {
       "id": "repository.IdentityPlaces",
       "kind": "vocabulary",
       "title": "Where an identity is kept",
@@ -4442,6 +4625,57 @@
           "A script the graph writes, which an administrator runs": "nothing reads the repository back, and nothing records who set it",
           "A writer in ci": "a program that calls GitHub is code a project runs and verifies, not a file a place runs"
         }
+      }
+    },
+    {
+      "id": "repository.Runs",
+      "kind": "port",
+      "title": "The runs of a repository",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "kept": [
+            "process",
+            "network",
+            "read",
+            "write",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "repository.RunsBroughtBack",
+      "kind": "adr",
+      "title": "What a run kept comes back by a pull request",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.",
+        "consequences": "The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.",
+        "rejected": {
+          "A branch only the runner writes": "the engine would read evidence from two places, and nothing would review what it adds",
+          "A pull request the runner opens": "a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it"
+        }
+      }
+    },
+    {
+      "id": "repository.RunsInMemory",
+      "kind": "function",
+      "title": "Runs kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.RunsKept",
+      "kind": "port",
+      "title": "The runs a scenario keeps",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -4883,6 +5117,40 @@
       }
     },
     {
+      "id": "scenarios.RunsBroughtBackWhenAttested",
+      "kind": "scenario",
+      "title": "A run brought back only when GitHub attests it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "bring": "commands.BringBack",
+          "runs": "repository.RunsKept",
+          "evidence": "engine.EvidenceKept",
+          "data": "scenarios.ScenarioData",
+          "say": "commands.CommandWords",
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts",
+          "texts": "algebra.Texts",
+          "exit": "system.ExitStatus"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioBringingBack",
+      "kind": "function",
+      "title": "Where the scenarios' runs are brought back from",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.ScenarioData"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
@@ -5183,6 +5451,54 @@
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
             }
           },
+          "bringing": {
+            "way": {
+              "repository": "owner/project"
+            },
+            "run": "41",
+            "unread": "40",
+            "empty": "42",
+            "doubted": "43",
+            "refused": "44",
+            "kept": [
+              {
+                "artefact": "preview-evidence",
+                "files": [
+                  {
+                    "path": "sdlc.json",
+                    "text": "{\"records\":[]}",
+                    "attested": true
+                  },
+                  {
+                    "path": "shipments/Preview.json",
+                    "text": "{}",
+                    "attested": true
+                  }
+                ]
+              },
+              {
+                "artefact": "public-evidence",
+                "files": [
+                  {
+                    "path": "sdlc.json",
+                    "text": "{\"records\":[]}",
+                    "attested": true
+                  }
+                ]
+              }
+            ],
+            "answers": [
+              {
+                "records": 2,
+                "dossiers": 1
+              },
+              {
+                "records": 1,
+                "dossiers": 0
+              }
+            ],
+            "refusal": "a seal is broken"
+          },
           "sheet": {
             "written": ":root { --ink: black; } p { color: var(--ink); }",
             "cut": "p { color: var(--ink"
@@ -5327,7 +5643,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -5412,7 +5728,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7876,6 +8192,56 @@
       "kind": "serves"
     },
     {
+      "from": "commands.BringBack",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "commands.LibraryCommands",
+      "kind": "in"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "commands.BringingBackSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "repository.Runs",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "engine.ProjectEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.BringBack",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
       "from": "commands.CommandsOfALibrary",
       "to": "product.ChosenCommands",
       "kind": "serves"
@@ -8137,6 +8503,26 @@
     },
     {
       "from": "engine.EngineAsAProvider",
+      "to": "engine.ProjectEvidence",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
+      "to": "engine.EvidenceInTheEngine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
+      "to": "engine.EvidenceKept",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
+      "to": "engine.EvidenceInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "engine.EngineAsAProvider",
       "to": "engine.LanguageReading",
       "kind": "appliedBy"
     },
@@ -8149,6 +8535,36 @@
       "from": "engine.EngineWords",
       "to": "tooling.CommandLanguage",
       "kind": "language"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "engine.ProjectEvidence",
+      "kind": "implements"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "engine.EvidenceKept",
+      "kind": "implements"
+    },
+    {
+      "from": "engine.EvidenceInMemory",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.EvidenceInTheEngine",
+      "to": "engine.ProjectEvidence",
+      "kind": "implements"
+    },
+    {
+      "from": "engine.EvidenceInTheEngine",
+      "to": "engine.EngineWords",
+      "kind": "deps"
     },
     {
       "from": "engine.ProjectCompiledHere",
@@ -10211,12 +10627,57 @@
       "kind": "deps"
     },
     {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.Runs",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.GitHubRunsCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "repository.EvidenceArtefacts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.NodeCli",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.NodeEvents",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "system.NodeEncodings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
       "from": "repository.GitHubPullRequestsApi",
       "to": "product.CitedNotCopied",
       "kind": "serves"
     },
     {
       "from": "repository.GitHubRepositoryApi",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.GitHubRunsCli",
       "to": "product.CitedNotCopied",
       "kind": "serves"
     },
@@ -10344,6 +10805,51 @@
       "from": "repository.RepositoryThroughItsApi",
       "to": "repository.RepositoryInMemory",
       "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.EvidenceArtefacts",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.Runs",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.GitHubCliRuns",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.RunsKept",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsBroughtBack",
+      "to": "repository.RunsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.RunsInMemory",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.RunsInMemory",
+      "to": "repository.Runs",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.RunsInMemory",
+      "to": "repository.RunsKept",
+      "kind": "implements"
     },
     {
       "from": "running.ClockStopped",
@@ -10758,6 +11264,16 @@
     {
       "from": "scenarios.InMemory",
       "to": "running.LinesInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "repository.RunsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "engine.EvidenceInMemory",
       "kind": "chooses"
     },
     {
@@ -11251,6 +11767,91 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "commands.BringBack",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "repository.RunsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "engine.EvidenceInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.ScenarioBringingBack",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "commands.BringBack",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "repository.RunsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "engine.EvidenceKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RunsBroughtBackWhenAttested",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioBringingBack",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioBringingBack",
+      "to": "commands.BringingBackSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioBringingBack",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioChecks",
       "to": "scenarios.ScenarioLanguage",
       "kind": "language"
@@ -11293,6 +11894,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioPropagation",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioBringingBack",
       "kind": "chooses"
     },
     {
