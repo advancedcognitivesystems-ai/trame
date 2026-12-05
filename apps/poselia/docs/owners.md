@@ -1,12 +1,12 @@
 # Owners
 
-*What each person must decide, settle or watch on 1 December 2026, and what they own.*
+*What each person must decide, settle or watch on 5 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | A teacher who practises | 0 | 0 | 4 | 0 |
 | People who try it on a phone | 0 | 0 | 1 | 0 |
-| ghalaax | 0 | 0 | 23 | 237 |
+| ghalaax | 0 | 0 | 20 | 237 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -51,24 +51,21 @@
 |---|---|---|---|---|---|
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia's page](sdlc.md#PageFile) | ghalaax |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The page opens](sdlc.md#PageOpens) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's script](sdlc.md#PreviewScript) | ghalaax |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's workflow](sdlc.md#PreviewWorkflow) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
+| warning | `shipment-not-preceded` | To ship: Poselia's page, shipped first by A preview as it is now | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: On a phone is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content, reviewed is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: A page first, the phones after is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The content is data, behind a port is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Said aloud, the screen awake is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
-| warning | `shipment-awaits` | To ship: The preview's script is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
-| warning | `shipment-awaits` | To ship: The preview's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
 | warning | `role-empty` | Nobody holds this role yet | [A teacher who practises](sdlc.md#Teachers) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia](sdlc.md#ThePoseliaApp) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
@@ -262,8 +259,8 @@
 | [A preview](sdlc.md#Preview) | Shipment | **unknown** |
 | [The way of a preview](sdlc.md#PreviewMode) | Policy |  |
 | [When the preview runs on GitHub, and what it keeps there](sdlc.md#PreviewOnGitHub) | Decision |  |
-| [The preview's script](sdlc.md#PreviewScript) | Artefact | **unknown** |
-| [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **unknown** |
+| [The preview's script](sdlc.md#PreviewScript) | Artefact | **held** |
+| [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **held** |
 | [The product holds](sdlc.md#ProductServed) | Obligation |  |
 | [The page is checked by programs](sdlc.md#ProgramChecks) | Obligation |  |
 | [The way of a public version](sdlc.md#PublicMode) | Policy |  |
@@ -272,7 +269,7 @@
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [The rules of the app hold](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [What the scenarios of the SDLC check](sdlc.md#SdlcChecks) | Message catalog |  |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | Architecture decision | **unknown** |

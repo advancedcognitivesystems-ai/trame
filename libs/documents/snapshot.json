@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01",
+  "at": "2026-12-05",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -520,6 +520,24 @@
       }
     },
     {
+      "id": "browser.BrowserEvidence",
+      "kind": "implementation",
+      "title": "Evidence sent to trame dev",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "page": "page.ThePage",
+          "service": "page.DevService",
+          "http": "std/web.Http",
+          "media": "std/web.MediaTypes"
+        },
+        "body": {
+          "file": "./code/browser/evidence.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "browser.BrowserFeed",
       "kind": "implementation",
       "title": "The globals of the page, and trame dev",
@@ -664,6 +682,23 @@
       }
     },
     {
+      "id": "browser.PageEvidence",
+      "kind": "port",
+      "title": "Evidence from the page",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "available": [
+            "display"
+          ],
+          "give": [
+            "network",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
       "id": "browser.PageMemory",
       "kind": "port",
       "title": "Memory of the page",
@@ -706,6 +741,7 @@
           "feed": "browser.GraphFeed",
           "unpacking": "browser.Decompression",
           "amendments": "browser.PageAmendments",
+          "evidence": "browser.PageEvidence",
           "explorer": "browser.ExplorerFigures",
           "common": "rendering.Common",
           "page": "page.ThePage",
@@ -2710,7 +2746,8 @@
             "amendForm": "data-amend-form",
             "preview": "data-preview",
             "record": "data-record",
-            "field": "data-field"
+            "field": "data-field",
+            "giveForm": "data-give-form"
           },
           "amend": {
             "form": "amend",
@@ -2725,6 +2762,18 @@
               "from": "from",
               "source": "source",
               "dryRun": "dryRun"
+            }
+          },
+          "give": {
+            "fields": {
+              "node": "node",
+              "verdict": "verdict",
+              "by": "by",
+              "for": "for",
+              "subject": "subject",
+              "language": "language",
+              "note": "note",
+              "signers": "signers"
             }
           }
         }
@@ -2781,7 +2830,9 @@
             "amend": "data-amend",
             "value": "data-value",
             "way": "data-way",
-            "units": "data-units"
+            "units": "data-units",
+            "give": "data-give",
+            "givable": "data-givable"
           },
           "headings": {
             "title": 1,
@@ -3505,9 +3556,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "147",
         "joins": "language",
-        "at": "../../generations/g145"
+        "at": "../../generations/g147"
       }
     },
     {
@@ -3689,6 +3740,7 @@
           "bundle": "/bundle.json",
           "events": "/events",
           "amend": "/amend",
+          "evidence": "/evidence",
           "compiling": "compiling",
           "ready": "bundle",
           "host": "localhost"
@@ -4986,6 +5038,19 @@
         "date": "2026-12-01",
         "what": "Its versions are judged by the judgment library's families (P4), on std 0.35.0",
         "fingerprint": "dca8771fd500836d",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-04",
+        "what": "Evidence given from the page in trame dev: a button on a check made by hand, a review or an adoption, a form whose verdicts and signers the card gives, sent to trame dev's address of evidence through the port Evidence from the page",
+        "fingerprint": "95821a7332efcba4",
         "language": "shared"
       }
     },
@@ -6449,9 +6514,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../commands/releases/0.6.2"
+        "at": "../commands/releases/0.7.0"
       }
     },
     {
@@ -6858,6 +6923,21 @@
       "kind": "deps"
     },
     {
+      "from": "browser.BrowserEvidence",
+      "to": "browser.PageEvidence",
+      "kind": "implements"
+    },
+    {
+      "from": "browser.BrowserEvidence",
+      "to": "page.ThePage",
+      "kind": "deps"
+    },
+    {
+      "from": "browser.BrowserEvidence",
+      "to": "page.DevService",
+      "kind": "deps"
+    },
+    {
       "from": "browser.BrowserFeed",
       "to": "browser.GraphFeed",
       "kind": "implements"
@@ -7005,6 +7085,11 @@
     {
       "from": "browser.ShowGraph",
       "to": "browser.PageAmendments",
+      "kind": "deps"
+    },
+    {
+      "from": "browser.ShowGraph",
+      "to": "browser.PageEvidence",
       "kind": "deps"
     },
     {
@@ -7255,6 +7340,11 @@
     {
       "from": "compositions.ThePageInABrowser",
       "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserEvidence",
       "kind": "chooses"
     },
     {
@@ -8688,6 +8778,16 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_7_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
       "from": "rendering.AnswersAtATerminal",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -9970,6 +10070,11 @@
     {
       "from": "taken.PageTaken",
       "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

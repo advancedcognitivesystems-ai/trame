@@ -114,6 +114,7 @@ export const ScenarioWords = catalog({
     devServes: () => "trame dev serves the page, titled by the project, and the graph as it compiled it",
     devStreams: () => "trame dev opens a stream of compilations, which says first who follows the project",
     devAmends: () => "An amendment the page posts is answered as the engine prepares it",
+    devGivesEvidence: () => "Evidence the page gives is answered as the engine records it",
     devSays: () => "trame dev says where it listens, what it watches, and when it compiled",
   }),
 })
@@ -294,18 +295,21 @@ export const WaitingOnTheMachine = binding({
 /**
  * The small project's page
  * What the page's commands are given in the scenarios: the program's name, a sample program, the instant a bundle is
- * made at, what the project's watch follows, why an amendment is refused, the port asked.
+ * made at, what the project's watch follows, why an amendment is refused and evidence given too, the port asked.
  */
-export const PageSample = decision<{ program: string; script: string; instant: string; watched: readonly string[]; refused: string; port: string }>({
+export const PageSample = decision<{ program: string; script: string; instant: string; watched: readonly string[]; refused: string; unrecorded: string; port: string }>({
   owner: "trame",
-  value: { program: "trame", script: "start()", instant: "2026-11-26T08:00:00.000Z", watched: ["src/", "trame.lock"], refused: "amended nowhere in a scenario", port: "4171" },
+  value: {
+    program: "trame", script: "start()", instant: "2026-11-26T08:00:00.000Z", watched: ["src/", "trame.lock"], refused: "amended nowhere in a scenario",
+    unrecorded: "recorded nowhere in a scenario", port: "4171",
+  },
 })
 
 /**
  * The small project, served
  * In the scenarios of the page's commands, the project at hand is the small project compiled by the engine that plays
  * them, its other dates left aside: its bundle holds the day of the line only, made in this process; its watch follows
- * nothing; an amendment is refused; the page's program is a sample.
+ * nothing; an amendment is refused, and so is evidence given; the page's program is a sample.
  */
 export const TheSmallProjectServed = implementation({
   owner: "trame", implements: [TheProject],
@@ -378,7 +382,8 @@ export const PageExported = scenario({
 /**
  * trame dev serves the page
  * trame dev on the small project: the page served, titled by the project; the graph as it compiled it; a stream that
- * says first who follows the project; an amendment answered as the engine prepares it; what it says as it goes.
+ * says first who follows the project; an amendment answered as the engine prepares it, evidence as the engine records
+ * it; what it says as it goes.
  */
 export const DevServesThePage = scenario({
   owner: "trame",
@@ -401,6 +406,9 @@ export const DevServesThePage = scenario({
     const amended = server.request(service.amend, JSON.stringify({}))
     await amended.ended()
     check(checks.devAmends(), (JSON.parse(amended.body()) as { refused?: string }).refused === sample.refused)
+    const given = server.request(service.evidence, JSON.stringify({}))
+    await given.ended()
+    check(checks.devGivesEvidence(), (JSON.parse(given.body()) as { refused?: string }).refused === sample.unrecorded)
     const lines = printed.lines()
     check(checks.devSays(), lines.some((l) => l.includes(say.startup())) && lines.some((l) => l.includes(String(sample.port))) && lines.some((l) => sample.watched.every((w) => l.includes(w))))
   },

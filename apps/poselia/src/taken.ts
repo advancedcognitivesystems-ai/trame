@@ -13,13 +13,13 @@ import { Browser } from "./architecture"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "ghalaax", packageName: "commands", version: "0.6.2", joins: "library", at: "../../libs/commands/releases/0.6.2", serves: [PractiseGuided] })
+export const commandsLibrary = pkg({ owner: "ghalaax", packageName: "commands", version: "0.7.0", joins: "library", at: "../../libs/commands/releases/0.7.0", serves: [PractiseGuided] })
 
 /**
  * documents
  * A library the project builds on, at the version the language's home uses.
  */
-export const documentsLibrary = pkg({ owner: "ghalaax", packageName: "documents", version: "0.6.2", joins: "library", at: "../../libs/documents/releases/0.6.2", serves: [PractiseGuided] })
+export const documentsLibrary = pkg({ owner: "ghalaax", packageName: "documents", version: "0.7.0", joins: "library", at: "../../libs/documents/releases/0.7.0", serves: [PractiseGuided] })
 
 /**
  * What the libraries offer, taken: CommandsOnAMachine

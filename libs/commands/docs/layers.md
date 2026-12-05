@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 1 December 2026, ordered by distance to the goals.*
+*The graph in force on 5 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -48,56 +48,57 @@ flowchart TB
     n32["Version 0.6.0<br/><small>Release</small>"]:::neutral
     n33["Version 0.6.1<br/><small>Release</small>"]:::neutral
     n34["Version 0.6.2<br/><small>Release</small>"]:::neutral
+    n35["Version 0.7.0<br/><small>Release</small>"]:::neutral
   end
   subgraph scenarios["Commands · Scenarios"]
-    n35["A build writes the documents and the graph<br/><small>Scenario</small>"]:::held
-    n36["Compiled by the engine that plays them<br/><small>Technical choice</small>"]:::held
-    n37["trame dev serves the page<br/><small>Scenario</small>"]:::held
-    n38["Files in Markdown, the terminal in text<br/><small>Technical choice</small>"]:::held
-    n39["In the language libs/documents decided<br/><small>Technical choice</small>"]:::held
-    n40["Figures in Mermaid and in text<br/><small>Technical choice</small>"]:::held
-    n41["The page, as a project makes it<br/><small>Technical choice</small>"]:::held
-    n42["A page exported<br/><small>Scenario</small>"]:::held
-    n43["The page's files and its reading, as on a machine<br/><small>Technical choice</small>"]:::held
-    n44["The small project's page<br/><small>Decision</small>"]:::neutral
-    n45["A payload of the graph<br/><small>Scenario</small>"]:::held
-    n46["After a build, nothing changes<br/><small>Scenario</small>"]:::held
-    n47["A plan says what a build would change<br/><small>Scenario</small>"]:::held
-    n48["Without a build, a plan says so<br/><small>Scenario</small>"]:::held
-    n49["A command is played on a real graph<br/><small>Architecture decision</small>"]:::held
-    n50["Played on a small project<br/><small>Technical choice</small>"]:::held
-    n51["Views the scenarios ask for<br/><small>Decision</small>"]:::neutral
-    n52["What the scenarios check<br/><small>Message catalog</small>"]:::neutral
-    n53["Served<br/><small>Environment</small>"]:::neutral
-    n54["The small project, served<br/><small>Technical choice</small>"]:::held
-    n55["The small project<br/><small>Decision</small>"]:::neutral
-    n56["A snapshot writes the graph in force<br/><small>Scenario</small>"]:::held
-    n57["Test<br/><small>Environment</small>"]:::neutral
-    n58["Which project the scenarios compile<br/><small>Function</small>"]:::held
-    n59["The small project, served<br/><small>Implementation</small>"]:::held
-    n60["A view answers its document<br/><small>Scenario</small>"]:::held
-    n61["Waiting as a person would<br/><small>Technical choice</small>"]:::held
-    n62["A command writes documents as a project does<br/><small>Architecture decision</small>"]:::held
+    n36["A build writes the documents and the graph<br/><small>Scenario</small>"]:::held
+    n37["Compiled by the engine that plays them<br/><small>Technical choice</small>"]:::held
+    n38["trame dev serves the page<br/><small>Scenario</small>"]:::held
+    n39["Files in Markdown, the terminal in text<br/><small>Technical choice</small>"]:::held
+    n40["In the language libs/documents decided<br/><small>Technical choice</small>"]:::held
+    n41["Figures in Mermaid and in text<br/><small>Technical choice</small>"]:::held
+    n42["The page, as a project makes it<br/><small>Technical choice</small>"]:::held
+    n43["A page exported<br/><small>Scenario</small>"]:::held
+    n44["The page's files and its reading, as on a machine<br/><small>Technical choice</small>"]:::held
+    n45["The small project's page<br/><small>Decision</small>"]:::neutral
+    n46["A payload of the graph<br/><small>Scenario</small>"]:::held
+    n47["After a build, nothing changes<br/><small>Scenario</small>"]:::held
+    n48["A plan says what a build would change<br/><small>Scenario</small>"]:::held
+    n49["Without a build, a plan says so<br/><small>Scenario</small>"]:::held
+    n50["A command is played on a real graph<br/><small>Architecture decision</small>"]:::held
+    n51["Played on a small project<br/><small>Technical choice</small>"]:::held
+    n52["Views the scenarios ask for<br/><small>Decision</small>"]:::neutral
+    n53["What the scenarios check<br/><small>Message catalog</small>"]:::neutral
+    n54["Served<br/><small>Environment</small>"]:::neutral
+    n55["The small project, served<br/><small>Technical choice</small>"]:::held
+    n56["The small project<br/><small>Decision</small>"]:::neutral
+    n57["A snapshot writes the graph in force<br/><small>Scenario</small>"]:::held
+    n58["Test<br/><small>Environment</small>"]:::neutral
+    n59["Which project the scenarios compile<br/><small>Function</small>"]:::held
+    n60["The small project, served<br/><small>Implementation</small>"]:::held
+    n61["A view answers its document<br/><small>Scenario</small>"]:::held
+    n62["Waiting as a person would<br/><small>Technical choice</small>"]:::held
+    n63["A command writes documents as a project does<br/><small>Architecture decision</small>"]:::held
   end
   subgraph sdlc["Commands · SDLC"]
-    n63["Its callers identified<br/><small>Obligation</small>"]:::neutral
-    n64["Its code verified<br/><small>Obligation</small>"]:::neutral
-    n65["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n66["The next version<br/><small>Shipment</small>"]:::unknown
-    n67["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n68["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n69["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n70["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n71["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n72["The commands of every project<br/><small>Artefact</small>"]:::unknown
-    n73["How a version is made<br/><small>Policy</small>"]:::neutral
+    n64["Its callers identified<br/><small>Obligation</small>"]:::neutral
+    n65["Its code verified<br/><small>Obligation</small>"]:::neutral
+    n66["Its decisions applied<br/><small>Obligation</small>"]:::neutral
+    n67["The next version<br/><small>Shipment</small>"]:::unknown
+    n68["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n69["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n70["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n71["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n72["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n73["The commands of every project<br/><small>Artefact</small>"]:::unknown
+    n74["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Commands · What it takes"]
-    n74["Browser<br/><small>Environment</small>"]:::neutral
-    n75["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n76["Local<br/><small>Environment</small>"]:::neutral
-    n77["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n78["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n75["Browser<br/><small>Environment</small>"]:::neutral
+    n76["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n77["Local<br/><small>Environment</small>"]:::neutral
+    n78["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n79["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Serves| n24
   n0 -->|Part of| n2
@@ -159,137 +160,138 @@ flowchart TB
   n32 -->|Serves| n24
   n33 -->|Serves| n24
   n34 -->|Serves| n24
-  n35 -->|Verifies| n0
-  n35 -->|Verifies| n58
-  n35 -->|In| n57
-  n35 -->|Depends on| n0
-  n35 -->|Depends on| n3
-  n35 -->|Depends on| n52
-  n36 -->|In| n57
-  n36 -->|Serves| n24
-  n37 -->|Verifies| n4
-  n37 -->|Verifies| n59
-  n37 -->|Verifies| n58
-  n37 -->|In| n53
-  n37 -->|Depends on| n4
-  n37 -->|Depends on| n44
-  n37 -->|Depends on| n3
-  n37 -->|Depends on| n52
-  n38 -->|In| n57
-  n38 -->|In| n53
-  n38 -->|Serves| n24
-  n39 -->|In| n57
-  n39 -->|In| n53
+  n35 -->|Serves| n24
+  n36 -->|Verifies| n0
+  n36 -->|Verifies| n59
+  n36 -->|In| n58
+  n36 -->|Depends on| n0
+  n36 -->|Depends on| n3
+  n36 -->|Depends on| n53
+  n37 -->|In| n58
+  n37 -->|Serves| n24
+  n38 -->|Verifies| n4
+  n38 -->|Verifies| n60
+  n38 -->|Verifies| n59
+  n38 -->|In| n54
+  n38 -->|Depends on| n4
+  n38 -->|Depends on| n45
+  n38 -->|Depends on| n3
+  n38 -->|Depends on| n53
+  n39 -->|In| n58
+  n39 -->|In| n54
   n39 -->|Serves| n24
-  n40 -->|In| n57
-  n40 -->|In| n53
+  n40 -->|In| n58
+  n40 -->|In| n54
   n40 -->|Serves| n24
-  n41 -->|In| n57
-  n41 -->|In| n53
+  n41 -->|In| n58
+  n41 -->|In| n54
   n41 -->|Serves| n24
-  n42 -->|Verifies| n7
-  n42 -->|Verifies| n59
-  n42 -->|Verifies| n58
-  n42 -->|In| n53
-  n42 -->|Depends on| n7
-  n42 -->|Depends on| n3
-  n42 -->|Depends on| n52
-  n43 -->|In| n57
-  n43 -->|In| n53
-  n43 -->|Serves| n24
-  n45 -->|Verifies| n8
-  n45 -->|Verifies| n11
-  n45 -->|Verifies| n9
-  n45 -->|Verifies| n58
-  n45 -->|In| n57
-  n45 -->|Depends on| n8
-  n45 -->|Depends on| n9
-  n45 -->|Depends on| n3
-  n45 -->|Depends on| n52
-  n46 -->|Verifies| n10
-  n46 -->|Verifies| n1
-  n46 -->|In| n57
-  n46 -->|Depends on| n10
+  n42 -->|In| n58
+  n42 -->|In| n54
+  n42 -->|Serves| n24
+  n43 -->|Verifies| n7
+  n43 -->|Verifies| n60
+  n43 -->|Verifies| n59
+  n43 -->|In| n54
+  n43 -->|Depends on| n7
+  n43 -->|Depends on| n3
+  n43 -->|Depends on| n53
+  n44 -->|In| n58
+  n44 -->|In| n54
+  n44 -->|Serves| n24
+  n46 -->|Verifies| n8
+  n46 -->|Verifies| n11
+  n46 -->|Verifies| n9
+  n46 -->|Verifies| n59
+  n46 -->|In| n58
+  n46 -->|Depends on| n8
+  n46 -->|Depends on| n9
   n46 -->|Depends on| n3
-  n46 -->|Depends on| n52
+  n46 -->|Depends on| n53
   n47 -->|Verifies| n10
   n47 -->|Verifies| n1
-  n47 -->|Verifies| n58
-  n47 -->|In| n57
+  n47 -->|In| n58
   n47 -->|Depends on| n10
   n47 -->|Depends on| n3
-  n47 -->|Depends on| n52
+  n47 -->|Depends on| n53
   n48 -->|Verifies| n10
-  n48 -->|In| n57
+  n48 -->|Verifies| n1
+  n48 -->|Verifies| n59
+  n48 -->|In| n58
   n48 -->|Depends on| n10
   n48 -->|Depends on| n3
-  n48 -->|Depends on| n52
-  n49 -->|Serves| n24
-  n49 -->|Applied by| n36
-  n49 -->|Applied by| n50
-  n50 -->|Chooses| n58
-  n50 -->|In| n57
-  n50 -->|In| n53
+  n48 -->|Depends on| n53
+  n49 -->|Verifies| n10
+  n49 -->|In| n58
+  n49 -->|Depends on| n10
+  n49 -->|Depends on| n3
+  n49 -->|Depends on| n53
   n50 -->|Serves| n24
-  n52 -->|Written in| n15
-  n54 -->|Chooses| n59
-  n54 -->|In| n53
-  n54 -->|Serves| n24
-  n56 -->|Verifies| n12
-  n56 -->|Verifies| n58
-  n56 -->|In| n57
-  n56 -->|Depends on| n12
-  n56 -->|Depends on| n3
-  n56 -->|Depends on| n52
-  n58 -->|Depends on| n55
-  n59 -->|Depends on| n44
-  n60 -->|Verifies| n13
-  n60 -->|Verifies| n14
-  n60 -->|Verifies| n58
-  n60 -->|In| n57
-  n60 -->|Depends on| n13
-  n60 -->|Depends on| n14
-  n60 -->|Depends on| n51
-  n60 -->|Depends on| n52
-  n61 -->|In| n57
-  n61 -->|In| n53
-  n61 -->|Serves| n24
+  n50 -->|Applied by| n37
+  n50 -->|Applied by| n51
+  n51 -->|Chooses| n59
+  n51 -->|In| n58
+  n51 -->|In| n54
+  n51 -->|Serves| n24
+  n53 -->|Written in| n15
+  n55 -->|Chooses| n60
+  n55 -->|In| n54
+  n55 -->|Serves| n24
+  n57 -->|Verifies| n12
+  n57 -->|Verifies| n59
+  n57 -->|In| n58
+  n57 -->|Depends on| n12
+  n57 -->|Depends on| n3
+  n57 -->|Depends on| n53
+  n59 -->|Depends on| n56
+  n60 -->|Depends on| n45
+  n61 -->|Verifies| n13
+  n61 -->|Verifies| n14
+  n61 -->|Verifies| n59
+  n61 -->|In| n58
+  n61 -->|Depends on| n13
+  n61 -->|Depends on| n14
+  n61 -->|Depends on| n52
+  n61 -->|Depends on| n53
+  n62 -->|In| n58
+  n62 -->|In| n54
   n62 -->|Serves| n24
-  n62 -->|Applied by| n38
-  n62 -->|Applied by| n40
-  n62 -->|Applied by| n39
-  n62 -->|Applied by| n41
-  n62 -->|Applied by| n43
-  n62 -->|Applied by| n61
-  n62 -->|Applied by| n54
   n63 -->|Serves| n24
+  n63 -->|Applied by| n39
+  n63 -->|Applied by| n41
+  n63 -->|Applied by| n40
+  n63 -->|Applied by| n42
+  n63 -->|Applied by| n44
+  n63 -->|Applied by| n62
+  n63 -->|Applied by| n55
   n64 -->|Serves| n24
   n65 -->|Serves| n24
-  n66 -->|Ships| n72
-  n66 -->|Follows the policy| n73
-  n67 -->|Serves| n24
-  n69 -->|Runs elsewhere| n66
-  n69 -->|Its writer's settings| n68
-  n70 -->|Serves| n24
-  n71 -->|Ships| n69
-  n73 -->|Its obligations| n64
-  n73 -->|Its obligations| n70
-  n73 -->|Its obligations| n65
-  n73 -->|Its obligations| n67
-  n73 -->|Its obligations| n63
-  n75 -->|Chooses| n10
-  n75 -->|Chooses| n0
-  n75 -->|Chooses| n12
-  n75 -->|Chooses| n13
-  n75 -->|Chooses| n8
-  n75 -->|Chooses| n7
-  n75 -->|Chooses| n4
-  n75 -->|Takes| n16
-  n75 -->|In| n76
-  n77 -->|In| n74
-  n78 -->|Serves| n24
-  n78 -->|Applied by| n75
-  n78 -->|Applied by| n77
+  n66 -->|Serves| n24
+  n67 -->|Ships| n73
+  n67 -->|Follows the policy| n74
+  n68 -->|Serves| n24
+  n70 -->|Runs elsewhere| n67
+  n70 -->|Its writer's settings| n69
+  n71 -->|Serves| n24
+  n72 -->|Ships| n70
+  n74 -->|Its obligations| n65
+  n74 -->|Its obligations| n71
+  n74 -->|Its obligations| n66
+  n74 -->|Its obligations| n68
+  n74 -->|Its obligations| n64
+  n76 -->|Chooses| n10
+  n76 -->|Chooses| n0
+  n76 -->|Chooses| n12
+  n76 -->|Chooses| n13
+  n76 -->|Chooses| n8
+  n76 -->|Chooses| n7
+  n76 -->|Chooses| n4
+  n76 -->|Takes| n16
+  n76 -->|In| n77
+  n78 -->|In| n75
+  n79 -->|Serves| n24
+  n79 -->|Applied by| n76
+  n79 -->|Applied by| n78
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -427,7 +427,9 @@ only what holds"). Then it runs the deploying entry points in order and writes t
 (`evidence/shipments/<shipment>-<date>-<fingerprint>.json`: the artefacts and their fingerprints, the foundations,
 each obligation with its status, its evidence and the obligation of the policy that brought it in, who shipped). `--dry-run` stops before deploying. `trame evidence <node> passed|failed --by <name>`
 records what a person gives (a check by hand, a review, where an artefact was deployed), refused to someone who is not
-of the role, or to the author when the role reviews only others' work.
+of the role, or to the author when the role reviews only others' work. In `trame dev` the page gives it too (g146): a
+card of a check made by hand, a review or an adoption shows "Give evidence", whose form the engine records as the
+command does.
 
 The pipeline is computed once, by the engine (g63, `ShipmentPipeline`, given to the views as `Compilation.pipeline`):
 `trame ship` runs it, and the view **pipelines** (`docs/pipelines.md`, and the page) shows it for each shipment: a

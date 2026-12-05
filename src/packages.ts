@@ -202,7 +202,7 @@ export const Machine = pkg({
  * at the version it uses, by its path in the repository.
  */
 export const GenericCommands = pkg({
-  owner: "trame", packageName: "commands", version: "0.6.2", joins: "library", from: "path", at: "libs/commands/releases/0.6.2",
+  owner: "trame", packageName: "commands", version: "0.7.0", joins: "library", from: "path", at: "libs/commands/releases/0.7.0",
   serves: [SingleSource],
 })
 
@@ -213,7 +213,7 @@ export const GenericCommands = pkg({
  * the one renderer the page gives its syntax: at the version Trame uses, by its path in the repository.
  */
 export const DocumentRenderers = pkg({
-  owner: "trame", packageName: "documents", version: "0.6.2", joins: "library", from: "path", at: "libs/documents/releases/0.6.2",
+  owner: "trame", packageName: "documents", version: "0.7.0", joins: "library", from: "path", at: "libs/documents/releases/0.7.0",
   serves: [SingleSource],
 })
 

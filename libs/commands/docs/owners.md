@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 1 December 2026, and what they own.*
+*What each person must decide, settle or watch on 5 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 79 |
+| trame | 0 | 0 | 2 | 80 |
 
 <a id="trame"></a>
 
@@ -54,6 +54,7 @@
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.6.1](releases.md#R0_6_1) | Release |  |
 | [Version 0.6.2](releases.md#R0_6_2) | Release |  |
+| [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | Scenario | **held** |
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |

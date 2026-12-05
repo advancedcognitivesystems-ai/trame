@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 1 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 5 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **46 architecture decisions, 41 held by the nodes that apply them**
 
@@ -10,8 +10,8 @@
 | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | **held** | [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language) |
 | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | **held** | [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
 | [The laws are requirements](engine.md#LawsAreRequirements) | **held** | [Laws](engine.md#Laws), [Views](engine.md#Views) |
-| [What a writer writes is read back before it is written](languages.md#ReadBackWhatIsWritten) | **held** | [Page](../libs/documents/releases/0.6.2/docs/page.md#Page), [Drivers](languages.md#Drivers) |
-| [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.6.2/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
+| [What a writer writes is read back before it is written](languages.md#ReadBackWhatIsWritten) | **held** | [Page](../libs/documents/releases/0.7.0/docs/page.md#Page), [Drivers](languages.md#Drivers) |
+| [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine) |
 | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.37.0/docs/languages.md#TypeScript) |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project) |
@@ -20,7 +20,7 @@
 | [A change to a node is a claim](principles.md#ChangesAreClaims) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws) |
 | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | **held** | [Compiler](engine.md#Compiler), [Wiring](engine.md#Wiring) |
 | [Without evidence, a status is unknown](principles.md#UnknownWithoutEvidence) | **held** | [Laws](engine.md#Laws), [The laws of the kinds hold](scenarios.md#KindLaws) |
-| [One output for each reader](principles.md#OneOutputPerReader) | **held** | [Page](../libs/documents/releases/0.6.2/docs/page.md#Page), [Assembly](engine.md#Assembly), [Machine outputs](engine.md#MachineOutputs) |
+| [One output for each reader](principles.md#OneOutputPerReader) | **held** | [Page](../libs/documents/releases/0.7.0/docs/page.md#Page), [Assembly](engine.md#Assembly), [Machine outputs](engine.md#MachineOutputs) |
 | [Code holds no hidden decision](principles.md#NoHiddenDecision) | **held** | [Effects come from the vocabulary](architecture.md#KnownEffects), [Only commands write](architecture.md#OnlyCommandsWrite), [Compiler](engine.md#Compiler), [Drivers](languages.md#Drivers), [Checks of a body](syntax.md#BodyChecks) |
 | [A literal in a body is an error](principles.md#EveryLiteralDeclared) | **held** | [Compiler](engine.md#Compiler), [Syntax reader](syntax.md#SyntaxReader) |
 | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | **held** | [Compiler](engine.md#Compiler), [Syntax reader](syntax.md#SyntaxReader) |
@@ -48,7 +48,7 @@
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | **unknown** | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) |
 | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | **unknown** | [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) |
 | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | **unknown** | [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead) |
-| [Kinds and views say what; renderers say how](rendering.md#MeaningThenLook) | **held** | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Common rendering](../libs/documents/releases/0.6.2/docs/rendering.md#Common), [Rendering of the files](../libs/documents/releases/0.6.2/docs/rendering.md#FileRendering), [Rendering in the page](../libs/documents/releases/0.6.2/docs/rendering.md#PageRendering), [Rendering in the terminal](../libs/documents/releases/0.6.2/docs/rendering.md#TerminalRendering) |
+| [Kinds and views say what; renderers say how](rendering.md#MeaningThenLook) | **held** | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Common rendering](../libs/documents/releases/0.7.0/docs/rendering.md#Common), [Rendering of the files](../libs/documents/releases/0.7.0/docs/rendering.md#FileRendering), [Rendering in the page](../libs/documents/releases/0.7.0/docs/rendering.md#PageRendering), [Rendering in the terminal](../libs/documents/releases/0.7.0/docs/rendering.md#TerminalRendering) |
 | [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary) | **held** | [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText) |
 | [Every language is read alike, with tree-sitter](syntax.md#ReadLanguagesAlike) | **held** | [Syntax trees](architecture.md#SyntaxTrees), [Checks of a body](syntax.md#BodyChecks), [Syntax reader](syntax.md#SyntaxReader) |
 | [tree-sitter says what it keeps aside](syntax.md#PredicatesAsTreeSitterReadsThem) | **held** | [Syntax trees](architecture.md#SyntaxTrees), [Syntax reader](syntax.md#SyntaxReader) |
@@ -74,7 +74,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [The browser runs the page](browser.md#TheBrowserRunsThePage)
-- Adopts: [The page is assembled](../libs/documents/releases/0.6.2/docs/browser.md#ThePageIsAssembled), [The documents' choices, taken whole](../libs/documents/releases/0.6.2/docs/compositions.md#DocumentsTakenWhole)
+- Adopts: [The page is assembled](../libs/documents/releases/0.7.0/docs/browser.md#ThePageIsAssembled), [The documents' choices, taken whole](../libs/documents/releases/0.7.0/docs/compositions.md#DocumentsTakenWhole)
 
 ## Trame · Documents
 
@@ -98,7 +98,7 @@ Consequences: libs/documents' decision of the language the documents are written
 - Decided by: trame
 - Serves: [A single source of truth](product.md#SingleSource)
 - Applied by: [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language)
-- Adopts: [The documents speak the views' language](../libs/documents/releases/0.6.2/docs/language.md#TheViewsLanguage), [The documents' choices, taken whole](../libs/documents/releases/0.6.2/docs/compositions.md#DocumentsTakenWhole)
+- Adopts: [The documents speak the views' language](../libs/documents/releases/0.7.0/docs/language.md#TheViewsLanguage), [The documents' choices, taken whole](../libs/documents/releases/0.7.0/docs/compositions.md#DocumentsTakenWhole)
 
 ## Trame · Engine
 
@@ -164,7 +164,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Drivers](languages.md#Drivers), [Page](../libs/documents/releases/0.6.2/docs/page.md#Page)
+- Applied by: [Drivers](languages.md#Drivers), [Page](../libs/documents/releases/0.7.0/docs/page.md#Page)
 
 ## Trame · Messages
 
@@ -172,7 +172,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:907` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:913` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -187,7 +187,7 @@ Consequences: A catalog that counts receives the decided language and counts by 
 
 - Decided by: trame
 - Serves: [A single source of truth](product.md#SingleSource)
-- Applied by: [Messages of the compiler](messages.md#CompilerMessages), [Messages of the views](messages.md#ViewMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of an advance](messages.md#AdvanceMessages), [Lists](../libs/documents/releases/0.6.2/docs/language.md#Lists)
+- Applied by: [Messages of the compiler](messages.md#CompilerMessages), [Messages of the views](messages.md#ViewMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of an advance](messages.md#AdvanceMessages), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists)
 
 ## Trame · The page
 
@@ -366,7 +366,7 @@ Consequences: One source, several outputs, each from the same compilation: the d
 
 - Decided by: trame
 - Serves: [A single source of truth](product.md#SingleSource)
-- Applied by: [Machine outputs](engine.md#MachineOutputs), [Page](../libs/documents/releases/0.6.2/docs/page.md#Page), [Assembly](engine.md#Assembly)
+- Applied by: [Machine outputs](engine.md#MachineOutputs), [Page](../libs/documents/releases/0.7.0/docs/page.md#Page), [Assembly](engine.md#Assembly)
 
 <a id="NoHiddenDecision"></a>
 
@@ -896,7 +896,7 @@ Consequences: A command a library offers changes with a release of the library; 
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce)
-- Adopts: [A library offers commands, a project chooses them](../std/releases/0.37.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.6.2/docs/compositions.md#CommandsTakenWhole)
+- Adopts: [A library offers commands, a project chooses them](../std/releases/0.37.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.7.0/docs/compositions.md#CommandsTakenWhole)
 
 <a id="EngineProvidesForTrame"></a>
 
@@ -939,7 +939,7 @@ Consequences: Three points of extension: a kind says what a node is, a view whic
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Rendering of the files](../libs/documents/releases/0.6.2/docs/rendering.md#FileRendering), [Rendering in the terminal](../libs/documents/releases/0.6.2/docs/rendering.md#TerminalRendering), [Rendering in the page](../libs/documents/releases/0.6.2/docs/rendering.md#PageRendering), [Common rendering](../libs/documents/releases/0.6.2/docs/rendering.md#Common), [Rendering does not read the graph](architecture.md#RenderingWithoutGraph)
+- Applied by: [Rendering of the files](../libs/documents/releases/0.7.0/docs/rendering.md#FileRendering), [Rendering in the terminal](../libs/documents/releases/0.7.0/docs/rendering.md#TerminalRendering), [Rendering in the page](../libs/documents/releases/0.7.0/docs/rendering.md#PageRendering), [Common rendering](../libs/documents/releases/0.7.0/docs/rendering.md#Common), [Rendering does not read the graph](architecture.md#RenderingWithoutGraph)
 
 <a id="RenderedByTheLibrary"></a>
 
@@ -960,7 +960,7 @@ Consequences: Trame's commands use the library's renderers as they use std's str
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applied by: [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The formats of a command's documents](rendering.md#AnswersAsChosen)
-- Adopts: [One renderer, its syntax a choice](../libs/documents/releases/0.6.2/docs/rendering.md#OneRendererManySyntaxes)
+- Adopts: [One renderer, its syntax a choice](../libs/documents/releases/0.7.0/docs/rendering.md#OneRendererManySyntaxes)
 
 ## Trame · Syntax
 

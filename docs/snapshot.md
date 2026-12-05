@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 1 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -375,7 +375,7 @@ Scenario · `AdoptionRecorded` · **held**
 
 - Owner: trame
 - Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Record evidence
+- Verifies: Record evidence, Evidence given
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What an adoption is checked with, Trame's commands, Messages of the scenarios
 
@@ -465,7 +465,7 @@ Scenario · `EvidenceForSomeone` · **held**
 
 - Owner: trame
 - Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Record evidence
+- Verifies: Record evidence, Evidence given
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
@@ -635,7 +635,7 @@ Scenario · `ShipmentsRun` · **held**
 
 - Owner: trame
 - Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, signatures: judgment/seals.Signatures, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
-- Verifies: Ship, Record evidence, Evidence of the SDLC, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
+- Verifies: Ship, Record evidence, Evidence given, Evidence of the SDLC, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
 - In: Test
 - Depends on: Ship, Record evidence, Process log, Write log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, Messages of the compiler, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
@@ -697,6 +697,15 @@ Function · `Assembler` · **held**
 - Parameters: { preparation: commands.Preparation, assembly: engine.Assembly, layout: documents/text.TerminalText, punctuation: documents/language.Punctuation, texts: std/algebra.Texts, counts: std/algebra.Counts, messages: messages.CommandMessages }
 - Serves: A specification that runs
 - Depends on: Preparation, Assembly, Messages of the commands
+
+### Evidence given
+
+Function · `EvidenceGiving` · **held**
+
+- Owner: trame
+- Parameters: { line: conventions.TrameCommands, sdlc: shipping.SdlcEvidence, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Serves: Ship only what holds
+- Depends on: Trame's commands, Evidence of the SDLC, Messages of the commands
 
 ### Rewriting an example
 
@@ -810,10 +819,10 @@ Entry point · `CommandOrView` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
-- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage }
+- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, file: std/text.TextFile }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page
+- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page, Evidence given, Evidence of the SDLC
 
 ### Deliver
 
@@ -887,10 +896,10 @@ Entry point · `RecordEvidence` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: evidence }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Evidence of the SDLC, File writing, Paths, Terminal, Messages of the commands
+- Depends on: Trame's commands, Preparation, Evidence given, Evidence of the SDLC, File writing, Paths, Terminal, Messages of the commands
 
 ### Fill the registry
 
@@ -1334,9 +1343,9 @@ Function · `Assembly` · **held**
 Function · `CompilationApi` · **held**
 
 - Owner: trame
-- Parameters: { values: std/algebra.ValueTypes, rank: conventions.DefaultRank, positions: engine.Positions, references: engine.References, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, punctuation: documents/language.Punctuation, ids: documents/rendering.DocumentIds, layout: conventions.Layout, uri: std/web.Uri, messages: messages.ViewMessages, pipeline: engine.ShipmentPipeline, units: documents/language.Units }
+- Parameters: { values: std/algebra.ValueTypes, rank: conventions.DefaultRank, positions: engine.Positions, references: engine.References, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, punctuation: documents/language.Punctuation, ids: documents/rendering.DocumentIds, layout: conventions.Layout, uri: std/web.Uri, messages: messages.ViewMessages, pipeline: engine.ShipmentPipeline, units: documents/language.Units, line: conventions.TrameCommands }
 - Serves: A specification that runs
-- Depends on: Default rank, Positions, References, Prelude, Project layout, Messages of the views, A shipment's pipeline
+- Depends on: Default rank, Positions, References, Prelude, Project layout, Messages of the views, A shipment's pipeline, Trame's commands
 
 ### Compiler
 
@@ -1978,10 +1987,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.6.2
+- Its path: libs/documents/releases/0.7.0
 - Serves: A single source of truth
 
 ### esbuild
@@ -2000,10 +2009,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.6.2
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.6.2
+- Its path: libs/commands/releases/0.7.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -3841,6 +3850,34 @@ Release · `G145`
 - Releases: Trame on the command line
 - Assembled by: Generation 144
 
+### Generation 146
+
+Release · `G146`
+
+- Released by: trame
+- Version: g146
+- Released on: 2026-12-04
+- What changes: The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes
+- Fingerprint: 91d9f0f2472f8805
+- Language: shared
+- Language archived: ea8ac455a5f06264
+- Releases: Trame on the command line
+- Assembled by: Generation 145
+
+### Generation 147
+
+Release · `G147`
+
+- Released by: trame
+- Version: g147
+- Released on: 2026-12-05
+- What changes: The run plan prepares the machine for what a check that runs trame doctor verifies: Playwright's browser, for the question that asks it
+- Fingerprint: 666e55baecb8f8ef
+- Language: shared
+- Language archived: ea8ac455a5f06264
+- Releases: Trame on the command line
+- Assembled by: Generation 146
+
 ### Generation 15
 
 Release · `G15`
@@ -5428,7 +5465,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: false }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: false }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on

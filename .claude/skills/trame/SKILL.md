@@ -238,7 +238,7 @@ Run it:
 ```
 
 Attribute what you run to yourself (`--by claude`), never to the user: a check by hand, a review or a phone test is
-theirs to give with `trame evidence`. Record where you published an artefact (`trame evidence <artifact> passed --url
+theirs to give with `trame evidence`, or from the page in `trame dev` (g146: "Give evidence" on its card). Record where you published an artefact (`trame evidence <artifact> passed --url
 <where>`), after the shipment that built it.
 
 ## Checking

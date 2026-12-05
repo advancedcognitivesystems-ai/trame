@@ -1,11 +1,11 @@
 # Owners
 
-*What each person must decide, settle or watch on 1 December 2026, and what they own.*
+*What each person must decide, settle or watch on 5 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 3 | 0 |
-| trame | 0 | 0 | 7 | 606 |
+| trame | 0 | 0 | 7 | 609 |
 
 <a id="Trame's maintainers"></a>
 
@@ -122,6 +122,7 @@
 | [A command of the project, or a view](commands.md#CommandOrView) | Entry point | **held** |
 | [Deliver](commands.md#Deliver) | Entry point | **held** |
 | [Ask the machine](commands.md#Doctor) | Entry point | **held** |
+| [Evidence given](commands.md#EvidenceGiving) | Function | **held** |
 | [Rewriting an example](commands.md#ExampleRewriting) | Function | **held** |
 | [Examples](commands.md#Examples) | Entry point | **held** |
 | [Help](commands.md#Help) | Entry point | **held** |
@@ -430,6 +431,8 @@
 | [Generation 143](releases.md#G143) | Release |  |
 | [Generation 144](releases.md#G144) | Release |  |
 | [Generation 145](releases.md#G145) | Release |  |
+| [Generation 146](releases.md#G146) | Release |  |
+| [Generation 147](releases.md#G147) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |

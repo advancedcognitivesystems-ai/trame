@@ -1,6 +1,6 @@
 # Pipelines
 
-*What trame ship runs for each shipment on 1 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
+*What trame ship runs for each shipment on 5 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
 <a id="IntoMain"></a>
 
@@ -93,13 +93,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | [Poselia's page](app.md#PoseliaPage) | — | **unknown** | 19 November 2026 by claude  |
-| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** |  |
-| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 19 November 2026 by claude  |
+| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | [Poselia's page](app.md#PoseliaPage) | — | **unknown** | 1 December 2026 by claude  |
+| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** | passed, 1 December 2026 by claude  |
+| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 1 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 19 November 2026 by claude  |
-| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** |  |
-| 7 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The browser's stage](stage.md#BrowserStage) | **unknown** | passed, 19 November 2026 by claude  |
+| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 1 December 2026 by claude  |
+| 7 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The browser's stage](stage.md#BrowserStage) | **unknown** | passed, 1 December 2026 by claude  |
 | 8 | prove | [The language of the home page](scenarios.md#HomeLanguage) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The content the app carries](app.md#CarriedContent) | **held** |  |
 | 9 | prove | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The space of the mat](body.md#MatSpace) | **held** |  |
 | 10 | prove | [Holding the poses](scenarios.md#HoldThePoses) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
@@ -123,7 +123,7 @@ flowchart TB
 
 ## A public version
 
-> **A public version does not ship yet: 48 of 56 obligations hold.**
+> **A public version does not ship yet: 47 of 56 obligations hold.**
 
 For the target public; its programs are assembled for [A machine](sdlc.md#Machine).
 
@@ -258,15 +258,15 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A preview](sdlc.md#Preview) | — | **unknown** | 19 November 2026 by claude  |
-| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** |  |
-| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 19 November 2026 by claude  |
+| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A preview](sdlc.md#Preview) | — | **unknown** | 1 December 2026 by claude  |
+| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** | passed, 1 December 2026 by claude  |
+| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 1 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 19 November 2026 by claude  |
-| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** |  |
-| 7 | prove | [A preview](sdlc.md#Preview) | — | [After the preview](sdlc.md#AfterThePreview) via [Poselia's page](sdlc.md#PageFile) | **held** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
+| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 1 December 2026 by claude  |
+| 7 | prove | [A preview](sdlc.md#Preview) | — | [After the preview](sdlc.md#AfterThePreview) via [Poselia's page](sdlc.md#PageFile) | **unknown** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
 | 8 | prove | [On a phone](sdlc.md#OnAPhone) | by hand, signed by [People who try it on a phone](sdlc.md#PhoneTesters) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
-| 9 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** | passed, 19 November 2026 by claude  |
+| 9 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** | passed, 1 December 2026 by claude  |
 | 10 | prove | [The language of the home page](scenarios.md#HomeLanguage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The content the app carries](app.md#CarriedContent) | **held** |  |
 | 11 | prove | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The space of the mat](body.md#MatSpace) | **held** |  |
 | 12 | prove | [Holding the poses](scenarios.md#HoldThePoses) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
@@ -326,18 +326,18 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere does not ship yet: 2 of 4 obligations hold.**
+> **The files that run it elsewhere ships: every obligation holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The preview's script<br/><small>Artefact</small>"]:::unknown
+  n0["The preview's script<br/><small>Artefact</small>"]:::held
   n1["A script of Bash<br/><small>Syntax element</small>"]:::held
-  n2["The preview's workflow<br/><small>Artefact</small>"]:::unknown
+  n2["The preview's workflow<br/><small>Artefact</small>"]:::held
   n3["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
   n4["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-  n5["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+  n5["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
   n0 -->|Produced by| n1
   n2 -->|Produced by| n3
   n4 -->|Produced by| n3
@@ -355,13 +355,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **unknown** | 1 December 2026 by claude  |
-| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 1 December 2026 by claude  |
-| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 1 December 2026 by claude  |
+| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **held** | 5 December 2026 by claude  |
+| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 5 December 2026 by claude  |
+| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 5 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **unknown** | 1 December 2026 by claude  |
-| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **unknown** | 1 December 2026 by claude  |
-| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 1 December 2026 by claude  |
-| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 1 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-01-6f32c4b3.json` |
+| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **held** | 5 December 2026 by claude  |
+| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **held** | 5 December 2026 by claude  |
+| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 5 December 2026 by claude  |
+| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 5 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-05-0f85c16e.json` |
 
 `trame ship RunnersWritten --by <name>`

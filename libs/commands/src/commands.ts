@@ -301,7 +301,8 @@ export const Export = entryPoint({
  * Dev
  * trame dev [--port <port>]: the page served, the project compiled at each date in a fresh process, again at each save
  * after a pause, the open page told on a stream of events; a compilation refused keeps the last valid graph. The page
- * may amend a chosen value: the engine prepares the amendment and records it, unless it is refused or only previewed.
+ * may amend a chosen value: the engine prepares the amendment and records it, unless it is refused or only previewed;
+ * and give evidence on a check by hand, a review or an adoption, which the engine records as trame evidence does.
  */
 export const Dev = entryPoint({
   owner: "trame",

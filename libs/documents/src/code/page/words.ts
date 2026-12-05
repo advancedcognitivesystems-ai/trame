@@ -41,6 +41,15 @@ const body = ({ language }: { language: { tag: string } }) => {
   amendNothing: () => "nothing changes",
   amendRecorded: (file: string) => `recorded in ${file}`,
   amendAwaits: (owner: string) => `it awaits the approval of ${owner}`,
+  giveVerdict: () => "Verdict",
+  giveBy: () => "Who",
+  giveFor: () => "For whom, under a delegation of the role",
+  giveRow: () => "Row",
+  giveEveryRow: () => "every row, in each language",
+  giveNote: () => "Note",
+  giveRecord: () => "Record the evidence",
+  giveSending: () => "trame dev records the evidence…",
+  giveRecorded: (file: string) => `recorded in ${file}`,
 
   // The state of the compilation, in the side bar -----------------------------------------------------------------
 

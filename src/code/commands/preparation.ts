@@ -2,7 +2,7 @@
 // It started as a port of the bootstrap's command line (trame/cli.ts): same options, same order of checks.
 
 import { ViewRefusal, ViewScope, withEngine } from "../../../trame/kernel"
-import type { AmendmentAnswer, AmendmentAsked, AnyNode, Compilation, CompiledProject, Document, EngineApi, LanguageReader, TextReader, ProvidedBy, Severity, View, ViewAnswer } from "../../../trame/kernel"
+import type { AmendmentAnswer, AmendmentAsked, AnyNode, EvidenceAnswer, EvidenceAsked, Compilation, CompiledProject, Document, EngineApi, LanguageReader, TextReader, ProvidedBy, Severity, View, ViewAnswer } from "../../../trame/kernel"
 import type { Clock, FileReading, Layout, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { Api as CompilerApi, Compiled, Loaded } from "../engine/compiler"
@@ -77,6 +77,15 @@ export interface Deps {
 
 /** What amends the project a command runs for, which the dispatch gives the API (since g136). */
 export type Amending = (asked: AmendmentAsked) => Promise<AmendmentAnswer>
+
+/** What records evidence a person gives on the project a command runs for, which the dispatch gives the API (since g146). */
+export type Giving = (asked: EvidenceAsked) => Promise<EvidenceAnswer>
+
+/** What a person may do to the project a command runs for through the API: amend a value, give evidence. */
+export interface Acts {
+  amend?: Amending
+  evidence?: Giving
+}
 
 export interface Options {
   root: string
@@ -333,7 +342,7 @@ const body = (deps: Deps) => {
    * A project as the API gives it: what a view receives, the graph as a build writes it, the documents of its views and
    * one view's (since g132). A project compiled elsewhere has its views loaded while they run.
    */
-  const project = (root: string, read: Loaded, ctx: Ctx, elsewhere?: { compiling: Loaded | undefined }, amend?: Amending): CompiledProject => {
+  const project = (root: string, read: Loaded, ctx: Ctx, elsewhere?: { compiling: Loaded | undefined }, acts: Acts = {}): CompiledProject => {
     const { c, comp } = ctx
     const own = elsewhere === undefined ? undefined : root
     const { title } = deps.project.projectDirs(root)
@@ -352,15 +361,16 @@ const body = (deps: Deps) => {
       watch: (changed) => deps.watching.watch(root, changed),
       // The graph read once, compiled at another day (since g136): what a page offers at each of its dates.
       at: async (date) => {
-        if (own === undefined) return project(root, read, await compiledAt(read, date), undefined, amend)
+        if (own === undefined) return project(root, read, await compiledAt(read, date), undefined, acts)
         await loadViews(own)
         try {
-          return project(root, read, await compiledAt(read, date, { keep: false }), elsewhere, amend)
+          return project(root, read, await compiledAt(read, date, { keep: false }), elsewhere, acts)
         } finally {
           if (elsewhere?.compiling) await loadViews(elsewhere.compiling.root)
         }
       },
-      ...(amend === undefined ? {} : { amend }),
+      ...(acts.amend === undefined ? {} : { amend: acts.amend }),
+      ...(acts.evidence === undefined ? {} : { evidence: acts.evidence }),
     }
   }
 
@@ -403,10 +413,10 @@ const body = (deps: Deps) => {
    * The engine's API: the project as the dispatch prepared it for the command, when there is one; the project being
    * compiled, by whose packages a project to compile may be named.
    */
-  function api(prepared?: { o: Options; ctx: Ctx; amend?: Amending; page?: () => Promise<string> }, compiling: Loaded | undefined = loaded): EngineApi {
+  function api(prepared?: { o: Options; ctx: Ctx; acts?: Acts; page?: () => Promise<string> }, compiling: Loaded | undefined = loaded): EngineApi {
     return {
       layout: deps.projectLayout,
-      prepared: () => (prepared === undefined || compiling === undefined ? undefined : project(prepared.o.root, compiling, prepared.ctx, undefined, prepared.amend)),
+      prepared: () => (prepared === undefined || compiling === undefined ? undefined : project(prepared.o.root, compiling, prepared.ctx, undefined, prepared.acts)),
       compile: (root, today) => elsewhere(root, today, compiling),
       reader: deps.reader,
       // The project's own page program, as it assembles it (since g139): none without a project prepared.

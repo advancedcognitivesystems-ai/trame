@@ -18,6 +18,8 @@ const body = () => {
     none: () => "none",
     /** The button that amends a value of a card, in trame dev (since g86). */
     amendButton: (label: string) => `Amend: ${label}`,
+    /** The button that gives evidence on a card, in trame dev (since documents 0.7.0). */
+    giveButton: () => "Give evidence",
     /** A value that is not decided yet. */
     undecided: () => "to be decided",
     /** A value that claims contest. */

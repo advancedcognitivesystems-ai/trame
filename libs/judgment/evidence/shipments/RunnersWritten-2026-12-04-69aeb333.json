@@ -1,0 +1,76 @@
+{
+  "shipment": "sdlc.RunnersWritten",
+  "title": "The files that run it elsewhere",
+  "target": "repository",
+  "at": "2026-12-04",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "path": "../../.github/workflows/judgment-pull-request.yml",
+      "fingerprint": "00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-01",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e",
+          "code": "65effaee",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "315b166e5b271d61",
+          "seal": "d58e2c0261c5052cc5aac6860ad8720adaac99989c56d1e85f5542470d010efb"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-01",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e",
+          "code": "10e01372",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "f205db31d37d1b1f",
+          "seal": "f31ce9974983b8c7040b21a0e5f3875144ad6d89f8a0950570cc303ad3fd7583"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-01",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "5c1612db3d979fd3afc08814cecbb4f61829db7c238d31a8a2f0704c9a06c5b8"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-04",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "00bf20764ed7b19bdac8b7fcc9efb50aa796020e7418c2d1a1936dc84c19cc6e",
+          "code": "10e01372",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "09e292b699f6f01b",
+          "seal": "2f8aae79f0aed84fdfdbe850db2f007a37c083f30447fc0f9e301ab0f3c64246"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

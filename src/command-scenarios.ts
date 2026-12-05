@@ -11,7 +11,7 @@ import { Signatures, Attribution } from "#judgment/seals"
 import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
-  Deliver, Ship, RecordEvidence, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
+  Deliver, Ship, RecordEvidence, EvidenceGiving, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
   ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
@@ -718,7 +718,7 @@ export const PageDelivered = scenario({
  */
 export const ShipmentsRun = scenario({
   owner: "trame",
-  verifies: [Ship, RecordEvidence, SdlcEvidence, ShipmentPipeline, ShipmentRunPlan, NodeHashing, Attribution, EngineFingerprint],
+  verifies: [Ship, RecordEvidence, EvidenceGiving, SdlcEvidence, ShipmentPipeline, ShipmentRunPlan, NodeHashing, Attribution, EngineFingerprint],
   env: Test,
   deps: {
     ship: Ship, evidence: RecordEvidence, processLog: ProcessLog, writeLog: WriteLog, terminalLog: TerminalLog, currentProcess: Process, paths: Paths, trees: FileTrees,
@@ -787,7 +787,7 @@ export const AdoptionSamples = decision<{ decision: string; owner: string; stran
  */
 export const AdoptionRecorded = scenario({
   owner: "trame",
-  verifies: [RecordEvidence],
+  verifies: [RecordEvidence, EvidenceGiving],
   env: Test,
   deps: {
     evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,
@@ -816,7 +816,7 @@ export const AdoptionRecorded = scenario({
  */
 export const EvidenceForSomeone = scenario({
   owner: "trame",
-  verifies: [RecordEvidence],
+  verifies: [RecordEvidence, EvidenceGiving],
   env: Test,
   deps: {
     evidence: RecordEvidence, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, records: ShippingRecords,

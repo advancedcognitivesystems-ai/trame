@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -517,7 +517,7 @@
       "id": "browser.BrowserAmendments",
       "kind": "implementation",
       "title": "Amendments sent to trame dev",
-      "source": "src/browser.ts:189",
+      "source": "src/browser.ts:203",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -537,7 +537,7 @@
       "id": "browser.BrowserDecompression",
       "kind": "implementation",
       "title": "The browser's gzip",
-      "source": "src/browser.ts:199",
+      "source": "src/browser.ts:224",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -552,10 +552,30 @@
       "diagnostics": []
     },
     {
+      "id": "browser.BrowserEvidence",
+      "kind": "implementation",
+      "title": "Evidence sent to trame dev",
+      "source": "src/browser.ts:214",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "page": "page.ThePage",
+          "service": "page.DevService",
+          "http": "std/web.Http",
+          "media": "std/web.MediaTypes"
+        },
+        "body": {
+          "file": "./code/browser/evidence.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "browser.BrowserFeed",
       "kind": "implementation",
       "title": "The globals of the page, and trame dev",
-      "source": "src/browser.ts:179",
+      "source": "src/browser.ts:193",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -574,7 +594,7 @@
       "id": "browser.BrowserMemory",
       "kind": "implementation",
       "title": "Local storage",
-      "source": "src/browser.ts:168",
+      "source": "src/browser.ts:182",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -591,7 +611,7 @@
       "id": "browser.BrowserWindow",
       "kind": "implementation",
       "title": "The browser's window",
-      "source": "src/browser.ts:158",
+      "source": "src/browser.ts:172",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -610,7 +630,7 @@
       "id": "browser.Decompression",
       "kind": "port",
       "title": "Decompression",
-      "source": "src/browser.ts:100",
+      "source": "src/browser.ts:114",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -621,7 +641,7 @@
       "id": "browser.ExplorerFigures",
       "kind": "function",
       "title": "Explorer of a graph",
-      "source": "src/browser.ts:120",
+      "source": "src/browser.ts:134",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -682,7 +702,7 @@
       "id": "browser.PageAmendments",
       "kind": "port",
       "title": "Amendments from the page",
-      "source": "src/browser.ts:94",
+      "source": "src/browser.ts:102",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -701,12 +721,31 @@
       "id": "browser.PageApp",
       "kind": "component",
       "title": "The page in a browser",
-      "source": "src/browser.ts:109",
+      "source": "src/browser.ts:123",
       "fields": {
         "owner": "trame",
         "language": "typescript",
         "deps": {
           "exposure": "std/platform.PageLoading"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "browser.PageEvidence",
+      "kind": "port",
+      "title": "Evidence from the page",
+      "source": "src/browser.ts:108",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "available": [
+            "display"
+          ],
+          "give": [
+            "network",
+            "asynchronous"
+          ]
         }
       },
       "diagnostics": []
@@ -746,7 +785,7 @@
       "id": "browser.ShowGraph",
       "kind": "entry",
       "title": "Show the graph",
-      "source": "src/browser.ts:136",
+      "source": "src/browser.ts:150",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -759,6 +798,7 @@
           "feed": "browser.GraphFeed",
           "unpacking": "browser.Decompression",
           "amendments": "browser.PageAmendments",
+          "evidence": "browser.PageEvidence",
           "explorer": "browser.ExplorerFigures",
           "common": "rendering.Common",
           "page": "page.ThePage",
@@ -801,7 +841,7 @@
       "id": "browser.ThePageIsAssembled",
       "kind": "adr",
       "title": "The page is assembled",
-      "source": "src/browser.ts:210",
+      "source": "src/browser.ts:235",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -854,7 +894,7 @@
       "id": "compositions.DocumentsTakenWhole",
       "kind": "adr",
       "title": "The documents' choices, taken whole",
-      "source": "src/compositions.ts:97",
+      "source": "src/compositions.ts:98",
       "fields": {
         "owner": "trame",
         "context": "Every project that writes, answers or shows documents makes the same choices of the library's realizations: written in each, they would be copied, and fall out of step with each release.",
@@ -869,7 +909,7 @@
       "id": "compositions.ThePageInABrowser",
       "kind": "binding",
       "title": "The page in a browser",
-      "source": "src/compositions.ts:78",
+      "source": "src/compositions.ts:79",
       "fields": {
         "owner": "trame",
         "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.",
@@ -3665,7 +3705,7 @@
       "id": "markup.AroundMarkup",
       "kind": "decision",
       "title": "Around the documents",
-      "source": "src/markup.ts:176",
+      "source": "src/markup.ts:184",
       "fields": {
         "owner": "trame",
         "value": {
@@ -3699,7 +3739,8 @@
             "amendForm": "data-amend-form",
             "preview": "data-preview",
             "record": "data-record",
-            "field": "data-field"
+            "field": "data-field",
+            "giveForm": "data-give-form"
           },
           "amend": {
             "form": "amend",
@@ -3715,6 +3756,18 @@
               "source": "source",
               "dryRun": "dryRun"
             }
+          },
+          "give": {
+            "fields": {
+              "node": "node",
+              "verdict": "verdict",
+              "by": "by",
+              "for": "for",
+              "subject": "subject",
+              "language": "language",
+              "note": "note",
+              "signers": "signers"
+            }
           }
         }
       },
@@ -3724,7 +3777,7 @@
       "id": "markup.DocumentMarkup",
       "kind": "decision",
       "title": "Documents in the page",
-      "source": "src/markup.ts:57",
+      "source": "src/markup.ts:61",
       "fields": {
         "owner": "trame",
         "value": {
@@ -3772,7 +3825,9 @@
             "amend": "data-amend",
             "value": "data-value",
             "way": "data-way",
-            "units": "data-units"
+            "units": "data-units",
+            "give": "data-give",
+            "givable": "data-givable"
           },
           "headings": {
             "title": 1,
@@ -3792,7 +3847,7 @@
       "id": "markup.ExplorerMarkup",
       "kind": "decision",
       "title": "The explorer of a graph",
-      "source": "src/markup.ts:251",
+      "source": "src/markup.ts:262",
       "fields": {
         "owner": "trame",
         "value": {
@@ -3845,7 +3900,7 @@
       "id": "markup.FigureMarkup",
       "kind": "decision",
       "title": "Figures in the page",
-      "source": "src/markup.ts:114",
+      "source": "src/markup.ts:118",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4738,9 +4793,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "147",
         "joins": "language",
-        "at": "../../generations/g145"
+        "at": "../../generations/g147"
       },
       "diagnostics": []
     },
@@ -5007,6 +5062,7 @@
           "bundle": "/bundle.json",
           "events": "/events",
           "amend": "/amend",
+          "evidence": "/evidence",
           "compiling": "compiling",
           "ready": "bundle",
           "host": "localhost"
@@ -6894,6 +6950,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "source": "src/releases.ts:155",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-04",
+        "what": "Evidence given from the page in trame dev: a button on a check made by hand, a review or an adoption, a form whose verdicts and signers the card gives, sent to trame dev's address of evidence through the port Evidence from the page",
+        "fingerprint": "95821a7332efcba4",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "rendering.AnswersAtATerminal",
       "kind": "function",
       "title": "Documents at a terminal",
@@ -8537,6 +8608,7 @@
           "appearance.Typography",
           "browser.BrowserAmendments",
           "browser.BrowserDecompression",
+          "browser.BrowserEvidence",
           "browser.BrowserFeed",
           "browser.BrowserMemory",
           "browser.BrowserWindow",
@@ -8545,6 +8617,7 @@
           "browser.GraphFeed",
           "browser.PageAmendments",
           "browser.PageApp",
+          "browser.PageEvidence",
           "browser.PageMemory",
           "browser.PageWindow",
           "browser.ShowGraph",
@@ -8851,7 +8924,7 @@
       },
       "result": {
         "path": "src",
-        "code": "f1b8035c"
+        "code": "d91bc518"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8885,9 +8958,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../commands/releases/0.6.2"
+        "at": "../commands/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -9526,6 +9599,31 @@
       "kind": "deps"
     },
     {
+      "from": "browser.BrowserEvidence",
+      "to": "browser.PageEvidence",
+      "kind": "implements"
+    },
+    {
+      "from": "browser.BrowserEvidence",
+      "to": "page.ThePage",
+      "kind": "deps"
+    },
+    {
+      "from": "browser.BrowserEvidence",
+      "to": "page.DevService",
+      "kind": "deps"
+    },
+    {
+      "from": "browser.BrowserEvidence",
+      "to": "std/web.Http",
+      "kind": "deps"
+    },
+    {
+      "from": "browser.BrowserEvidence",
+      "to": "std/web.MediaTypes",
+      "kind": "deps"
+    },
+    {
       "from": "browser.BrowserFeed",
       "to": "browser.GraphFeed",
       "kind": "implements"
@@ -9733,6 +9831,11 @@
     {
       "from": "browser.ShowGraph",
       "to": "browser.PageAmendments",
+      "kind": "deps"
+    },
+    {
+      "from": "browser.ShowGraph",
+      "to": "browser.PageEvidence",
       "kind": "deps"
     },
     {
@@ -10053,6 +10156,11 @@
     {
       "from": "compositions.ThePageInABrowser",
       "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.ThePageInABrowser",
+      "to": "browser.BrowserEvidence",
       "kind": "chooses"
     },
     {
@@ -12276,6 +12384,16 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_7_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
       "from": "rendering.AnswersAtATerminal",
       "to": "product.RenderedOnce",
       "kind": "serves"
@@ -13908,6 +14026,11 @@
     {
       "from": "taken.PageTaken",
       "to": "browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

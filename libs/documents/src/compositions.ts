@@ -9,7 +9,7 @@ import { RenderedOnce, ShownInAPage } from "./product"
 import { InTheDecidedLanguage } from "./language"
 import { MarkdownSyntax, MermaidDiagrams, PlainTextSyntax, TextFigures, HtmlSyntax, SvgFigures, AnswersAtATerminal, AnswersInMarkdown } from "./rendering"
 import { SheetsBesideTheLibrary, GzipInBase64 } from "./page"
-import { BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserDecompression } from "./browser"
+import { BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserEvidence, BrowserDecompression } from "./browser"
 
 // What the library offers a project to take whole (since 0.6.0, decided 29 November): choices that name no
 // environment, each with the patterns it follows, which a project takes in its own environments (`takes`). A project
@@ -73,12 +73,13 @@ export const ThePageOnAMachine = binding({
 /**
  * The page in a browser
  * What the page's program needs in a browser: the browser loads it, writes in its window, keeps the person's place,
- * receives the graph and makes it whole again, sends what the page amends; and the documents speak the language decided.
+ * receives the graph and makes it whole again, sends what the page amends and the evidence a person gives; and the
+ * documents speak the language decided.
  */
 export const ThePageInABrowser = binding({
   owner: "trame",
   takes: [DocumentsInTheirLanguage],
-  chooses: [BrowserLoading, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserDecompression],
+  chooses: [BrowserLoading, BrowserWindow, BrowserMemory, BrowserFeed, BrowserAmendments, BrowserEvidence, BrowserDecompression],
   follows: [Adapter],
   serves: [ShownInAPage],
   context: "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.",

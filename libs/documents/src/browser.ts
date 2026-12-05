@@ -1,7 +1,7 @@
 /** Documents · The page in a browser */
 
 import { code } from "#trame/kernel"
-import type { AmendmentAnswer, Bundle } from "#trame/kernel"
+import type { AmendmentAnswer, Bundle, EvidenceAnswer } from "#trame/kernel"
 import { fn } from "#trame/kinds/function"
 import { port } from "#trame/kinds/port"
 import { component } from "#trame/kinds/component"
@@ -87,11 +87,25 @@ export const PageMemory = port<PageMemory>({ owner: "trame", declaredEffects: { 
  */
 export const GraphFeed = port<GraphFeed>({ owner: "trame", declaredEffects: { packed: ["display"], live: ["display"], follow: ["network", "asynchronous"] } })
 
+/** Evidence a person gives from the page, in trame dev (since documents 0.7.0). */
+export interface PageEvidence {
+  /** Whether evidence can be given here: only in trame dev. */
+  available(): boolean
+  /** Records it, as trame evidence would: why it is refused, or how many records it added and where. */
+  give(asked: Record<string, unknown>): Promise<EvidenceAnswer>
+}
+
 /**
  * Amendments from the page
  * What a person amends in the page goes to trame dev, which says first what it would change, then records it.
  */
 export const PageAmendments = port<PageAmendments>({ owner: "trame", declaredEffects: { available: ["display"], send: ["network", "asynchronous"] } })
+
+/**
+ * Evidence from the page
+ * Where the page sends the evidence a person gives on a check by hand, a review or an adoption, and whether it can.
+ */
+export const PageEvidence = port<PageEvidence>({ owner: "trame", declaredEffects: { available: ["display"], give: ["network", "asynchronous"] } })
 
 /**
  * Decompression
@@ -137,7 +151,7 @@ export const ShowGraph = entryPoint({
   owner: "trame", in: PageApp, for: Anyone, serves: [ShownInAPage],
   trigger: load(),
   deps: {
-    window: PageWindow, memory: PageMemory, feed: GraphFeed, unpacking: Decompression, amendments: PageAmendments, explorer: ExplorerFigures, common: Common,
+    window: PageWindow, memory: PageMemory, feed: GraphFeed, unpacking: Decompression, amendments: PageAmendments, evidence: PageEvidence, explorer: ExplorerFigures, common: Common,
     page: ThePage, regions: PageRegions, modes: RenderingModes, highlighting: MachineHighlighting,
     markup: DocumentMarkup, around: AroundMarkup, explorerMarkup: ExplorerMarkup, drawing: ExplorerDrawing,
     ids: DocumentIds, slots: SentenceSlots, punctuation: Punctuation, language: DocumentLanguage,
@@ -190,6 +204,17 @@ export const BrowserAmendments = implementation({
   owner: "trame", implements: [PageAmendments],
   deps: { page: ThePage, service: DevService, http: Http, media: MediaTypes },
   body: code.file("./code/browser/amendments.ts"),
+})
+
+/**
+ * Evidence sent to trame dev
+ * Posted as JSON to trame dev's address of evidence, which records it as trame evidence does; the page can give
+ * evidence only when it follows trame dev.
+ */
+export const BrowserEvidence = implementation({
+  owner: "trame", implements: [PageEvidence],
+  deps: { page: ThePage, service: DevService, http: Http, media: MediaTypes },
+  body: code.file("./code/browser/evidence.ts"),
 })
 
 /**

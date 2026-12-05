@@ -4,14 +4,14 @@
 // It does not compile the graph at startup. No dated change of the graph after its date reaches it.
 
 import { frozen } from "../../trame/internal"
-import { CommandWords } from "../../libs/commands/releases/0.6.2/src/commands.ts"
-import { CssDeclaration, CssRule, CustomProperty, Doctype, HtmlAttributes, HtmlElement, HtmlEndTag, HtmlStartTag, ScriptElement } from "../../libs/documents/releases/0.6.2/src/html.ts"
-import { Dates, InTheDecidedLanguage, Lists, Punctuation, Units } from "../../libs/documents/releases/0.6.2/src/language.ts"
-import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.6.2/src/markdown.ts"
-import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.6.2/src/mermaid.ts"
-import { PageDocument } from "../../libs/documents/releases/0.6.2/src/page.ts"
-import { FileRendering, TerminalRendering } from "../../libs/documents/releases/0.6.2/src/rendering.ts"
-import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.6.2/src/text.ts"
+import { CommandWords } from "../../libs/commands/releases/0.7.0/src/commands.ts"
+import { CssDeclaration, CssRule, CustomProperty, Doctype, HtmlAttributes, HtmlElement, HtmlEndTag, HtmlStartTag, ScriptElement } from "../../libs/documents/releases/0.7.0/src/html.ts"
+import { Dates, InTheDecidedLanguage, Lists, Punctuation, Units } from "../../libs/documents/releases/0.7.0/src/language.ts"
+import { Anchor, BacktickString, BlankLine, BlockQuote, Blocks, CodeBlock, CodeSpan, Details, Emphasis, Heading, Link, ListItem, RelativeReference, Small, StrongEmphasis, Table, TableCell, TableDelimiterRow, TableRow } from "../../libs/documents/releases/0.7.0/src/markdown.ts"
+import { ClassDefinition, Flowchart, Gantt, GanttName, GanttSection, GanttTask, MermaidLabel, MermaidLink, MermaidNode, Milestone, NodeStyle, StyleProperties, Subgraph } from "../../libs/documents/releases/0.7.0/src/mermaid.ts"
+import { PageDocument } from "../../libs/documents/releases/0.7.0/src/page.ts"
+import { FileRendering, TerminalRendering } from "../../libs/documents/releases/0.7.0/src/rendering.ts"
+import { CodeLines, Columns, ItemLine, PaddedCell, PathStep, TerminalLines, TreeBranch } from "../../libs/documents/releases/0.7.0/src/text.ts"
 import { TrameCli } from "../../src/architecture.ts"
 import { DeliveredStyle } from "../../src/delivery.ts"
 import { Asking, ClockAnswers, FilesAnswer, InstallerAnswers, ProgramsAnswer, RegistryAnswers, RunsAnswer, ServerAnswers, TimerAnswers, TreesAnswer } from "../../src/doctor.ts"
@@ -26,13 +26,13 @@ import { SeverityOrder } from "../../src/product.ts"
 import { ShipOnlyWhatHolds } from "../../src/shipping.ts"
 import { LiteralRoles } from "../../src/syntax.ts"
 import { HclAttribute, HclComment, HclString, HclValue, ModuleBlock } from "../../src/terraform.ts"
-import { LineWords } from "../../std/releases/0.36.1/src/tooling.ts"
-import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../std/releases/0.36.1/src/typescript.ts"
+import { LineWords } from "../../std/releases/0.37.0/src/tooling.ts"
+import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../std/releases/0.37.0/src/typescript.ts"
 import body_nodeTerminal from "../../src/code/platform/terminal.ts"
 import body_nodeCommandLine from "../../src/code/platform/command-line.ts"
-import body_valueTypes from "../../std/releases/0.36.1/src/code/algebra/values.ts"
+import body_valueTypes from "../../std/releases/0.37.0/src/code/algebra/values.ts"
 import body_cycles from "../../src/code/engine/cycles.ts"
-import body_counts from "../../std/releases/0.36.1/src/code/algebra/counts.ts"
+import body_counts from "../../std/releases/0.37.0/src/code/algebra/counts.ts"
 import body_tramePrelude from "../../src/code/platform/prelude.ts"
 import body_tsxLoader from "../../src/code/platform/tsx-loader.ts"
 import body_diskReading from "../../src/code/platform/disk-reading.ts"
@@ -41,8 +41,8 @@ import body_realTypeScript from "../../src/code/platform/typescript.ts"
 import body_resultsInTheProcess from "../../src/code/platform/kept-results.ts"
 import body_project from "../../src/code/engine/project.ts"
 import body_nodeHashing from "../../src/code/platform/hashing.ts"
-import body_sequences from "../../std/releases/0.36.1/src/code/algebra/sequences.ts"
-import body_texts from "../../std/releases/0.36.1/src/code/algebra/texts.ts"
+import body_sequences from "../../std/releases/0.37.0/src/code/algebra/sequences.ts"
+import body_texts from "../../std/releases/0.37.0/src/code/algebra/texts.ts"
 import body_engineFingerprint from "../../src/code/engine/engine-fingerprint.ts"
 import body_runsOnDisk from "../../src/code/platform/runs-on-disk.ts"
 import body_staticAnalysis from "../../src/code/engine/static-analysis.ts"
@@ -71,8 +71,8 @@ import body_compilationApi from "../../src/code/engine/compilation-api.ts"
 import body_laws from "../../src/code/engine/laws.ts"
 import body_views from "../../src/code/engine/views.ts"
 import body_lock from "../../src/code/engine/lock.ts"
-import body_renderingMessages from "../../libs/documents/releases/0.6.2/src/code/rendering/messages.ts"
-import body_common from "../../libs/documents/releases/0.6.2/src/code/rendering/common.ts"
+import body_renderingMessages from "../../libs/documents/releases/0.7.0/src/code/rendering/messages.ts"
+import body_common from "../../libs/documents/releases/0.7.0/src/code/rendering/common.ts"
 import body_nodeProcess from "../../src/code/platform/process.ts"
 import body_systemClock from "../../src/code/platform/system-clock.ts"
 import body_projectCommands from "../../src/code/commands/project-commands.ts"
@@ -84,7 +84,7 @@ import body_preparation from "../../src/code/commands/preparation.ts"
 import body_nodePrograms from "../../src/code/platform/programs.ts"
 import body_releaseRecords from "../../src/code/commands/releases.ts"
 import body_advance from "../../src/code/commands/advance.ts"
-import body_buildComparison from "../../libs/commands/releases/0.6.2/src/code/comparison.ts"
+import body_buildComparison from "../../libs/commands/releases/0.7.0/src/code/comparison.ts"
 import body_amending from "../../src/code/commands/amending.ts"
 import body_inPlaceSources from "../../src/code/platform/in-place-sources.ts"
 import body_amend from "../../src/code/commands/amend.ts"
@@ -93,23 +93,25 @@ import body_assembler from "../../src/code/commands/assembler.ts"
 import body_assemble from "../../src/code/commands/assemble.ts"
 import body_npmReports from "../../src/code/platform/npm-reports.ts"
 import body_audit from "../../src/code/commands/audit.ts"
-import body_rendering from "../../libs/documents/releases/0.6.2/src/code/rendering/document.ts"
-import body_textFigures from "../../libs/documents/releases/0.6.2/src/code/rendering/text-figures.ts"
-import body_plainTextSyntax from "../../libs/documents/releases/0.6.2/src/code/rendering/text.ts"
-import body_answersAtATerminal from "../../libs/documents/releases/0.6.2/src/code/rendering/answers-at-a-terminal.ts"
-import body_mermaidDiagrams from "../../libs/documents/releases/0.6.2/src/code/rendering/mermaid.ts"
-import body_markdownSyntax from "../../libs/documents/releases/0.6.2/src/code/rendering/markdown.ts"
-import body_answersInMarkdown from "../../libs/documents/releases/0.6.2/src/code/rendering/answers-in-markdown.ts"
-import body_answersInJson from "../../std/releases/0.36.1/src/code/tooling/answers-in-json.ts"
-import body_viewRefused from "../../libs/commands/releases/0.6.2/src/code/view-refused.ts"
+import body_rendering from "../../libs/documents/releases/0.7.0/src/code/rendering/document.ts"
+import body_textFigures from "../../libs/documents/releases/0.7.0/src/code/rendering/text-figures.ts"
+import body_plainTextSyntax from "../../libs/documents/releases/0.7.0/src/code/rendering/text.ts"
+import body_answersAtATerminal from "../../libs/documents/releases/0.7.0/src/code/rendering/answers-at-a-terminal.ts"
+import body_mermaidDiagrams from "../../libs/documents/releases/0.7.0/src/code/rendering/mermaid.ts"
+import body_markdownSyntax from "../../libs/documents/releases/0.7.0/src/code/rendering/markdown.ts"
+import body_answersInMarkdown from "../../libs/documents/releases/0.7.0/src/code/rendering/answers-in-markdown.ts"
+import body_answersInJson from "../../std/releases/0.37.0/src/code/tooling/answers-in-json.ts"
+import body_viewRefused from "../../libs/commands/releases/0.7.0/src/code/view-refused.ts"
 import body_renderView from "../../src/code/commands/render-view.ts"
 import body_esbuild from "../../src/code/platform/esbuild.ts"
 import body_namesLed from "../../src/code/delivery/names-led.ts"
 import body_projectPage from "../../src/code/page/project-page.ts"
+import body_sdlcEvidence from "../../src/code/commands/sdlc-evidence.ts"
+import body_evidenceGiving from "../../src/code/commands/giving.ts"
 import body_commandOrView from "../../src/code/commands/command-or-view.ts"
 import body_deliver from "../../src/code/commands/deliver.ts"
-import body_nodeHttpServing from "../../std/releases/0.36.1/src/code/running/node-http.ts"
-import body_machineTimers from "../../std/releases/0.36.1/src/code/running/machine-timers.ts"
+import body_nodeHttpServing from "../../std/releases/0.37.0/src/code/running/node-http.ts"
+import body_machineTimers from "../../std/releases/0.37.0/src/code/running/machine-timers.ts"
 import body_npmInstall from "../../src/code/platform/npm-install.ts"
 import body_addOns from "../../src/code/commands/add-ons.ts"
 import body_doctor from "../../src/code/commands/doctor.ts"
@@ -120,7 +122,6 @@ import body_referencesModule from "../../src/code/commands/references.ts"
 import body_taking from "../../src/code/commands/taking.ts"
 import body_init from "../../src/code/commands/init.ts"
 import body_publish from "../../src/code/commands/publish.ts"
-import body_sdlcEvidence from "../../src/code/commands/sdlc-evidence.ts"
 import body_recordEvidence from "../../src/code/commands/evidence.ts"
 import body_registry from "../../src/code/commands/registry.ts"
 import body_shipmentRunPlan from "../../src/code/commands/run-plan.ts"
@@ -434,7 +435,7 @@ const commandMessages = await frozen.body(CommandMessages)({ language })
 // "A shipment's pipeline" · function
 const shipmentPipeline = await body_shipmentPipeline({ sequences, values: valueTypes, messages: commandMessages })
 // "Compilation API" · function
-const compilationApi = await body_compilationApi({ values: valueTypes, rank: defaultRank, positions, references, prelude: frozen.limited(tramePrelude, ["internal"]), counts, sequences, texts, punctuation, ids: documentIds, layout, uri, messages: viewMessages, pipeline: shipmentPipeline, units })
+const compilationApi = await body_compilationApi({ values: valueTypes, rank: defaultRank, positions, references, prelude: frozen.limited(tramePrelude, ["internal"]), counts, sequences, texts, punctuation, ids: documentIds, layout, uri, messages: viewMessages, pipeline: shipmentPipeline, units, line: trameCommands })
 // "Nodes drawn per kind" · decision
 const sampleCount = 50
 // "Claim sets" · decision
@@ -713,8 +714,14 @@ const namesLed = await body_namesLed({ loader: frozen.limited(tsxLoader, ["resol
 const pageBundle = {"format":"esm","target":"es2022","legalComments":"none","charset":"utf8","loader":"ts","program":{"plugin":"trame-program","relative":"^\\.\\.?/"}}
 // "The project's page" · function
 const projectPage = await body_projectPage({ program: pageProgram, assembler, assembly, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, pageBundle, paths: frozen.limited(nodePaths, ["basename","dirname","join","resolve"]), messages: commandMessages, specifiers: nodeModuleSpecifiers })
+// "Where the SDLC's evidence is kept" · decision
+const shippingRecords = {"evidence":"sdlc","dossiers":"shipments"}
+// "Evidence of the SDLC" · function
+const sdlcEvidence = await body_sdlcEvidence({ layout, records: shippingRecords, reading: frozen.limited(diskReading, ["existsSync","readFileSync","readdirSync","statSync"]), paths: frozen.limited(nodePaths, ["join"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, encodings: nodeEncodings, json: jsonFormatting, fingerprints, signatures: frozen.limited(attribution, ["seal"]) })
+// "Evidence given" · function
+const evidenceGiving = await body_evidenceGiving({ line: trameCommands, sdlc: sdlcEvidence, sequences, counts, values: valueTypes, messages: commandMessages })
 // "A command of the project, or a view" · entry point
-const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname"]), currentProcess: frozen.limited(nodeProcess, ["onSignal","runHere","runTs"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["error"]), counts, sequences, messages: commandMessages, amending, place: frozen.limited(inPlaceSources, ["record"]), page: projectPage })
+const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["writeFileSync","mkdirSync"]), paths: frozen.limited(nodePaths, ["join","resolve","relative","dirname","basename","sep"]), currentProcess: frozen.limited(nodeProcess, ["cwd","program","env","relaunch","restart","runTs","runHere","onSignal"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["args","write","writeRaw","error","exit"]), counts, sequences, messages: commandMessages, amending, place: frozen.limited(inPlaceSources, ["record"]), page: projectPage, giving: evidenceGiving, sdlc: sdlcEvidence, file: textFile })
 // "The page" · decision
 const thePage = {"label":"label","themeAttribute":"data-theme","themes":{"light":"light","dark":"dark"},"statusClass":"st-","globals":{"packedBundle":"TRAME_BUNDLE_GZIP","dev":"TRAME_DEV"},"memory":"trame-page","machine":"machine","nodeView":"impact","prompt":"$ "}
 // "DOCTYPE" · syntax element
@@ -787,12 +794,8 @@ const taking = await body_taking({ what: whatAProjectTakes, start: projectStart,
 const init = await body_init({ exitStatus, preparation, layout, project, prelude: frozen.limited(tramePrelude, ["engine","root"]), start: projectStart, pin: enginePin, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["writeFileSync","mkdirSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, file: textFile, json: jsonFormatting, language: typeScript, syntax: typeScriptSyntax, title: moduleTitle, doc: docBlock, exported: exportDeclaration, constant: constDeclaration, call, object: objectLiteral, property, text: stringLiteral, imports: namedImport, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), messages: commandMessages, currentProcess: frozen.limited(nodeProcess, ["restart"]), events: nodeEvents, line: trameCommands, texts, references: referencesModule, names: languageNames, specifiers: nodeModuleSpecifiers, member: memberAccess, list: inlineArray, addOns, projectCommands, values: valueTypes, counts, taking, engines: engineFingerprint })
 // "Publish" · entry point
 const publish = await body_publish({ exitStatus, preparation, lock, writing: frozen.limited(diskWriting, ["writeFileSync"]), terminal: frozen.limited(nodeTerminal, ["write"]), layout: terminalText, columns: terminalColumns, cell: paddedCell, texts, messages: commandMessages })
-// "Where the SDLC's evidence is kept" · decision
-const shippingRecords = {"evidence":"sdlc","dossiers":"shipments"}
-// "Evidence of the SDLC" · function
-const sdlcEvidence = await body_sdlcEvidence({ layout, records: shippingRecords, reading: frozen.limited(diskReading, ["existsSync","readFileSync","readdirSync","statSync"]), paths: frozen.limited(nodePaths, ["join"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, encodings: nodeEncodings, json: jsonFormatting, fingerprints, signatures: frozen.limited(attribution, ["seal"]) })
 // "Record evidence" · entry point
-const recordEvidence = await body_recordEvidence({ exitStatus, line: trameCommands, preparation, sdlc: sdlcEvidence, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname","relative"]), terminal: frozen.limited(nodeTerminal, ["write"]), sequences, counts, values: valueTypes, messages: commandMessages })
+const recordEvidence = await body_recordEvidence({ exitStatus, line: trameCommands, preparation, giving: evidenceGiving, sdlc: sdlcEvidence, writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["dirname","relative"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
 // "Fill the registry" · entry point
 const registry = await body_registry({ exitStatus, preparation, layout, project, packages: frozen.limited(packagesByOrigin, ["publish"]), names: languageNames, reading: frozen.limited(diskReading, ["existsSync","readdirSync"]), trees: frozen.limited(diskTrees, ["copy","remove"]), paths: frozen.limited(nodePaths, ["basename","join"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages })
 // "A release is settled" · requirement

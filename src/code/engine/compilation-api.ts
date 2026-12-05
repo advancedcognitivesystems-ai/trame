@@ -2,10 +2,12 @@
 // The traversal API, plus what the compilation found (holes, claims, overlaps, publication),
 // and the standard composition of a node's card from what its kind renders.
 
-import { BlockType, ChangeWay, ClaimOutcome, ClaimSide, DateRole, Direction, FieldType, JsonMark, Nature, OPEN_KEY, Origin, ResolutionOutcome, RuleState, Severity, Stage, Validity, ValueType, ViewName, ViewScope, doc } from "../../../trame/kernel"
+import { BlockType, ChangeWay, ClaimOutcome, ClaimSide, DateRole, Direction, FieldType, JsonMark, Nature, OPEN_KEY, Origin, ResolutionOutcome, RuleState, Severity, Stage, Validity, ValueType, ViewName, ViewScope, doc,
+  KindName, AdrEdge, CheckEdge, CheckField, ReviewEdge, RoleField, ActorField, ActorEdge,
+} from "../../../trame/kernel"
 import type {
   ProvidedBy, AnyKind, AnyNode, Json, Block, Card, ClaimInfo, Compilation, DateInfo, Fact, FigureEdge, FigureNode, Inline, Issue,
-  IssueItem, KindInfo, NodeRef, ResolutionBlock, ResolutionInfo, View, LiteralInfo, LanguageLiteral, ViewDef, LibraryInfo, AmendableValue,
+  IssueItem, KindInfo, NodeRef, ResolutionBlock, ResolutionInfo, View, LiteralInfo, LanguageLiteral, ViewDef, LibraryInfo, AmendableValue, GivableEvidence,
 } from "../../../trame/kernel"
 import type { Layout, Prelude } from "../../architecture"
 import type { Uri } from "#std/web"
@@ -15,6 +17,7 @@ import type { DocumentIds } from "#documents/rendering"
 import type { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import type { ClaimRecord, Compiled, Diag, ResolutionRecord } from "./compiler"
 import type { Api as PipelineApi } from "./pipeline"
+import type { TrameCommands } from "../../conventions"
 
 export interface CompilationOptions {
   published?: Set<string>
@@ -40,6 +43,8 @@ export interface Deps {
   messages: ProvidedBy<typeof ViewMessages>
   /** A shipment's pipeline, as trame ship runs it. */
   pipeline: PipelineApi
+  /** The words of the command line, whose verdicts the page sends back as trame evidence takes them (since g146). */
+  line: ProvidedBy<typeof TrameCommands>
   /** How a number is written in the units of its quantity (since g80). */
   units: ProvidedBy<typeof Units>
 }
@@ -48,7 +53,7 @@ const body = (deps: Deps) => {
   const { values } = deps
   const { kinds, views, meta, refOf, isHole, overlaps, REMOVE, Hole } = deps.prelude.internal
   const { messages } = deps
-  const { zero, isEmpty, several } = deps.counts
+  const { zero, isEmpty, several, any } = deps.counts
   const { head } = deps.sequences
   const { concat, optional } = deps.texts
   const { parts, items, givenBy, opensAside, closesAside } = deps.punctuation
@@ -268,6 +273,38 @@ const body = (deps: Deps) => {
           const units = quantity === undefined ? undefined : c.quantities?.get(quantity)?.units
           return [{ field: k, label: f.label ?? k, way, value, units }]
         })
+        // What evidence a person may give on it from the page (since g146): a check made by hand, a review, an adoption of a
+        // library's decisions; on its own project's nodes only, where the evidence is kept.
+        const givable = ((): GivableEvidence | undefined => {
+          if (v.library !== undefined) return undefined
+          const { line } = deps
+          const out = (edge: string) => g.from(v).out(edge).nodes()
+          const peopleOf = (role: View | undefined) => {
+            const people = role?.field(RoleField.people)
+            return Array.isArray(people) ? people.filter(values.isText) : []
+          }
+          if (v.kind === KindName.adr && any(out(AdrEdge.adopts))) {
+            const team = g.all(KindName.actor).nodes().find((a) => a.field(ActorField.handle) === v.owner)
+            const members = team === undefined ? [] : g.from(team).out(ActorEdge.members).nodes().map((m) => m.field(ActorField.handle)).filter(values.isText)
+            return { verdicts: [{ verdict: line.adopted, label: messages.giveAdopts() }], signers: [v.owner, ...members].filter(values.isText) }
+          }
+          if (v.kind === KindName.check && !any(out(CheckEdge.runs)) && v.field(CheckField.command) === undefined) {
+            return {
+              verdicts: [{ verdict: line.passed, label: messages.givePassed() }, { verdict: line.failed, label: messages.giveFailed() }],
+              signers: peopleOf(head(out(CheckEdge.by))),
+            }
+          }
+          if (v.kind === KindName.review) {
+            const subjects = out(ReviewEdge.of).flatMap((s) => s.result<{ reviews?: { row: string; language?: string }[] }>()?.reviews ?? [])
+              .map(({ row, language }) => ({ row, ...(language === undefined ? {} : { language }) }))
+            return {
+              verdicts: [{ verdict: line.passed, label: messages.giveApproves() }, { verdict: line.failed, label: messages.giveAsksChanges() }],
+              signers: peopleOf(head(out(ReviewEdge.by))),
+              ...(any(subjects) ? { subjects } : {}),
+            }
+          }
+          return undefined
+        })()
         const isChild = (e: { name: string; other: View }) => defOf(e.other).inline === e.name
         const groups = new Map<string, Card["links"][number]>()
         const add = (label: string, nature: Nature, active: boolean, target: View) => {
@@ -296,6 +333,7 @@ const body = (deps: Deps) => {
           children: g.edges(v, Direction.in).filter(isChild).map((e) => ({ ref: e.other.ref, body: render(e.other) })),
           views: nodeViews().filter((x) => !x.applies || x.applies(v, comp)).map((x) => ({ name: x.name, label: x.label })),
           ...(amendable.length ? { amendable } : {}),
+          ...(givable === undefined ? {} : { givable }),
         }
       },
 

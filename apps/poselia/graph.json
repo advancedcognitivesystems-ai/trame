@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4433,10 +4433,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "145",
+        "version": "147",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g145"
+        "at": "../../generations/g147"
       },
       "diagnostics": []
     },
@@ -6074,7 +6074,7 @@
         "code": "6950653a"
       },
       "diagnostics": [
-        "warning: To run: trame ship runs it on the artefacts it checks"
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
       ]
     },
     {
@@ -6291,7 +6291,7 @@
         "owner": "ghalaax"
       },
       "result": {
-        "code": "560161c7"
+        "code": "76f86ea4"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -6644,7 +6644,7 @@
       "kind": "artifact",
       "title": "The preview's script",
       "source": "src/sdlc.ts:462",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -6654,16 +6654,14 @@
         "path": "scripts/ship-preview.sh",
         "code": "541d9b33"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
       "source": "src/sdlc.ts:447",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -6673,9 +6671,7 @@
         "path": "../../.github/workflows/poselia-preview.yml",
         "code": "adfa96ba"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ProductServed",
@@ -6992,11 +6988,10 @@
         "preceded": [
           {
             "node": "sdlc.Preview",
-            "status": "held",
+            "status": "unknown",
             "artifacts": [
               {
-                "node": "sdlc.PageFile",
-                "fingerprint": "98e4555892199b51fa3d0f28fbf9d4e6db72aeef6d3a8c22160b095f5fe61d41"
+                "node": "sdlc.PageFile"
               }
             ]
           }
@@ -7107,6 +7102,7 @@
       "diagnostics": [
         "warning: To ship: Poselia's page is unknown",
         "warning: To ship: The machine has what Poselia needs is unknown",
+        "warning: To ship: Poselia's page, shipped first by A preview as it is now",
         "warning: To ship: On a phone is unknown",
         "warning: To ship: The page opens is unknown",
         "warning: To ship: The content, reviewed is unknown",
@@ -7189,7 +7185,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:534",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -7204,10 +7200,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The preview's script is unknown",
-        "warning: To ship: The preview's workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SdlcChecks",
@@ -7317,7 +7310,7 @@
       },
       "result": {
         "path": "src",
-        "code": "c94b2ba5"
+        "code": "414c7c26"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8091,9 +8084,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../../libs/commands/releases/0.6.2"
+        "at": "../../libs/commands/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -8117,9 +8110,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../../libs/documents/releases/0.6.2"
+        "at": "../../libs/documents/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -12093,6 +12086,11 @@
     {
       "from": "taken.PageTaken",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 1 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 5 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **7 architecture decisions, 6 held by the nodes that apply them**
 
@@ -20,7 +20,7 @@
 
 ### The page is assembled
 
-`ThePageIsAssembled` · `src/browser.ts:210` · status: **held**
+`ThePageIsAssembled` · `src/browser.ts:235` · status: **held**
 
 The page's script was the only code of Trame outside the graph: written by hand, wired by hand, its values written in it. It is now a component assembled for the browser, its entry point and its explorer bodies of the graph.
 
@@ -43,7 +43,7 @@ Consequences: The page's program is written by the assembly, like the command li
 
 ### The documents' choices, taken whole
 
-`DocumentsTakenWhole` · `src/compositions.ts:97`
+`DocumentsTakenWhole` · `src/compositions.ts:98`
 
 What the library's renderers and its page need is chosen once, here, with its reasons: a project takes each composition whole in its environments, and adopts this decision for the choices that take them.
 

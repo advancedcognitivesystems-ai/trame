@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "commands.Build",
@@ -78,7 +78,7 @@
       "id": "commands.Dev",
       "kind": "entry",
       "title": "Dev",
-      "source": "src/commands.ts:306",
+      "source": "src/commands.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -446,10 +446,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "../documents/releases/0.6.2"
+        "at": "../documents/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -476,9 +476,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "147",
         "joins": "language",
-        "at": "../../generations/g145"
+        "at": "../../generations/g147"
       },
       "diagnostics": []
     },
@@ -672,10 +672,25 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "source": "src/releases.ts:142",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-04",
+        "what": "trame dev records the evidence the page gives, through the engine's API (g146), at its address of evidence",
+        "fingerprint": "cae8a482c20f7588",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
-      "source": "src/scenarios.ts:429",
+      "source": "src/scenarios.ts:437",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -726,7 +741,7 @@
       "id": "scenarios.DevServesThePage",
       "kind": "scenario",
       "title": "trame dev serves the page",
-      "source": "src/scenarios.ts:383",
+      "source": "src/scenarios.ts:388",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -760,6 +775,10 @@
           "status": "passed"
         },
         {
+          "name": "Evidence the page gives is answered as the engine records it",
+          "status": "passed"
+        },
+        {
           "name": "trame dev says where it listens, what it watches, and when it compiled",
           "status": "passed"
         }
@@ -770,7 +789,7 @@
       "id": "scenarios.DocumentsAsFiles",
       "kind": "binding",
       "title": "Files in Markdown, the terminal in text",
-      "source": "src/scenarios.ts:214",
+      "source": "src/scenarios.ts:215",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -782,7 +801,7 @@
       "id": "scenarios.DocumentsLanguage",
       "kind": "binding",
       "title": "In the language libs/documents decided",
-      "source": "src/scenarios.ts:240",
+      "source": "src/scenarios.ts:241",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -794,7 +813,7 @@
       "id": "scenarios.FiguresOfTheDocuments",
       "kind": "binding",
       "title": "Figures in Mermaid and in text",
-      "source": "src/scenarios.ts:227",
+      "source": "src/scenarios.ts:228",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -806,7 +825,7 @@
       "id": "scenarios.PageAsAProjectMakesIt",
       "kind": "binding",
       "title": "The page, as a project makes it",
-      "source": "src/scenarios.ts:258",
+      "source": "src/scenarios.ts:259",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -818,7 +837,7 @@
       "id": "scenarios.PageExported",
       "kind": "scenario",
       "title": "A page exported",
-      "source": "src/scenarios.ts:362",
+      "source": "src/scenarios.ts:366",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -845,7 +864,7 @@
       "id": "scenarios.PageFilesAsOnAMachine",
       "kind": "binding",
       "title": "The page's files and its reading, as on a machine",
-      "source": "src/scenarios.ts:272",
+      "source": "src/scenarios.ts:273",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -857,7 +876,7 @@
       "id": "scenarios.PageSample",
       "kind": "decision",
       "title": "The small project's page",
-      "source": "src/scenarios.ts:299",
+      "source": "src/scenarios.ts:300",
       "fields": {
         "owner": "trame",
         "value": {
@@ -869,6 +888,7 @@
             "trame.lock"
           ],
           "refused": "amended nowhere in a scenario",
+          "unrecorded": "recorded nowhere in a scenario",
           "port": "4171"
         }
       },
@@ -878,7 +898,7 @@
       "id": "scenarios.PayloadOfTheSmallProject",
       "kind": "scenario",
       "title": "A payload of the graph",
-      "source": "src/scenarios.ts:335",
+      "source": "src/scenarios.ts:339",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -912,7 +932,7 @@
       "id": "scenarios.PlanAfterTheSameBuild",
       "kind": "scenario",
       "title": "After a build, nothing changes",
-      "source": "src/scenarios.ts:173",
+      "source": "src/scenarios.ts:174",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -939,7 +959,7 @@
       "id": "scenarios.PlanSaysWhatChanges",
       "kind": "scenario",
       "title": "A plan says what a build would change",
-      "source": "src/scenarios.ts:126",
+      "source": "src/scenarios.ts:127",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -971,7 +991,7 @@
       "id": "scenarios.PlanWithoutABuild",
       "kind": "scenario",
       "title": "Without a build, a plan says so",
-      "source": "src/scenarios.ts:158",
+      "source": "src/scenarios.ts:159",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -996,7 +1016,7 @@
       "id": "scenarios.PlayedOnARealGraph",
       "kind": "adr",
       "title": "A command is played on a real graph",
-      "source": "src/scenarios.ts:197",
+      "source": "src/scenarios.ts:198",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1027,7 +1047,7 @@
       "id": "scenarios.ScenarioViews",
       "kind": "decision",
       "title": "Views the scenarios ask for",
-      "source": "src/scenarios.ts:477",
+      "source": "src/scenarios.ts:485",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1061,7 +1081,7 @@
       "id": "scenarios.ServedFromTheSmallProject",
       "kind": "binding",
       "title": "The small project, served",
-      "source": "src/scenarios.ts:320",
+      "source": "src/scenarios.ts:324",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1087,7 +1107,7 @@
       "id": "scenarios.SnapshotTaken",
       "kind": "scenario",
       "title": "A snapshot writes the graph in force",
-      "source": "src/scenarios.ts:455",
+      "source": "src/scenarios.ts:463",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1140,7 +1160,7 @@
       "id": "scenarios.TheSmallProjectServed",
       "kind": "implementation",
       "title": "The small project, served",
-      "source": "src/scenarios.ts:310",
+      "source": "src/scenarios.ts:314",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1160,7 +1180,7 @@
       "id": "scenarios.ViewAnswersItsDocument",
       "kind": "scenario",
       "title": "A view answers its document",
-      "source": "src/scenarios.ts:484",
+      "source": "src/scenarios.ts:492",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1190,7 +1210,7 @@
       "id": "scenarios.WaitingOnTheMachine",
       "kind": "binding",
       "title": "Waiting as a person would",
-      "source": "src/scenarios.ts:285",
+      "source": "src/scenarios.ts:286",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1202,7 +1222,7 @@
       "id": "scenarios.WrittenAsAProjectDoes",
       "kind": "adr",
       "title": "A command writes documents as a project does",
-      "source": "src/scenarios.ts:414",
+      "source": "src/scenarios.ts:422",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1512,7 +1532,7 @@
       },
       "result": {
         "path": "src",
-        "code": "156c77d9"
+        "code": "a406ad15"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2297,6 +2317,11 @@
     },
     {
       "from": "releases.R0_6_2",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
@@ -3518,6 +3543,11 @@
     {
       "from": "taken.PageTaken",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

@@ -689,6 +689,18 @@ export interface Card {
   views: { name: string; label: string }[]
   /** The values of the node a person may amend (since g86): chosen, or cited with their source. */
   amendable?: AmendableValue[]
+  /** The evidence a person may give on it from the page (since g146): a check by hand, a review, an adoption. */
+  givable?: GivableEvidence
+}
+
+/**
+ * Evidence a person may give on a node: each verdict it takes (the command line's word, and what the page says of it),
+ * who may sign it (a role's people, the owner and their team), and for a review of a dataset its rows in each language.
+ */
+export interface GivableEvidence {
+  verdicts: { verdict: string; label: string }[]
+  signers: string[]
+  subjects?: { row: string; language?: string }[]
 }
 
 /** A value a person may amend: its field, how it changes, its value in force, and its units when a quantity measures it. */

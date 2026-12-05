@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-05",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -3457,10 +3457,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "145",
+        "version": "147",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g145"
+        "at": "../generations/g147"
       },
       "diagnostics": []
     },
@@ -6558,7 +6558,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:87",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -6981,7 +6981,9 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The standard library is unknown"
+      ]
     },
     {
       "id": "sdlc.PackagesSafe",
@@ -7086,7 +7088,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:22",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -7094,9 +7096,11 @@
       },
       "result": {
         "path": "src",
-        "code": "ab6c6bd7"
+        "code": "436801db"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -7442,9 +7446,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.6.2"
+        "at": "../libs/commands/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -7468,9 +7472,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
-        "at": "../libs/documents/releases/0.6.2"
+        "at": "../libs/documents/releases/0.7.0"
       },
       "diagnostics": []
     },
@@ -13927,6 +13931,11 @@
     {
       "from": "taken.PageTaken",
       "to": "documents/browser.BrowserAmendments",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "documents/browser.BrowserEvidence",
       "kind": "chooses"
     },
     {

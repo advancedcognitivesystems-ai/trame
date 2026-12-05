@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-01",
+  "at": "2026-12-05",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -1718,7 +1718,10 @@
           "messages": "messages.CommandMessages",
           "amending": "commands.Amending",
           "place": "architecture.AmendmentPlace",
-          "page": "commands.ProjectPage"
+          "page": "commands.ProjectPage",
+          "giving": "commands.EvidenceGiving",
+          "sdlc": "shipping.SdlcEvidence",
+          "file": "std/text.TextFile"
         },
         "body": {
           "file": "./code/commands/command-or-view.ts",
@@ -1786,6 +1789,27 @@
         },
         "body": {
           "file": "./code/commands/doctor.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.EvidenceGiving",
+      "kind": "function",
+      "title": "Evidence given",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "line": "conventions.TrameCommands",
+          "sdlc": "shipping.SdlcEvidence",
+          "sequences": "std/algebra.Sequences",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/giving.ts",
           "language": "typescript"
         }
       }
@@ -2067,13 +2091,11 @@
           "exitStatus": "std/system.ExitStatus",
           "line": "conventions.TrameCommands",
           "preparation": "commands.Preparation",
+          "giving": "commands.EvidenceGiving",
           "sdlc": "shipping.SdlcEvidence",
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
           "terminal": "architecture.Terminal",
-          "sequences": "std/algebra.Sequences",
-          "counts": "std/algebra.Counts",
-          "values": "std/algebra.ValueTypes",
           "messages": "messages.CommandMessages"
         },
         "body": {
@@ -3414,7 +3436,8 @@
           "uri": "std/web.Uri",
           "messages": "messages.ViewMessages",
           "pipeline": "engine.ShipmentPipeline",
-          "units": "documents/language.Units"
+          "units": "documents/language.Units",
+          "line": "conventions.TrameCommands"
         },
         "body": {
           "file": "./code/engine/compilation-api.ts",
@@ -4735,10 +4758,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.6.2"
+        "at": "libs/documents/releases/0.7.0"
       }
     },
     {
@@ -4765,10 +4788,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.6.2",
+        "version": "0.7.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.6.2"
+        "at": "libs/commands/releases/0.7.0"
       }
     },
     {
@@ -7279,6 +7302,34 @@
       }
     },
     {
+      "id": "releases.G146",
+      "kind": "release",
+      "title": "Generation 146",
+      "fields": {
+        "owner": "trame",
+        "version": "g146",
+        "date": "2026-12-04",
+        "what": "The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes",
+        "fingerprint": "91d9f0f2472f8805",
+        "language": "shared",
+        "archive": "ea8ac455a5f06264"
+      }
+    },
+    {
+      "id": "releases.G147",
+      "kind": "release",
+      "title": "Generation 147",
+      "fields": {
+        "owner": "trame",
+        "version": "g147",
+        "date": "2026-12-05",
+        "what": "The run plan prepares the machine for what a check that runs trame doctor verifies: Playwright's browser, for the question that asks it",
+        "fingerprint": "666e55baecb8f8ef",
+        "language": "shared",
+        "archive": "ea8ac455a5f06264"
+      }
+    },
+    {
       "id": "releases.G15",
       "kind": "release",
       "title": "Generation 15",
@@ -9515,6 +9566,7 @@
             "machine",
             "commands",
             "documents",
+            "judgment",
             "reservations",
             "poselia"
           ],
@@ -11354,6 +11406,11 @@
     },
     {
       "from": "command-scenarios.AdoptionRecorded",
+      "to": "commands.EvidenceGiving",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.AdoptionRecorded",
       "to": "architecture.Test",
       "kind": "env"
     },
@@ -11910,6 +11967,11 @@
     {
       "from": "command-scenarios.EvidenceForSomeone",
       "to": "commands.RecordEvidence",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.EvidenceForSomeone",
+      "to": "commands.EvidenceGiving",
       "kind": "verifies"
     },
     {
@@ -12924,6 +12986,11 @@
     },
     {
       "from": "command-scenarios.ShipmentsRun",
+      "to": "commands.EvidenceGiving",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ShipmentsRun",
       "to": "shipping.SdlcEvidence",
       "kind": "verifies"
     },
@@ -13678,6 +13745,16 @@
       "kind": "deps"
     },
     {
+      "from": "commands.CommandOrView",
+      "to": "commands.EvidenceGiving",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.CommandOrView",
+      "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Deliver",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -13780,6 +13857,26 @@
     {
       "from": "commands.Doctor",
       "to": "commands.AddOns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "shipping.ShipOnlyWhatHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceGiving",
+      "to": "messages.CommandMessages",
       "kind": "deps"
     },
     {
@@ -14215,6 +14312,11 @@
     {
       "from": "commands.RecordEvidence",
       "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.RecordEvidence",
+      "to": "commands.EvidenceGiving",
       "kind": "deps"
     },
     {
@@ -15295,6 +15397,11 @@
     {
       "from": "engine.CompilationApi",
       "to": "engine.ShipmentPipeline",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.CompilationApi",
+      "to": "conventions.TrameCommands",
       "kind": "deps"
     },
     {
@@ -18670,6 +18777,26 @@
     {
       "from": "releases.G145",
       "to": "releases.G144",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G146",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G146",
+      "to": "releases.G145",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G147",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G147",
+      "to": "releases.G146",
       "kind": "assembledBy"
     },
     {

@@ -135,3 +135,16 @@ export const R0_6_2 = release({
   language: "shared",
   serves: [WrittenOnce],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-04",
+  what: "trame dev records the evidence the page gives, through the engine's API (g146), at its address of evidence",
+  fingerprint: "cae8a482c20f7588",
+  language: "shared",
+  serves: [WrittenOnce],
+})

@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **17 technical choices for 39 ports, in 4 environments**
+> **17 technical choices for 40 ports, in 4 environments**
 
 | Port | Test | Local | Production | Browser |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@
 | [Memory of the page](../../../libs/documents/docs/browser.md#PageMemory) | — | — | — | [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory) |
 | [Feed of the graph](../../../libs/documents/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed) |
 | [Amendments from the page](../../../libs/documents/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments) |
+| [Evidence from the page](../../../libs/documents/docs/browser.md#PageEvidence) | — | — | — | [Evidence sent to trame dev](../../../libs/documents/docs/browser.md#BrowserEvidence) |
 | [Decompression](../../../libs/documents/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression) |
 | [The language of the documents](../../../libs/documents/docs/language.md#DocumentLanguage) | — | [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | — | [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) |
 | [Packing the graph](../../../libs/documents/docs/page.md#GraphPacking) | — | [gzip, in base64](../../../libs/documents/docs/page.md#GzipInBase64) | — | — |
@@ -484,6 +485,7 @@ Takes [The page in a browser](../../../libs/documents/docs/compositions.md#ThePa
 |---|---|---|
 | [Amendments from the page](../../../libs/documents/docs/browser.md#PageAmendments) | [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments) | an implementation |
 | [Decompression](../../../libs/documents/docs/browser.md#Decompression) | [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression) | an implementation |
+| [Evidence from the page](../../../libs/documents/docs/browser.md#PageEvidence) | [Evidence sent to trame dev](../../../libs/documents/docs/browser.md#BrowserEvidence) | an implementation |
 | [Feed of the graph](../../../libs/documents/docs/browser.md#GraphFeed) | [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed) | an implementation |
 | [Memory of the page](../../../libs/documents/docs/browser.md#PageMemory) | [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory) | an implementation |
 | [Window of the page](../../../libs/documents/docs/browser.md#PageWindow) | [The browser's window](../../../libs/documents/docs/browser.md#BrowserWindow) | an implementation |
@@ -493,7 +495,7 @@ Takes [The page in a browser](../../../libs/documents/docs/compositions.md#ThePa
 Context: A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has.
 
 - Decided by: karim
-- Chooses: [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../../../std/docs/platform.md#BrowserLoading), [The browser's window](../../../libs/documents/docs/browser.md#BrowserWindow), [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments), [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression)
+- Chooses: [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage), [The browser loads the page](../../../std/docs/platform.md#BrowserLoading), [The browser's window](../../../libs/documents/docs/browser.md#BrowserWindow), [Local storage](../../../libs/documents/docs/browser.md#BrowserMemory), [The globals of the page, and trame dev](../../../libs/documents/docs/browser.md#BrowserFeed), [Amendments sent to trame dev](../../../libs/documents/docs/browser.md#BrowserAmendments), [Evidence sent to trame dev](../../../libs/documents/docs/browser.md#BrowserEvidence), [The browser's gzip](../../../libs/documents/docs/browser.md#BrowserDecompression)
 - Takes: [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser)
 - In: [Browser](taken.md#Browser)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)
