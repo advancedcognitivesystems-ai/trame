@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 4 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -1951,7 +1951,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **held**
+Package · `BashGrammar` · **unknown**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -2139,7 +2139,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **held**
+Package · `YamlGrammar` · **unknown**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2484,7 +2484,7 @@ Implementation · `TsxLoader` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **held**
+Implementation · `WebTreeSitter` · **unknown**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2635,7 +2635,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **held**
+Technical choice · `TreeSitterReads` · **unknown**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -2844,7 +2844,7 @@ Architecture decision · `LibrariesByName` · **held**
 
 ### Every question of the machine is an add-on
 
-Architecture decision · `MachineQuestionsAsAddOns` · **held**
+Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.
@@ -5511,7 +5511,7 @@ Function · `GraphPageSelectors` · **held**
 
 ### What the machine runs, for Trame
 
-Function · `OurMachineSettings` · **held**
+Function · `OurMachineSettings` · **unknown**
 
 - Owner: trame
 - Parameters: { machines: sdlc.OurMachines }
@@ -5658,7 +5658,7 @@ Technical choice · `SdlcOnTheMachine` · **unknown**
 
 ### What the machine must also have
 
-Technical choice · `WhatTheMachineMustHave` · **held**
+Technical choice · `WhatTheMachineMustHave` · **unknown**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
@@ -5730,7 +5730,7 @@ Artefact · `GraphPage` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -5776,7 +5776,7 @@ Check · `GraphPageOpens` · **unknown**
 
 ### The machine has what Trame needs
 
-Check · `MachineAsked` · **held**
+Check · `MachineAsked` · **unknown**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -5785,7 +5785,7 @@ Check · `MachineAsked` · **held**
 
 ### trame plan runs in the engine
 
-Check · `PlanRunsInTheEngine` · **held**
+Check · `PlanRunsInTheEngine` · **unknown**
 
 - Owner: trame
 - Signed by: Trame's maintainers
@@ -5833,7 +5833,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

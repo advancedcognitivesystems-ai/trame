@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 4 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **37 technical choices for 68 ports, in 4 environments**
 
@@ -453,7 +453,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:487` · status: **held**
+`TreeSitterReads` · `src/platform.ts:487` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -878,7 +878,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:210` · status: **held**
+`WhatTheMachineMustHave` · `src/sdlc.ts:210` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
