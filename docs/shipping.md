@@ -81,6 +81,21 @@ The file of the evidence directory trame ship and trame evidence write (one file
 
 ## Functions
 
+<a id="ProgramPerson"></a>
+
+### Who a program is given
+
+`ProgramPerson` · `src/shipping.ts:124` · status: **held**
+
+What trame ship gives a program it runs (one that produces, checks or deploys) of the person who ships, and of whom they ship for (since g150): the engine's options that name them, only when the program declares them on its line, as a person would type them (std's make-site has each app of a site shipped for the same person); nothing otherwise.
+
+- Owner: trame
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `long` ← [Long options](../std/releases/0.39.1/docs/tooling.md#LongOptions)
+- Body: `./code/commands/program-person.ts` (typescript)
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Verified by: [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson)
+- Used by: [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [Ship](commands.md#Ship)
+
 <a id="SdlcEvidence"></a>
 
 ### Evidence of the SDLC
@@ -102,7 +117,7 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 
 ### The plan of a run elsewhere
 
-`ShipmentRunPlan` · `src/shipping.ts:129` · status: **held**
+`ShipmentRunPlan` · `src/shipping.ts:142` · status: **held**
 
 What a runner elsewhere (a service of continuous integration, a script) needs to run a shipment as trame ship runs it here, from the graph and the project: where the project is in Trame's repository, the words that ship it through the launcher, the directories whose packages are installed from their lockfile, the words that install the pinned generation's own packages when it has its own, what the packages the shipment's programs wire ask once installed (as their nodes say), what the place makes available once shipped (what the file it writes publishes: nothing unless the graph says so), where the evidence is, and the words that record where an artefact was made available. A writer of a library gives it a form (a workflow, a script) and does what its settings say (keep the evidence, for how long); it decides nothing of it.
 

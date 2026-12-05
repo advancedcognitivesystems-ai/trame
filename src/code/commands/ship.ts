@@ -5,7 +5,8 @@
 // hold, it says which and refuses; otherwise it runs the programs that deploy it and writes the shipment's dossier. The
 // programs of the SDLC are assembled for the shipment's environment. An artefact a shipment that precedes this one
 // shipped first is promoted, not built again: the file as it is must be the one last built, which that shipment shipped
-// (C2, since g103); once deployed, each artefact records that this shipment shipped it, as which file.
+// (C2, since g103); once deployed, each artefact records that this shipment shipped it, as which file. A program it runs
+// is given the person who ships, and whom for, when its line declares them (since g150).
 
 import {
   KindName, EdgeName, Severity, Status, ShipmentField, ReviewEdge, ArtifactEdge, EntryField, EvidenceSource, SignatureType, TriggerType, PipelineStage,
@@ -27,10 +28,13 @@ import type { Api as EnginesApi } from "../engine/engine-fingerprint"
 import type { Api as RunPlanApi } from "./run-plan"
 import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as ReaderApi } from "../syntax/reader"
+import type { Api as PersonApi } from "./program-person"
 
 export interface Deps {
   /** The page's program as the project assembles it, which the engine's API gives a command that writes a page (since g139). */
   page: ProjectPageApi
+  /** What a program it runs is given of the person who ships, and whom for, when its line declares them (since g150). */
+  person: PersonApi
   /** The engine's reader: what a writer writes in a language Trame reads is read back before it is written (since g145). */
   reader: ReaderApi
   /** How a place in a text is written (line:column). */
@@ -167,7 +171,7 @@ const body = (deps: Deps): Handler => async (req) => {
     const component = head(out(entry, EdgeName.partOf))
     if (!component) return exitStatus.failure
     const trigger = entry.field(EntryField.trigger) as Trigger | undefined
-    const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...forwarded]
+    const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...deps.person.given(trigger, by, o.for), ...forwarded]
     const made = await assembledProgram(component)
     // A program whose commands run in the engine (since g119): imported here, with the engine's API (since g124).
     if (made.inTheEngine) return deps.currentProcess.runHere(made.program, args, deps.preparation.api({ o, ctx: { c, comp }, page: () => deps.page.script(o, { c, comp }) }))

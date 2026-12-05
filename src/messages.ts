@@ -812,6 +812,7 @@ export const ScenarioMessages = catalog({
     recordsSealed: () => "Each record of evidence carries a seal that matches what it says",
     engineRecorded: () => "The generation frozen records the fingerprint of its engine, by which evidence names it",
     changedRecordRefused: () => "A record changed by hand no longer matches its seal: it is not counted, and the compiler says which",
+    personGivenWhenDeclared: () => "A program is given who ships, and whom for, only by the options its line declares; one that declares none is given nothing",
     broughtBackAdded: () => "A record a run sealed elsewhere is added once, sealed as it was, with its dossier; brought back again, nothing is added",
     broughtBackBrokenRefused: () => "A record brought back that no longer matches its seal refuses the whole",
     broughtBackMisnamedRefused: () => "A dossier brought back from deeper than where dossiers are refuses the whole",

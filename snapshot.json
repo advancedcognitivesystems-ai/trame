@@ -1067,6 +1067,40 @@
       }
     },
     {
+      "id": "command-scenarios.PersonSamples",
+      "kind": "decision",
+      "title": "Who a program is given, in the scenarios",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "program": "make-site",
+          "declares": [
+            "by",
+            "for"
+          ],
+          "agent": "a-runner",
+          "person": "someone"
+        }
+      }
+    },
+    {
+      "id": "command-scenarios.ProgramsGivenThePerson",
+      "kind": "scenario",
+      "title": "A program given the person who ships",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "person": "shipping.ProgramPerson",
+          "samples": "command-scenarios.PersonSamples",
+          "line": "conventions.TrameCommands",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
@@ -2343,7 +2377,8 @@
           "messages": "messages.CommandMessages",
           "page": "commands.ProjectPage",
           "reader": "syntax.SyntaxReader",
-          "gnu": "std/text.GnuPositions"
+          "gnu": "std/text.GnuPositions",
+          "person": "shipping.ProgramPerson"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -5149,7 +5184,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5162,7 +5197,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5180,7 +5215,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5489,7 +5524,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -5530,7 +5565,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5551,7 +5586,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5569,7 +5604,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5616,7 +5651,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5635,7 +5670,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5753,7 +5788,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -5767,7 +5802,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5805,7 +5840,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6303,7 +6338,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -9428,7 +9463,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -9437,7 +9472,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -9479,7 +9514,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -10192,6 +10227,23 @@
         "rejected": {
           "The program's file alone": "its bodies are imported, not written in it: g65 and g66 differed in a body, and their candidates had the same fingerprint",
           "Each file it imports, listed": "a fingerprint per file says more, but the bundle already holds them all, in the order Node.js reads them"
+        }
+      }
+    },
+    {
+      "id": "shipping.ProgramPerson",
+      "kind": "function",
+      "title": "Who a program is given",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "line": "conventions.TrameCommands",
+          "long": "std/tooling.LongOptions"
+        },
+        "body": {
+          "file": "./code/commands/program-person.ts",
+          "language": "typescript"
         }
       }
     },
@@ -12763,6 +12815,36 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "shipping.ProgramPerson",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "shipping.ProgramPerson",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "command-scenarios.PersonSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.ProjectCommandRun",
       "to": "commands.CommandOrView",
       "kind": "verifies"
@@ -14855,6 +14937,11 @@
     {
       "from": "commands.Ship",
       "to": "syntax.SyntaxReader",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "shipping.ProgramPerson",
       "kind": "deps"
     },
     {
@@ -21341,6 +21428,16 @@
       "from": "sdlc.WhatTheMachineMustHave",
       "to": "architecture.Session",
       "kind": "environments"
+    },
+    {
+      "from": "shipping.ProgramPerson",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.ProgramPerson",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
     },
     {
       "from": "shipping.SdlcEvidence",

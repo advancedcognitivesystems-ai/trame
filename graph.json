@@ -552,7 +552,7 @@
       "id": "command-scenarios.AdoptionRecorded",
       "kind": "scenario",
       "title": "An adoption recorded",
-      "source": "src/command-scenarios.ts:788",
+      "source": "src/command-scenarios.ts:820",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -588,7 +588,7 @@
       "id": "command-scenarios.AdoptionSamples",
       "kind": "decision",
       "title": "What an adoption is checked with",
-      "source": "src/command-scenarios.ts:778",
+      "source": "src/command-scenarios.ts:810",
       "fields": {
         "owner": "trame",
         "value": {
@@ -603,7 +603,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1254",
+      "source": "src/command-scenarios.ts:1286",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1240",
+      "source": "src/command-scenarios.ts:1272",
       "fields": {
         "owner": "trame",
         "value": {
@@ -949,7 +949,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1213",
+      "source": "src/command-scenarios.ts:1245",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -984,7 +984,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:942",
+      "source": "src/command-scenarios.ts:974",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1030,7 +1030,7 @@
       "id": "command-scenarios.EvidenceBroughtBack",
       "kind": "scenario",
       "title": "Evidence brought back",
-      "source": "src/command-scenarios.ts:817",
+      "source": "src/command-scenarios.ts:849",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1070,7 +1070,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:855",
+      "source": "src/command-scenarios.ts:887",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1110,7 +1110,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1048",
+      "source": "src/command-scenarios.ts:1080",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1142,7 +1142,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1065",
+      "source": "src/command-scenarios.ts:1097",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1167,7 +1167,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1114",
+      "source": "src/command-scenarios.ts:1146",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1234,7 +1234,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1084",
+      "source": "src/command-scenarios.ts:1116",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1419,7 +1419,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:979",
+      "source": "src/command-scenarios.ts:1011",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1471,10 +1471,54 @@
       "diagnostics": []
     },
     {
+      "id": "command-scenarios.PersonSamples",
+      "kind": "decision",
+      "title": "Who a program is given, in the scenarios",
+      "source": "src/command-scenarios.ts:779",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "program": "make-site",
+          "declares": [
+            "by",
+            "for"
+          ],
+          "agent": "a-runner",
+          "person": "someone"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "command-scenarios.ProgramsGivenThePerson",
+      "kind": "scenario",
+      "title": "A program given the person who ships",
+      "source": "src/command-scenarios.ts:789",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "person": "shipping.ProgramPerson",
+          "samples": "command-scenarios.PersonSamples",
+          "line": "conventions.TrameCommands",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A program is given who ships, and whom for, only by the options its line declares; one that declares none is given nothing",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:896",
+      "source": "src/command-scenarios.ts:928",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1803,7 +1847,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1009",
+      "source": "src/command-scenarios.ts:1041",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1918,7 +1962,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1164",
+      "source": "src/command-scenarios.ts:1196",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3000,7 +3044,8 @@
           "messages": "messages.CommandMessages",
           "page": "commands.ProjectPage",
           "reader": "syntax.SyntaxReader",
-          "gnu": "std/text.GnuPositions"
+          "gnu": "std/text.GnuPositions",
+          "person": "shipping.ProgramPerson"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -5712,7 +5757,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:829",
+      "source": "src/messages.ts:830",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5755,7 +5800,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:918",
+      "source": "src/messages.ts:919",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6344,7 +6389,7 @@
       "kind": "implementation",
       "title": "System files, for reading",
       "source": "src/platform.ts:73",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6359,7 +6404,7 @@
       "kind": "implementation",
       "title": "Trees on disk",
       "source": "src/platform.ts:190",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6379,7 +6424,7 @@
       "kind": "implementation",
       "title": "System files, for writing",
       "source": "src/platform.ts:162",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6726,7 +6771,7 @@
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
       "source": "src/platform.ts:376",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6773,7 +6818,7 @@
       "kind": "implementation",
       "title": "Node process",
       "source": "src/platform.ts:170",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6796,7 +6841,7 @@
       "kind": "implementation",
       "title": "Node programs",
       "source": "src/platform.ts:180",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6816,7 +6861,7 @@
       "kind": "implementation",
       "title": "Node terminal",
       "source": "src/platform.ts:199",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6869,7 +6914,7 @@
       "kind": "implementation",
       "title": "npm installs",
       "source": "src/platform.ts:132",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6890,7 +6935,7 @@
       "kind": "implementation",
       "title": "npm's reports",
       "source": "src/platform.ts:142",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7024,7 +7069,7 @@
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
       "source": "src/platform.ts:443",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -7040,7 +7085,7 @@
       "kind": "implementation",
       "title": "Runs kept on disk",
       "source": "src/platform.ts:351",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7082,7 +7127,7 @@
       "kind": "implementation",
       "title": "System clock",
       "source": "src/platform.ts:208",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7661,7 +7706,7 @@
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
       "source": "src/principles.ts:512",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -11364,28 +11409,32 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:85",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "0b4ff9e2"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
       "source": "src/sdlc.ts:154",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "8dae3fa8"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CommandsOfStd",
@@ -11431,16 +11480,18 @@
       "kind": "artifact",
       "title": "The candidate engine",
       "source": "src/sdlc.ts:79",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "ea78254b"
+        "code": "cde0873a"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.EnginePackagesSafe",
@@ -11830,6 +11881,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "command-scenarios.ProgramsGivenThePerson",
+            "via": "shipping.ProgramPerson",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "command-scenarios.TerraformModulesChecked",
             "via": "terraform.TerraformChecks",
             "obligation": "sdlc.EngineVerified"
@@ -11900,6 +11956,8 @@
           "command-scenarios.PackagesUpgraded",
           "command-scenarios.PageAsTheProjectAssemblesIt",
           "command-scenarios.PageDelivered",
+          "command-scenarios.PersonSamples",
+          "command-scenarios.ProgramsGivenThePerson",
           "command-scenarios.ProjectCommandRun",
           "command-scenarios.ProjectRepaired",
           "command-scenarios.ProjectSamples",
@@ -12269,6 +12327,7 @@
           "sdlc.TrameSdlc",
           "sdlc.WhatTheMachineMustHave",
           "shipping.ProgramBundle",
+          "shipping.ProgramPerson",
           "shipping.SdlcEvidence",
           "shipping.SealedByAttribution",
           "shipping.ShipmentRunPlan",
@@ -12307,7 +12366,8 @@
       "diagnostics": [
         "warning: To ship: The engine is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
-        "warning: To ship: trame plan runs in the engine is unknown"
+        "warning: To ship: trame plan runs in the engine is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
@@ -12850,6 +12910,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "command-scenarios.ProgramsGivenThePerson",
+            "via": "shipping.ProgramPerson",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "command-scenarios.ComponentRun",
             "via": "commands.Run",
             "obligation": "sdlc.EngineVerified"
@@ -13136,6 +13201,7 @@
           "shipping.ShipmentRunPlan",
           "shipping.ShipOnlyWhatHolds",
           "shipping.ProgramBundle",
+          "shipping.ProgramPerson",
           "commands.Ship",
           "commands.Release",
           "commands.Run",
@@ -13158,7 +13224,10 @@
         ]
       },
       "diagnostics": [
+        "warning: To ship: The candidate engine is unknown",
         "warning: To ship: The graph page is unknown",
+        "warning: To ship: The candidate plays the laws is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown",
         "warning: To ship: The graph page opens is unknown"
       ]
     },
@@ -13643,7 +13712,8 @@
         ]
       },
       "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown"
+        "warning: To ship: The repository is read from GitHub is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
@@ -13776,7 +13846,7 @@
       },
       "result": {
         "path": "src",
-        "code": "c6ea5531"
+        "code": "3841f10c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13842,6 +13912,25 @@
       "diagnostics": []
     },
     {
+      "id": "shipping.ProgramPerson",
+      "kind": "function",
+      "title": "Who a program is given",
+      "source": "src/shipping.ts:124",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "line": "conventions.TrameCommands",
+          "long": "std/tooling.LongOptions"
+        },
+        "body": {
+          "file": "./code/commands/program-person.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "shipping.SdlcEvidence",
       "kind": "function",
       "title": "Evidence of the SDLC",
@@ -13889,7 +13978,7 @@
       "id": "shipping.ShipmentRunPlan",
       "kind": "function",
       "title": "The plan of a run elsewhere",
-      "source": "src/shipping.ts:129",
+      "source": "src/shipping.ts:142",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -17120,6 +17209,41 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "shipping.ProgramPerson",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "shipping.ProgramPerson",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "command-scenarios.PersonSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.ProgramsGivenThePerson",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.ProjectCommandRun",
       "to": "commands.CommandOrView",
       "kind": "verifies"
@@ -20172,6 +20296,11 @@
     {
       "from": "commands.Ship",
       "to": "std/text.GnuPositions",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "shipping.ProgramPerson",
       "kind": "deps"
     },
     {
@@ -29013,6 +29142,21 @@
       "from": "sdlc.WhatTheMachineMustHave",
       "to": "std/patterns.Plugin",
       "kind": "follows"
+    },
+    {
+      "from": "shipping.ProgramPerson",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.ProgramPerson",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.ProgramPerson",
+      "to": "std/tooling.LongOptions",
+      "kind": "deps"
     },
     {
       "from": "shipping.SdlcEvidence",

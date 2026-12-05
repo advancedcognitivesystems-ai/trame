@@ -544,7 +544,7 @@ Consequences: The graph describes the prelude as a port; a body imports only its
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:512` · status: **held**
+`RunsKept` · `src/principles.ts:512` · status: **unknown**
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 

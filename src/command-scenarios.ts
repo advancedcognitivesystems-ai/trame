@@ -32,7 +32,7 @@ import { PageRendering, HtmlSyntax, SvgFigures } from "#documents/rendering"
 import { WebTreeSitter, Esbuild, StoppedClock, NoReportsInTest, NoInstallsInTest, NodeCommandLine, MemoryTerminal, NodeHashing, RunsInTheProcess, InPlaceSources } from "./platform"
 import { ReleaseRecords, EnginePin } from "./generations"
 import { PackageAudit } from "./packages"
-import { SdlcEvidence, ShipmentRunPlan, ShippingRecords } from "./shipping"
+import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson } from "./shipping"
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
@@ -768,6 +768,38 @@ export const ShipmentsRun = scenario({
       refused = terminalLog.lines().some((l) => l.startsWith(samples.handCheck.stranger))
     }
     check(messages.strangerRefused(samples.handCheck.stranger), refused)
+  },
+})
+
+/**
+ * Who a program is given, in the scenarios
+ * A program and the options it declares (those of the engine that name who ships and whom for, by their names), the
+ * agent who ships, and the person they ship for.
+ */
+export const PersonSamples = decision<{ program: string; declares: readonly string[]; agent: string; person: string }>({
+  owner: "trame",
+  value: { program: "make-site", declares: ["by", "for"], agent: "a-runner", person: "someone" },
+})
+
+/**
+ * A program given the person who ships
+ * A program whose line declares the options that name who ships and whom for is given both; given for nobody, only who
+ * ships; a program that declares none is given nothing, which its line would refuse.
+ */
+export const ProgramsGivenThePerson = scenario({
+  owner: "trame",
+  verifies: [ProgramPerson],
+  env: Test,
+  deps: { person: ProgramPerson, samples: PersonSamples, line: TrameCommands, counts: Counts, messages: ScenarioMessages },
+  body: ({ person, samples, line, counts, messages }) => async (check) => {
+    const { program, declares, agent, person: principal } = samples
+    const declaring = { type: TriggerType.command, name: program, options: declares.map((name) => ({ name, meaning: name })) }
+    const silent = { type: TriggerType.command, name: program }
+    const both = person.given(declaring, agent, principal)
+    const alone = person.given(declaring, agent)
+    check(messages.personGivenWhenDeclared(),
+      JSON.stringify(both) === JSON.stringify([line.by, agent, line.for, principal]) && JSON.stringify(alone) === JSON.stringify([line.by, agent]) &&
+      counts.isEmpty(person.given(silent, agent, principal)) && counts.isEmpty(person.given(undefined, agent, principal)))
   },
 })
 

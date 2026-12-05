@@ -11042,6 +11042,26 @@
     "seal": "617893e6a1ef81adbdbda18ab11d79764d40d86ff686ff21079ae693dde60dde"
   },
   {
+    "node": "principles.EngineProvidesForTrame",
+    "source": "adopted",
+    "fingerprint": "49d3d0ac",
+    "at": "2026-12-05",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "433f5f70816d7e8603722d80061b9379293ed0ee3ef981fafca0fb689be0353f"
+  },
+  {
+    "node": "principles.SdlcWithStdTooling",
+    "source": "adopted",
+    "fingerprint": "de2591c0",
+    "at": "2026-12-05",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "0ca85c25ea8c2dbc497627ea3605f30ca94d05b7b6b3621d90f1c6459dc9ef02"
+  },
+  {
     "node": "sdlc.CandidateKeepsTheLaws",
     "at": "2026-12-05",
     "source": "check",

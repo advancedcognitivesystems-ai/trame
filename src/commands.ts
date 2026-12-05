@@ -36,7 +36,7 @@ import { StringLiteral, TypeScriptSyntax, ModuleTitle, DocBlock, ExportDeclarati
 import { Drivers } from "./languages"
 import { Advancement, AcceptCandidate, EnginePin, LanguageSharing, Releases, ReleaseRecords } from "./generations"
 import { Punctuation } from "#documents/language"
-import { ShipOnlyWhatHolds, SdlcEvidence, ShipmentRunPlan, ProgramBundle } from "./shipping"
+import { ShipOnlyWhatHolds, SdlcEvidence, ShipmentRunPlan, ProgramBundle, ProgramPerson } from "./shipping"
 import { EngineNeeds } from "./doctor"
 import { Anyone } from "#std/access"
 
@@ -242,7 +242,7 @@ export const Ship = entryPoint({
     holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
     currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
     sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
-    reader: SyntaxReader, gnu: GnuPositions,
+    reader: SyntaxReader, gnu: GnuPositions, person: ProgramPerson,
   },
   body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
 })
