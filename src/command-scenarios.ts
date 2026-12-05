@@ -812,7 +812,7 @@ export const AdoptionRecorded = scenario({
  * Evidence brought back
  * In the example, a record a run sealed elsewhere (an adoption by its owner) and the dossier of its shipment are added
  * once: the record keeps its seal; brought back again, nothing more is added. A record changed since it was sealed, or a
- * dossier named like a path, refuses the whole (D2).
+ * dossier from deeper than where dossiers are, refuses the whole (D2).
  */
 export const EvidenceBroughtBack = scenario({
   owner: "trame",
@@ -827,19 +827,21 @@ export const EvidenceBroughtBack = scenario({
     const root = d.currentProcess.cwd()
     const record = { node: samples.decision, source: EvidenceSource.adopted, at: d.clock.today(), value: counts.one, by: samples.owner, signature: SignatureType.attribution }
     const sealed = { ...record, seal: d.signatures.seal({ ...record }) }
-    const dossier = { name: projects.shipments.preview + layout.evidenceExtension, text: JSON.stringify(record) }
-    const first = bringing.bring(root, { evidence: JSON.stringify([sealed]), dossiers: [dossier] })
+    // The files of the evidence a run kept, by their paths from that directory.
+    const evidence = (records: readonly unknown[]) => ({ path: paths.basename(sdlc.file(root)), text: JSON.stringify(records) })
+    const dossier = { path: paths.join(paths.basename(sdlc.dossiers(root)), projects.shipments.preview + layout.evidenceExtension), text: JSON.stringify(record) }
+    const first = bringing.bring(root, { files: [evidence([sealed]), dossier] })
     const [entry] = first.entries ?? []
     if (first.entries?.length) {
       const { file, text } = sdlc.added(root, first.entries)
       d.writing.writeFileSync(file, text)
     }
-    const again = bringing.bring(root, { evidence: JSON.stringify([sealed]), dossiers: [] })
+    const again = bringing.bring(root, { files: [evidence([sealed])] })
     check(messages.broughtBackAdded(), counts.single(first.entries ?? []) && counts.single(first.dossiers ?? []) && entry?.by === samples.owner &&
       d.signatures.seal({ ...entry }) === sealed.seal && counts.isEmpty(again.entries ?? [sealed]))
-    const broken = bringing.bring(root, { evidence: JSON.stringify([{ ...sealed, by: samples.stranger }]), dossiers: [] })
+    const broken = bringing.bring(root, { files: [evidence([{ ...sealed, by: samples.stranger }])] })
     check(messages.broughtBackBrokenRefused(), counts.single(broken.refused ?? []))
-    const misnamed = bringing.bring(root, { evidence: JSON.stringify([]), dossiers: [{ ...dossier, name: paths.join(layout.evidence, dossier.name) }] })
+    const misnamed = bringing.bring(root, { files: [{ ...dossier, path: paths.join(paths.dirname(dossier.path), layout.evidence, paths.basename(dossier.path)) }] })
     check(messages.broughtBackMisnamedRefused(), counts.single(misnamed.refused ?? []))
   },
 })

@@ -200,12 +200,12 @@ export interface EvidenceAsked {
 }
 
 /**
- * What a run elsewhere recorded, brought back (D2, since g149): the text of its file of evidence, and its dossiers by
- * their names, as a command of std downloaded them and verified their attestation.
+ * What a run elsewhere recorded, brought back (D2, since g149): the files of the evidence it kept, by their paths from
+ * that directory, as a command of std downloaded them and verified their attestation. The engine knows which is its
+ * file of evidence and which are the dossiers of its shipments; it leaves the others.
  */
 export interface BroughtBack {
-  readonly evidence: string
-  readonly dossiers: readonly { readonly name: string; readonly text: string }[]
+  readonly files: readonly { readonly path: string; readonly text: string }[]
 }
 
 /** What bringing evidence back does: why it is refused, or how many records and dossiers it added. */

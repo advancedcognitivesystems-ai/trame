@@ -27,7 +27,7 @@ The example's decision that adopts the libraries' (written by trame init), its o
 
 ### What the engines an advance starts answer in a scenario
 
-`AdvanceSamples` · `src/command-scenarios.ts:1238`
+`AdvanceSamples` · `src/command-scenarios.ts:1240`
 
 What each prints (a build, an assembly, the laws), how many may be started at most, what the promotion says.
 
@@ -131,7 +131,7 @@ A version to release and what it changes; a library the application imports, and
 
 ### Declarations rewritten
 
-`RewritingSamples` · `src/command-scenarios.ts:1007`
+`RewritingSamples` · `src/command-scenarios.ts:1009`
 
 An element with two examples, a text and lines joined; their outputs written again.
 
@@ -250,7 +250,7 @@ In the example, Karim adopts the libraries' decisions his decision adopts: the e
 
 ### An advance, in memory
 
-`AdvanceInMemory` · `src/command-scenarios.ts:1252` · status: **held**
+`AdvanceInMemory` · `src/command-scenarios.ts:1254` · status: **held**
 
 trame advance, in Trame's repository: the generation in place builds the libraries, the example and Trame, and assembles the candidate; the candidate builds them as it did, reassembles itself to a fixed point, plays the laws; the older generations run. Here each engine it starts answers what the scenario says, and what it compares is what the disk holds: a build that fails stops it; otherwise the candidate is accepted and, with --promote, frozen as the next generation (its program, its graph, its origin, the fingerprint of its engine for the machines), the pins moved, all in memory.
 
@@ -427,7 +427,7 @@ trame publish freezes the example's declarations not yet published in trame.lock
 
 ### The doctor
 
-`DoctorAsks` · `src/command-scenarios.ts:1211` · status: **held**
+`DoctorAsks` · `src/command-scenarios.ts:1213` · status: **held**
 
 trame doctor asks the machine (here, the one of the scenarios: files in memory, a server in memory, a program that answers what the scenario says) whether it runs Trame, and answers each question on a line; a program that does not print what it was given fails the doctor.
 
@@ -455,7 +455,7 @@ trame doctor asks the machine (here, the one of the scenarios: files in memory, 
 
 ### The engine's API
 
-`EngineApiGiven` · `src/command-scenarios.ts:940` · status: **held**
+`EngineApiGiven` · `src/command-scenarios.ts:942` · status: **held**
 
 What a command reaches of the engine (since g124): the project as the dispatch prepared it, with what a view receives and the graph as a build writes it; the same project compiled again at a date, as another would be; the engine's reader of languages; a directory that holds no project, refused; what a page receives of it, and what its build reads, watched.
 
@@ -489,7 +489,7 @@ What a command reaches of the engine (since g124): the project as the dispatch p
 
 `EvidenceBroughtBack` · `src/command-scenarios.ts:817` · status: **held**
 
-In the example, a record a run sealed elsewhere (an adoption by its owner) and the dossier of its shipment are added once: the record keeps its seal; brought back again, nothing more is added. A record changed since it was sealed, or a dossier named like a path, refuses the whole (D2).
+In the example, a record a run sealed elsewhere (an adoption by its owner) and the dossier of its shipment are added once: the record keeps its seal; brought back again, nothing more is added. A record changed since it was sealed, or a dossier from deeper than where dossiers are, refuses the whole (D2).
 
 **Evidence brought back · in [Test](architecture.md#Test)**
 
@@ -497,7 +497,7 @@ In the example, a record a run sealed elsewhere (an adoption by its owner) and t
 |---|---|
 | A record a run sealed elsewhere is added once, sealed as it was, with its dossier; brought back again, nothing is added | passed |
 | A record brought back that no longer matches its seal refuses the whole | passed |
-| A dossier brought back named like a path refuses the whole | passed |
+| A dossier brought back from deeper than where dossiers are refuses the whole | passed |
 
 <details><summary>The code it runs: 9 nodes</summary>
 
@@ -516,7 +516,7 @@ In the example, a record a run sealed elsewhere (an adoption by its owner) and t
 
 ### Evidence given for someone
 
-`EvidenceForSomeone` · `src/command-scenarios.ts:853` · status: **held**
+`EvidenceForSomeone` · `src/command-scenarios.ts:855` · status: **held**
 
 In the example, Léa is not an operator: the check she signs alone is refused. A delegation of the role lets her act for Karim until the last day of December: the check she signs for him, on the first of December, is his, she is named with it, sealed with the rest. Once the delegation is over, the same is refused.
 
@@ -545,7 +545,7 @@ In the example, Léa is not an operator: the check she signs alone is refused. A
 
 ### An example's output written again
 
-`ExampleOutputRewritten` · `src/command-scenarios.ts:1046` · status: **held**
+`ExampleOutputRewritten` · `src/command-scenarios.ts:1048` · status: **held**
 
 In its element's declaration, where it is: a text as JSON; lines joined in the form they had, each on its line at the indentation of the others; the rest of the declaration as it was. An element not declared there: nothing.
 
@@ -574,7 +574,7 @@ In its element's declaration, where it is: a text as JSON; lines joined in the f
 
 ### The examples of a project, met
 
-`ExamplesMet` · `src/command-scenarios.ts:1063` · status: **held**
+`ExamplesMet` · `src/command-scenarios.ts:1065` · status: **held**
 
 trame examples, in the example: every example of its syntax elements is met, nothing is written.
 
@@ -601,7 +601,7 @@ trame examples, in the example: every example of its syntax elements is met, not
 
 ### A library carries kinds
 
-`KindsCarried` · `src/command-scenarios.ts:1112` · status: **held**
+`KindsCarried` · `src/command-scenarios.ts:1114` · status: **held**
 
 A project that imports a library carrying kinds in its sources (the library of data: its entities) writes nodes of those kinds: the compiler loads them into the project's language, TypeScript accepts the project as it is written, and a node of such a kind is read and holds no error. Then what deployments kept of the entity: a description its changes migrate from (a rename, a field dropped) holds; one they do not (a field stored otherwise) blocks, on the field it is about.
 
@@ -657,7 +657,7 @@ trame test-kinds plays the laws of every kind of the example's language on drawn
 
 ### A command of a library the project chooses
 
-`LibraryCommandRun` · `src/command-scenarios.ts:1082` · status: **held**
+`LibraryCommandRun` · `src/command-scenarios.ts:1084` · status: **held**
 
 trame pull-request, in the example (E3, since g117): the example's graph does not declare it, a technical choice of the example takes std's; its component, std's, is assembled for the environment of the choice with only the commands the example chose (std's propagate, which nothing there could wire, is left out), then run with the rest of the line. trame help lists it with std's component.
 
@@ -798,7 +798,7 @@ trame upgrade, in the application, asks the origin of each package of Trame it r
 
 ### The example's page, as it assembles it
 
-`PageAsTheProjectAssemblesIt` · `src/command-scenarios.ts:977` · status: **held**
+`PageAsTheProjectAssemblesIt` · `src/command-scenarios.ts:979` · status: **held**
 
 The example takes libs/documents' page in its environment of a browser: the page's program is assembled from its graph there and bundled, once in a process (since g139).
 
@@ -852,7 +852,7 @@ trame deliver, in the application, writes its page: the component assembled for 
 
 ### A command of the project
 
-`ProjectCommandRun` · `src/command-scenarios.ts:894` · status: **held**
+`ProjectCommandRun` · `src/command-scenarios.ts:896` · status: **held**
 
 trame prepare-storage, in the example (E3): neither the engine nor a view answers that word, the example's graph says it is an entry point of its SDLC; its component is assembled for its environment, then run with the rest of the line, the environment left out, and its status is the command's. trame help lists it with its component. Had the engine a command of that name, the project's would never run: an error of the graph, which refuses to assemble it.
 
@@ -1035,7 +1035,7 @@ In the application, its evidence of the SDLC set aside (the scenario's day is be
 
 ### Stages shipped in order
 
-`StagesShipped` · `src/command-scenarios.ts:1162` · status: **held**
+`StagesShipped` · `src/command-scenarios.ts:1164` · status: **held**
 
 In the application, its evidence of the SDLC set aside: its public version waits for its preview to ship the page first; once the preview shipped it (deployed: its programs answer they checked and placed it), the public version takes the page as the preview shipped it, promoted rather than built again; a page changed since is refused, until the preview ships it again.
 

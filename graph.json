@@ -603,7 +603,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1252",
+      "source": "src/command-scenarios.ts:1254",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1238",
+      "source": "src/command-scenarios.ts:1240",
       "fields": {
         "owner": "trame",
         "value": {
@@ -949,7 +949,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1211",
+      "source": "src/command-scenarios.ts:1213",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -984,7 +984,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:940",
+      "source": "src/command-scenarios.ts:942",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1060,7 +1060,7 @@
           "status": "passed"
         },
         {
-          "name": "A dossier brought back named like a path refuses the whole",
+          "name": "A dossier brought back from deeper than where dossiers are refuses the whole",
           "status": "passed"
         }
       ],
@@ -1070,7 +1070,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:853",
+      "source": "src/command-scenarios.ts:855",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1110,7 +1110,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1046",
+      "source": "src/command-scenarios.ts:1048",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1142,7 +1142,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1063",
+      "source": "src/command-scenarios.ts:1065",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1167,7 +1167,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1112",
+      "source": "src/command-scenarios.ts:1114",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1234,7 +1234,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1082",
+      "source": "src/command-scenarios.ts:1084",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1419,7 +1419,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:977",
+      "source": "src/command-scenarios.ts:979",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1474,7 +1474,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:894",
+      "source": "src/command-scenarios.ts:896",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1803,7 +1803,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1007",
+      "source": "src/command-scenarios.ts:1009",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1918,7 +1918,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1162",
+      "source": "src/command-scenarios.ts:1164",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11351,7 +11351,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "73f40204"
+        "code": "0b4ff9e2"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11367,7 +11367,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "a32291ee"
+        "code": "8dae3fa8"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11424,7 +11424,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "14cc0d14"
+        "code": "ea78254b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -13759,7 +13759,7 @@
       },
       "result": {
         "path": "src",
-        "code": "025d348f"
+        "code": "a9d75a20"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
