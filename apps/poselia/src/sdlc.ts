@@ -29,6 +29,7 @@ import { Verified, Served, Applied, Reviewed, Checked, Ruled, Safe, Preceded, Pu
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { ShellScript } from "#ci/shell"
 import { Adapter, Plugin, Strategy } from "#std/patterns"
+import { RepositoryApi, GitHubCliRepository, RepositoryInMemory, EnvironmentCompared, IdentityPlaces, type EnvironmentSettings } from "#std/repository"
 import { Html, Css } from "#std/html"
 import { ExitStatus } from "#std/system"
 import { Counts } from "#std/algebra"
@@ -43,6 +44,7 @@ import { PlayerNames } from "./practice"
 import { ComposerNames } from "./composing"
 import { English } from "./language"
 import { TheOperators } from "#std/access"
+import { amend } from "#trame/kinds/amendment"
 
 // How a version of Poselia reaches people, in its graph: the page is an artefact its delivery produces; a program of
 // the SDLC opens it in a browser without a screen, another places it where it is served; a person checks it on a phone;
@@ -56,6 +58,17 @@ import { TheOperators } from "#std/access"
  * Who checks, on a phone, what a browser without a screen cannot hear or feel.
  */
 export const PhoneTesters = role({ owner: "ghalaax", people: ["ghalaax"] })
+
+/**
+ * Who publishes Poselia
+ * Who approves a version of the page for anyone, on GitHub, behind the environment its public version is shipped from.
+ * The runner of GitHub records that approval for them, as itself, until the day said (D2).
+ */
+export const Publishers = role({
+  owner: "ghalaax",
+  people: ["ghalaax"],
+  delegations: [{ agent: "github-actions", for: "ghalaax", until: "2027-06-30" }],
+})
 
 /**
  * A teacher who practises
@@ -84,24 +97,25 @@ export const PoseliaSdlc = component({
 /**
  * On the machine
  * On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands
- * every project runs), read the project's files from the disk, and open the page in Chromium driven by Playwright, as
- * the standard library realizes them.
+ * every project runs), read the project's files from the disk, open the page in Chromium driven by Playwright, and set
+ * the repository's environment with GitHub's command line, as the standard library realizes them.
  */
 export const OnTheMachine = binding({
   owner: "ghalaax",
-  chooses: [CommandsInTheEngine, MachineFiles, PlaywrightBrowser],
+  chooses: [CommandsInTheEngine, MachineFiles, PlaywrightBrowser, GitHubCliRepository],
   environments: [Machine],
   follows: [Adapter],
-  context: "A check must open the page a person opens: the file delivered, in a real browser.",
+  context: "A check must open the page a person opens: the file delivered, in a real browser; the environment the public version waits behind is set on GitHub as it is, with the token of whoever sets it.",
 })
 
 /**
  * The SDLC in memory
- * In the scenarios, the files are kept in memory and the browser shows the page a scenario writes.
+ * In the scenarios, the files are kept in memory, the browser shows the page a scenario writes, and the repository's
+ * environments are kept in memory.
  */
 export const SdlcInMemory = binding({
   owner: "ghalaax",
-  chooses: [FilesInMemory, BrowserInMemory],
+  chooses: [FilesInMemory, BrowserInMemory, RepositoryInMemory],
   environments: [Test],
   follows: [Strategy],
   context: "A program of the SDLC is code like the app's: its scenarios play it before it runs on a machine.",
@@ -240,6 +254,110 @@ export const OpenThePage = entryPoint({
 })
 
 /**
+ * Poselia's repository
+ * Where Poselia lives on GitHub, by its owner and name: where its environment is set.
+ */
+export const PoseliaRepository = decision<{ name: string }>({ owner: "ghalaax", value: { name: "advancedcognitivesystems-ai/trame" } })
+
+/**
+ * Where the public version is shipped from on GitHub
+ * The deployment environment the public version's job waits behind, approved by the people who publish Poselia, and
+ * the one branch it deploys from (D2).
+ */
+export const PublicEnvironment = decision<{ name: string; branch: string }>({
+  owner: "ghalaax",
+  value: { name: "poselia-public", branch: "main" },
+  rejected: { "Every protected branch": "only what reached main through a pull request goes public" },
+})
+
+/**
+ * What the environment's programs say
+ * In English: what holds, what differs, what GitHub did not take.
+ */
+export const EnvironmentWords = catalog({
+  owner: "ghalaax",
+  language: English,
+  messages: () => ({
+    holds: (name: string) => `The environment ${name} holds what Poselia decides`,
+    differs: (part: string, decided: string, found: string) => `${part}: decided ${decided}, found ${found}`,
+    refused: (call: string) => `GitHub did not take ${call}`,
+  }),
+})
+
+/**
+ * What the environment's scenario checks
+ */
+export const EnvironmentChecks = catalog({
+  owner: "ghalaax",
+  language: English,
+  messages: () => ({
+    missing: () => "An environment nobody set differs from what Poselia decides",
+    set: () => "Set, the environment holds what Poselia decides: the logins of the people who publish it, the one branch",
+  }),
+})
+
+/**
+ * The environment, as decided
+ * The settings of the public version's environment: its name and branch, and as reviewers the logins on GitHub of the
+ * people who publish Poselia.
+ */
+export const EnvironmentDecided = fn({
+  owner: "ghalaax",
+  serves: [PractiseGuided],
+  deps: { environment: PublicEnvironment, publishers: Publishers, places: IdentityPlaces },
+  body: ({ environment, publishers, places }) => (): EnvironmentSettings => {
+    const [github] = places
+    return { ...environment, reviewers: publishers.people.flatMap((p) => (github !== undefined && p.identities[github] !== undefined ? [p.identities[github]!] : [])) }
+  },
+})
+
+/**
+ * Read the public environment
+ * Reads the environment the public version waits behind, as GitHub has it, and says each part that differs from what
+ * Poselia decides. It fails only when the repository cannot be read; what differs, the shipment that sets it sets.
+ */
+export const ReadThePublicEnvironment = entryPoint({
+  owner: "ghalaax",
+  in: PoseliaSdlc,
+  for: TheOperators,
+  serves: [PractiseGuided],
+  trigger: command("read-public-environment"),
+  deps: { repository: RepositoryApi, where: PoseliaRepository, decided: EnvironmentDecided, compared: EnvironmentCompared, say: EnvironmentWords, exit: ExitStatus },
+  body: ({ repository, where, decided, compared, say, exit }) => async () => {
+    const settings = decided()
+    const differs = compared(settings, await repository.readEnvironment(where.name, settings.name))
+    return {
+      status: exit.success,
+      body: differs.length ? differs.map((d) => say.differs(d.part, JSON.stringify(d.decided), JSON.stringify(d.found))) : [say.holds(settings.name)],
+    }
+  },
+})
+
+/**
+ * Set the public environment
+ * Sets the environment the public version waits behind as Poselia decides it, with the rights of whoever runs it (an
+ * administrator of the repository), then reads it back: it fails saying the call GitHub did not take, or each part
+ * that still differs.
+ */
+export const SetThePublicEnvironment = entryPoint({
+  owner: "ghalaax",
+  in: PoseliaSdlc,
+  for: TheOperators,
+  serves: [PractiseGuided],
+  trigger: command("set-public-environment"),
+  deps: { repository: RepositoryApi, where: PoseliaRepository, decided: EnvironmentDecided, compared: EnvironmentCompared, say: EnvironmentWords, exit: ExitStatus },
+  body: ({ repository, where, decided, compared, say, exit }) => async () => {
+    const settings = decided()
+    const failed = await repository.environment(where.name, settings)
+    if (failed !== undefined) return { status: exit.failure, body: [say.refused(failed)] }
+    const differs = compared(settings, await repository.readEnvironment(where.name, settings.name))
+    return differs.length
+      ? { status: exit.failure, body: differs.map((d) => say.differs(d.part, JSON.stringify(d.decided), JSON.stringify(d.found))) }
+      : { status: exit.success, body: [say.holds(settings.name)] }
+  },
+})
+
+/**
  * Place the page
  * Copies the page built to where it is served.
  */
@@ -284,6 +402,27 @@ export const OnAPhone = check({
   by: PhoneTesters,
   verifies: [BrowserBowl, BrowserSpeech, BrowserWakeLock],
 })
+
+/**
+ * Approved for the public
+ * One of the people who publish Poselia approves, on GitHub, the deployment of the page the preview shipped: the job of
+ * the public version waits behind its environment until then. The runner records the approval as theirs (D2).
+ */
+export const ApprovedForThePublic = check({
+  owner: "ghalaax",
+  on: [PageFile],
+  steps: [
+    "Open the page the preview shipped, from its run on GitHub, and read it",
+    "Approve the deployment of the public version, on the environment the run waits for",
+  ],
+  by: Publishers,
+})
+
+/**
+ * The public environment, read
+ * Reads, on GitHub, the environment the public version waits behind: what the shipment that sets it compares.
+ */
+export const PublicEnvironmentRead = check({ owner: "ghalaax", on: [], runs: ReadThePublicEnvironment, verifies: [GitHubCliRepository] })
 
 /**
  * The content, reviewed
@@ -366,6 +505,27 @@ export const KeptMigrates = obligation({ owner: "ghalaax", applies: Migrated, ga
 export const PreviewMode = policy({ owner: "ghalaax", obligations: [CodeVerifiedSaid, ProgramChecks, RulesHeld, PackagesSafe, KeptMigrates] })
 
 /**
+ * The way of a setting
+ * What sets the repository: its programs' checks, on GitHub as it is; nothing of the page.
+ */
+export const SettingMode = policy({ owner: "ghalaax", obligations: [ProgramChecks] })
+
+/**
+ * The public environment, set
+ * The environment the public version waits behind, set on GitHub as Poselia decides it, then read back: shipped by an
+ * administrator of the repository, with their own token (D2).
+ */
+export const EnvironmentSet = shipment({
+  owner: "ghalaax",
+  target: "github",
+  ships: [],
+  requires: [PublicEnvironmentRead],
+  policy: SettingMode,
+  deploys: [SetThePublicEnvironment],
+  environment: Machine,
+})
+
+/**
  * A preview
  * The page as it is, for its author and the few people they show it to, the way of a preview, from a machine that has
  * what Poselia needs. Placed where it is served.
@@ -441,8 +601,9 @@ export const PreviewOnGitHub = decision<WorkflowSettings>({
 /**
  * The preview's workflow
  * The workflow that ships a preview on GitHub, written from its pipeline: it prepares the machine as the plan says, runs
- * trame ship with the person who started it, then publishes the page as an artefact of GitHub (its deployment there) and
- * records where; it keeps the evidence as its settings say.
+ * trame ship for the person who started it, then publishes the page as an artefact of GitHub (its deployment there) and
+ * records where; it keeps the evidence as its settings say. Then the public version (D2): a job that waits behind its
+ * environment for one of the people who publish Poselia, records their approval, and ships the page the preview shipped.
  */
 export const PreviewWorkflow = artifact({
   owner: "ghalaax",
@@ -450,6 +611,7 @@ export const PreviewWorkflow = artifact({
   media: "application/yaml",
   producedBy: GitHubWorkflow,
   runs: Preview,
+  thenRuns: [PublicVersion],
   settings: PreviewOnGitHub,
   publishes: [PageFile],
 })
@@ -655,6 +817,28 @@ export const OpeningThePage = scenario({
 })
 
 /**
+ * The public environment is set as decided
+ * In memory, the environment nobody set is said missing; set, it holds what Poselia decides, its reviewers the logins
+ * of the people who publish it.
+ */
+export const SettingThePublicEnvironment = scenario({
+  owner: "ghalaax",
+  verifies: [ReadThePublicEnvironment, SetThePublicEnvironment, EnvironmentDecided, RepositoryInMemory],
+  env: Test,
+  deps: {
+    read: ReadThePublicEnvironment, set: SetThePublicEnvironment, decided: EnvironmentDecided, environment: PublicEnvironment, exit: ExitStatus,
+    say: EnvironmentWords, checks: EnvironmentChecks, counts: Counts,
+  },
+  body: ({ read, set, decided, environment, exit, say, checks, counts }) => async (check) => {
+    const before = await read({ params: {} })
+    check(checks.missing(), before.status === exit.success && JSON.stringify(before.body) !== JSON.stringify([say.holds(environment.name)]))
+    const done = await set({ params: {} })
+    check(checks.set(), done.status === exit.success && counts.any(decided().reviewers) &&
+      JSON.stringify(done.body) === JSON.stringify([say.holds(environment.name)]))
+  },
+})
+
+/**
  * The page is placed where it is served
  * In memory, a page built is copied where it is served; without a page built, nothing is placed and it fails.
  */
@@ -671,3 +855,21 @@ export const PlacingThePage = scenario({
     check(checks.pagePlaced(), after.status === exit.success && kept.written().get(served.path) === files.read(page.path))
   },
 })
+
+/**
+ * D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia
+ */
+export const PreviewOnGitHubAmendment = amend(
+  PreviewOnGitHub,
+  { value: { runner: "github-actions", attest: true, stages: { PublicVersion: { job: "public", environment: "poselia-public", approval: "ApprovedForThePublic" } } } },
+  {
+    owner: "claude",
+    why: "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
+    from: "2026-12-05",
+  },
+)
+
+/**
+ * D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name
+ */
+export const PullRequestsOnGitHubAmendment = amend(PullRequestsOnGitHub, { value: { runner: "github-actions" } }, { owner: "claude", why: "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name", from: "2026-12-05" })

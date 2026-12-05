@@ -5495,7 +5495,7 @@ Decision · `OurMachines`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
 
 ### The repository's projects
@@ -5739,6 +5739,7 @@ Role · `Maintainers`
 
 - Owner: trame
 - People: ghalaax, claude
+- Delegations: { agent: github-actions, for: ghalaax, until: 2027-06-30 }, { agent: github-actions, for: claude, until: 2027-06-30 }
 
 ### The candidate engine
 

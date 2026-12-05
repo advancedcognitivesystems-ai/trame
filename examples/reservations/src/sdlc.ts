@@ -28,6 +28,7 @@ import { ApiMessages } from "./messages"
 import { Production, Local, PostgresDatabase, HttpPayment, SystemClock, NodeServer, FileDatabase } from "./infra"
 import { GitHubWorkflow, MergeWays, type WorkflowSettings, type MergeWay } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
+import { amend } from "#trame/kinds/amendment"
 
 // How a version of the reservations service reaches people. The scenarios run it in memory; what only a machine shows
 // (the database of production, the provider's real API, the server, the clock, the database in a file) a person of
@@ -330,3 +331,8 @@ export const PullRequestsOpened = binding({
   follows: [Command],
   context: "Opening a pull request is the same for every project of a repository on GitHub: the library writes it once, the service says how it merges.",
 })
+
+/**
+ * D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name
+ */
+export const PullRequestsOnGitHubAmendment = amend(PullRequestsOnGitHub, { value: { runner: "github-actions" } }, { owner: "claude", why: "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name", from: "2026-12-05" })

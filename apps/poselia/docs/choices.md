@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 5 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **9 technical choices for 45 ports, in 3 environments**
+> **9 technical choices for 47 ports, in 3 environments**
 
 | Port | Browser | Test | A machine |
 |---|---|---|---|
@@ -40,6 +40,8 @@
 | [Whether the screen is kept awake](../.trame/std/docs/platform.md#ScreenKeptAwake) | — | [The screen kept awake, in memory](../.trame/std/docs/platform.md#AwakeInMemory) | — |
 | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames) | [The browser's frames](../.trame/std/docs/platform.md#BrowserFrames) | [Frames turned by hand](../.trame/std/docs/platform.md#FramesByHand) | — |
 | [Time turned by hand](../.trame/std/docs/platform.md#TimeTurned) | — | [Frames turned by hand](../.trame/std/docs/platform.md#FramesByHand) | — |
+| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository) |
+| [The repositories a scenario keeps](../.trame/std/docs/repository.md#RepositoryKept) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | — |
 | [The clock](../.trame/std/docs/running.md#TheClock) | — | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) |
 | [Timers](../.trame/std/docs/running.md#Waiting) | — | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) |
 | [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) |
@@ -155,22 +157,23 @@ Consequences: The screen and what records it are chosen together: a scenario rea
 
 ### On the machine
 
-`OnTheMachine` · `src/sdlc.ts:90` · status: **unknown**
+`OnTheMachine` · `src/sdlc.ts:103` · status: **unknown**
 
-On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands every project runs), read the project's files from the disk, and open the page in Chromium driven by Playwright, as the standard library realizes them.
+On a machine, the programs of the SDLC run in the engine's process (std's CommandsInTheEngine, beside the commands every project runs), read the project's files from the disk, open the page in Chromium driven by Playwright, and set the repository's environment with GitHub's command line, as the standard library realizes them.
 
 In [A machine](sdlc.md#Machine):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository) | an implementation |
 | [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | an implementation |
 | [Project files](../.trame/std/docs/tooling.md#Files) | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | an implementation |
 | [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser) | an implementation |
 
-Context: A check must open the page a person opens: the file delivered, in a real browser.
+Context: A check must open the page a person opens: the file delivered, in a real browser; the environment the public version waits behind is set on GitHub as it is, with the token of whoever sets it.
 
 - Decided by: ghalaax
-- Chooses: [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser)
+- Chooses: [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [Chromium, driven by Playwright](../.trame/std/docs/tooling.md#PlaywrightBrowser), [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository)
 - In: [A machine](sdlc.md#Machine)
 - Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
 - Applies: [The SDLC is in the graph](sdlc.md#SdlcInTheGraph)
@@ -179,21 +182,22 @@ Context: A check must open the page a person opens: the file delivered, in a rea
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:102` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:116` · status: **held**
 
-In the scenarios, the files are kept in memory and the browser shows the page a scenario writes.
+In the scenarios, the files are kept in memory, the browser shows the page a scenario writes, and the repository's environments are kept in memory.
 
 In [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi), [The repositories a scenario keeps](../.trame/std/docs/repository.md#RepositoryKept) | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | a function |
 | [Browser script](../.trame/std/docs/tooling.md#BrowserScripted), [Headless browser](../.trame/std/docs/tooling.md#HeadlessBrowser) | [A browser kept in memory](../.trame/std/docs/tooling.md#BrowserInMemory) | a function |
 | [Project files](../.trame/std/docs/tooling.md#Files), [Files written](../.trame/std/docs/tooling.md#FilesKept) | [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory) | a function |
 
 Context: A program of the SDLC is code like the app's: its scenarios play it before it runs on a machine.
 
 - Decided by: ghalaax
-- Chooses: [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [A browser kept in memory](../.trame/std/docs/tooling.md#BrowserInMemory)
+- Chooses: [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [A browser kept in memory](../.trame/std/docs/tooling.md#BrowserInMemory), [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory)
 - In: [Test](architecture.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Applies: [The SDLC is in the graph](sdlc.md#SdlcInTheGraph)
@@ -202,7 +206,7 @@ Context: A program of the SDLC is code like the app's: its scenarios play it bef
 
 ### What the machine must have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:141` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:155` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Poselia needs of the machine it ships from: the browser the version of Playwright std uses drives, installed (std's add-on, with its adapter); a system Poselia runs on, Node recent enough and Git installed (libs/machine), as Poselia's decision about its machines says.
 

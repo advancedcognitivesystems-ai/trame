@@ -2,6 +2,42 @@
 
 *What trame ship runs for each shipment on 5 December 2026, in order, as the engine computes it: its artefacts produced, the checks a program makes, the obligations to prove, the programs that deploy it, the dossier.*
 
+<a id="EnvironmentSet"></a>
+
+## The public environment, set
+
+> **The public environment, set does not ship yet: 1 of 2 obligations holds.**
+
+For the target github; its programs are assembled for [A machine](sdlc.md#Machine).
+
+```mermaid
+flowchart TB
+  n0["The public environment, read<br/><small>Check</small>"]:::unknown
+  n1["Read the public environment<br/><small>Entry point</small>"]:::held
+  n2["Set the public environment<br/><small>Entry point</small>"]:::held
+  n3["The public environment, set<br/><small>Shipment</small>"]:::unknown
+  n3 -->|Requires| n0
+  n3 -->|Deployed by| n2
+  n0 -->|Run by| n1
+  classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
+  classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
+  classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
+  classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
+  classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
+```
+
+*Its steps, one rank per stage: produce, check, prove, deploy, record.*
+
+|  | Stage | Step | Run by | Why | Status | Latest evidence |
+|---|---|---|---|---|---|---|
+| 1 | check | [The public environment, read](sdlc.md#PublicEnvironmentRead) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | — | **unknown** |  |
+| 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
+| 3 | prove | [The public environment, read](sdlc.md#PublicEnvironmentRead) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | the shipment | **unknown** |  |
+| 4 | deploy | [Set the public environment](sdlc.md#SetThePublicEnvironment) | itself | — | **held** |  |
+| 5 | record | [The public environment, set](sdlc.md#EnvironmentSet) | — | — | **unknown** |  |
+
+`trame ship EnvironmentSet --by <name>`
+
 <a id="IntoMain"></a>
 
 ## Into the main branch
@@ -39,7 +75,7 @@ flowchart TB
 
 ## A preview
 
-> **A preview does not ship yet: 15 of 18 obligations hold.**
+> **A preview does not ship yet: 16 of 19 obligations hold.**
 
 For the target preview; its programs are assembled for [A machine](sdlc.md#Machine).
 
@@ -61,13 +97,14 @@ flowchart TB
   n11["A practice follows the breath<br/><small>Scenario</small>"]:::held
   n12["The page is opened as a person would<br/><small>Scenario</small>"]:::held
   n13["The page is placed where it is served<br/><small>Scenario</small>"]:::held
-  n14["The person's breath, kept<br/><small>Entity</small>"]:::held
-  n15["three.js<br/><small>Package</small>"]:::held
-  n16["three.js, its types<br/><small>Package</small>"]:::held
-  n17["Each decision of architecture serves the product<br/><small>Architecture rule</small>"]:::held
-  n18["Code serves the product<br/><small>Architecture rule</small>"]:::held
-  n19["Place the page<br/><small>Entry point</small>"]:::held
-  n20["A preview<br/><small>Shipment</small>"]:::unknown
+  n14["The public environment is set as decided<br/><small>Scenario</small>"]:::held
+  n15["The person's breath, kept<br/><small>Entity</small>"]:::held
+  n16["three.js<br/><small>Package</small>"]:::held
+  n17["three.js, its types<br/><small>Package</small>"]:::held
+  n18["Each decision of architecture serves the product<br/><small>Architecture rule</small>"]:::held
+  n19["Code serves the product<br/><small>Architecture rule</small>"]:::held
+  n20["Place the page<br/><small>Entry point</small>"]:::held
+  n21["A preview<br/><small>Shipment</small>"]:::unknown
   n12 -->|Verifies| n4
   n12 -->|Depends on| n4
   n12 -->|Depends on| n0
@@ -75,13 +112,13 @@ flowchart TB
   n0 -->|Produced by| n1
   n3 -->|Checks| n0
   n3 -->|Run by| n4
-  n19 -->|Depends on| n0
-  n13 -->|Verifies| n19
-  n13 -->|Depends on| n19
+  n20 -->|Depends on| n0
+  n13 -->|Verifies| n20
+  n13 -->|Depends on| n20
   n13 -->|Depends on| n0
-  n20 -->|Ships| n0
-  n20 -->|Requires| n2
-  n20 -->|Deployed by| n19
+  n21 -->|Ships| n0
+  n21 -->|Requires| n2
+  n21 -->|Deployed by| n20
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -109,13 +146,14 @@ flowchart TB
 | 14 | prove | [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [A practice](practice.md#PracticeOf) | **held** |  |
 | 15 | prove | [The page is opened as a person would](sdlc.md#OpeningThePage) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [Open the page](sdlc.md#OpenThePage) | **held** |  |
 | 16 | prove | [The page is placed where it is served](sdlc.md#PlacingThePage) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [Place the page](sdlc.md#PlaceThePage) | **held** |  |
-| 17 | prove | [The person's breath, kept](settings.md#Breath) | — | [What the device keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 18 | prove | [three.js](stage.md#ThreePackage) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
-| 19 | prove | [three.js, its types](stage.md#ThreeTypes) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
-| 20 | prove | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
-| 21 | prove | [Code serves the product](sdlc.md#CodeServesTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
-| 22 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 19 November 2026 by claude  |
-| 23 | record | [A preview](sdlc.md#Preview) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
+| 17 | prove | [The public environment is set as decided](sdlc.md#SettingThePublicEnvironment) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The environment, as decided](sdlc.md#EnvironmentDecided) | **held** |  |
+| 18 | prove | [The person's breath, kept](settings.md#Breath) | — | [What the device keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 19 | prove | [three.js](stage.md#ThreePackage) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
+| 20 | prove | [three.js, its types](stage.md#ThreeTypes) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
+| 21 | prove | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
+| 22 | prove | [Code serves the product](sdlc.md#CodeServesTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
+| 23 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 19 November 2026 by claude  |
+| 24 | record | [A preview](sdlc.md#Preview) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
 
 `trame ship Preview --by <name>`
 
@@ -123,7 +161,7 @@ flowchart TB
 
 ## A public version
 
-> **A public version does not ship yet: 47 of 56 obligations hold.**
+> **A public version does not ship yet: 48 of 58 obligations hold.**
 
 For the target public; its programs are assembled for [A machine](sdlc.md#Machine).
 
@@ -134,119 +172,122 @@ flowchart TB
   n2["The page opens<br/><small>Check</small>"]:::unknown
   n3["Open the page<br/><small>Entry point</small>"]:::held
   n4["A preview<br/><small>Shipment</small>"]:::unknown
-  n5["On a phone<br/><small>Check</small>"]:::unknown
-  n6["The language of the home page<br/><small>Scenario</small>"]:::held
-  n7["The body stays on the floor<br/><small>Scenario</small>"]:::held
-  n8["Holding the poses<br/><small>Scenario</small>"]:::held
-  n9["The person's breath and voice<br/><small>Scenario</small>"]:::held
-  n10["Learning a sequence<br/><small>Scenario</small>"]:::held
-  n11["Sequences drawn by lot<br/><small>Scenario</small>"]:::held
-  n12["A practice follows the breath<br/><small>Scenario</small>"]:::held
-  n13["The page is opened as a person would<br/><small>Scenario</small>"]:::held
-  n14["The page is placed where it is served<br/><small>Scenario</small>"]:::held
-  n15["The content, reviewed<br/><small>Review</small>"]:::unknown
-  n16["A page first, the phones after<br/><small>Architecture decision</small>"]:::unknown
-  n17["The content is data, behind a port<br/><small>Architecture decision</small>"]:::unknown
-  n18["The person's language, among those offered<br/><small>Architecture decision</small>"]:::held
-  n19["The breath is the clock<br/><small>Architecture decision</small>"]:::held
-  n20["Said aloud, the screen awake<br/><small>Architecture decision</small>"]:::unknown
-  n21["The person's breath, kept<br/><small>Entity</small>"]:::held
-  n22["three.js<br/><small>Package</small>"]:::held
-  n23["three.js, its types<br/><small>Package</small>"]:::held
-  n24["The angle at a joint<br/><small>Requirement</small>"]:::held
-  n25["The body between two poses<br/><small>Requirement</small>"]:::held
-  n26["A foot on its way<br/><small>Requirement</small>"]:::held
-  n27["A hand on its way<br/><small>Requirement</small>"]:::held
-  n28["A pose ready to move<br/><small>Requirement</small>"]:::held
-  n29["Legs apart<br/><small>Requirement</small>"]:::held
-  n30["Every limb reaches<br/><small>Requirement</small>"]:::held
-  n31["A leg on its foot<br/><small>Requirement</small>"]:::held
-  n32["A pose rests on what it names<br/><small>Requirement</small>"]:::held
-  n33["The legs in front and behind<br/><small>Requirement</small>"]:::held
-  n34["Where a spot is<br/><small>Requirement</small>"]:::held
-  n35["A leg that steps<br/><small>Requirement</small>"]:::held
-  n36["The heights of the body's surface<br/><small>Requirement</small>"]:::held
-  n37["The trunk from its angles<br/><small>Requirement</small>"]:::held
-  n38["A limb reaches its end<br/><small>Requirement</small>"]:::held
-  n39["Rising on a breath in<br/><small>Requirement</small>"]:::held
-  n40["Where the leading leg goes<br/><small>Requirement</small>"]:::held
-  n41["A sequence that makes sense<br/><small>Requirement</small>"]:::held
-  n42["How long words take to say<br/><small>Requirement</small>"]:::held
-  n43["A landmark on the body<br/><small>Requirement</small>"]:::held
-  n44["The language of the app<br/><small>Requirement</small>"]:::held
-  n45["Breaths to say a cue<br/><small>Requirement</small>"]:::held
-  n46["A movement goes as a breath goes<br/><small>Requirement</small>"]:::held
-  n47["A hold of whole breaths<br/><small>Requirement</small>"]:::held
-  n48["How full the lungs are<br/><small>Requirement</small>"]:::held
-  n49["Where a practice is<br/><small>Requirement</small>"]:::held
-  n50["The breath of a moment<br/><small>Requirement</small>"]:::held
-  n51["A phase set by the person<br/><small>Requirement</small>"]:::held
-  n52["A breath within its bounds<br/><small>Requirement</small>"]:::held
-  n53["A breath measured by tapping<br/><small>Requirement</small>"]:::held
-  n54["Each decision of architecture serves the product<br/><small>Architecture rule</small>"]:::held
-  n55["Code serves the product<br/><small>Architecture rule</small>"]:::held
-  n56["Place the page<br/><small>Entry point</small>"]:::held
-  n57["A public version<br/><small>Shipment</small>"]:::unknown
-  n25 -->|Depends on| n37
-  n25 -->|Depends on| n35
-  n25 -->|Depends on| n26
-  n25 -->|Depends on| n31
-  n25 -->|Depends on| n27
-  n25 -->|Depends on| n38
-  n28 -->|Depends on| n37
-  n30 -->|Depends on| n28
-  n30 -->|Depends on| n25
-  n31 -->|Depends on| n38
-  n32 -->|Depends on| n28
-  n32 -->|Depends on| n25
-  n32 -->|Depends on| n36
-  n35 -->|Depends on| n38
-  n39 -->|Depends on| n28
-  n39 -->|Depends on| n25
-  n43 -->|Depends on| n34
-  n43 -->|Depends on| n24
-  n45 -->|Depends on| n42
-  n19 -->|Applied by| n50
-  n19 -->|Applied by| n47
-  n18 -->|Applied by| n44
-  n16 -->|Applied by| n2
-  n7 -->|Verifies| n25
-  n7 -->|Verifies| n36
-  n7 -->|Verifies| n35
-  n7 -->|Verifies| n31
-  n7 -->|Verifies| n27
-  n7 -->|Verifies| n26
-  n7 -->|Verifies| n28
-  n7 -->|Verifies| n37
-  n7 -->|Verifies| n38
-  n7 -->|Depends on| n36
-  n11 -->|Verifies| n41
-  n11 -->|Verifies| n40
-  n11 -->|Verifies| n39
-  n11 -->|Depends on| n41
-  n11 -->|Depends on| n36
-  n8 -->|Verifies| n47
-  n8 -->|Verifies| n45
-  n10 -->|Verifies| n43
-  n9 -->|Verifies| n53
-  n9 -->|Verifies| n51
+  n5["Approved for the public<br/><small>Check</small>"]:::unknown
+  n6["On a phone<br/><small>Check</small>"]:::unknown
+  n7["The language of the home page<br/><small>Scenario</small>"]:::held
+  n8["The body stays on the floor<br/><small>Scenario</small>"]:::held
+  n9["Holding the poses<br/><small>Scenario</small>"]:::held
+  n10["The person's breath and voice<br/><small>Scenario</small>"]:::held
+  n11["Learning a sequence<br/><small>Scenario</small>"]:::held
+  n12["Sequences drawn by lot<br/><small>Scenario</small>"]:::held
+  n13["A practice follows the breath<br/><small>Scenario</small>"]:::held
+  n14["The page is opened as a person would<br/><small>Scenario</small>"]:::held
+  n15["The page is placed where it is served<br/><small>Scenario</small>"]:::held
+  n16["The public environment is set as decided<br/><small>Scenario</small>"]:::held
+  n17["The content, reviewed<br/><small>Review</small>"]:::unknown
+  n18["A page first, the phones after<br/><small>Architecture decision</small>"]:::unknown
+  n19["The content is data, behind a port<br/><small>Architecture decision</small>"]:::unknown
+  n20["The person's language, among those offered<br/><small>Architecture decision</small>"]:::held
+  n21["The breath is the clock<br/><small>Architecture decision</small>"]:::held
+  n22["Said aloud, the screen awake<br/><small>Architecture decision</small>"]:::unknown
+  n23["The person's breath, kept<br/><small>Entity</small>"]:::held
+  n24["three.js<br/><small>Package</small>"]:::held
+  n25["three.js, its types<br/><small>Package</small>"]:::held
+  n26["The angle at a joint<br/><small>Requirement</small>"]:::held
+  n27["The body between two poses<br/><small>Requirement</small>"]:::held
+  n28["A foot on its way<br/><small>Requirement</small>"]:::held
+  n29["A hand on its way<br/><small>Requirement</small>"]:::held
+  n30["A pose ready to move<br/><small>Requirement</small>"]:::held
+  n31["Legs apart<br/><small>Requirement</small>"]:::held
+  n32["Every limb reaches<br/><small>Requirement</small>"]:::held
+  n33["A leg on its foot<br/><small>Requirement</small>"]:::held
+  n34["A pose rests on what it names<br/><small>Requirement</small>"]:::held
+  n35["The legs in front and behind<br/><small>Requirement</small>"]:::held
+  n36["Where a spot is<br/><small>Requirement</small>"]:::held
+  n37["A leg that steps<br/><small>Requirement</small>"]:::held
+  n38["The heights of the body's surface<br/><small>Requirement</small>"]:::held
+  n39["The trunk from its angles<br/><small>Requirement</small>"]:::held
+  n40["A limb reaches its end<br/><small>Requirement</small>"]:::held
+  n41["Rising on a breath in<br/><small>Requirement</small>"]:::held
+  n42["Where the leading leg goes<br/><small>Requirement</small>"]:::held
+  n43["A sequence that makes sense<br/><small>Requirement</small>"]:::held
+  n44["How long words take to say<br/><small>Requirement</small>"]:::held
+  n45["A landmark on the body<br/><small>Requirement</small>"]:::held
+  n46["The language of the app<br/><small>Requirement</small>"]:::held
+  n47["Breaths to say a cue<br/><small>Requirement</small>"]:::held
+  n48["A movement goes as a breath goes<br/><small>Requirement</small>"]:::held
+  n49["A hold of whole breaths<br/><small>Requirement</small>"]:::held
+  n50["How full the lungs are<br/><small>Requirement</small>"]:::held
+  n51["Where a practice is<br/><small>Requirement</small>"]:::held
+  n52["The breath of a moment<br/><small>Requirement</small>"]:::held
+  n53["A phase set by the person<br/><small>Requirement</small>"]:::held
+  n54["A breath within its bounds<br/><small>Requirement</small>"]:::held
+  n55["A breath measured by tapping<br/><small>Requirement</small>"]:::held
+  n56["Each decision of architecture serves the product<br/><small>Architecture rule</small>"]:::held
+  n57["Code serves the product<br/><small>Architecture rule</small>"]:::held
+  n58["Place the page<br/><small>Entry point</small>"]:::held
+  n59["A public version<br/><small>Shipment</small>"]:::unknown
+  n27 -->|Depends on| n39
+  n27 -->|Depends on| n37
+  n27 -->|Depends on| n28
+  n27 -->|Depends on| n33
+  n27 -->|Depends on| n29
+  n27 -->|Depends on| n40
+  n30 -->|Depends on| n39
+  n32 -->|Depends on| n30
+  n32 -->|Depends on| n27
+  n33 -->|Depends on| n40
+  n34 -->|Depends on| n30
+  n34 -->|Depends on| n27
+  n34 -->|Depends on| n38
+  n37 -->|Depends on| n40
+  n41 -->|Depends on| n30
+  n41 -->|Depends on| n27
+  n45 -->|Depends on| n36
+  n45 -->|Depends on| n26
+  n47 -->|Depends on| n44
+  n21 -->|Applied by| n52
+  n21 -->|Applied by| n49
+  n20 -->|Applied by| n46
+  n18 -->|Applied by| n2
+  n8 -->|Verifies| n27
+  n8 -->|Verifies| n38
+  n8 -->|Verifies| n37
+  n8 -->|Verifies| n33
+  n8 -->|Verifies| n29
+  n8 -->|Verifies| n28
+  n8 -->|Verifies| n30
+  n8 -->|Verifies| n39
+  n8 -->|Verifies| n40
+  n8 -->|Depends on| n38
+  n12 -->|Verifies| n43
+  n12 -->|Verifies| n42
+  n12 -->|Verifies| n41
+  n12 -->|Depends on| n43
+  n12 -->|Depends on| n38
+  n9 -->|Verifies| n49
+  n9 -->|Verifies| n47
+  n11 -->|Verifies| n45
+  n10 -->|Verifies| n55
+  n10 -->|Verifies| n53
   n5 -->|Checks| n0
-  n13 -->|Verifies| n3
-  n13 -->|Depends on| n3
-  n13 -->|Depends on| n0
+  n6 -->|Checks| n0
+  n14 -->|Verifies| n3
+  n14 -->|Depends on| n3
+  n14 -->|Depends on| n0
   n3 -->|Depends on| n0
   n2 -->|Checks| n0
   n2 -->|Run by| n3
-  n56 -->|Depends on| n0
-  n14 -->|Verifies| n56
-  n14 -->|Depends on| n56
-  n14 -->|Depends on| n0
+  n58 -->|Depends on| n0
+  n15 -->|Verifies| n58
+  n15 -->|Depends on| n58
+  n15 -->|Depends on| n0
   n4 -->|Ships| n0
   n4 -->|Requires| n1
-  n4 -->|Deployed by| n56
-  n57 -->|Ships| n0
-  n57 -->|Requires| n1
-  n57 -->|Deployed by| n56
+  n4 -->|Deployed by| n58
+  n59 -->|Ships| n0
+  n59 -->|Requires| n1
+  n59 -->|Deployed by| n58
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -265,60 +306,62 @@ flowchart TB
 | 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
 | 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 1 December 2026 by claude  |
 | 7 | prove | [A preview](sdlc.md#Preview) | — | [After the preview](sdlc.md#AfterThePreview) via [Poselia's page](sdlc.md#PageFile) | **unknown** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
-| 8 | prove | [On a phone](sdlc.md#OnAPhone) | by hand, signed by [People who try it on a phone](sdlc.md#PhoneTesters) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
-| 9 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** | passed, 1 December 2026 by claude  |
-| 10 | prove | [The language of the home page](scenarios.md#HomeLanguage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The content the app carries](app.md#CarriedContent) | **held** |  |
-| 11 | prove | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The space of the mat](body.md#MatSpace) | **held** |  |
-| 12 | prove | [Holding the poses](scenarios.md#HoldThePoses) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
-| 13 | prove | [The person's breath and voice](scenarios.md#PersonSettings) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
-| 14 | prove | [Learning a sequence](scenarios.md#LearnTheSequence) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The landmarks the person chose](settings.md#MarksChoice) | **held** |  |
-| 15 | prove | [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense) | — | [The code shown is verified](sdlc.md#CodeVerified) via [A practice](practice.md#PracticeOf) | **held** |  |
-| 16 | prove | [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath) | — | [The code shown is verified](sdlc.md#CodeVerified) via [A practice](practice.md#PracticeOf) | **held** |  |
-| 17 | prove | [The page is opened as a person would](sdlc.md#OpeningThePage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [Open the page](sdlc.md#OpenThePage) | **held** |  |
-| 18 | prove | [The page is placed where it is served](sdlc.md#PlacingThePage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [Place the page](sdlc.md#PlaceThePage) | **held** |  |
-| 19 | prove | [The content, reviewed](sdlc.md#ContentReviewed) | reviewed by [A teacher who practises](sdlc.md#Teachers) | [The content is reviewed by a teacher](sdlc.md#ContentSeen) via [Poses](content.md#Poses) | **unknown** |  |
-| 20 | prove | [A page first, the phones after](principles.md#PageFirst) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Poselia's page](app.md#PoseliaPage) | **unknown** |  |
-| 21 | prove | [The content is data, behind a port](principles.md#ContentAsData) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Poses](content.md#Poses) | **unknown** |  |
-| 22 | prove | [The person's language, among those offered](principles.md#LanguageOffered) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Languages offered](content.md#Languages) | **held** |  |
-| 23 | prove | [The breath is the clock](principles.md#BreathIsTheClock) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 24 | prove | [Said aloud, the screen awake](principles.md#SaidAloud) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Play a practice](practice.md#PlayPractice) | **unknown** |  |
-| 25 | prove | [The person's breath, kept](settings.md#Breath) | — | [What the device keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 26 | prove | [three.js](stage.md#ThreePackage) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
-| 27 | prove | [three.js, its types](stage.md#ThreeTypes) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
-| 28 | prove | [The angle at a joint](body.md#AngleBetween) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 29 | prove | [The body between two poses](body.md#BodyAt) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 30 | prove | [A foot on its way](body.md#FootOnItsWay) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 31 | prove | [A hand on its way](body.md#HandOnItsWay) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 32 | prove | [A pose ready to move](body.md#KeyOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 33 | prove | [Legs apart](body.md#LegsApart) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 34 | prove | [Every limb reaches](body.md#LimbsReach) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 35 | prove | [A leg on its foot](body.md#PlantedLeg) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 36 | prove | [A pose rests on what it names](body.md#RestsOnWhatItNames) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 37 | prove | [The legs in front and behind](body.md#SidesOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 38 | prove | [Where a spot is](body.md#SpotOn) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 39 | prove | [A leg that steps](body.md#SteppingLeg) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 40 | prove | [The heights of the body's surface](body.md#SurfaceHeights) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 41 | prove | [The trunk from its angles](body.md#TrunkOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 42 | prove | [A limb reaches its end](body.md#TwoBones) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 43 | prove | [Rising on a breath in](composing.md#BreathOfMove) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 44 | prove | [Where the leading leg goes](content.md#LeadingLegOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 45 | prove | [A sequence that makes sense](content.md#MakesSense) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 46 | prove | [How long words take to say](content.md#Spoken) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 47 | prove | [A landmark on the body](marks.md#MarkOnBody) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
-| 48 | prove | [The language of the app](product.md#ChosenLanguage) | — | [The product holds](sdlc.md#ProductServed) | **held** |  |
-| 49 | prove | [Breaths to say a cue](practice.md#BreathsToSay) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 50 | prove | [A movement goes as a breath goes](practice.md#Eased) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 51 | prove | [A hold of whole breaths](practice.md#HoldPhases) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 52 | prove | [How full the lungs are](practice.md#LungsFull) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 53 | prove | [Where a practice is](practice.md#MomentAt) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 54 | prove | [The breath of a moment](product.md#BreathOf) | — | [The product holds](sdlc.md#ProductServed) | **held** |  |
-| 55 | prove | [A phase set by the person](settings.md#AdjustedBreath) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 56 | prove | [A breath within its bounds](settings.md#BreathWithinBounds) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 57 | prove | [A breath measured by tapping](settings.md#MeasuredBreath) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
-| 58 | prove | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
-| 59 | prove | [Code serves the product](sdlc.md#CodeServesTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
-| 60 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 19 November 2026 by claude  |
-| 61 | record | [A public version](sdlc.md#PublicVersion) | — | — | **unknown** |  |
+| 8 | prove | [Approved for the public](sdlc.md#ApprovedForThePublic) | by hand, signed by [Who publishes Poselia](sdlc.md#Publishers) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
+| 9 | prove | [On a phone](sdlc.md#OnAPhone) | by hand, signed by [People who try it on a phone](sdlc.md#PhoneTesters) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
+| 10 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** | passed, 1 December 2026 by claude  |
+| 11 | prove | [The language of the home page](scenarios.md#HomeLanguage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The content the app carries](app.md#CarriedContent) | **held** |  |
+| 12 | prove | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The space of the mat](body.md#MatSpace) | **held** |  |
+| 13 | prove | [Holding the poses](scenarios.md#HoldThePoses) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
+| 14 | prove | [The person's breath and voice](scenarios.md#PersonSettings) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
+| 15 | prove | [Learning a sequence](scenarios.md#LearnTheSequence) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The landmarks the person chose](settings.md#MarksChoice) | **held** |  |
+| 16 | prove | [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense) | — | [The code shown is verified](sdlc.md#CodeVerified) via [A practice](practice.md#PracticeOf) | **held** |  |
+| 17 | prove | [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath) | — | [The code shown is verified](sdlc.md#CodeVerified) via [A practice](practice.md#PracticeOf) | **held** |  |
+| 18 | prove | [The page is opened as a person would](sdlc.md#OpeningThePage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [Open the page](sdlc.md#OpenThePage) | **held** |  |
+| 19 | prove | [The page is placed where it is served](sdlc.md#PlacingThePage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [Place the page](sdlc.md#PlaceThePage) | **held** |  |
+| 20 | prove | [The public environment is set as decided](sdlc.md#SettingThePublicEnvironment) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The environment, as decided](sdlc.md#EnvironmentDecided) | **held** |  |
+| 21 | prove | [The content, reviewed](sdlc.md#ContentReviewed) | reviewed by [A teacher who practises](sdlc.md#Teachers) | [The content is reviewed by a teacher](sdlc.md#ContentSeen) via [Poses](content.md#Poses) | **unknown** |  |
+| 22 | prove | [A page first, the phones after](principles.md#PageFirst) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Poselia's page](app.md#PoseliaPage) | **unknown** |  |
+| 23 | prove | [The content is data, behind a port](principles.md#ContentAsData) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Poses](content.md#Poses) | **unknown** |  |
+| 24 | prove | [The person's language, among those offered](principles.md#LanguageOffered) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Languages offered](content.md#Languages) | **held** |  |
+| 25 | prove | [The breath is the clock](principles.md#BreathIsTheClock) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 26 | prove | [Said aloud, the screen awake](principles.md#SaidAloud) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Play a practice](practice.md#PlayPractice) | **unknown** |  |
+| 27 | prove | [The person's breath, kept](settings.md#Breath) | — | [What the device keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 28 | prove | [three.js](stage.md#ThreePackage) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
+| 29 | prove | [three.js, its types](stage.md#ThreeTypes) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
+| 30 | prove | [The angle at a joint](body.md#AngleBetween) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 31 | prove | [The body between two poses](body.md#BodyAt) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 32 | prove | [A foot on its way](body.md#FootOnItsWay) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 33 | prove | [A hand on its way](body.md#HandOnItsWay) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 34 | prove | [A pose ready to move](body.md#KeyOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 35 | prove | [Legs apart](body.md#LegsApart) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 36 | prove | [Every limb reaches](body.md#LimbsReach) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 37 | prove | [A leg on its foot](body.md#PlantedLeg) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 38 | prove | [A pose rests on what it names](body.md#RestsOnWhatItNames) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 39 | prove | [The legs in front and behind](body.md#SidesOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 40 | prove | [Where a spot is](body.md#SpotOn) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 41 | prove | [A leg that steps](body.md#SteppingLeg) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 42 | prove | [The heights of the body's surface](body.md#SurfaceHeights) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 43 | prove | [The trunk from its angles](body.md#TrunkOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 44 | prove | [A limb reaches its end](body.md#TwoBones) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 45 | prove | [Rising on a breath in](composing.md#BreathOfMove) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 46 | prove | [Where the leading leg goes](content.md#LeadingLegOf) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 47 | prove | [A sequence that makes sense](content.md#MakesSense) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 48 | prove | [How long words take to say](content.md#Spoken) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 49 | prove | [A landmark on the body](marks.md#MarkOnBody) | — | [The product holds](sdlc.md#ProductServed) via [Poselia's page](app.md#PoseliaPage) | **held** |  |
+| 50 | prove | [The language of the app](product.md#ChosenLanguage) | — | [The product holds](sdlc.md#ProductServed) | **held** |  |
+| 51 | prove | [Breaths to say a cue](practice.md#BreathsToSay) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 52 | prove | [A movement goes as a breath goes](practice.md#Eased) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 53 | prove | [A hold of whole breaths](practice.md#HoldPhases) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 54 | prove | [How full the lungs are](practice.md#LungsFull) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 55 | prove | [Where a practice is](practice.md#MomentAt) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 56 | prove | [The breath of a moment](product.md#BreathOf) | — | [The product holds](sdlc.md#ProductServed) | **held** |  |
+| 57 | prove | [A phase set by the person](settings.md#AdjustedBreath) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 58 | prove | [A breath within its bounds](settings.md#BreathWithinBounds) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 59 | prove | [A breath measured by tapping](settings.md#MeasuredBreath) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
+| 60 | prove | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
+| 61 | prove | [Code serves the product](sdlc.md#CodeServesTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
+| 62 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 19 November 2026 by claude  |
+| 63 | record | [A public version](sdlc.md#PublicVersion) | — | — | **unknown** |  |
 
 `trame ship PublicVersion --by <name>`
 
@@ -326,18 +369,18 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere does not ship yet: 1 of 4 obligations holds.**
+> **The files that run it elsewhere ships: every obligation holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The preview's script<br/><small>Artefact</small>"]:::unknown
+  n0["The preview's script<br/><small>Artefact</small>"]:::held
   n1["A script of Bash<br/><small>Syntax element</small>"]:::held
-  n2["The preview's workflow<br/><small>Artefact</small>"]:::unknown
+  n2["The preview's workflow<br/><small>Artefact</small>"]:::held
   n3["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n4["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-  n5["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+  n4["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+  n5["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
   n0 -->|Produced by| n1
   n2 -->|Produced by| n3
   n4 -->|Produced by| n3
@@ -355,13 +398,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **unknown** | 5 December 2026 by claude  |
-| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 5 December 2026 by claude  |
-| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 5 December 2026 by claude  |
+| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **held** | 5 December 2026 by claude  |
+| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 5 December 2026 by claude  |
+| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 5 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **unknown** | 5 December 2026 by claude  |
-| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **unknown** | 5 December 2026 by claude  |
-| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 5 December 2026 by claude  |
-| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 5 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-05-0f85c16e.json` |
+| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **held** | 5 December 2026 by claude  |
+| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **held** | 5 December 2026 by claude  |
+| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 5 December 2026 by claude  |
+| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 5 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-05-43303f6c.json` |
 
 `trame ship RunnersWritten --by <name>`

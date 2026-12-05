@@ -9609,6 +9609,18 @@
         "people": [
           "ghalaax",
           "claude"
+        ],
+        "delegations": [
+          {
+            "agent": "github-actions",
+            "for": "ghalaax",
+            "until": "2027-06-30"
+          },
+          {
+            "agent": "github-actions",
+            "for": "claude",
+            "until": "2027-06-30"
+          }
         ]
       }
     },
@@ -9811,6 +9823,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"

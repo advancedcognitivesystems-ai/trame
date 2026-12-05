@@ -854,7 +854,7 @@ Context: An extension point is answered by every realization one choice makes, i
 
 ### The SDLC on the machine
 
-`SdlcOnTheMachine` · `src/sdlc.ts:172` · status: **unknown**
+`SdlcOnTheMachine` · `src/sdlc.ts:177` · status: **unknown**
 
 On the machine, the programs of the SDLC offer their commands to the engine that runs them, in its own process (since g119), open pages in Chromium driven by Playwright, and set the repository on GitHub by its command line, as the standard library realizes them.
 
@@ -878,7 +878,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:210` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:215` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
@@ -904,7 +904,7 @@ Context: On 17 November a machine whose browsers had moved refused the check of 
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:243` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:248` · status: **held**
 
 In the scenarios, the browser shows the page a scenario writes, and the repository is kept in memory.
 
@@ -929,7 +929,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:677` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:682` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -960,7 +960,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:693` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:698` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -1013,7 +1013,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:707` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:712` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -1038,7 +1038,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:719` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:724` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -1060,7 +1060,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:731` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:736` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -1082,7 +1082,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:743` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:748` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 

@@ -23,7 +23,7 @@
 
 ### Who advances, and what changes
 
-`AdvanceSample` · `src/sdlc.ts:822`
+`AdvanceSample` · `src/sdlc.ts:827`
 
 What the scenario of the advance types after its name.
 
@@ -39,7 +39,7 @@ What the scenario of the advance types after its name.
 
 ### How the graph page is opened
 
-`GraphPageOpening` · `src/sdlc.ts:262`
+`GraphPageOpening` · `src/sdlc.ts:267`
 
 How long the page settles once opened, and once a document is chosen, in seconds.
 
@@ -54,7 +54,7 @@ How long the page settles once opened, and once a document is chosen, in seconds
 
 ### What the scenario of the graph page shows
 
-`GraphPageScenarioData` · `src/sdlc.ts:349`
+`GraphPageScenarioData` · `src/sdlc.ts:354`
 
 The error a page raises in it.
 
@@ -69,7 +69,7 @@ The error a page raises in it.
 
 ### How a generation advances
 
-`HowAGenerationAdvances` · `src/sdlc.ts:791`
+`HowAGenerationAdvances` · `src/sdlc.ts:796`
 
 The generation in place assembles the engine's command line (the candidate) and Trame's SDLC (the programs of its checks), for the machine; then the candidate ships the next generation, judging what it builds as the generation it will be.
 
@@ -87,7 +87,7 @@ The generation in place assembles the engine's command line (the candidate) and 
 
 ### How the repository merges into main
 
-`MainBranch` · `src/sdlc.ts:457`
+`MainBranch` · `src/sdlc.ts:462`
 
 The main branch of the repository receives nothing but pull requests, and is never deleted nor rewritten; a pull request passes the check of each project the repository holds (its job), need not be up to date with main, and merges as a merge commit, which keeps each commit of the branch (a generation is a commit); GitHub may merge it once it holds, when someone asks it to, and deletes its branch then. No approval is required: the workflows keep from merging itself what people decided, which a person merges.
 
@@ -110,7 +110,7 @@ The main branch of the repository receives nothing but pull requests, and is nev
 
 ### The machines Trame runs on
 
-`OurMachines` · `src/sdlc.ts:185`
+`OurMachines` · `src/sdlc.ts:190`
 
 The systems Trame runs on, as Node names them, and the least major of Node it needs: what the questions of the machine read. Linux and macOS, where its people and GitHub's runners work; Node 22, which the runners install.
 
@@ -127,7 +127,7 @@ The systems Trame runs on, as Node names them, and the least major of Node it ne
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:422`
+`PullRequestsOnGitHub` · `src/sdlc.ts:427`
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named trame, is a check the repository requires; it keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1). It installs Poselia's packages too: the scenarios enter Poselia (ScenarioProjects), whose code uses three.js.
 
@@ -139,6 +139,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 | runsOn | ubuntu-24.04 |
 | node | 22 |
 | artefacts | { days: 30 } |
+| runner | github-actions |
 | pullRequest | { review: false, merge: onceItHoldsUnlessDecided } |
 
 - Decided by: trame
@@ -150,7 +151,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### The repository's projects
 
-`RepositoryProjects` · `src/sdlc.ts:609`
+`RepositoryProjects` · `src/sdlc.ts:614`
 
 The projects Trame's repository holds, by their name and directory: what a pull request may change, what a version is carried across. Each writes the workflow that checks its pull requests by its shipment RunnersWritten, but geometry, which GitHub's runners cannot build; the example builds at the day of Trame's scenarios, and Trame, which reads its documents, after it.
 
@@ -177,7 +178,7 @@ The projects Trame's repository holds, by their name and directory: what a pull 
 
 ### The repository left by hand, in the scenario
 
-`RepositoryScenarioData` · `src/sdlc.ts:520`
+`RepositoryScenarioData` · `src/sdlc.ts:525`
 
 The state of the repository as someone left it: every method offered, nothing protected, one check required.
 
@@ -192,7 +193,7 @@ The state of the repository as someone left it: every method offered, nothing pr
 
 ### Trame's repository
 
-`TheRepository` · `src/sdlc.ts:476`
+`TheRepository` · `src/sdlc.ts:481`
 
 Where Trame lives on GitHub, by its owner and name: what its settings are applied to.
 
@@ -209,7 +210,7 @@ Where Trame lives on GitHub, by its owner and name: what its settings are applie
 
 ### Trame's SDLC
 
-`TrameSdlc` · `src/sdlc.ts:159`
+`TrameSdlc` · `src/sdlc.ts:164`
 
 The programs that check what a generation ships and that the engine does not run itself: the first word names the command. Assembled for the machine, like the engine.
 
@@ -228,7 +229,7 @@ The programs that check what a generation ships and that the engine does not run
 
 ### What the graph page is asked
 
-`GraphPageSelectors` · `src/sdlc.ts:270` · status: **held**
+`GraphPageSelectors` · `src/sdlc.ts:275` · status: **held**
 
 The selectors of what a person sees, from the regions the page declares: the documents of its navigation, the links of the document shown, the nodes of its picker, the entry of the figure of the layers, the picker of documents (what a phone shows in place of the navigation) and the figure's document, and a figure drawn.
 
@@ -243,7 +244,7 @@ The selectors of what a person sees, from the regions the page declares: the doc
 
 ### What the machine runs, for Trame
 
-`OurMachineSettings` · `src/sdlc.ts:198` · status: **unknown**
+`OurMachineSettings` · `src/sdlc.ts:203` · status: **unknown**
 
 The settings of the questions of the machine: Trame's decision about its machines.
 
@@ -258,7 +259,7 @@ The settings of the questions of the machine: Trame's decision about its machine
 
 ### How a version is carried across Trame's repository
 
-`OurPropagation` · `src/sdlc.ts:654` · status: **held**
+`OurPropagation` · `src/sdlc.ts:659` · status: **held**
 
 By trame.sh at its root, with the words of Trame's command line, across the repository's projects; the example at the day of the scenarios.
 
@@ -274,7 +275,7 @@ By trame.sh at its root, with the words of Trame's command line, across the repo
 
 ### How Trame's pull requests are opened
 
-`OurPullRequests` · `src/sdlc.ts:636` · status: **held**
+`OurPullRequests` · `src/sdlc.ts:641` · status: **held**
 
 Into main, merged as the repository merges them, by GitHub once they hold unless they change what people decided (as the pull requests' workflow says): a lock of one of the repository's projects.
 
@@ -292,7 +293,7 @@ Into main, merged as the repository merges them, by GitHub once they hold unless
 
 ### Advance
 
-`AdvanceAGeneration` · `src/sdlc.ts:806` · status: **held**
+`AdvanceAGeneration` · `src/sdlc.ts:811` · status: **held**
 
 trame advance --by <name> [--accept] [--promote "what changes"]: the generation in place assembles the candidate and Trame's SDLC, then the candidate ships the next generation with the rest of the line (it builds, compares, checks, and with --promote freezes itself and moves the pins). It stops where an assembly fails.
 
@@ -312,7 +313,7 @@ Triggered by `command advance`
 
 ### Set the repository's settings
 
-`ApplyTheRepositorySettings` · `src/sdlc.ts:499` · status: **held**
+`ApplyTheRepositorySettings` · `src/sdlc.ts:504` · status: **held**
 
 Sets Trame's repository on GitHub as the graph decides, with the rights of whoever runs it (an administrator of the repository), then reads it back: it succeeds when the repository holds every part of the settings, and fails saying the call GitHub did not take, or each part that still differs.
 
@@ -333,7 +334,7 @@ Triggered by `command apply-repository-settings`
 
 ### Open the graph page
 
-`OpenTheGraphPage` · `src/sdlc.ts:323` · status: **held**
+`OpenTheGraphPage` · `src/sdlc.ts:328` · status: **held**
 
 Opens the graph page in Chromium without a screen, a phone's width: the navigation lists the documents, a document is shown, the picker lists the nodes, the figure of the layers is drawn once its document is chosen (in the picker of documents, what a phone shows in place of the navigation), and the page raises no error. What is missing is said; it fails when anything is.
 
@@ -354,7 +355,7 @@ Triggered by `command open-graph-page`
 
 ### Read the repository's settings
 
-`ReadTheRepositorySettings` · `src/sdlc.ts:484` · status: **held**
+`ReadTheRepositorySettings` · `src/sdlc.ts:489` · status: **held**
 
 Reads Trame's repository on GitHub as it is and compares it with the settings the graph decides: it says whether it holds them, and each part it does not, with what was decided and what was found. It fails only when the repository cannot be read; what differs, the shipment that sets the repository sets.
 
@@ -377,7 +378,7 @@ Triggered by `command read-repository-settings`
 
 ### What the programs of Trame's SDLC say
 
-`SdlcWords` · `src/sdlc.ts:292`
+`SdlcWords` · `src/sdlc.ts:297`
 
 <details><summary>The messages, in code</summary>
 
@@ -415,7 +416,7 @@ Triggered by `command read-repository-settings`
 
 ### GitHub merges once it holds, asked in a session
 
-`AutoMergeInASession` · `src/sdlc.ts:731` · status: **unknown**
+`AutoMergeInASession` · `src/sdlc.ts:736` · status: **unknown**
 
 In a session of Claude Code, the route of its proxy: GraphQL is refused there.
 
@@ -437,7 +438,7 @@ Context: A session's proxy refuses GitHub's GraphQL, and offers PUT on the pull 
 
 ### GitHub merges once it holds, asked by its command line
 
-`AutoMergeOnTheMachine` · `src/sdlc.ts:719` · status: **unknown**
+`AutoMergeOnTheMachine` · `src/sdlc.ts:724` · status: **unknown**
 
 On a person's machine, gh pr merge --auto: GitHub's GraphQL.
 
@@ -459,7 +460,7 @@ Context: GitHub asks the automatic merge by GraphQL, which GitHub's command line
 
 ### The commands Trame takes from std
 
-`CommandsOfStd` · `src/sdlc.ts:677` · status: **held**
+`CommandsOfStd` · `src/sdlc.ts:682` · status: **held**
 
 pull-request, merge and propagate, on the machine and in a session of Claude Code, with Trame's settings.
 
@@ -490,7 +491,7 @@ Context: Opening a pull request and carrying a version across the repository wer
 
 ### The commands Trame takes from libs/commands
 
-`CommandsWrittenOnce` · `src/sdlc.ts:693` · status: **unknown**
+`CommandsWrittenOnce` · `src/sdlc.ts:698` · status: **unknown**
 
 The commands every project runs (plan, build, snapshot, view, payload, export, dev), with what they need on a machine: libs/commands' composition, taken whole (since commands 0.6.0), in the engine's process on the project the engine prepared for it.
 
@@ -543,7 +544,7 @@ Consequences: Chosen for Local only: the dispatch asks for no environment. The e
 
 ### Trame's settings in the scenarios
 
-`OurSettingsInTheScenarios` · `src/sdlc.ts:743` · status: **held**
+`OurSettingsInTheScenarios` · `src/sdlc.ts:748` · status: **held**
 
 In the scenarios, std's commands read Trame's settings as on the machine.
 
@@ -566,7 +567,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### The repository's work on a machine
 
-`RepositoryWorkOnAMachine` · `src/sdlc.ts:707` · status: **unknown**
+`RepositoryWorkOnAMachine` · `src/sdlc.ts:712` · status: **unknown**
 
 Git's command line for the branches, GitHub's for the pull requests, Node to run trame.sh in each project, and the machine's files; on the machine and in a session.
 
@@ -591,7 +592,7 @@ Context: A pull request is opened, and a version carried, from the repository ch
 
 ### The SDLC in memory
 
-`SdlcInMemory` · `src/sdlc.ts:243` · status: **held**
+`SdlcInMemory` · `src/sdlc.ts:248` · status: **held**
 
 In the scenarios, the browser shows the page a scenario writes, and the repository is kept in memory.
 
@@ -616,7 +617,7 @@ Context: A program of the SDLC is code like the engine's: its scenarios play it 
 
 ### The SDLC on the machine
 
-`SdlcOnTheMachine` · `src/sdlc.ts:172` · status: **unknown**
+`SdlcOnTheMachine` · `src/sdlc.ts:177` · status: **unknown**
 
 On the machine, the programs of the SDLC offer their commands to the engine that runs them, in its own process (since g119), open pages in Chromium driven by Playwright, and set the repository on GitHub by its command line, as the standard library realizes them.
 
@@ -640,7 +641,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:210` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:215` · status: **unknown**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
@@ -668,7 +669,7 @@ Context: On 17 November a machine whose browsers had moved refused the check of 
 
 ### A generation advanced in one command
 
-`AdvancedInOneCommand` · `src/sdlc.ts:833` · status: **held**
+`AdvancedInOneCommand` · `src/sdlc.ts:838` · status: **held**
 
 Without a name, nothing is assembled; with one, the generation in place assembles the candidate and Trame's SDLC for the machine, in that order, then the candidate is started on the next generation's shipment with the rest of the line, its launcher leading the names of the packages; its status is the command's.
 
@@ -696,7 +697,7 @@ Without a name, nothing is assembled; with one, the generation in place assemble
 
 ### The graph page is opened as a person would
 
-`OpeningTheGraphPage` · `src/sdlc.ts:356` · status: **held**
+`OpeningTheGraphPage` · `src/sdlc.ts:361` · status: **held**
 
 In memory, the browser shows a page with its documents, a document, its nodes and the figure of the layers: the program passes and says so; the same page raising an error, its figure not drawn, fails and says why.
 
@@ -724,7 +725,7 @@ In memory, the browser shows a page with its documents, a document, its nodes an
 
 ### Trame's settings, as std's commands read them
 
-`OurCommandsSettled` · `src/sdlc.ts:757` · status: **held**
+`OurCommandsSettled` · `src/sdlc.ts:762` · status: **held**
 
 A pull request goes into main, merged as the repository merges, by GitHub once it holds unless it changes a lock of one of the repository's projects; a version is carried by trame.sh with Trame's words, across each project, the example at the day of the scenarios and it alone.
 
@@ -751,7 +752,7 @@ A pull request goes into main, merged as the repository merges, by GitHub once i
 
 ### The repository is set as the graph decides
 
-`SettingTheRepository` · `src/sdlc.ts:530` · status: **held**
+`SettingTheRepository` · `src/sdlc.ts:535` · status: **held**
 
 In memory, a repository left by hand is read: it does not hold the settings, and each part that differs is said; setting it applies the settings once, and it holds them, read back; read again, it says so.
 
@@ -782,11 +783,16 @@ In memory, a repository left by hand is read: it does not hold the settings, and
 
 ### Trame's maintainers
 
-`Maintainers` · `src/sdlc.ts:68`
+`Maintainers` · `src/sdlc.ts:69`
 
-Who changes Trame's engine and language, and ships its generations.
+Who changes Trame's engine and language, and ships its generations. The runner of GitHub records what it checks for the one who started the workflow, until the day said (D2): as itself, never in their name.
 
 - People: ghalaax and claude
+
+| Agent | For | Until |
+|---|---|---|
+| github-actions | ghalaax | 30 June 2027 |
+| github-actions | claude | 30 June 2027 |
 
 - Owner: trame
 - Signs: [The candidate plays the laws](#CandidateKeepsTheLaws), [The candidate runs on the machine](#CandidateRunsOnTheMachine), [The graph page opens](#GraphPageOpens), [The machine has what Trame needs](#MachineAsked), [trame plan runs in the engine](#PlanRunsInTheEngine), [The repository is read from GitHub](#RepositoryRead)
@@ -797,7 +803,7 @@ Who changes Trame's engine and language, and ships its generations.
 
 ### The candidate engine
 
-`EngineCandidate` · `src/sdlc.ts:74` · status: **held**
+`EngineCandidate` · `src/sdlc.ts:79` · status: **held**
 
 The program of Trame's command line, assembled from the graph for a machine: what the next generation freezes.
 
@@ -909,7 +915,7 @@ Shipped by [The next generation](#NextGeneration) 5 December 2026, fingerprint `
 
 ### The graph page
 
-`GraphPage` · `src/sdlc.ts:256` · status: **held**
+`GraphPage` · `src/sdlc.ts:261` · status: **held**
 
 The page trame export writes of Trame's graph, which a browser opens as it is: it carries the program of the page, assembled for the browser. A generation ships it with its engine.
 
@@ -1055,14 +1061,14 @@ Shipped by [The next generation](#NextGeneration) 5 December 2026, fingerprint `
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:440` · status: **held**
+`PullRequestWorkflow` · `src/sdlc.ts:445` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment into main: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
 - Path: `.github/workflows/trame-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 5 December 2026 by claude, fingerprint `358e2484891e812fdf9ab8a621c26d941545172ac144f0afd8d2e0b1ece99dd2`.
+Built 5 December 2026 by claude, fingerprint `4ecc5d76de40f39ca47006327907c6bfc6c55b0068209c8349da28a944ff65cf`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 19 November 2026, fingerprint `e6e30c9f9b9d3a2ecd0c2d6520dad0607ee54b255baf830b53781f6d74fb8ac6`.
 
@@ -1084,6 +1090,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 4 December 2026, f
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `358e2484891e812fdf9ab8a621c26d941545172ac144f0afd8d2e0b1ece99dd2`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, fingerprint `4ecc5d76de40f39ca47006327907c6bfc6c55b0068209c8349da28a944ff65cf`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../ci/releases/0.10.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [Into the main branch](#IntoMain)
@@ -1094,7 +1102,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 5 December 2026, f
 
 ### The engine
 
-`TheEngine` · `src/sdlc.ts:399` · status: **unknown**
+`TheEngine` · `src/sdlc.ts:404` · status: **unknown**
 
 Trame as its people write it: what a pull request brings into the main branch, all its code.
 
@@ -1114,7 +1122,7 @@ Shipped by [Into the main branch](#IntoMain) 19 November 2026, fingerprint `7005
 
 ### The candidate plays the laws
 
-`CandidateKeepsTheLaws` · `src/sdlc.ts:80` · status: **held**
+`CandidateKeepsTheLaws` · `src/sdlc.ts:85` · status: **held**
 
 The candidate engine plays the laws of every kind and view on drawn values: one broken law, and it is not shipped.
 
@@ -1130,7 +1138,7 @@ Passed 5 December 2026 by claude.
 
 ### The candidate runs on the machine
 
-`CandidateRunsOnTheMachine` · `src/sdlc.ts:149` · status: **held**
+`CandidateRunsOnTheMachine` · `src/sdlc.ts:154` · status: **held**
 
 The candidate engine asks the machine it was assembled for whether it runs Trame (trame doctor): it reads and writes files, copies and compares trees, runs programs, serves HTTP, keeps the time, asks the registry, and what Trame's add-ons ask (since g120: the browser Playwright drives, installed). What its run proves is what no scenario in memory can run: the realizations of the machine.
 
@@ -1146,7 +1154,7 @@ Passed 5 December 2026 by claude.
 
 ### The graph page opens
 
-`GraphPageOpens` · `src/sdlc.ts:340` · status: **held**
+`GraphPageOpens` · `src/sdlc.ts:345` · status: **held**
 
 The graph page exported, opened in a browser without a screen by a program of the SDLC: the program of the page runs there, with what realizes it in a browser.
 
@@ -1162,7 +1170,7 @@ Passed 5 December 2026 by claude.
 
 ### The machine has what Trame needs
 
-`MachineAsked` · `src/sdlc.ts:224` · status: **unknown**
+`MachineAsked` · `src/sdlc.ts:229` · status: **unknown**
 
 trame doctor, run by the engine that ships (since g122), asks what Trame chooses to ask besides the engine's own questions: the browser Playwright drives, the system, Node, Git. It proves the add-ons, which no program of Trame's own wires: the engine takes them from the graph when it asks.
 
@@ -1180,7 +1188,7 @@ Passed 4 December 2026 by claude.
 
 ### trame plan runs in the engine
 
-`PlanRunsInTheEngine` · `src/sdlc.ts:234` · status: **unknown**
+`PlanRunsInTheEngine` · `src/sdlc.ts:239` · status: **unknown**
 
 The library's plan, run by the engine that ships, on the project it prepared: what proves the adapter that reads the engine's API on a machine (std's ProjectInTheEngine), which no scenario can run (E3, g124).
 
@@ -1196,7 +1204,7 @@ Passed 4 December 2026 by claude.
 
 ### The repository is read from GitHub
 
-`RepositoryRead` · `src/sdlc.ts:514` · status: **unknown**
+`RepositoryRead` · `src/sdlc.ts:519` · status: **unknown**
 
 A program of the SDLC reads Trame's repository through GitHub's command line, with the token of whoever ships: what its run proves is the realization of the machine, which no scenario in memory runs. It passes whether or not the repository holds the settings, which it says.
 
@@ -1214,7 +1222,7 @@ Passed 20 November 2026 by claude.
 
 ### Into the main branch
 
-`IntoMain` · `src/sdlc.ts:413` · status: **unknown**
+`IntoMain` · `src/sdlc.ts:418` · status: **unknown**
 
 A pull request into main: it merges once it holds, as the repository's settings say (D1). The programs of the SDLC it reaches are those of this machine.
 
@@ -1285,7 +1293,7 @@ Shipped 19 November 2026 by claude; its dossier: `evidence/shipments/IntoMain-20
 
 ### The next generation
 
-`NextGeneration` · `src/sdlc.ts:386` · status: **held**
+`NextGeneration` · `src/sdlc.ts:391` · status: **held**
 
 The engine as the graph describes it now, frozen into the next generation and pinned by Trame and the example, the way a generation is made: what it must prove is derived from what the candidate reaches (the laws it plays, the scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand. The advance deploys it, and refuses a candidate the requirement "Accept a candidate" does not accept.
 
@@ -1413,7 +1421,7 @@ Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/NextGenerati
 
 ### The repository as decided
 
-`RepositorySet` · `src/sdlc.ts:565` · status: **unknown**
+`RepositorySet` · `src/sdlc.ts:570` · status: **unknown**
 
 Trame's repository on GitHub set as the graph decides (MainBranch): the repository read from GitHub first, then set by a program of the SDLC and read back. An administrator of the repository ships it, with their own token: ./trame.sh ship RepositorySet --by <name>.
 
@@ -1442,7 +1450,7 @@ Not shipped yet.
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:580` · status: **held**
+`RunnersWritten` · `src/sdlc.ts:585` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it.
 
@@ -1452,7 +1460,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-165fd51a.json`.
+Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-05-1e80748a.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)
@@ -1463,7 +1471,7 @@ Shipped 5 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritt
 
 ### The decisions of the architecture hold
 
-`ArchitectureApplied` · `src/sdlc.ts:104`
+`ArchitectureApplied` · `src/sdlc.ts:109`
 
 Every ADR a reached node applies holds: an ADR applied only by what proves nothing is a hole to close, not one to leave out of the policy.
 
@@ -1476,7 +1484,7 @@ Every ADR a reached node applies holds: an ADR applied only by what proves nothi
 
 ### The rules of the architecture hold
 
-`ArchitectureRuled` · `src/sdlc.ts:116`
+`ArchitectureRuled` · `src/sdlc.ts:121`
 
 Every rule of Trame's graph holds: none broken.
 
@@ -1489,7 +1497,7 @@ Every rule of Trame's graph holds: none broken.
 
 ### The candidate is checked by programs
 
-`CandidateChecked` · `src/sdlc.ts:110`
+`CandidateChecked` · `src/sdlc.ts:115`
 
 Every check of the candidate a program runs: a generation is advanced by a machine, not by hand.
 
@@ -1510,7 +1518,7 @@ Every check of the candidate a program runs: a generation is advanced by a machi
 
 ### Its callers identified
 
-`EngineCallersIdentified` · `src/sdlc.ts:129`
+`EngineCallersIdentified` · `src/sdlc.ts:134`
 
 Each command is for an audience that carries no identity (whoever is at the terminal, the operators of the project), or one that something identifies: an audience carrying an identity that nothing identifies keeps the generation (C6).
 
@@ -1525,7 +1533,7 @@ A gap it finds is an error of the graph.
 
 ### The packages are safe
 
-`EnginePackagesSafe` · `src/sdlc.ts:122`
+`EnginePackagesSafe` · `src/sdlc.ts:127`
 
 Every package the engine uses is installed at its version, without a known vulnerability.
 
@@ -1538,7 +1546,7 @@ Every package the engine uses is installed at its version, without a known vulne
 
 ### The engine is verified
 
-`EngineVerified` · `src/sdlc.ts:88`
+`EngineVerified` · `src/sdlc.ts:93`
 
 Every scenario that verifies code a generation reaches is played; an entry point or a function it reaches that no scenario verifies is an error of the graph: engine code nothing proves. A component is verified through its entry points.
 
@@ -1561,7 +1569,7 @@ A gap it finds is an error of the graph.
 
 ### The language serves what it says
 
-`LanguageServed` · `src/sdlc.ts:97`
+`LanguageServed` · `src/sdlc.ts:102`
 
 Every requirement of the goals the reached code serves holds, at any depth.
 
@@ -1576,7 +1584,7 @@ Every requirement of the goals the reached code serves holds, at any depth.
 
 ### How a generation is made
 
-`GenerationMode` · `src/sdlc.ts:137`
+`GenerationMode` · `src/sdlc.ts:142`
 
 The way Trame advances its engine: the code it reaches verified (a gap is an error), the goals it serves held, the decisions it applies held, the candidate checked by programs, the rules held, the packages safe, its callers identified; and the foundations, as always.
 
@@ -1590,7 +1598,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### How a change merges
 
-`MergeMode` · `src/sdlc.ts:406`
+`MergeMode` · `src/sdlc.ts:411`
 
 The way Trame takes a change into its main branch: the code it brings verified (a gap is an error), the rules held; and the foundations, as always. What the candidate of a generation proves besides is the advance's business.
 
@@ -1604,7 +1612,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### How the repository is set
 
-`SettingsMode` · `src/sdlc.ts:557`
+`SettingsMode` · `src/sdlc.ts:562`
 
 The way Trame sets its repository: the program that sets it verified (a gap is an error), the rules held, its callers identified; and the foundations, as always.
 

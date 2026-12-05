@@ -624,6 +624,15 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "sdlc.EnvironmentChecks": {
+      "messages": "0a44ee6d"
+    },
+    "sdlc.EnvironmentDecided": {
+      "constants": "6a09e667"
+    },
+    "sdlc.EnvironmentWords": {
+      "messages": "bef20d2a"
+    },
     "sdlc.MachineAskedFirst": {
       "statement": "a16e78e3",
       "context": "9efa99fe",
@@ -655,6 +664,13 @@
       "notAuthor": "6a09e667",
       "delegations": "6a09e667"
     },
+    "sdlc.PoseliaRepository": {
+      "statement": "ff058c89",
+      "value": "8b21e093",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
     "sdlc.PreviewOnGitHub": {
       "statement": "189d88c0",
       "value": "cb0fe4fc",
@@ -662,12 +678,42 @@
       "range": "6a09e667",
       "rejected": "59b7aa16"
     },
+    "sdlc.PreviewOnGitHubAmendment": {
+      "statement": "7d1841d6",
+      "owner": "0d9f0cbd",
+      "why": "d84e7967",
+      "from": "a451f177",
+      "until": "6a09e667",
+      "patch": "8c58422d",
+      "amends": "8d7f820f"
+    },
+    "sdlc.PublicEnvironment": {
+      "statement": "b48b4b3f",
+      "value": "597b1224",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "07df2140"
+    },
+    "sdlc.Publishers": {
+      "people": "b05317bb",
+      "notAuthor": "6a09e667",
+      "delegations": "f7a0e2c8"
+    },
     "sdlc.PullRequestsOnGitHub": {
       "statement": "9ee8b3f5",
       "value": "523079a6",
       "review": "6a09e667",
       "range": "6a09e667",
       "rejected": "20a27e26"
+    },
+    "sdlc.PullRequestsOnGitHubAmendment": {
+      "statement": "99c76333",
+      "owner": "0d9f0cbd",
+      "why": "57d2aae2",
+      "from": "a451f177",
+      "until": "6a09e667",
+      "patch": "69ebdd19",
+      "amends": "de1514e2"
     },
     "sdlc.SdlcChecks": {
       "messages": "8ddc6190"
