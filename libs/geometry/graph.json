@@ -37,7 +37,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
         "from": "registry"
       },
@@ -65,7 +65,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "147",
+        "version": "148",
         "joins": "language",
         "from": "registry"
       },
@@ -93,7 +93,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.38.0",
         "joins": "library",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "b2beae36"
+        "code": "0b01cf04"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

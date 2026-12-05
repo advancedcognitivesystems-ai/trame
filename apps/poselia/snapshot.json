@@ -3702,10 +3702,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.9.0"
+        "at": "../../ci/releases/0.10.0"
       }
     },
     {
@@ -3754,10 +3754,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "147",
+        "version": "148",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g147"
+        "at": "../../generations/g148"
       }
     },
     {
@@ -3793,10 +3793,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.38.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.37.0"
+        "at": "../../std/releases/0.38.0"
       }
     },
     {
@@ -5015,7 +5015,7 @@
       "id": "sdlc.PreviewScript",
       "kind": "artifact",
       "title": "The preview's script",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -5026,7 +5026,7 @@
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -5112,7 +5112,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -5131,7 +5131,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"

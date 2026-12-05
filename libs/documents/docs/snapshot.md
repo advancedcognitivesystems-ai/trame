@@ -1156,10 +1156,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.10.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.9.0
+- Its path: ../../ci/releases/0.10.0
 - Serves: Documents rendered once, for every project
 
 ### The judgment
@@ -1180,9 +1180,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 147
+- Version: 148
 - How it joins the graph: language
-- Its path: ../../generations/g147
+- Its path: ../../generations/g148
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1203,9 +1203,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.37.0
+- Version: 0.38.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.37.0
+- Its path: ../../std/releases/0.38.0
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page

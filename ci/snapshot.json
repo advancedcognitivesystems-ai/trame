@@ -746,10 +746,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "148",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g147"
+        "at": "../generations/g148"
       }
     },
     {
@@ -791,6 +791,19 @@
         "date": "2026-10-28",
         "what": "Writers that run a shipment elsewhere: a workflow of GitHub Actions and a Bash script, from the plan of the run the engine computes; a YAML document from nodes",
         "fingerprint": "1067bfe6fbe29aea",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_10_0",
+      "kind": "release",
+      "title": "Version 0.10.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.10.0",
+        "date": "2026-12-05",
+        "what": "A workflow runs the stages after its shipment, a job each behind its GitHub environment, the approval recorded as the approver's; the runner records as itself for the person who started it; GitHub attests what a job made (D2)",
+        "fingerprint": "7fbd9911a55d981e",
         "language": "shared"
       }
     },
@@ -941,7 +954,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -952,7 +965,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1148,9 +1161,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.38.0",
         "joins": "library",
-        "at": "../std/releases/0.37.0"
+        "at": "../std/releases/0.38.0"
       }
     },
     {
@@ -1398,6 +1411,16 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_10_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_10_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

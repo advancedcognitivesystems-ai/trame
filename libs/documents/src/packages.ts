@@ -10,13 +10,13 @@ import { RenderedOnce } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: the one whose views give
  * the documents the library renders.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "147", joins: "language", at: "../../generations/g147", serves: [RenderedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "148", joins: "language", at: "../../generations/g148", serves: [RenderedOnce] })
 
 /**
  * std
  * The library the renderers are written with: its structures, its standards, its patterns.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.37.0", joins: "library", at: "../../std/releases/0.37.0", serves: [RenderedOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.38.0", joins: "library", at: "../../std/releases/0.38.0", serves: [RenderedOnce] })
 
 /**
  * The library of continuous integration
@@ -24,7 +24,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.9.0", joins: "library", from: "path", at: "../../ci/releases/0.9.0",
+  owner: "trame", packageName: "ci", version: "0.10.0", joins: "library", from: "path", at: "../../ci/releases/0.10.0",
   serves: [RenderedOnce],
 })
 

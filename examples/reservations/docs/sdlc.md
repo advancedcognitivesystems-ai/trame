@@ -97,7 +97,7 @@ The programs that deploy the service, run by trame ship (or by a person): the fi
 As decided, and merged by GitHub once they hold as the pull requests' workflow says: unless they change what people decided; a person merges them when it says nothing.
 
 - Owner: karim
-- Parameters: `merging` ← [How we merge](#HowWeMerge) · `workflow` ← [How a pull request is checked on GitHub](#PullRequestsOnGitHub) · `ways` ← [How a pull request is merged](../../../ci/releases/0.7.0/docs/github.md#MergeWays)
+- Parameters: `merging` ← [How we merge](#HowWeMerge) · `workflow` ← [How a pull request is checked on GitHub](#PullRequestsOnGitHub) · `ways` ← [How a pull request is merged](../../../ci/releases/0.10.0/docs/github.md#MergeWays)
 - Body: inline, in the declaration
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Implements: [How pull requests are opened](../../../std/docs/commands.md#PullRequestSettings)
@@ -240,7 +240,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Media type: `application/yaml`
 
 - Owner: karim
-- Produced by: [A workflow of GitHub Actions](../../../ci/releases/0.7.0/docs/github.md#GitHubWorkflow)
+- Produced by: [A workflow of GitHub Actions](../../../ci/releases/0.10.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [Into the main branch](#IntoMain)
 - Its writer's settings: [How a pull request is checked on GitHub](#PullRequestsOnGitHub)
 - Shipped by: [The files that run it elsewhere](#RunnersWritten)

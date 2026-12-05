@@ -15,14 +15,14 @@
 The writers of the files that run a shipment elsewhere (GitHub Actions), at the version the project uses, by its path in Trame's repository: the workflow that checks each pull request is written from the graph.
 
 - Name: `ci`
-- Version: `0.9.0`
+- Version: `0.10.0`
 - Installed: Not installed in the project: its lockfile lists no ci
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../../ci/releases/0.9.0`
+- Its path: `../../ci/releases/0.10.0`
 
 - Owner: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path: the one whose views give the documents the library renders.
 
 - Name: `trame`
-- Version: `147`
+- Version: `148`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g147`
+- Its path: `../../generations/g148`
 
 - Owner: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
@@ -98,13 +98,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the renderers are written with: its structures, its standards, its patterns.
 
 - Name: `std`
-- Version: `0.37.0`
+- Version: `0.38.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.37.0`
+- Its path: `../../std/releases/0.38.0`
 
 - Owner: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
