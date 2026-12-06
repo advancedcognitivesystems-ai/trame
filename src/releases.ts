@@ -2268,3 +2268,18 @@ export const G152 = release({
   archive: "01254cf04a5f24ec",
   assembledBy: G151,
 })
+
+/**
+ * Generation 153
+ */
+export const G153 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g153",
+  date: "2026-12-06",
+  what: "an audience admits roles; the program asks a component's admission before the body of an entry point whose audience carries an identity, and gives the body the caller (C7)",
+  fingerprint: "5bc1afc069bc481e",
+  language: "shared",
+  archive: "956ce63cc2ddaed6",
+  assembledBy: G152,
+})
