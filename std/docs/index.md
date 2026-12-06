@@ -37,10 +37,10 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Library | Modules | Nodes | Open issues |
 |---|---|---|---|
-| [ci 0.12.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Packages, Continuous integration · Product, Continuous integration · Releases, Continuous integration · SDLC, Continuous integration · Shell, Continuous integration · What it takes, Continuous integration · YAML | 37 | 7 points to watch |
+| [ci 0.12.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Packages, Continuous integration · Product, Continuous integration · Releases, Continuous integration · SDLC, Continuous integration · Shell, Continuous integration · What it takes, Continuous integration · YAML | 37 | 8 points to watch |
 | [commands 0.7.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Packages, Commands · Product, Commands · Releases, Commands · Scenarios, Commands · SDLC, Commands · What it takes | 79 | 7 points to watch |
 | [documents 0.7.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · Packages, Documents · The page, Documents · Product, Documents · Releases, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · SDLC, Documents · What it takes, Documents · Terminal text | 237 | 8 points to watch |
-| [judgment 0.1.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Packages, Judgment · Product, Judgment · Rules, Judgment · Scenarios, Judgment · SDLC, Judgment · Seals, Judgment · What it takes | 82 | 6 points to watch |
+| [judgment 0.2.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Packages, Judgment · Product, Judgment · Releases, Judgment · Rules, Judgment · Scenarios, Judgment · SDLC, Judgment · Seals, Judgment · What it takes | 83 | 6 points to watch |
 | [team 0.1.0](../.trame/team/docs/index.md) | Team · Packages, Team · People, Team · Product, Team · SDLC | 12 | 4 points to watch |
 
 ## Open issues

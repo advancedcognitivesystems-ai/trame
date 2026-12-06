@@ -4418,10 +4418,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/judgment/releases/0.1.0"
+        "at": "../../libs/judgment/releases/0.2.0"
       },
       "diagnostics": []
     },
@@ -7023,7 +7023,7 @@
       "kind": "artifact",
       "title": "The preview's script",
       "source": "src/sdlc.ts:657",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -7033,16 +7033,14 @@
         "path": "scripts/ship-preview.sh",
         "code": "541d9b33"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
       "source": "src/sdlc.ts:641",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -7052,9 +7050,7 @@
         "path": "../../.github/workflows/poselia-preview.yml",
         "code": "8abe1493"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ProductServed",
@@ -7641,7 +7637,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:714",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -7651,9 +7647,7 @@
         "path": "../../.github/workflows/poselia-pull-request.yml",
         "code": "58cb3eb4"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ReadThePublicEnvironment",
@@ -7694,7 +7688,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:729",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -7709,11 +7703,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The preview's script is unknown",
-        "warning: To ship: The preview's workflow is unknown",
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunsComeBack",
@@ -7915,7 +7905,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ff12355e"
+        "code": "6488ae72"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

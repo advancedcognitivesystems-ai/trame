@@ -346,6 +346,18 @@ Release · `R0_1_0`
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-06
+- What changes: The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)
+- Fingerprint: c938ecab4d82b779
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
 ## Judgment · Rules
 
 ### As many links as asked
@@ -570,7 +582,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -578,7 +590,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

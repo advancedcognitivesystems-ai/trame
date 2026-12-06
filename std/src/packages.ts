@@ -40,6 +40,6 @@ export const People = pkg({
  * which left std at 0.35.0 (P4), at the version std's graph reads.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.1.0",
+  owner: "trame", packageName: "judgment", version: "0.2.0", joins: "library", from: "path", at: "../libs/judgment/releases/0.2.0",
   serves: [VersionsThatHold],
 })

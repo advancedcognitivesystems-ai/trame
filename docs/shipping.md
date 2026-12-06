@@ -105,7 +105,7 @@ What trame ship gives a program it runs (one that produces, checks or deploys) o
 What trame ship and trame evidence share: the fingerprint of an artefact on disk (the SHA-256 of a file; of the list of its files and theirs, for a directory; of a text, for a program bundled with what it imports), the fingerprint a check holds for (that of the artefacts it checks, as the check kind computes it), and the evidence added to the file already there (a piece of the same node, source, day, row, language and fingerprint replaces the one before; of another version, both are kept), each new record sealed, which the command writes.
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.41.1/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.41.1/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.41.1/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.1.0/docs/seals.md#Signatures)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.41.1/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.41.1/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.41.1/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.2.0/docs/seals.md#Signatures)
 - Body: `./code/commands/sdlc-evidence.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -143,7 +143,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Signatures](../libs/judgment/releases/0.1.0/docs/seals.md#Signatures) | [Attribution](../libs/judgment/releases/0.1.0/docs/seals.md#Attribution) | an implementation |
+| [Signatures](../libs/judgment/releases/0.2.0/docs/seals.md#Signatures) | [Attribution](../libs/judgment/releases/0.2.0/docs/seals.md#Attribution) | an implementation |
 
 Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.
 
@@ -155,7 +155,7 @@ Consequences: Each record carries its seal; the compiler counts a record only wh
 | No seal, a rule in AGENTS.md | a rule nobody checks protects nothing |
 
 - Decided by: trame
-- Chooses: [Attribution](../libs/judgment/releases/0.1.0/docs/seals.md#Attribution)
+- Chooses: [Attribution](../libs/judgment/releases/0.2.0/docs/seals.md#Attribution)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.41.1/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)

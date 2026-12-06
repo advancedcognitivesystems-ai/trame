@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| trame | 0 | 0 | 15 | 630 |
+| trame | 0 | 0 | 14 | 630 |
 
 <a id="Trame's maintainers"></a>
 
@@ -42,7 +42,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `package-newer` | judgment 0.2.0 is out, the reference names 0.1.0: trame upgrade judgment moves it | [The judgment](packages.md#Judgment) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The candidate engine](sdlc.md#EngineCandidate) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |

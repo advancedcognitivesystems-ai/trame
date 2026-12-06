@@ -42,4 +42,4 @@ export const People = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../judgment/releases/0.1.0", serves: [AskedOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.2.0", joins: "library", from: "path", at: "../judgment/releases/0.2.0", serves: [AskedOnce] })

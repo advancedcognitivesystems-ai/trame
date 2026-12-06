@@ -224,6 +224,6 @@ export const DocumentRenderers = pkg({
  * the version Trame uses, by its path in the repository.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "libs/judgment/releases/0.1.0",
+  owner: "trame", packageName: "judgment", version: "0.2.0", joins: "library", from: "path", at: "libs/judgment/releases/0.2.0",
   serves: [SingleSource],
 })

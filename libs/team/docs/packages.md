@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
 - Name: `judgment`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../judgment/releases/0.1.0`
+- Its path: `../judgment/releases/0.2.0`
 
 - Owner: trame
 - Serves: [Who acts is declared once](product.md#DeclaredOnce)

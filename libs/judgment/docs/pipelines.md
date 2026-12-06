@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 25 of 26 obligations hold.**
+> **The next version ships: every obligation holds.**
 
 For the target version.
 
@@ -14,7 +14,7 @@ Run elsewhere by [The pull requests' workflow](sdlc.md#PullRequestWorkflow), wri
 
 ```mermaid
 flowchart TB
-  n0["The judgment<br/><small>Artefact</small>"]:::unknown
+  n0["The judgment<br/><small>Artefact</small>"]:::held
   n1["Commands are made for each effect<br/><small>Scenario</small>"]:::held
   n2["Judged as the language says<br/><small>Scenario</small>"]:::held
   n3["Judged strictly<br/><small>Scenario</small>"]:::held
@@ -39,7 +39,7 @@ flowchart TB
   n22["A node reaches what it must<br/><small>Requirement</small>"]:::held
   n23["Effects a node may not have<br/><small>Requirement</small>"]:::held
   n24["Words of a vocabulary<br/><small>Requirement</small>"]:::held
-  n25["The next version<br/><small>Shipment</small>"]:::unknown
+  n25["The next version<br/><small>Shipment</small>"]:::held
   n25 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
@@ -52,9 +52,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 1 December 2026 by claude  |
+| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **held** | 6 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **held** | 6 December 2026 by claude  |
 | 4 | prove | [Commands are made for each effect](scenarios.md#CommandsMade) | — | [Its code verified](sdlc.md#CodeVerified) via [Commands](effects.md#Commands) | **held** |  |
 | 5 | prove | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | — | [Its code verified](sdlc.md#CodeVerified) via [As the language says](hardening.md#AsTheLanguageSays) | **held** |  |
 | 6 | prove | [Judged strictly](scenarios.md#JudgedStrictly) | — | [Its code verified](sdlc.md#CodeVerified) via [Every warning an error](hardening.md#EveryWarning) | **held** |  |
@@ -79,7 +79,7 @@ flowchart TB
 | 25 | prove | [A node reaches what it must](rules.md#Reaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 26 | prove | [Effects a node may not have](rules.md#WithoutEffects) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 27 | prove | [Words of a vocabulary](rules.md#WordsOf) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 28 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 1 December 2026 by claude `evidence/shipments/NextVersion-2026-12-01-2902365f.json` |
+| 28 | record | [The next version](sdlc.md#NextVersion) | — | — | **held** | 6 December 2026 by claude `evidence/shipments/NextVersion-2026-12-06-3f36a484.json` |
 
 `trame ship NextVersion --by <name>`
 

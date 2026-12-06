@@ -815,7 +815,7 @@ Consequences: A record that no longer matches its seal is an error naming it. Ho
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Evidence sealed by attribution](shipping.md#SealedByAttribution)
-- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.1.0/docs/seals.md#SealedWithWhatItSays)
+- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.2.0/docs/seals.md#SealedWithWhatItSays)
 
 <a id="AmendmentsBesideTheirValue"></a>
 

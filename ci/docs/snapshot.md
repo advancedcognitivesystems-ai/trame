@@ -318,10 +318,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.1.0
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.1.0
+- Its path: ../libs/judgment/releases/0.2.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### Trame

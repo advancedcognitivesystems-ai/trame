@@ -6081,14 +6081,12 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.1.0"
+        "at": "libs/judgment/releases/0.2.0"
       },
-      "diagnostics": [
-        "warning: judgment 0.2.0 is out, the reference names 0.1.0: trame upgrade judgment moves it"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.Machine",
@@ -11507,7 +11505,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "13875436"
+        "code": "7f05b30e"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11523,7 +11521,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "5e62149c"
+        "code": "e47eaec4"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -11580,7 +11578,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "5346da15"
+        "code": "399c338d"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -14204,7 +14202,7 @@
       },
       "result": {
         "path": "src",
-        "code": "8d2e4140"
+        "code": "393466a6"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

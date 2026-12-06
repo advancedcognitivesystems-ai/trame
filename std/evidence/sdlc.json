@@ -2027,6 +2027,17 @@
     "seal": "2e3e35e54dbd6e0e6bc8018acad3e14c69890df920f347b4836fb093526983bc"
   },
   {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-06",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "2b12d0fb",
+    "url": "evidence/shipments/RunnersWritten-2026-12-06-2b12d0fb.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "515491384abe5ff848508294683a8e8a349a9aaff52894fc70d7217fd764ea1f"
+  },
+  {
     "node": "sdlc.TheLibrary",
     "at": "2026-12-06",
     "source": "built",

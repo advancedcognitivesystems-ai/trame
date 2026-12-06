@@ -63,7 +63,7 @@ The program of a component for an environment, and its infrastructure, ready to 
 What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a command downloaded and whose attestation it verified: the records the project does not hold yet, refused whole when a seal does not match what a record says, and the dossiers of its shipments not there yet. It writes nothing: the command that asks records what it gives (since g149).
 
 - Owner: trame
-- Parameters: `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.41.1/docs/system.md#NodeEncodings) · `signatures` ← [Signatures](../libs/judgment/releases/0.1.0/docs/seals.md#Signatures) · `values` ← [Types of values](../std/releases/0.41.1/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.41.1/docs/system.md#NodeEncodings) · `signatures` ← [Signatures](../libs/judgment/releases/0.2.0/docs/seals.md#Signatures) · `values` ← [Types of values](../std/releases/0.41.1/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/bringing.ts` (typescript)
 - Effects: read
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)

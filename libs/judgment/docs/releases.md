@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Release
+## Releases
 
 <a id="R0_1_0"></a>
 
@@ -17,6 +17,22 @@ Everything that judges, out of std (P4): the families of obligations, the rules,
 - Version: `0.1.0`
 - Released on: 1 December 2026
 - Fingerprint: `0b873adac2fa8bc0`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_2_0"></a>
+
+### Version 0.2.0
+
+`R0_2_0` · `src/releases.ts:25`
+
+The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)
+
+- Version: `0.2.0`
+- Released on: 6 December 2026
+- Fingerprint: `c938ecab4d82b779`
 - Language: the repository's, shared
 
 - Released by: trame
