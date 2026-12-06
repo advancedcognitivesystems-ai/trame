@@ -19,6 +19,8 @@ export const Http = standard({
     scheme: { value: "http", meaning: "The scheme of HTTP addresses (§ 4.2.1)" },
     ok: { value: 200, meaning: "The request succeeded" },
     noContent: { value: 204, meaning: "The request succeeded, and there is nothing to send back" },
+    unauthorized: { value: 401, meaning: "Who calls is not known: the request carries no valid credentials (§ 15.5.2)" },
+    forbidden: { value: 403, meaning: "Who calls is known, and may not do this (§ 15.5.4)" },
     notFound: { value: 404, meaning: "The requested resource does not exist" },
     serverError: { value: 500, meaning: "The server failed" },
     unavailable: { value: 503, meaning: "The service cannot answer for now" },

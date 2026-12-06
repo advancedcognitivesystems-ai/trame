@@ -4,6 +4,17 @@
 
 ## Standard library · Access
 
+### Each caller is kept to their own records
+
+Architecture decision · `KeptToTheirOwn` · **held**
+
+- Decided by: trame
+- Context: An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.
+- Consequences: The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.
+- Rejected: The body checks the owner, a body that forgets shows another's records; The scope as a parameter of every port, each port would carry what only the store reads, and a body could pass another's
+- Serves: Who calls, named once
+- Applied by: Who calls, The caller of the request, The caller kept in memory
+
 ### An entry point says who may call it
 
 Architecture decision · `SaysItsAudience` · **held**
@@ -13,6 +24,28 @@ Architecture decision · `SaysItsAudience` · **held**
 - Consequences: Every entry point names its audience (an error otherwise); an audience nobody calls is for no trigger a person calls; an entry point that reaches records owned by a person or a tenant has an audience that carries one, or that reaches every owner's. A shipment whose policy applies Identified proves that each audience carrying an identity is identified where it runs (C7).
 - Rejected: Anyone by default, whatever is forgotten would be open, the classic hole; A role, as the SDLC's, a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time; A word of a vocabulary, a word cannot say what its callers carry, nor be read against what an entry point reaches
 - Serves: Who calls, named once
+
+### Who calls
+
+Port · `TheCaller`
+
+- Owner: trame
+- Declared effects: 
+
+### The caller kept in memory
+
+Function · `CallerInMemory` · **held**
+
+- Owner: trame
+- Serves: Who calls, named once
+- Implements: Who calls
+
+### The caller of the request
+
+Implementation · `CallerOfTheRequest`
+
+- Owner: trame
+- Implements: Who calls
 
 ### Anyone
 
@@ -866,10 +899,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 152
+- Version: 153
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g152
+- Its path: ../generations/g153
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2203,7 +2236,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
 
 ### The language of the library's scenarios
 
@@ -2287,7 +2320,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2341,6 +2374,16 @@ Environment · `Test`
 
 - Owner: trame
 - The build evaluates here: true
+
+### Who calls, kept in memory
+
+Scenario · `CallerKeptInMemory` · **held**
+
+- Owner: trame
+- Parameters: { scope: access.TheCaller, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
+- Verifies: The caller kept in memory
+- In: Test
+- Depends on: Who calls, What the library's scenarios are given, What the library's scenarios check
 
 ### The device, in memory
 
@@ -2484,7 +2527,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -2511,7 +2554,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -3499,7 +3542,7 @@ Standard · `Http`
 - Maintained by: trame
 - Source: RFC 9110 (semantics), RFC 9111 (caching), RFC 9112 (connections), RFC 6750 (bearer tokens)
 - Address: https://www.rfc-editor.org/rfc/rfc9110
-- Constants: { scheme: { value: http, meaning: The scheme of HTTP addresses (§ 4.2.1) }, ok: { value: 200, meaning: The request succeeded }, noContent: { value: 204, meaning: The request succeeded, and there is nothing to send back }, notFound: { value: 404, meaning: The requested resource does not exist }, serverError: { value: 500, meaning: The server failed }, unavailable: { value: 503, meaning: The service cannot answer for now }, post: { value: POST, meaning: Method: asks the server to act }, contentType: { value: content-type, meaning: Header: the media type of the body }, cacheControl: { value: cache-control, meaning: Header: the caching directives }, connection: { value: connection, meaning: Header: the options of the connection }, authorization: { value: authorization, meaning: Header: the credentials of the caller }, bearer: { value: Bearer , meaning: The scheme of a token and its space, before the token (RFC 6750, § 2.1) }, noCache: { value: no-cache, meaning: Directive: revalidate before any reuse }, keepAlive: { value: keep-alive, meaning: Option: keep the connection open } }
+- Constants: { scheme: { value: http, meaning: The scheme of HTTP addresses (§ 4.2.1) }, ok: { value: 200, meaning: The request succeeded }, noContent: { value: 204, meaning: The request succeeded, and there is nothing to send back }, unauthorized: { value: 401, meaning: Who calls is not known: the request carries no valid credentials (§ 15.5.2) }, forbidden: { value: 403, meaning: Who calls is known, and may not do this (§ 15.5.4) }, notFound: { value: 404, meaning: The requested resource does not exist }, serverError: { value: 500, meaning: The server failed }, unavailable: { value: 503, meaning: The service cannot answer for now }, post: { value: POST, meaning: Method: asks the server to act }, contentType: { value: content-type, meaning: Header: the media type of the body }, cacheControl: { value: cache-control, meaning: Header: the caching directives }, connection: { value: connection, meaning: Header: the options of the connection }, authorization: { value: authorization, meaning: Header: the credentials of the caller }, bearer: { value: Bearer , meaning: The scheme of a token and its space, before the token (RFC 6750, § 2.1) }, noCache: { value: no-cache, meaning: Directive: revalidate before any reuse }, keepAlive: { value: keep-alive, meaning: Option: keep the connection open } }
 - Serves: A published value is cited, not copied
 
 ### Media Queries Level 5

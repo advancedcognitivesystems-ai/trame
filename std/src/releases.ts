@@ -655,3 +655,16 @@ export const R0_41_1 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.42.0
+ */
+export const R0_42_0 = release({
+  owner: "trame",
+  version: "0.42.0",
+  date: "2026-12-06",
+  what: "Who calls while a body runs: TheCaller, its scope, CallerOfTheRequest and CallerInMemory; HTTP's 401 and 403 (C7)",
+  fingerprint: "8b4eee5a8bbd31bc",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

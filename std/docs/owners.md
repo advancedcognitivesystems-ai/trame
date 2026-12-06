@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 339 |
+| trame | 0 | 0 | 5 | 344 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,8 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
@@ -21,7 +23,11 @@
 | Node | Kind | State |
 |---|---|---|
 | [Anyone](access.md#Anyone) | Audience |  |
+| [The caller kept in memory](access.md#CallerInMemory) | Function | **held** |
+| [The caller of the request](access.md#CallerOfTheRequest) | Implementation |  |
+| [Each caller is kept to their own records](access.md#KeptToTheirOwn) | Architecture decision | **held** |
 | [An entry point says who may call it](access.md#SaysItsAudience) | Architecture decision | **held** |
+| [Who calls](access.md#TheCaller) | Port |  |
 | [The operators](access.md#TheOperators) | Audience |  |
 | [The system](access.md#TheSystem) | Audience |  |
 | [Counts](algebra.md#Counts) | Algebraic structure | **held** |
@@ -225,6 +231,7 @@
 | [The standard output](running.md#StandardOutput) | Implementation |  |
 | [The clock](running.md#TheClock) | Port |  |
 | [Timers](running.md#Waiting) | Port |  |
+| [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | Scenario | **held** |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |
@@ -261,10 +268,10 @@
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |

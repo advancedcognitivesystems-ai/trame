@@ -33,6 +33,7 @@ import { Counts, Sequences } from "./algebra"
 import { ExitStatus, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { AsTheLanguageSays } from "#judgment/hardening"
+import { TheCaller, CallerInMemory } from "./access"
 import type { EnvironmentSettings, RepositorySettings, RepositoryState } from "./repository"
 
 // What the library offers to scenarios is code like the rest: its realizations kept in memory are played here, against
@@ -53,7 +54,7 @@ export const InMemory = binding({
   owner: "trame",
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
-    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory,
+    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -120,6 +121,7 @@ export const ScenarioChecks = catalog({
     languageRead: (language: string) => `The engine loads ${language}'s grammar and its queries, which use only the predicates tree-sitter evaluates`,
     textReadBack: () => "A style sheet written is read back: the variables it uses are those it writes; one cut short does not follow the grammar",
     clockStopped: () => "The clock of the scenarios shows one instant, always",
+    callerKept: () => "Within a scope, the work reads its caller; after it, and after work that fails, the scope before it is back",
     siteNeedsAPerson: () => "Without a person to make it for, no site is made, and the library says how to name them",
     siteMade: () => "Each project's graph is exported into the site from its directory, then the app is delivered and shipped to the site for the same person, and its file is served there",
     siteStops: () => "A step that fails stops the site there, and the library says which",
@@ -177,6 +179,7 @@ export const ScenarioData = decision<{
   environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[] }
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
+  callers: { person: string; other: string }
   site: { settings: SiteWay; by: string; person: string; page: string; app: string; exports: { dir: string; page: string }[]; served: string }
   bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; unattested: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
   sheet: { written: string; cut: string }
@@ -233,6 +236,7 @@ export const ScenarioData = decision<{
       order: ["app", "lib", "example", "project"],
       moves: { dir: "apps/app", path: "apps/app/trame.json", to: "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}" },
     },
+    callers: { person: "ada", other: "grace" },
     site: {
       settings: {
         engine: { launcher: "trame.sh", export: "export", deliver: "deliver", ship: "ship", by: "--by", for: "--for" },
@@ -388,6 +392,37 @@ export const MergedOnceItHolds = scenario({
       branches.checkedOut() === way.base)
     const again = await merge({ params: { command: name }, body: { args: [String(number)] } })
     check(checks.mergedOnce(), again.status === exit.failure && said(again).includes(say.notOpen(number)) && counts.single(pulls.merged()))
+  },
+})
+
+/**
+ * Who calls, kept in memory
+ * Outside any scope nobody calls; within one, the work and what it awaits read its caller; after it, and after work that
+ * fails, the scope before it is back.
+ */
+export const CallerKeptInMemory = scenario({
+  owner: "trame",
+  verifies: [CallerInMemory],
+  env: Test,
+  deps: { scope: TheCaller, data: ScenarioData, checks: ScenarioChecks },
+  body: ({ scope, data, checks }) => async (check) => {
+    const { person, other } = data.callers
+    const outer = { caller: { person, roles: [] }, everyOwner: false }
+    const inner = { caller: { person: other, roles: [] }, everyOwner: true }
+    const before = scope.current()
+    const seen = await scope.within(outer, async () => {
+      const first = scope.current()?.caller.person
+      let failed = false
+      try {
+        await scope.within(inner, async () => {
+          throw new Error(other)
+        })
+      } catch {
+        failed = true
+      }
+      return { first, failed, after: scope.current()?.caller.person }
+    })
+    check(checks.callerKept(), before === undefined && seen.first === person && seen.failed && seen.after === person && scope.current() === undefined)
   },
 })
 

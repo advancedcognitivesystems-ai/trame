@@ -15,7 +15,7 @@
 The audiences every project names its entry points for (anyone, the system, the operators) are written once, with what they carry and what they reach.
 
 - Owner: trame
-- Served by: [Anyone](access.md#Anyone), [An entry point says who may call it](access.md#SaysItsAudience), [The operators](access.md#TheOperators), [The system](access.md#TheSystem), [Version 0.35.0](releases.md#R0_35_0), [Version 0.36.0](releases.md#R0_36_0), [Version 0.36.1](releases.md#R0_36_1), [Version 0.37.0](releases.md#R0_37_0), [Version 0.38.0](releases.md#R0_38_0), [Version 0.39.0](releases.md#R0_39_0), [Version 0.39.1](releases.md#R0_39_1), [Version 0.40.0](releases.md#R0_40_0), [Version 0.41.0](releases.md#R0_41_0), [Version 0.41.1](releases.md#R0_41_1)
+- Served by: [Anyone](access.md#Anyone), [The caller kept in memory](access.md#CallerInMemory), [Each caller is kept to their own records](access.md#KeptToTheirOwn), [An entry point says who may call it](access.md#SaysItsAudience), [The operators](access.md#TheOperators), [The system](access.md#TheSystem), [Version 0.35.0](releases.md#R0_35_0), [Version 0.36.0](releases.md#R0_36_0), [Version 0.36.1](releases.md#R0_36_1), [Version 0.37.0](releases.md#R0_37_0), [Version 0.38.0](releases.md#R0_38_0), [Version 0.39.0](releases.md#R0_39_0), [Version 0.39.1](releases.md#R0_39_1), [Version 0.40.0](releases.md#R0_40_0), [Version 0.41.0](releases.md#R0_41_0), [Version 0.41.1](releases.md#R0_41_1)
 
 <a id="ChosenCommands"></a>
 

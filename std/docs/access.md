@@ -4,13 +4,34 @@
 
 > **Nothing to report**
 
-## Architecture decision
+## Architecture decisions
+
+<a id="KeptToTheirOwn"></a>
+
+### Each caller is kept to their own records
+
+`KeptToTheirOwn` · `src/access.ts:118` · status: **held**
+
+The body of an entry point whose audience carries an identity runs within its caller's scope, which what keeps records reads: a caller reaches only their own, unless their audience reaches every owner's (C7).
+
+Context: An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.
+
+Consequences: The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.
+
+| Rejected | Why |
+|---|---|
+| The body checks the owner | a body that forgets shows another's records |
+| The scope as a parameter of every port | each port would carry what only the store reads, and a body could pass another's |
+
+- Decided by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed)
+- Applied by: [Who calls](#TheCaller), [The caller of the request](#CallerOfTheRequest), [The caller kept in memory](#CallerInMemory)
 
 <a id="SaysItsAudience"></a>
 
 ### An entry point says who may call it
 
-`SaysItsAudience` · `src/access.ts:39` · status: **held**
+`SaysItsAudience` · `src/access.ts:43` · status: **held**
 
 Each entry point names its audience, and the graph checks it against what the entry point reaches: records that belong to someone (a person, a tenant) ask an audience that carries that identity.
 
@@ -28,13 +49,80 @@ Consequences: Every entry point names its audience (an error otherwise); an audi
 - Serves: [Who calls, named once](product.md#CallersNamed)
 - Applied by: [Who calls a shipment's programs is identified](../.trame/judgment/docs/obligations.md#Identified)
 
+## Port
+
+<a id="TheCaller"></a>
+
+### Who calls
+
+`TheCaller` · `src/access.ts:78`
+
+The caller of the body running now, and whether their audience reaches every owner's records: what keeps each one to their own records, as PostgreSQL's row-level security does.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [The caller kept in memory](#CallerInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Implemented by: [The caller kept in memory](#CallerInMemory), [The caller of the request](#CallerOfTheRequest)
+- Applies: [Each caller is kept to their own records](#KeptToTheirOwn)
+- Used by: [Who calls, kept in memory](scenarios.md#CallerKeptInMemory)
+
+## Function
+
+<a id="CallerInMemory"></a>
+
+### The caller kept in memory
+
+`CallerInMemory` · `src/access.ts:94` · status: **held**
+
+In a scenario, the scope is the one set around the work running now, restored after it.
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [Who calls, named once](product.md#CallersNamed)
+- Implements: [Who calls](#TheCaller)
+- Applies: [Each caller is kept to their own records](#KeptToTheirOwn)
+- Verified by: [Who calls, kept in memory](scenarios.md#CallerKeptInMemory)
+- Chosen by: [In memory](scenarios.md#InMemory)
+
+## Implementation
+
+<a id="CallerOfTheRequest"></a>
+
+### The caller of the request
+
+`CallerOfTheRequest` · `src/access.ts:85`
+
+On a machine, the scope follows the work it was given to, through what it awaits (Node.js's AsyncLocalStorage): requests served together each keep their own caller.
+
+- Owner: trame
+- Body: `./code/access/caller-of-the-request.ts` (typescript)
+- Implements: [Who calls](#TheCaller)
+- Applies: [Each caller is kept to their own records](#KeptToTheirOwn)
+
 ## Audiences
 
 <a id="Anyone"></a>
 
 ### Anyone
 
-`Anyone` · `src/access.ts:18`
+`Anyone` · `src/access.ts:22`
 
 Whoever reaches the entry point, unidentified: on a network, anyone on it; on a machine, whoever has a terminal there; on a device, whoever holds it.
 
@@ -48,7 +136,7 @@ Whoever reaches the entry point, unidentified: on a network, anyone on it; on a 
 
 ### The operators
 
-`TheOperators` · `src/access.ts:32`
+`TheOperators` · `src/access.ts:36`
 
 The people who run the product's machines and its deployments: they reach every record, whoever owns it, as the owner of a database bypasses its row-level security. A deployment that prepares the tables, a check that opens a page.
 
@@ -63,7 +151,7 @@ The people who run the product's machines and its deployments: they reach every 
 
 ### The system
 
-`TheSystem` · `src/access.ts:25`
+`TheSystem` · `src/access.ts:29`
 
 Nobody calls: a schedule, a message. An entry point a person triggers (a request, a command, a page) is for someone, not for it.
 

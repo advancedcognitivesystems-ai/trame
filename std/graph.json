@@ -5,9 +5,52 @@
       "id": "access.Anyone",
       "kind": "audience",
       "title": "Anyone",
-      "source": "src/access.ts:18",
+      "source": "src/access.ts:22",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "access.CallerInMemory",
+      "kind": "function",
+      "title": "The caller kept in memory",
+      "source": "src/access.ts:94",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "access.CallerOfTheRequest",
+      "kind": "implementation",
+      "title": "The caller of the request",
+      "source": "src/access.ts:85",
+      "fields": {
+        "owner": "trame",
+        "body": {
+          "file": "./code/access/caller-of-the-request.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "access.KeptToTheirOwn",
+      "kind": "adr",
+      "title": "Each caller is kept to their own records",
+      "source": "src/access.ts:118",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.",
+        "consequences": "The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.",
+        "rejected": {
+          "The body checks the owner": "a body that forgets shows another's records",
+          "The scope as a parameter of every port": "each port would carry what only the store reads, and a body could pass another's"
+        }
       },
       "diagnostics": []
     },
@@ -15,7 +58,7 @@
       "id": "access.SaysItsAudience",
       "kind": "adr",
       "title": "An entry point says who may call it",
-      "source": "src/access.ts:39",
+      "source": "src/access.ts:43",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -30,10 +73,21 @@
       "diagnostics": []
     },
     {
+      "id": "access.TheCaller",
+      "kind": "port",
+      "title": "Who calls",
+      "source": "src/access.ts:78",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "access.TheOperators",
       "kind": "audience",
       "title": "The operators",
-      "source": "src/access.ts:32",
+      "source": "src/access.ts:36",
       "fields": {
         "owner": "trame",
         "everyOwner": true
@@ -44,7 +98,7 @@
       "id": "access.TheSystem",
       "kind": "audience",
       "title": "The system",
-      "source": "src/access.ts:25",
+      "source": "src/access.ts:29",
       "fields": {
         "owner": "trame",
         "system": true
@@ -3619,10 +3673,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "152",
+        "version": "153",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g152"
+        "at": "../generations/g153"
       },
       "diagnostics": []
     },
@@ -6212,10 +6266,33 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.CallerKeptInMemory",
+      "kind": "scenario",
+      "title": "Who calls, kept in memory",
+      "source": "src/scenarios.ts:403",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "scope": "access.TheCaller",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Within a scope, the work reads its caller; after it, and after work that fails, the scope before it is back",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
-      "source": "src/scenarios.ts:606",
+      "source": "src/scenarios.ts:641",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6257,7 +6334,7 @@
       "id": "scenarios.DrawsKeepTheirPromise",
       "kind": "scenario",
       "title": "Seeded draws keep their promise",
-      "source": "src/scenarios.ts:578",
+      "source": "src/scenarios.ts:613",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6293,7 +6370,7 @@
       "id": "scenarios.EnvironmentInMemoryKeeps",
       "kind": "scenario",
       "title": "An environment kept in memory",
-      "source": "src/scenarios.ts:555",
+      "source": "src/scenarios.ts:590",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6326,7 +6403,7 @@
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
-      "source": "src/scenarios.ts:729",
+      "source": "src/scenarios.ts:764",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6338,7 +6415,7 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:815",
+      "source": "src/scenarios.ts:850",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6355,7 +6432,7 @@
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "In memory",
-      "source": "src/scenarios.ts:52",
+      "source": "src/scenarios.ts:53",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6367,7 +6444,7 @@
       "id": "scenarios.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:95",
+      "source": "src/scenarios.ts:96",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6379,7 +6456,7 @@
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
-      "source": "src/scenarios.ts:666",
+      "source": "src/scenarios.ts:701",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6418,7 +6495,7 @@
       "id": "scenarios.LinesReadAnswersWritten",
       "kind": "scenario",
       "title": "A command's line read, its answer written",
-      "source": "src/scenarios.ts:773",
+      "source": "src/scenarios.ts:808",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6455,7 +6532,7 @@
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
-      "source": "src/scenarios.ts:359",
+      "source": "src/scenarios.ts:363",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6492,7 +6569,7 @@
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
-      "source": "src/scenarios.ts:492",
+      "source": "src/scenarios.ts:527",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6529,7 +6606,7 @@
       "id": "scenarios.PullRequestOpened",
       "kind": "scenario",
       "title": "A pull request opened",
-      "source": "src/scenarios.ts:321",
+      "source": "src/scenarios.ts:325",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6569,7 +6646,7 @@
       "id": "scenarios.ReadInTheEngine",
       "kind": "binding",
       "title": "Read by the engine that builds",
-      "source": "src/scenarios.ts:82",
+      "source": "src/scenarios.ts:83",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6581,7 +6658,7 @@
       "id": "scenarios.RepositoryInMemoryKeeps",
       "kind": "scenario",
       "title": "A repository kept in memory",
-      "source": "src/scenarios.ts:531",
+      "source": "src/scenarios.ts:566",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6611,7 +6688,7 @@
       "id": "scenarios.RunningInMemory",
       "kind": "scenario",
       "title": "Running, in memory",
-      "source": "src/scenarios.ts:688",
+      "source": "src/scenarios.ts:723",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6658,7 +6735,7 @@
       "id": "scenarios.RunsBroughtBackWhenAttested",
       "kind": "scenario",
       "title": "A run brought back only when GitHub attests it",
-      "source": "src/scenarios.ts:400",
+      "source": "src/scenarios.ts:435",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6704,7 +6781,7 @@
       "id": "scenarios.ScenarioBringingBack",
       "kind": "function",
       "title": "Where the scenarios' runs are brought back from",
-      "source": "src/scenarios.ts:286",
+      "source": "src/scenarios.ts:290",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6719,7 +6796,7 @@
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:112",
+      "source": "src/scenarios.ts:113",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6730,7 +6807,7 @@
       "id": "scenarios.ScenarioCommand",
       "kind": "decision",
       "title": "A command's line, in the scenarios",
-      "source": "src/scenarios.ts:742",
+      "source": "src/scenarios.ts:777",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6813,7 +6890,7 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:168",
+      "source": "src/scenarios.ts:170",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7021,6 +7098,10 @@
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
             }
           },
+          "callers": {
+            "person": "ada",
+            "other": "grace"
+          },
           "site": {
             "settings": {
               "engine": {
@@ -7137,7 +7218,7 @@
       "id": "scenarios.ScenarioLanguage",
       "kind": "decision",
       "title": "The language of the library's scenarios",
-      "source": "src/scenarios.ts:107",
+      "source": "src/scenarios.ts:108",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7150,7 +7231,7 @@
       "id": "scenarios.ScenarioPropagation",
       "kind": "function",
       "title": "How the scenarios' versions are carried",
-      "source": "src/scenarios.ts:276",
+      "source": "src/scenarios.ts:280",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7165,7 +7246,7 @@
       "id": "scenarios.ScenarioPullRequests",
       "kind": "function",
       "title": "How the scenarios' pull requests are opened",
-      "source": "src/scenarios.ts:266",
+      "source": "src/scenarios.ts:270",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7180,7 +7261,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:306",
+      "source": "src/scenarios.ts:310",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7192,7 +7273,7 @@
       "id": "scenarios.ScenarioSite",
       "kind": "function",
       "title": "How the scenarios' site is made",
-      "source": "src/scenarios.ts:296",
+      "source": "src/scenarios.ts:300",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7207,7 +7288,7 @@
       "id": "scenarios.SiteMadeFromItsProjects",
       "kind": "scenario",
       "title": "A site made from its projects",
-      "source": "src/scenarios.ts:456",
+      "source": "src/scenarios.ts:491",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7243,7 +7324,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:46",
+      "source": "src/scenarios.ts:47",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -7254,7 +7335,7 @@
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
-      "source": "src/scenarios.ts:640",
+      "source": "src/scenarios.ts:675",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7284,7 +7365,7 @@
       "id": "scenarios.WaitingAsAPersonWould",
       "kind": "binding",
       "title": "Waiting on the machine",
-      "source": "src/scenarios.ts:68",
+      "source": "src/scenarios.ts:69",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7353,6 +7434,11 @@
       "result": {
         "derived": [
           {
+            "node": "access.KeptToTheirOwn",
+            "via": "access.CallerInMemory",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
             "node": "commands.CommandsOfALibrary",
             "via": "commands.LibraryCommands",
             "obligation": "sdlc.DecisionsApplied"
@@ -7401,6 +7487,11 @@
             "node": "tooling.ToolingAsPorts",
             "via": "tooling.BrowserInMemory",
             "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "scenarios.CallerKeptInMemory",
+            "via": "access.CallerInMemory",
+            "obligation": "sdlc.FunctionsVerified"
           },
           {
             "node": "scenarios.DrawsKeepTheirPromise",
@@ -7523,7 +7614,11 @@
         "reached": [
           "sdlc.TheLibrary",
           "access.Anyone",
+          "access.CallerInMemory",
+          "access.CallerOfTheRequest",
+          "access.KeptToTheirOwn",
           "access.SaysItsAudience",
+          "access.TheCaller",
           "access.TheOperators",
           "access.TheSystem",
           "algebra.Counts",
@@ -7677,6 +7772,7 @@
           "running.StandardOutput",
           "running.TheClock",
           "running.Waiting",
+          "scenarios.CallerKeptInMemory",
           "scenarios.DeviceInMemory",
           "scenarios.DrawsKeepTheirPromise",
           "scenarios.EnvironmentInMemoryKeeps",
@@ -7863,7 +7959,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:113",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -7873,7 +7969,9 @@
         "path": "../.github/workflows/std-pull-request.yml",
         "code": "f921acfb"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -7900,7 +7998,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:127",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -7913,7 +8011,9 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
@@ -7928,7 +8028,7 @@
       },
       "result": {
         "path": "src",
-        "code": "cc3627fd"
+        "code": "55bbf6c7"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -10544,7 +10644,7 @@
       "id": "web.CssomView",
       "kind": "standard",
       "title": "CSSOM View",
-      "source": "src/web.ts:123",
+      "source": "src/web.ts:125",
       "fields": {
         "owner": "trame",
         "source": "W3C, CSSOM View Module: § 5 the ScrollIntoViewOptions dictionary and the ScrollBehavior enumeration",
@@ -10587,6 +10687,14 @@
           "noContent": {
             "value": 204,
             "meaning": "The request succeeded, and there is nothing to send back"
+          },
+          "unauthorized": {
+            "value": 401,
+            "meaning": "Who calls is not known: the request carries no valid credentials (§ 15.5.2)"
+          },
+          "forbidden": {
+            "value": 403,
+            "meaning": "Who calls is known, and may not do this (§ 15.5.4)"
           },
           "notFound": {
             "value": 404,
@@ -10640,7 +10748,7 @@
       "id": "web.MediaQueries5",
       "kind": "standard",
       "title": "Media Queries Level 5",
-      "source": "src/web.ts:139",
+      "source": "src/web.ts:141",
       "fields": {
         "owner": "trame",
         "source": "W3C, Media Queries Level 5: § 12.1 prefers-reduced-motion",
@@ -10662,7 +10770,7 @@
       "id": "web.MediaTypes",
       "kind": "standard",
       "title": "Media types",
-      "source": "src/web.ts:40",
+      "source": "src/web.ts:42",
       "fields": {
         "owner": "trame",
         "source": "IANA media types registry; RFC 6838; RFC 8259, § 11 (application/json); RFC 7763 (text/markdown); RFC 2046, § 4.1.3 (text/plain); WHATWG HTML (text/event-stream)",
@@ -10700,7 +10808,7 @@
       "id": "web.ScreenWakeLockApi",
       "kind": "standard",
       "title": "Screen Wake Lock API",
-      "source": "src/web.ts:154",
+      "source": "src/web.ts:156",
       "fields": {
         "owner": "trame",
         "source": "W3C, Screen Wake Lock API: § 4 The WakeLockType enumeration",
@@ -10718,7 +10826,7 @@
       "id": "web.ServerSentEvents",
       "kind": "standard",
       "title": "Server-sent events",
-      "source": "src/web.ts:78",
+      "source": "src/web.ts:80",
       "fields": {
         "owner": "trame",
         "source": "WHATWG HTML, § Server-sent events",
@@ -10752,7 +10860,7 @@
       "id": "web.UiEvents",
       "kind": "standard",
       "title": "UI events",
-      "source": "src/web.ts:97",
+      "source": "src/web.ts:99",
       "fields": {
         "owner": "trame",
         "source": "W3C, UI Events (§ 3.4 mouse events, § 3.3 focus events, § 3.6 keyboard events), Pointer Events (pointerdown), and the HTML Living Standard (input, change, DOMContentLoaded)",
@@ -10818,7 +10926,7 @@
       "id": "web.Uri",
       "kind": "standard",
       "title": "URI",
-      "source": "src/web.ts:59",
+      "source": "src/web.ts:61",
       "fields": {
         "owner": "trame",
         "source": "RFC 3986, § 3 Syntax components and § 4.2 Relative reference; RFC 6761 (localhost)",
@@ -10856,7 +10964,7 @@
       "id": "web.WebAudioApi",
       "kind": "standard",
       "title": "Web Audio API",
-      "source": "src/web.ts:185",
+      "source": "src/web.ts:187",
       "fields": {
         "owner": "trame",
         "source": "W3C, Web Audio API 1.1: § 1.2.4 AudioContextLatencyCategory",
@@ -10874,7 +10982,7 @@
       "id": "web.WebSpeechApi",
       "kind": "standard",
       "title": "Web Speech API",
-      "source": "src/web.ts:169",
+      "source": "src/web.ts:171",
       "fields": {
         "owner": "trame",
         "source": "W3C Community Group, Web Speech API: § 4.2.9 SpeechSynthesisErrorEvent",
@@ -10898,6 +11006,41 @@
       "from": "access.Anyone",
       "to": "product.CallersNamed",
       "kind": "serves"
+    },
+    {
+      "from": "access.CallerInMemory",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "access.CallerInMemory",
+      "to": "access.TheCaller",
+      "kind": "implements"
+    },
+    {
+      "from": "access.CallerOfTheRequest",
+      "to": "access.TheCaller",
+      "kind": "implements"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.TheCaller",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.CallerOfTheRequest",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.CallerInMemory",
+      "kind": "appliedBy"
     },
     {
       "from": "access.SaysItsAudience",
@@ -14100,6 +14243,31 @@
       "kind": "implements"
     },
     {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "access.CallerInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "access.TheCaller",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.DeviceInMemory",
       "to": "platform.MemoryPreferences",
       "kind": "verifies"
@@ -14372,6 +14540,11 @@
     {
       "from": "scenarios.InMemory",
       "to": "engine.EvidenceInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "access.CallerInMemory",
       "kind": "chooses"
     },
     {

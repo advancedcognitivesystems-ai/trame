@@ -10,6 +10,43 @@
       }
     },
     {
+      "id": "access.CallerInMemory",
+      "kind": "function",
+      "title": "The caller kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "access.CallerOfTheRequest",
+      "kind": "implementation",
+      "title": "The caller of the request",
+      "fields": {
+        "owner": "trame",
+        "body": {
+          "file": "./code/access/caller-of-the-request.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "access.KeptToTheirOwn",
+      "kind": "adr",
+      "title": "Each caller is kept to their own records",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.",
+        "consequences": "The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.",
+        "rejected": {
+          "The body checks the owner": "a body that forgets shows another's records",
+          "The scope as a parameter of every port": "each port would carry what only the store reads, and a body could pass another's"
+        }
+      }
+    },
+    {
       "id": "access.SaysItsAudience",
       "kind": "adr",
       "title": "An entry point says who may call it",
@@ -23,6 +60,15 @@
           "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
           "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
         }
+      }
+    },
+    {
+      "id": "access.TheCaller",
+      "kind": "port",
+      "title": "Who calls",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -2680,10 +2726,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "152",
+        "version": "153",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g152"
+        "at": "../generations/g153"
       }
     },
     {
@@ -4998,6 +5044,21 @@
       }
     },
     {
+      "id": "scenarios.CallerKeptInMemory",
+      "kind": "scenario",
+      "title": "Who calls, kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "scope": "access.TheCaller",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
@@ -5586,6 +5647,10 @@
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
             }
           },
+          "callers": {
+            "person": "ada",
+            "other": "grace"
+          },
           "site": {
             "settings": {
               "engine": {
@@ -5906,7 +5971,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -5933,7 +5998,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8016,6 +8081,14 @@
             "value": 204,
             "meaning": "The request succeeded, and there is nothing to send back"
           },
+          "unauthorized": {
+            "value": 401,
+            "meaning": "Who calls is not known: the request carries no valid credentials (§ 15.5.2)"
+          },
+          "forbidden": {
+            "value": 403,
+            "meaning": "Who calls is known, and may not do this (§ 15.5.4)"
+          },
           "notFound": {
             "value": 404,
             "meaning": "The requested resource does not exist"
@@ -8309,6 +8382,41 @@
       "from": "access.Anyone",
       "to": "product.CallersNamed",
       "kind": "serves"
+    },
+    {
+      "from": "access.CallerInMemory",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "access.CallerInMemory",
+      "to": "access.TheCaller",
+      "kind": "implements"
+    },
+    {
+      "from": "access.CallerOfTheRequest",
+      "to": "access.TheCaller",
+      "kind": "implements"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.TheCaller",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.CallerOfTheRequest",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.CallerInMemory",
+      "kind": "appliedBy"
     },
     {
       "from": "access.SaysItsAudience",
@@ -11501,6 +11609,31 @@
       "kind": "implements"
     },
     {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "access.CallerInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "access.TheCaller",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.DeviceInMemory",
       "to": "platform.MemoryPreferences",
       "kind": "verifies"
@@ -11773,6 +11906,11 @@
     {
       "from": "scenarios.InMemory",
       "to": "engine.EvidenceInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "access.CallerInMemory",
       "kind": "chooses"
     },
     {
