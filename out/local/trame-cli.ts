@@ -26,13 +26,13 @@ import { SeverityOrder } from "../../src/product.ts"
 import { ShipOnlyWhatHolds } from "../../src/shipping.ts"
 import { LiteralRoles } from "../../src/syntax.ts"
 import { HclAttribute, HclComment, HclString, HclValue, ModuleBlock } from "../../src/terraform.ts"
-import { LineWords } from "../../std/releases/0.37.0/src/tooling.ts"
-import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../std/releases/0.37.0/src/typescript.ts"
+import { LineWords } from "../../std/releases/0.40.0/src/tooling.ts"
+import { ArrayLiteral, AsExpression, Assignment, AsyncBlockFunction, Await, Call, ConstDeclaration, DefaultImport, DocBlock, ExportDeclaration, IfStatement, InlineArray, LineComment, MemberAccess, ModuleTitle, NamedImport, ObjectBlock, ObjectLiteral, ObjectType, OptionalAccess, OptionalPropertySignature, Parenthesized, Property, StrictInequality, StringLiteral, UnionType } from "../../std/releases/0.40.0/src/typescript.ts"
 import body_nodeTerminal from "../../src/code/platform/terminal.ts"
 import body_nodeCommandLine from "../../src/code/platform/command-line.ts"
-import body_valueTypes from "../../std/releases/0.37.0/src/code/algebra/values.ts"
+import body_valueTypes from "../../std/releases/0.40.0/src/code/algebra/values.ts"
 import body_cycles from "../../src/code/engine/cycles.ts"
-import body_counts from "../../std/releases/0.37.0/src/code/algebra/counts.ts"
+import body_counts from "../../std/releases/0.40.0/src/code/algebra/counts.ts"
 import body_tramePrelude from "../../src/code/platform/prelude.ts"
 import body_tsxLoader from "../../src/code/platform/tsx-loader.ts"
 import body_diskReading from "../../src/code/platform/disk-reading.ts"
@@ -41,8 +41,8 @@ import body_realTypeScript from "../../src/code/platform/typescript.ts"
 import body_resultsInTheProcess from "../../src/code/platform/kept-results.ts"
 import body_project from "../../src/code/engine/project.ts"
 import body_nodeHashing from "../../src/code/platform/hashing.ts"
-import body_sequences from "../../std/releases/0.37.0/src/code/algebra/sequences.ts"
-import body_texts from "../../std/releases/0.37.0/src/code/algebra/texts.ts"
+import body_sequences from "../../std/releases/0.40.0/src/code/algebra/sequences.ts"
+import body_texts from "../../std/releases/0.40.0/src/code/algebra/texts.ts"
 import body_engineFingerprint from "../../src/code/engine/engine-fingerprint.ts"
 import body_runsOnDisk from "../../src/code/platform/runs-on-disk.ts"
 import body_staticAnalysis from "../../src/code/engine/static-analysis.ts"
@@ -100,7 +100,7 @@ import body_answersAtATerminal from "../../libs/documents/releases/0.7.0/src/cod
 import body_mermaidDiagrams from "../../libs/documents/releases/0.7.0/src/code/rendering/mermaid.ts"
 import body_markdownSyntax from "../../libs/documents/releases/0.7.0/src/code/rendering/markdown.ts"
 import body_answersInMarkdown from "../../libs/documents/releases/0.7.0/src/code/rendering/answers-in-markdown.ts"
-import body_answersInJson from "../../std/releases/0.37.0/src/code/tooling/answers-in-json.ts"
+import body_answersInJson from "../../std/releases/0.40.0/src/code/tooling/answers-in-json.ts"
 import body_viewRefused from "../../libs/commands/releases/0.7.0/src/code/view-refused.ts"
 import body_renderView from "../../src/code/commands/render-view.ts"
 import body_esbuild from "../../src/code/platform/esbuild.ts"
@@ -108,10 +108,11 @@ import body_namesLed from "../../src/code/delivery/names-led.ts"
 import body_projectPage from "../../src/code/page/project-page.ts"
 import body_sdlcEvidence from "../../src/code/commands/sdlc-evidence.ts"
 import body_evidenceGiving from "../../src/code/commands/giving.ts"
+import body_evidenceBringing from "../../src/code/commands/bringing.ts"
 import body_commandOrView from "../../src/code/commands/command-or-view.ts"
 import body_deliver from "../../src/code/commands/deliver.ts"
-import body_nodeHttpServing from "../../std/releases/0.37.0/src/code/running/node-http.ts"
-import body_machineTimers from "../../std/releases/0.37.0/src/code/running/machine-timers.ts"
+import body_nodeHttpServing from "../../std/releases/0.40.0/src/code/running/node-http.ts"
+import body_machineTimers from "../../std/releases/0.40.0/src/code/running/machine-timers.ts"
 import body_npmInstall from "../../src/code/platform/npm-install.ts"
 import body_addOns from "../../src/code/commands/add-ons.ts"
 import body_doctor from "../../src/code/commands/doctor.ts"
@@ -125,6 +126,7 @@ import body_publish from "../../src/code/commands/publish.ts"
 import body_recordEvidence from "../../src/code/commands/evidence.ts"
 import body_registry from "../../src/code/commands/registry.ts"
 import body_shipmentRunPlan from "../../src/code/commands/run-plan.ts"
+import body_programPerson from "../../src/code/commands/program-person.ts"
 import body_ship from "../../src/code/commands/ship.ts"
 import body_release from "../../src/code/commands/release.ts"
 import body_run from "../../src/code/commands/run.ts"
@@ -139,7 +141,7 @@ const exitStatus = {"success":0,"failure":1}
 // "Node.js events" · standard
 const nodeEvents = {"data":"data","close":"close","end":"end","exit":"exit","change":"change","error":"error","unhandledRejection":"unhandledRejection"}
 // "POSIX signals and errors" · standard
-const posix = {"currentDirectory":".","slash":"/","interrupt":"SIGINT","terminate":"SIGTERM","brokenPipe":"EPIPE"}
+const posix = {"currentDirectory":".","slash":"/","parentDirectory":"..","interrupt":"SIGINT","terminate":"SIGTERM","brokenPipe":"EPIPE"}
 // "Messages of the platform" · message catalog
 const platformMessages = await frozen.body(PlatformMessages)({})
 // "Node terminal" · implementation, for "Terminal"
@@ -713,15 +715,17 @@ const namesLed = await body_namesLed({ loader: frozen.limited(tsxLoader, ["resol
 // "Bundle of the page" · decision
 const pageBundle = {"format":"esm","target":"es2022","legalComments":"none","charset":"utf8","loader":"ts","program":{"plugin":"trame-program","relative":"^\\.\\.?/"}}
 // "The project's page" · function
-const projectPage = await body_projectPage({ program: pageProgram, assembler, assembly, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, pageBundle, paths: frozen.limited(nodePaths, ["basename","dirname","join","resolve"]), messages: commandMessages, specifiers: nodeModuleSpecifiers })
+const projectPage = await body_projectPage({ program: pageProgram, assembler, assembly, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, pageBundle, paths: frozen.limited(nodePaths, ["basename","dirname","join","resolve"]), messages: commandMessages, specifiers: nodeModuleSpecifiers, references: referenceSyntax })
 // "Where the SDLC's evidence is kept" · decision
 const shippingRecords = {"evidence":"sdlc","dossiers":"shipments"}
 // "Evidence of the SDLC" · function
 const sdlcEvidence = await body_sdlcEvidence({ layout, records: shippingRecords, reading: frozen.limited(diskReading, ["existsSync","readFileSync","readdirSync","statSync"]), paths: frozen.limited(nodePaths, ["join"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, encodings: nodeEncodings, json: jsonFormatting, fingerprints, signatures: frozen.limited(attribution, ["seal"]) })
 // "Evidence given" · function
 const evidenceGiving = await body_evidenceGiving({ line: trameCommands, sdlc: sdlcEvidence, sequences, counts, values: valueTypes, messages: commandMessages })
+// "Evidence brought back" · function
+const evidenceBringing = await body_evidenceBringing({ sdlc: sdlcEvidence, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), paths: frozen.limited(nodePaths, ["basename","join","sep"]), encodings: nodeEncodings, signatures: frozen.limited(attribution, ["seal"]), values: valueTypes, messages: commandMessages })
 // "A command of the project, or a view" · entry point
-const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["writeFileSync","mkdirSync"]), paths: frozen.limited(nodePaths, ["join","resolve","relative","dirname","basename","sep"]), currentProcess: frozen.limited(nodeProcess, ["cwd","program","env","relaunch","restart","runTs","runHere","onSignal"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["args","write","writeRaw","error","exit"]), counts, sequences, messages: commandMessages, amending, place: frozen.limited(inPlaceSources, ["record"]), page: projectPage, giving: evidenceGiving, sdlc: sdlcEvidence, file: textFile })
+const commandOrView = await body_commandOrView({ line: trameCommands, exitStatus, preparation, renderView, compiler, views, assembler, projectCommands, writing: frozen.limited(diskWriting, ["writeFileSync","mkdirSync"]), paths: frozen.limited(nodePaths, ["join","resolve","relative","dirname","basename","sep"]), currentProcess: frozen.limited(nodeProcess, ["cwd","program","env","relaunch","restart","runTs","runHere","onSignal"]), posix, events: nodeEvents, terminal: frozen.limited(nodeTerminal, ["args","write","writeRaw","error","exit"]), counts, sequences, messages: commandMessages, amending, place: frozen.limited(inPlaceSources, ["record"]), page: projectPage, giving: evidenceGiving, bringing: evidenceBringing, sdlc: sdlcEvidence, file: textFile })
 // "The page" · decision
 const thePage = {"label":"label","themeAttribute":"data-theme","themes":{"light":"light","dark":"dark"},"statusClass":"st-","globals":{"packedBundle":"TRAME_BUNDLE_GZIP","dev":"TRAME_DEV"},"memory":"trame-page","machine":"machine","nodeView":"impact","prompt":"$ "}
 // "DOCTYPE" · syntax element
@@ -808,8 +812,10 @@ const shipmentRunPlan = await body_shipmentRunPlan({ line: trameCommands, projec
 const shipOnlyWhatHolds = await frozen.body(ShipOnlyWhatHolds)({ counts })
 // "The fingerprint of a program" · decision
 const programBundle = {"platform":"node","format":"esm","packages":"external","source":"ts"}
+// "Who a program is given" · function
+const programPerson = await body_programPerson({ line: trameCommands, long: longOptions })
 // "Ship" · entry point
-const ship = await body_ship({ exitStatus, line: trameCommands, preparation, deliver, assembly, assembler, sdlc: sdlcEvidence, runPlan: shipmentRunPlan, holds: shipOnlyWhatHolds, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, programBundle, currentProcess: frozen.limited(nodeProcess, ["program","relaunch","runHere","runTs"]), projectCommands, events: nodeEvents, reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), sequences, counts, values: valueTypes, engines: engineFingerprint, messages: commandMessages, page: projectPage, reader: syntaxReader, gnu: gnuPositions })
+const ship = await body_ship({ exitStatus, line: trameCommands, preparation, deliver, assembly, assembler, sdlc: sdlcEvidence, runPlan: shipmentRunPlan, holds: shipOnlyWhatHolds, bundler: frozen.limited(esbuild, ["build"]), led: namesLed, programBundle, currentProcess: frozen.limited(nodeProcess, ["program","relaunch","runHere","runTs"]), projectCommands, events: nodeEvents, reading: frozen.limited(diskReading, ["readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative"]), encodings: nodeEncodings, terminal: frozen.limited(nodeTerminal, ["write","writeRaw"]), sequences, counts, values: valueTypes, engines: engineFingerprint, messages: commandMessages, page: projectPage, reader: syntaxReader, gnu: gnuPositions, person: programPerson })
 // "Release a version" · entry point
 const release = await body_release({ packages: frozen.limited(packagesByOrigin, ["publish"]), exitStatus, preparation, layout, project, machine: machineOutputs, files: fileRendering, settled: releaseIsSettled, names: libraryReleaseNames, releases, records: releaseRecords, versions: semanticVersioning, specifiers: nodeModuleSpecifiers, reading: frozen.limited(diskReading, ["existsSync","readFileSync"]), writing: frozen.limited(diskWriting, ["mkdirSync","writeFileSync"]), trees: frozen.limited(diskTrees, ["copy","files"]), paths: frozen.limited(nodePaths, ["basename","dirname","join","relative","resolve","sep"]), hashing: frozen.limited(nodeHashing, ["createHash"]), sha256, fingerprint, encodings: nodeEncodings, language: typeScript, clock: frozen.limited(systemClock, ["today"]), terminal: frozen.limited(nodeTerminal, ["write"]), messages: commandMessages, advance: advanceMessages, sequences, counts, drivers, text: stringLiteral, ship, line: trameCommands })
 // "Run a component" · entry point

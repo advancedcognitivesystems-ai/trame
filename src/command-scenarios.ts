@@ -3,7 +3,7 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Payload, Pipeline } from "../trame/kernel"
-import { AmendmentField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { AmendmentField, BundleMode, EvidenceSource, SignatureType, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine } from "./architecture"
@@ -11,7 +11,7 @@ import { Signatures, Attribution } from "#judgment/seals"
 import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
-  Deliver, Ship, RecordEvidence, EvidenceGiving, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
+  Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
   ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
@@ -32,7 +32,7 @@ import { PageRendering, HtmlSyntax, SvgFigures } from "#documents/rendering"
 import { WebTreeSitter, Esbuild, StoppedClock, NoReportsInTest, NoInstallsInTest, NodeCommandLine, MemoryTerminal, NodeHashing, RunsInTheProcess, InPlaceSources } from "./platform"
 import { ReleaseRecords, EnginePin } from "./generations"
 import { PackageAudit } from "./packages"
-import { SdlcEvidence, ShipmentRunPlan, ShippingRecords } from "./shipping"
+import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson } from "./shipping"
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
@@ -772,6 +772,38 @@ export const ShipmentsRun = scenario({
 })
 
 /**
+ * Who a program is given, in the scenarios
+ * A program and the options it declares (those of the engine that name who ships and whom for, by their names), the
+ * agent who ships, and the person they ship for.
+ */
+export const PersonSamples = decision<{ program: string; declares: readonly string[]; agent: string; person: string }>({
+  owner: "trame",
+  value: { program: "make-site", declares: ["by", "for"], agent: "a-runner", person: "someone" },
+})
+
+/**
+ * A program given the person who ships
+ * A program whose line declares the options that name who ships and whom for is given both; given for nobody, only who
+ * ships; a program that declares none is given nothing, which its line would refuse.
+ */
+export const ProgramsGivenThePerson = scenario({
+  owner: "trame",
+  verifies: [ProgramPerson],
+  env: Test,
+  deps: { person: ProgramPerson, samples: PersonSamples, line: TrameCommands, counts: Counts, messages: ScenarioMessages },
+  body: ({ person, samples, line, counts, messages }) => async (check) => {
+    const { program, declares, agent, person: principal } = samples
+    const declaring = { type: TriggerType.command, name: program, options: declares.map((name) => ({ name, meaning: name })) }
+    const silent = { type: TriggerType.command, name: program }
+    const both = person.given(declaring, agent, principal)
+    const alone = person.given(declaring, agent)
+    check(messages.personGivenWhenDeclared(),
+      JSON.stringify(both) === JSON.stringify([line.by, agent, line.for, principal]) && JSON.stringify(alone) === JSON.stringify([line.by, agent]) &&
+      counts.isEmpty(person.given(silent, agent, principal)) && counts.isEmpty(person.given(undefined, agent, principal)))
+  },
+})
+
+/**
  * What an adoption is checked with
  * The example's decision that adopts the libraries' (written by trame init), its owner, and someone else.
  */
@@ -805,6 +837,44 @@ export const AdoptionRecorded = scenario({
     const [entry] = recorded()
     check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
       entry.fingerprint !== undefined && entry.seal === d.signatures.seal({ ...entry }))
+  },
+})
+
+/**
+ * Evidence brought back
+ * In the example, a record a run sealed elsewhere (an adoption by its owner) and the dossier of its shipment are added
+ * once: the record keeps its seal; brought back again, nothing more is added. A record changed since it was sealed, or a
+ * dossier from deeper than where dossiers are, refuses the whole (D2).
+ */
+export const EvidenceBroughtBack = scenario({
+  owner: "trame",
+  verifies: [EvidenceBringing, SdlcEvidence, Attribution],
+  env: Test,
+  deps: {
+    bringing: EvidenceBringing, sdlc: SdlcEvidence, writing: FileWriting, currentProcess: Process, paths: Paths, layout: Layout, signatures: Signatures,
+    clock: Clock, samples: AdoptionSamples, projects: ProjectSamples, counts: Counts, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { bringing, sdlc, paths, layout, samples, projects, counts, messages } = d
+    const root = d.currentProcess.cwd()
+    const record = { node: samples.decision, source: EvidenceSource.adopted, at: d.clock.today(), value: counts.one, by: samples.owner, signature: SignatureType.attribution }
+    const sealed = { ...record, seal: d.signatures.seal({ ...record }) }
+    // The files of the evidence a run kept, by their paths from that directory.
+    const evidence = (records: readonly unknown[]) => ({ path: paths.basename(sdlc.file(root)), text: JSON.stringify(records) })
+    const dossier = { path: paths.join(paths.basename(sdlc.dossiers(root)), projects.shipments.preview + layout.evidenceExtension), text: JSON.stringify(record) }
+    const first = bringing.bring(root, { files: [evidence([sealed]), dossier] })
+    const [entry] = first.entries ?? []
+    if (first.entries?.length) {
+      const { file, text } = sdlc.added(root, first.entries)
+      d.writing.writeFileSync(file, text)
+    }
+    const again = bringing.bring(root, { files: [evidence([sealed])] })
+    check(messages.broughtBackAdded(), counts.single(first.entries ?? []) && counts.single(first.dossiers ?? []) && entry?.by === samples.owner &&
+      d.signatures.seal({ ...entry }) === sealed.seal && counts.isEmpty(again.entries ?? [sealed]))
+    const broken = bringing.bring(root, { files: [evidence([{ ...sealed, by: samples.stranger }])] })
+    check(messages.broughtBackBrokenRefused(), counts.single(broken.refused ?? []))
+    const misnamed = bringing.bring(root, { files: [{ ...dossier, path: paths.join(paths.dirname(dossier.path), layout.evidence, paths.basename(dossier.path)) }] })
+    check(messages.broughtBackMisnamedRefused(), counts.single(misnamed.refused ?? []))
   },
 })
 

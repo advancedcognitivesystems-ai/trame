@@ -2,13 +2,17 @@
 
 *What answers each port in each environment on 5 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **8 technical choices for 48 ports, in 3 environments**
+> **8 technical choices for 54 ports, in 3 environments**
 
 | Port | Test | Local | Browser |
 |---|---|---|---|
 | [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | — | — |
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | — | — |
+| [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | — | — |
+| [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | — | — |
 | [The project at hand](engine.md#TheProject) | — | [The project the engine prepared](engine.md#ProjectInTheEngine) | — |
+| [The project's evidence](engine.md#ProjectEvidence) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — |
+| [The evidence a scenario keeps](engine.md#EvidenceKept) | [Evidence kept in memory](engine.md#EvidenceInMemory) | — | — |
 | [Reading a language](engine.md#LanguageReading) | [Read by the engine](engine.md#ReadByTheEngine) | [Read by the engine](engine.md#ReadByTheEngine) | — |
 | [Loading of a page](platform.md#PageLoading) | — | — | [The browser loads the page](platform.md#BrowserLoading) |
 | [Preferences](platform.md#PreferencesStore) | [Preferences kept in memory](platform.md#MemoryPreferences) | — | — |
@@ -24,6 +28,8 @@
 | [The branches a scenario keeps](repository.md#BranchesKept) | [Branches kept in memory](repository.md#BranchesInMemory) | — | — |
 | [Pull requests](repository.md#PullRequests) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | — | — |
+| [The runs of a repository](repository.md#Runs) | [Runs kept in memory](repository.md#RunsInMemory) | — | — |
+| [The runs a scenario keeps](repository.md#RunsKept) | [Runs kept in memory](repository.md#RunsInMemory) | — | — |
 | [The clock](running.md#TheClock) | [A clock stopped](running.md#ClockStopped) | [The machine's clock](running.md#MachineClock) | — |
 | [Timers](running.md#Waiting) | [The machine's timers](running.md#MachineTimers) | [The machine's timers](running.md#MachineTimers) | — |
 | [Serving HTTP](running.md#HttpServing) | [A server in memory](running.md#ServerInMemory) | [A server of Node.js](running.md#NodeHttpServing) | — |
@@ -71,7 +77,7 @@
 
 ### In memory
 
-`InMemory` · `src/scenarios.ts:50` · status: **held**
+`InMemory` · `src/scenarios.ts:52` · status: **held**
 
 In the library's scenarios, each port of a device or of the tooling is answered by its realization kept in memory.
 
@@ -79,6 +85,7 @@ In [Test](scenarios.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [The evidence a scenario keeps](engine.md#EvidenceKept), [The project's evidence](engine.md#ProjectEvidence) | [Evidence kept in memory](engine.md#EvidenceInMemory) | a function |
 | [Screen kept awake](platform.md#ScreenAwake), [Whether the screen is kept awake](platform.md#ScreenKeptAwake) | [The screen kept awake, in memory](platform.md#AwakeInMemory) | a function |
 | [Animation frames](platform.md#AnimationFrames), [Time turned by hand](platform.md#TimeTurned) | [Frames turned by hand](platform.md#FramesByHand) | a function |
 | [Preferences](platform.md#PreferencesStore) | [Preferences kept in memory](platform.md#MemoryPreferences) | a function |
@@ -86,6 +93,7 @@ In [Test](scenarios.md#Test):
 | [The branches](repository.md#Branches), [The branches a scenario keeps](repository.md#BranchesKept) | [Branches kept in memory](repository.md#BranchesInMemory) | a function |
 | [Pull requests](repository.md#PullRequests), [The pull requests a scenario keeps](repository.md#PullRequestsKept) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | a function |
 | [A repository on GitHub](repository.md#RepositoryApi), [The repositories a scenario keeps](repository.md#RepositoryKept) | [A repository kept in memory](repository.md#RepositoryInMemory) | a function |
+| [The runs of a repository](repository.md#Runs), [The runs a scenario keeps](repository.md#RunsKept) | [Runs kept in memory](repository.md#RunsInMemory) | a function |
 | [The clock](running.md#TheClock) | [A clock stopped](running.md#ClockStopped) | a function |
 | [The lines printed](running.md#LinesKept), [Printing as it goes](running.md#LinesPrinted) | [Lines kept](running.md#LinesInMemory) | a function |
 | [Serving HTTP](running.md#HttpServing), [The server asked](running.md#ServerKept) | [A server in memory](running.md#ServerInMemory) | a function |
@@ -96,7 +104,7 @@ In [Test](scenarios.md#Test):
 Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
 
 - Decided by: trame
-- Chooses: [Preferences kept in memory](platform.md#MemoryPreferences), [A voice that writes down](platform.md#WrittenSpeech), [The screen kept awake, in memory](platform.md#AwakeInMemory), [Frames turned by hand](platform.md#FramesByHand), [Files kept in memory](tooling.md#FilesInMemory), [A browser kept in memory](tooling.md#BrowserInMemory), [A repository kept in memory](repository.md#RepositoryInMemory), [Branches kept in memory](repository.md#BranchesInMemory), [Pull requests kept in memory](repository.md#PullRequestsInMemory), [Programs run in memory](tooling.md#ProgramRunsInMemory), [A clock stopped](running.md#ClockStopped), [A server in memory](running.md#ServerInMemory), [Lines kept](running.md#LinesInMemory)
+- Chooses: [Preferences kept in memory](platform.md#MemoryPreferences), [A voice that writes down](platform.md#WrittenSpeech), [The screen kept awake, in memory](platform.md#AwakeInMemory), [Frames turned by hand](platform.md#FramesByHand), [Files kept in memory](tooling.md#FilesInMemory), [A browser kept in memory](tooling.md#BrowserInMemory), [A repository kept in memory](repository.md#RepositoryInMemory), [Branches kept in memory](repository.md#BranchesInMemory), [Pull requests kept in memory](repository.md#PullRequestsInMemory), [Programs run in memory](tooling.md#ProgramRunsInMemory), [A clock stopped](running.md#ClockStopped), [A server in memory](running.md#ServerInMemory), [Lines kept](running.md#LinesInMemory), [Runs kept in memory](repository.md#RunsInMemory), [Evidence kept in memory](engine.md#EvidenceInMemory)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](patterns.md#Strategy)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -106,7 +114,7 @@ Context: A realization kept in memory is what a project's scenarios run in place
 
 ### Waiting on the machine
 
-`WaitingAsAPersonWould` · `src/scenarios.ts:66` · status: **held**
+`WaitingAsAPersonWould` · `src/scenarios.ts:68` · status: **held**
 
 In the library's scenarios, a function waited for is called by Node.js's timers: a scenario waits as a person would.
 
@@ -129,7 +137,7 @@ Context: A wait kept in memory would call at once what a person waits for: the s
 
 ### Read by the engine that builds
 
-`ReadInTheEngine` · `src/scenarios.ts:80` · status: **held**
+`ReadInTheEngine` · `src/scenarios.ts:82` · status: **held**
 
 Where the library's build evaluates, its languages (HTML, CSS) are read by the engine that compiles it: their examples, and what the syntax elements of a library write in them.
 
@@ -152,7 +160,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### Judged as the language says
 
-`LanguageJudgment` · `src/scenarios.ts:93` · status: **held**
+`LanguageJudgment` · `src/scenarios.ts:95` · status: **held**
 
 Where the library's build evaluates, it raises nothing: each problem as the language judges it.
 
@@ -175,7 +183,7 @@ Context: The library raises nothing the language does not: its warnings are poin
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:244` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:305` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -183,13 +191,15 @@ In [Test](scenarios.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [How runs are brought back](commands.md#BringingBackSettings) | [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | a function |
 | [How a version is carried](commands.md#PropagationSettings) | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | a function |
 | [How pull requests are opened](commands.md#PullRequestSettings) | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | a function |
+| [How a site is made](commands.md#SiteSettings) | [How the scenarios' site is made](scenarios.md#ScenarioSite) | a function |
 
 Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
 
 - Decided by: trame
-- Chooses: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation)
+- Chooses: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests), [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation), [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack), [How the scenarios' site is made](scenarios.md#ScenarioSite)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](patterns.md#Strategy)
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
@@ -199,7 +209,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:552` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:721` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 

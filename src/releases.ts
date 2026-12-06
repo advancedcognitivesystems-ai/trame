@@ -2193,3 +2193,63 @@ export const G147 = release({
   archive: "ea8ac455a5f06264",
   assembledBy: G146,
 })
+
+/**
+ * Generation 148
+ */
+export const G148 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g148",
+  date: "2026-12-05",
+  what: "An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone",
+  fingerprint: "43d6599415f11596",
+  language: "shared",
+  archive: "a4d3a00a3ace66b9",
+  assembledBy: G147,
+})
+
+/**
+ * Generation 149
+ */
+export const G149 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g149",
+  date: "2026-12-05",
+  what: "The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers",
+  fingerprint: "6d84ab871951099e",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G148,
+})
+
+/**
+ * Generation 150
+ */
+export const G150 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g150",
+  date: "2026-12-05",
+  what: "trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for",
+  fingerprint: "28179197376e6311",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G149,
+})
+
+/**
+ * Generation 151
+ */
+export const G151 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g151",
+  date: "2026-12-05",
+  what: "the page's program is found in the library that offers it, as its own graph names it",
+  fingerprint: "8ae303b26796fc27",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G150,
+})

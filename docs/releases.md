@@ -1137,6 +1137,49 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 146](#G146)
+- Assembled: [Generation 148](#G148)
+
+<a id="G148"></a>
+
+### Generation 148
+
+`G148` · `src/releases.ts:2200`
+
+An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 147](#G147).
+
+- Version: `g148`
+- Released on: 5 December 2026
+- Fingerprint: `43d6599415f11596`
+- Language: the repository's, shared
+- Language archived: `a4d3a00a3ace66b9`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 147](#G147)
+- Assembled: [Generation 149](#G149)
+
+<a id="G149"></a>
+
+### Generation 149
+
+`G149` · `src/releases.ts:2215`
+
+The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 148](#G148).
+
+- Version: `g149`
+- Released on: 5 December 2026
+- Fingerprint: `6d84ab871951099e`
+- Language: the repository's, shared
+- Language archived: `01254cf04a5f24ec`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 148](#G148)
+- Assembled: [Generation 150](#G150)
 
 <a id="G15"></a>
 
@@ -1157,6 +1200,47 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 14](#G14)
 - Assembled: [Generation 16](#G16)
+
+<a id="G150"></a>
+
+### Generation 150
+
+`G150` · `src/releases.ts:2230`
+
+trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 149](#G149).
+
+- Version: `g150`
+- Released on: 5 December 2026
+- Fingerprint: `28179197376e6311`
+- Language: the repository's, shared
+- Language archived: `01254cf04a5f24ec`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 149](#G149)
+- Assembled: [Generation 151](#G151)
+
+<a id="G151"></a>
+
+### Generation 151
+
+`G151` · `src/releases.ts:2245`
+
+the page's program is found in the library that offers it, as its own graph names it
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 150](#G150).
+
+- Version: `g151`
+- Released on: 5 December 2026
+- Fingerprint: `8ae303b26796fc27`
+- Language: the repository's, shared
+- Language archived: `01254cf04a5f24ec`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 150](#G150)
 
 <a id="G16"></a>
 

@@ -2,6 +2,7 @@
 // graph for the first of its environments where it can be (the one where its build evaluates last: its scenarios'),
 // then bundled by esbuild from the program as the assembly writes it, with the names of packages led as the engine
 // leads them; nothing is written. Made once per project in a process. Where no environment assembles it, it says so.
+// In the library that offers it (libs/documents), the component is named as its own graph names it (since g151).
 
 import { EnvironmentField, KindName, type ProvidedBy } from "../../../trame/kernel"
 import type { Bundler, Paths } from "../../architecture"
@@ -11,6 +12,7 @@ import type { Api as AssemblerApi } from "../commands/assembler"
 import type { Api as AssemblyApi } from "../engine/assembly"
 import type { Options, Ctx } from "../commands/preparation"
 import type { NodeModuleSpecifiers } from "#std/system"
+import type { ReferenceSyntax } from "#std/engine"
 
 export interface Deps {
   program: ProvidedBy<typeof PageProgram>
@@ -23,6 +25,8 @@ export interface Deps {
   paths: Paths
   messages: ProvidedBy<typeof CommandMessages>
   specifiers: ProvidedBy<typeof NodeModuleSpecifiers>
+  /** How a library's node is named in the graph that imports it: what the library's own graph leaves out. */
+  references: ProvidedBy<typeof ReferenceSyntax>
 }
 
 const body = (deps: Deps) => {
@@ -33,8 +37,13 @@ const body = (deps: Deps) => {
     const own = ctx.comp.all(KindName.environment).nodes().filter((e) => e.library === undefined)
     const evaluating = (e: (typeof own)[number]) => e.field(EnvironmentField.evaluates) === true
     const environments = [...own.filter((e) => !evaluating(e)), ...own.filter(evaluating)]
+    // The component as this graph names it: the library that offers it names its own nodes without its name.
+    const component = ctx.comp.node(program.component).first() !== undefined
+      ? program.component
+      : ctx.comp.all(KindName.component).nodes().find((c) => c.library === undefined && program.component.endsWith(deps.references.library + c.ref))?.ref ??
+        program.component
     for (const env of environments) {
-      const { assembly } = await deps.assembler.prepared(o, ctx, program.component, env.ref)
+      const { assembly } = await deps.assembler.prepared(o, ctx, component, env.ref)
       if (!assembly) continue
       const { files, errors } = deps.assembly.emitAssembly(assembly)
       if (errors.length) throw new Error(messages.pageUnassembled(program.component, errors))

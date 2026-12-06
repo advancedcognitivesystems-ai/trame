@@ -10,7 +10,7 @@
 
 ### Trame references
 
-`ReferenceSyntax` · `src/engine.ts:26`
+`ReferenceSyntax` · `src/engine.ts:27`
 
 How the engine names a node and a field: "module.Identifier", "value.case". An empty path designates the whole node. A module of a library takes the library's name before its own: "std/algebra.Counts". The engine gives every reference so (what a view receives, the graph a build writes); what reads one (a command, a renderer) reads it so.
 
@@ -33,7 +33,7 @@ Source: Trame, the prelude (trame/kernel.ts: refOf, getPath)
 
 ### The engine is a provider
 
-`EngineAsAProvider` · `src/engine.ts:130` · status: **held**
+`EngineAsAProvider` · `src/engine.ts:189` · status: **held**
 
 What a command needs of the engine (the project compiled at a date, with what a view receives; a language read; later the evidence, the assembly, the publication, the engine's identity) is a port of the library, realized by an adapter that reads the API the language defines; a command, or a language, of a library or a project reaches the engine only through them.
 
@@ -48,16 +48,48 @@ Consequences: Every command reaches the engine the same way, through ports versi
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [The project at hand](#TheProject), [The project of a scenario](#ProjectOfTheScenario), [The project the engine prepared](#ProjectInTheEngine), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [Reading a language](#LanguageReading), [Read by the engine](#ReadByTheEngine)
+- Applied by: [The project at hand](#TheProject), [The project of a scenario](#ProjectOfTheScenario), [The project the engine prepared](#ProjectInTheEngine), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project's evidence](#ProjectEvidence), [Recorded by the engine](#EvidenceInTheEngine), [The evidence a scenario keeps](#EvidenceKept), [Evidence kept in memory](#EvidenceInMemory), [Reading a language](#LanguageReading), [Read by the engine](#ReadByTheEngine)
 - Adopted by: [A command is played on a real graph](../.trame/commands/docs/scenarios.md#PlayedOnARealGraph), [The scenarios render as a project does](../.trame/documents/docs/scenarios.md#HowTheScenariosRender)
 
 ## Ports
+
+<a id="EvidenceKept"></a>
+
+### The evidence a scenario keeps
+
+`EvidenceKept` · `src/engine.ts:142`
+
+What a scenario sets of the project's evidence kept in memory, and reads of it.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Applies: [The engine is a provider](#EngineAsAProvider)
+- Implemented by: [Evidence kept in memory](#EvidenceInMemory)
+- Used by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 
 <a id="LanguageReading"></a>
 
 ### Reading a language
 
-`LanguageReading` · `src/engine.ts:110`
+`LanguageReading` · `src/engine.ts:169`
 
 The reader of the languages bodies are written in (tree-sitter): it loads a language's grammar, reads an example of it, and says which predicates of its queries tree-sitter keeps aside. A language node names it as its reader. It reads back a text written in the language too (since 0.32.0): what a page writes, before it is given.
 
@@ -87,11 +119,48 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 - Implemented by: [Read by the engine](#ReadByTheEngine)
 - Reads: [Bash](languages.md#BashScriptsRead), [CSS style sheets](languages.md#CssStyleSheets), [HTML markup](languages.md#HtmlMarkup), [TypeScript](languages.md#TypeScript), [YAML documents](languages.md#YamlDocuments)
 
+<a id="ProjectEvidence"></a>
+
+### The project's evidence
+
+`ProjectEvidence` · `src/engine.ts:119`
+
+What the engine records of the project a command runs for: so far, what a run elsewhere kept, brought back (D2).
+
+| Method | What it may do |
+|---|---|
+| `bringBack` | read, write, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Effects: asynchronous, read, write
+- Used by: [Bring a run back](commands.md#BringBack)
+- Applies: [The engine is a provider](#EngineAsAProvider)
+- Implemented by: [Evidence kept in memory](#EvidenceInMemory), [Recorded by the engine](#EvidenceInTheEngine)
+
 <a id="ProjectOfTheScenario"></a>
 
 ### The project of a scenario
 
-`ProjectOfTheScenario` · `src/engine.ts:67`
+`ProjectOfTheScenario` · `src/engine.ts:68`
 
 Which project a scenario compiles, and at which day: a project of the library's own, which its scenarios read.
 
@@ -123,7 +192,7 @@ Which project a scenario compiles, and at which day: a project of the library's 
 
 ### The project at hand
 
-`TheProject` · `src/engine.ts:54`
+`TheProject` · `src/engine.ts:55`
 
 The project a command runs for, compiled at the day its command line says: what a view receives of it (the graph, its statuses and issues, the pipelines of its shipments), the graph as a build writes it, and where its files are.
 
@@ -152,13 +221,32 @@ The project a command runs for, compiled at the day its command line says: what 
 - Implemented by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project the engine prepared](#ProjectInTheEngine)
 - Applies: [The engine is a provider](#EngineAsAProvider)
 
+## Function
+
+<a id="EvidenceInMemory"></a>
+
+### Evidence kept in memory
+
+`EvidenceInMemory` · `src/engine.ts:149` · status: **held**
+
+In a scenario, what is brought back is kept as it was handed, and answered as the scenario says, in its order; once its answers are spent, it adds nothing. What the engine does with it is played by the engine's own scenarios.
+
+- Owner: trame
+- Parameters: `counts` ← [Counts](algebra.md#Counts)
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [The project's evidence](#ProjectEvidence), [The evidence a scenario keeps](#EvidenceKept)
+- Applies: [The engine is a provider](#EngineAsAProvider)
+- Chosen by: [In memory](scenarios.md#InMemory)
+- Verified by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
+
 ## Message catalog
 
 <a id="EngineWords"></a>
 
 ### What the engine's adapters say
 
-`EngineWords` · `src/engine.ts:72`
+`EngineWords` · `src/engine.ts:73`
 
 <details><summary>The messages, in code</summary>
 
@@ -166,6 +254,7 @@ The project a command runs for, compiled at the day its command line says: what 
 () => ({
     noEngine: () => "no engine runs this program: its commands are typed through trame, which runs them in its own process",
     nothingPrepared: () => "the engine prepared no project for this command: it runs it from a project's directory",
+    noWayBack: () => "the engine that runs this command brings no evidence back: it takes a generation since g149",
   })
 ```
 
@@ -173,15 +262,29 @@ The project a command runs for, compiled at the day its command line says: what 
 
 - Owner: trame
 - Written in: [The language the library's commands and tools speak in.](tooling.md#CommandLanguage)
-- Used by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project the engine prepared](#ProjectInTheEngine), [Read by the engine](#ReadByTheEngine)
+- Used by: [The small project, served](../.trame/commands/docs/scenarios.md#TheSmallProjectServed), [Recorded by the engine](#EvidenceInTheEngine), [A project compiled by the engine that plays the scenario](#ProjectCompiledHere), [The project the engine prepared](#ProjectInTheEngine), [Read by the engine](#ReadByTheEngine)
 
 ## Implementations
+
+<a id="EvidenceInTheEngine"></a>
+
+### Recorded by the engine
+
+`EvidenceInTheEngine` · `src/engine.ts:126`
+
+On a machine, the evidence of the project the engine prepared for the command is recorded by the engine, through its API (since g149). Run without an engine, or by one that brings nothing back, it says so.
+
+- Owner: trame
+- Parameters: `say` ← [What the engine's adapters say](#EngineWords)
+- Body: `./code/engine/evidence-in-the-engine.ts` (typescript)
+- Implements: [The project's evidence](#ProjectEvidence)
+- Applies: [The engine is a provider](#EngineAsAProvider)
 
 <a id="ProjectCompiledHere"></a>
 
 ### A project compiled by the engine that plays the scenario
 
-`ProjectCompiledHere` · `src/engine.ts:98` · status: **held**
+`ProjectCompiledHere` · `src/engine.ts:100` · status: **held**
 
 In a scenario, the project at hand is the one the scenario names (a project of the library's own), compiled at the day it says by the engine that plays the scenario, checked as the dispatch checks one; once. What a command computes from the graph is then played on a real graph, only the platform kept in memory.
 
@@ -197,7 +300,7 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 
 ### The project the engine prepared
 
-`ProjectInTheEngine` · `src/engine.ts:86`
+`ProjectInTheEngine` · `src/engine.ts:88`
 
 On a machine, a command runs in the engine (std's CommandsInTheEngine): the project at hand is the one the engine prepared to find the command, compiled once at the day the line says. Run without an engine, it has none, and says so.
 
@@ -212,7 +315,7 @@ On a machine, a command runs in the engine (std's CommandsInTheEngine): the proj
 
 ### Read by the engine
 
-`ReadByTheEngine` · `src/engine.ts:117` · status: **held**
+`ReadByTheEngine` · `src/engine.ts:176` · status: **held**
 
 A language is read by the engine that compiles the project, with its reader, through the API the language defines (since g128): in a build, in a library's scenarios, wherever the engine runs. Without an engine, it says so.
 

@@ -686,6 +686,8 @@ const body = () => ({
   artifactAssembledThere: () => "Programs assembled here",
   artifactRuns: () => "Runs elsewhere",
   artifactRunElsewhereBy: () => "Run elsewhere by",
+  artifactThenRuns: () => "Then runs, each once the one before shipped",
+  artifactRunAfterBy: () => "Run elsewhere, after another stage, by",
   artifactSettings: () => "Its writer's settings",
   artifactSets: () => "Sets the writer of",
   artifactRunsNothing: () => "Written by a writer, it names no shipment to run (runs)",

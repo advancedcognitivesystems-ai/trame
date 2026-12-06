@@ -47,8 +47,8 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Local](architecture.md#Local) | [The clock gives the day](#ClockAnswers), [A file written is read back](#FilesAnswer), [A directory copied is the same as the original](#TreesAnswer), [A program runs with the engine's loader, and prints what it says](#ProgramsAnswer), [A run is kept, and given back until a file it read changes](#RunsAnswer), [A server listens on a port the system gives](#ServerAnswers), [The time passes](#TimerAnswers), [The registry answers about the packages](#RegistryAnswers), [The installer installs what a manifest names and writes its lockfile](#InstallerAnswers) | [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions) |
 | [A session of Claude Code](architecture.md#Session) | none | — |
 | [Test](architecture.md#Test) | [The clock gives the day](#ClockAnswers), [A file written is read back](#FilesAnswer), [A directory copied is the same as the original](#TreesAnswer), [A program runs with the engine's loader, and prints what it says](#ProgramsAnswer), [A run is kept, and given back until a file it read changes](#RunsAnswer), [A server listens on a port the system gives](#ServerAnswers), [The time passes](#TimerAnswers), [The registry answers about the packages](#RegistryAnswers), [The installer installs what a manifest names and writes its lockfile](#InstallerAnswers) | [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions), [What the engine asks the machine](#EngineQuestions) |
-| [Browser](../ci/releases/0.9.0/docs/taken.md#Browser) | none | — |
-| [Local](../ci/releases/0.9.0/docs/taken.md#Local) | none | — |
+| [Browser](../ci/releases/0.12.0/docs/taken.md#Browser) | none | — |
+| [Local](../ci/releases/0.12.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.7.0/docs/scenarios.md#Served) | none | — |
 | [Test](../libs/commands/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/commands/releases/0.7.0/docs/taken.md#Browser) | none | — |
@@ -62,9 +62,9 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Local](../libs/judgment/releases/0.1.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
-| [Test](../std/releases/0.37.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../std/releases/0.37.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.37.0/docs/taken.md#Local) | none | — |
+| [Test](../std/releases/0.40.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../std/releases/0.40.0/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.40.0/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
@@ -98,7 +98,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `ClockAnswers` · `src/doctor.ts:65` · status: **held**
 
 - Owner: trame
-- Parameters: `clock` ← [Clock](architecture.md#Clock) · `iso` ← [ISO 8601 dates](../std/releases/0.37.0/docs/measures.md#Iso8601) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `clock` ← [Clock](architecture.md#Clock) · `iso` ← [ISO 8601 dates](../std/releases/0.40.0/docs/measures.md#Iso8601) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: read, time
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -112,7 +112,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `FilesAnswer` · `src/doctor.ts:72` · status: **held**
 
 - Owner: trame
-- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `encodings` ← [Node.js character encodings](../std/releases/0.37.0/docs/system.md#NodeEncodings) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `encodings` ← [Node.js character encodings](../std/releases/0.40.0/docs/system.md#NodeEncodings) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: read, write
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -126,7 +126,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `InstallerAnswers` · `src/doctor.ts:178` · status: **held**
 
 - Owner: trame
-- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `exitStatus` ← [Exit status](../std/releases/0.37.0/docs/system.md#ExitStatus) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `exitStatus` ← [Exit status](../std/releases/0.40.0/docs/system.md#ExitStatus) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: network, process, read, write
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -140,7 +140,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `ProgramsAnswer` · `src/doctor.ts:106` · status: **held**
 
 - Owner: trame
-- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `programs` ← [Programs](architecture.md#Programs) · `paths` ← [Paths](architecture.md#Paths) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `exitStatus` ← [Exit status](../std/releases/0.37.0/docs/system.md#ExitStatus) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `programs` ← [Programs](architecture.md#Programs) · `paths` ← [Paths](architecture.md#Paths) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `exitStatus` ← [Exit status](../std/releases/0.40.0/docs/system.md#ExitStatus) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: execution, process, read, write
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -182,7 +182,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `ServerAnswers` · `src/doctor.ts:142` · status: **held**
 
 - Owner: trame
-- Parameters: `httpServer` ← [Serving HTTP](../std/releases/0.37.0/docs/running.md#HttpServing) · `counts` ← [Counts](../std/releases/0.37.0/docs/algebra.md#Counts) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `httpServer` ← [Serving HTTP](../std/releases/0.40.0/docs/running.md#HttpServing) · `counts` ← [Counts](../std/releases/0.40.0/docs/algebra.md#Counts) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: network
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -196,7 +196,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `TimerAnswers` · `src/doctor.ts:157` · status: **held**
 
 - Owner: trame
-- Parameters: `clock` ← [Clock](architecture.md#Clock) · `timer` ← [Timers](../std/releases/0.37.0/docs/running.md#Waiting) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `clock` ← [Clock](architecture.md#Clock) · `timer` ← [Timers](../std/releases/0.40.0/docs/running.md#Waiting) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: read, time
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -210,7 +210,7 @@ One question asked: what is asked, and whether it holds; what went wrong, when i
 `TreesAnswer` · `src/doctor.ts:88` · status: **held**
 
 - Owner: trame
-- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `currentProcess` ← [Process](architecture.md#Process) · `paths` ← [Paths](architecture.md#Paths) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `texts` ← [Texts](../std/releases/0.37.0/docs/algebra.md#Texts) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `currentProcess` ← [Process](architecture.md#Process) · `paths` ← [Paths](architecture.md#Paths) · `probe` ← [What the doctor writes, runs and waits for](#DoctorProbe) · `texts` ← [Texts](../std/releases/0.40.0/docs/algebra.md#Texts) · `asking` ← [Asking](#Asking) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: inline, in the declaration
 - Effects: process, read, write
 - Implements: [What the engine needs of the machine](#EngineNeeds)
@@ -246,5 +246,5 @@ Context: trame doctor answers in an empty directory and in a project whose graph
 - Decided by: trame
 - Chooses: [The clock gives the day](#ClockAnswers), [A file written is read back](#FilesAnswer), [A directory copied is the same as the original](#TreesAnswer), [A program runs with the engine's loader, and prints what it says](#ProgramsAnswer), [A run is kept, and given back until a file it read changes](#RunsAnswer), [A server listens on a port the system gives](#ServerAnswers), [The time passes](#TimerAnswers), [The registry answers about the packages](#RegistryAnswers), [The installer installs what a manifest names and writes its lockfile](#InstallerAnswers)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.37.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.40.0/docs/patterns.md#Plugin)
 - Applies: [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns)

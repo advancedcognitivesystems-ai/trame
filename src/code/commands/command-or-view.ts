@@ -5,13 +5,14 @@
 // CommandsInTheEngine runs in the engine's process, with the engine's modules; another is started as its own program.
 
 import type { Api as ProjectPageApi } from "../page/project-page"
-import type { EvidenceAnswer, EvidenceAsked, ProvidedBy } from "../../../trame/kernel"
+import type { BroughtAnswer, BroughtBack, EvidenceAnswer, EvidenceAsked, ProvidedBy } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
 import type { AmendmentPlace, FileWriting, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { Api as PreparationApi, Ctx, Options } from "./preparation"
 import type { Api as AmendingApi } from "./amending"
 import type { Api as GivingApi } from "./giving"
+import type { Api as BringingApi } from "./bringing"
 import type { Api as SdlcApi } from "./sdlc-evidence"
 import type { TextFile } from "#std/text"
 import type { Api as RenderViewApi } from "./render-view"
@@ -47,6 +48,8 @@ export interface Deps {
   place: AmendmentPlace
   /** What records evidence a person gives on that project, which the engine's API gives it too (since g146). */
   giving: GivingApi
+  /** What adds what a run elsewhere recorded to that project, which the engine's API gives it too (since g149, D2). */
+  bringing: BringingApi
   sdlc: SdlcApi
   file: ProvidedBy<typeof TextFile>
   /** The page's program as the project assembles it, which the engine's API gives (since g139). */
@@ -64,6 +67,25 @@ const recording = (deps: Deps, o: Options, ctx: Ctx) => async (asked: EvidenceAs
   deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
   deps.writing.writeFileSync(file, text)
   return { recorded: gives.entries.length, file: deps.paths.relative(o.root, file) }
+}
+
+/**
+ * What a run elsewhere recorded, added to the project as trame ship would have recorded it: refused with what refuses it,
+ * or how many records and dossiers it added (D2).
+ */
+const bringingBack = (deps: Deps, o: Options) => async (brought: BroughtBack): Promise<BroughtAnswer> => {
+  const brings = deps.bringing.bring(o.root, brought)
+  if (brings.refused !== undefined) return { refused: brings.refused.join(deps.file.endOfLine) }
+  if (brings.entries.length) {
+    const { file, text } = deps.sdlc.added(o.root, brings.entries)
+    deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
+    deps.writing.writeFileSync(file, text)
+  }
+  for (const d of brings.dossiers) {
+    deps.writing.mkdirSync(deps.paths.dirname(d.file), { recursive: true })
+    deps.writing.writeFileSync(d.file, d.text)
+  }
+  return { records: brings.entries.length, dossiers: brings.dossiers.length }
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -132,7 +154,8 @@ const body = (deps: Deps): Handler => async (req) => {
   if (deps.projectCommands.inTheEngine(ctx.c, assembly)) {
     const program = (files.find((f) => !f.launches) ?? first).path
     return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({
-      o, ctx, acts: { amend: (asked) => deps.amending.amend(o, asked, deps.place), evidence: recording(deps, o, ctx) }, page: () => deps.page.script(o, ctx),
+      o, ctx, acts: { amend: (asked) => deps.amending.amend(o, asked, deps.place), evidence: recording(deps, o, ctx), bringBack: bringingBack(deps, o) },
+      page: () => deps.page.script(o, ctx),
     })), body: undefined }
   }
   // As its own program: its launcher, which leads the names of packages first (since g99).

@@ -23,9 +23,9 @@ A shipment ships when it has obligations and every one of them holds: an obligat
 </details>
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.37.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.40.0/docs/algebra.md#Counts)
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
-- Served by: [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
+- Served by: [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Used by: [Ship](commands.md#Ship)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
 
@@ -81,6 +81,21 @@ The file of the evidence directory trame ship and trame evidence write (one file
 
 ## Functions
 
+<a id="ProgramPerson"></a>
+
+### Who a program is given
+
+`ProgramPerson` · `src/shipping.ts:124` · status: **held**
+
+What trame ship gives a program it runs (one that produces, checks or deploys) of the person who ships, and of whom they ship for (since g150): the engine's options that name them, only when the program declares them on its line, as a person would type them (std's make-site has each app of a site shipped for the same person); nothing otherwise.
+
+- Owner: trame
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `long` ← [Long options](../std/releases/0.40.0/docs/tooling.md#LongOptions)
+- Body: `./code/commands/program-person.ts` (typescript)
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Verified by: [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson)
+- Used by: [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [Ship](commands.md#Ship)
+
 <a id="SdlcEvidence"></a>
 
 ### Evidence of the SDLC
@@ -90,24 +105,24 @@ The file of the evidence directory trame ship and trame evidence write (one file
 What trame ship and trame evidence share: the fingerprint of an artefact on disk (the SHA-256 of a file; of the list of its files and theirs, for a directory; of a text, for a program bundled with what it imports), the fingerprint a check holds for (that of the artefacts it checks, as the check kind computes it), and the evidence added to the file already there (a piece of the same node, source, day, row, language and fingerprint replaces the one before; of another version, both are kept), each new record sealed, which the command writes.
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.37.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.37.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.37.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.1.0/docs/seals.md#Signatures)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.40.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.40.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.40.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.1.0/docs/seals.md#Signatures)
 - Body: `./code/commands/sdlc-evidence.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Used by: [A library carries kinds](command-scenarios.md#KindsCarried), [A command of the project, or a view](commands.md#CommandOrView), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
-- Verified by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
+- Verified by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
+- Used by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [A library carries kinds](command-scenarios.md#KindsCarried), [A command of the project, or a view](commands.md#CommandOrView), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
 
 <a id="ShipmentRunPlan"></a>
 
 ### The plan of a run elsewhere
 
-`ShipmentRunPlan` · `src/shipping.ts:129` · status: **held**
+`ShipmentRunPlan` · `src/shipping.ts:142` · status: **held**
 
 What a runner elsewhere (a service of continuous integration, a script) needs to run a shipment as trame ship runs it here, from the graph and the project: where the project is in Trame's repository, the words that ship it through the launcher, the directories whose packages are installed from their lockfile, the words that install the pinned generation's own packages when it has its own, what the packages the shipment's programs wire ask once installed (as their nodes say), what the place makes available once shipped (what the file it writes publishes: nothing unless the graph says so), where the evidence is, and the words that record where an artefact was made available. A writer of a library gives it a form (a workflow, a script) and does what its settings say (keep the evidence, for how long); it decides nothing of it.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `layout` ← [Project layout](conventions.md#Layout) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.37.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.37.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.37.0/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.37.0/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.37.0/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.37.0/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.37.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.37.0/docs/tooling.md#StandardOptions)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `layout` ← [Project layout](conventions.md#Layout) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.40.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.40.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.40.0/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.40.0/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.40.0/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.40.0/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.40.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.40.0/docs/tooling.md#StandardOptions)
 - Body: `./code/commands/run-plan.ts` (typescript)
 - Effects: asynchronous, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -142,6 +157,6 @@ Consequences: Each record carries its seal; the compiler counts a record only wh
 - Decided by: trame
 - Chooses: [Attribution](../libs/judgment/releases/0.1.0/docs/seals.md#Attribution)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.37.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.40.0/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed](principles.md#EvidenceSealed)

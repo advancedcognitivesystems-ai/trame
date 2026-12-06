@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 309 |
+| trame | 0 | 0 | 3 | 337 |
 
 <a id="trame"></a>
 
@@ -33,14 +33,18 @@
 | [Multiplicative hashing](algorithms.md#MultiplicativeHash) | Standard |  |
 | [Seeded draws](algorithms.md#SeededDraws) | Function | **held** |
 | [SHA-256](algorithms.md#Sha256) | Standard |  |
+| [Bring a run back](commands.md#BringBack) | Entry point | **held** |
+| [How runs are brought back](commands.md#BringingBackSettings) | Port |  |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | Architecture decision | **held** |
 | [What the library's commands say](commands.md#CommandWords) | Message catalog |  |
 | [The library's commands](commands.md#LibraryCommands) | Component |  |
+| [Make the repository's site](commands.md#MakeSite) | Entry point | **held** |
 | [Merge a pull request](commands.md#MergePullRequest) | Entry point | **held** |
 | [Open a pull request](commands.md#OpenPullRequest) | Entry point | **held** |
 | [Propagate](commands.md#Propagate) | Entry point | **held** |
 | [How a version is carried](commands.md#PropagationSettings) | Port |  |
 | [How pull requests are opened](commands.md#PullRequestSettings) | Port |  |
+| [How a site is made](commands.md#SiteSettings) | Port |  |
 | [ECMAScript](ecmascript.md#EcmaScript) | Standard |  |
 | [ECMAScript reserved words](ecmascript.md#EcmaScriptReservedWords) | Vocabulary |  |
 | [ECMAScript types](ecmascript.md#EcmaScriptTypes) | Standard |  |
@@ -48,8 +52,12 @@
 | [Unicode escape of a text](ecmascript.md#UnicodeEscape) | Standard |  |
 | [The engine is a provider](engine.md#EngineAsAProvider) | Architecture decision | **held** |
 | [What the engine's adapters say](engine.md#EngineWords) | Message catalog |  |
+| [Evidence kept in memory](engine.md#EvidenceInMemory) | Function | **held** |
+| [Recorded by the engine](engine.md#EvidenceInTheEngine) | Implementation |  |
+| [The evidence a scenario keeps](engine.md#EvidenceKept) | Port |  |
 | [Reading a language](engine.md#LanguageReading) | Port |  |
 | [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere) | Implementation | **held** |
+| [The project's evidence](engine.md#ProjectEvidence) | Port |  |
 | [The project the engine prepared](engine.md#ProjectInTheEngine) | Implementation |  |
 | [The project of a scenario](engine.md#ProjectOfTheScenario) | Port |  |
 | [Read by the engine](engine.md#ReadByTheEngine) | Implementation | **held** |
@@ -155,7 +163,11 @@
 | [Version 0.36.0](releases.md#R0_36_0) | Release |  |
 | [Version 0.36.1](releases.md#R0_36_1) | Release |  |
 | [Version 0.37.0](releases.md#R0_37_0) | Release |  |
+| [Version 0.38.0](releases.md#R0_38_0) | Release |  |
+| [Version 0.39.0](releases.md#R0_39_0) | Release |  |
+| [Version 0.39.1](releases.md#R0_39_1) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
+| [Version 0.40.0](releases.md#R0_40_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
@@ -167,13 +179,20 @@
 | [The branches](repository.md#Branches) | Port |  |
 | [Branches kept in memory](repository.md#BranchesInMemory) | Function | **held** |
 | [The branches a scenario keeps](repository.md#BranchesKept) | Port |  |
+| [An environment compared with its settings](repository.md#EnvironmentCompared) | Function | **held** |
+| [The parts of an environment](repository.md#EnvironmentParts) | Vocabulary |  |
+| [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) | Decision |  |
 | [Git's branches](repository.md#GitCliBranches) | Implementation |  |
 | [Git's command line](repository.md#GitCommandLine) | Standard |  |
 | [GitHub's ways of asking a merge once it holds](repository.md#GitHubAutoMerge) | Standard |  |
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | Implementation |  |
 | [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
+| [GitHub's command line, for runs](repository.md#GitHubCliRuns) | Implementation |  |
+| [A site on GitHub Pages](repository.md#GitHubPagesSite) | Standard |  |
 | [GitHub's API for pull requests](repository.md#GitHubPullRequestsApi) | Standard |  |
 | [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
+| [GitHub's runs and attestations](repository.md#GitHubRunsCli) | Standard |  |
+| [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
 | [How GitHub merges a pull request](repository.md#MergeMethods) | Vocabulary |  |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
@@ -184,6 +203,10 @@
 | [The repositories a scenario keeps](repository.md#RepositoryKept) | Port |  |
 | [The parts of a repository's settings](repository.md#RepositoryParts) | Vocabulary |  |
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | Architecture decision | **held** |
+| [The runs of a repository](repository.md#Runs) | Port |  |
+| [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | Architecture decision | **held** |
+| [Runs kept in memory](repository.md#RunsInMemory) | Function | **held** |
+| [The runs a scenario keeps](repository.md#RunsKept) | Port |  |
 | [A clock stopped](running.md#ClockStopped) | Function | **held** |
 | [Serving HTTP](running.md#HttpServing) | Port |  |
 | [Lines kept](running.md#LinesInMemory) | Function | **held** |
@@ -202,6 +225,7 @@
 | [Timers](running.md#Waiting) | Port |  |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
+| [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | Technical choice | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
@@ -214,6 +238,8 @@
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | Technical choice | **held** |
 | [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps) | Scenario | **held** |
 | [Running, in memory](scenarios.md#RunningInMemory) | Scenario | **held** |
+| [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested) | Scenario | **held** |
+| [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack) | Function | **held** |
 | [What the library's scenarios check](scenarios.md#ScenarioChecks) | Message catalog |  |
 | [A command's line, in the scenarios](scenarios.md#ScenarioCommand) | Decision |  |
 | [What the library's scenarios are given](scenarios.md#ScenarioData) | Decision |  |
@@ -221,6 +247,8 @@
 | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | Function | **held** |
 | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | Function | **held** |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | Technical choice | **held** |
+| [How the scenarios' site is made](scenarios.md#ScenarioSite) | Function | **held** |
+| [A site made from its projects](scenarios.md#SiteMadeFromItsProjects) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | Scenario | **held** |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | Technical choice | **held** |

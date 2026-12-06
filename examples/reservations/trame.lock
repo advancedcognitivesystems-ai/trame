@@ -342,6 +342,15 @@
       "range": "6a09e667",
       "rejected": "20a27e26"
     },
+    "sdlc.PullRequestsOnGitHubAmendment": {
+      "statement": "99c76333",
+      "owner": "0d9f0cbd",
+      "why": "57d2aae2",
+      "from": "a451f177",
+      "until": "6a09e667",
+      "patch": "69ebdd19",
+      "amends": "de1514e2"
+    },
     "standards.PaymentProviderApi": {
       "statement": "cbab046e",
       "constants": "5e2cb86a",

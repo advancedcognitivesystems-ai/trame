@@ -5,7 +5,8 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 3 | 0 |
-| trame | 0 | 0 | 7 | 609 |
+| claude | 0 | 0 | 0 | 1 |
+| trame | 0 | 0 | 8 | 627 |
 
 <a id="Trame's maintainers"></a>
 
@@ -19,6 +20,20 @@
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
 
+<a id="claude"></a>
+
+## claude
+
+- Holds the roles: [Trame's maintainers](sdlc.md#Maintainers)
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | Amendment | in force |
+
 <a id="trame"></a>
 
 ## trame
@@ -28,9 +43,10 @@
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
+| warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
 ### Owns
@@ -85,6 +101,7 @@
 | [Declarations published](command-scenarios.md#DeclarationsPublished) | Scenario | **held** |
 | [The doctor](command-scenarios.md#DoctorAsks) | Scenario | **held** |
 | [The engine's API](command-scenarios.md#EngineApiGiven) | Scenario | **held** |
+| [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | Scenario | **held** |
 | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | Scenario | **held** |
 | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | Scenario | **held** |
 | [The examples of a project, met](command-scenarios.md#ExamplesMet) | Scenario | **held** |
@@ -97,6 +114,8 @@
 | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | Scenario | **held** |
 | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | Scenario | **held** |
 | [The page delivered](command-scenarios.md#PageDelivered) | Scenario | **held** |
+| [Who a program is given, in the scenarios](command-scenarios.md#PersonSamples) | Decision |  |
+| [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | Scenario | **held** |
 | [A command of the project](command-scenarios.md#ProjectCommandRun) | Scenario | **held** |
 | [A project repaired](command-scenarios.md#ProjectRepaired) | Scenario | **held** |
 | [What the scenarios ask of those projects](command-scenarios.md#ProjectSamples) | Decision |  |
@@ -122,6 +141,7 @@
 | [A command of the project, or a view](commands.md#CommandOrView) | Entry point | **held** |
 | [Deliver](commands.md#Deliver) | Entry point | **held** |
 | [Ask the machine](commands.md#Doctor) | Entry point | **held** |
+| [Evidence brought back](commands.md#EvidenceBringing) | Function | **held** |
 | [Evidence given](commands.md#EvidenceGiving) | Function | **held** |
 | [Rewriting an example](commands.md#ExampleRewriting) | Function | **held** |
 | [Examples](commands.md#Examples) | Entry point | **held** |
@@ -433,7 +453,11 @@
 | [Generation 145](releases.md#G145) | Release |  |
 | [Generation 146](releases.md#G146) | Release |  |
 | [Generation 147](releases.md#G147) | Release |  |
+| [Generation 148](releases.md#G148) | Release |  |
+| [Generation 149](releases.md#G149) | Release |  |
 | [Generation 15](releases.md#G15) | Release |  |
+| [Generation 150](releases.md#G150) | Release |  |
+| [Generation 151](releases.md#G151) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
 | [Generation 18](releases.md#G18) | Release |  |
@@ -585,6 +609,7 @@
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
 | [The next generation](sdlc.md#NextGeneration) | Shipment | **held** |
+| [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | Architecture decision | **unknown** |
 | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | Scenario | **held** |
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | Entry point | **held** |
 | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | Scenario | **held** |
@@ -593,26 +618,35 @@
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | Function | **held** |
 | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | Function | **held** |
 | [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios) | Technical choice | **held** |
+| [How Trame's site is made](sdlc.md#OurSite) | Function | **held** |
 | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | Entry point | **held** |
 | [The repository's projects](sdlc.md#RepositoryProjects) | Decision |  |
 | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Check | **unknown** |
 | [The repository left by hand, in the scenario](sdlc.md#RepositoryScenarioData) | Decision |  |
 | [The repository as decided](sdlc.md#RepositorySet) | Shipment | **unknown** |
 | [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine) | Technical choice | **unknown** |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) | Technical choice | **unknown** |
 | [What the programs of Trame's SDLC say](sdlc.md#SdlcWords) | Message catalog |  |
 | [How the repository is set](sdlc.md#SettingsMode) | Policy |  |
 | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | Scenario | **held** |
+| [The repository's site](sdlc.md#SiteFiles) | Artefact | **unknown** |
+| [The way of the site](sdlc.md#SiteMode) | Policy |  |
+| [The site Trame takes from std](sdlc.md#SiteOfStd) | Technical choice | **held** |
+| [When the site is made on GitHub](sdlc.md#SiteOnGitHub) | Decision |  |
+| [The site on GitHub Pages](sdlc.md#SiteOnPages) | Shipment | **unknown** |
+| [What the repository's site holds](sdlc.md#SiteParts) | Decision |  |
+| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **held** |
 | [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
 | [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |
 | [The fingerprint of a program](shipping.md#ProgramBundle) | Decision |  |
+| [Who a program is given](shipping.md#ProgramPerson) | Function | **held** |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | Function | **held** |
 | [Evidence sealed by attribution](shipping.md#SealedByAttribution) | Technical choice | **held** |
 | [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | Function | **held** |

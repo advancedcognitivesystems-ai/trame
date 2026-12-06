@@ -10,7 +10,7 @@
 
 ### Git's command line
 
-`GitCommandLine` · `src/repository.ts:306`
+`GitCommandLine` · `src/repository.ts:406`
 
 The commands that say which branch is checked out, push it and follow it, fetch another and list the files that differ since the two parted.
 
@@ -44,7 +44,7 @@ Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--s
 
 ### GitHub's ways of asking a merge once it holds
 
-`GitHubAutoMerge` · `src/repository.ts:503`
+`GitHubAutoMerge` · `src/repository.ts:603`
 
 GitHub's command line asks it by GraphQL (enablePullRequestAutoMerge); a session of Claude Code reaches GitHub through a proxy that refuses GraphQL and offers a route of its own, PUT on the pull request's ccr/auto_merge, as it says when GraphQL is called.
 
@@ -66,11 +66,29 @@ Source: GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --r
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [The automatic merge, by GitHub's command line](#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](#AutoMergeInAClaudeSession)
 
+<a id="GitHubPagesSite"></a>
+
+### A site on GitHub Pages
+
+`GitHubPagesSite` · `src/repository.ts:749`
+
+What GitHub Pages serves a directory of a site by: the file it opens when an address names the directory.
+
+Source: GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source · `https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `index` | `index.html` | The file served for the address of a directory |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [Make the repository's site](commands.md#MakeSite)
+
 <a id="GitHubPullRequestsApi"></a>
 
 ### GitHub's API for pull requests
 
-`GitHubPullRequestsApi` · `src/repository.ts:443`
+`GitHubPullRequestsApi` · `src/repository.ts:543`
 
 The calls that list the pull requests a branch has open, open one, and what GitHub answers of it.
 
@@ -119,11 +137,11 @@ Source: GitHub REST API: Pulls (List pull requests: head, state; Create a pull r
 
 ### GitHub's API for a repository
 
-`GitHubRepositoryApi` · `src/repository.ts:159`
+`GitHubRepositoryApi` · `src/repository.ts:241`
 
 The calls and the words that set a repository: its merge methods, automatic merges and merged branches deleted, its rulesets (a branch, the rules that protect it: no deletion, no rewriting, a pull request, the status checks required), the rules in force on a branch, its pages built by a workflow; and GitHub's command line, which makes the calls with the token of whoever runs it.
 
-Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow); GitHub CLI manual: gh api (--method, --input) · `https://docs.github.com/en/rest/repos/rules`
+Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input) · `https://docs.github.com/en/rest/repos/rules`
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -172,19 +190,93 @@ Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rul
 | `context` | `context` | A check, by the name of the job that runs it |
 | `buildType` | `build_type` | How the pages are built |
 | `workflow` | `workflow` | By a workflow |
-| `id` | `id` | The identifier of a ruleset |
+| `id` | `id` | The identifier of a ruleset, or of a user |
+| `environments` | `/environments/` | After the repository, before an environment's name: a deployment environment |
+| `branchPolicies` | `/deployment-branch-policies` | After an environment: the branches it deploys from |
+| `users` | `users/` | Before a login: a user of GitHub |
+| `reviewers` | `reviewers` | Who must approve a job that deploys to an environment |
+| `reviewer` | `reviewer` | In a rule that protects an environment: one who approves |
+| `user` | `User` | The type of a reviewer who is a person |
+| `login` | `login` | A user's login |
+| `protectionRules` | `protection_rules` | What protects an environment, as GitHub gives it |
+| `branchPolicy` | `deployment_branch_policy` | From which branches an environment deploys |
+| `protectedBranches` | `protected_branches` | Whether it deploys from every protected branch |
+| `customPolicies` | `custom_branch_policies` | Whether it deploys from the branches its policies name |
+| `policies` | `branch_policies` | The policies listed, as GitHub gives them |
 
 - Maintained by: trame
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [The automatic merge, by GitHub's command line](#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](#AutoMergeInAClaudeSession), [GitHub's pull requests, by its command line](#GitHubCliPullRequests), [GitHub's command line](#GitHubCliRepository), [Pull requests kept in memory](#PullRequestsInMemory)
 
+<a id="GitHubRunsCli"></a>
+
+### GitHub's runs and attestations
+
+`GitHubRunsCli` · `src/repository.ts:806`
+
+The commands that download the artefacts of a run, each into a directory named after it, and verify a file's attestation for a repository (Sigstore, GitHub's artifact attestations).
+
+Source: GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo) · `https://cli.github.com/manual/gh_attestation_verify`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `program` | `gh` | GitHub's command line, with the token of whoever runs it |
+| `run` | `run` | The runs of workflows |
+| `download` | `download` | Downloads a run's artefacts, each into a directory named after it |
+| `repo` | `--repo` | The repository, owner/name |
+| `pattern` | `--pattern` | The artefacts whose names match, as a glob |
+| `dir` | `--dir` | Where they are downloaded |
+| `attestation` | `attestation` | The attestations of artefacts |
+| `verify` | `verify` | Verifies a file's attestation: it ends well when GitHub attested it for the repository |
+| `any` | `*` | In a pattern of names, any characters (a glob, as gh run download --pattern reads it) |
+| `prefix` | `trame-run-` | Before the name of the directory a run is downloaded into, in the machine's temporary directory |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [GitHub's command line, for runs](#GitHubCliRuns)
+
 ## Vocabularies
+
+<a id="EnvironmentParts"></a>
+
+### The parts of an environment
+
+`EnvironmentParts` · `src/repository.ts:152`
+
+What an environment read back is compared on, each with what it says.
+
+| Word | Meaning |
+|---|---|
+| `exists` | Whether the environment exists |
+| `reviewers` | Who must approve a job that deploys to it |
+| `branches` | The branches it deploys from: only the one decided |
+
+- Owner: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Used by: [An environment compared with its settings](#EnvironmentCompared)
+- Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
+
+<a id="IdentityPlaces"></a>
+
+### Where an identity is kept
+
+`IdentityPlaces` · `src/repository.ts:197`
+
+The places an actor of the graph is known elsewhere, as its identities name them (libs/team: a person's login on GitHub): what a program reads to name a person to a platform.
+
+| Word | Meaning |
+|---|---|
+| `github` | Its login on GitHub |
+
+- Owner: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
 
 <a id="MergeMethods"></a>
 
 ### How GitHub merges a pull request
 
-`MergeMethods` · `src/repository.ts:28`
+`MergeMethods` · `src/repository.ts:29`
 
 A merge commit keeps each commit of the branch (a generation is a commit); squashed, the branch is one commit; rebased, its commits are replayed on the main branch.
 
@@ -203,7 +295,7 @@ A merge commit keeps each commit of the branch (a generation is a commit); squas
 
 ### The parts of a repository's settings
 
-`RepositoryParts` · `src/repository.ts:79`
+`RepositoryParts` · `src/repository.ts:80`
 
 What a repository read back is compared on, each with what it says.
 
@@ -223,15 +315,35 @@ What a repository read back is compared on, each with what it says.
 - Used by: [A repository compared with its settings](#RepositoryCompared)
 - Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
 
-## Architecture decision
+## Decision
+
+<a id="EvidenceArtefacts"></a>
+
+### The artefact that keeps a shipment's evidence
+
+`EvidenceArtefacts` · `src/repository.ts:764`
+
+On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
+
+| Case | Value |
+|---|---|
+| joint | - |
+| word | evidence |
+
+- Decided by: trame
+- Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
+- Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [GitHub's command line, for runs](#GitHubCliRuns)
+- Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
+
+## Architecture decisions
 
 <a id="RepositoryThroughItsApi"></a>
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:629` · status: **held**
+`RepositoryThroughItsApi` · `src/repository.ts:730` · status: **held**
 
-The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory.
+The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
 Context: A repository's settings decide what reaches its main branch: set by hand in GitHub's pages, nothing says why, and nothing tells when they drift from what the project decided.
 
@@ -244,7 +356,28 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 - Decided by: trame
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
-- Applied by: [How GitHub merges a pull request](#MergeMethods), [The parts of a repository's settings](#RepositoryParts), [A repository compared with its settings](#RepositoryCompared), [A repository on GitHub](#RepositoryApi), [GitHub's command line](#GitHubCliRepository), [The repositories a scenario keeps](#RepositoryKept), [A repository kept in memory](#RepositoryInMemory)
+- Applied by: [How GitHub merges a pull request](#MergeMethods), [The parts of a repository's settings](#RepositoryParts), [A repository compared with its settings](#RepositoryCompared), [The parts of an environment](#EnvironmentParts), [An environment compared with its settings](#EnvironmentCompared), [Where an identity is kept](#IdentityPlaces), [A repository on GitHub](#RepositoryApi), [GitHub's command line](#GitHubCliRepository), [The repositories a scenario keeps](#RepositoryKept), [A repository kept in memory](#RepositoryInMemory)
+
+<a id="RunsBroughtBack"></a>
+
+### What a run kept comes back by a pull request
+
+`RunsBroughtBack` · `src/repository.ts:868` · status: **held**
+
+The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
+
+Context: A stage shipped on GitHub records its evidence on a runner GitHub throws away: the graph never saw what shipped there, and a pull request a workflow opens starts no check.
+
+Consequences: The workflow keeps the evidence as an artefact and has GitHub attest it; trame bring-back <run> verifies each file and hands it to the engine, which adds what the project does not hold, sealed as it was; a person opens the pull request.
+
+| Rejected | Why |
+|---|---|
+| A branch only the runner writes | the engine would read evidence from two places, and nothing would review what it adds |
+| A pull request the runner opens | a pull request a workflow's token opens starts no other workflow: its checks never run, unless a GitHub App's secret makes it |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [The artefact that keeps a shipment's evidence](#EvidenceArtefacts), [The runs of a repository](#Runs), [GitHub's command line, for runs](#GitHubCliRuns), [The runs a scenario keeps](#RunsKept), [Runs kept in memory](#RunsInMemory)
 
 ## Ports
 
@@ -252,7 +385,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### The automatic merge
 
-`AutoMerge` · `src/repository.ts:495`
+`AutoMerge` · `src/repository.ts:595`
 
 How GitHub is asked to merge a pull request once it holds: by its command line where GitHub's GraphQL is reached, by a route of the proxy in a session of Claude Code.
 
@@ -288,7 +421,7 @@ How GitHub is asked to merge a pull request once it holds: by its command line w
 
 ### The branches
 
-`Branches` · `src/repository.ts:293`
+`Branches` · `src/repository.ts:393`
 
 The branch a person works on in the repository: which it is, pushed, and what it changes against another.
 
@@ -327,7 +460,7 @@ The branch a person works on in the repository: which it is, pushed, and what it
 
 ### The branches a scenario keeps
 
-`BranchesKept` · `src/repository.ts:354`
+`BranchesKept` · `src/repository.ts:454`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -356,7 +489,7 @@ The branch a person works on in the repository: which it is, pushed, and what it
 
 ### Pull requests
 
-`PullRequests` · `src/repository.ts:430`
+`PullRequests` · `src/repository.ts:530`
 
 The pull requests of a repository on GitHub: the one a branch has open, one opened, merged once it holds.
 
@@ -398,7 +531,7 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 
 ### The pull requests a scenario keeps
 
-`PullRequestsKept` · `src/repository.ts:569`
+`PullRequestsKept` · `src/repository.ts:669`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -427,7 +560,7 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 
 ### A repository on GitHub
 
-`RepositoryApi` · `src/repository.ts:147`
+`RepositoryApi` · `src/repository.ts:226`
 
 Applies a project's settings to a repository and reads them back, with the rights of whoever asks: only an administrator of the repository may apply them; whoever may push to it may read them.
 
@@ -435,6 +568,8 @@ Applies a project's settings to a repository and reads them back, with the right
 |---|---|
 | `apply` | process, network, asynchronous |
 | `read` | process, network, asynchronous |
+| `environment` | process, network, asynchronous |
+| `readEnvironment` | process, network, asynchronous |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -459,13 +594,13 @@ Applies a project's settings to a repository and reads them back, with the right
 - Effects: asynchronous, network, process
 - Implemented by: [GitHub's command line](#GitHubCliRepository), [A repository kept in memory](#RepositoryInMemory)
 - Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
-- Used by: [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps)
+- Used by: [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps), [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps)
 
 <a id="RepositoryKept"></a>
 
 ### The repositories a scenario keeps
 
-`RepositoryKept` · `src/repository.ts:240`
+`RepositoryKept` · `src/repository.ts:334`
 
 What a scenario sets of a repository kept in memory, and the settings applied to it.
 
@@ -493,13 +628,82 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 - Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
 - Used by: [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps)
 
+<a id="Runs"></a>
+
+### The runs of a repository
+
+`Runs` · `src/repository.ts:799`
+
+What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
+
+| Method | What it may do |
+|---|---|
+| `kept` | process, network, read, write, asynchronous |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Effects: asynchronous, network, process, read, write
+- Used by: [Bring a run back](commands.md#BringBack)
+- Implemented by: [GitHub's command line, for runs](#GitHubCliRuns), [Runs kept in memory](#RunsInMemory)
+- Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
+
+<a id="RunsKept"></a>
+
+### The runs a scenario keeps
+
+`RunsKept` · `src/repository.ts:845`
+
+What a scenario sets of a run kept in memory.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Test](scenarios.md#Test) | [Runs kept in memory](#RunsInMemory) | [In memory](scenarios.md#InMemory) |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
+- Implemented by: [Runs kept in memory](#RunsInMemory)
+- Used by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
+
 ## Functions
 
 <a id="BranchesInMemory"></a>
 
 ### Branches kept in memory
 
-`BranchesInMemory` · `src/repository.ts:360` · status: **held**
+`BranchesInMemory` · `src/repository.ts:460` · status: **held**
 
 In a scenario, the branch checked out and what it changes are as the scenario sets them; a push is kept.
 
@@ -510,11 +714,27 @@ In a scenario, the branch checked out and what it changes are as the scenario se
 - Chosen by: [In memory](scenarios.md#InMemory)
 - Verified by: [A pull request merged once it holds](scenarios.md#MergedOnceItHolds), [A pull request opened](scenarios.md#PullRequestOpened)
 
+<a id="EnvironmentCompared"></a>
+
+### An environment compared with its settings
+
+`EnvironmentCompared` · `src/repository.ts:175` · status: **held**
+
+The parts of an environment read back that do not hold as decided: it exists, the same reviewers in any order, and the one branch decided. Nothing when it holds them all.
+
+- Owner: trame
+- Parameters: `parts` ← [The parts of an environment](#EnvironmentParts)
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
+- Verified by: [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps)
+- Used by: [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps)
+
 <a id="PullRequestsInMemory"></a>
 
 ### Pull requests kept in memory
 
-`PullRequestsInMemory` · `src/repository.ts:578` · status: **held**
+`PullRequestsInMemory` · `src/repository.ts:678` · status: **held**
 
 In a scenario, a pull request opened is numbered after those opened before it, its address the path of its call; one open from a branch is found; a merge asked, or made, is kept. A branch's last commit is named as the branch, and the checks run on it are those the scenario says; a pull request changes the files its branch changes, as the scenario says them too.
 
@@ -530,7 +750,7 @@ In a scenario, a pull request opened is numbered after those opened before it, i
 
 ### A repository compared with its settings
 
-`RepositoryCompared` · `src/repository.ts:109` · status: **held**
+`RepositoryCompared` · `src/repository.ts:110` · status: **held**
 
 The parts of the settings a repository read back does not hold: it offers the one method decided and no other, the automatic merge and the deletion of merged branches as decided, its branch protected, as many approvals, the same checks in any order, up to date as decided, and its pages as decided when they were read. Nothing when it holds them all.
 
@@ -546,17 +766,33 @@ The parts of the settings a repository read back does not hold: it offers the on
 
 ### A repository kept in memory
 
-`RepositoryInMemory` · `src/repository.ts:249` · status: **held**
+`RepositoryInMemory` · `src/repository.ts:343` · status: **held**
 
-In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said, the pages as said; reading gives back what the repository is, protected by nothing until something was applied or set, its pages only when asked.
+In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said, the pages as said; reading gives back what the repository is, protected by nothing until something was applied or set, its pages only when asked; an environment set is read back as set, none before.
 
 - Owner: trame
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [A repository on GitHub](#RepositoryApi), [The repositories a scenario keeps](#RepositoryKept)
 - Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
+- Verified by: [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps), [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps)
 - Chosen by: [In memory](scenarios.md#InMemory)
-- Verified by: [A repository kept in memory](scenarios.md#RepositoryInMemoryKeeps)
+
+<a id="RunsInMemory"></a>
+
+### Runs kept in memory
+
+`RunsInMemory` · `src/repository.ts:851` · status: **held**
+
+In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [The runs of a repository](#Runs), [The runs a scenario keeps](#RunsKept)
+- Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)
+- Chosen by: [In memory](scenarios.md#InMemory)
+- Verified by: [A run brought back only when GitHub attests it](scenarios.md#RunsBroughtBackWhenAttested)
 
 ## Implementations
 
@@ -564,7 +800,7 @@ In a scenario, applying settings keeps them and makes the repository so: one met
 
 ### The automatic merge, by GitHub's command line
 
-`AutoMergeByGitHubCli` · `src/repository.ts:536`
+`AutoMergeByGitHubCli` · `src/repository.ts:636`
 
 gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of whoever runs it.
 
@@ -577,7 +813,7 @@ gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of w
 
 ### The automatic merge, in a session of Claude Code
 
-`AutoMergeInAClaudeSession` · `src/repository.ts:546`
+`AutoMergeInAClaudeSession` · `src/repository.ts:646`
 
 The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_merge, with the method decided.
 
@@ -590,7 +826,7 @@ The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_
 
 ### Git's branches
 
-`GitCliBranches` · `src/repository.ts:337`
+`GitCliBranches` · `src/repository.ts:437`
 
 Asks Git, in the directory the program runs in: the branch checked out, pushed to its remote, the files it changes since it parted from another as the remote has it.
 
@@ -603,7 +839,7 @@ Asks Git, in the directory the program runs in: the branch checked out, pushed t
 
 ### GitHub's pull requests, by its command line
 
-`GitHubCliPullRequests` · `src/repository.ts:526`
+`GitHubCliPullRequests` · `src/repository.ts:626`
 
 Lists the pull requests a branch has open and opens one by gh api (REST), with the token of whoever runs it; asks the merge once it holds through the automatic merge chosen where it runs.
 
@@ -617,7 +853,7 @@ Lists the pull requests a branch has open and opens one by gh api (REST), with t
 
 ### GitHub's command line
 
-`GitHubCliRepository` · `src/repository.ts:222`
+`GitHubCliRepository` · `src/repository.ts:316`
 
 Applies the settings by gh api, with the token of whoever runs it: the merge methods, the automatic merge and the deletion of merged branches; the ruleset named after the branch, created or replaced, whose rule of pull requests asks nothing but the approvals decided (GitHub's defaults otherwise); the pages built by a workflow, created or replaced. Reads back the repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is answered.
 
@@ -626,3 +862,17 @@ Applies the settings by gh api, with the token of whoever runs it: the merge met
 - Body: `./code/tooling/github-cli-repository.ts` (typescript)
 - Implements: [A repository on GitHub](#RepositoryApi)
 - Applies: [A repository is set by its project's graph](#RepositoryThroughItsApi)
+
+<a id="GitHubCliRuns"></a>
+
+### GitHub's command line, for runs
+
+`GitHubCliRuns` · `src/repository.ts:830`
+
+Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory.
+
+- Owner: trame
+- Parameters: `gh` ← [GitHub's runs and attestations](#GitHubRunsCli) · `named` ← [The artefact that keeps a shipment's evidence](#EvidenceArtefacts) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings) · `texts` ← [Texts](algebra.md#Texts)
+- Body: `./code/tooling/github-cli-runs.ts` (typescript)
+- Implements: [The runs of a repository](#Runs)
+- Applies: [What a run kept comes back by a pull request](#RunsBroughtBack)

@@ -5,7 +5,8 @@
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
-| karim | 1 | 0 | 21 | 123 |
+| claude | 0 | 0 | 0 | 1 |
+| karim | 1 | 0 | 22 | 123 |
 | lea | 0 | 0 | 1 | 13 |
 | trame | 0 | 0 | 1 | 0 |
 
@@ -24,6 +25,18 @@
 |---|---|---|---|---|---|
 | warning | `check-awaited` | To check by hand and sign: Run the program for a laptop, cancel a reservation, stop it and run it again: the cancellation is still there | [On a laptop](sdlc.md#OnALaptop) | The operators |  |
 | warning | `check-awaited` | To check by hand and sign: Deploy the program on the staging machine, with its PostgreSQL database and the payment provider's sandbox: its tables are created empty, Insert a reservation, read it, then cancel it twice: one refund at the provider, and the second cancellation answers the same, Restart the program: the cancellation is still there, and the time it shows is the machine's | [On staging](sdlc.md#OnStaging) | The operators |  |
+
+<a id="claude"></a>
+
+## claude
+
+Nothing to decide or watch.
+
+### Owns
+
+| Node | Kind | State |
+|---|---|---|
+| [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | Amendment | not in force |
 
 <a id="karim"></a>
 
@@ -45,6 +58,7 @@
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The program for a laptop](sdlc.md#LocalProgram) | karim |  |
 | warning | `shipment-awaits` | To ship: The program for a laptop is unknown | [On this machine](sdlc.md#OnThisMachine) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The program for production](sdlc.md#ProductionProgram) | karim |  |
+| warning | `amendment-awaits-approval` | Awaits the approval of karim, who answers for “How a pull request is checked on GitHub” | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | karim |  |
 | warning | `shipment-awaits` | To ship: The program for a laptop is unknown | [A release](sdlc.md#Release) | karim |  |
 | warning | `shipment-awaits` | To ship: The program for production is unknown | [A release](sdlc.md#Release) | karim |  |

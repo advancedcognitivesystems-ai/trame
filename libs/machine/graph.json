@@ -148,10 +148,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.9.0",
+        "version": "0.12.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.9.0"
+        "at": "../../ci/releases/0.12.0"
       },
       "diagnostics": []
     },
@@ -178,9 +178,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "147",
+        "version": "151",
         "joins": "language",
-        "at": "../../generations/g147"
+        "at": "../../generations/g151"
       },
       "diagnostics": []
     },
@@ -207,9 +207,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.37.0",
+        "version": "0.40.0",
         "joins": "library",
-        "at": "../../std/releases/0.37.0"
+        "at": "../../std/releases/0.40.0"
       },
       "diagnostics": []
     },
@@ -330,6 +330,7 @@
           "artefacts": {
             "days": 30
           },
+          "runner": "github-actions",
           "pullRequest": {
             "review": false,
             "merge": "onceItHoldsUnlessDecided"
@@ -355,7 +356,7 @@
       },
       "result": {
         "path": "../../.github/workflows/machine-pull-request.yml",
-        "code": "ad2cd843"
+        "code": "a7c8b768"
       },
       "diagnostics": []
     },
@@ -392,7 +393,7 @@
       },
       "result": {
         "path": "src",
-        "code": "1607520b"
+        "code": "e9e0fba1"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

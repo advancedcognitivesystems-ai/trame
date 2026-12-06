@@ -1,0 +1,12 @@
+{
+  "fingerprint": "548454c1d85a933f",
+  "libraries": {
+    "ci": "0.12.0",
+    "commands": "0.7.0",
+    "documents": "0.7.0",
+    "judgment": "0.1.0",
+    "machine": "0.1.1",
+    "std": "0.40.0",
+    "team": "0.1.0"
+  }
+}

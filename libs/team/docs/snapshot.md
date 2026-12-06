@@ -10,10 +10,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.9.0
+- Version: 0.12.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.9.0
+- Its path: ../../ci/releases/0.12.0
 - Serves: Who acts is declared once
 
 ### The judgment
@@ -34,10 +34,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 147
+- Version: 151
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g147
+- Its path: ../../generations/g151
 - Serves: Who acts is declared once
 
 ## Team · People
@@ -110,7 +110,7 @@ Release · `R0_1_0`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: team, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: team, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
 ### The pull requests' workflow
@@ -187,9 +187,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.37.0
+- Version: 0.40.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.37.0
+- Its path: ../../std/releases/0.40.0
 - Serves: Who acts is declared once
 
 ### What the libraries offer, taken: CommandsOnAMachine
