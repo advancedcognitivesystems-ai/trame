@@ -2253,3 +2253,18 @@ export const G151 = release({
   archive: "01254cf04a5f24ec",
   assembledBy: G150,
 })
+
+/**
+ * Generation 152
+ */
+export const G152 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g152",
+  date: "2026-12-06",
+  what: "a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal",
+  fingerprint: "cdf91a9f32eb3974",
+  language: "shared",
+  archive: "01254cf04a5f24ec",
+  assembledBy: G151,
+})
