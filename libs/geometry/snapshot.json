@@ -56,7 +56,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "151",
+        "version": "152",
         "joins": "language",
         "from": "registry"
       }

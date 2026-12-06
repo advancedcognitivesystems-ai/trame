@@ -9,7 +9,7 @@ import { DataDescribedOnce } from "./product"
  * Trame
  * The language the project is written in, at the generation that started it: its owner moves it by an amendment.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "151", joins: "language", at: "../../generations/g151", serves: [DataDescribedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "152", joins: "language", at: "../../generations/g152", serves: [DataDescribedOnce] })
 
 /**
  * std

@@ -178,9 +178,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "151",
+        "version": "152",
         "joins": "language",
-        "at": "../../generations/g151"
+        "at": "../../generations/g152"
       },
       "diagnostics": []
     },
@@ -393,7 +393,7 @@
       },
       "result": {
         "path": "src",
-        "code": "bfd8229c"
+        "code": "9f7fe546"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

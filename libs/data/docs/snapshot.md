@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 151
+- Version: 152
 - How it joins the graph: language
-- Its path: ../../generations/g151
+- Its path: ../../generations/g152
 - Serves: Data described once
 
 ### The people of the repository

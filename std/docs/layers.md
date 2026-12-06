@@ -277,14 +277,14 @@ flowchart TB
     n235["Its data reviewed<br/><small>Obligation</small>"]:::neutral
     n236["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n237["Its functions verified<br/><small>Obligation</small>"]:::neutral
-    n238["The next version<br/><small>Shipment</small>"]:::held
+    n238["The next version<br/><small>Shipment</small>"]:::unknown
     n239["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n240["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n241["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n242["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n243["Its rules held<br/><small>Obligation</small>"]:::neutral
     n244["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n245["The standard library<br/><small>Artefact</small>"]:::held
+    n245["The standard library<br/><small>Artefact</small>"]:::unknown
     n246["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph system["Standard library · System"]
