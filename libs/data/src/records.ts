@@ -5,13 +5,17 @@ import { port } from "#trame/kinds/port"
 import { fn } from "#trame/kinds/function"
 import { implementation } from "#trame/kinds/implementation"
 import { decision } from "#trame/kinds/decision"
+import { catalog } from "#trame/kinds/catalog"
+import { adr } from "#trame/kinds/adr"
+import { SymbolsLanguage } from "#std/measures"
 import { Commands, type Command } from "#judgment/effects"
 import { ValueTypes, Counts } from "#std/algebra"
+import { TheCaller } from "#std/access"
 import type { Model, StoredDescription, StoredFields, ValueOfFields } from "./kinds/entity"
 import { Conforms } from "./documents"
 import { DataDescribedOnce } from "./product"
 import {
-  Sqlite, SqliteSql, PostgresSql, SqliteParameter, PostgresParameter, ColumnDefinition, CreateTable, CountRows, InsertRow, SelectRows,
+  Sqlite, SqliteSql, PostgresSql, SqliteParameter, PostgresParameter, ColumnDefinition, CreateTable, CountRows, CountRowsWhere, InsertRow, SelectRows,
   UpdateRows, DeleteRows, AddColumn, RenameColumn, DropColumn, ColumnEquals, ColumnIsNull,
 } from "./sql"
 
@@ -49,6 +53,8 @@ export interface TableStatements {
   insert(model: Model): Command<"write">
   update(model: Model, fields: readonly string[]): Command<"write">
   count(model: Model, as: string): Command<"read">
+  /** The rows whose field holds the value given (since data 0.7.0: a caller's own). */
+  countWhere(model: Model, as: string, field: string): Command<"read">
   addColumn(model: Model, field: string): Command<"write">
   renameColumn(model: Model, from: string, to: string): Command<"write">
   dropColumn(model: Model, field: string): Command<"write">
@@ -134,6 +140,18 @@ export const Records = port<RecordStore>({
 })
 
 /**
+ * What the records say
+ * Why a record is refused to a caller: one kept for someone else.
+ */
+export const RecordWords = catalog({
+  owner: "trame",
+  language: SymbolsLanguage,
+  messages: () => ({
+    notTheirs: (kept: string) => `A record of ${kept} kept for someone else than who calls: refused`,
+  }),
+})
+
+/**
  * Records in SQL
  * Each entity a table, under its name: made ready when a deployment asks, or the first time it is used (created with
  * what it starts with, or migrated from the version it holds, then that version written), in a transaction; made ready
@@ -147,9 +165,9 @@ export const RecordsInSql = fn({
   implements: [Records],
   deps: {
     database: SqlDatabase, dialect: TableDialect, initial: InitialRecords, versions: VersionsTable, conforms: Conforms, values: ValueTypes,
-    counts: Counts,
+    counts: Counts, caller: TheCaller, say: RecordWords,
   },
-  body: ({ database, dialect, initial, versions, conforms, values, counts }): RecordStore => {
+  body: ({ database, dialect, initial, versions, conforms, values, counts, caller, say }): RecordStore => {
     const ready = new Map<string, Promise<void>>()
     // Whether a transaction of this store runs: a table made ready within it is made ready in it, not in one of its own,
     // and is ready only if it is kept (the tables made ready in it, forgotten if it fails).
@@ -190,6 +208,24 @@ export const RecordsInSql = fn({
         if (t === model.types.flag) return [[field, v === counts.one || v === true]]
         return [[field, v]]
       }))
+    /**
+     * Whose records a caller may reach (since data 0.7.0): within a caller's scope, of an entity whose records are
+     * someone's, only those whose owning field holds the caller's identity (none, if they lack it); everything outside a
+     * scope (a deployment, a command of the operators), or for an audience that reaches every owner's.
+     */
+    const ownedBy = (model: Model): { field: string; value: string | undefined } | undefined => {
+      const scope = caller.current()
+      if (!scope || scope.everyOwner || !model.ownedBy) return undefined
+      const [owning] = Object.entries(model.ownedBy).filter(([, field]) => values.isText(field)) as [keyof typeof scope.caller, string][]
+      if (!owning) return undefined
+      const [identity, field] = owning
+      const value = scope.caller[identity]
+      return { field, value: values.isText(value) ? value : undefined }
+    }
+    const theirs = (model: Model, value: Record<string, unknown>) => {
+      const owner = ownedBy(model)
+      return !owner || (owner.value !== undefined && value[owner.field] === owner.value)
+    }
     /** The table made ready: created, or migrated from the version it holds; then this version written. */
     const prepare = (model: Model): Promise<void> => {
       const known = ready.get(model.name)
@@ -231,20 +267,31 @@ export const RecordsInSql = fn({
         await prepare(model)
         const [row] = await database.read<Record<string, unknown>>(dialect.find(model), key)
         const value = row && read(model, row)
-        return value && conforms(model, value) ? (value as ValueOfFields<F>) : undefined
+        return value && conforms(model, value) && theirs(model, value) ? (value as ValueOfFields<F>) : undefined
       },
       async insert<F extends StoredFields>(model: Model<F>, value: ValueOfFields<F>) {
         await prepare(model)
+        if (!theirs(model, value as Record<string, unknown>)) throw new Error(say.notTheirs(model.name))
         await database.write(dialect.insert(model), ...columnsOf(model).map((f) => written(model, f, (value as Record<string, unknown>)[f])))
       },
       async update<F extends StoredFields>(model: Model<F>, key: string, fields: Partial<ValueOfFields<F>>) {
         await prepare(model)
         const names = Object.keys(fields)
+        // A caller changes only their own records, and never gives one to someone else.
+        if (ownedBy(model)) {
+          const [row] = await database.read<Record<string, unknown>>(dialect.find(model), key)
+          if (!row || !theirs(model, read(model, row))) return
+          if (!theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) })) throw new Error(say.notTheirs(model.name))
+        }
         await database.write(dialect.update(model, names), ...names.map((f) => written(model, f, (fields as Record<string, unknown>)[f])), key)
       },
       async count(model: Model) {
         await prepare(model)
-        const [row] = await database.read<Record<string, unknown>>(dialect.count(model, versions.count))
+        const owner = ownedBy(model)
+        if (owner && owner.value === undefined) return counts.zero
+        const [row] = owner?.value !== undefined
+          ? await database.read<Record<string, unknown>>(dialect.countWhere(model, versions.count, owner.field), owner.value)
+          : await database.read<Record<string, unknown>>(dialect.count(model, versions.count))
         const n = row?.[versions.count]
         return values.isNumber(n) ? n : Number(n)
       },
@@ -264,7 +311,7 @@ export const SqliteTables = fn({
   serves: [DataDescribedOnce],
   implements: [TableDialect],
   deps: {
-    types: SqliteSql, parameter: SqliteParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows,
+    types: SqliteSql, parameter: SqliteParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows, countRowsWhere: CountRowsWhere,
     insertRow: InsertRow, selectRows: SelectRows, updateRows: UpdateRows, deleteRows: DeleteRows, addColumn: AddColumn,
     renameColumn: RenameColumn, dropColumn: DropColumn, columnEquals: ColumnEquals, isNull: ColumnIsNull, commands: Commands,
     versions: VersionsTable, counts: Counts,
@@ -281,7 +328,7 @@ export const PostgresTables = fn({
   serves: [DataDescribedOnce],
   implements: [TableDialect],
   deps: {
-    types: PostgresSql, parameter: PostgresParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows,
+    types: PostgresSql, parameter: PostgresParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows, countRowsWhere: CountRowsWhere,
     insertRow: InsertRow, selectRows: SelectRows, updateRows: UpdateRows, deleteRows: DeleteRows, addColumn: AddColumn,
     renameColumn: RenameColumn, dropColumn: DropColumn, columnEquals: ColumnEquals, isNull: ColumnIsNull, commands: Commands,
     versions: VersionsTable, counts: Counts,
@@ -298,4 +345,21 @@ export const SqliteInMemory = implementation({
   implements: [SqlDatabase],
   deps: { sqlite: Sqlite },
   body: code.file("./code/sqlite.ts"),
+})
+
+/**
+ * The store keeps each caller to their own records
+ * An entity owned by a person (or a tenant) is read, counted and changed, within a caller's scope, as that caller's
+ * records only (data 0.7.0): what std's TheCaller says of the request, which the admission set before the body.
+ */
+export const KeptByTheStore = adr({
+  owner: "trame",
+  context: "An entity says whose its records are (ownedBy), and since g153 a program admits a caller before the body and runs it within their scope; the records were still found, counted and changed whoever asked.",
+  consequences: "RecordsInSql reads the scope: within a person's, a record of someone else's is found by nothing, counted out, left as it was, and refused when written for them or given to them; a scope that reaches every owner's, and the work outside any scope (a deployment, the operators' commands), sees every record. A caller without the identity the entity is owned by sees none.",
+  rejected: {
+    "Each body filters by its owner": "a body that forgets shows another's records, and every product writes it again",
+    "Row-level security of the database alone": "SQLite has none, and the scenarios would not play what PostgreSQL would refuse; it may come as a realization of its own",
+  },
+  serves: [DataDescribedOnce],
+  appliedBy: [RecordsInSql],
 })

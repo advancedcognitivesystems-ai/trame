@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 152
+- Version: 153
 - How it joins the graph: language
-- Its path: ../../generations/g152
+- Its path: ../../generations/g153
 - Serves: Data described once
 
 ### The people of the repository
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.41.1
+- Version: 0.42.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.41.1
+- Its path: ../../std/releases/0.42.0
 - Serves: Data described once
 
 ## Data · Principles
@@ -169,6 +169,17 @@ Decision · `VersionsTable`
 - Decided by: trame
 - Value: { name: data_versions, entity: entity, version: version, count: n }
 - Rejected: A version in each table, a table would gain a column that is not the entity's
+
+### The store keeps each caller to their own records
+
+Architecture decision · `KeptByTheStore` · **held**
+
+- Decided by: trame
+- Context: An entity says whose its records are (ownedBy), and since g153 a program admits a caller before the body and runs it within their scope; the records were still found, counted and changed whoever asked.
+- Consequences: RecordsInSql reads the scope: within a person's, a record of someone else's is found by nothing, counted out, left as it was, and refused when written for them or given to them; a scope that reaches every owner's, and the work outside any scope (a deployment, the operators' commands), sees every record. A caller without the identity the entity is owned by sees none.
+- Rejected: Each body filters by its owner, a body that forgets shows another's records, and every product writes it again; Row-level security of the database alone, SQLite has none, and the scenarios would not play what PostgreSQL would refuse; it may come as a realization of its own
+- Serves: Data described once
+- Applied by: Records in SQL
 
 ### What a new table starts with
 
@@ -203,20 +214,20 @@ Port · `TableDialect`
 Function · `PostgresTables` · **held**
 
 - Owner: trame
-- Parameters: { types: sql.PostgresSql, parameter: sql.PostgresParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
+- Parameters: { types: sql.PostgresSql, parameter: sql.PostgresParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, countRowsWhere: sql.CountRowsWhere, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
 - Serves: Data described once
 - Implements: A dialect of SQL, for tables
-- Depends on: PostgreSQL's dialect, PostgreSQL parameter, Column definition, Table creation, Count, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
+- Depends on: PostgreSQL's dialect, PostgreSQL parameter, Column definition, Table creation, Count, Counting the rows that meet a condition, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
 
 ### Records in SQL
 
 Function · `RecordsInSql` · **held**
 
 - Owner: trame
-- Parameters: { database: records.SqlDatabase, dialect: records.TableDialect, initial: records.InitialRecords, versions: records.VersionsTable, conforms: documents.Conforms, values: std/algebra.ValueTypes, counts: std/algebra.Counts }
+- Parameters: { database: records.SqlDatabase, dialect: records.TableDialect, initial: records.InitialRecords, versions: records.VersionsTable, conforms: documents.Conforms, values: std/algebra.ValueTypes, counts: std/algebra.Counts, caller: std/access.TheCaller, say: records.RecordWords }
 - Serves: Data described once
 - Implements: Records
-- Depends on: A database of SQL, A dialect of SQL, for tables, What a new table starts with, The table of versions, A value of the description it is of
+- Depends on: A database of SQL, A dialect of SQL, for tables, What a new table starts with, The table of versions, A value of the description it is of, What the records say
 
 ### The records its entity starts with
 
@@ -231,10 +242,10 @@ Function · `SeedOfTheEntity` · **held**
 Function · `SqliteTables` · **held**
 
 - Owner: trame
-- Parameters: { types: sql.SqliteSql, parameter: sql.SqliteParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
+- Parameters: { types: sql.SqliteSql, parameter: sql.SqliteParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, countRowsWhere: sql.CountRowsWhere, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
 - Serves: Data described once
 - Implements: A dialect of SQL, for tables
-- Depends on: SQLite's dialect, SQLite parameter, Column definition, Table creation, Count, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
+- Depends on: SQLite's dialect, SQLite parameter, Column definition, Table creation, Count, Counting the rows that meet a condition, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
 
 ### No records to start with
 
@@ -243,6 +254,12 @@ Function · `StartEmpty` · **held**
 - Owner: trame
 - Serves: Data described once
 - Implements: What a new table starts with
+
+### What the records say
+
+Message catalog · `RecordWords`
+
+- Owner: trame
 
 ### SQLite in memory
 
@@ -358,7 +375,7 @@ Release · `R0_6_0`
 Decision · `DataGiven`
 
 - Decided by: trame
-- Value: { book: { title: Middlemarch, pages: 880, shelf: reading }, older: { version: an older version, value: { heading: Middlemarch, pages: 880, shelf: reading, mood: patient }, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood } }, wrong: { title: Middlemarch, pages: eight hundred, shelf: reading }, { title: Middlemarch, pages: 880, shelf: lost }, unknown: a version nobody deployed, table: { version: an older version, fields: { heading: { type: text }, pages: { type: number }, shelf: { type: text }, mood: { type: text } }, key: heading, row: Middlemarch, 880, reading, patient, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood }, { op: add, field: lent }, other: { title: Persuasion, pages: 249, shelf: read }, pages: 250, count: 2, wrong: { title: Lost Illusions, row: Lost Illusions, 780, lost, none }, another: lent_books }, postgres: { create: CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER), find: SELECT title, pages, shelf, lent FROM books WHERE title = $1, update: UPDATE books SET pages = $1 WHERE title = $2, add: ALTER TABLE books ADD COLUMN lent INTEGER, exists: SELECT table_name FROM information_schema.tables WHERE table_name = $1, field: pages } }
+- Value: { book: { title: Middlemarch, pages: 880, shelf: reading }, older: { version: an older version, value: { heading: Middlemarch, pages: 880, shelf: reading, mood: patient }, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood } }, wrong: { title: Middlemarch, pages: eight hundred, shelf: reading }, { title: Middlemarch, pages: 880, shelf: lost }, unknown: a version nobody deployed, table: { version: an older version, fields: { heading: { type: text }, pages: { type: number }, shelf: { type: text }, mood: { type: text } }, key: heading, row: Middlemarch, 880, reading, patient, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood }, { op: add, field: lent }, other: { title: Persuasion, pages: 249, shelf: read }, pages: 250, count: 2, wrong: { title: Lost Illusions, row: Lost Illusions, 780, lost, none }, another: lent_books }, loans: { reader: ada, other: grace, mine: Middlemarch, theirs: Persuasion, another: Emma }, postgres: { create: CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER), find: SELECT title, pages, shelf, lent FROM books WHERE title = $1, update: UPDATE books SET pages = $1 WHERE title = $2, add: ALTER TABLE books ADD COLUMN lent INTEGER, exists: SELECT table_name FROM information_schema.tables WHERE table_name = $1, field: pages } }
 
 ### The library's scenarios keep what they write as a product would
 
@@ -466,6 +483,16 @@ Scenario · `RecordsKept` · **held**
 - In: Test
 - Depends on: Records, A database of SQL, A dialect of SQL, for tables, The table of versions, A book, What the library's scenarios are given, What the library's scenarios check
 
+### Each caller kept to their own records
+
+Scenario · `RecordsKeptToTheirOwner` · **held**
+
+- Owner: trame
+- Parameters: { records: records.Records, scope: std/access.TheCaller, loans: shelves.Loan, given: scenarios.DataGiven, checks: scenarios.DataChecks, counts: std/algebra.Counts }
+- Verifies: Records in SQL, SQLite's tables
+- In: Test
+- Depends on: Records, A loan, What the library's scenarios are given, What the library's scenarios check
+
 ### Records seeded
 
 Scenario · `RecordsSeeded` · **held**
@@ -488,7 +515,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/data-pull-request.yml
@@ -515,7 +542,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -578,6 +605,17 @@ Entity · `Book` · **held**
 - Starts with: { title: Bleak House, pages: 1017, shelf: reading }
 - Serves: Data described once
 - Depends on: Shelves
+
+### A loan
+
+Entity · `Loan` · **held**
+
+- Owner: trame
+- Fields: { book: { type: text }, reader: { type: text } }
+- Key: book
+- Kept as: loans
+- Owned by: { person: reader }
+- Serves: Data described once
 
 ## Data · SQL
 
@@ -678,6 +716,18 @@ Syntax element · `CountRows` · **held**
 - Marks: {  }
 - Parameters: { standard: sql.Sql }
 - Examples: { input: reservations, n, output: SELECT count(*) AS n FROM reservations }
+- Defined by: SQL
+- Depends on: SQL
+
+### Counting the rows that meet a condition
+
+Syntax element · `CountRowsWhere` · **held**
+
+- Owner: trame
+- Section: SELECT with an aggregate function and WHERE
+- Marks: {  }
+- Parameters: { standard: sql.Sql }
+- Examples: { input: reservations, n, driver = ?, output: SELECT count(*) AS n FROM reservations WHERE driver = ? }
 - Defined by: SQL
 - Depends on: SQL
 

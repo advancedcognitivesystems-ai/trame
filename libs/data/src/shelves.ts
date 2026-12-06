@@ -27,3 +27,16 @@ export const Book = entity({
   serves: [DataDescribedOnce],
 })
 
+/**
+ * A loan
+ * An entity of the library's scenarios whose records are someone's: a book lent, and the reader it was lent to, who
+ * owns the loan (data 0.7.0).
+ */
+export const Loan = entity({
+  owner: "trame",
+  keptAs: "loans",
+  key: "book",
+  fields: { book: stored.text(), reader: stored.text() },
+  ownedBy: { person: "reader" },
+  serves: [DataDescribedOnce],
+})

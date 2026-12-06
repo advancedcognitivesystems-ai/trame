@@ -233,6 +233,20 @@ export const CountRows = syntax({
 })
 
 /**
+ * Counting the rows that meet a condition
+ * The number of the rows of a table that meet a condition, under a name (since data 0.7.0: a caller's own).
+ */
+export const CountRowsWhere = syntax({
+  owner: "trame",
+  standard: Sql,
+  section: "SELECT with an aggregate function and WHERE",
+  constants: {},
+  write: ({ standard: { space, select, from, countAll, as, where } }) => (table: string, name: string, condition: string) =>
+    [select, countAll, as, name, from, table, where, condition].join(space),
+  examples: [{ input: ["reservations", "n", "driver = ?"], output: "SELECT count(*) AS n FROM reservations WHERE driver = ?" }],
+})
+
+/**
  * Insertion
  * A row: its columns, then one parameter for each.
  */

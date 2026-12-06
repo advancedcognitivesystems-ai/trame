@@ -157,9 +157,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "152",
+        "version": "153",
         "joins": "language",
-        "at": "../../generations/g152"
+        "at": "../../generations/g153"
       }
     },
     {
@@ -182,9 +182,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.41.1",
+        "version": "0.42.0",
         "joins": "library",
-        "at": "../../std/releases/0.41.1"
+        "at": "../../std/releases/0.42.0"
       }
     },
     {
@@ -221,6 +221,21 @@
       }
     },
     {
+      "id": "records.KeptByTheStore",
+      "kind": "adr",
+      "title": "The store keeps each caller to their own records",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An entity says whose its records are (ownedBy), and since g153 a program admits a caller before the body and runs it within their scope; the records were still found, counted and changed whoever asked.",
+        "consequences": "RecordsInSql reads the scope: within a person's, a record of someone else's is found by nothing, counted out, left as it was, and refused when written for them or given to them; a scope that reaches every owner's, and the work outside any scope (a deployment, the operators' commands), sees every record. A caller without the identity the entity is owned by sees none.",
+        "rejected": {
+          "Each body filters by its owner": "a body that forgets shows another's records, and every product writes it again",
+          "Row-level security of the database alone": "SQLite has none, and the scenarios would not play what PostgreSQL would refuse; it may come as a realization of its own"
+        }
+      }
+    },
+    {
       "id": "records.PostgresTables",
       "kind": "function",
       "title": "PostgreSQL's tables",
@@ -233,6 +248,7 @@
           "definition": "sql.ColumnDefinition",
           "createTable": "sql.CreateTable",
           "countRows": "sql.CountRows",
+          "countRowsWhere": "sql.CountRowsWhere",
           "insertRow": "sql.InsertRow",
           "selectRows": "sql.SelectRows",
           "updateRows": "sql.UpdateRows",
@@ -294,9 +310,20 @@
           "versions": "records.VersionsTable",
           "conforms": "documents.Conforms",
           "values": "std/algebra.ValueTypes",
-          "counts": "std/algebra.Counts"
+          "counts": "std/algebra.Counts",
+          "caller": "std/access.TheCaller",
+          "say": "records.RecordWords"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "records.RecordWords",
+      "kind": "catalog",
+      "title": "What the records say",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
       }
     },
     {
@@ -357,6 +384,7 @@
           "definition": "sql.ColumnDefinition",
           "createTable": "sql.CreateTable",
           "countRows": "sql.CountRows",
+          "countRowsWhere": "sql.CountRowsWhere",
           "insertRow": "sql.InsertRow",
           "selectRows": "sql.SelectRows",
           "updateRows": "sql.UpdateRows",
@@ -626,6 +654,13 @@
             },
             "another": "lent_books"
           },
+          "loans": {
+            "reader": "ada",
+            "other": "grace",
+            "mine": "Middlemarch",
+            "theirs": "Persuasion",
+            "another": "Emma"
+          },
           "postgres": {
             "create": "CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER)",
             "find": "SELECT title, pages, shelf, lent FROM books WHERE title = $1",
@@ -727,6 +762,24 @@
           "dialect": "records.TableDialect",
           "versions": "records.VersionsTable",
           "book": "shelves.Book",
+          "given": "scenarios.DataGiven",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.RecordsKeptToTheirOwner",
+      "kind": "scenario",
+      "title": "Each caller kept to their own records",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "records": "records.Records",
+          "scope": "std/access.TheCaller",
+          "loans": "shelves.Loan",
           "given": "scenarios.DataGiven",
           "checks": "scenarios.DataChecks",
           "counts": "std/algebra.Counts"
@@ -860,7 +913,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/data-pull-request.yml",
@@ -879,7 +932,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -938,6 +991,28 @@
             "shelf": "reading"
           }
         ]
+      }
+    },
+    {
+      "id": "shelves.Loan",
+      "kind": "entity",
+      "title": "A loan",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "book": {
+            "type": "text"
+          },
+          "reader": {
+            "type": "text"
+          }
+        },
+        "key": "book",
+        "keptAs": "loans",
+        "ownedBy": {
+          "person": "reader"
+        }
       }
     },
     {
@@ -1107,6 +1182,31 @@
               "n"
             ],
             "output": "SELECT count(*) AS n FROM reservations"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql.CountRowsWhere",
+      "kind": "syntax",
+      "title": "Counting the rows that meet a condition",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "section": "SELECT with an aggregate function and WHERE",
+        "constants": {},
+        "deps": {
+          "standard": "sql.Sql"
+        },
+        "write": "(function)",
+        "examples": [
+          {
+            "input": [
+              "reservations",
+              "n",
+              "driver = ?"
+            ],
+            "output": "SELECT count(*) AS n FROM reservations WHERE driver = ?"
           }
         ]
       }
@@ -1807,6 +1907,16 @@
       "kind": "appliedBy"
     },
     {
+      "from": "records.KeptByTheStore",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "records.KeptByTheStore",
+      "to": "records.RecordsInSql",
+      "kind": "appliedBy"
+    },
+    {
       "from": "records.PostgresTables",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
@@ -1839,6 +1949,11 @@
     {
       "from": "records.PostgresTables",
       "to": "sql.CountRows",
+      "kind": "deps"
+    },
+    {
+      "from": "records.PostgresTables",
+      "to": "sql.CountRowsWhere",
       "kind": "deps"
     },
     {
@@ -1927,6 +2042,11 @@
       "kind": "deps"
     },
     {
+      "from": "records.RecordsInSql",
+      "to": "records.RecordWords",
+      "kind": "deps"
+    },
+    {
       "from": "records.SeedOfTheEntity",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
@@ -1979,6 +2099,11 @@
     {
       "from": "records.SqliteTables",
       "to": "sql.CountRows",
+      "kind": "deps"
+    },
+    {
+      "from": "records.SqliteTables",
+      "to": "sql.CountRowsWhere",
       "kind": "deps"
     },
     {
@@ -2292,6 +2417,41 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "records.RecordsInSql",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "records.SqliteTables",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "shelves.Loan",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "scenarios.DataGiven",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsKeptToTheirOwner",
+      "to": "scenarios.DataChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.RecordsSeeded",
       "to": "records.SeedOfTheEntity",
       "kind": "verifies"
@@ -2432,6 +2592,11 @@
       "kind": "serves"
     },
     {
+      "from": "shelves.Loan",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "shelves.Shelves",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
@@ -2483,6 +2648,16 @@
     },
     {
       "from": "sql.CountRows",
+      "to": "sql.Sql",
+      "kind": "deps"
+    },
+    {
+      "from": "sql.CountRowsWhere",
+      "to": "sql.Sql",
+      "kind": "standard"
+    },
+    {
+      "from": "sql.CountRowsWhere",
       "to": "sql.Sql",
       "kind": "deps"
     },

@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 6 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **6 technical choices for 31 ports, in 5 environments**
+> **6 technical choices for 32 ports, in 5 environments**
 
 | Port | Test | Seeded tables | PostgreSQL's statements | Local | Browser |
 |---|---|---|---|---|---|
@@ -26,6 +26,7 @@
 | [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | — | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
 | [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
 | [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
+| [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | — | — | — |
 | [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | — | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | — | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
@@ -49,7 +50,7 @@
 
 ### Documents, in memory
 
-`InMemory` · `src/scenarios.ts:47` · status: **held**
+`InMemory` · `src/scenarios.ts:48` · status: **held**
 
 In the library's scenarios, a document is kept in the preferences of a device kept in memory.
 
@@ -61,12 +62,13 @@ In [Test](scenarios.md#Test):
 | [Records](records.md#Records) | [Records in SQL](records.md#RecordsInSql) | a function |
 | [A dialect of SQL, for tables](records.md#TableDialect) | [SQLite's tables](records.md#SqliteTables) | a function |
 | [What a new table starts with](records.md#InitialRecords) | [No records to start with](records.md#StartEmpty) | a function |
+| [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | a function |
 | [Preferences](../.trame/std/docs/platform.md#PreferencesStore) | [Preferences kept in memory](../.trame/std/docs/platform.md#MemoryPreferences) | a function |
 
 Context: The library's documents are read and written as a product's would be, the device in memory.
 
 - Decided by: trame
-- Chooses: [Preferences kept in memory](../.trame/std/docs/platform.md#MemoryPreferences), [Documents kept in the preferences](documents.md#DocumentsInPreferences), [Records in SQL](records.md#RecordsInSql), [SQLite's tables](records.md#SqliteTables), [No records to start with](records.md#StartEmpty)
+- Chooses: [Preferences kept in memory](../.trame/std/docs/platform.md#MemoryPreferences), [Documents kept in the preferences](documents.md#DocumentsInPreferences), [Records in SQL](records.md#RecordsInSql), [SQLite's tables](records.md#SqliteTables), [No records to start with](records.md#StartEmpty), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Data described once](product.md#DataDescribedOnce)
@@ -76,7 +78,7 @@ Context: The library's documents are read and written as a product's would be, t
 
 ### SQLite, in memory
 
-`SqliteForScenarios` · `src/scenarios.ts:60` · status: **held**
+`SqliteForScenarios` · `src/scenarios.ts:61` · status: **held**
 
 In the library's scenarios, the records of an entity live in a SQLite database kept in memory.
 
@@ -99,7 +101,7 @@ Context: Records are written, migrated and read by SQLite itself, as a product's
 
 ### Tables seeded, in memory
 
-`SeededForScenarios` · `src/scenarios.ts:73` · status: **held**
+`SeededForScenarios` · `src/scenarios.ts:74` · status: **held**
 
 Where the library's scenarios seed their tables, a table created starts with the records its entity declares.
 
@@ -110,11 +112,12 @@ In [Seeded tables](scenarios.md#SeededTables):
 | [Records](records.md#Records) | [Records in SQL](records.md#RecordsInSql) | a function |
 | [What a new table starts with](records.md#InitialRecords) | [The records its entity starts with](records.md#SeedOfTheEntity) | a function |
 | [A dialect of SQL, for tables](records.md#TableDialect) | [SQLite's tables](records.md#SqliteTables) | a function |
+| [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | a function |
 
 Context: A scenario's database, or a developer's, starts with the records the entity declares, as a product's would.
 
 - Decided by: trame
-- Chooses: [Records in SQL](records.md#RecordsInSql), [SQLite's tables](records.md#SqliteTables), [The records its entity starts with](records.md#SeedOfTheEntity)
+- Chooses: [Records in SQL](records.md#RecordsInSql), [SQLite's tables](records.md#SqliteTables), [The records its entity starts with](records.md#SeedOfTheEntity), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory)
 - In: [Seeded tables](scenarios.md#SeededTables)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Data described once](product.md#DataDescribedOnce)
@@ -124,7 +127,7 @@ Context: A scenario's database, or a developer's, starts with the records the en
 
 ### PostgreSQL's dialect, read
 
-`PostgresForScenarios` · `src/scenarios.ts:86` · status: **held**
+`PostgresForScenarios` · `src/scenarios.ts:87` · status: **held**
 
 Where the library's scenarios read PostgreSQL's statements, the dialect of the tables is PostgreSQL's.
 

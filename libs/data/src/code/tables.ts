@@ -8,7 +8,7 @@ import type { SqliteTables } from "../records"
 import type { Model, StoredDescription } from "../kinds/entity"
 
 const body: BodyOf<typeof SqliteTables> = ({
-  types, parameter, definition, createTable, countRows, insertRow, selectRows, updateRows, deleteRows, addColumn, renameColumn, dropColumn,
+  types, parameter, definition, createTable, countRows, countRowsWhere, insertRow, selectRows, updateRows, deleteRows, addColumn, renameColumn, dropColumn,
   columnEquals, isNull, commands, versions, counts,
 }) => {
   /** One parameter per item, in their order. */
@@ -39,6 +39,7 @@ const body: BodyOf<typeof SqliteTables> = ({
       return commands.write(updateRows(model.name, assignments, columnEquals(keyOf(model), params[fields.length])))
     },
     count: (model: Model, as: string) => commands.read(countRows(model.name, as)),
+    countWhere: (model: Model, as: string, field: string) => commands.read(countRowsWhere(model.name, as, columnEquals(field, first))),
     addColumn: (model: Model, field: string) => {
       const s = model.fields[field] as StoredDescription
       // A column added is empty in every row: it may have no value, whatever the description says of the rows to come.

@@ -70,8 +70,8 @@ Source: ISO/IEC 9075 (SQL): SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER 
 
 - Maintained by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
-- Defines: [A column added](#AddColumn), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
-- Used by: [A column added](#AddColumn), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
+- Defines: [A column added](#AddColumn), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Counting the rows that meet a condition](#CountRowsWhere), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
+- Used by: [A column added](#AddColumn), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Counting the rows that meet a condition](#CountRowsWhere), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
 
 <a id="Sqlite"></a>
 
@@ -225,6 +225,26 @@ Section: SELECT with an aggregate function
 - Defined by: [SQL](#Sql)
 - Used by: [PostgreSQL's tables](records.md#PostgresTables), [SQLite's tables](records.md#SqliteTables)
 
+<a id="CountRowsWhere"></a>
+
+### Counting the rows that meet a condition
+
+`CountRowsWhere` · `src/sql.ts:239` · status: **held**
+
+The number of the rows of a table that meet a condition, under a name (since data 0.7.0: a caller's own).
+
+Section: SELECT with an aggregate function and WHERE
+
+| Input | Writes | Checked |
+|---|---|---|
+| `"reservations", "n", "driver = ?"` | `"SELECT count(*) AS n FROM reservations WHERE driver = ?"` | held |
+
+- Owner: trame
+- Parameters: `standard` ← [SQL](#Sql)
+- Body: inline, in the declaration
+- Defined by: [SQL](#Sql)
+- Used by: [PostgreSQL's tables](records.md#PostgresTables), [SQLite's tables](records.md#SqliteTables)
+
 <a id="CreateTable"></a>
 
 ### Table creation
@@ -249,7 +269,7 @@ Section: CREATE TABLE
 
 ### Deletion
 
-`DeleteRows` · `src/sql.ts:284` · status: **held**
+`DeleteRows` · `src/sql.ts:298` · status: **held**
 
 The rows of a table that meet a condition, removed.
 
@@ -289,7 +309,7 @@ Section: ALTER TABLE … DROP COLUMN
 
 ### Insertion
 
-`InsertRow` · `src/sql.ts:239` · status: **held**
+`InsertRow` · `src/sql.ts:253` · status: **held**
 
 A row: its columns, then one parameter for each.
 
@@ -309,7 +329,7 @@ Section: INSERT
 
 ### PostgreSQL parameter
 
-`PostgresParameter` · `src/sql.ts:312` · status: **held**
+`PostgresParameter` · `src/sql.ts:326` · status: **held**
 
 A dollar sign, then the number of the parameter: the parameter at index 0 is $1.
 
@@ -350,7 +370,7 @@ Section: ALTER TABLE … RENAME COLUMN
 
 ### Selection
 
-`SelectRows` · `src/sql.ts:254` · status: **held**
+`SelectRows` · `src/sql.ts:268` · status: **held**
 
 Columns of the rows of a table that meet a condition.
 
@@ -370,7 +390,7 @@ Section: SELECT
 
 ### SQLite parameter
 
-`SqliteParameter` · `src/sql.ts:299` · status: **held**
+`SqliteParameter` · `src/sql.ts:313` · status: **held**
 
 Every parameter is a question mark, whatever its index: its value is the next one given.
 
@@ -411,7 +431,7 @@ Section: Lists of columns and values
 
 ### Update
 
-`UpdateRows` · `src/sql.ts:269` · status: **held**
+`UpdateRows` · `src/sql.ts:283` · status: **held**
 
 Columns given new values, in the rows of a table that meet a condition.
 

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 88 |
+| trame | 0 | 0 | 4 | 93 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,8 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The library of data is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of data](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
@@ -36,9 +38,11 @@
 | [An entity is described once](principles.md#DescribedOnce) | Architecture decision | **held** |
 | [Data described once](product.md#DataDescribedOnce) | Goal |  |
 | [What a new table starts with](records.md#InitialRecords) | Port |  |
+| [The store keeps each caller to their own records](records.md#KeptByTheStore) | Architecture decision | **held** |
 | [PostgreSQL's tables](records.md#PostgresTables) | Function | **held** |
 | [Records](records.md#Records) | Port |  |
 | [Records in SQL](records.md#RecordsInSql) | Function | **held** |
+| [What the records say](records.md#RecordWords) | Message catalog |  |
 | [The records its entity starts with](records.md#SeedOfTheEntity) | Function | **held** |
 | [A database of SQL](records.md#SqlDatabase) | Port |  |
 | [SQLite in memory](records.md#SqliteInMemory) | Implementation | **held** |
@@ -63,6 +67,7 @@
 | [PostgreSQL's statements](scenarios.md#PostgresStatements) | Scenario | **held** |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | Environment |  |
 | [Records kept in SQL](scenarios.md#RecordsKept) | Scenario | **held** |
+| [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | Scenario | **held** |
 | [Records seeded](scenarios.md#RecordsSeeded) | Scenario | **held** |
 | [Tables seeded, in memory](scenarios.md#SeededForScenarios) | Technical choice | **held** |
 | [Seeded tables](scenarios.md#SeededTables) | Environment |  |
@@ -73,18 +78,20 @@
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The library of data](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [A book](shelves.md#Book) | Entity | **held** |
+| [A loan](shelves.md#Loan) | Entity | **held** |
 | [Shelves](shelves.md#Shelves) | Vocabulary |  |
 | [A column added](sql.md#AddColumn) | Syntax element | **held** |
 | [Column definition](sql.md#ColumnDefinition) | Syntax element | **held** |
 | [Condition on a column](sql.md#ColumnEquals) | Syntax element | **held** |
 | [A column with no value](sql.md#ColumnIsNull) | Syntax element | **held** |
 | [Count](sql.md#CountRows) | Syntax element | **held** |
+| [Counting the rows that meet a condition](sql.md#CountRowsWhere) | Syntax element | **held** |
 | [Table creation](sql.md#CreateTable) | Syntax element | **held** |
 | [Deletion](sql.md#DeleteRows) | Syntax element | **held** |
 | [A column dropped](sql.md#DropColumn) | Syntax element | **held** |
