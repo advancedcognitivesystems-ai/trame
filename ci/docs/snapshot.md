@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -330,10 +330,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 151
+- Version: 152
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g151
+- Its path: ../generations/g152
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -621,9 +621,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.40.0
+- Version: 0.41.1
 - How it joins the graph: library
-- Its path: ../std/releases/0.40.0
+- Its path: ../std/releases/0.41.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

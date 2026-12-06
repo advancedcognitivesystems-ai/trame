@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "nodes": [
     {
       "id": "commands.Build",
@@ -476,9 +476,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "151",
+        "version": "152",
         "joins": "language",
-        "at": "../../generations/g151"
+        "at": "../../generations/g152"
       },
       "diagnostics": []
     },
@@ -505,9 +505,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.40.0",
+        "version": "0.41.1",
         "joins": "library",
-        "at": "../../std/releases/0.40.0"
+        "at": "../../std/releases/0.41.1"
       },
       "diagnostics": []
     },
@@ -1535,7 +1535,7 @@
       },
       "result": {
         "path": "src",
-        "code": "386f4a30"
+        "code": "9991fbd9"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

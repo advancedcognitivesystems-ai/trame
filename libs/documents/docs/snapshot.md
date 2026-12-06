@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Documents · Appearance
 
@@ -1180,9 +1180,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 151
+- Version: 152
 - How it joins the graph: language
-- Its path: ../../generations/g151
+- Its path: ../../generations/g152
 - Serves: Documents rendered once, for every project
 
 ### The people of the repository
@@ -1203,9 +1203,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.40.0
+- Version: 0.41.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.40.0
+- Its path: ../../std/releases/0.41.1
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -2208,7 +2208,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/documents-pull-request.yml
@@ -2235,7 +2235,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

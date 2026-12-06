@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-05",
+  "at": "2026-12-06",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -5004,10 +5004,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.40.0",
+        "version": "0.41.1",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.40.0"
+        "at": "std/releases/0.41.1"
       }
     },
     {
@@ -7477,6 +7477,20 @@
         "date": "2026-12-05",
         "what": "the page's program is found in the library that offers it, as its own graph names it",
         "fingerprint": "8ae303b26796fc27",
+        "language": "shared",
+        "archive": "01254cf04a5f24ec"
+      }
+    },
+    {
+      "id": "releases.G152",
+      "kind": "release",
+      "title": "Generation 152",
+      "fields": {
+        "owner": "trame",
+        "version": "g152",
+        "date": "2026-12-06",
+        "what": "a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal",
+        "fingerprint": "cdf91a9f32eb3974",
         "language": "shared",
         "archive": "01254cf04a5f24ec"
       }
@@ -19299,6 +19313,16 @@
     {
       "from": "releases.G151",
       "to": "releases.G150",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G152",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G152",
+      "to": "releases.G151",
       "kind": "assembledBy"
     },
     {

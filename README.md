@@ -433,8 +433,9 @@ command does. A workflow of GitHub Actions runs the stages after its shipment, a
 whose approval is the evidence of a check made by hand; the runner records as itself for the person who started it,
 under a delegation of the role, and GitHub attests what a job made (D2, g148, ci 0.10.0, std 0.38.0). What a run
 recorded there comes back by std's command `trame bring-back <run>` (g149, std 0.39.0): each artefact that keeps a
-shipment's evidence is downloaded, refused unless GitHub attests every file for the repository, and handed to the
-engine, which adds the records the project does not hold, sealed as they were; a pull request brings them into main.
+shipment's evidence is downloaded, left unless GitHub attests every file of it for the repository (std 0.41.0), and
+handed to the engine, which adds the records the project does not hold, sealed as they were; a pull request brings
+them into main. Poselia's preview of 6 December came back so: eight records by github-actions for ghalaax.
 The repository's site on GitHub Pages is described by Trame's graph (std 0.40.0, ci 0.12.0): std's command `make-site`
 exports each project's graph into it and has each app given to it by its own project's shipment, which follows the
 shipment that made it public (Poselia's `OnTheSite` after `PublicVersion`), and its workflow deploys it at each push on

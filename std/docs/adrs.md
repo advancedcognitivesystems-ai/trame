@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 5 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 6 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
 > **11 architecture decisions, 10 held by the nodes that apply them**
 
@@ -48,7 +48,7 @@ Consequences: Every entry point names its audience (an error otherwise); an audi
 
 ### A library offers commands, a project chooses them
 
-`CommandsOfALibrary` · `src/commands.ts:295` · status: **held**
+`CommandsOfALibrary` · `src/commands.ts:297` · status: **held**
 
 The commands any project of a repository needs (open a pull request, carry a version across) are written once, in the library; a project runs one when a technical choice of its own chooses it, with its decisions as settings.
 
@@ -137,7 +137,7 @@ Consequences: Each service is a port with its effects; the browser's realization
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:730` · status: **held**
+`RepositoryThroughItsApi` · `src/repository.ts:731` · status: **held**
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -158,7 +158,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:868` · status: **held**
+`RunsBroughtBack` · `src/repository.ts:870` · status: **held**
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -203,7 +203,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:807` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:815` · status: **held**
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 

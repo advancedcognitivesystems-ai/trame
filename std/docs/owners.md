@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 5 December 2026, and what they own.*
+*What each person must decide, settle or watch on 6 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 337 |
+| trame | 0 | 0 | 3 | 339 |
 
 <a id="trame"></a>
 
@@ -168,6 +168,8 @@
 | [Version 0.39.1](releases.md#R0_39_1) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.40.0](releases.md#R0_40_0) | Release |  |
+| [Version 0.41.0](releases.md#R0_41_0) | Release |  |
+| [Version 0.41.1](releases.md#R0_41_1) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |

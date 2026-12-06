@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-05",
+  "at": "2026-12-06",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -2680,10 +2680,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "151",
+        "version": "152",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g151"
+        "at": "../generations/g152"
       }
     },
     {
@@ -3671,6 +3671,32 @@
       }
     },
     {
+      "id": "releases.R0_41_0",
+      "kind": "release",
+      "title": "Version 0.41.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.41.0",
+        "date": "2026-12-06",
+        "what": "bring-back brings back each stage GitHub attests whole and says which it leaves; each distinct content verified once, together",
+        "fingerprint": "89e92a5d5bf8d563",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_41_1",
+      "kind": "release",
+      "title": "Version 0.41.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.41.1",
+        "date": "2026-12-06",
+        "what": "bring-back asks again, alone, each attestation GitHub refused among many asked at once",
+        "fingerprint": "16c51f3a9b83c789",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_5_0",
       "kind": "release",
       "title": "Version 0.5.0",
@@ -4082,6 +4108,7 @@
         "deps": {
           "gh": "repository.GitHubRunsCli",
           "named": "repository.EvidenceArtefacts",
+          "sha": "algorithms.Sha256",
           "cli": "system.NodeCli",
           "events": "system.NodeEvents",
           "exit": "system.ExitStatus",
@@ -5613,6 +5640,7 @@
             "unread": "40",
             "empty": "42",
             "doubted": "43",
+            "unattested": "45",
             "refused": "44",
             "kept": [
               {
@@ -10663,6 +10691,86 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_41_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_41_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_5_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11020,6 +11128,11 @@
     {
       "from": "repository.GitHubCliRuns",
       "to": "repository.EvidenceArtefacts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.GitHubCliRuns",
+      "to": "algorithms.Sha256",
       "kind": "deps"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -603,7 +603,7 @@
       "id": "command-scenarios.AdvanceInMemory",
       "kind": "scenario",
       "title": "An advance, in memory",
-      "source": "src/command-scenarios.ts:1286",
+      "source": "src/command-scenarios.ts:1290",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -640,7 +640,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g152 |   ✓ reservations runs g152 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g153 |   ✓ reservations runs g153 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -658,7 +658,7 @@
       "id": "command-scenarios.AdvanceSamples",
       "kind": "decision",
       "title": "What the engines an advance starts answer in a scenario",
-      "source": "src/command-scenarios.ts:1272",
+      "source": "src/command-scenarios.ts:1276",
       "fields": {
         "owner": "trame",
         "value": {
@@ -949,7 +949,7 @@
       "id": "command-scenarios.DoctorAsks",
       "kind": "scenario",
       "title": "The doctor",
-      "source": "src/command-scenarios.ts:1245",
+      "source": "src/command-scenarios.ts:1249",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -984,7 +984,7 @@
       "id": "command-scenarios.EngineApiGiven",
       "kind": "scenario",
       "title": "The engine's API",
-      "source": "src/command-scenarios.ts:974",
+      "source": "src/command-scenarios.ts:978",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1056,6 +1056,10 @@
           "status": "passed"
         },
         {
+          "name": "A record the project already holds, sealed or from before seals, is left as it is: only what it does not hold must match its seal",
+          "status": "passed"
+        },
+        {
           "name": "A record brought back that no longer matches its seal refuses the whole",
           "status": "passed"
         },
@@ -1070,7 +1074,7 @@
       "id": "command-scenarios.EvidenceForSomeone",
       "kind": "scenario",
       "title": "Evidence given for someone",
-      "source": "src/command-scenarios.ts:887",
+      "source": "src/command-scenarios.ts:891",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1110,7 +1114,7 @@
       "id": "command-scenarios.ExampleOutputRewritten",
       "kind": "scenario",
       "title": "An example's output written again",
-      "source": "src/command-scenarios.ts:1080",
+      "source": "src/command-scenarios.ts:1084",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1142,7 +1146,7 @@
       "id": "command-scenarios.ExamplesMet",
       "kind": "scenario",
       "title": "The examples of a project, met",
-      "source": "src/command-scenarios.ts:1097",
+      "source": "src/command-scenarios.ts:1101",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1167,7 +1171,7 @@
       "id": "command-scenarios.KindsCarried",
       "kind": "scenario",
       "title": "A library carries kinds",
-      "source": "src/command-scenarios.ts:1146",
+      "source": "src/command-scenarios.ts:1150",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1234,7 +1238,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "source": "src/command-scenarios.ts:1116",
+      "source": "src/command-scenarios.ts:1120",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1419,7 +1423,7 @@
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
       "kind": "scenario",
       "title": "The example's page, as it assembles it",
-      "source": "src/command-scenarios.ts:1011",
+      "source": "src/command-scenarios.ts:1015",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1518,7 +1522,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "source": "src/command-scenarios.ts:928",
+      "source": "src/command-scenarios.ts:932",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1847,7 +1851,7 @@
       "id": "command-scenarios.RewritingSamples",
       "kind": "decision",
       "title": "Declarations rewritten",
-      "source": "src/command-scenarios.ts:1041",
+      "source": "src/command-scenarios.ts:1045",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1962,7 +1966,7 @@
       "id": "command-scenarios.StagesShipped",
       "kind": "scenario",
       "title": "Stages shipped in order",
-      "source": "src/command-scenarios.ts:1196",
+      "source": "src/command-scenarios.ts:1200",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5758,7 +5762,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:831",
+      "source": "src/messages.ts:832",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5801,7 +5805,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:920",
+      "source": "src/messages.ts:921",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6183,10 +6187,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.40.0",
+        "version": "0.41.1",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.40.0"
+        "at": "std/releases/0.41.1"
       },
       "diagnostics": []
     },
@@ -9020,6 +9024,22 @@
       "diagnostics": []
     },
     {
+      "id": "releases.G152",
+      "kind": "release",
+      "title": "Generation 152",
+      "source": "src/releases.ts:2260",
+      "fields": {
+        "owner": "trame",
+        "version": "g152",
+        "date": "2026-12-06",
+        "what": "a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal",
+        "fingerprint": "cdf91a9f32eb3974",
+        "language": "shared",
+        "archive": "01254cf04a5f24ec"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.G16",
       "kind": "release",
       "title": "Generation 16",
@@ -11512,7 +11532,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "36eee94f"
+        "code": "f8ed505b"
       },
       "diagnostics": []
     },
@@ -13937,7 +13957,7 @@
       },
       "result": {
         "path": "site",
-        "code": "08085a31"
+        "code": "9086acc8"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -14116,7 +14136,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e2ddfa5e"
+        "code": "73a6f10c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -26236,6 +26256,16 @@
     {
       "from": "releases.G151",
       "to": "releases.G150",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G152",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G152",
+      "to": "releases.G151",
       "kind": "assembledBy"
     },
     {

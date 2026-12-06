@@ -164,10 +164,12 @@ logins on GitHub, which a role gives wired since g148) are set by a shipment an 
 std's command `bring-back <run>` (g149, std 0.39.0, ci 0.11.0): the workflow keeps each stage's evidence as an artefact
 named as std's decision `EvidenceArtefacts` says (`<shipment>-evidence`, which ci's writer reads), attested by GitHub
 (`attest: true`); a project that takes the command (Poselia's `BringingBackOnTheMachine`: std's `BringBack`, its
-`BringingBackSettings` answered with its repository, `GitHubCliRuns`, `EvidenceInTheEngine`) downloads them, refuses the
-whole run unless GitHub attests each file for the repository, and hands each artefact to the engine (std's port
-`ProjectEvidence`, the API's `bringBack`), which adds the records the project does not hold, sealed as they were, and
-the dossiers not there yet, refusing a broken seal. A person then opens the pull request that brings them into main
+`BringingBackSettings` answered with its repository, `GitHubCliRuns`, `EvidenceInTheEngine`) downloads them, checks
+each distinct content once against GitHub's attestations for the repository, leaves (and says) an artefact one of whose
+files is not attested (a stage that stopped before its attestation, std 0.41.0), and hands each other artefact to the
+engine (std's port `ProjectEvidence`, the API's `bringBack`), which leaves what the project holds (since g152 records
+from before seals too) and adds the other records, sealed as they were, and the dossiers not there yet, refusing a
+broken seal. A person then opens the pull request that brings them into main
 (a pull request a workflow's token opened would start no check). The repository's site on GitHub Pages is Trame's
 graph too (D2, g150, std 0.40.0, ci 0.12.0): `SiteParts` says what it holds (Trame's graph at the root, each other
 graph GitHub's runners build under `graphs/<name>/`, Poselia under `poselia/`); std's `make-site` (chosen by `SiteOfStd`,

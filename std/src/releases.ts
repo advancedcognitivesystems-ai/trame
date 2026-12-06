@@ -629,3 +629,29 @@ export const R0_40_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.41.0
+ */
+export const R0_41_0 = release({
+  owner: "trame",
+  version: "0.41.0",
+  date: "2026-12-06",
+  what: "bring-back brings back each stage GitHub attests whole and says which it leaves; each distinct content verified once, together",
+  fingerprint: "89e92a5d5bf8d563",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.41.1
+ */
+export const R0_41_1 = release({
+  owner: "trame",
+  version: "0.41.1",
+  date: "2026-12-06",
+  what: "bring-back asks again, alone, each attestation GitHub refused among many asked at once",
+  fingerprint: "16c51f3a9b83c789",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

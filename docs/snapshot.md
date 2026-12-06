@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2125,10 +2125,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.40.0
+- Version: 0.41.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.40.0
+- Its path: std/releases/0.41.1
 - Serves: A single source of truth
 
 ### tsx
@@ -3982,6 +3982,20 @@ Release · `G151`
 - Language archived: 01254cf04a5f24ec
 - Releases: Trame on the command line
 - Assembled by: Generation 150
+
+### Generation 152
+
+Release · `G152`
+
+- Released by: trame
+- Version: g152
+- Released on: 2026-12-06
+- What changes: a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal
+- Fingerprint: cdf91a9f32eb3974
+- Language: shared
+- Language archived: 01254cf04a5f24ec
+- Releases: Trame on the command line
+- Assembled by: Generation 151
 
 ### Generation 16
 

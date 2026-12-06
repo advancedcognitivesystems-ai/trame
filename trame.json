@@ -29,9 +29,9 @@
       "version": "0.1.0"
     },
     "std": {
-      "at": "std/releases/0.40.0",
-      "version": "0.40.0"
+      "at": "std/releases/0.41.1",
+      "version": "0.41.1"
     }
   },
-  "engine": "generations/g151"
+  "engine": "generations/g152"
 }

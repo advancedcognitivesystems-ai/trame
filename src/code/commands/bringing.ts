@@ -1,9 +1,9 @@
 // Evidence brought back from a run elsewhere (D2, since g149): the records a runner of GitHub made and sealed, which a
 // command of std downloaded and whose attestation it verified, added to the project's evidence, with the dossiers of
-// its shipments: the files of the evidence the run kept, which the engine reads by its own layout. A record whose seal
-// does not match what it says refuses the whole, as a dossier whose path leaves its directory does; a record the project
-// already holds (the same seal) is left as it is, and so is a dossier already there. It writes nothing: the command
-// that asks records what it gives.
+// its shipments: the files of the evidence the run kept, which the engine reads by its own layout. A record the project
+// already holds is left as it is (the same seal; one from before seals, since g152, the same record), and so is a
+// dossier already there; a record it does not hold whose seal does not match what it says refuses the whole, as a
+// dossier whose path leaves its directory does. It writes nothing: the command that asks records what it gives.
 
 import type { BroughtBack, ProvidedBy } from "../../../trame/kernel"
 import type { FileReading, Paths } from "../../architecture"
@@ -37,13 +37,16 @@ const body = (deps: Deps) => {
     const [kept] = brought.files.filter((f) => f.path === evidence)
     const found = kept === undefined ? [] : (JSON.parse(kept.text) as unknown)
     const records = (Array.isArray(found) ? found : []) as (Entry & { seal?: string })[]
-    const broken = records.filter((e) => !values.isText(e.seal) || signatures.seal({ ...e }) !== e.seal)
-    if (broken.length) return { refused: broken.map((e) => messages.broughtSealBroken(e.node, e.at)) }
     const file = sdlc.file(root)
     const held = reading.existsSync(file) ? (JSON.parse(reading.readFileSync(file, encodings.utf8)) as { seal?: string }[]) : []
-    const seals = new Set(held.map((e) => e.seal))
+    // What the project holds: its records by their seals, and those from before seals as they are written (since g152).
+    const seals = new Set(held.map((e) => e.seal).filter(values.isText))
+    const unsealed = new Set(held.filter((e) => !values.isText(e.seal)).map((e) => JSON.stringify(e)))
+    const fresh = records.filter((e) => (values.isText(e.seal) ? !seals.has(e.seal) : !unsealed.has(JSON.stringify(e))))
+    const broken = fresh.filter((e) => !values.isText(e.seal) || signatures.seal({ ...e }) !== e.seal)
+    if (broken.length) return { refused: broken.map((e) => messages.broughtSealBroken(e.node, e.at)) }
     // A record the project holds stays as it is; a new one is sealed again by the same seal, which says the same.
-    const entries = records.filter((e) => !seals.has(e.seal)).map(({ seal: _, ...e }) => e as Entry)
+    const entries = fresh.map(({ seal: _, ...e }) => e as Entry)
     // The dossiers, one directory down: a path any deeper, or that leaves it, refuses the whole.
     const shipped = brought.files.filter((f) => f.path.startsWith(dossiers + paths.sep))
     const misnamed = shipped.filter((f) => paths.join(dossiers, paths.basename(f.path)) !== f.path)

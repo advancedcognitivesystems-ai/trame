@@ -124,7 +124,8 @@ export const ScenarioChecks = catalog({
     siteMade: () => "Each project's graph is exported into the site from its directory, then the app is delivered and shipped to the site for the same person, and its file is served there",
     siteStops: () => "A step that fails stops the site there, and the library says which",
     runRefused: () => "A run that cannot be read, or that kept nothing, is refused in the library's words",
-    unattestedRefused: () => "A run one of whose files GitHub does not attest for the repository is refused, and nothing reaches the engine",
+    unattestedLeft: () => "An artefact one of whose files GitHub does not attest is left, and said; the others reach the engine",
+    nothingAttested: () => "A run none of whose artefacts GitHub attests whole is refused, and nothing reaches the engine",
     runBroughtBack: () => "An attested run hands each artefact's files to the engine, and says what it added in all",
     engineRefusalStops: () => "A refusal of the engine stops the command at the artefact it refused",
     served: () => "A server started in memory listens on the port it was given",
@@ -177,7 +178,7 @@ export const ScenarioData = decision<{
   pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
   propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
   site: { settings: SiteWay; by: string; person: string; page: string; app: string; exports: { dir: string; page: string }[]; served: string }
-  bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
+  bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; unattested: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
   sheet: { written: string; cut: string }
   served: { port: number; path: string; status: number; header: string; media: string; text: string; wait: number }
 }>({
@@ -245,7 +246,7 @@ export const ScenarioData = decision<{
     },
     bringing: {
       way: { repository: "owner/project" },
-      run: "41", unread: "40", empty: "42", doubted: "43", refused: "44",
+      run: "41", unread: "40", empty: "42", doubted: "43", unattested: "45", refused: "44",
       kept: [
         { artefact: "preview-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }, { path: "shipments/Preview.json", text: "{}", attested: true }] },
         { artefact: "public-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }] },
@@ -392,9 +393,9 @@ export const MergedOnceItHolds = scenario({
 
 /**
  * A run brought back only when GitHub attests it
- * A run that cannot be read, that kept nothing, or one of whose files GitHub does not attest for the repository, is
- * refused, and nothing reaches the engine; an attested run hands each artefact's files to the engine, and says what it
- * added; a refusal of the engine stops it there.
+ * A run that cannot be read, or that kept nothing, is refused; an artefact one of whose files GitHub does not attest
+ * for the repository is left, and said, the others brought back; none attested, nothing reaches the engine; an attested
+ * run hands each artefact's files to the engine, and says what it added; a refusal of the engine stops it there.
  */
 export const RunsBroughtBackWhenAttested = scenario({
   owner: "trame",
@@ -405,7 +406,7 @@ export const RunsBroughtBackWhenAttested = scenario({
     texts: Texts, exit: ExitStatus, posix: Posix,
   },
   body: ({ bring, runs, evidence, data, say, checks, counts, texts, exit, posix }) => async (check) => {
-    const { way, run, unread, empty, doubted, refused, kept, answers, refusal } = data.bringing
+    const { way, run, unread, empty, doubted, unattested, refused, kept, answers, refusal } = data.bringing
     const asked = (id: string) => ({ params: { command: run }, body: { args: [id], arguments: { run: id } } })
     const unreadSaid = await bring(asked(unread))
     runs.keep(way.repository, empty, [])
@@ -417,8 +418,15 @@ export const RunsBroughtBackWhenAttested = scenario({
     if (first === undefined || file === undefined) return
     runs.keep(way.repository, doubted, [{ ...first, files: [{ ...file, attested: false }, ...rest] }, ...others])
     const doubtedSaid = await bring(asked(doubted))
-    check(checks.unattestedRefused(), doubtedSaid.status === exit.failure && counts.isEmpty(evidence.handed()) &&
-      JSON.stringify(doubtedSaid.body) === JSON.stringify([say.notAttested(doubted, texts.concat([first.artefact, posix.slash, file.path]), counts.one)]))
+    const left = say.artefactLeft(first.artefact, texts.concat([first.artefact, posix.slash, file.path]), counts.one)
+    const othersHanded = others.map((k) => ({ files: k.files.map(({ path, text }) => ({ path, text })) }))
+    check(checks.unattestedLeft(), doubtedSaid.status === exit.success && JSON.stringify(evidence.handed()) === JSON.stringify(othersHanded) &&
+      JSON.stringify(doubtedSaid.body) === JSON.stringify([left, say.broughtBack(doubted, counts.zero, counts.zero)]))
+    runs.keep(way.repository, unattested, [{ ...first, files: [{ ...file, attested: false }, ...rest] }])
+    const noneSaid = await bring(asked(unattested))
+    check(checks.nothingAttested(), noneSaid.status === exit.failure && evidence.handed().length === othersHanded.length &&
+      JSON.stringify(noneSaid.body) === JSON.stringify([left, say.nothingAttested(unattested)]))
+    const before = evidence.handed().length
     runs.keep(way.repository, run, kept)
     for (const answer of answers) evidence.answer(answer)
     const broughtSaid = await bring(asked(run))
@@ -430,7 +438,7 @@ export const RunsBroughtBackWhenAttested = scenario({
     }
     const handed = [...evidence.handed()]
     check(checks.runBroughtBack(), broughtSaid.status === exit.success && JSON.stringify(broughtSaid.body) === JSON.stringify([say.broughtBack(run, records, dossiers)]) &&
-      JSON.stringify(handed) === JSON.stringify(kept.map((k) => ({ files: k.files.map(({ path, text }) => ({ path, text })) }))))
+      JSON.stringify(handed.slice(before)) === JSON.stringify(kept.map((k) => ({ files: k.files.map(({ path, text }) => ({ path, text })) }))))
     runs.keep(way.repository, refused, kept)
     evidence.answer({ refused: refusal })
     const refusedSaid = await bring(asked(refused))

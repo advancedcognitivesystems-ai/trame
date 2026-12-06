@@ -1,12 +1,12 @@
 # Owners
 
-*What each person must decide, settle or watch on 5 December 2026, and what they own.*
+*What each person must decide, settle or watch on 6 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 3 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| trame | 0 | 0 | 8 | 627 |
+| trame | 0 | 0 | 8 | 628 |
 
 <a id="Trame's maintainers"></a>
 
@@ -458,6 +458,7 @@ Nothing to decide or watch.
 | [Generation 15](releases.md#G15) | Release |  |
 | [Generation 150](releases.md#G150) | Release |  |
 | [Generation 151](releases.md#G151) | Release |  |
+| [Generation 152](releases.md#G152) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
 | [Generation 18](releases.md#G18) | Release |  |
