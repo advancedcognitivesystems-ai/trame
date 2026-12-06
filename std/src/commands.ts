@@ -161,8 +161,9 @@ export const CommandWords = catalog({
     bringBackUsage: () => "Name the run on GitHub: trame bring-back <run>",
     runUnread: (run: string) => `The run ${run} could not be read on GitHub, or kept no evidence there`,
     runKeptNothing: (run: string) => `The run ${run} kept no evidence`,
-    notAttested: (run: string, first: string, count: number) =>
-      `GitHub does not attest what the run ${run} kept (${first}; files not attested: ${count}): nothing is brought back`,
+    artefactLeft: (artefact: string, first: string, count: number) =>
+      `${artefact} is left: GitHub does not attest ${first} (files not attested: ${count}), its stage stopped before its attestation`,
+    nothingAttested: (run: string) => `GitHub attests none of what the run ${run} kept: nothing is brought back`,
     broughtBack: (run: string, records: number, dossiers: number) =>
       `From the run ${run}, brought back: records of evidence, ${records}; dossiers, ${dossiers}. A pull request brings them into main`,
   }),
@@ -222,7 +223,8 @@ export const Propagate = entryPoint({
 /**
  * Bring a run back
  * trame bring-back <run>: the evidence a run of the project's workflows kept on GitHub (D2), artefact by artefact. It is
- * refused while a file is not attested by GitHub for the repository; otherwise each artefact's files go to the engine,
+ * each artefact whose files GitHub all attests for the repository goes to the engine (std 0.41.0: one that is not is left,
+ * and said; nothing attested, nothing is brought back),
  * which adds the records the project does not hold, sealed as they were, and the dossiers not there yet. A pull
  * request then brings them into main, as any change.
  */

@@ -13,6 +13,7 @@ import { NodeCli, NodeEvents, ExitStatus, NodeEncodings } from "./system"
 import { Texts, ValueTypes } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
+import { Sha256 } from "./algorithms"
 
 // The settings of a repository on GitHub, as a project's graph decides them: its main branch receives nothing but pull
 // requests, which pass the checks the graph names and as many approvals as it says; GitHub may merge one once it holds,
@@ -824,12 +825,13 @@ export const GitHubRunsCli = standard({
 
 /**
  * GitHub's command line, for runs
- * Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, in the machine's temporary directory, reads
+ * Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own,
+ * verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads
  * each file, verifies each file's attestation for the repository, then removes the directory.
  */
 export const GitHubCliRuns = implementation({
   owner: "trame", implements: [Runs],
-  deps: { gh: GitHubRunsCli, named: EvidenceArtefacts, cli: NodeCli, events: NodeEvents, exit: ExitStatus, encodings: NodeEncodings, texts: Texts },
+  deps: { gh: GitHubRunsCli, named: EvidenceArtefacts, sha: Sha256, cli: NodeCli, events: NodeEvents, exit: ExitStatus, encodings: NodeEncodings, texts: Texts },
   body: code.file("./code/tooling/github-cli-runs.ts"),
 })
 

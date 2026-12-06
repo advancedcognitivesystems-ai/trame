@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 5 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 6 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **8 technical choices for 54 ports, in 3 environments**
 
@@ -183,7 +183,7 @@ Context: The library raises nothing the language does not: its warnings are poin
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:305` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:306` · status: **held**
 
 Where the library's scenarios run, its commands read the settings the scenarios give.
 
@@ -209,7 +209,7 @@ Context: A command of the library reads its settings through its ports: a scenar
 
 ### The formats of the scenarios
 
-`FormatsOfTheScenarios` · `src/scenarios.ts:721` · status: **held**
+`FormatsOfTheScenarios` · `src/scenarios.ts:729` · status: **held**
 
 In the library's scenarios, a command's documents are written in JSON, the format the library offers.
 

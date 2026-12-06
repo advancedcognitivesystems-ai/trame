@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-05",
+  "at": "2026-12-06",
   "nodes": [
     {
       "id": "appearance.ExplorerDrawing",
@@ -3581,9 +3581,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.40.0",
+        "version": "0.41.1",
         "joins": "library",
-        "at": "../../std/releases/0.40.0"
+        "at": "../../std/releases/0.41.1"
       }
     },
     {
@@ -6456,7 +6456,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/documents-pull-request.yml",
@@ -6475,7 +6475,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"

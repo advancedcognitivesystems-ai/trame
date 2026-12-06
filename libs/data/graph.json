@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "nodes": [
     {
       "id": "documents.Conforms",
@@ -219,9 +219,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.40.0",
+        "version": "0.41.1",
         "joins": "library",
-        "at": "../../std/releases/0.40.0"
+        "at": "../../std/releases/0.41.1"
       },
       "diagnostics": []
     },
@@ -1228,7 +1228,7 @@
       },
       "result": {
         "path": "src",
-        "code": "7703b17d"
+        "code": "9a5c36ed"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

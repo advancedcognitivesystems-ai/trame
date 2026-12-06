@@ -20,7 +20,7 @@ export const Language = pkg({
  * from the registry of this machine.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.40.0", joins: "library", from: "registry",
+  owner: "ghalaax", packageName: "std", version: "0.41.1", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 5 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -114,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.40.0
+- Version: 0.41.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.40.0
+- Its path: ../../std/releases/0.41.1
 - Serves: The machine is asked once
 
 ## Machine · Product
