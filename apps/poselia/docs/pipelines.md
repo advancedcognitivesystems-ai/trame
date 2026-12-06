@@ -97,9 +97,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A public version](sdlc.md#PublicVersion) | — | **unknown** | 1 December 2026 by claude  |
+| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A public version](sdlc.md#PublicVersion) | — | **unknown** | 6 December 2026 by ghalaax, through github-actions `https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
+| 3 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 6 December 2026 by ghalaax, through github-actions `https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` |
 | 4 | prove | [A public version](sdlc.md#PublicVersion) | — | [After the public version](sdlc.md#AfterThePublicVersion) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
 | 5 | record | [On the repository's site](sdlc.md#OnTheSite) | — | — | **unknown** |  |
 
@@ -164,13 +164,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | [Poselia's page](app.md#PoseliaPage) | — | **unknown** | 1 December 2026 by claude  |
-| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** | passed, 1 December 2026 by claude  |
-| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 1 December 2026 by claude  |
+| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | [Poselia's page](app.md#PoseliaPage) | — | **unknown** | 6 December 2026 by ghalaax, through github-actions `https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` |
+| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
+| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
-| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 1 December 2026 by claude  |
-| 7 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The browser's stage](stage.md#BrowserStage) | **unknown** | passed, 1 December 2026 by claude  |
+| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 6 December 2026 by ghalaax, through github-actions `https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` |
+| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
+| 7 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The browser's stage](stage.md#BrowserStage) | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
 | 8 | prove | [The language of the home page](scenarios.md#HomeLanguage) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The content the app carries](app.md#CarriedContent) | **held** |  |
 | 9 | prove | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The space of the mat](body.md#MatSpace) | **held** |  |
 | 10 | prove | [Holding the poses](scenarios.md#HoldThePoses) | — | [The code shown is verified, a gap said](sdlc.md#CodeVerifiedSaid) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
@@ -186,8 +186,8 @@ flowchart TB
 | 20 | prove | [three.js, its types](stage.md#ThreeTypes) | — | [The packages are safe](sdlc.md#PackagesSafe) via [The browser's stage](stage.md#BrowserStage) | **held** | 29 October 2026 by   |
 | 21 | prove | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
 | 22 | prove | [Code serves the product](sdlc.md#CodeServesTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
-| 23 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 19 November 2026 by claude  |
-| 24 | record | [A preview](sdlc.md#Preview) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
+| 23 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 6 December 2026 by ghalaax, through github-actions  |
+| 24 | record | [A preview](sdlc.md#Preview) | — | — | **unknown** | 6 December 2026 by ghalaax, through github-actions `evidence/shipments/Preview-2026-12-06-de38fda7.json` |
 
 `trame ship Preview --by <name>`
 
@@ -195,7 +195,7 @@ flowchart TB
 
 ## A public version
 
-> **A public version does not ship yet: 48 of 58 obligations hold.**
+> **A public version does not ship yet: 49 of 58 obligations hold.**
 
 For the target public; its programs are assembled for [A machine](sdlc.md#Machine).
 
@@ -333,16 +333,16 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A preview](sdlc.md#Preview) | — | **unknown** | 1 December 2026 by claude  |
-| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** | passed, 1 December 2026 by claude  |
-| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 1 December 2026 by claude  |
+| 1 | produce | [Poselia's page](sdlc.md#PageFile) · `dist/poselia.html` | promoted, as shipped first by [A preview](sdlc.md#Preview) | — | **unknown** | 6 December 2026 by ghalaax, through github-actions `https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` |
+| 2 | check | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | — | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
+| 3 | check | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | — | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 1 December 2026 by claude  |
-| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 1 December 2026 by claude  |
-| 7 | prove | [A preview](sdlc.md#Preview) | — | [After the preview](sdlc.md#AfterThePreview) via [Poselia's page](sdlc.md#PageFile) | **unknown** | 19 November 2026 by claude `evidence/shipments/Preview-2026-11-19-e7af2447.json` |
+| 5 | prove | [Poselia's page](sdlc.md#PageFile) | — | the shipment | **unknown** | 6 December 2026 by ghalaax, through github-actions `https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` |
+| 6 | prove | [The machine has what Poselia needs](sdlc.md#MachineAsked) | `trame doctor` | the shipment | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
+| 7 | prove | [A preview](sdlc.md#Preview) | — | [After the preview](sdlc.md#AfterThePreview) via [Poselia's page](sdlc.md#PageFile) | **held** | 6 December 2026 by ghalaax, through github-actions `evidence/shipments/Preview-2026-12-06-de38fda7.json` |
 | 8 | prove | [Approved for the public](sdlc.md#ApprovedForThePublic) | by hand, signed by [Who publishes Poselia](sdlc.md#Publishers) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
 | 9 | prove | [On a phone](sdlc.md#OnAPhone) | by hand, signed by [People who try it on a phone](sdlc.md#PhoneTesters) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** |  |
-| 10 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** | passed, 1 December 2026 by claude  |
+| 10 | prove | [The page opens](sdlc.md#PageOpens) | [Open the page](sdlc.md#OpenThePage) | [The page is checked, by hand too](sdlc.md#AllChecks) via [Poselia's page](sdlc.md#PageFile) | **unknown** | passed, 6 December 2026 by ghalaax, through github-actions  |
 | 11 | prove | [The language of the home page](scenarios.md#HomeLanguage) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The content the app carries](app.md#CarriedContent) | **held** |  |
 | 12 | prove | [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The space of the mat](body.md#MatSpace) | **held** |  |
 | 13 | prove | [Holding the poses](scenarios.md#HoldThePoses) | — | [The code shown is verified](sdlc.md#CodeVerified) via [The voice the person chose](settings.md#VoiceChoice) | **held** |  |
@@ -394,7 +394,7 @@ flowchart TB
 | 59 | prove | [A breath measured by tapping](settings.md#MeasuredBreath) | — | [The product holds](sdlc.md#ProductServed) via [The breath of a moment](product.md#BreathOf) | **held** |  |
 | 60 | prove | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
 | 61 | prove | [Code serves the product](sdlc.md#CodeServesTheProduct) | — | [The rules of the app hold](sdlc.md#RulesHeld) | **held** |  |
-| 62 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 19 November 2026 by claude  |
+| 62 | deploy | [Place the page](sdlc.md#PlaceThePage) | itself | — | **held** | 6 December 2026 by ghalaax, through github-actions  |
 | 63 | record | [A public version](sdlc.md#PublicVersion) | — | — | **unknown** |  |
 
 `trame ship PublicVersion --by <name>`
@@ -403,18 +403,18 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere ships: every obligation holds.**
+> **The files that run it elsewhere does not ship yet: 1 of 4 obligations holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The preview's script<br/><small>Artefact</small>"]:::held
+  n0["The preview's script<br/><small>Artefact</small>"]:::unknown
   n1["A script of Bash<br/><small>Syntax element</small>"]:::held
-  n2["The preview's workflow<br/><small>Artefact</small>"]:::held
+  n2["The preview's workflow<br/><small>Artefact</small>"]:::unknown
   n3["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n4["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-  n5["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+  n4["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n5["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
   n0 -->|Produced by| n1
   n2 -->|Produced by| n3
   n4 -->|Produced by| n3
@@ -432,13 +432,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **held** | 5 December 2026 by claude  |
-| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 5 December 2026 by claude  |
-| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 5 December 2026 by claude  |
+| 1 | produce | [The preview's script](sdlc.md#PreviewScript) · `scripts/ship-preview.sh` | [A script of Bash](../.trame/ci/docs/shell.md#ShellScript) | — | **unknown** | 5 December 2026 by claude  |
+| 2 | produce | [The preview's workflow](sdlc.md#PreviewWorkflow) · `../../.github/workflows/poselia-preview.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 5 December 2026 by claude  |
+| 3 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/poselia-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **unknown** | 5 December 2026 by claude  |
 | 4 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **held** | 5 December 2026 by claude  |
-| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **held** | 5 December 2026 by claude  |
-| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 5 December 2026 by claude  |
-| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 5 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-05-b2bf6401.json` |
+| 5 | prove | [The preview's script](sdlc.md#PreviewScript) | — | the shipment | **unknown** | 5 December 2026 by claude  |
+| 6 | prove | [The preview's workflow](sdlc.md#PreviewWorkflow) | — | the shipment | **unknown** | 5 December 2026 by claude  |
+| 7 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 5 December 2026 by claude  |
+| 8 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 5 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-05-b2bf6401.json` |
 
 `trame ship RunnersWritten --by <name>`

@@ -2,7 +2,20 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (6 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **23 days · 0 versions released · 260 pieces of evidence**
+> **24 days · 0 versions released · 268 pieces of evidence**
+
+## 6 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Check passed | [The machine has what Poselia needs](sdlc.md#MachineAsked) | ghalaax, through github-actions |
+| Built | [Poselia's page](sdlc.md#PageFile) | ghalaax, through github-actions |
+| Shipped | [Poselia's page](sdlc.md#PageFile) | ghalaax, through github-actions |
+| Deployed`https://github.com/advancedcognitivesystems-ai/trame/actions/runs/47663083093/artifacts/15993393372` | [Poselia's page](sdlc.md#PageFile) | ghalaax, through github-actions |
+| Check passed | [The page opens](sdlc.md#PageOpens) | ghalaax, through github-actions |
+| Deployed | [Place the page](sdlc.md#PlaceThePage) | ghalaax, through github-actions |
+| Shipped | [A preview](sdlc.md#Preview) | ghalaax, through github-actions |
+| Shipped | [The person's breath, kept](settings.md#Breath) | ghalaax, through github-actions |
 
 ## 5 December 2026
 

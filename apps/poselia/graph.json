@@ -4433,10 +4433,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "151",
+        "version": "152",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g151"
+        "at": "../../generations/g152"
       },
       "diagnostics": []
     },
@@ -7023,7 +7023,7 @@
       "kind": "artifact",
       "title": "The preview's script",
       "source": "src/sdlc.ts:657",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -7033,14 +7033,16 @@
         "path": "scripts/ship-preview.sh",
         "code": "541d9b33"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
       "source": "src/sdlc.ts:641",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -7050,7 +7052,9 @@
         "path": "../../.github/workflows/poselia-preview.yml",
         "code": "8abe1493"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ProductServed",
@@ -7410,10 +7414,11 @@
         "preceded": [
           {
             "node": "sdlc.Preview",
-            "status": "unknown",
+            "status": "held",
             "artifacts": [
               {
-                "node": "sdlc.PageFile"
+                "node": "sdlc.PageFile",
+                "fingerprint": "3e77a99f05bb13924e7d567f473897b3ed90d17b7922c34020aadc7c37f074e5"
               }
             ]
           }
@@ -7531,7 +7536,6 @@
       "diagnostics": [
         "warning: To ship: Poselia's page is unknown",
         "warning: To ship: The machine has what Poselia needs is unknown",
-        "warning: To ship: Poselia's page, shipped first by A preview as it is now",
         "warning: To ship: Approved for the public is unknown",
         "warning: To ship: On a phone is unknown",
         "warning: To ship: The page opens is unknown",
@@ -7637,7 +7641,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:714",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -7647,7 +7651,9 @@
         "path": "../../.github/workflows/poselia-pull-request.yml",
         "code": "58cb3eb4"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ReadThePublicEnvironment",
@@ -7688,7 +7694,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:729",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -7703,7 +7709,11 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The preview's script is unknown",
+        "warning: To ship: The preview's workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.RunsComeBack",
@@ -7905,7 +7915,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5568adc9"
+        "code": "ff12355e"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
