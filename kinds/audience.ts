@@ -1,5 +1,6 @@
 import {
-  defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, KindName, EdgeName, AudienceField, Identity, EntryEdge, type Node, HoleCode,
+  defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, KindName, EdgeName, AudienceField, Identity, EntryEdge, ComponentDep, type Node,
+  type View, type Graph, HoleCode,
 } from "../trame/kernel"
 import words from "./words"
 
@@ -10,6 +11,7 @@ const fields = {
   [AudienceField.carries]: optional(field.value<readonly Identity[]>(say.audienceCarries())),
   [AudienceField.system]: optional(field.value<boolean>(say.audienceSystem())),
   [AudienceField.everyOwner]: optional(field.value<boolean>(say.audienceEveryOwner())),
+  [AudienceField.admits]: optional(field.value<readonly string[]>(say.audienceAdmits())),
 }
 const F = keysOf(fields)
 
@@ -24,6 +26,19 @@ export const bySystem = (v: { field(path: string): unknown }): boolean => v.fiel
 
 /** Whether an audience reaches every owner's records. */
 export const overEveryOwner = (v: { field(path: string): unknown }): boolean => v.field(F.everyOwner) === true
+
+/** The roles an audience admits (since g153): none, any caller it identifies. */
+export const admittedRoles = (v: { field(path: string): unknown }, isText: (x: unknown) => x is string): readonly string[] => {
+  const a = v.field(F.admits)
+  return Array.isArray(a) ? a.filter(isText) : []
+}
+
+/**
+ * Whether the program asks an admission before the body of an entry point (since g153): its component depends on one,
+ * which the assembly writes before each body whose audience carries an identity.
+ */
+export const admittedBy = (entry: View, g: Graph): boolean =>
+  g.from(entry).out(EdgeName.partOf).nodes().some((c) => c.dependencies.some((d) => d.name === ComponentDep.admission))
 
 /**
  * An audience: who may call an entry point (C6). Anyone who reaches it, unidentified; the system, when nobody calls (a
@@ -46,20 +61,26 @@ const kind = defineKind({
     const declared = self.field(F.carries)
     const unknown = Array.isArray(declared) ? declared.filter((x) => !values.isText(x) || !Object.values(Identity).some((i) => i === x)) : []
     const entries = g.from(self).in(EntryEdge.audience).nodes()
+    // Nothing identifies a caller of an entry point whose component asks no admission before its body (C7, since g153).
+    const unadmitted = entries.filter((e) => !admittedBy(e, g))
     return [
       ...unknown.map((x) => hole.error(HoleCode.audienceCarriesUnknown, say.audienceCarriesUnknown(String(x)), self.owner)),
-      // Until identification comes (C7), nothing identifies an audience that carries an identity.
-      counts.any(carriedBy(self)) && counts.any(entries) && hole.warning(HoleCode.audienceNotIdentified, say.audienceNotIdentified(entries.length), self.owner),
+      counts.any(carriedBy(self)) && counts.any(unadmitted) && hole.warning(HoleCode.audienceNotIdentified, say.audienceNotIdentified(unadmitted.length), self.owner),
+      // Roles are held by someone identified: an audience that admits roles carries an identity.
+      counts.any(admittedRoles(self, g.lib.values.isText)) && !counts.any(carriedBy(self)) && hole.error(HoleCode.audienceAdmitsUnidentified, say.audienceAdmitsUnidentified(), self.owner),
     ]
   },
 
   render(self, g) {
-    const { texts, lists } = g.lib
+    const { texts, lists, counts } = g.lib
     const carried = carriedBy(self).map((i) => (i === Identity.person ? say.audiencePerson() : say.audienceTenant()))
     const carries = bySystem(self) ? say.audienceNobody() : carried.length ? texts.concat(lists.conjunction(carried).map(String)) : say.audienceNothing()
     return [doc.facts([
       { label: say.audienceCarries(), value: [carries] },
       ...(overEveryOwner(self) ? [{ label: say.audienceEveryOwner(), value: [say.roleYes()] }] : []),
+      ...(counts.any(admittedRoles(self, g.lib.values.isText))
+        ? [{ label: say.audienceAdmits(), value: [texts.concat(lists.conjunction([...admittedRoles(self, g.lib.values.isText)]).map(String))] }]
+        : []),
     ])]
   },
 })
@@ -72,6 +93,8 @@ interface AudienceInput {
   system?: boolean
   /** It reaches every owner's records, as the owner of a database bypasses its row-level security. */
   everyOwner?: boolean
+  /** The roles it admits, words of the product's vocabulary of roles (C7, since g153): none, any caller identified. */
+  admits?: readonly string[]
   serves?: readonly Node<typeof KindName.requirement | typeof KindName.goal>[]
 }
 

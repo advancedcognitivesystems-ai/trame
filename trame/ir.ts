@@ -142,6 +142,7 @@ export const HoleCode = {
   ownerNotCarried: "owner-not-carried",
   audienceCarriesUnknown: "audience-carries-unknown",
   audienceNotIdentified: "audience-not-identified",
+  audienceAdmitsUnidentified: "audience-admits-unidentified",
   // Standards, quantities, words, the languages code is written in.
   quantityWithoutUnit: "quantity-without-unit",
   translationSameLanguage: "translation-same-language",
@@ -520,7 +521,11 @@ export const AdrEdge = { adopts: "adopts" } as const
 export const ShipmentEdge = { ships: "ships", requires: "requires", deploys: "deploys", environment: "environment", policy: "policy" } as const
 export const ObligationField = { params: "params", gaps: "gaps" } as const
 export const PolicyEdge = { obligations: "obligations" } as const
-export const EntryField = { trigger: "trigger" } as const
+/**
+ * What an entry point says, and what the assembly writes of it into a program: its trigger, and what its audience asks of
+ * its callers (since g153), which the program reads before the body.
+ */
+export const EntryField = { trigger: "trigger", admitted: "admitted" } as const
 /** A port that is an extension point (since g120): every realization chosen answers it, in order; the engine reads it. */
 export const PortField = { extension: "extension" } as const
 
@@ -531,9 +536,32 @@ export const PortField = { extension: "extension" } as const
  * on whatever an entry point reaches.
  */
 export const EntryEdge = { audience: "for" } as const
-export const AudienceField = { carries: "carries", system: "system", everyOwner: "everyOwner" } as const
+export const AudienceField = { carries: "carries", system: "system", everyOwner: "everyOwner", admits: "admits" } as const
 export const Identity = { person: "person", tenant: "tenant" } as const
 export type Identity = (typeof Identity)[keyof typeof Identity]
+
+/**
+ * What a component depends on, by name (since g153): its exposure (an HTTP server, a command line), and the admission
+ * its program asks before the body of an entry point whose audience carries an identity (C7).
+ */
+export const ComponentDep = { exposure: "exposure", admission: "admission" } as const
+
+/**
+ * What an entry point's audience asks of its callers, written into the program before its body (C7, since g153): the
+ * identities a caller carries, the roles it admits (none: any caller identified), whether it reaches every owner's records.
+ */
+export interface Admitted {
+  readonly carries: readonly Identity[]
+  readonly admits: readonly string[]
+  readonly everyOwner: boolean
+}
+
+/** Who calls, once admitted (since g153): what identifies them, and the roles they hold. */
+export interface Caller {
+  readonly person?: string
+  readonly tenant?: string
+  readonly roles: readonly string[]
+}
 export const OwnedField = { ownedBy: "ownedBy" } as const
 
 /**

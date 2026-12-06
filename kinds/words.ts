@@ -648,7 +648,11 @@ const body = () => ({
   audienceFor: () => "For",
   audienceCalls: () => "May call",
   audienceNotIdentified: (entries: number) =>
-    `Nothing identifies it yet (C7): whoever reaches its ${plural(entries, { one: "entry point", other: "entry points" })} calls as one of it`,
+    `Nothing identifies it: whoever reaches its ${plural(entries, { one: "entry point", other: "entry points" })} calls as one of it, until the component asks an admission (C7)`,
+  audienceAdmits: () => "Admits",
+  componentAdmitsNobody: (component: string, entry: string) =>
+    `“${component}” does not start: “${entry}” is for callers it must identify, and it depends on no admission`,
+  audienceAdmitsUnidentified: () => "Admits roles but carries no identity: a role is held by someone identified (carries: [Identity.person])",
   audienceCarriesUnknown: (word: string) => `Carries ${word}, which is no identity a caller may carry (a person, a tenant)`,
   entryPointFromNetwork: () => "a network: whoever is on it",
   entryPointFromMachine: () => "a machine: whoever has a terminal there",

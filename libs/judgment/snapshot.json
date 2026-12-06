@@ -132,7 +132,17 @@
               ],
               "randomBytes": [
                 "random"
-              ]
+              ],
+              "scrypt": [
+                "asynchronous"
+              ],
+              "scryptSync": [],
+              "timingSafeEqual": [],
+              "createPublicKey": [],
+              "verify": []
+            },
+            "node:async_hooks": {
+              "AsyncLocalStorage": []
             },
             "node:child_process": [
               "process"

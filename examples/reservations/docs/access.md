@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `audience-not-identified` | Nothing identifies it yet (C7): whoever reaches its 2 entry points calls as one of it | [Drivers](#Drivers) | karim |  |
+| warning | `audience-not-identified` | Nothing identifies it: whoever reaches its 2 entry points calls as one of it, until the component asks an admission (C7) | [Drivers](#Drivers) | karim |  |
 | warning | `shipment-gap` | Drivers ships, and nothing proves it (Who calls, identified) | [Drivers](#Drivers) | karim |  |
 
 ## Audience

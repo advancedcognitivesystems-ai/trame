@@ -683,6 +683,7 @@ export const ScenarioMessages = catalog({
     exampleScenariosHold: () => "The scenarios of the example hold",
     amendedRuleRuns: (rule: string, day: string) =>
       `On ${day}, "${rule}" is called as its amendment in force makes it, and its criteria hold`,
+    admissionWritten: (entry: string) => `“${entry}”, whose audience carries a person, is written into its program with what its audience asks, before its body`,
     amendedBodyAssembled: (component: string, environment: string) =>
       `Assembled for ${environment} that day, ${component} composes the rule with its amendment`,
     kindsRespectTheirLaws: (passed: number, total: number) => `${passed} kinds out of ${total} respect all their laws`,

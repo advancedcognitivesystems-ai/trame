@@ -1,9 +1,9 @@
 import {
   isCommandsExposure,
-  defineKind, field, edge, optionalEdge, hole, doc, keysOf, fieldsOf, KindName, EdgeName,
-  type AnyNode, type Graph, type Node, type HasDeps, type Provides, type View, HoleCode,
+  defineKind, field, edge, optionalEdge, hole, doc, keysOf, fieldsOf, KindName, EdgeName, EntryField, ComponentDep,
+  type AnyNode, type Graph, type Node, type HasDeps, type Provides, type View, type Admitted, HoleCode,
 } from "../trame/kernel"
-import { entryKind, type Trigger, type Handler } from "./entry-point"
+import { entryKind, type Trigger, type Handler, type Request, type Response } from "./entry-point"
 import words from "./words"
 
 const say = words()
@@ -18,6 +18,13 @@ export interface Started {
   stop?(): Promise<void>
 }
 export interface Exposure { serve(routes: Route[]): Promise<Started> }
+
+/**
+ * What a component's program asks before the body of an entry point whose audience carries an identity (C7, since
+ * g153): it identifies the caller and checks the roles the audience admits; it answers the refusal itself (an
+ * unidentified caller, a role missing), or runs the body for that caller, within the scope of their records.
+ */
+export interface Admission { admit(request: Request, asked: Admitted, handler: Handler): Promise<Response> }
 
 const fields = {
   owner: field.owner(),
@@ -63,9 +70,24 @@ const kind = defineKind({
     return [...byError].map(([e, where]) => hole.blocking(HoleCode.componentUnwirable, say.componentCannotBeWiredIn(texts.concat(lists.enumeration([...where])), e), self.owner))
   },
 
+  /**
+   * Started, it gives its exposure its entry points; before the body of one whose audience carries an identity (what the
+   * assembly wrote of it, since g153), it asks its admission: a program that has none for such an entry point does not
+   * start, rather than let whoever reaches it call as one of its audience.
+   */
   async start(self, entries, ctx) {
-    const { exposure } = (await ctx.wireDeps(self)) as { exposure: Exposure }
-    const routes = entries.map((e): Route => ({ trigger: e.node.field(fieldsOf(entryKind).trigger) as Trigger, name: e.node.title, handler: e.value as Handler }))
+    const wired = (await ctx.wireDeps(self)) as Record<string, unknown>
+    const exposure = wired[ComponentDep.exposure] as Exposure
+    const admission = wired[ComponentDep.admission] as Admission | undefined
+    const routes = entries.map((e): Route => {
+      const handler = e.value as Handler
+      const asked = e.node.field(EntryField.admitted) as Admitted | undefined
+      if (asked && !admission) throw new Error(say.componentAdmitsNobody(self.title, e.node.title))
+      return {
+        trigger: e.node.field(fieldsOf(entryKind).trigger) as Trigger, name: e.node.title,
+        handler: asked && admission ? (request: Request) => admission.admit(request, asked, handler) : handler,
+      }
+    })
     return exposure.serve(routes)
   },
 
@@ -78,14 +100,14 @@ const kind = defineKind({
 /** The entry points a component exposes. */
 const entriesOf = (self: View, g: Graph): View[] => g.from(self).in(EdgeName.partOf).where((v) => v.kind === KindName.entry).nodes()
 
-interface ComponentInput<D extends { exposure: AnyNode & Provides<Exposure> }> {
+interface ComponentInput<D extends { exposure: AnyNode & Provides<Exposure>; admission?: AnyNode & Provides<Admission> }> {
   owner: string
   environments?: readonly Node<"environment">[]
   language: string
   deps: D
 }
 
-export function component<D extends { exposure: AnyNode & Provides<Exposure> }>(input: ComponentInput<D>): Node<"component"> & HasDeps<D> {
+export function component<D extends { exposure: AnyNode & Provides<Exposure>; admission?: AnyNode & Provides<Admission> }>(input: ComponentInput<D>): Node<"component"> & HasDeps<D> {
   return kind(input as never) as never
 }
 
