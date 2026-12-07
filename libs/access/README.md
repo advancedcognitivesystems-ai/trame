@@ -43,8 +43,10 @@ identified.
 
 A product depends on the admission from its component (`admission: CallerAdmission`), chooses in each environment how
 its callers are identified (`BySession` with `AccountsAsRecords`, `ScryptPasswords`, `RandomTokens`; or `ByProvider`
-with `KeysOfTheProvider`) with std's `CallerOfTheRequest`, and answers the settings with its decisions. The reservations
-example is the proof.
+with `KeysOfTheProvider`) with std's `CallerOfTheRequest`, how its rules combine (one strategy of `Combining`) and, if
+its rules follow relations, `RelationsHere` with its model; it answers the settings with its decisions. A rule that
+guards is a function of the product realizing `Guarding` (it may read, never write), or a requirement whose criteria
+play it. The reservations example is the proof.
 
 A rule on attributes (ABAC) is a rule of the product: a requirement whose body reads what it needs (the resource's
 record, the clock, the caller) and answers whether it applies. What comes next: engines that decide elsewhere (a server

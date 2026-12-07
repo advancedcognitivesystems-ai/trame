@@ -32,7 +32,7 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Library | Modules | Nodes | Open issues |
 |---|---|---|---|
-| [access](../../../libs/access/docs/index.md) | Access · Accounts, Access · Admission, Access · Combining, Access · Identification, Access · Packages, Access · Product, Access · Provider, Access · Relations, Access · Releases, Access · Scenarios, Access · SDLC, Access · What it takes, Access · Words | 103 | 7 points to watch |
+| [access](../../../libs/access/docs/index.md) | Access · Accounts, Access · Admission, Access · Combining, Access · Identification, Access · Packages, Access · Product, Access · Provider, Access · Relations, Access · Releases, Access · Scenarios, Access · SDLC, Access · What it takes, Access · Words | 104 | 7 points to watch |
 | [ci 0.10.0](../../../ci/releases/0.10.0/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Packages, Continuous integration · Product, Continuous integration · Releases, Continuous integration · SDLC, Continuous integration · Shell, Continuous integration · What it takes, Continuous integration · YAML | 34 | 5 points to watch |
 | [commands](../../../libs/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Packages, Commands · Product, Commands · Releases, Commands · Scenarios, Commands · SDLC, Commands · What it takes | 80 | 8 points to watch |
 | [data](../../../libs/data/docs/index.md) | Data · Documents, Data · Obligations, Data · Packages, Data · Principles, Data · Product, Data · Records, Data · Releases, Data · Scenarios, Data · SDLC, Data · Shelves, Data · SQL, Data · What it takes, Data · Words | 97 | 7 points to watch |

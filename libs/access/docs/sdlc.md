@@ -68,9 +68,11 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 7 December 2026 by claude, fingerprint `fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505`.
+Built 7 December 2026 by claude, fingerprint `3bfe3a7c9226d76d6c2e22ef9c6b0c9db64cdff61c706e83b668f14822f9d696`.
 
 Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505`.
+
+Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `3bfe3a7c9226d76d6c2e22ef9c6b0c9db64cdff61c706e83b668f14822f9d696`.
 
 - Owner: trame
 - A version of the project: true
@@ -107,7 +109,7 @@ A version of the library of access, for the projects that import it: shipped by 
 | [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | **held** | [Its functions verified](#FunctionsVerified), for [Permit unless deny](combining.md#PermitUnlessDeny) |
 | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | **held** | [Its functions verified](#FunctionsVerified), for [Relations checked here](relations.md#RelationsHere) |
 
-Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-07-54508e80.json`.
+Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-07-e48aaf92.json`.
 
 - Owner: trame
 - Ships: [The library of access](#TheLibrary)
@@ -128,7 +130,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-07-377a29e3.json`.
+Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-07-425d997e.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

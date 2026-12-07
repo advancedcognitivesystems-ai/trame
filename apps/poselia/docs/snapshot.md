@@ -831,10 +831,10 @@ Package · `Data`
 
 - Owner: ghalaax
 - Name: data
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/data/releases/0.7.0
+- Its path: ../../libs/data/releases/0.8.0
 - Serves: Practise yoga on one's own, guided
 
 ### Geometry
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 153
+- Version: 154
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g153
+- Its path: ../../generations/g154
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine

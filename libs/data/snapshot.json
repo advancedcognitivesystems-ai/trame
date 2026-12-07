@@ -157,9 +157,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
-        "at": "../../generations/g153"
+        "at": "../../generations/g154"
       }
     },
     {
@@ -562,6 +562,19 @@
         "date": "2026-12-06",
         "what": "Each caller kept to their own records: RecordsInSql reads std's TheCaller, within a person's scope finds, counts and changes only their records (C7)",
         "fingerprint": "6368cfa38483fdfe",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_8_0",
+      "kind": "release",
+      "title": "Version 0.8.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.0",
+        "date": "2026-12-07",
+        "what": "Records read by their fields (where) and removed (remove), each kept to the caller's own",
+        "fingerprint": "4fa0acfdc1a2951c",
         "language": "shared"
       }
     },
@@ -2301,6 +2314,11 @@
     },
     {
       "from": "releases.R0_7_0",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },

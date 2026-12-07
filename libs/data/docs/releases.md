@@ -149,3 +149,19 @@ Each caller kept to their own records: RecordsInSql reads std's TheCaller, withi
 
 - Released by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
+
+<a id="R0_8_0"></a>
+
+### Version 0.8.0
+
+`R0_8_0` · `src/releases.ts:129`
+
+Records read by their fields (where) and removed (remove), each kept to the caller's own
+
+- Version: `0.8.0`
+- Released on: 7 December 2026
+- Fingerprint: `4fa0acfdc1a2951c`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Data described once](product.md#DataDescribedOnce)

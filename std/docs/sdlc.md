@@ -251,7 +251,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-07-b7910e82.json`.
+Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-07-5f2fbc8d.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

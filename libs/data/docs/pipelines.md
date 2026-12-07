@@ -40,9 +40,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of data](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 6 December 2026 by claude  |
+| 1 | produce | [The library of data](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 7 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of data](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 6 December 2026 by claude  |
+| 3 | prove | [The library of data](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 7 December 2026 by claude  |
 | 4 | prove | [An entity is described once](principles.md#DescribedOnce) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
 | 5 | prove | [The store keeps each caller to their own records](records.md#KeptByTheStore) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
 | 6 | prove | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Documents, in memory](scenarios.md#InMemory) | **held** |  |
@@ -54,7 +54,7 @@ flowchart TB
 | 12 | prove | [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
 | 13 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
 | 14 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 6 December 2026 by claude `evidence/shipments/NextVersion-2026-12-06-4262fb1e.json` |
+| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-f3e9e767.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -87,6 +87,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/data-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 7 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 7 December 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 7 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-07-455bafb1.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 7 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-07-0cef7ea9.json` |
 
 `trame ship RunnersWritten --by <name>`

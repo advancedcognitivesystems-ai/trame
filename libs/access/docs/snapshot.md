@@ -298,9 +298,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 153
+- Version: 154
 - How it joins the graph: language
-- Its path: ../../generations/g153
+- Its path: ../../generations/g154
 - Serves: Callers known
 
 ### The people of the repository
@@ -457,6 +457,18 @@ Release · `R0_1_0`
 - Released on: 2026-12-07
 - What changes: Who calls, known: accounts and sessions a product keeps, a provider it trusts, the admission before the body (C7)
 - Fingerprint: 3fb415a27771e2ca
+- Language: shared
+- Serves: Callers known
+
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-07
+- What changes: The rules that guard a call: XACML 3.0's combining algorithms as strategies, Zanzibar's relations in OpenFGA's model with a local engine, the contract of a guard (C7, part 2)
+- Fingerprint: 78f637da2c4b7a46
 - Language: shared
 - Serves: Callers known
 

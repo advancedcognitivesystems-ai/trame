@@ -10,7 +10,7 @@ import { CallersKnown } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask
  * a component's admission before the body of an entry point whose audience carries an identity.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "153", joins: "language", at: "../../generations/g153", serves: [CallersKnown] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "154", joins: "language", at: "../../generations/g154", serves: [CallersKnown] })
 
 /**
  * std

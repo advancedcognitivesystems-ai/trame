@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 153
+- Version: 154
 - How it joins the graph: language
-- Its path: ../../generations/g153
+- Its path: ../../generations/g154
 - Serves: Data described once
 
 ### The people of the repository
@@ -377,6 +377,18 @@ Release · `R0_7_0`
 - Released on: 2026-12-06
 - What changes: Each caller kept to their own records: RecordsInSql reads std's TheCaller, within a person's scope finds, counts and changes only their records (C7)
 - Fingerprint: 6368cfa38483fdfe
+- Language: shared
+- Serves: Data described once
+
+### Version 0.8.0
+
+Release · `R0_8_0`
+
+- Released by: trame
+- Version: 0.8.0
+- Released on: 2026-12-07
+- What changes: Records read by their fields (where) and removed (remove), each kept to the caller's own
+- Fingerprint: 4fa0acfdc1a2951c
 - Language: shared
 - Serves: Data described once
 

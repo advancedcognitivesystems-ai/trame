@@ -542,9 +542,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
-        "at": "../../generations/g153"
+        "at": "../../generations/g154"
       }
     },
     {
@@ -904,6 +904,19 @@
         "date": "2026-12-07",
         "what": "Who calls, known: accounts and sessions a product keeps, a provider it trusts, the admission before the body (C7)",
         "fingerprint": "3fb415a27771e2ca",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_2_0",
+      "kind": "release",
+      "title": "Version 0.2.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.2.0",
+        "date": "2026-12-07",
+        "what": "The rules that guard a call: XACML 3.0's combining algorithms as strategies, Zanzibar's relations in OpenFGA's model with a local engine, the contract of a guard (C7, part 2)",
+        "fingerprint": "78f637da2c4b7a46",
         "language": "shared"
       }
     },
@@ -2249,6 +2262,11 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_0",
       "to": "product.CallersKnown",
       "kind": "serves"
     },

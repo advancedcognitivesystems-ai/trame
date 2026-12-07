@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 103 |
+| trame | 0 | 0 | 3 | 104 |
 
 <a id="trame"></a>
 
@@ -67,6 +67,7 @@
 | [The product's model of relations](relations.md#RelationsModel) | Port |  |
 | [Zanzibar's notation](relations.md#Zanzibar) | Standard |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
+| [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [What the library's scenarios check](scenarios.md#AccessChecks) | Message catalog |  |
 | [What the scenarios give](scenarios.md#AccessData) | Decision |  |
 | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | Scenario | **held** |
