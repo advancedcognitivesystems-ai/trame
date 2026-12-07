@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 7 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **38 technical choices for 69 ports, in 4 environments**
 
@@ -454,7 +454,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:487` · status: **held**
+`TreeSitterReads` · `src/platform.ts:487` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
