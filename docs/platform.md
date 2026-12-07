@@ -125,7 +125,7 @@ The module Node imports first to run a program written in TypeScript, as the eng
 
 ### Example process
 
-`ExampleProcess` · `src/platform.ts:233` · status: **violated**
+`ExampleProcess` · `src/platform.ts:233` · status: **held**
 
 The current directory is the example project's, or the project of the repository a scenario enters, resolved by the paths of the platform. A program it starts (the engine relaunched, a program run, another engine) runs nothing: it prints what the scenario said it answers and exits with that status; what was started is kept for the scenario.
 
@@ -283,7 +283,7 @@ A version published on this machine: reached through a link to it, published onc
 
 ### Files in memory, over the disk
 
-`MemoryFiles` · `src/platform.ts:276` · status: **violated**
+`MemoryFiles` · `src/platform.ts:276` · status: **held**
 
 What the engine writes stays in memory and is read back first; the disk underneath is read, never written. Trees are copied, linked and removed in memory and compared in the unified format; a watch is told of each file written under it. The scenario reads what was written.
 
@@ -326,7 +326,7 @@ The first argument chooses the command; the following ones are passed to it as t
 
 ### Node paths
 
-`NodePaths` · `src/platform.ts:81` · status: **violated**
+`NodePaths` · `src/platform.ts:81` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/paths.ts` (typescript)
@@ -442,7 +442,7 @@ Each reference says where its package comes from (by its path, from the registry
 
 ### TypeScript compiler
 
-`RealTypeScript` · `src/platform.ts:101` · status: **violated**
+`RealTypeScript` · `src/platform.ts:101` · status: **held**
 
 - Owner: trame
 - Body: `./code/platform/typescript.ts` (typescript)
@@ -455,7 +455,7 @@ Each reference says where its package comes from (by its path, from the registry
 
 ### Results kept in the process
 
-`ResultsInTheProcess` · `src/platform.ts:330` · status: **violated**
+`ResultsInTheProcess` · `src/platform.ts:330` · status: **held**
 
 One map for the whole process, whatever the number of sessions that wire it: the program assembled and every session of the scenarios share it, and it goes with the process.
 
@@ -512,7 +512,7 @@ Under the project's library links, one directory per engine (found from where it
 
 ### Trame's prelude
 
-`TramePrelude` · `src/platform.ts:64` · status: **violated**
+`TramePrelude` · `src/platform.ts:64` · status: **held**
 
 - Owner: trame
 - Parameters: `files` ← [Where the engine's own files are](#EngineFiles)
@@ -525,7 +525,7 @@ Under the project's library links, one directory per engine (found from where it
 
 ### tsx loader
 
-`TsxLoader` · `src/platform.ts:91` · status: **violated**
+`TsxLoader` · `src/platform.ts:91` · status: **held**
 
 Runs the TypeScript modules of the project as they are; the language they name is the engine's own (since g91), as a peer dependency: a library published once runs with whichever generation reads it.
 
@@ -589,7 +589,7 @@ Consequences: The amendment is a declaration in the module of the node it amends
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:521` · status: **violated**
+`CompilerReadsDeclarations` · `src/platform.ts:521` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -614,7 +614,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:535` · status: **violated**
+`EngineFilesBesideCode` · `src/platform.ts:535` · status: **held**
 
 The prelude is found from the code of the platform, wherever the engine is.
 
@@ -667,7 +667,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:392` · status: **violated**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:392` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -697,7 +697,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:409` · status: **violated**
+`InMemoryScenarios` · `src/platform.ts:409` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -770,7 +770,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:357` · status: **violated**
+`NodePlatform` · `src/platform.ts:357` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -942,7 +942,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:504` · status: **violated**
+`TsxRuns` · `src/platform.ts:504` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 

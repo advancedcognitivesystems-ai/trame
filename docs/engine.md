@@ -109,7 +109,7 @@ Consequences: A law reads in the graph as a requirement, refines the goal it ser
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:352` · status: **violated**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:352` · status: **held**
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -166,7 +166,7 @@ What a view receives: the graph, plus the holes, the claims, the overlaps, the c
 
 ### Compiler
 
-`Compiler` · `src/engine.ts:272` · status: **violated**
+`Compiler` · `src/engine.ts:272` · status: **held**
 
 Loads the project once (the code of each node fingerprinted), then compiles it at a date: frozen graph, claims, resolution, consolidated graph, evaluation, statuses, holes.
 
@@ -267,7 +267,7 @@ A reproducible sequence of numbers from a seed: the laws draw their test nodes w
 
 ### Graph
 
-`GraphApi` · `src/engine.ts:164` · status: **violated**
+`GraphApi` · `src/engine.ts:164` · status: **held**
 
 The traversal API: read-only views on the nodes, queries, the edges, recorded reading.
 
@@ -382,7 +382,7 @@ Designates a place in a file as messages do ("file:line"), from what the TypeScr
 
 ### Project
 
-`Project` · `src/engine.ts:225` · status: **violated**
+`Project` · `src/engine.ts:225` · status: **held**
 
 Where the kinds and the views of a project are, and the libraries it imports (trame.json): the language's, from the engine that reads it (since g87), and those the project names besides; whether it names the language as a package.
 
@@ -447,7 +447,7 @@ The steps trame ship runs for a shipment, computed once, which the views show: e
 
 ### Static reading
 
-`StaticAnalysis` · `src/engine.ts:188` · status: **violated**
+`StaticAnalysis` · `src/engine.ts:188` · status: **held**
 
 The TypeScript compiler reads the sources without running them: titles, lines, properties, references, type errors. A program read again in the same process, every file the compiler read as it was, gives the reading kept.
 
@@ -501,7 +501,7 @@ Each file a build reads that changes, from the project's root: its sources, its 
 
 ### Wiring
 
-`Wiring` · `src/engine.ts:207` · status: **violated**
+`Wiring` · `src/engine.ts:207` · status: **held**
 
 The plan: what to build, in which order, with which implementation for each port; then its execution.
 

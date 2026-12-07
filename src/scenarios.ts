@@ -445,4 +445,4 @@ export const AddOnsInOrder = scenario({
 /**
  * C7: the example plays signing in and being admitted (SignedInDrivers)
  */
-export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 7 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers)", from: "2026-10-30" })
+export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 7 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers)" })

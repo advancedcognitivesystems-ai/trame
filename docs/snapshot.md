@@ -1356,7 +1356,7 @@ Architecture decision · `LawsAreRequirements` · **held**
 
 ### The language receives the graph's values
 
-Architecture decision · `TheLanguageReceivesTheGraph` · **violated**
+Architecture decision · `TheLanguageReceivesTheGraph` · **held**
 
 - Decided by: trame
 - Context: The kinds and the views are the vocabulary nodes are made of, not nodes: the values they wrote (the names of kinds and of fields, zero and the empty text, a comma, the pattern of a date, the file of the lock) belonged to no node, and repeated what the graph already declared.
@@ -1385,7 +1385,7 @@ Function · `CompilationApi` · **held**
 
 ### Compiler
 
-Function · `Compiler` · **violated**
+Function · `Compiler` · **held**
 
 - Owner: trame
 - Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures }
@@ -1437,7 +1437,7 @@ Function · `Generator` · **held**
 
 ### Graph
 
-Function · `GraphApi` · **violated**
+Function · `GraphApi` · **held**
 
 - Owner: trame
 - Parameters: { prelude: architecture.Prelude, syntax: std/engine.ReferenceSyntax, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, values: std/algebra.ValueTypes, lists: documents/language.Lists, dates: documents/language.Dates, punctuation: documents/language.Punctuation, positions: engine.Positions, references: engine.References, iso: std/measures.Iso8601, file: std/text.TextFile, settings: documents.LanguageSettings, generator: engine.Generator, structureDraws: product.StructureDraws, layout: conventions.Layout, typescript: std/languages.TypeScript, versions: packages.VersionOrder, units: documents/language.Units, visible: documents.VisibleText, fingerprints: engine.Fingerprints }
@@ -1500,7 +1500,7 @@ Function · `Positions` · **held**
 
 ### Project
 
-Function · `Project` · **violated**
+Function · `Project` · **held**
 
 - Owner: trame
 - Parameters: { encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes, layout: conventions.Layout, reading: architecture.FileReading, paths: architecture.Paths, pin: generations.EnginePin, prelude: architecture.Prelude, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, language: std/languages.TypeScript }
@@ -1537,7 +1537,7 @@ Function · `ShipmentPipeline` · **held**
 
 ### Static reading
 
-Function · `StaticAnalysis` · **violated**
+Function · `StaticAnalysis` · **held**
 
 - Owner: trame
 - Parameters: { specifiers: std/system.NodeModuleSpecifiers, syntax: std/typescript.TypeScriptSyntax, references: engine.References, file: std/text.TextFile, options: engine.TypeScriptOptions, ts: architecture.TypeScriptCompiler, kept: architecture.KeptResults, runs: architecture.RunStore, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, paths: architecture.Paths, positions: engine.Positions, docComment: conventions.DocComment, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, textAsCode: std/ecmascript.TextAsCode, libraries: std/languages.TypeScriptLibraries, prelude: conventions.PreludeApi, running: architecture.Prelude }
@@ -1565,7 +1565,7 @@ Function · `Watching` · **held**
 
 ### Wiring
 
-Function · `Wiring` · **violated**
+Function · `Wiring` · **held**
 
 - Owner: trame
 - Parameters: { steps: conventions.StepNames, references: std/engine.ReferenceSyntax, values: std/algebra.ValueTypes, layout: conventions.Layout, paths: architecture.Paths, prelude: architecture.Prelude, drivers: languages.Drivers, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages }
@@ -2280,7 +2280,7 @@ Decision · `TypeScriptRunner`
 
 ### Example process
 
-Function · `ExampleProcess` · **violated**
+Function · `ExampleProcess` · **held**
 
 - Owner: trame
 - Parameters: { root: platform.ExampleRoot, paths: architecture.Paths, line: conventions.TrameCommands, events: std/system.NodeEvents, messages: messages.PlatformMessages }
@@ -2369,7 +2369,7 @@ Implementation · `LocalRegistry`
 
 ### Files in memory, over the disk
 
-Implementation · `MemoryFiles` · **violated**
+Implementation · `MemoryFiles` · **held**
 
 - Owner: trame
 - Parameters: { paths: architecture.Paths, temporary: platform.MemoryTemporary, diff: std/text.UnifiedDiff, file: std/text.TextFile, events: std/system.NodeEvents, encodings: std/system.NodeEncodings, texts: std/algebra.Texts, counts: std/algebra.Counts, sequences: std/algebra.Sequences, values: std/algebra.ValueTypes, messages: messages.PlatformMessages }
@@ -2394,7 +2394,7 @@ Implementation · `NodeHashing` · **held**
 
 ### Node paths
 
-Implementation · `NodePaths` · **violated**
+Implementation · `NodePaths` · **held**
 
 - Owner: trame
 - Implements: Paths
@@ -2461,7 +2461,7 @@ Implementation · `PackagesByOrigin` · **held**
 
 ### TypeScript compiler
 
-Implementation · `RealTypeScript` · **violated**
+Implementation · `RealTypeScript` · **held**
 
 - Owner: trame
 - Implements: TypeScript compiler
@@ -2469,7 +2469,7 @@ Implementation · `RealTypeScript` · **violated**
 
 ### Results kept in the process
 
-Implementation · `ResultsInTheProcess` · **violated**
+Implementation · `ResultsInTheProcess` · **held**
 
 - Owner: trame
 - Implements: Results kept
@@ -2501,7 +2501,7 @@ Implementation · `SystemClock` · **unknown**
 
 ### Trame's prelude
 
-Implementation · `TramePrelude` · **violated**
+Implementation · `TramePrelude` · **held**
 
 - Owner: trame
 - Parameters: { files: platform.EngineFiles }
@@ -2510,7 +2510,7 @@ Implementation · `TramePrelude` · **violated**
 
 ### tsx loader
 
-Implementation · `TsxLoader` · **violated**
+Implementation · `TsxLoader` · **held**
 
 - Owner: trame
 - Parameters: { prelude: architecture.Prelude, names: conventions.LanguageNames, specifiers: std/system.NodeModuleSpecifiers, language: std/languages.TypeScript }
@@ -2542,7 +2542,7 @@ Technical choice · `AmendmentsInPlace` · **held**
 
 ### The TypeScript compiler reads the declarations
 
-Technical choice · `CompilerReadsDeclarations` · **violated**
+Technical choice · `CompilerReadsDeclarations` · **held**
 
 - Decided by: trame
 - Context: The static analysis needs what only types say: the type argument of a decision, the documentation comment of a declaration, the module a reference points to.
@@ -2553,7 +2553,7 @@ Technical choice · `CompilerReadsDeclarations` · **violated**
 
 ### The engine's own files sit beside its code
 
-Technical choice · `EngineFilesBesideCode` · **violated**
+Technical choice · `EngineFilesBesideCode` · **held**
 
 - Decided by: trame
 - Context: A frozen generation runs from its own directory, and reaches the shared language through links.
@@ -2575,7 +2575,7 @@ Technical choice · `EsbuildBundles` · **unknown**
 
 ### Scenarios write in memory, over the disk
 
-Technical choice · `FilesInMemoryOverTheDisk` · **violated**
+Technical choice · `FilesInMemoryOverTheDisk` · **held**
 
 - Decided by: trame
 - Context: A scenario runs commands that write, then read what they wrote: a shipment rereads the evidence it recorded, a release reads the copy it froze.
@@ -2587,7 +2587,7 @@ Technical choice · `FilesInMemoryOverTheDisk` · **violated**
 
 ### Scenarios run in memory
 
-Technical choice · `InMemoryScenarios` · **violated**
+Technical choice · `InMemoryScenarios` · **held**
 
 - Decided by: trame
 - Context: A scenario runs the described engine on the example and reads what it wrote and printed; it must give the same result every day and leave nothing behind.
@@ -2611,7 +2611,7 @@ Technical choice · `NodeMachine` · **unknown**
 
 ### NodePlatform
 
-Technical choice · `NodePlatform` · **violated**
+Technical choice · `NodePlatform` · **held**
 
 - Decided by: trame
 - Context: The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.
@@ -2682,7 +2682,7 @@ Technical choice · `TreeSitterReads` · **held**
 
 ### tsx runs TypeScript
 
-Technical choice · `TsxRuns` · **violated**
+Technical choice · `TsxRuns` · **held**
 
 - Decided by: trame
 - Context: The graph, its bodies and the generations are TypeScript, run as they are written.
@@ -2696,7 +2696,7 @@ Technical choice · `TsxRuns` · **violated**
 
 ### Who acts is declared
 
-Architecture decision · `ActorsDeclared` · **violated**
+Architecture decision · `ActorsDeclared` · **held**
 
 - Decided by: trame
 - Context: An owner, a role's people and the evidence given were texts nobody checked: a typo made a new person, a team (trame) was no one in particular, and nothing could say that Claude acts for ghalaax, or a runner for whoever started it (C4).
@@ -2718,7 +2718,7 @@ Architecture decision · `AmendmentsBesideTheirValue` · **held**
 
 ### A change to a node is a claim
 
-Architecture decision · `ChangesAreClaims` · **violated**
+Architecture decision · `ChangesAreClaims` · **held**
 
 - Decided by: trame
 - Context: Several people change the same decision: support asks for a longer period while legal caps it.
@@ -2740,7 +2740,7 @@ Architecture decision · `CommandsFromLibraries` · **unknown**
 
 ### The data a product carries is a dataset
 
-Architecture decision · `DataAsDatasets` · **violated**
+Architecture decision · `DataAsDatasets` · **held**
 
 - Decided by: trame
 - Context: An app carries content written by some and checked by others, in several languages: as nodes, each pose would have been code; as loose files, nothing would check a row, say which text lacks a language, or know that a validated row has changed since.
@@ -2783,7 +2783,7 @@ Architecture decision · `EngineProvidesForTrame` · **unknown**
 
 ### A literal in a body is an error
 
-Architecture decision · `EveryLiteralDeclared` · **violated**
+Architecture decision · `EveryLiteralDeclared` · **held**
 
 - Decided by: trame
 - Context: The checks of a body kept the platform out, but a value written in a body was still a decision nobody answered for: Trame's own bodies held 1,077 of them.
@@ -2815,7 +2815,7 @@ Architecture decision · `GenerationLayer` · **held**
 
 ### The graph is written in TypeScript
 
-Architecture decision · `GraphInTypeScript` · **violated**
+Architecture decision · `GraphInTypeScript` · **held**
 
 - Decided by: trame
 - Context: A product's description must be checked by a compiler, navigable in an editor, and written by an LLM together with the people who decide.
@@ -2826,7 +2826,7 @@ Architecture decision · `GraphInTypeScript` · **violated**
 
 ### The graph: the description of a product
 
-Architecture decision · `GraphLayer` · **violated**
+Architecture decision · `GraphLayer` · **held**
 
 - Decided by: trame
 - Context: The description changes every day, live, while the people who decide talk with the LLM that writes it.
@@ -2847,7 +2847,7 @@ Architecture decision · `HistoryInTheSource` · **held**
 
 ### A key is made of its parts
 
-Architecture decision · `KeysOfParts` · **violated**
+Architecture decision · `KeysOfParts` · **held**
 
 - Decided by: trame
 - Context: Keys joined with a bar or a colon needed a separator nobody declared, which a part could contain, and which had to be split again.
@@ -2858,7 +2858,7 @@ Architecture decision · `KeysOfParts` · **violated**
 
 ### A library is a Trame project, imported by path
 
-Architecture decision · `LibrariesAreProjects` · **violated**
+Architecture decision · `LibrariesAreProjects` · **held**
 
 - Decided by: trame
 - Context: Trame's graph held generic nodes every product needs (the structures bodies share, published standards, design patterns); the example copied some of them, and the next product would have copied them again: copies drift, and their issues are counted twice.
@@ -2869,7 +2869,7 @@ Architecture decision · `LibrariesAreProjects` · **violated**
 
 ### A library is imported by its name
 
-Architecture decision · `LibrariesByName` · **violated**
+Architecture decision · `LibrariesByName` · **held**
 
 - Decided by: trame
 - Context: A project imported the standard library by paths (../std/src/algebra): moving to a frozen version would have meant rewriting every import, and nothing said which version the code was written against.
@@ -2891,7 +2891,7 @@ Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
 
 ### Code holds no hidden decision
 
-Architecture decision · `NoHiddenDecision` · **violated**
+Architecture decision · `NoHiddenDecision` · **held**
 
 - Decided by: trame
 - Context: A decision hidden in code is answered for by nobody, and nobody knows who else relies on it.
@@ -2902,7 +2902,7 @@ Architecture decision · `NoHiddenDecision` · **violated**
 
 ### The prelude and the compiler know no kind of node
 
-Architecture decision · `NoKindInTheCore` · **violated**
+Architecture decision · `NoKindInTheCore` · **held**
 
 - Decided by: trame
 - Context: The vocabulary of products differs from one to the next (a service level objective here, a regulation there) and keeps growing.
@@ -2913,7 +2913,7 @@ Architecture decision · `NoKindInTheCore` · **violated**
 
 ### A literal in a kind or a view is an error
 
-Architecture decision · `NoLiteralInTheLanguage` · **violated**
+Architecture decision · `NoLiteralInTheLanguage` · **held**
 
 - Decided by: trame
 - Context: The kinds and the views are files, not nodes: from g44 the catalogue reported the 854 values they wrote, without errors, since no node could answer for them. From g48 the engine gave them the graph's values (Lib), and by g52 they wrote none.
@@ -2934,7 +2934,7 @@ Architecture decision · `OneOutputPerReader` · **held**
 
 ### The traversal API is the only way to read the graph
 
-Architecture decision · `OneWayToRead` · **violated**
+Architecture decision · `OneWayToRead` · **held**
 
 - Decided by: trame
 - Context: Kinds and views are written by an LLM and reviewed by people: what they can read must be small, sorted, finite and read-only.
@@ -2945,7 +2945,7 @@ Architecture decision · `OneWayToRead` · **violated**
 
 ### A package is used by its name
 
-Architecture decision · `PackagesByName` · **violated**
+Architecture decision · `PackagesByName` · **held**
 
 - Decided by: trame
 - Context: Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.
@@ -2956,7 +2956,7 @@ Architecture decision · `PackagesByName` · **violated**
 
 ### What a command does is played in memory first
 
-Architecture decision · `PlayedInMemoryFirst` · **violated**
+Architecture decision · `PlayedInMemoryFirst` · **held**
 
 - Decided by: trame
 - Context: A command writes files, starts programs and calls GitHub: checked only on a machine, a mistake would be met after it did its harm, and only by whoever runs it.
@@ -3000,7 +3000,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **violated**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -3011,7 +3011,7 @@ Architecture decision · `ShippedThroughTheGraph` · **violated**
 
 ### A technology is chosen in one node
 
-Architecture decision · `TechnologyInOneNode` · **violated**
+Architecture decision · `TechnologyInOneNode` · **unknown**
 
 - Decided by: trame
 - Context: Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.
@@ -3022,7 +3022,7 @@ Architecture decision · `TechnologyInOneNode` · **violated**
 
 ### Trame builds Trame
 
-Architecture decision · `TrameBuildsTrame` · **violated**
+Architecture decision · `TrameBuildsTrame` · **held**
 
 - Decided by: trame
 - Context: An engine that describes products must show that its description is enough to build a product, starting with itself.
@@ -3033,7 +3033,7 @@ Architecture decision · `TrameBuildsTrame` · **violated**
 
 ### An undecided value blocks; it does not crash
 
-Architecture decision · `UndecidedBlocks` · **violated**
+Architecture decision · `UndecidedBlocks` · **held**
 
 - Decided by: trame
 - Context: A graph is written before everything is decided, and must still build, render and run what can run.
@@ -3054,7 +3054,7 @@ Architecture decision · `UnknownWithoutEvidence` · **held**
 
 ### Kinds and views: the vocabulary, as reviewed files
 
-Architecture decision · `VocabularyLayer` · **violated**
+Architecture decision · `VocabularyLayer` · **held**
 
 - Decided by: trame
 - Context: The vocabulary changes less often than a product, and a mistake in it misleads every product that uses it.
@@ -3101,7 +3101,7 @@ Goal · `WrittenOnce`
 
 ### Sort problems by severity
 
-Requirement · `SeverityOrder` · **violated**
+Requirement · `SeverityOrder` · **held**
 
 - Owner: trame
 - Refines: A specification that runs
@@ -5411,7 +5411,7 @@ Decision · `DocumentWordsData`
 Decision · `ExampleShape`
 
 - Decided by: trame
-- Value: { scenarios: 6 }
+- Value: { scenarios: 7 }
 
 ### Expected differences on the example
 
@@ -5508,7 +5508,7 @@ Scenario · `AmendedBodiesRun` · **held**
 
 ### The described engine compiles the example
 
-Scenario · `CompileExample` · **violated**
+Scenario · `CompileExample` · **held**
 
 - Owner: trame
 - Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, clock: architecture.Clock, shape: scenarios.ExampleShape, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
@@ -6017,7 +6017,7 @@ Check · `RepositoryRead` · **unknown**
 
 ### Into the main branch
 
-Shipment · `IntoMain` · **violated**
+Shipment · `IntoMain` · **unknown**
 
 - Owner: trame
 - Target: main
@@ -6028,7 +6028,7 @@ Shipment · `IntoMain` · **violated**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **violated**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

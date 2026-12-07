@@ -10,7 +10,7 @@
 
 ### Who acts is declared
 
-`ActorsDeclared` · `src/principles.ts:452` · status: **violated**
+`ActorsDeclared` · `src/principles.ts:452` · status: **held**
 
 The people, the agents and the machines that act in a project are actors of its graph (kind actor, in the language): a person, a team of actors, an agent that acts for people, a machine. An owner, a role's people, the evidence given name one of them by its handle; a name nobody declares is an error.
 
@@ -52,7 +52,7 @@ Consequences: Where amendments go is the port Amendments: in the sources now; on
 
 ### A change to a node is a claim
 
-`ChangesAreClaims` · `src/principles.ts:117` · status: **violated**
+`ChangesAreClaims` · `src/principles.ts:117` · status: **held**
 
 An amendment claims values of another node, a repeal claims its removal. When two claims overlap, the kind concerned settles them; if it cannot, the value is contested.
 
@@ -93,7 +93,7 @@ Consequences: A command a library offers changes with a release of the library; 
 
 ### The data a product carries is a dataset
 
-`DataAsDatasets` · `src/principles.ts:412` · status: **violated**
+`DataAsDatasets` · `src/principles.ts:412` · status: **held**
 
 Rows a product carries (an app's poses, its sequences) are a node of the graph: typed rows, the key that names each, the rules each keeps, the languages its texts are written in; a review is evidence tied to what it saw.
 
@@ -173,7 +173,7 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 
 ### A literal in a body is an error
 
-`EveryLiteralDeclared` · `src/principles.ts:188` · status: **violated**
+`EveryLiteralDeclared` · `src/principles.ts:188` · status: **held**
 
 A value written in a body is declared in the graph instead, with its meaning, and the body receives it as a parameter. The reader sets aside what names something (a key, a module, a type); a catalog's text is what it declares.
 
@@ -232,7 +232,7 @@ Consequences: The language (prelude and kinds) stays shared through links until 
 
 ### The graph is written in TypeScript
 
-`GraphInTypeScript` · `src/principles.ts:55` · status: **violated**
+`GraphInTypeScript` · `src/principles.ts:55` · status: **held**
 
 A node is an exported constant: its name is its identifier; the first line of its documentation comment is its title, the rest its description. Its fields and edges are typed by its kind.
 
@@ -253,7 +253,7 @@ Consequences: The static reading takes titles, lines, references and type errors
 
 ### The graph: the description of a product
 
-`GraphLayer` · `src/principles.ts:298` · status: **violated**
+`GraphLayer` · `src/principles.ts:298` · status: **held**
 
 src/ holds a product's graph, written by an LLM together with the people who decide. The build protects it: holes, overlaps, criteria, scenarios.
 
@@ -289,7 +289,7 @@ Consequences: trame publish freezes in trame.lock, part by part, what the kind o
 
 ### A key is made of its parts
 
-`KeysOfParts` · `src/principles.ts:222` · status: **violated**
+`KeysOfParts` · `src/principles.ts:222` · status: **held**
 
 What tells two things apart (an issue, an overlap, a body) is the JSON of its parts, never texts joined with a separator.
 
@@ -309,7 +309,7 @@ Consequences: A record that needs a part carries it (an overlap carries its targ
 
 ### A library is a Trame project, imported by path
 
-`LibrariesAreProjects` · `src/principles.ts:337` · status: **violated**
+`LibrariesAreProjects` · `src/principles.ts:337` · status: **held**
 
 What is generic (structures, standards, design patterns, ports of the platform) lives in libraries: Trame projects with their own graph, documents and laws, which other projects import by name and path.
 
@@ -332,7 +332,7 @@ Consequences: A project names its libraries in its configuration (trame.json, un
 
 ### A library is imported by its name
 
-`LibrariesByName` · `src/principles.ts:356` · status: **violated**
+`LibrariesByName` · `src/principles.ts:356` · status: **held**
 
 Code names a library by its name (#std/algebra), never by a path into it; the project's import map, which trame manifest writes from its configuration, says where the name leads: the library as it is, or a version it froze.
 
@@ -376,7 +376,7 @@ Consequences: A question lives with what needs it: the engine's with the engine,
 
 ### Code holds no hidden decision
 
-`NoHiddenDecision` · `src/principles.ts:171` · status: **violated**
+`NoHiddenDecision` · `src/principles.ts:171` · status: **held**
 
 A body receives the world through its parameters only; only implementations touch the platform; a value written in a body is declared in the graph instead, with its meaning, and the text people read is in catalogs.
 
@@ -396,7 +396,7 @@ Consequences: The checks of a body refuse a hidden dependency, an access to the 
 
 ### The prelude and the compiler know no kind of node
 
-`NoKindInTheCore` · `src/principles.ts:72` · status: **violated**
+`NoKindInTheCore` · `src/principles.ts:72` · status: **held**
 
 They know what a kind is: its fields, its edges, a few functions. The vocabulary (goal, decision, port, scenario…) lives in kinds/, as files.
 
@@ -417,7 +417,7 @@ Consequences: A new kind needs no change to the engine; each kind is tried on no
 
 ### A literal in a kind or a view is an error
 
-`NoLiteralInTheLanguage` · `src/principles.ts:205` · status: **violated**
+`NoLiteralInTheLanguage` · `src/principles.ts:205` · status: **held**
 
 The language follows the rule of the bodies: a kind or a view the project writes holds no value of its own. What it needs comes from the graph through the engine, and its words from its catalog.
 
@@ -454,7 +454,7 @@ Consequences: One source, several outputs, each from the same compilation: the d
 
 ### The traversal API is the only way to read the graph
 
-`OneWayToRead` · `src/principles.ts:89` · status: **violated**
+`OneWayToRead` · `src/principles.ts:89` · status: **held**
 
 Kinds, views and rules read the graph through the queries and the views of nodes the compiler builds; nothing else reaches the raw data.
 
@@ -474,7 +474,7 @@ Consequences: Two moments of the graph: the frozen one, where reading a value be
 
 ### A package is used by its name
 
-`PackagesByName` · `src/principles.ts:376` · status: **violated**
+`PackagesByName` · `src/principles.ts:376` · status: **held**
 
 Every package names what it uses, the language included: #trame/kernel and #trame/kinds/… as #std/…; where each name leads is the project's import map, and where the package comes from is a port with its strategies.
 
@@ -496,7 +496,7 @@ Consequences: A project names the language as it names a library: its import map
 
 ### What a command does is played in memory first
 
-`PlayedInMemoryFirst` · `src/principles.ts:494` · status: **violated**
+`PlayedInMemoryFirst` · `src/principles.ts:494` · status: **held**
 
 Every program Trame runs (the engine's commands, the programs of its SDLC) is played by scenarios before it runs on a machine: in memory, over the disk as it is, with the doubles a scenario answers (the processes, the server, the repository, the settings of std's commands, the add-ons in an order of their own).
 
@@ -579,7 +579,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:433` · status: **violated**
+`ShippedThroughTheGraph` · `src/principles.ts:433` · status: **unknown**
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -601,7 +601,7 @@ Consequences: A shipment holds when each obligation holds; trame ship builds its
 
 ### A technology is chosen in one node
 
-`TechnologyInOneNode` · `src/principles.ts:251` · status: **violated**
+`TechnologyInOneNode` · `src/principles.ts:251` · status: **unknown**
 
 What answers a port in an environment is said by a technical choice (a binding), never by the realization itself nor by the code that uses the port. A realization that touches nothing is a function; one that touches the platform is an implementation. The choice names the patterns it follows, and its shape is checked against them.
 
@@ -623,7 +623,7 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 ### Trame builds Trame
 
-`TrameBuildsTrame` · `src/principles.ts:236` · status: **violated**
+`TrameBuildsTrame` · `src/principles.ts:236` · status: **held**
 
 The engine is a graph like any product's, and only a frozen generation compiled from that graph assembles the next one.
 
@@ -643,7 +643,7 @@ Consequences: A capability exists only once it is written in the graph, and serv
 
 ### An undecided value blocks; it does not crash
 
-`UndecidedBlocks` · `src/principles.ts:131` · status: **violated**
+`UndecidedBlocks` · `src/principles.ts:131` · status: **held**
 
 Reading a value that is not decided, or contested, raises a hole assigned to an owner. What depends on it is blocked and says so.
 
@@ -679,7 +679,7 @@ Consequences: One of the laws of the kinds: the first version of the service lev
 
 ### Kinds and views: the vocabulary, as reviewed files
 
-`VocabularyLayer` · `src/principles.ts:285` · status: **violated**
+`VocabularyLayer` · `src/principles.ts:285` · status: **held**
 
 kinds/ and views/ say what a node can be and which questions are asked of the graph. An LLM proposes them, a person reviews them; typing and the laws protect them.
 

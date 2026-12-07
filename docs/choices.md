@@ -210,7 +210,7 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:357` · status: **violated**
+`NodePlatform` · `src/platform.ts:357` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -280,7 +280,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:392` · status: **violated**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:392` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -310,7 +310,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:409` · status: **violated**
+`InMemoryScenarios` · `src/platform.ts:409` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -481,7 +481,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:504` · status: **violated**
+`TsxRuns` · `src/platform.ts:504` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -509,7 +509,7 @@ Consequences: The processes the engine starts import the same runner (the decisi
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:521` · status: **violated**
+`CompilerReadsDeclarations` · `src/platform.ts:521` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -534,7 +534,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:535` · status: **violated**
+`EngineFilesBesideCode` · `src/platform.ts:535` · status: **held**
 
 The prelude is found from the code of the platform, wherever the engine is.
 
@@ -830,7 +830,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:421` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:422` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 

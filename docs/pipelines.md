@@ -6,7 +6,7 @@
 
 ## Into the main branch
 
-> **Into the main branch does not ship yet: 48 of 53 obligations hold.**
+> **Into the main branch does not ship yet: 49 of 53 obligations hold.**
 
 For the target main; its programs are assembled for [Local](architecture.md#Local).
 
@@ -57,7 +57,7 @@ flowchart TB
   n40["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
   n41["A body amended runs amended<br/><small>Scenario</small>"]:::held
   n42["A library carries kinds<br/><small>Scenario</small>"]:::held
-  n43["The described engine compiles the example<br/><small>Scenario</small>"]:::violated
+  n43["The described engine compiles the example<br/><small>Scenario</small>"]:::held
   n44["EngineReckons<br/><small>Scenario</small>"]:::held
   n45["A project judges harder, never softer<br/><small>Scenario</small>"]:::held
   n46["The laws of the kinds hold<br/><small>Scenario</small>"]:::held
@@ -70,7 +70,7 @@ flowchart TB
   n53["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
   n54["A program given the person who ships<br/><small>Scenario</small>"]:::held
   n55["A Terraform module is checked<br/><small>Scenario</small>"]:::held
-  n56["Into the main branch<br/><small>Shipment</small>"]:::violated
+  n56["Into the main branch<br/><small>Shipment</small>"]:::unknown
   n19 -->|Verifies| n7
   n19 -->|Depends on| n7
   n7 -->|Part of| n1
@@ -136,7 +136,7 @@ flowchart TB
 | 42 | prove | [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
 | 43 | prove | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [Assembly](engine.md#Assembly) | **held** |  |
 | 44 | prove | [A library carries kinds](command-scenarios.md#KindsCarried) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
-| 45 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **violated** |  |
+| 45 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Compiler](engine.md#Compiler) | **held** |  |
 | 46 | prove | [EngineReckons](scenarios.md#EngineReckons) | — | [The engine is verified](sdlc.md#EngineVerified) via [Cycles](engine.md#Cycles) | **held** |  |
 | 47 | prove | [A project judges harder, never softer](scenarios.md#JudgingHarder) | — | [The engine is verified](sdlc.md#EngineVerified) via [Judged harder](engine.md#JudgedHarder) | **held** |  |
 | 48 | prove | [The laws of the kinds hold](scenarios.md#KindLaws) | — | [The engine is verified](sdlc.md#EngineVerified) via [Laws](engine.md#Laws) | **held** |  |
@@ -150,7 +150,7 @@ flowchart TB
 | 56 | prove | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | — | [The engine is verified](sdlc.md#EngineVerified) via [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | **held** |  |
 | 57 | prove | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | — | [The engine is verified](sdlc.md#EngineVerified) via [Who a program is given](shipping.md#ProgramPerson) | **held** |  |
 | 58 | prove | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | — | [The engine is verified](sdlc.md#EngineVerified) via [Checks of a Terraform module](terraform.md#TerraformChecks) | **held** |  |
-| 59 | record | [Into the main branch](sdlc.md#IntoMain) | — | — | **violated** | 19 November 2026 by claude `evidence/shipments/IntoMain-2026-11-19-6a9aa3c4.json` |
+| 59 | record | [Into the main branch](sdlc.md#IntoMain) | — | — | **unknown** | 19 November 2026 by claude `evidence/shipments/IntoMain-2026-11-19-6a9aa3c4.json` |
 
 `trame ship IntoMain --by <name>`
 
@@ -158,7 +158,7 @@ flowchart TB
 
 ## The next generation
 
-> **The next generation does not ship yet: 87 of 110 obligations hold.**
+> **The next generation does not ship yet: 107 of 110 obligations hold.**
 
 For the target generation; its programs are assembled for [Local](architecture.md#Local).
 
@@ -176,35 +176,35 @@ flowchart TB
   n9["Open the graph page<br/><small>Entry point</small>"]:::held
   n10["The engine: a graph like any product's<br/><small>Architecture decision</small>"]:::held
   n11["The words are in catalogs<br/><small>Architecture decision</small>"]:::held
-  n12["A library is a Trame project, imported by path<br/><small>Architecture decision</small>"]:::violated
-  n13["A library is imported by its name<br/><small>Architecture decision</small>"]:::violated
-  n14["The prelude and the compiler know no kind of node<br/><small>Architecture decision</small>"]:::violated
-  n15["A package is used by its name<br/><small>Architecture decision</small>"]:::violated
-  n16["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::violated
-  n17["The graph is written in TypeScript<br/><small>Architecture decision</small>"]:::violated
+  n12["A library is a Trame project, imported by path<br/><small>Architecture decision</small>"]:::held
+  n13["A library is imported by its name<br/><small>Architecture decision</small>"]:::held
+  n14["The prelude and the compiler know no kind of node<br/><small>Architecture decision</small>"]:::held
+  n15["A package is used by its name<br/><small>Architecture decision</small>"]:::held
+  n16["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::held
+  n17["The graph is written in TypeScript<br/><small>Architecture decision</small>"]:::held
   n18["The punctuation is the language's<br/><small>Architecture decision</small>"]:::held
   n19["A catalog counts in its language<br/><small>Architecture decision</small>"]:::held
   n20["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
-  n21["A key is made of its parts<br/><small>Architecture decision</small>"]:::violated
-  n22["The data a product carries is a dataset<br/><small>Architecture decision</small>"]:::violated
-  n23["The language receives the graph's values<br/><small>Architecture decision</small>"]:::violated
-  n24["The traversal API is the only way to read the graph<br/><small>Architecture decision</small>"]:::violated
-  n25["A literal in a body is an error<br/><small>Architecture decision</small>"]:::violated
-  n26["A literal in a kind or a view is an error<br/><small>Architecture decision</small>"]:::violated
+  n21["A key is made of its parts<br/><small>Architecture decision</small>"]:::held
+  n22["The data a product carries is a dataset<br/><small>Architecture decision</small>"]:::held
+  n23["The language receives the graph's values<br/><small>Architecture decision</small>"]:::held
+  n24["The traversal API is the only way to read the graph<br/><small>Architecture decision</small>"]:::held
+  n25["A literal in a body is an error<br/><small>Architecture decision</small>"]:::held
+  n26["A literal in a kind or a view is an error<br/><small>Architecture decision</small>"]:::held
   n27["tree-sitter says what it keeps aside<br/><small>Architecture decision</small>"]:::held
   n28["Every language is read alike, with tree-sitter<br/><small>Architecture decision</small>"]:::held
-  n29["Code holds no hidden decision<br/><small>Architecture decision</small>"]:::violated
+  n29["Code holds no hidden decision<br/><small>Architecture decision</small>"]:::held
   n30["What a writer writes is read back before it is written<br/><small>Architecture decision</small>"]:::held
-  n31["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::violated
-  n32["Who acts is declared<br/><small>Architecture decision</small>"]:::violated
-  n33["A change to a node is a claim<br/><small>Architecture decision</small>"]:::violated
-  n34["The graph: the description of a product<br/><small>Architecture decision</small>"]:::violated
+  n31["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
+  n32["Who acts is declared<br/><small>Architecture decision</small>"]:::held
+  n33["A change to a node is a claim<br/><small>Architecture decision</small>"]:::held
+  n34["The graph: the description of a product<br/><small>Architecture decision</small>"]:::held
   n35["The laws are requirements<br/><small>Architecture decision</small>"]:::held
   n36["Without evidence, a status is unknown<br/><small>Architecture decision</small>"]:::held
   n37["The source carries the history<br/><small>Architecture decision</small>"]:::held
   n38["One output for each reader<br/><small>Architecture decision</small>"]:::held
   n39["Generations: frozen engines<br/><small>Architecture decision</small>"]:::held
-  n40["Trame builds Trame<br/><small>Architecture decision</small>"]:::violated
+  n40["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
   n41["A product is delivered by a node of the graph<br/><small>Architecture decision</small>"]:::held
   n42["Effects come from the vocabulary<br/><small>Architecture rule</small>"]:::held
   n43["Only commands write<br/><small>Architecture rule</small>"]:::held
@@ -222,7 +222,7 @@ flowchart TB
   n55["esbuild<br/><small>Package</small>"]:::held
   n56["The command line<br/><small>Scenario</small>"]:::held
   n57["EngineReckons<br/><small>Scenario</small>"]:::held
-  n58["The described engine compiles the example<br/><small>Scenario</small>"]:::violated
+  n58["The described engine compiles the example<br/><small>Scenario</small>"]:::held
   n59["A library carries kinds<br/><small>Scenario</small>"]:::held
   n60["Shipments run, evidence given<br/><small>Scenario</small>"]:::held
   n61["An advance, in memory<br/><small>Scenario</small>"]:::held
@@ -264,7 +264,7 @@ flowchart TB
   n97["A generation advanced in one command<br/><small>Scenario</small>"]:::held
   n98["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
   n99["Accept a candidate<br/><small>Requirement</small>"]:::held
-  n100["Sort problems by severity<br/><small>Requirement</small>"]:::violated
+  n100["Sort problems by severity<br/><small>Requirement</small>"]:::held
   n101["Ship only what holds<br/><small>Requirement</small>"]:::held
   n102["What belongs to a library<br/><small>Requirement</small>"]:::held
   n103["A release is settled<br/><small>Requirement</small>"]:::held
@@ -279,7 +279,7 @@ flowchart TB
   n112["The resolution does not depend on the order<br/><small>Requirement</small>"]:::held
   n113["Without evidence, the status is unknown<br/><small>Requirement</small>"]:::held
   n114["Advance<br/><small>Entry point</small>"]:::held
-  n115["The next generation<br/><small>Shipment</small>"]:::violated
+  n115["The next generation<br/><small>Shipment</small>"]:::unknown
   n61 -->|Verifies| n114
   n61 -->|Depends on| n114
   n68 -->|Verifies| n7
@@ -348,35 +348,35 @@ flowchart TB
 | 8 | prove | [The graph page](sdlc.md#GraphPage) | — | the shipment | **unknown** | 6 December 2026 by claude  |
 | 9 | prove | [The engine: a graph like any product's](principles.md#EngineLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Trame on the command line](architecture.md#TrameCli) | **held** |  |
 | 10 | prove | [The words are in catalogs](principles.md#WordsInCatalogs) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the platform](messages.md#PlatformMessages) | **held** |  |
-| 11 | prove | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [What belongs to a library](libraries.md#LibraryOfAModule) | **violated** |  |
-| 12 | prove | [A library is imported by its name](principles.md#LibrariesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **violated** |  |
-| 13 | prove | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **violated** |  |
-| 14 | prove | [A package is used by its name](principles.md#PackagesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **violated** |  |
-| 15 | prove | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **violated** |  |
-| 16 | prove | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Documentation comment](conventions.md#DocComment) | **violated** |  |
+| 11 | prove | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
+| 12 | prove | [A library is imported by its name](principles.md#LibrariesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 13 | prove | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 14 | prove | [A package is used by its name](principles.md#PackagesByName) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 15 | prove | [Kinds and views: the vocabulary, as reviewed files](principles.md#VocabularyLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Project](engine.md#Project) | **held** |  |
+| 16 | prove | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Documentation comment](conventions.md#DocComment) | **held** |  |
 | 17 | prove | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Language](messages.md#Language) | **held** | 30 November 2026 by claude  |
 | 18 | prove | [A catalog counts in its language](messages.md#CountsInTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Messages of the compiler](messages.md#CompilerMessages) | **held** |  |
 | 19 | prove | [The prelude: the runtime of the language](principles.md#PreludeLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [The prelude's public API](conventions.md#PreludeApi) | **held** |  |
-| 20 | prove | [A key is made of its parts](principles.md#KeysOfParts) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Static reading](engine.md#StaticAnalysis) | **violated** |  |
-| 21 | prove | [The data a product carries is a dataset](principles.md#DataAsDatasets) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Fingerprints](engine.md#Fingerprints) | **violated** |  |
-| 22 | prove | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Graph](engine.md#GraphApi) | **violated** |  |
-| 23 | prove | [The traversal API is the only way to read the graph](principles.md#OneWayToRead) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Graph](engine.md#GraphApi) | **violated** |  |
-| 24 | prove | [A literal in a body is an error](principles.md#EveryLiteralDeclared) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Syntax reader](syntax.md#SyntaxReader) | **violated** |  |
-| 25 | prove | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Syntax reader](syntax.md#SyntaxReader) | **violated** |  |
+| 20 | prove | [A key is made of its parts](principles.md#KeysOfParts) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Static reading](engine.md#StaticAnalysis) | **held** |  |
+| 21 | prove | [The data a product carries is a dataset](principles.md#DataAsDatasets) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Fingerprints](engine.md#Fingerprints) | **held** |  |
+| 22 | prove | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Graph](engine.md#GraphApi) | **held** |  |
+| 23 | prove | [The traversal API is the only way to read the graph](principles.md#OneWayToRead) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Graph](engine.md#GraphApi) | **held** |  |
+| 24 | prove | [A literal in a body is an error](principles.md#EveryLiteralDeclared) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Syntax reader](syntax.md#SyntaxReader) | **held** |  |
+| 25 | prove | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Syntax reader](syntax.md#SyntaxReader) | **held** |  |
 | 26 | prove | [tree-sitter says what it keeps aside](syntax.md#PredicatesAsTreeSitterReadsThem) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Syntax reader](syntax.md#SyntaxReader) | **held** |  |
 | 27 | prove | [Every language is read alike, with tree-sitter](syntax.md#ReadLanguagesAlike) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Syntax reader](syntax.md#SyntaxReader) | **held** |  |
-| 28 | prove | [Code holds no hidden decision](principles.md#NoHiddenDecision) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Checks of a body](syntax.md#BodyChecks) | **violated** |  |
+| 28 | prove | [Code holds no hidden decision](principles.md#NoHiddenDecision) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Checks of a body](syntax.md#BodyChecks) | **held** |  |
 | 29 | prove | [What a writer writes is read back before it is written](languages.md#ReadBackWhatIsWritten) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Drivers](languages.md#Drivers) | **held** |  |
-| 30 | prove | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Wiring](engine.md#Wiring) | **violated** |  |
-| 31 | prove | [Who acts is declared](principles.md#ActorsDeclared) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **violated** |  |
-| 32 | prove | [A change to a node is a claim](principles.md#ChangesAreClaims) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **violated** |  |
-| 33 | prove | [The graph: the description of a product](principles.md#GraphLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **violated** |  |
+| 30 | prove | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Wiring](engine.md#Wiring) | **held** |  |
+| 31 | prove | [Who acts is declared](principles.md#ActorsDeclared) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **held** |  |
+| 32 | prove | [A change to a node is a claim](principles.md#ChangesAreClaims) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **held** |  |
+| 33 | prove | [The graph: the description of a product](principles.md#GraphLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **held** |  |
 | 34 | prove | [The laws are requirements](engine.md#LawsAreRequirements) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Laws](engine.md#Laws) | **held** |  |
 | 35 | prove | [Without evidence, a status is unknown](principles.md#UnknownWithoutEvidence) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Laws](engine.md#Laws) | **held** |  |
 | 36 | prove | [The source carries the history](principles.md#HistoryInTheSource) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Lock](engine.md#Lock) | **held** |  |
 | 37 | prove | [One output for each reader](principles.md#OneOutputPerReader) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Machine outputs](engine.md#MachineOutputs) | **held** |  |
 | 38 | prove | [Generations: frozen engines](principles.md#GenerationLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Accept a candidate](generations.md#AcceptCandidate) | **held** |  |
-| 39 | prove | [Trame builds Trame](principles.md#TrameBuildsTrame) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Accept a candidate](generations.md#AcceptCandidate) | **violated** |  |
+| 39 | prove | [Trame builds Trame](principles.md#TrameBuildsTrame) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Accept a candidate](generations.md#AcceptCandidate) | **held** |  |
 | 40 | prove | [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Style of a delivered page](delivery.md#DeliveredStyle) | **held** |  |
 | 41 | prove | [Effects come from the vocabulary](architecture.md#KnownEffects) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
 | 42 | prove | [Only commands write](architecture.md#OnlyCommandsWrite) | — | [The rules of the architecture hold](sdlc.md#ArchitectureRuled) | **held** |  |
@@ -397,7 +397,7 @@ flowchart TB
 | 57 | prove | [esbuild](packages.md#EsbuildPackage) | — | [The packages are safe](sdlc.md#EnginePackagesSafe) via [esbuild](platform.md#Esbuild) | **held** | 1 December 2026 by   |
 | 58 | prove | [The command line](command-scenarios.md#CommandLineChooses) | — | [The engine is verified](sdlc.md#EngineVerified) via [Command line](platform.md#NodeCommandLine) | **held** |  |
 | 59 | prove | [EngineReckons](scenarios.md#EngineReckons) | — | [The engine is verified](sdlc.md#EngineVerified) via [Cycles](engine.md#Cycles) | **held** |  |
-| 60 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's prelude](platform.md#TramePrelude) | **violated** |  |
+| 60 | prove | [The described engine compiles the example](scenarios.md#CompileExample) | — | [The engine is verified](sdlc.md#EngineVerified) via [Trame's prelude](platform.md#TramePrelude) | **held** |  |
 | 61 | prove | [A library carries kinds](command-scenarios.md#KindsCarried) | — | [The engine is verified](sdlc.md#EngineVerified) via [Project](engine.md#Project) | **held** |  |
 | 62 | prove | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | — | [The engine is verified](sdlc.md#EngineVerified) via [SHA-256 hashes](platform.md#NodeHashing) | **held** |  |
 | 63 | prove | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | — | [The engine is verified](sdlc.md#EngineVerified) via [The fingerprint of an engine](engine.md#EngineFingerprint) | **held** |  |
@@ -439,7 +439,7 @@ flowchart TB
 | 99 | prove | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | — | [The engine is verified](sdlc.md#EngineVerified) via [Advance](sdlc.md#AdvanceAGeneration) | **held** |  |
 | 100 | prove | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | — | [The engine is verified](sdlc.md#EngineVerified) via [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | **held** |  |
 | 101 | prove | [Accept a candidate](generations.md#AcceptCandidate) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Sort problems by severity](product.md#SeverityOrder) | **held** |  |
-| 102 | prove | [Sort problems by severity](product.md#SeverityOrder) | — | [The language serves what it says](sdlc.md#LanguageServed) | **violated** |  |
+| 102 | prove | [Sort problems by severity](product.md#SeverityOrder) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
 | 103 | prove | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Sort problems by severity](product.md#SeverityOrder) | **held** |  |
 | 104 | prove | [What belongs to a library](libraries.md#LibraryOfAModule) | — | [The language serves what it says](sdlc.md#LanguageServed) | **held** |  |
 | 105 | prove | [A release is settled](libraries.md#ReleaseIsSettled) | — | [The language serves what it says](sdlc.md#LanguageServed) via [What belongs to a library](libraries.md#LibraryOfAModule) | **held** |  |
@@ -454,7 +454,7 @@ flowchart TB
 | 114 | prove | [The resolution does not depend on the order](laws.md#OrderFree) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 115 | prove | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | — | [The language serves what it says](sdlc.md#LanguageServed) via [Complete declaration](laws.md#CompleteDeclaration) | **held** |  |
 | 116 | deploy | [Advance](commands.md#Advance) | itself | — | **held** | 6 December 2026 by claude  |
-| 117 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **violated** | 6 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-06-d061d513.json` |
+| 117 | record | [The next generation](sdlc.md#NextGeneration) | — | — | **unknown** | 6 December 2026 by claude `evidence/shipments/NextGeneration-2026-12-06-d061d513.json` |
 
 `trame ship NextGeneration --by <name>`
 
@@ -550,12 +550,12 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.12.0/docs/github.md#GitHubWorkflow) | — | **held** | 6 December 2026 by claude  |
-| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.12.0/docs/github.md#GitHubWorkflow) | — | **held** | 6 December 2026 by claude  |
+| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `.github/workflows/trame-pull-request.yml` | [A workflow of GitHub Actions](../ci/releases/0.12.0/docs/github.md#GitHubWorkflow) | — | **held** | 7 December 2026 by claude  |
+| 2 | produce | [The site's workflow](sdlc.md#SiteWorkflow) · `.github/workflows/trame-site.yml` | [A workflow of GitHub Actions](../ci/releases/0.12.0/docs/github.md#GitHubWorkflow) | — | **held** | 7 December 2026 by claude  |
 | 3 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 6 December 2026 by claude  |
-| 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **held** | 6 December 2026 by claude  |
-| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 6 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-06-6aaae20d.json` |
+| 4 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 7 December 2026 by claude  |
+| 5 | prove | [The site's workflow](sdlc.md#SiteWorkflow) | — | the shipment | **held** | 7 December 2026 by claude  |
+| 6 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 7 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-07-64f27191.json` |
 
 `trame ship RunnersWritten --by <name>`
 

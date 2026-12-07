@@ -4319,7 +4319,7 @@
       "kind": "function",
       "title": "Compiler",
       "source": "src/engine.ts:272",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4526,7 +4526,7 @@
       "kind": "function",
       "title": "Graph",
       "source": "src/engine.ts:164",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4785,7 +4785,7 @@
       "kind": "function",
       "title": "Project",
       "source": "src/engine.ts:225",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4873,7 +4873,7 @@
       "kind": "function",
       "title": "Static reading",
       "source": "src/engine.ts:188",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4918,7 +4918,7 @@
       "kind": "adr",
       "title": "The language receives the graph's values",
       "source": "src/engine.ts:352",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The kinds and the views are the vocabulary nodes are made of, not nodes: the values they wrote (the names of kinds and of fields, zero and the empty text, a comma, the pattern of a date, the file of the lock) belonged to no node, and repeated what the graph already declared.",
@@ -5007,7 +5007,7 @@
       "kind": "function",
       "title": "Wiring",
       "source": "src/engine.ts:207",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6379,7 +6379,7 @@
       "kind": "binding",
       "title": "The TypeScript compiler reads the declarations",
       "source": "src/platform.ts:521",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The static analysis needs what only types say: the type argument of a decision, the documentation comment of a declaration, the module a reference points to.",
@@ -6459,7 +6459,7 @@
       "kind": "binding",
       "title": "The engine's own files sit beside its code",
       "source": "src/platform.ts:535",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A frozen generation runs from its own directory, and reaches the shared language through links.",
@@ -6505,7 +6505,7 @@
       "kind": "function",
       "title": "Example process",
       "source": "src/platform.ts:233",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6538,7 +6538,7 @@
       "kind": "binding",
       "title": "Scenarios write in memory, over the disk",
       "source": "src/platform.ts:392",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A scenario runs commands that write, then read what they wrote: a shipment rereads the evidence it recorded, a release reads the copy it froze.",
@@ -6554,7 +6554,7 @@
       "kind": "binding",
       "title": "Scenarios run in memory",
       "source": "src/platform.ts:409",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A scenario runs the described engine on the example and reads what it wrote and printed; it must give the same result every day and leave nothing behind.",
@@ -6678,7 +6678,7 @@
       "kind": "implementation",
       "title": "Files in memory, over the disk",
       "source": "src/platform.ts:276",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6792,7 +6792,7 @@
       "kind": "implementation",
       "title": "Node paths",
       "source": "src/platform.ts:81",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6806,7 +6806,7 @@
       "id": "platform.NodePlatform",
       "kind": "binding",
       "source": "src/platform.ts:357",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.",
@@ -6997,7 +6997,7 @@
       "kind": "implementation",
       "title": "TypeScript compiler",
       "source": "src/platform.ts:101",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -7012,7 +7012,7 @@
       "kind": "implementation",
       "title": "Results kept in the process",
       "source": "src/platform.ts:330",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -7174,7 +7174,7 @@
       "kind": "implementation",
       "title": "Trame's prelude",
       "source": "src/platform.ts:64",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7209,7 +7209,7 @@
       "kind": "implementation",
       "title": "tsx loader",
       "source": "src/platform.ts:91",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7230,7 +7230,7 @@
       "kind": "binding",
       "title": "tsx runs TypeScript",
       "source": "src/platform.ts:504",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The graph, its bodies and the generations are TypeScript, run as they are written.",
@@ -7276,7 +7276,7 @@
       "kind": "adr",
       "title": "Who acts is declared",
       "source": "src/principles.ts:452",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "An owner, a role's people and the evidence given were texts nobody checked: a typo made a new person, a team (trame) was no one in particular, and nothing could say that Claude acts for ghalaax, or a runner for whoever started it (C4).",
@@ -7310,7 +7310,7 @@
       "kind": "adr",
       "title": "A change to a node is a claim",
       "source": "src/principles.ts:117",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Several people change the same decision: support asks for a longer period while legal caps it.",
@@ -7345,7 +7345,7 @@
       "kind": "adr",
       "title": "The data a product carries is a dataset",
       "source": "src/principles.ts:412",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "An app carries content written by some and checked by others, in several languages: as nodes, each pose would have been code; as loose files, nothing would check a row, say which text lacks a language, or know that a validated row has changed since.",
@@ -7412,7 +7412,7 @@
       "kind": "adr",
       "title": "A literal in a body is an error",
       "source": "src/principles.ts:188",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The checks of a body kept the platform out, but a value written in a body was still a decision nobody answered for: Trame's own bodies held 1,077 of them.",
@@ -7462,7 +7462,7 @@
       "kind": "adr",
       "title": "The graph is written in TypeScript",
       "source": "src/principles.ts:55",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A product's description must be checked by a compiler, navigable in an editor, and written by an LLM together with the people who decide.",
@@ -7479,7 +7479,7 @@
       "kind": "adr",
       "title": "The graph: the description of a product",
       "source": "src/principles.ts:298",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The description changes every day, live, while the people who decide talk with the LLM that writes it.",
@@ -7508,7 +7508,7 @@
       "kind": "adr",
       "title": "A key is made of its parts",
       "source": "src/principles.ts:222",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Keys joined with a bar or a colon needed a separator nobody declared, which a part could contain, and which had to be split again.",
@@ -7524,7 +7524,7 @@
       "kind": "adr",
       "title": "A library is a Trame project, imported by path",
       "source": "src/principles.ts:337",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Trame's graph held generic nodes every product needs (the structures bodies share, published standards, design patterns); the example copied some of them, and the next product would have copied them again: copies drift, and their issues are counted twice.",
@@ -7543,7 +7543,7 @@
       "kind": "adr",
       "title": "A library is imported by its name",
       "source": "src/principles.ts:356",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A project imported the standard library by paths (../std/src/algebra): moving to a frozen version would have meant rewriting every import, and nothing said which version the code was written against.",
@@ -7579,7 +7579,7 @@
       "kind": "adr",
       "title": "Code holds no hidden decision",
       "source": "src/principles.ts:171",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A decision hidden in code is answered for by nobody, and nobody knows who else relies on it.",
@@ -7595,7 +7595,7 @@
       "kind": "adr",
       "title": "The prelude and the compiler know no kind of node",
       "source": "src/principles.ts:72",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The vocabulary of products differs from one to the next (a service level objective here, a regulation there) and keeps growing.",
@@ -7612,7 +7612,7 @@
       "kind": "adr",
       "title": "A literal in a kind or a view is an error",
       "source": "src/principles.ts:205",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The kinds and the views are files, not nodes: from g44 the catalogue reported the 854 values they wrote, without errors, since no node could answer for them. From g48 the engine gave them the graph's values (Lib), and by g52 they wrote none.",
@@ -7642,7 +7642,7 @@
       "kind": "adr",
       "title": "The traversal API is the only way to read the graph",
       "source": "src/principles.ts:89",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Kinds and views are written by an LLM and reviewed by people: what they can read must be small, sorted, finite and read-only.",
@@ -7658,7 +7658,7 @@
       "kind": "adr",
       "title": "A package is used by its name",
       "source": "src/principles.ts:376",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.",
@@ -7676,7 +7676,7 @@
       "kind": "adr",
       "title": "What a command does is played in memory first",
       "source": "src/principles.ts:494",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A command writes files, starts programs and calls GitHub: checked only on a machine, a mistake would be met after it did its harm, and only by whoever runs it.",
@@ -7745,7 +7745,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:433",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7763,7 +7763,7 @@
       "kind": "adr",
       "title": "A technology is chosen in one node",
       "source": "src/principles.ts:251",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -7781,7 +7781,7 @@
       "kind": "adr",
       "title": "Trame builds Trame",
       "source": "src/principles.ts:236",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "An engine that describes products must show that its description is enough to build a product, starting with itself.",
@@ -7797,7 +7797,7 @@
       "kind": "adr",
       "title": "An undecided value blocks; it does not crash",
       "source": "src/principles.ts:131",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A graph is written before everything is decided, and must still build, render and run what can run.",
@@ -7826,7 +7826,7 @@
       "kind": "adr",
       "title": "Kinds and views: the vocabulary, as reviewed files",
       "source": "src/principles.ts:285",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The vocabulary changes less often than a product, and a mistake in it misleads every product that uses it.",
@@ -7994,7 +7994,7 @@
       "kind": "requirement",
       "title": "Sort problems by severity",
       "source": "src/product.ts:39",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -10666,7 +10666,7 @@
       "id": "scenarios.AddOnsInOrder",
       "kind": "scenario",
       "title": "Add-ons, in the order chosen",
-      "source": "src/scenarios.ts:434",
+      "source": "src/scenarios.ts:435",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10689,7 +10689,7 @@
       "id": "scenarios.AdmissionWrittenBeforeTheBody",
       "kind": "scenario",
       "title": "What an audience asks is written before the body",
-      "source": "src/scenarios.ts:102",
+      "source": "src/scenarios.ts:103",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10716,7 +10716,7 @@
       "id": "scenarios.AdmittedEntry",
       "kind": "decision",
       "title": "An entry point for callers to identify, in the example",
-      "source": "src/scenarios.ts:91",
+      "source": "src/scenarios.ts:92",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10731,7 +10731,7 @@
       "id": "scenarios.AmendedBodiesRun",
       "kind": "scenario",
       "title": "A body amended runs amended",
-      "source": "src/scenarios.ts:126",
+      "source": "src/scenarios.ts:127",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10762,7 +10762,7 @@
       "id": "scenarios.AmendedDay",
       "kind": "decision",
       "title": "A day an amendment of a body is in force",
-      "source": "src/scenarios.ts:75",
+      "source": "src/scenarios.ts:76",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10785,8 +10785,8 @@
       "id": "scenarios.CompileExample",
       "kind": "scenario",
       "title": "The described engine compiles the example",
-      "source": "src/scenarios.ts:44",
-      "status": "violated",
+      "source": "src/scenarios.ts:45",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10806,7 +10806,7 @@
         },
         {
           "name": "The example has 155 nodes, 7 scenarios among them",
-          "status": "failed"
+          "status": "passed"
         },
         {
           "name": "No error in the example",
@@ -10821,15 +10821,13 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "error: Check not met: \"The example has 155 nodes, 7 scenarios among them\""
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.DocumentWords",
       "kind": "scenario",
       "title": "The documents write in the decided language",
-      "source": "src/scenarios.ts:367",
+      "source": "src/scenarios.ts:368",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -10888,7 +10886,7 @@
       "id": "scenarios.DocumentWordsData",
       "kind": "decision",
       "title": "How the documents write what they show, checked",
-      "source": "src/scenarios.ts:332",
+      "source": "src/scenarios.ts:333",
       "fields": {
         "owner": "trame",
         "value": {
@@ -10978,7 +10976,7 @@
     {
       "id": "scenarios.EngineReckons",
       "kind": "scenario",
-      "source": "src/scenarios.ts:289",
+      "source": "src/scenarios.ts:290",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11041,20 +11039,47 @@
       "id": "scenarios.ExampleShape",
       "kind": "decision",
       "title": "Shape of the example",
-      "source": "src/scenarios.ts:35",
+      "source": "src/scenarios.ts:36",
       "fields": {
         "owner": "trame",
         "value": {
-          "scenarios": 6
+          "scenarios": 7
         }
       },
+      "amendedBy": [
+        {
+          "by": "scenarios.ExampleShapeAmendment",
+          "paths": [
+            "value.scenarios"
+          ]
+        }
+      ],
       "diagnostics": []
+    },
+    {
+      "id": "scenarios.ExampleShapeAmendment",
+      "kind": "amendment",
+      "title": "C7: the example plays signing in and being admitted (SignedInDrivers)",
+      "source": "src/scenarios.ts:448",
+      "fields": {
+        "owner": "claude",
+        "why": "C7: the example plays signing in and being admitted (SignedInDrivers)",
+        "patch": {
+          "value": {
+            "scenarios": 7
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “Shape of the example”"
+      ]
     },
     {
       "id": "scenarios.ExpectedDifferences",
       "kind": "decision",
       "title": "Expected differences on the example",
-      "source": "src/scenarios.ts:167",
+      "source": "src/scenarios.ts:168",
       "fields": {
         "owner": "trame",
         "value": {}
@@ -11065,7 +11090,7 @@
       "id": "scenarios.ExtensionSamples",
       "kind": "decision",
       "title": "The names the sample add-ons give, and the order a choice gives them in: the second first.",
-      "source": "src/scenarios.ts:395",
+      "source": "src/scenarios.ts:396",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11079,7 +11104,7 @@
       "id": "scenarios.FirstSampleAddOn",
       "kind": "function",
       "title": "The first sample add-on",
-      "source": "src/scenarios.ts:404",
+      "source": "src/scenarios.ts:405",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11094,7 +11119,7 @@
       "id": "scenarios.GraphLikeBefore",
       "kind": "scenario",
       "title": "The graph as before",
-      "source": "src/scenarios.ts:179",
+      "source": "src/scenarios.ts:180",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11123,7 +11148,7 @@
       "id": "scenarios.JudgingData",
       "kind": "decision",
       "title": "What the scenario of the judgment answers",
-      "source": "src/scenarios.ts:248",
+      "source": "src/scenarios.ts:249",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11137,7 +11162,7 @@
       "id": "scenarios.JudgingHarder",
       "kind": "scenario",
       "title": "A project judges harder, never softer",
-      "source": "src/scenarios.ts:260",
+      "source": "src/scenarios.ts:261",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11164,7 +11189,7 @@
       "id": "scenarios.KindLaws",
       "kind": "scenario",
       "title": "The laws of the kinds hold",
-      "source": "src/scenarios.ts:149",
+      "source": "src/scenarios.ts:150",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11190,7 +11215,7 @@
       "id": "scenarios.ReckoningData",
       "kind": "decision",
       "title": "What the engine's reckoning is checked with",
-      "source": "src/scenarios.ts:204",
+      "source": "src/scenarios.ts:205",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11308,7 +11333,7 @@
       "id": "scenarios.SampleAddOns",
       "kind": "port",
       "title": "A sample extension point",
-      "source": "src/scenarios.ts:401",
+      "source": "src/scenarios.ts:402",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -11322,7 +11347,7 @@
       "id": "scenarios.SampleAddOnsInOrder",
       "kind": "binding",
       "title": "The sample add-ons, second first",
-      "source": "src/scenarios.ts:421",
+      "source": "src/scenarios.ts:422",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11334,7 +11359,7 @@
       "id": "scenarios.SecondSampleAddOn",
       "kind": "function",
       "title": "The second sample add-on",
-      "source": "src/scenarios.ts:411",
+      "source": "src/scenarios.ts:412",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11743,7 +11768,7 @@
       "kind": "shipment",
       "title": "Into the main branch",
       "source": "src/sdlc.ts:420",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -12370,6 +12395,7 @@
           "scenarios.DocumentWordsData",
           "scenarios.EngineReckons",
           "scenarios.ExampleShape",
+          "scenarios.ExampleShapeAmendment",
           "scenarios.ExpectedDifferences",
           "scenarios.ExtensionSamples",
           "scenarios.FirstSampleAddOn",
@@ -12492,7 +12518,6 @@
         "warning: To ship: The engine is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
         "warning: To ship: trame plan runs in the engine is unknown",
-        "warning: To ship: The described engine compiles the example is violated",
         "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
@@ -12671,7 +12696,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:393",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -13424,28 +13449,8 @@
       },
       "diagnostics": [
         "warning: To ship: The graph page is unknown",
-        "warning: To ship: A library is a Trame project, imported by path is violated",
-        "warning: To ship: A library is imported by its name is violated",
-        "warning: To ship: The prelude and the compiler know no kind of node is violated",
-        "warning: To ship: A package is used by its name is violated",
-        "warning: To ship: Kinds and views: the vocabulary, as reviewed files is violated",
-        "warning: To ship: The graph is written in TypeScript is violated",
-        "warning: To ship: A key is made of its parts is violated",
-        "warning: To ship: The data a product carries is a dataset is violated",
-        "warning: To ship: The language receives the graph's values is violated",
-        "warning: To ship: The traversal API is the only way to read the graph is violated",
-        "warning: To ship: A literal in a body is an error is violated",
-        "warning: To ship: A literal in a kind or a view is an error is violated",
-        "warning: To ship: Code holds no hidden decision is violated",
-        "warning: To ship: An undecided value blocks; it does not crash is violated",
-        "warning: To ship: Who acts is declared is violated",
-        "warning: To ship: A change to a node is a claim is violated",
-        "warning: To ship: The graph: the description of a product is violated",
-        "warning: To ship: Trame builds Trame is violated",
         "warning: To ship: The candidate runs on the machine is unknown",
-        "warning: To ship: The graph page opens is unknown",
-        "warning: To ship: The described engine compiles the example is violated",
-        "warning: To ship: Sort problems by severity is violated"
+        "warning: To ship: The graph page opens is unknown"
       ]
     },
     {
@@ -14425,7 +14430,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e382fe7a"
+        "code": "0ae28d22"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -28151,6 +28156,11 @@
       "from": "scenarios.EngineReckons",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.ExampleShapeAmendment",
+      "to": "scenarios.ExampleShape",
+      "kind": "amends"
     },
     {
       "from": "scenarios.FirstSampleAddOn",

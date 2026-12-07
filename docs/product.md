@@ -59,7 +59,7 @@ A structure, a standard, a design pattern, a port of the platform is described o
 
 ### Sort problems by severity
 
-`SeverityOrder` · `src/product.ts:39` · status: **violated**
+`SeverityOrder` · `src/product.ts:39` · status: **held**
 
 What blocks first, then the errors, then what must be watched.
 
