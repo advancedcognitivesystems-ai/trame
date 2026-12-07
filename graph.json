@@ -7275,7 +7275,7 @@
       "id": "principles.ActorsDeclared",
       "kind": "adr",
       "title": "Who acts is declared",
-      "source": "src/principles.ts:452",
+      "source": "src/principles.ts:473",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7293,7 +7293,7 @@
       "id": "principles.AmendmentsBesideTheirValue",
       "kind": "adr",
       "title": "An amendment sits beside the value it changes",
-      "source": "src/principles.ts:548",
+      "source": "src/principles.ts:569",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7309,7 +7309,7 @@
       "id": "principles.ChangesAreClaims",
       "kind": "adr",
       "title": "A change to a node is a claim",
-      "source": "src/principles.ts:117",
+      "source": "src/principles.ts:138",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7325,7 +7325,7 @@
       "id": "principles.CommandsFromLibraries",
       "kind": "adr",
       "title": "Trame runs the commands libraries offer",
-      "source": "src/principles.ts:592",
+      "source": "src/principles.ts:613",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7344,7 +7344,7 @@
       "id": "principles.DataAsDatasets",
       "kind": "adr",
       "title": "The data a product carries is a dataset",
-      "source": "src/principles.ts:412",
+      "source": "src/principles.ts:433",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7362,7 +7362,7 @@
       "id": "principles.DeliveredByTheGraph",
       "kind": "adr",
       "title": "A product is delivered by a node of the graph",
-      "source": "src/principles.ts:395",
+      "source": "src/principles.ts:416",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7379,7 +7379,7 @@
       "id": "principles.EngineLayer",
       "kind": "adr",
       "title": "The engine: a graph like any product's",
-      "source": "src/principles.ts:311",
+      "source": "src/principles.ts:332",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7392,7 +7392,7 @@
       "id": "principles.EngineProvidesForTrame",
       "kind": "adr",
       "title": "The engine is a provider, for Trame too",
-      "source": "src/principles.ts:607",
+      "source": "src/principles.ts:628",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7408,10 +7408,27 @@
       "diagnostics": []
     },
     {
+      "id": "principles.EveryChoiceAStrategy",
+      "kind": "adr",
+      "title": "Every choice is a strategy of its domain",
+      "source": "src/principles.ts:57",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Trame made technologies replaceable (a port, its realizations, a binding), but a way of doing chosen in a product's own domain (how authorization rules combine, which engine decides) could still be a decision read by a body, or a library's single answer: the same question, answered with other rules.",
+        "consequences": "Whatever the domain, a choice is the same concept: the contract abstracted (a port, at the level where the choice is made), its strategies (its realizations, in a library when they are generic), and a binding of the project that says which one applies, with its reasons. A product starts with a standard format and a local engine; a remote engine is written as another strategy only when a product needs it. A body that switches on the word of a decision is a strategy hidden in it: a law will say so.",
+        "rejected": {
+          "Strategies for technologies only": "a choice of the business (how rules combine) would hide in a decision read by a body, which the graph cannot follow",
+          "The library decides for every product": "a product that needs another way would fork the library"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "principles.EveryLiteralDeclared",
       "kind": "adr",
       "title": "A literal in a body is an error",
-      "source": "src/principles.ts:188",
+      "source": "src/principles.ts:209",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7428,7 +7445,7 @@
       "id": "principles.EvidenceSealed",
       "kind": "adr",
       "title": "Evidence is sealed",
-      "source": "src/principles.ts:530",
+      "source": "src/principles.ts:551",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7448,7 +7465,7 @@
       "id": "principles.GenerationLayer",
       "kind": "adr",
       "title": "Generations: frozen engines",
-      "source": "src/principles.ts:324",
+      "source": "src/principles.ts:345",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7461,7 +7478,7 @@
       "id": "principles.GraphInTypeScript",
       "kind": "adr",
       "title": "The graph is written in TypeScript",
-      "source": "src/principles.ts:55",
+      "source": "src/principles.ts:76",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7478,7 +7495,7 @@
       "id": "principles.GraphLayer",
       "kind": "adr",
       "title": "The graph: the description of a product",
-      "source": "src/principles.ts:298",
+      "source": "src/principles.ts:319",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7491,7 +7508,7 @@
       "id": "principles.HistoryInTheSource",
       "kind": "adr",
       "title": "The source carries the history",
-      "source": "src/principles.ts:103",
+      "source": "src/principles.ts:124",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7507,7 +7524,7 @@
       "id": "principles.KeysOfParts",
       "kind": "adr",
       "title": "A key is made of its parts",
-      "source": "src/principles.ts:222",
+      "source": "src/principles.ts:243",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7523,7 +7540,7 @@
       "id": "principles.LibrariesAreProjects",
       "kind": "adr",
       "title": "A library is a Trame project, imported by path",
-      "source": "src/principles.ts:337",
+      "source": "src/principles.ts:358",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7542,7 +7559,7 @@
       "id": "principles.LibrariesByName",
       "kind": "adr",
       "title": "A library is imported by its name",
-      "source": "src/principles.ts:356",
+      "source": "src/principles.ts:377",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7562,7 +7579,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "source": "src/principles.ts:562",
+      "source": "src/principles.ts:583",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7578,7 +7595,7 @@
       "id": "principles.NoHiddenDecision",
       "kind": "adr",
       "title": "Code holds no hidden decision",
-      "source": "src/principles.ts:171",
+      "source": "src/principles.ts:192",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7594,7 +7611,7 @@
       "id": "principles.NoKindInTheCore",
       "kind": "adr",
       "title": "The prelude and the compiler know no kind of node",
-      "source": "src/principles.ts:72",
+      "source": "src/principles.ts:93",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7611,7 +7628,7 @@
       "id": "principles.NoLiteralInTheLanguage",
       "kind": "adr",
       "title": "A literal in a kind or a view is an error",
-      "source": "src/principles.ts:205",
+      "source": "src/principles.ts:226",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7628,7 +7645,7 @@
       "id": "principles.OneOutputPerReader",
       "kind": "adr",
       "title": "One output for each reader",
-      "source": "src/principles.ts:158",
+      "source": "src/principles.ts:179",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7641,7 +7658,7 @@
       "id": "principles.OneWayToRead",
       "kind": "adr",
       "title": "The traversal API is the only way to read the graph",
-      "source": "src/principles.ts:89",
+      "source": "src/principles.ts:110",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7657,7 +7674,7 @@
       "id": "principles.PackagesByName",
       "kind": "adr",
       "title": "A package is used by its name",
-      "source": "src/principles.ts:376",
+      "source": "src/principles.ts:397",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7675,7 +7692,7 @@
       "id": "principles.PlayedInMemoryFirst",
       "kind": "adr",
       "title": "What a command does is played in memory first",
-      "source": "src/principles.ts:494",
+      "source": "src/principles.ts:515",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7692,7 +7709,7 @@
       "id": "principles.PreludeLayer",
       "kind": "adr",
       "title": "The prelude: the runtime of the language",
-      "source": "src/principles.ts:271",
+      "source": "src/principles.ts:292",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7708,7 +7725,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "source": "src/principles.ts:512",
+      "source": "src/principles.ts:533",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7725,7 +7742,7 @@
       "id": "principles.SdlcWithStdTooling",
       "kind": "adr",
       "title": "Trame's SDLC runs with std's tooling",
-      "source": "src/principles.ts:577",
+      "source": "src/principles.ts:598",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7744,7 +7761,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "source": "src/principles.ts:433",
+      "source": "src/principles.ts:454",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7762,7 +7779,7 @@
       "id": "principles.TechnologyInOneNode",
       "kind": "adr",
       "title": "A technology is chosen in one node",
-      "source": "src/principles.ts:251",
+      "source": "src/principles.ts:272",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -7780,7 +7797,7 @@
       "id": "principles.TrameBuildsTrame",
       "kind": "adr",
       "title": "Trame builds Trame",
-      "source": "src/principles.ts:236",
+      "source": "src/principles.ts:257",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7796,7 +7813,7 @@
       "id": "principles.UndecidedBlocks",
       "kind": "adr",
       "title": "An undecided value blocks; it does not crash",
-      "source": "src/principles.ts:131",
+      "source": "src/principles.ts:152",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7812,7 +7829,7 @@
       "id": "principles.UnknownWithoutEvidence",
       "kind": "adr",
       "title": "Without evidence, a status is unknown",
-      "source": "src/principles.ts:145",
+      "source": "src/principles.ts:166",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7825,7 +7842,7 @@
       "id": "principles.VocabularyLayer",
       "kind": "adr",
       "title": "Kinds and views: the vocabulary, as reviewed files",
-      "source": "src/principles.ts:285",
+      "source": "src/principles.ts:306",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7838,7 +7855,7 @@
       "id": "principles.WordsInCatalogs",
       "kind": "adr",
       "title": "The words are in catalogs",
-      "source": "src/principles.ts:470",
+      "source": "src/principles.ts:491",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7854,7 +7871,7 @@
       "id": "product.CandidateDates",
       "kind": "decision",
       "title": "Candidate dates",
-      "source": "src/product.ts:149",
+      "source": "src/product.ts:158",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7868,7 +7885,7 @@
       "id": "product.ClaimSets",
       "kind": "decision",
       "title": "Claim sets",
-      "source": "src/product.ts:65",
+      "source": "src/product.ts:74",
       "fields": {
         "owner": "trame",
         "value": 30,
@@ -7903,7 +7920,7 @@
       "id": "product.SampleCount",
       "kind": "decision",
       "title": "Nodes drawn per kind",
-      "source": "src/product.ts:59",
+      "source": "src/product.ts:68",
       "fields": {
         "owner": "trame",
         "value": 50,
@@ -7918,7 +7935,7 @@
       "id": "product.SampledOwners",
       "kind": "decision",
       "title": "Owners drawn at random",
-      "source": "src/product.ts:121",
+      "source": "src/product.ts:130",
       "fields": {
         "owner": "trame",
         "value": [
@@ -7932,7 +7949,7 @@
       "id": "product.SampledValues",
       "kind": "decision",
       "title": "Values drawn by the laws",
-      "source": "src/product.ts:76",
+      "source": "src/product.ts:85",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7993,7 +8010,7 @@
       "id": "product.SeverityOrder",
       "kind": "requirement",
       "title": "Sort problems by severity",
-      "source": "src/product.ts:39",
+      "source": "src/product.ts:48",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8005,7 +8022,7 @@
       "id": "product.SeverityOrderCriteria",
       "kind": "acceptance",
       "title": "Criteria of the sort by severity",
-      "source": "src/product.ts:46",
+      "source": "src/product.ts:55",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8034,10 +8051,20 @@
       "diagnostics": []
     },
     {
+      "id": "product.StrategiesOfTheirDomain",
+      "kind": "goal",
+      "title": "Every choice is a strategy of its domain",
+      "source": "src/product.ts:35",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "product.StructureDraws",
       "kind": "decision",
       "title": "Values drawn by the laws of a structure",
-      "source": "src/product.ts:130",
+      "source": "src/product.ts:139",
       "fields": {
         "owner": "trame",
         "value": {
@@ -8074,7 +8101,7 @@
       "id": "product.WrittenOnce",
       "kind": "goal",
       "title": "What is generic is written once",
-      "source": "src/product.ts:33",
+      "source": "src/product.ts:42",
       "fields": {
         "owner": "trame"
       },
@@ -12337,6 +12364,7 @@
           "principles.DeliveredByTheGraph",
           "principles.EngineLayer",
           "principles.EngineProvidesForTrame",
+          "principles.EveryChoiceAStrategy",
           "principles.EveryLiteralDeclared",
           "principles.EvidenceSealed",
           "principles.GenerationLayer",
@@ -12374,6 +12402,7 @@
           "product.SeverityOrder",
           "product.SeverityOrderCriteria",
           "product.SingleSource",
+          "product.StrategiesOfTheirDomain",
           "product.StructureDraws",
           "product.WrittenOnce",
           "rendering.AnswersAsChosen",
@@ -14430,7 +14459,7 @@
       },
       "result": {
         "path": "src",
-        "code": "0ae28d22"
+        "code": "acd35d20"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -25196,6 +25225,36 @@
       "from": "principles.EngineProvidesForTrame",
       "to": "std/engine.EngineAsAProvider",
       "kind": "adopts"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "std/patterns.Strategy",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "std/patterns.Adapter",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "std/patterns.Bridge",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "std/patterns.AbstractFactory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "std/patterns.Repository",
+      "kind": "appliedBy"
     },
     {
       "from": "principles.EveryLiteralDeclared",

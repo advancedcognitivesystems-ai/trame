@@ -1,7 +1,7 @@
 /** Trame · Principles */
 
 import { adr } from "../kinds/adr"
-import { ExecutableSpecification, SingleSource, ReplaceableTechnology, WrittenOnce } from "./product"
+import { ExecutableSpecification, SingleSource, ReplaceableTechnology, WrittenOnce, StrategiesOfTheirDomain } from "./product"
 import { Prelude, TypeScriptCompiler, TrameCli, RenderingWithoutGraph, OnlyCommandsWrite, KnownEffects } from "./architecture"
 import { PreludeApi, FrozenApi, DocComment } from "./conventions"
 import { StaticAnalysis, Project, Compiler, Wiring, GraphApi, Laws, Views, CompilationApi, MachineOutputs, Lock, Assembly, PayloadBuilder, References, Fingerprints } from "./engine"
@@ -42,8 +42,29 @@ import {
   ScenarioMessages,
 } from "./messages"
 
-// Ten decisions shape everything else; the last two came from describing Trame with Trame. Then the layers: each has
-// its author and what protects it.
+// One rule comes first: every choice is a strategy of its domain. Then ten decisions shape everything else; the last
+// two came from describing Trame with Trame. Then the layers: each has its author and what protects it.
+
+// The primary rule ---------------------------------------------------------------------------
+
+/**
+ * Every choice is a strategy of its domain
+ * In every domain (the business, the infrastructure, the communication, the authorization), the contract is a port at
+ * each level of the design; when one cannot choose once for all, or must choose, the options are its strategies and a
+ * choice (a binding) says which applies where. A value chosen among options is a decision; a way of doing is a strategy.
+ * A standard format with a local engine first; a remote engine is one more strategy of the same port, when needed.
+ */
+export const EveryChoiceAStrategy = adr({
+  owner: "trame",
+  context: "Trame made technologies replaceable (a port, its realizations, a binding), but a way of doing chosen in a product's own domain (how authorization rules combine, which engine decides) could still be a decision read by a body, or a library's single answer: the same question, answered with other rules.",
+  consequences: "Whatever the domain, a choice is the same concept: the contract abstracted (a port, at the level where the choice is made), its strategies (its realizations, in a library when they are generic), and a binding of the project that says which one applies, with its reasons. A product starts with a standard format and a local engine; a remote engine is written as another strategy only when a product needs it. A body that switches on the word of a decision is a strategy hidden in it: a law will say so.",
+  rejected: {
+    "Strategies for technologies only": "a choice of the business (how rules combine) would hide in a decision read by a body, which the graph cannot follow",
+    "The library decides for every product": "a product that needs another way would fork the library",
+  },
+  serves: [StrategiesOfTheirDomain],
+  appliedBy: [Strategy, Adapter, Bridge, AbstractFactory, Repository],
+})
 
 // The ten principles -----------------------------------------------------------------------
 

@@ -22,6 +22,16 @@ cd apps/poselia && ../../trame.sh deliver          # writes the app's page, a fi
 cd examples/reservations && ../../trame.sh run ReservationsApi --env Local
 ```
 
+## The primary rule
+
+Every choice is a strategy of its domain. Whatever the domain (the business, the infrastructure, the communication, the
+authorization), the contract is abstracted at each level of the design; when nobody can choose once for all, or someone
+could choose otherwise, the options are the strategies of that contract and the project chooses one where it applies,
+with its reasons. A standard format and a local engine come first; a remote engine is one more strategy, written when it
+is needed. Trame's own technologies follow it (a port, its realizations, a binding), and so does what a product decides
+in its own domain: how its authorization rules combine is a strategy it chooses, as its database is (goal
+`StrategiesOfTheirDomain`, ADR "Every choice is a strategy of its domain").
+
 ## Where to read the graph
 
 The graph writes its own documentation at each build, in `docs/`; this README tells the story and copies none of

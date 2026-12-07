@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 5 |
-| trame | 0 | 0 | 18 | 631 |
+| trame | 0 | 0 | 18 | 633 |
 
 <a id="Trame's maintainers"></a>
 
@@ -376,6 +376,7 @@ Nothing to decide or watch.
 | [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph) | Architecture decision | **held** |
 | [The engine: a graph like any product's](principles.md#EngineLayer) | Architecture decision | **held** |
 | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | Architecture decision | **unknown** |
+| [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | Architecture decision | **held** |
 | [A literal in a body is an error](principles.md#EveryLiteralDeclared) | Architecture decision | **held** |
 | [Evidence is sealed](principles.md#EvidenceSealed) | Architecture decision | **held** |
 | [Generations: frozen engines](principles.md#GenerationLayer) | Architecture decision | **held** |
@@ -413,6 +414,7 @@ Nothing to decide or watch.
 | [Sort problems by severity](product.md#SeverityOrder) | Requirement | **held** |
 | [Criteria of the sort by severity](product.md#SeverityOrderCriteria) | Acceptance criteria | **held** |
 | [A single source of truth](product.md#SingleSource) | Goal |  |
+| [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain) | Goal |  |
 | [Values drawn by the laws of a structure](product.md#StructureDraws) | Decision |  |
 | [What is generic is written once](product.md#WrittenOnce) | Goal |  |
 | [Generation 1](releases.md#G1) | Release |  |

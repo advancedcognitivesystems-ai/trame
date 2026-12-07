@@ -6078,6 +6078,21 @@
       }
     },
     {
+      "id": "principles.EveryChoiceAStrategy",
+      "kind": "adr",
+      "title": "Every choice is a strategy of its domain",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Trame made technologies replaceable (a port, its realizations, a binding), but a way of doing chosen in a product's own domain (how authorization rules combine, which engine decides) could still be a decision read by a body, or a library's single answer: the same question, answered with other rules.",
+        "consequences": "Whatever the domain, a choice is the same concept: the contract abstracted (a port, at the level where the choice is made), its strategies (its realizations, in a library when they are generic), and a binding of the project that says which one applies, with its reasons. A product starts with a standard format and a local engine; a remote engine is written as another strategy only when a product needs it. A body that switches on the word of a decision is a strategy hidden in it: a law will say so.",
+        "rejected": {
+          "Strategies for technologies only": "a choice of the business (how rules combine) would hide in a decision read by a body, which the graph cannot follow",
+          "The library decides for every product": "a product that needs another way would fork the library"
+        }
+      }
+    },
+    {
       "id": "principles.EveryLiteralDeclared",
       "kind": "adr",
       "title": "A literal in a body is an error",
@@ -6609,6 +6624,14 @@
       "id": "product.SingleSource",
       "kind": "goal",
       "title": "A single source of truth",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.StrategiesOfTheirDomain",
+      "kind": "goal",
+      "title": "Every choice is a strategy of its domain",
       "fields": {
         "owner": "trame"
       }
@@ -18062,6 +18085,11 @@
       "from": "principles.EngineProvidesForTrame",
       "to": "syntax.StdLanguagesRead",
       "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
     },
     {
       "from": "principles.EveryLiteralDeclared",

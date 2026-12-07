@@ -2781,6 +2781,16 @@ Architecture decision · `EngineProvidesForTrame` · **unknown**
 - Serves: What is generic is written once
 - Applied by: The commands Trame takes from libs/commands, std's languages, read by the engine
 
+### Every choice is a strategy of its domain
+
+Architecture decision · `EveryChoiceAStrategy` · **held**
+
+- Decided by: trame
+- Context: Trame made technologies replaceable (a port, its realizations, a binding), but a way of doing chosen in a product's own domain (how authorization rules combine, which engine decides) could still be a decision read by a body, or a library's single answer: the same question, answered with other rules.
+- Consequences: Whatever the domain, a choice is the same concept: the contract abstracted (a port, at the level where the choice is made), its strategies (its realizations, in a library when they are generic), and a binding of the project that says which one applies, with its reasons. A product starts with a standard format and a local engine; a remote engine is written as another strategy only when a product needs it. A body that switches on the word of a decision is a strategy hidden in it: a law will say so.
+- Rejected: Strategies for technologies only, a choice of the business (how rules combine) would hide in a decision read by a body, which the graph cannot follow; The library decides for every product, a product that needs another way would fork the library
+- Serves: Every choice is a strategy of its domain
+
 ### A literal in a body is an error
 
 Architecture decision · `EveryLiteralDeclared` · **held**
@@ -3090,6 +3100,12 @@ Goal · `ReplaceableTechnology`
 ### A single source of truth
 
 Goal · `SingleSource`
+
+- Owner: trame
+
+### Every choice is a strategy of its domain
+
+Goal · `StrategiesOfTheirDomain`
 
 - Owner: trame
 

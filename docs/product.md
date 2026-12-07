@@ -41,11 +41,22 @@ A value is decided once, in the graph; code, documents and infrastructure read i
 - Owner: trame
 - Served by: [Amend](commands.md#Amend), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Publish](commands.md#Publish), [A module of references](commands.md#ReferencesModule), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Upgrade](commands.md#Upgrade), [Write the manifest](commands.md#WriteManifest), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [The punctuation is the language's](documents.md#PunctuationOfTheLanguage), [Visible text](documents.md#VisibleText), [Lock](engine.md#Lock), [Machine outputs](engine.md#MachineOutputs), [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph), [A catalog counts in its language](messages.md#CountsInTheLanguage), [The library of continuous integration](packages.md#ContinuousIntegration), [The renderers of documents](packages.md#DocumentRenderers), [The commands every project runs](packages.md#GenericCommands), [The judgment](packages.md#Judgment), [The questions of the machine](packages.md#Machine), [npm's lockfile](packages.md#NpmLockfile), [The people of the repository](packages.md#People), [The standard library](packages.md#StandardLibrary), [Order of versions](packages.md#VersionOrder), [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue), [A change to a node is a claim](principles.md#ChangesAreClaims), [The data a product carries is a dataset](principles.md#DataAsDatasets), [A literal in a body is an error](principles.md#EveryLiteralDeclared), [The source carries the history](principles.md#HistoryInTheSource), [A key is made of its parts](principles.md#KeysOfParts), [Code holds no hidden decision](principles.md#NoHiddenDecision), [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage), [One output for each reader](principles.md#OneOutputPerReader), [The words are in catalogs](principles.md#WordsInCatalogs), [Syntax reader](syntax.md#SyntaxReader)
 
+<a id="StrategiesOfTheirDomain"></a>
+
+### Every choice is a strategy of its domain
+
+`StrategiesOfTheirDomain` · `src/product.ts:35`
+
+The primary rule: whatever the domain (the business, the infrastructure, the communication, the authorization…), the contract is abstracted at each level of the design, and a choice nobody can make once for all, or that someone could make otherwise, is a strategy of that contract, chosen where it applies. A standard format and a local engine come first; a remote one is one more strategy, written when it is needed.
+
+- Owner: trame
+- Served by: [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy)
+
 <a id="WrittenOnce"></a>
 
 ### What is generic is written once
 
-`WrittenOnce` · `src/product.ts:33`
+`WrittenOnce` · `src/product.ts:42`
 
 A structure, a standard, a design pattern, a port of the platform is described once, in a library, with its owner, its documents and its laws; every product's graph imports it instead of copying it.
 
@@ -59,7 +70,7 @@ A structure, a standard, a design pattern, a port of the platform is described o
 
 ### Sort problems by severity
 
-`SeverityOrder` · `src/product.ts:39` · status: **held**
+`SeverityOrder` · `src/product.ts:48` · status: **held**
 
 What blocks first, then the errors, then what must be watched.
 
@@ -90,7 +101,7 @@ What blocks first, then the errors, then what must be watched.
 
 ### Candidate dates
 
-`CandidateDates` · `src/product.ts:149`
+`CandidateDates` · `src/product.ts:158`
 
 The dates at which the page offers to see the graph: each start, each deadline, the day after each end, and the day before the first change (to see the graph from before). The offsets are in days.
 
@@ -106,7 +117,7 @@ The dates at which the page offers to see the graph: each start, each deadline, 
 
 ### Claim sets
 
-`ClaimSets` · `src/product.ts:65`
+`ClaimSets` · `src/product.ts:74`
 
 How many sets of claims to test the resolution of a kind, each presented in several orders.
 
@@ -120,7 +131,7 @@ How many sets of claims to test the resolution of a kind, each presented in seve
 
 ### Nodes drawn per kind
 
-`SampleCount` · `src/product.ts:59`
+`SampleCount` · `src/product.ts:68`
 
 How many nodes drawn at random to test the laws of a kind.
 
@@ -134,7 +145,7 @@ How many nodes drawn at random to test the laws of a kind.
 
 ### Owners drawn at random
 
-`SampledOwners` · `src/product.ts:121`
+`SampledOwners` · `src/product.ts:130`
 
 The names that the laws give to the nodes they make. Neutral: they are the people of no project.
 
@@ -150,7 +161,7 @@ The names that the laws give to the nodes they make. Neutral: they are the peopl
 
 ### Values drawn by the laws
 
-`SampledValues` · `src/product.ts:76`
+`SampledValues` · `src/product.ts:85`
 
 The ranges, both ends included, from which the laws draw the values of the nodes they make up, and the shape of the claim sets they present to a resolution. The ranges are small so that drawn values meet: equal numbers, overlapping ranges, claims on the same path. A text, a map and the year of a date are always the same: a law only compares them. A value drawn is a record of two parts (claims are made on the whole value and on each part), a number, or a value to decide; the chances say how often each case comes: a number below the first, a record below the second. The nodes the laws make have a module and names of their own, and the seed of the claims drawn for a kind follows its name.
 
@@ -178,7 +189,7 @@ The ranges, both ends included, from which the laws draw the values of the nodes
 
 ### Values drawn by the laws of a structure
 
-`StructureDraws` · `src/product.ts:130`
+`StructureDraws` · `src/product.ts:139`
 
 A law of a structure is played on values drawn at random, from a seed of the structure's own: this many times, whole numbers and natural numbers from these ranges, texts of these characters and lengths, lists of these lengths, and a truth value as often true as false. The seed of a law is the structure's reference and the law's place, joined by a number sign.
 

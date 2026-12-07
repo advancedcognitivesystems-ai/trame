@@ -5,6 +5,17 @@ page, and assembles the programs that realise it. Trame's own engine is such a g
 engine compiles that graph and assembles the next one. This guide says how to work in a Trame project without breaking
 what the graph guarantees. The README explains why; this file says how.
 
+## 0. The primary rule: every choice is a strategy of its domain
+
+Whatever the domain (the business, the infrastructure, the communication, the authorization…), the rules are the same:
+abstract the contract at each level of the design (a port, where the choice is made), and when you cannot choose once
+for all, or someone could choose otherwise, the options are its **strategies** (its realizations, in a library when
+they are generic) and a **binding** of the project says which one applies where, with its reasons (an ADR). A value
+chosen among options is a `decision`; a way of doing is a strategy. Start with a standard format and a local engine; a
+remote engine is one more strategy of the same port, written only when a product needs it. A body that switches on the
+word of a decision is a strategy hidden in it (a law will refuse it). Trame's graph states the rule as its goal
+`StrategiesOfTheirDomain` and its ADR `EveryChoiceAStrategy`; section 5 ("A choice is a concept") says how.
+
 ## 1. Where things are
 
 | Path | What it is | Who writes it |

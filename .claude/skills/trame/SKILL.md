@@ -9,6 +9,14 @@ Trame describes a product as a graph written in TypeScript (`src/*.ts`), checks 
 documents (`docs/`) and a page, assembles the programs that realise it, and ships its versions through the same graph.
 The repository's `AGENTS.md` is the full guide; read it first, then keep to this loop.
 
+## The primary rule
+
+Every choice is a strategy of its domain, whatever the domain (business, infrastructure, communication, authorization):
+abstract the contract at each level (a port), write the options as its strategies, and let a binding of the project
+choose where each applies, with an ADR for its reasons. A value chosen among options is a decision; a way of doing is a
+strategy. A standard format and a local engine first; a remote engine is one more strategy, when needed. Never switch
+on a decision's word in a body.
+
 ## Before writing anything
 
 1. Read `AGENTS.md` and `trame.json` (which libraries and generation the project uses, the kinds and views it carries
