@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Release
+## Releases
 
 <a id="R0_1_0"></a>
 
@@ -17,6 +17,22 @@ Who calls, known: accounts and sessions a product keeps, a provider it trusts, t
 - Version: `0.1.0`
 - Released on: 7 December 2026
 - Fingerprint: `3fb415a27771e2ca`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Callers known](product.md#CallersKnown)
+
+<a id="R0_2_0"></a>
+
+### Version 0.2.0
+
+`R0_2_0` · `src/releases.ts:25`
+
+The rules that guard a call: XACML 3.0's combining algorithms as strategies, Zanzibar's relations in OpenFGA's model with a local engine, the contract of a guard (C7, part 2)
+
+- Version: `0.2.0`
+- Released on: 7 December 2026
+- Fingerprint: `78f637da2c4b7a46`
 - Language: the repository's, shared
 
 - Released by: trame

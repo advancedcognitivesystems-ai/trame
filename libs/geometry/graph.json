@@ -65,7 +65,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "979dd056"
+        "code": "638cf092"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

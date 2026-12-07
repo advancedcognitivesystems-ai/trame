@@ -33,3 +33,10 @@ export const Roles = vocabulary({
  * reservations.
  */
 export const SupportAgents = audience({ owner: "karim", carries: [Identity.person], admits: ["support"], everyOwner: true, serves: [CancelWithoutStress] })
+
+/**
+ * Station managers
+ * The people who run a station: identified as any driver, each reads the reservations at their station, whoever's they
+ * are; which station is theirs is a relation the operators keep (C7, part 2).
+ */
+export const StationManagers = audience({ owner: "karim", carries: [Identity.person], everyOwner: true, serves: [CancelWithoutStress] })

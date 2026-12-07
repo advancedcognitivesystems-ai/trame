@@ -12308,6 +12308,165 @@
     "seal": "e7f4aac64a1d74f2dad9efd7f9c4fcf33714345da3a6b511bda587dfd4dbb493"
   },
   {
+    "node": "commands.Advance",
+    "at": "2026-12-07",
+    "source": "deployed",
+    "value": 1,
+    "fingerprint": "fb3d0098",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "8561ce8cb49721cb212577796baf17ee1da8b439b5edf9fa87f8f87a7f44d2b8"
+  },
+  {
+    "node": "commands.Advance",
+    "at": "2026-12-07",
+    "source": "deployed",
+    "value": 1,
+    "fingerprint": "4447fb2e",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "012067c8aedc050941932b67dce4a91ab360a79be9345dc5ae8e1ae06b091c03"
+  },
+  {
+    "node": "sdlc.CandidateKeepsTheLaws",
+    "at": "2026-12-07",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "197461a0",
+    "code": "b366feec",
+    "engine": "9a44993dd72679f7",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "3a6c8ff55eeca3813bddbddccb7b09244434166b13c5b27a26c285ef78147c81"
+  },
+  {
+    "node": "sdlc.CandidateRunsOnTheMachine",
+    "at": "2026-12-07",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "197461a0",
+    "code": "4c686cf5",
+    "engine": "9a44993dd72679f7",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "d2c3e04e380886df3f7acf8a6061bdb92da362fab00fe5834c054d9b519b9565"
+  },
+  {
+    "node": "sdlc.EngineCandidate",
+    "at": "2026-12-07",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "41f2fb0ddf629db3c1919eab0ea3bb7d75056acbb08b5130a7e7f66c97a5392f",
+    "code": "aeb18a18",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "9a44993dd72679f7",
+    "seal": "3f40c8f04eb742577ce67c2af2972504d1cace933dc750126f2f7c10d3c7892f"
+  },
+  {
+    "node": "sdlc.EngineCandidate",
+    "at": "2026-12-07",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "41f2fb0ddf629db3c1919eab0ea3bb7d75056acbb08b5130a7e7f66c97a5392f",
+    "subject": "sdlc.NextGeneration",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "ec0037945bf461b0ecdd185fa696aedfd91725d9bf006435e4169865eb270f7f"
+  },
+  {
+    "node": "sdlc.GraphPage",
+    "at": "2026-12-07",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "3120532cc0b1d15b7866d62d855c55cb5e34e39b74cdeac4b7c0a364282c55f6",
+    "code": "21d28d90",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "9a44993dd72679f7",
+    "seal": "5a45f0e16e980adcf3976006944bc9b1aa50558ad3e0fc041ad785c4ecd7953a"
+  },
+  {
+    "node": "sdlc.GraphPage",
+    "at": "2026-12-07",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "3120532cc0b1d15b7866d62d855c55cb5e34e39b74cdeac4b7c0a364282c55f6",
+    "subject": "sdlc.NextGeneration",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "76767ecdde729349b0ee11892ce1d12adfe7e6bb4e990a3959edb45fd173db8b"
+  },
+  {
+    "node": "sdlc.GraphPage",
+    "at": "2026-12-07",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "401a598e61e32627c9adfeb4bf40fec5a1f957e0b85701ad4538e8eae597dbaf",
+    "code": "21d28d90",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "9a44993dd72679f7",
+    "seal": "74181e63a4cbae8b5ff0f6179bbede513a685d8ccc00c3f07e02202c473add86"
+  },
+  {
+    "node": "sdlc.GraphPage",
+    "at": "2026-12-07",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "401a598e61e32627c9adfeb4bf40fec5a1f957e0b85701ad4538e8eae597dbaf",
+    "subject": "sdlc.NextGeneration",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f8c3c94e6453816623b809f67e832d938fb3130d8d99352df2e98ac250be6ed6"
+  },
+  {
+    "node": "sdlc.GraphPageOpens",
+    "at": "2026-12-07",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "9b3bca55",
+    "code": "afdbacfe",
+    "engine": "9a44993dd72679f7",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f43970523e66ce63ca7bbc6dc4f3d69fac31a0e25b0b084d6f85a1701b3f63d0"
+  },
+  {
+    "node": "sdlc.GraphPageOpens",
+    "at": "2026-12-07",
+    "source": "check",
+    "value": 1,
+    "fingerprint": "56e7abe3",
+    "code": "afdbacfe",
+    "engine": "9a44993dd72679f7",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "9e0d8bc543d9119b64cd5ef90ae31d1e1c2d836d791df8324f29320d3178fd0a"
+  },
+  {
+    "node": "sdlc.NextGeneration",
+    "at": "2026-12-07",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "8a1c9985",
+    "url": "evidence/shipments/NextGeneration-2026-12-07-8a1c9985.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "f1385a57b3f4478a234fbafe076a65c633d64cfcfbb361cafcc6e499080e7935"
+  },
+  {
+    "node": "sdlc.NextGeneration",
+    "at": "2026-12-07",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "4a6b9cf1",
+    "url": "evidence/shipments/NextGeneration-2026-12-07-4a6b9cf1.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "b4aa50c893c22d3f5bb02c3e275b664cec9a8c526d1bc7e1cb3dfdfa5e84323c"
+  },
+  {
     "node": "sdlc.PullRequestWorkflow",
     "at": "2026-12-07",
     "source": "built",
@@ -12316,8 +12475,8 @@
     "code": "038b6429",
     "by": "claude",
     "signature": "attribution",
-    "engine": "2763550b4a45b92c",
-    "seal": "0a142f44f658f3ef6b220636f462a94d9f05e61dbac5d446ef38ff5cf2680587"
+    "engine": "9a44993dd72679f7",
+    "seal": "9f701998619a5a5aa04f1b2b728330a5ea139b5bdea0b4dc682e519433210af2"
   },
   {
     "node": "sdlc.PullRequestWorkflow",
@@ -12342,6 +12501,17 @@
     "seal": "ba8f66ae1524397e2527a2573e6f27cd8e142b3dcb4b24f7ed19910af7f340fe"
   },
   {
+    "node": "sdlc.RunnersWritten",
+    "at": "2026-12-07",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "f47d93b9",
+    "url": "evidence/shipments/RunnersWritten-2026-12-07-f47d93b9.json",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "1fafaafebcf94b10d789e727b1ea29d452dc8af02bc2f9760dd8b70dc76914fa"
+  },
+  {
     "node": "sdlc.SiteWorkflow",
     "at": "2026-12-07",
     "source": "built",
@@ -12350,8 +12520,8 @@
     "code": "ce1a7631",
     "by": "claude",
     "signature": "attribution",
-    "engine": "2763550b4a45b92c",
-    "seal": "d151fba9377865333e718766ce01a95f8a7d05dd92ee23d5197f6caa36c1d0ba"
+    "engine": "9a44993dd72679f7",
+    "seal": "3cbd1a0ea0b75aa13b103ed0f33f878fe5829e5da4d7f352fcaefb6f6c0b1fec"
   },
   {
     "node": "sdlc.SiteWorkflow",

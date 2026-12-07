@@ -17,7 +17,8 @@ next (a person's breath on their device, the reservations of a database) is desc
 - `src/documents.ts` — an entity kept whole, as one document: the port `Documents`, read migrated and checked, written
   with its version; `DocumentsInPreferences` keeps it in std's preferences.
 - `src/records.ts` — an entity kept as many records: the port `Records` (prepare, find by key, insert, update, count, a
-  transaction), `RecordsInSql` over the ports `SqlDatabase` and `TableDialect`: each entity a table, made ready when a
+  transaction; since 0.8.0 the records whose fields hold given values, `where`, and a record removed, `remove`, each
+  kept to the caller's own), `RecordsInSql` over the ports `SqlDatabase` and `TableDialect`: each entity a table, made ready when a
   deployment prepares it, or the first time it is used (created with what `InitialRecords` gives, or migrated from the
   version it holds, kept in the table of versions; made ready again after a transaction that failed), read back
   checked. `SqliteTables` and `PostgresTables` write the statements; `SqliteInMemory` is a database for scenarios. What

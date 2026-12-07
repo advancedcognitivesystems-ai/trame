@@ -5,6 +5,17 @@ page, and assembles the programs that realise it. Trame's own engine is such a g
 engine compiles that graph and assembles the next one. This guide says how to work in a Trame project without breaking
 what the graph guarantees. The README explains why; this file says how.
 
+## 0. The primary rule: every choice is a strategy of its domain
+
+Whatever the domain (the business, the infrastructure, the communication, the authorization…), the rules are the same:
+abstract the contract at each level of the design (a port, where the choice is made), and when you cannot choose once
+for all, or someone could choose otherwise, the options are its **strategies** (its realizations, in a library when
+they are generic) and a **binding** of the project says which one applies where, with its reasons (an ADR). A value
+chosen among options is a `decision`; a way of doing is a strategy. Start with a standard format and a local engine; a
+remote engine is one more strategy of the same port, written only when a product needs it. A body that switches on the
+word of a decision is a strategy hidden in it (a law will refuse it). Trame's graph states the rule as its goal
+`StrategiesOfTheirDomain` and its ADR `EveryChoiceAStrategy`; section 5 ("A choice is a concept") says how.
+
 ## 1. Where things are
 
 | Path | What it is | Who writes it |
@@ -532,7 +543,8 @@ name it is kept under (`keptAs`), and the `changes` its owner decided since a ve
   version, its migrations. The code names the entity, never a table, a column or a key in a text.
 - **Kept whole** (one value: a person's breath): the port `Documents`, `DocumentsInPreferences` keeps it in std's
   preferences as JSON with its version; read migrated and checked, or nothing.
-- **Kept as many** (records): the port `Records` (`prepare`, `find`, `insert`, `update`, `count`, `transaction`);
+- **Kept as many** (records): the port `Records` (`prepare`, `find`, `insert`, `update`, `count`, `transaction`; since
+  data 0.8.0 `where`, the records whose fields hold given values, and `remove`, each kept to the caller's own);
   `RecordsInSql` over the ports `SqlDatabase` (a database: the library's `SqliteInMemory` for scenarios, a product's
   own in a file or a server) and `TableDialect` (`SqliteTables`, `PostgresTables`), what a new table starts with by
   `InitialRecords` (`StartEmpty`, or the product's). A deployment runs an entry point of the SDLC that `prepare`s each
@@ -588,7 +600,27 @@ schedule or a message: nobody, the platform calls it). `docs/callers.md` (view `
 - The example proves it (`SignedInDrivers`): drivers sign up (`POST /accounts`) and sign in (`POST /sessions`) for
   `Anyone`; a driver reads their own reservation and nobody else's; support's agents (`SupportAgents`, `admits:
   ["support"]`, `everyOwner`) read any once an operator grants the role.
-- Next (C7, part 2): relations (ReBAC), attributes (ABAC), how rules combine, engines that decide elsewhere.
+- **Rules that guard a call** (C7 part 2, g154, access 0.2.0): an entry point names its guards, in their order:
+  `guards: [permit(NotStartedYet), deny(OnAnUltraCharger)]` (`permit` and `deny` from `#trame/kinds/entry-point`). A
+  guard's rule is a function that realizes libs/access's `Guarding` (`({ caller, request }) => boolean |
+  Promise<boolean>`: it may read and know the time, never write), which scenarios verify, or a requirement whose
+  criteria play it. The assembly builds each rule with the program and writes their effects and order with what the
+  audience admits (`Admitted.guards`); the component hands them to the admission, which asks them within the caller's
+  scope (a rule that applies gives its effect, one that does not NotApplicable, one that fails Indeterminate extended by
+  its effect, as XACML 3.0 says) and combines their decisions by the product's strategy of `Combining` (XACML 3.0's
+  algorithms: `DenyOverrides`, `PermitOverrides`, `FirstApplicable`, `DenyUnlessPermit`, `PermitUnlessDeny`); anything
+  but Permit refuses (403). Guards for an audience that identifies nobody are an error (`guards-without-caller`), and
+  so is a guard whose rule is neither a requirement nor a function (`guard-not-a-rule`).
+- **Relations** (ReBAC, access 0.2.0), as Zanzibar keeps them: the product's model in OpenFGA's JSON (schema 1.1:
+  direct, computed, through a related object, union, intersection, difference) answers `RelationsModel`; the links are
+  records of `Relationship`, in Zanzibar's notation (`object#relation@user`); `RelationsHere` checks them on the
+  records, to the depth OpenFGA's server allows. A server of OpenFGA is one more strategy of `Relations`, written when a
+  product needs it (the primary rule, section 0). The example: its operators `relate` a manager to a station and a
+  reservation to its station; `StationManagers` read the reservations at their station (`ReadStationReservation`,
+  `permit(ManagerOfItsStation)`); support cancels for a driver (`CancelForADriver`, `permit(NotStartedYet)`,
+  `deny(OnAnUltraCharger)`), the rules combined by deny-overrides (`RulesOfTheService`); scenario `GuardedByRules`.
+- Next: engines that decide elsewhere (a server of OpenFGA, a decision point of XACML), each one more strategy, when a
+  product needs one; a law that refuses a strategy hidden in a body (section 0).
 - A webhook is called by another system that identifies itself: an audience of its own that carries an identity, never
   `TheSystem`.
 

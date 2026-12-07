@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 94 |
+| trame | 0 | 0 | 2 | 97 |
 
 <a id="trame"></a>
 
@@ -57,6 +57,7 @@
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
+| [Version 0.8.0](releases.md#R0_8_0) | Release |  |
 | [What the library's scenarios check](scenarios.md#DataChecks) | Message catalog |  |
 | [What the library's scenarios are given](scenarios.md#DataGiven) | Decision |  |
 | [Documents kept in the preferences](scenarios.md#DocumentsKept) | Scenario | **held** |
@@ -67,6 +68,7 @@
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | Environment |  |
 | [Records kept in SQL](scenarios.md#RecordsKept) | Scenario | **held** |
 | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | Scenario | **held** |
+| [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | Scenario | **held** |
 | [Records seeded](scenarios.md#RecordsSeeded) | Scenario | **held** |
 | [Tables seeded, in memory](scenarios.md#SeededForScenarios) | Technical choice | **held** |
 | [Seeded tables](scenarios.md#SeededTables) | Environment |  |
@@ -86,6 +88,7 @@
 | [A loan](shelves.md#Loan) | Entity | **held** |
 | [Shelves](shelves.md#Shelves) | Vocabulary |  |
 | [A column added](sql.md#AddColumn) | Syntax element | **held** |
+| [Conditions together](sql.md#AllConditions) | Syntax element | **held** |
 | [Column definition](sql.md#ColumnDefinition) | Syntax element | **held** |
 | [Condition on a column](sql.md#ColumnEquals) | Syntax element | **held** |
 | [A column with no value](sql.md#ColumnIsNull) | Syntax element | **held** |

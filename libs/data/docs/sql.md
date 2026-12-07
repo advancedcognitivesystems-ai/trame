@@ -10,7 +10,7 @@
 
 ### PostgreSQL's dialect
 
-`PostgresSql` · `src/sql.ts:71`
+`PostgresSql` · `src/sql.ts:72`
 
 How PostgreSQL names the parameters of a statement, types its columns, and knows a table exists.
 
@@ -47,6 +47,7 @@ Source: ISO/IEC 9075 (SQL): SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER 
 | `open` | `(` | Opens a list of columns, of values or of definitions |
 | `close` | `)` | Closes it |
 | `equals` | `=` | Compares a column with a value, or gives it one |
+| `and` | `AND` | Joins two conditions: a row meets both |
 | `select` | `SELECT` | Reads columns |
 | `from` | `FROM` | Names the table read |
 | `where` | `WHERE` | Introduces the condition the rows must meet |
@@ -70,14 +71,14 @@ Source: ISO/IEC 9075 (SQL): SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER 
 
 - Maintained by: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
-- Defines: [A column added](#AddColumn), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Counting the rows that meet a condition](#CountRowsWhere), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
-- Used by: [A column added](#AddColumn), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Counting the rows that meet a condition](#CountRowsWhere), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
+- Defines: [A column added](#AddColumn), [Conditions together](#AllConditions), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Counting the rows that meet a condition](#CountRowsWhere), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
+- Used by: [A column added](#AddColumn), [Conditions together](#AllConditions), [Column definition](#ColumnDefinition), [Condition on a column](#ColumnEquals), [A column with no value](#ColumnIsNull), [Count](#CountRows), [Counting the rows that meet a condition](#CountRowsWhere), [Table creation](#CreateTable), [Deletion](#DeleteRows), [A column dropped](#DropColumn), [Insertion](#InsertRow), [A column renamed](#RenameColumn), [Selection](#SelectRows), [List](#SqlList), [Update](#UpdateRows)
 
 <a id="Sqlite"></a>
 
 ### SQLite
 
-`Sqlite` · `src/sql.ts:90`
+`Sqlite` · `src/sql.ts:91`
 
 A database in a file, or in memory; its transactions; a connection that refuses to write.
 
@@ -100,7 +101,7 @@ Source: SQLite: In-Memory Databases; SQL As Understood By SQLite (BEGIN, COMMIT,
 
 ### SQLite's dialect
 
-`SqliteSql` · `src/sql.ts:53`
+`SqliteSql` · `src/sql.ts:54`
 
 How SQLite names the parameters of a statement, types its columns, and knows a table exists.
 
@@ -125,7 +126,7 @@ Source: SQLite: SQL As Understood By SQLite, Parameters (?); Datatypes In SQLite
 
 ### A column added
 
-`AddColumn` · `src/sql.ts:186` · status: **held**
+`AddColumn` · `src/sql.ts:200` · status: **held**
 
 A table gains a column, by its definition: empty in every row.
 
@@ -141,11 +142,32 @@ Section: ALTER TABLE … ADD COLUMN
 - Defined by: [SQL](#Sql)
 - Used by: [PostgreSQL's tables](records.md#PostgresTables), [SQLite's tables](records.md#SqliteTables)
 
+<a id="AllConditions"></a>
+
+### Conditions together
+
+`AllConditions` · `src/sql.ts:138` · status: **held**
+
+Conditions joined: a row meets them all (since data 0.8.0).
+
+Section: Boolean value expressions
+
+| Input | Writes | Checked |
+|---|---|---|
+| `["object = ?","relation = ?"]` | `"object = ? AND relation = ?"` | held |
+| `["id = ?"]` | `"id = ?"` | held |
+
+- Owner: trame
+- Parameters: `standard` ← [SQL](#Sql)
+- Body: inline, in the declaration
+- Defined by: [SQL](#Sql)
+- Used by: [PostgreSQL's tables](records.md#PostgresTables), [SQLite's tables](records.md#SqliteTables)
+
 <a id="ColumnDefinition"></a>
 
 ### Column definition
 
-`ColumnDefinition` · `src/sql.ts:151` · status: **held**
+`ColumnDefinition` · `src/sql.ts:165` · status: **held**
 
 A column, its type, then PRIMARY KEY for the key of its table (and REFERENCES when it is the key of a row of another table), NOT NULL for one that always has a value, nothing for one that may have none.
 
@@ -168,7 +190,7 @@ Section: CREATE TABLE: column definitions and constraints
 
 ### Condition on a column
 
-`ColumnEquals` · `src/sql.ts:124` · status: **held**
+`ColumnEquals` · `src/sql.ts:125` · status: **held**
 
 A column equal to a parameter.
 
@@ -189,7 +211,7 @@ Section: Comparison predicates
 
 ### A column with no value
 
-`ColumnIsNull` · `src/sql.ts:137` · status: **held**
+`ColumnIsNull` · `src/sql.ts:151` · status: **held**
 
 The condition a row meets when a column has no value.
 
@@ -209,7 +231,7 @@ Section: Null predicate
 
 ### Count
 
-`CountRows` · `src/sql.ts:226` · status: **held**
+`CountRows` · `src/sql.ts:240` · status: **held**
 
 The number of rows of a table, under a name.
 
@@ -229,7 +251,7 @@ Section: SELECT with an aggregate function
 
 ### Counting the rows that meet a condition
 
-`CountRowsWhere` · `src/sql.ts:239` · status: **held**
+`CountRowsWhere` · `src/sql.ts:253` · status: **held**
 
 The number of the rows of a table that meet a condition, under a name (since data 0.7.0: a caller's own).
 
@@ -249,7 +271,7 @@ Section: SELECT with an aggregate function and WHERE
 
 ### Table creation
 
-`CreateTable` · `src/sql.ts:171` · status: **held**
+`CreateTable` · `src/sql.ts:185` · status: **held**
 
 A table and the definitions of its columns, unless it exists.
 
@@ -269,7 +291,7 @@ Section: CREATE TABLE
 
 ### Deletion
 
-`DeleteRows` · `src/sql.ts:298` · status: **held**
+`DeleteRows` · `src/sql.ts:312` · status: **held**
 
 The rows of a table that meet a condition, removed.
 
@@ -289,7 +311,7 @@ Section: DELETE
 
 ### A column dropped
 
-`DropColumn` · `src/sql.ts:213` · status: **held**
+`DropColumn` · `src/sql.ts:227` · status: **held**
 
 A column of a table goes, with its values.
 
@@ -309,7 +331,7 @@ Section: ALTER TABLE … DROP COLUMN
 
 ### Insertion
 
-`InsertRow` · `src/sql.ts:253` · status: **held**
+`InsertRow` · `src/sql.ts:267` · status: **held**
 
 A row: its columns, then one parameter for each.
 
@@ -329,7 +351,7 @@ Section: INSERT
 
 ### PostgreSQL parameter
 
-`PostgresParameter` · `src/sql.ts:326` · status: **held**
+`PostgresParameter` · `src/sql.ts:340` · status: **held**
 
 A dollar sign, then the number of the parameter: the parameter at index 0 is $1.
 
@@ -350,7 +372,7 @@ Section: Positional parameters ($n)
 
 ### A column renamed
 
-`RenameColumn` · `src/sql.ts:199` · status: **held**
+`RenameColumn` · `src/sql.ts:213` · status: **held**
 
 A column of a table takes another name; its values stay.
 
@@ -370,7 +392,7 @@ Section: ALTER TABLE … RENAME COLUMN
 
 ### Selection
 
-`SelectRows` · `src/sql.ts:268` · status: **held**
+`SelectRows` · `src/sql.ts:282` · status: **held**
 
 Columns of the rows of a table that meet a condition.
 
@@ -390,7 +412,7 @@ Section: SELECT
 
 ### SQLite parameter
 
-`SqliteParameter` · `src/sql.ts:313` · status: **held**
+`SqliteParameter` · `src/sql.ts:327` · status: **held**
 
 Every parameter is a question mark, whatever its index: its value is the next one given.
 
@@ -411,7 +433,7 @@ Section: Parameters (?)
 
 ### List
 
-`SqlList` · `src/sql.ts:111` · status: **held**
+`SqlList` · `src/sql.ts:112` · status: **held**
 
 Items separated by a comma and a space.
 
@@ -431,7 +453,7 @@ Section: Lists of columns and values
 
 ### Update
 
-`UpdateRows` · `src/sql.ts:283` · status: **held**
+`UpdateRows` · `src/sql.ts:297` · status: **held**
 
 Columns given new values, in the rows of a table that meet a condition.
 

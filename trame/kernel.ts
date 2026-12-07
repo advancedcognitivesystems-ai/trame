@@ -959,7 +959,7 @@ export interface KindDef<N extends string, F extends Fields, E extends Edges> {
   /** When wiring: what this node gives (a decision gives its value, a rule its function). By default: its body called with its dependencies. */
   provide?(self: SelfOf<F, E>, ctx: WireContext): unknown
   /** When an assembled component starts: what it does with its entry points. */
-  start?(self: SelfOf<F, E>, entries: { node: View; value: unknown }[], ctx: WireContext): Promise<unknown>
+  start?(self: SelfOf<F, E>, entries: { node: View; value: unknown; guards?: readonly unknown[] }[], ctx: WireContext): Promise<unknown>
   summary?(selves: SelfOf<F, E>[], g: Graph): string | undefined
 }
 

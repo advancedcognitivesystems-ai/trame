@@ -114,6 +114,8 @@ export const DataChecks = catalog({
     seeded: () => "Where a binding seeds it, a table created starts with the records its entity declares: each found, and counted",
     rowNotConforming: () => "A row that does not keep its description is nothing",
     ownRecordsOnly: () => "Within a person's scope, a record of someone else's is found by nothing, counted out, left as it was and never written for them; the person's own is found, counted, and never given to someone else",
+    readByFields: () => "The records whose field holds a value are read together, and no other",
+    removed: () => "A record removed is found by nothing, and read with the others no more",
     everyOwnersRecords: () => "Within a scope that reaches every owner's records, and outside any scope, each record is found and counted",
     postgresWrites: () => "PostgreSQL's statements name their parameters by position, type a number as double precision, and ask the information schema whether a table exists",
   }),
@@ -145,6 +147,8 @@ export const DataGiven = decision<{
     wrong: { title: string; row: (string | number | null)[] }
     another: string
   }
+  /** Books put on the shelf being read, and one on the shelf of books read. */
+  shelved: { reading: string[]; read: string }
   /** A reader, someone else, a book lent to the reader, one lent to the other, one the reader would lend to the other. */
   loans: { reader: string; other: string; mine: string; theirs: string; another: string }
   /** What PostgreSQL's tables write for the book: its table, a book found, updated, a column added, whether it exists. */
@@ -172,6 +176,7 @@ export const DataGiven = decision<{
       wrong: { title: "Lost Illusions", row: ["Lost Illusions", 780, "lost", null] },
       another: "lent_books",
     },
+    shelved: { reading: ["Villette", "Shirley"], read: "Cranford" },
     loans: { reader: "ada", other: "grace", mine: "Middlemarch", theirs: "Persuasion", another: "Emma" },
     postgres: {
       create: "CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER)",
@@ -347,11 +352,40 @@ export const RecordsKeptToTheirOwner = scenario({
       const refused = await records.insert(loans, { book: another, reader: other }).then(() => false, () => true)
       await records.update(loans, theirs, { reader })
       const given = await records.update(loans, mine, { reader: other }).then(() => false, () => true)
-      return { own: await records.find(loans, mine), others: await records.find(loans, theirs), count: await records.count(loans), refused, given }
+      await records.remove(loans, theirs)
+      const listed = [...await records.where(loans, { reader: other }), ...await records.where(loans, { reader })]
+      return {
+        own: await records.find(loans, mine), others: await records.find(loans, theirs), count: await records.count(loans), refused, given,
+        listed: listed.map((l) => l.book),
+      }
     })
-    check(checks.ownRecordsOnly(), seen.own?.reader === reader && seen.others === undefined && seen.count === counts.one && seen.refused && seen.given)
+    check(checks.ownRecordsOnly(), seen.own?.reader === reader && seen.others === undefined && seen.count === counts.one && seen.refused && seen.given &&
+      JSON.stringify(seen.listed) === JSON.stringify([mine]))
     const everyOwner = await scope.within(as(true), async () => ({ others: await records.find(loans, theirs), count: await records.count(loans) }))
     const outside = await records.find(loans, theirs)
     check(checks.everyOwnersRecords(), everyOwner.others?.reader === other && outside?.reader === other && everyOwner.count === (await records.count(loans)))
+  },
+})
+
+/**
+ * Records read by their fields, and removed
+ * Books inserted on two shelves: those of one shelf are read together, by the field that holds it; one removed is found
+ * by nothing, and the shelf holds one less (data 0.8.0).
+ */
+export const RecordsReadByFields = scenario({
+  owner: "trame",
+  verifies: [RecordsInSql, SqliteTables],
+  env: Test,
+  deps: { records: Records, books: Book, given: DataGiven, checks: DataChecks, counts: Counts },
+  body: ({ records, books, given, checks, counts }) => async (check) => {
+    const { reading, read } = given.shelved
+    for (const title of reading) await records.insert(books, { title, pages: given.book.pages, shelf: given.book.shelf })
+    await records.insert(books, { title: read, pages: given.book.pages, shelf: given.table.other.shelf })
+    const onTheShelf = (await records.where(books, { shelf: given.book.shelf })).map((b) => b.title)
+    check(checks.readByFields(), reading.every((t) => onTheShelf.includes(t)) && !onTheShelf.includes(read))
+    const [removed] = reading
+    await records.remove(books, removed)
+    const left = await records.where(books, { shelf: given.book.shelf })
+    check(checks.removed(), (await records.find(books, removed)) === undefined && left.length === onTheShelf.length - counts.one)
   },
 })

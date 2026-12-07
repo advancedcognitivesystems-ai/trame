@@ -98,7 +98,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 6 December 2026 by claude, fingerprint `7c1c4b93be9892ee2766125fa47201315d977da6b3f68387b7fc37a4bae30dfc`.
+Built 7 December 2026 by claude, fingerprint `bc228456e80df9e2c026bc14b46a27aa355e376eb0062b41a687c9f704db69ed`.
 
 Shipped by [The next version](#NextVersion) 9 November 2026, fingerprint `ea2c3c5d89c39e767980c8639d9f7a092c51b8815e805979d8ea9986c2f31124`.
 
@@ -123,6 +123,8 @@ Shipped by [The next version](#NextVersion) 27 November 2026, fingerprint `fbfd1
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `10e401696c5eed6bfb53d585a66ff43c68aa5e1f7b5506ebe369de06c0af2c33`.
 
 Shipped by [The next version](#NextVersion) 6 December 2026, fingerprint `7c1c4b93be9892ee2766125fa47201315d977da6b3f68387b7fc37a4bae30dfc`.
+
+Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `bc228456e80df9e2c026bc14b46a27aa355e376eb0062b41a687c9f704db69ed`.
 
 - Owner: trame
 - A version of the project: true
@@ -151,10 +153,11 @@ A version of the library of data, for the projects that import it: shipped by tr
 | [Records kept in SQL](scenarios.md#RecordsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [PostgreSQL's statements](scenarios.md#PostgresStatements) | **held** | [Its functions verified](#FunctionsVerified), for [PostgreSQL's tables](records.md#PostgresTables) |
 | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | **held** | [Its functions verified](#FunctionsVerified), for [Records in SQL](records.md#RecordsInSql) |
+| [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | **held** | [Its functions verified](#FunctionsVerified), for [Records in SQL](records.md#RecordsInSql) |
 | [Records seeded](scenarios.md#RecordsSeeded) | **held** | [Its functions verified](#FunctionsVerified), for [The records its entity starts with](records.md#SeedOfTheEntity) |
 | [What a shipment stores migrates](obligations.md#Migrated) | **held** | [Its requirements held](#RequirementsServed), for [A value of the description it is of](documents.md#Conforms) |
 
-Shipped 6 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-06-4262fb1e.json`.
+Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-07-f3e9e767.json`.
 
 - Owner: trame
 - Ships: [The library of data](#TheLibrary)
@@ -175,7 +178,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-07-455bafb1.json`.
+Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-07-0cef7ea9.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

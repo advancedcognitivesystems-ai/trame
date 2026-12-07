@@ -4388,10 +4388,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "data",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/data/releases/0.7.0"
+        "at": "../../libs/data/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -4433,10 +4433,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g153"
+        "at": "../../generations/g154"
       },
       "diagnostics": []
     },
@@ -7905,7 +7905,7 @@
       },
       "result": {
         "path": "src",
-        "code": "6d721176"
+        "code": "f873142b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

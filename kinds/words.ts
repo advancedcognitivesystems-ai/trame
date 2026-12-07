@@ -653,6 +653,14 @@ const body = () => ({
   componentAdmitsNobody: (component: string, entry: string) =>
     `“${component}” does not start: “${entry}” is for callers it must identify, and it depends on no admission`,
   audienceAdmitsUnidentified: () => "Admits roles but carries no identity: a role is held by someone identified (carries: [Identity.person])",
+  entryPointGuards: () => "Guards",
+  entryPointGuardEffect: () => "Effect",
+  entryPointGuardRule: () => "Rule",
+  entryPointPermits: () => "permits",
+  entryPointDenies: () => "denies",
+  entryPointGuardNotARule: (named: string) => `A guard names “${named}”, which is no rule of the graph: a guard's rule is a requirement (a body with its criteria) or a function (which scenarios verify)`,
+  entryPointGuardsWithoutCaller: (audience: string) =>
+    `Has guards, but its audience “${audience}” identifies nobody: no admission runs them; guard an entry point for callers who carry an identity`,
   audienceCarriesUnknown: (word: string) => `Carries ${word}, which is no identity a caller may carry (a person, a tenant)`,
   entryPointFromNetwork: () => "a network: whoever is on it",
   entryPointFromMachine: () => "a machine: whoever has a terminal there",

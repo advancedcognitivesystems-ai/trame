@@ -1,0 +1,33 @@
+/** Judgment · Releases */
+
+// Written by trame release at each version, from the releases already here and the one it freezes: do not edit. A
+// release's own record is written after its sources are copied, so it is not in its own copy.
+
+import { release } from "#trame/kinds/release"
+import { EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold } from "./product"
+
+/**
+ * Version 0.1.0
+ */
+export const R0_1_0 = release({
+  owner: "trame",
+  version: "0.1.0",
+  date: "2026-12-01",
+  what: "Everything that judges, out of std (P4): the families of obligations, the rules, the ways of judging harder (Hardening, Raising), the effects (Effects, PlatformEffects, Commands) and the seal of evidence (Signatures, Attribution)",
+  fingerprint: "0b873adac2fa8bc0",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.2.0
+ */
+export const R0_2_0 = release({
+  owner: "trame",
+  version: "0.2.0",
+  date: "2026-12-06",
+  what: "The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)",
+  fingerprint: "c938ecab4d82b779",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

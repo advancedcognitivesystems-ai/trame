@@ -122,3 +122,16 @@ export const R0_7_0 = release({
   language: "shared",
   serves: [DataDescribedOnce],
 })
+
+/**
+ * Version 0.8.0
+ */
+export const R0_8_0 = release({
+  owner: "trame",
+  version: "0.8.0",
+  date: "2026-12-07",
+  what: "Records read by their fields (where) and removed (remove), each kept to the caller's own",
+  fingerprint: "4fa0acfdc1a2951c",
+  language: "shared",
+  serves: [DataDescribedOnce],
+})

@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 153
+- Version: 154
 - How it joins the graph: language
-- Its path: ../../generations/g153
+- Its path: ../../generations/g154
 - Serves: Data described once
 
 ### The people of the repository
@@ -193,7 +193,7 @@ Port · `InitialRecords`
 Port · `Records`
 
 - Owner: trame
-- Declared effects: { prepare: write, find: read, insert: write, update: write, count: read, transaction: write }
+- Declared effects: { prepare: write, find: read, insert: write, update: write, where: read, remove: write, count: read, transaction: write }
 
 ### A database of SQL
 
@@ -214,10 +214,10 @@ Port · `TableDialect`
 Function · `PostgresTables` · **held**
 
 - Owner: trame
-- Parameters: { types: sql.PostgresSql, parameter: sql.PostgresParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, countRowsWhere: sql.CountRowsWhere, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
+- Parameters: { types: sql.PostgresSql, parameter: sql.PostgresParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, countRowsWhere: sql.CountRowsWhere, allConditions: sql.AllConditions, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
 - Serves: Data described once
 - Implements: A dialect of SQL, for tables
-- Depends on: PostgreSQL's dialect, PostgreSQL parameter, Column definition, Table creation, Count, Counting the rows that meet a condition, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
+- Depends on: PostgreSQL's dialect, PostgreSQL parameter, Column definition, Table creation, Count, Counting the rows that meet a condition, Conditions together, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
 
 ### Records in SQL
 
@@ -242,10 +242,10 @@ Function · `SeedOfTheEntity` · **held**
 Function · `SqliteTables` · **held**
 
 - Owner: trame
-- Parameters: { types: sql.SqliteSql, parameter: sql.SqliteParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, countRowsWhere: sql.CountRowsWhere, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
+- Parameters: { types: sql.SqliteSql, parameter: sql.SqliteParameter, definition: sql.ColumnDefinition, createTable: sql.CreateTable, countRows: sql.CountRows, countRowsWhere: sql.CountRowsWhere, allConditions: sql.AllConditions, insertRow: sql.InsertRow, selectRows: sql.SelectRows, updateRows: sql.UpdateRows, deleteRows: sql.DeleteRows, addColumn: sql.AddColumn, renameColumn: sql.RenameColumn, dropColumn: sql.DropColumn, columnEquals: sql.ColumnEquals, isNull: sql.ColumnIsNull, commands: judgment/effects.Commands, versions: records.VersionsTable, counts: std/algebra.Counts }
 - Serves: Data described once
 - Implements: A dialect of SQL, for tables
-- Depends on: SQLite's dialect, SQLite parameter, Column definition, Table creation, Count, Counting the rows that meet a condition, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
+- Depends on: SQLite's dialect, SQLite parameter, Column definition, Table creation, Count, Counting the rows that meet a condition, Conditions together, Insertion, Selection, Update, Deletion, A column added, A column renamed, A column dropped, Condition on a column, A column with no value, The table of versions
 
 ### No records to start with
 
@@ -380,6 +380,18 @@ Release · `R0_7_0`
 - Language: shared
 - Serves: Data described once
 
+### Version 0.8.0
+
+Release · `R0_8_0`
+
+- Released by: trame
+- Version: 0.8.0
+- Released on: 2026-12-07
+- What changes: Records read by their fields (where) and removed (remove), each kept to the caller's own
+- Fingerprint: 4fa0acfdc1a2951c
+- Language: shared
+- Serves: Data described once
+
 ## Data · Scenarios
 
 ### What the library's scenarios are given
@@ -387,7 +399,7 @@ Release · `R0_7_0`
 Decision · `DataGiven`
 
 - Decided by: trame
-- Value: { book: { title: Middlemarch, pages: 880, shelf: reading }, older: { version: an older version, value: { heading: Middlemarch, pages: 880, shelf: reading, mood: patient }, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood } }, wrong: { title: Middlemarch, pages: eight hundred, shelf: reading }, { title: Middlemarch, pages: 880, shelf: lost }, unknown: a version nobody deployed, table: { version: an older version, fields: { heading: { type: text }, pages: { type: number }, shelf: { type: text }, mood: { type: text } }, key: heading, row: Middlemarch, 880, reading, patient, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood }, { op: add, field: lent }, other: { title: Persuasion, pages: 249, shelf: read }, pages: 250, count: 2, wrong: { title: Lost Illusions, row: Lost Illusions, 780, lost, none }, another: lent_books }, loans: { reader: ada, other: grace, mine: Middlemarch, theirs: Persuasion, another: Emma }, postgres: { create: CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER), find: SELECT title, pages, shelf, lent FROM books WHERE title = $1, update: UPDATE books SET pages = $1 WHERE title = $2, add: ALTER TABLE books ADD COLUMN lent INTEGER, exists: SELECT table_name FROM information_schema.tables WHERE table_name = $1, field: pages } }
+- Value: { book: { title: Middlemarch, pages: 880, shelf: reading }, older: { version: an older version, value: { heading: Middlemarch, pages: 880, shelf: reading, mood: patient }, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood } }, wrong: { title: Middlemarch, pages: eight hundred, shelf: reading }, { title: Middlemarch, pages: 880, shelf: lost }, unknown: a version nobody deployed, table: { version: an older version, fields: { heading: { type: text }, pages: { type: number }, shelf: { type: text }, mood: { type: text } }, key: heading, row: Middlemarch, 880, reading, patient, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood }, { op: add, field: lent }, other: { title: Persuasion, pages: 249, shelf: read }, pages: 250, count: 2, wrong: { title: Lost Illusions, row: Lost Illusions, 780, lost, none }, another: lent_books }, shelved: { reading: Villette, Shirley, read: Cranford }, loans: { reader: ada, other: grace, mine: Middlemarch, theirs: Persuasion, another: Emma }, postgres: { create: CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER), find: SELECT title, pages, shelf, lent FROM books WHERE title = $1, update: UPDATE books SET pages = $1 WHERE title = $2, add: ALTER TABLE books ADD COLUMN lent INTEGER, exists: SELECT table_name FROM information_schema.tables WHERE table_name = $1, field: pages } }
 
 ### The library's scenarios keep what they write as a product would
 
@@ -504,6 +516,16 @@ Scenario · `RecordsKeptToTheirOwner` · **held**
 - Verifies: Records in SQL, SQLite's tables
 - In: Test
 - Depends on: Records, A loan, What the library's scenarios are given, What the library's scenarios check
+
+### Records read by their fields, and removed
+
+Scenario · `RecordsReadByFields` · **held**
+
+- Owner: trame
+- Parameters: { records: records.Records, books: shelves.Book, given: scenarios.DataGiven, checks: scenarios.DataChecks, counts: std/algebra.Counts }
+- Verifies: Records in SQL, SQLite's tables
+- In: Test
+- Depends on: Records, A book, What the library's scenarios are given, What the library's scenarios check
 
 ### Records seeded
 
@@ -648,7 +670,7 @@ Standard · `Sql`
 - Maintained by: trame
 - Source: ISO/IEC 9075 (SQL): SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER TABLE; CREATE TABLE IF NOT EXISTS and ALTER TABLE … RENAME COLUMN, … DROP COLUMN, as SQLite (3.35 on) and PostgreSQL both accept them
 - Address: https://www.postgresql.org/docs/current/sql-commands.html
-- Constants: { space: { value:  , meaning: Separates the words of a statement }, comma: { value: ,, meaning: Separates the items of a list (columns, values, definitions) }, open: { value: (, meaning: Opens a list of columns, of values or of definitions }, close: { value: ), meaning: Closes it }, equals: { value: =, meaning: Compares a column with a value, or gives it one }, select: { value: SELECT, meaning: Reads columns }, from: { value: FROM, meaning: Names the table read }, where: { value: WHERE, meaning: Introduces the condition the rows must meet }, insertInto: { value: INSERT INTO, meaning: Adds a row to a table }, values: { value: VALUES, meaning: Introduces the values of the row }, update: { value: UPDATE, meaning: Changes rows of a table }, set: { value: SET, meaning: Introduces the columns changed }, deleteFrom: { value: DELETE FROM, meaning: Removes rows of a table }, createTable: { value: CREATE TABLE IF NOT EXISTS, meaning: Creates a table, unless it exists }, alterTable: { value: ALTER TABLE, meaning: Changes a table }, addColumn: { value: ADD COLUMN, meaning: Gives a table a column, empty in every row }, renameColumn: { value: RENAME COLUMN, meaning: Gives a column another name, its values kept }, to: { value: TO, meaning: Introduces the new name }, dropColumn: { value: DROP COLUMN, meaning: Removes a column, and its values }, primaryKey: { value: PRIMARY KEY, meaning: The column that identifies a row }, notNull: { value: NOT NULL, meaning: A column that always has a value }, isNull: { value: IS NULL, meaning: A column that has no value }, references: { value: REFERENCES, meaning: A column whose value is the key of a row of another table }, countAll: { value: count(*), meaning: The number of rows }, as: { value: AS, meaning: Names a result column } }
+- Constants: { space: { value:  , meaning: Separates the words of a statement }, comma: { value: ,, meaning: Separates the items of a list (columns, values, definitions) }, open: { value: (, meaning: Opens a list of columns, of values or of definitions }, close: { value: ), meaning: Closes it }, equals: { value: =, meaning: Compares a column with a value, or gives it one }, and: { value: AND, meaning: Joins two conditions: a row meets both }, select: { value: SELECT, meaning: Reads columns }, from: { value: FROM, meaning: Names the table read }, where: { value: WHERE, meaning: Introduces the condition the rows must meet }, insertInto: { value: INSERT INTO, meaning: Adds a row to a table }, values: { value: VALUES, meaning: Introduces the values of the row }, update: { value: UPDATE, meaning: Changes rows of a table }, set: { value: SET, meaning: Introduces the columns changed }, deleteFrom: { value: DELETE FROM, meaning: Removes rows of a table }, createTable: { value: CREATE TABLE IF NOT EXISTS, meaning: Creates a table, unless it exists }, alterTable: { value: ALTER TABLE, meaning: Changes a table }, addColumn: { value: ADD COLUMN, meaning: Gives a table a column, empty in every row }, renameColumn: { value: RENAME COLUMN, meaning: Gives a column another name, its values kept }, to: { value: TO, meaning: Introduces the new name }, dropColumn: { value: DROP COLUMN, meaning: Removes a column, and its values }, primaryKey: { value: PRIMARY KEY, meaning: The column that identifies a row }, notNull: { value: NOT NULL, meaning: A column that always has a value }, isNull: { value: IS NULL, meaning: A column that has no value }, references: { value: REFERENCES, meaning: A column whose value is the key of a row of another table }, countAll: { value: count(*), meaning: The number of rows }, as: { value: AS, meaning: Names a result column } }
 - Serves: Data described once
 
 ### SQLite
@@ -680,6 +702,18 @@ Syntax element · `AddColumn` · **held**
 - Marks: {  }
 - Parameters: { standard: sql.Sql }
 - Examples: { input: refunds, at TEXT, output: ALTER TABLE refunds ADD COLUMN at TEXT }
+- Defined by: SQL
+- Depends on: SQL
+
+### Conditions together
+
+Syntax element · `AllConditions` · **held**
+
+- Owner: trame
+- Section: Boolean value expressions
+- Marks: {  }
+- Parameters: { standard: sql.Sql }
+- Examples: { input: object = ?, relation = ?, output: object = ? AND relation = ? }, { input: id = ?, output: id = ? }
 - Defined by: SQL
 - Depends on: SQL
 

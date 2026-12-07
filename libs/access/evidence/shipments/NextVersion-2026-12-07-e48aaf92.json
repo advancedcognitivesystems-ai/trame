@@ -1,0 +1,300 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-07",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "3bfe3a7c9226d76d6c2e22ef9c6b0c9db64cdff61c706e83b668f14822f9d696"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-07",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505",
+          "code": "0592296e",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "2763550b4a45b92c",
+          "seal": "25257e81f8d732ffb40be985867ea3e60e5351ef97c7e6d281378aba4ab94e12"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-07",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "7dbde11843963d859d1dda2fe3caf68ca3bb02fbce66d7b55b3f8838cd46795d"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-07",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "3bfe3a7c9226d76d6c2e22ef9c6b0c9db64cdff61c706e83b668f14822f9d696",
+          "code": "c1e43232",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "2763550b4a45b92c",
+          "seal": "a4aa235bf6878f2e023d996ec7daac7827cbc1aff127b7242a902f9a49a7bd6e"
+        }
+      ]
+    },
+    {
+      "node": "admission.CheckedBeforeTheBody",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "admission.AdmittedByRoles"
+    },
+    {
+      "node": "combining.CombiningChosenByTheProduct",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "combining.Combining"
+    },
+    {
+      "node": "relations.RelationsAsZanzibar",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "relations.Relations"
+    },
+    {
+      "node": "scenarios.PlayedAsAProductRuns",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.AccountsInMemory"
+    },
+    {
+      "node": "scenarios.EachAlgorithmPlayed",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.DenyUnlessPermitPlayed"
+    },
+    {
+      "node": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "taken.TakenFromTheLibraries",
+          "source": "adopted",
+          "fingerprint": "ccd26d79",
+          "at": "2026-12-07",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "e05a92e914e8fef5a0dfce37e032ebd68b80caa655d2047a76527376c6a3560d"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "taken.CommandsTaken"
+    },
+    {
+      "node": "scenarios.AccountsIdentifyTheirPeople",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "accounts.AccountsAsRecords",
+      "outcome": [
+        {
+          "name": "An account is made once: a second one for the same person is refused",
+          "status": "passed"
+        },
+        {
+          "name": "A wrong password opens no session",
+          "status": "passed"
+        },
+        {
+          "name": "A request that carries no session's token is refused before the body (401)",
+          "status": "passed"
+        },
+        {
+          "name": "A request that carries a session's token runs the body for its person and their roles, within their scope",
+          "status": "passed"
+        },
+        {
+          "name": "A role the caller does not hold, or no longer, is refused before the body (403)",
+          "status": "passed"
+        },
+        {
+          "name": "A session closed identifies nobody any more",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.GuardsDecideTheCall",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "admission.AdmittedByRoles",
+      "outcome": [
+        {
+          "name": "A call a rule permits runs the body; a denying rule that applies, a rule that does not apply or one that fails refuses it (403)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.ProviderIdentifiesItsPeople",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "admission.AdmittedByRoles",
+      "outcome": [
+        {
+          "name": "A token the provider signed, for the product, not ended, runs the body for its person and the roles its claim gives",
+          "status": "passed"
+        },
+        {
+          "name": "A token for another client, ended, or whose signature was changed, identifies nobody (401)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CombinedDenyOverrides",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "combining.DenyOverrides",
+      "outcome": [
+        {
+          "name": "Decisions combine as XACML 3.0's deny-overrides says: a Deny wins, then an error that could have denied",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CombinedDenyUnlessPermit",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "combining.DenyUnlessPermit",
+      "outcome": [
+        {
+          "name": "Decisions combine as XACML 3.0's deny-unless-permit says: Permit when one permits, Deny otherwise",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CombinedFirstApplicable",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "combining.FirstApplicable",
+      "outcome": [
+        {
+          "name": "Decisions combine as XACML 3.0's first-applicable says: the first that applies, in their order",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CombinedPermitOverrides",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "combining.PermitOverrides",
+      "outcome": [
+        {
+          "name": "Decisions combine as XACML 3.0's permit-overrides says: a Permit wins, then an error that could have permitted",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CombinedPermitUnlessDeny",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "combining.PermitUnlessDeny",
+      "outcome": [
+        {
+          "name": "Decisions combine as XACML 3.0's permit-unless-deny says: Deny when one denies, Permit otherwise",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.RelationsFollowTheModel",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "relations.RelationsHere",
+      "outcome": [
+        {
+          "name": "A user named by a link is related; one a set of users names, through that set",
+          "status": "passed"
+        },
+        {
+          "name": "A relation holds through the objects another relation names (a reservation's manager, its station's)",
+          "status": "passed"
+        },
+        {
+          "name": "A union holds by one part, an intersection by each, a difference by its base without what it takes away",
+          "status": "passed"
+        },
+        {
+          "name": "A link removed relates nobody any more",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

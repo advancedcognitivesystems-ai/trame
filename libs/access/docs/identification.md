@@ -38,6 +38,10 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | [Identified by the provider](provider.md#ByProvider) | [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [Test](scenarios.md#Test) | [Identified by a session](accounts.md#BySession) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |

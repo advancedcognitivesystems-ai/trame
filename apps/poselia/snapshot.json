@@ -3715,10 +3715,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "data",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/data/releases/0.7.0"
+        "at": "../../libs/data/releases/0.8.0"
       }
     },
     {
@@ -3754,10 +3754,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g153"
+        "at": "../../generations/g154"
       }
     },
     {

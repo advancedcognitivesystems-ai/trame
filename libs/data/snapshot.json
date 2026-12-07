@@ -157,9 +157,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
-        "at": "../../generations/g153"
+        "at": "../../generations/g154"
       }
     },
     {
@@ -249,6 +249,7 @@
           "createTable": "sql.CreateTable",
           "countRows": "sql.CountRows",
           "countRowsWhere": "sql.CountRowsWhere",
+          "allConditions": "sql.AllConditions",
           "insertRow": "sql.InsertRow",
           "selectRows": "sql.SelectRows",
           "updateRows": "sql.UpdateRows",
@@ -285,6 +286,12 @@
             "write"
           ],
           "update": [
+            "write"
+          ],
+          "where": [
+            "read"
+          ],
+          "remove": [
             "write"
           ],
           "count": [
@@ -385,6 +392,7 @@
           "createTable": "sql.CreateTable",
           "countRows": "sql.CountRows",
           "countRowsWhere": "sql.CountRowsWhere",
+          "allConditions": "sql.AllConditions",
           "insertRow": "sql.InsertRow",
           "selectRows": "sql.SelectRows",
           "updateRows": "sql.UpdateRows",
@@ -558,6 +566,19 @@
       }
     },
     {
+      "id": "releases.R0_8_0",
+      "kind": "release",
+      "title": "Version 0.8.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.0",
+        "date": "2026-12-07",
+        "what": "Records read by their fields (where) and removed (remove), each kept to the caller's own",
+        "fingerprint": "4fa0acfdc1a2951c",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.DataChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
@@ -666,6 +687,13 @@
               ]
             },
             "another": "lent_books"
+          },
+          "shelved": {
+            "reading": [
+              "Villette",
+              "Shirley"
+            ],
+            "read": "Cranford"
           },
           "loans": {
             "reader": "ada",
@@ -793,6 +821,23 @@
           "records": "records.Records",
           "scope": "std/access.TheCaller",
           "loans": "shelves.Loan",
+          "given": "scenarios.DataGiven",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.RecordsReadByFields",
+      "kind": "scenario",
+      "title": "Records read by their fields, and removed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "records": "records.Records",
+          "books": "shelves.Book",
           "given": "scenarios.DataGiven",
           "checks": "scenarios.DataChecks",
           "counts": "std/algebra.Counts"
@@ -1060,6 +1105,40 @@
               "at TEXT"
             ],
             "output": "ALTER TABLE refunds ADD COLUMN at TEXT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql.AllConditions",
+      "kind": "syntax",
+      "title": "Conditions together",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "section": "Boolean value expressions",
+        "constants": {},
+        "deps": {
+          "standard": "sql.Sql"
+        },
+        "write": "(function)",
+        "examples": [
+          {
+            "input": [
+              [
+                "object = ?",
+                "relation = ?"
+              ]
+            ],
+            "output": "object = ? AND relation = ?"
+          },
+          {
+            "input": [
+              [
+                "id = ?"
+              ]
+            ],
+            "output": "id = ?"
           }
         ]
       }
@@ -1479,6 +1558,10 @@
           "equals": {
             "value": "=",
             "meaning": "Compares a column with a value, or gives it one"
+          },
+          "and": {
+            "value": "AND",
+            "meaning": "Joins two conditions: a row meets both"
           },
           "select": {
             "value": "SELECT",
@@ -1971,6 +2054,11 @@
     },
     {
       "from": "records.PostgresTables",
+      "to": "sql.AllConditions",
+      "kind": "deps"
+    },
+    {
+      "from": "records.PostgresTables",
       "to": "sql.InsertRow",
       "kind": "deps"
     },
@@ -2121,6 +2209,11 @@
     },
     {
       "from": "records.SqliteTables",
+      "to": "sql.AllConditions",
+      "kind": "deps"
+    },
+    {
+      "from": "records.SqliteTables",
       "to": "sql.InsertRow",
       "kind": "deps"
     },
@@ -2221,6 +2314,11 @@
     },
     {
       "from": "releases.R0_7_0",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },
@@ -2470,6 +2568,41 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "records.RecordsInSql",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "records.SqliteTables",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "shelves.Book",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "scenarios.DataGiven",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "scenarios.DataChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.RecordsSeeded",
       "to": "records.SeedOfTheEntity",
       "kind": "verifies"
@@ -2626,6 +2759,16 @@
     },
     {
       "from": "sql.AddColumn",
+      "to": "sql.Sql",
+      "kind": "deps"
+    },
+    {
+      "from": "sql.AllConditions",
+      "to": "sql.Sql",
+      "kind": "standard"
+    },
+    {
+      "from": "sql.AllConditions",
       "to": "sql.Sql",
       "kind": "deps"
     },

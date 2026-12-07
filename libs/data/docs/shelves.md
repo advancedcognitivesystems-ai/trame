@@ -50,7 +50,7 @@ A new place of it starts with 1 record, where a binding seeds it.
 - Kept as: books
 - Serves: [Data described once](product.md#DataDescribedOnce)
 - Depends on: [Shelves](#Shelves)
-- Used by: [Documents kept in the preferences](scenarios.md#DocumentsKept), [PostgreSQL's statements](scenarios.md#PostgresStatements), [Records kept in SQL](scenarios.md#RecordsKept), [Records seeded](scenarios.md#RecordsSeeded)
+- Used by: [Documents kept in the preferences](scenarios.md#DocumentsKept), [PostgreSQL's statements](scenarios.md#PostgresStatements), [Records kept in SQL](scenarios.md#RecordsKept), [Records read by their fields, and removed](scenarios.md#RecordsReadByFields), [Records seeded](scenarios.md#RecordsSeeded)
 
 <a id="Loan"></a>
 

@@ -154,7 +154,9 @@ const body = (deps: Deps) => {
     const periods = [{ from: a.host.today, assembly: a }, ...later]
     const dated = a.dated ?? new Set<string>()
     for (const step of a.plan.steps) if (!dated.has(step.name)) emitStep(a, step, steps, stepValues)
-    const datedEntries = a.entries.filter((e) => dated.has(a.plan.names.get(e)!))
+    // A rule that guards an entry point (since g154) is built with it: dated, it answers by the period of the day too.
+    const guardRules = [...new Set([...a.entryGuards.values()].flat())]
+    const datedEntries = [...a.entries, ...guardRules].filter((e) => dated.has(a.plan.names.get(e)!))
     const periodValues: unknown[] = []
     const switches: unknown[] = []
     const periodLines = later.length ? periods.map(({ assembly: x }, position) => {
@@ -185,7 +187,14 @@ const body = (deps: Deps) => {
       const isDated = datedEntries.includes(e)
       if (isDated) entryValues.push(nameOf(e))
       const value = isDated ? frozenCall(frozen.dated, [names.periods, text(nameOf(e))]) : nameOf(e)
-      return object([property(frozen.title, text(title(e))), property(frozen.fields, JSON.stringify(fields)), property(frozen.entry, value)])
+      const builtAs = (n: N) => (datedEntries.includes(n) ? frozenCall(frozen.dated, [names.periods, text(nameOf(n))]) : nameOf(n))
+      const guards = a.entryGuards.get(e) ?? []
+      // A dated rule is named in the program as a dated entry point is: its name is read back too.
+      for (const g of guards) if (datedEntries.includes(g)) entryValues.push(nameOf(g))
+      return object([
+        property(frozen.title, text(title(e))), property(frozen.fields, JSON.stringify(fields)), property(frozen.entry, value),
+        ...(guards.length ? [property(frozen.guards, array(guards.map(builtAs)))] : []),
+      ])
     })
     const started = messages.programStarted(title(a.component), title(a.env))
     const result = (what: string) => member(names.result, what)

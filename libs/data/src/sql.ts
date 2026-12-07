@@ -22,6 +22,7 @@ export const Sql = standard({
     open: { value: "(", meaning: "Opens a list of columns, of values or of definitions" },
     close: { value: ")", meaning: "Closes it" },
     equals: { value: "=", meaning: "Compares a column with a value, or gives it one" },
+    and: { value: "AND", meaning: "Joins two conditions: a row meets both" },
     select: { value: "SELECT", meaning: "Reads columns" },
     from: { value: "FROM", meaning: "Names the table read" },
     where: { value: "WHERE", meaning: "Introduces the condition the rows must meet" },
@@ -128,6 +129,19 @@ export const ColumnEquals = syntax({
   constants: {},
   write: ({ standard: { equals, space } }) => (column: string, parameter: string) => [column, equals, parameter].join(space),
   examples: [{ input: ["id", "?"], output: "id = ?" }, { input: ["id", "$2"], output: "id = $2" }],
+})
+
+/**
+ * Conditions together
+ * Conditions joined: a row meets them all (since data 0.8.0).
+ */
+export const AllConditions = syntax({
+  owner: "trame",
+  standard: Sql,
+  section: "Boolean value expressions",
+  constants: {},
+  write: ({ standard: { and, space } }) => (conditions: readonly string[]) => conditions.join(space + and + space),
+  examples: [{ input: [["object = ?", "relation = ?"]], output: "object = ? AND relation = ?" }, { input: [["id = ?"]], output: "id = ?" }],
 })
 
 /**

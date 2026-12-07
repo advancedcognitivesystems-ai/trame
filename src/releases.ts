@@ -2283,3 +2283,18 @@ export const G153 = release({
   archive: "956ce63cc2ddaed6",
   assembledBy: G152,
 })
+
+/**
+ * Generation 154
+ */
+export const G154 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g154",
+  date: "2026-12-07",
+  what: "An entry point's guards: its rules, in their order, each with its effect, built with the program and handed to the admission before the body (C7, part 2)",
+  fingerprint: "a6f8d1fa14e81725",
+  language: "shared",
+  archive: "83b3407bcb9afc0c",
+  assembledBy: G153,
+})

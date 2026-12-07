@@ -26,6 +26,15 @@ export const SingleSource = goal({ owner: "trame" })
 export const ReplaceableTechnology = goal({ owner: "trame" })
 
 /**
+ * Every choice is a strategy of its domain
+ * The primary rule: whatever the domain (the business, the infrastructure, the communication, the authorization…),
+ * the contract is abstracted at each level of the design, and a choice nobody can make once for all, or that someone
+ * could make otherwise, is a strategy of that contract, chosen where it applies. A standard format and a local engine
+ * come first; a remote one is one more strategy, written when it is needed.
+ */
+export const StrategiesOfTheirDomain = goal({ owner: "trame" })
+
+/**
  * What is generic is written once
  * A structure, a standard, a design pattern, a port of the platform is described once, in a library, with its owner,
  * its documents and its laws; every product's graph imports it instead of copying it.

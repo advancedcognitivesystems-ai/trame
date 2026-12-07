@@ -16,7 +16,7 @@
 
 ### Backup retention
 
-`BackupRetention` · `src/infra.ts:76` · published
+`BackupRetention` · `src/infra.ts:79` · published
 
 In days.
 
@@ -30,7 +30,7 @@ In days.
 
 ### Status of a cancelled reservation
 
-`CancelledStatus` · `src/infra.ts:97` · published
+`CancelledStatus` · `src/infra.ts:100` · published
 
 As the reservations table stores it.
 
@@ -43,7 +43,7 @@ As the reservations table stores it.
 
 ### Production database address
 
-`DatabaseAddress` · `src/infra.ts:70` · published
+`DatabaseAddress` · `src/infra.ts:73` · published
 
 Where the service finds the database: the name of the database stands for each %s (as Terraform's format writes it), on the provider's internal network, on Postgres's port.
 
@@ -56,7 +56,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Production database name
 
-`DatabaseName` · `src/infra.ts:58` · published
+`DatabaseName` · `src/infra.ts:61` · published
 
 - Value: reservations
 
@@ -67,7 +67,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Production database size
 
-`DatabaseSize` · `src/infra.ts:63` · published
+`DatabaseSize` · `src/infra.ts:66` · published
 
 | Case | Value |
 |---|---|
@@ -81,7 +81,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Local database file
 
-`LocalDatabasePath` · `src/infra.ts:53` · published
+`LocalDatabasePath` · `src/infra.ts:56` · published
 
 - Value: .data/reservations.db
 
@@ -92,7 +92,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Payment provider address
 
-`ProviderUrl` · `src/infra.ts:91` · published
+`ProviderUrl` · `src/infra.ts:94` · published
 
 - Value: https://payments.example.com/v1
 
@@ -103,7 +103,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### End of a response
 
-`ResponseEnding` · `src/infra.ts:109` · published
+`ResponseEnding` · `src/infra.ts:112` · published
 
 A JSON response ends with a line feed: a terminal shows what follows on its own line.
 
@@ -116,7 +116,7 @@ A JSON response ends with a line feed: a terminal shows what follows on its own 
 
 ### How long a session lasts
 
-`SessionLength` · `src/infra.ts:82` · published
+`SessionLength` · `src/infra.ts:85` · published
 
 From the moment a driver signs in: a working day, then they sign in again.
 
@@ -131,7 +131,7 @@ From the moment a driver signs in: a working day, then they sign in again.
 
 ### References of the simulated provider
 
-`SimulatedReference` · `src/infra.ts:103` · published
+`SimulatedReference` · `src/infra.ts:106` · published
 
 What the simulated provider answers for a refund: this prefix, then the number of the call.
 
@@ -144,7 +144,7 @@ What the simulated provider answers for a refund: this prefix, then the number o
 
 ### Test instant
 
-`TestInstant` · `src/infra.ts:48` · published
+`TestInstant` · `src/infra.ts:51` · published
 
 The time the scenarios see.
 
@@ -159,7 +159,7 @@ The time the scenarios see.
 
 ### Cancellations as records
 
-`CancellationRecords` · `src/infra.ts:152` · status: **held** · published
+`CancellationRecords` · `src/infra.ts:155` · status: **held** · published
 
 The refund of a reservation is a record of its own; recording it cancels the reservation in the same transaction.
 
@@ -175,7 +175,7 @@ The refund of a reservation is a record of its own; recording it cancels the res
 
 ### The service's sessions
 
-`OurSessions` · `src/infra.ts:191` · status: **held** · published
+`OurSessions` · `src/infra.ts:194` · status: **held** · published
 
 As long as the service decided.
 
@@ -190,7 +190,7 @@ As long as the service decided.
 
 ### Reservations as records
 
-`ReservationRecords` · `src/infra.ts:141` · status: **held** · published
+`ReservationRecords` · `src/infra.ts:144` · status: **held** · published
 
 A reservation is found by its identifier among the records of its entity.
 
@@ -206,7 +206,7 @@ A reservation is found by its identifier among the records of its entity.
 
 ### Simulated payment provider
 
-`SimulatedPayment` · `src/infra.ts:202` · status: **held** · published
+`SimulatedPayment` · `src/infra.ts:205` · status: **held** · published
 
 Keeps every call in memory. A key seen before returns the same reference, without a new call.
 
@@ -221,7 +221,7 @@ Keeps every call in memory. A key seen before returns the same reference, withou
 
 ### Stopped clock
 
-`StoppedClock` · `src/infra.ts:180` · status: **held** · published
+`StoppedClock` · `src/infra.ts:183` · status: **held** · published
 
 Always the test instant.
 
@@ -238,7 +238,7 @@ Always the test instant.
 
 ### Local SQLite database
 
-`FileDatabase` · `src/infra.ts:117` · status: **unknown**
+`FileDatabase` · `src/infra.ts:120` · status: **unknown**
 
 In a file on the developer's machine, created on the first start.
 
@@ -253,7 +253,7 @@ In a file on the developer's machine, created on the first start.
 
 ### Real payment provider
 
-`HttpPayment` · `src/infra.ts:226` · status: **unknown**
+`HttpPayment` · `src/infra.ts:229` · status: **unknown**
 
 Over HTTPS, with the idempotency key in a header.
 
@@ -269,7 +269,7 @@ Over HTTPS, with the idempotency key in a header.
 
 ### Node HTTP server
 
-`NodeServer` · `src/infra.ts:236` · status: **unknown**
+`NodeServer` · `src/infra.ts:239` · status: **unknown**
 
 - Owner: karim
 - Parameters: `port` ← [HTTP port of the API](architecture.md#HttpPort) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `mediaTypes` ← [Media types](../../../std/docs/web.md#MediaTypes) · `uri` ← [URI](../../../std/docs/web.md#Uri) · `routes` ← [Paths of entry points](standards.md#RouteSyntax) · `ending` ← [End of a response](#ResponseEnding) · `messages` ← [Messages of the API](messages.md#ApiMessages) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes)
@@ -282,7 +282,7 @@ Over HTTPS, with the idempotency key in a header.
 
 ### Production Postgres database
 
-`PostgresDatabase` · `src/infra.ts:128` · status: **unknown**
+`PostgresDatabase` · `src/infra.ts:131` · status: **unknown**
 
 Provisioned by Terraform.
 
@@ -299,7 +299,7 @@ Provisioned by Terraform.
 
 ### System clock
 
-`SystemClock` · `src/infra.ts:170` · status: **unknown**
+`SystemClock` · `src/infra.ts:173` · status: **unknown**
 
 - Owner: karim
 - Body: inline, in the declaration
@@ -313,7 +313,7 @@ Provisioned by Terraform.
 
 ### The caller of each request, kept by Node
 
-`CallerOfEachRequest` · `src/infra.ts:422` · status: **unknown**
+`CallerOfEachRequest` · `src/infra.ts:425` · status: **unknown**
 
 Where the service runs, each request's caller is kept for its body and what it reaches (Node's asynchronous context).
 
@@ -335,7 +335,7 @@ Context: Two requests answered at once each keep their own caller, down to the r
 
 ### Nothing to start with in production
 
-`EmptyInProduction` · `src/infra.ts:314` · status: **unknown**
+`EmptyInProduction` · `src/infra.ts:317` · status: **unknown**
 
 In [Production](#Production):
 
@@ -355,7 +355,7 @@ Context: In production, the reservations are the drivers': a table starts empty.
 
 ### The first reservations outside production
 
-`FirstReservationsOutsideProduction` · `src/infra.ts:303` · status: **held**
+`FirstReservationsOutsideProduction` · `src/infra.ts:306` · status: **held**
 
 In [Local](#Local), [Test](#Test):
 
@@ -375,7 +375,7 @@ Context: A scenario and a developer need reservations to read and cancel, and th
 
 ### Passwords hashed and tokens drawn by Node
 
-`HashedByNode` · `src/infra.ts:410` · status: **held**
+`HashedByNode` · `src/infra.ts:413` · status: **held**
 
 Node's scrypt and random source, everywhere: the scenarios hash for real.
 
@@ -398,7 +398,7 @@ Context: A double of the hashing would agree with the scenarios whatever Node do
 
 ### Node's HTTP server
 
-`HttpServerChoice` · `src/infra.ts:361` · status: **unknown**
+`HttpServerChoice` · `src/infra.ts:364` · status: **unknown**
 
 In [Local](#Local), [Production](#Production), [Test](#Test):
 
@@ -422,7 +422,7 @@ Context: The API is a handful of routes: Node's server is enough, and the scenar
 
 ### What the service keeps, as tables
 
-`KeptAsTables` · `src/infra.ts:290` · status: **held**
+`KeptAsTables` · `src/infra.ts:293` · status: **held**
 
 Each entity the service keeps is a table, made ready by a deployment, migrated from the version the previous one kept and read back checked, by the library of data, whichever database answers.
 
@@ -450,7 +450,7 @@ Consequences: No statement is written by hand: the dialect writes them from the 
 
 ### A SQLite file on the developer's machine
 
-`LocalDatabase` · `src/infra.ts:262` · status: **unknown**
+`LocalDatabase` · `src/infra.ts:265` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -477,7 +477,7 @@ Context: A developer runs the service without installing a database server; the 
 
 ### Postgres in production
 
-`ProductionDatabase` · `src/infra.ts:275` · status: **unknown**
+`ProductionDatabase` · `src/infra.ts:278` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -506,7 +506,7 @@ Consequences: Provisioned by Terraform with the graph's values; its statements c
 
 ### The provider's API in production
 
-`ProviderApi` · `src/infra.ts:350` · status: **unknown**
+`ProviderApi` · `src/infra.ts:353` · status: **unknown**
 
 In [Production](#Production):
 
@@ -526,7 +526,7 @@ Context: Refunds go through the payment provider, over HTTPS, with an idempotenc
 
 ### The system clock elsewhere
 
-`RealClock` · `src/infra.ts:384` · status: **unknown**
+`RealClock` · `src/infra.ts:387` · status: **unknown**
 
 In [Local](#Local), [Production](#Production):
 
@@ -546,7 +546,7 @@ Context: Outside the scenarios, the fee is computed at the real instant.
 
 ### Reservations and cancellations as repositories over the records
 
-`RecordRepositories` · `src/infra.ts:325` · status: **held**
+`RecordRepositories` · `src/infra.ts:328` · status: **held**
 
 In [Local](#Local), [Production](#Production), [Test](#Test):
 
@@ -569,11 +569,41 @@ Consequences: The repositories hold no driver and write no SQL: they name the en
 - Follows: [Repository](../../../std/docs/patterns.md#Repository)
 - Applies: [What the service keeps is kept in SQL](principles.md#KeptInSql)
 
+<a id="RulesOfTheService"></a>
+
+### The rules combine as deny-overrides, on relations kept here
+
+`RulesOfTheService` · `src/infra.ts:460` · status: **held**
+
+A rule that denies wins over one that permits; relations are checked on the service's records, in its model.
+
+In [Local](#Local), [Production](#Production), [Test](#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How rules combine](../../../libs/access/docs/combining.md#Combining) | [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | a function |
+| [Relations](../../../libs/access/docs/relations.md#Relations) | [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | a function |
+| [The product's model of relations](../../../libs/access/docs/relations.md#RelationsModel) | [The service's relations follow its model](rules.md#OurModel) | a function |
+
+Context: Support may cancel a reservation not started, unless it is on an ultra charger: a rule that forbids must win over one that allows, whatever their order.
+
+| Rejected | Why |
+|---|---|
+| Permit overrides | an exception that forbids would be lost as soon as any rule allows |
+| First applicable | the order of the guards would decide, and a guard added first would undo the others |
+| A server of OpenFGA | a service to run for a handful of stations, whose links fit in the service's database |
+
+- Decided by: karim
+- Chooses: [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides), [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere), [The service's relations follow its model](rules.md#OurModel)
+- In: [Test](#Test), [Local](#Local), [Production](#Production)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [What a caller may do to a reservation is ruled before the body](principles.md#RuledBeforeTheBody)
+
 <a id="ScenarioCaller"></a>
 
 ### The caller kept in memory in the scenarios
 
-`ScenarioCaller` · `src/infra.ts:433` · status: **held**
+`ScenarioCaller` · `src/infra.ts:436` · status: **held**
 
 In [Test](#Test):
 
@@ -593,7 +623,7 @@ Context: A scenario runs one request at a time: the caller is kept in memory.
 
 ### A stopped clock in the scenarios
 
-`ScenarioClock` · `src/infra.ts:373` · status: **held**
+`ScenarioClock` · `src/infra.ts:376` · status: **held**
 
 In [Test](#Test):
 
@@ -613,7 +643,7 @@ Context: The cancellation fee depends on the time left before the start: a scena
 
 ### A SQLite database in memory for the scenarios
 
-`ScenarioDatabase` · `src/infra.ts:249` · status: **held**
+`ScenarioDatabase` · `src/infra.ts:252` · status: **held**
 
 The database and its dialect, chosen together.
 
@@ -640,7 +670,7 @@ Context: Every scenario starts from the initial reservations and leaves nothing 
 
 ### Sessions end by the machine's clock in production
 
-`SessionsByTheMachine` · `src/infra.ts:445` · status: **unknown**
+`SessionsByTheMachine` · `src/infra.ts:448` · status: **unknown**
 
 On a laptop, the commands the service takes bring the machine's clock already.
 
@@ -662,7 +692,7 @@ Context: A session ends at an instant: the machine's clock says when.
 
 ### Drivers sign in with an account the service keeps
 
-`SignedInWithAccounts` · `src/infra.ts:396` · status: **held**
+`SignedInWithAccounts` · `src/infra.ts:399` · status: **held**
 
 The accounts, sessions and roles as the service's records, the admission before each body for drivers and support.
 
@@ -693,7 +723,7 @@ Consequences: A driver signs up with a password, signs in, and gives the token o
 
 ### A simulated payment provider outside production
 
-`SimulatedProvider` · `src/infra.ts:338` · status: **held**
+`SimulatedProvider` · `src/infra.ts:341` · status: **held**
 
 In [Local](#Local), [Test](#Test):
 
@@ -719,12 +749,12 @@ Context: Refunds must be tried without money moving, and a scenario reads the ca
 
 ### Local
 
-`Local` · `src/infra.ts:35`
+`Local` · `src/infra.ts:38`
 
 A developer's machine: a database in a file, a simulated payment provider.
 
 - Owner: karim
-- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [A SQLite file on the developer's machine](#LocalDatabase), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [A SQLite file on the developer's machine](#LocalDatabase), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Programs assembled here: [The program for a laptop](sdlc.md#LocalProgram)
 - Runs the programs of: [On this machine](sdlc.md#OnThisMachine)
 - Deploys: [The service's SDLC](sdlc.md#ReservationsSdlc)
@@ -733,21 +763,21 @@ A developer's machine: a database in a file, a simulated payment provider.
 
 ### Production
 
-`Production` · `src/infra.ts:40`
+`Production` · `src/infra.ts:43`
 
 - Owner: karim
-- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [Nothing to start with in production](#EmptyInProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Postgres in production](#ProductionDatabase), [The provider's API in production](#ProviderApi), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [Sessions end by the machine's clock in production](#SessionsByTheMachine), [Drivers sign in with an account the service keeps](#SignedInWithAccounts)
+- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [Nothing to start with in production](#EmptyInProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Postgres in production](#ProductionDatabase), [The provider's API in production](#ProviderApi), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [Sessions end by the machine's clock in production](#SessionsByTheMachine), [Drivers sign in with an account the service keeps](#SignedInWithAccounts)
 - Runs the programs of: [A release](sdlc.md#Release)
 
 <a id="Test"></a>
 
 ### Test
 
-`Test` · `src/infra.ts:29`
+`Test` · `src/infra.ts:32`
 
 Where the scenarios run: a database in memory, a fixed time, a simulated payment provider. The build evaluates there too: the criteria, and the way the service judges its graph.
 
 - Owner: karim
 - The build evaluates here: true
-- Technical choices: [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The caller kept in memory in the scenarios](#ScenarioCaller), [A stopped clock in the scenarios](#ScenarioClock), [A SQLite database in memory for the scenarios](#ScenarioDatabase), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [How the service is judged](judgment.md#JudgedOurWay)
-- Scenarios: [The service's problems judged](judgment.md#OurJudgmentApplied), [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [Read a reservation](scenarios.md#ReadScenario), [A read never writes](scenarios.md#ReadsNeverWrite), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers), [The storage is prepared](scenarios.md#StoragePrepared)
+- Technical choices: [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [The caller kept in memory in the scenarios](#ScenarioCaller), [A stopped clock in the scenarios](#ScenarioClock), [A SQLite database in memory for the scenarios](#ScenarioDatabase), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [How the service is judged](judgment.md#JudgedOurWay)
+- Scenarios: [The service's problems judged](judgment.md#OurJudgmentApplied), [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [What guards a reservation](scenarios.md#GuardedByRules), [Read a reservation](scenarios.md#ReadScenario), [A read never writes](scenarios.md#ReadsNeverWrite), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers), [The storage is prepared](scenarios.md#StoragePrepared)

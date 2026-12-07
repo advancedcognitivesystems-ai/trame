@@ -17,7 +17,7 @@ The idempotency key the provider receives: this prefix, then the reservation. A 
 - Value: cancellation-
 
 - Decided by: karim
-- Used by: [Cancel a reservation](api.md#CancelReservation)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation)
 - Applies: [A cancellation refunds once](principles.md#RefundOnce)
 
 <a id="HttpPort"></a>
@@ -59,13 +59,13 @@ Consequences: Three rules judge the effects of every entry point and function at
 
 The service that reads and cancels reservations.
 
-5 entry points: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
+7 entry points: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
 
 - Owner: karim
 - Language: typescript
 - Startup: `exposure` ← [HTTP exposure](#HttpExposure) · `admission` ← [The admission](../../../libs/access/docs/admission.md#CallerAdmission)
 - Effects: asynchronous, network, read, time
-- Exposes: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
+- Exposes: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
 - Produces: [The program for a laptop](sdlc.md#LocalProgram), [The program for production](sdlc.md#ProductionProgram)
 
 ## Ports
@@ -85,6 +85,10 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
@@ -117,7 +121,7 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 
 - Owner: karim
 - Effects: asynchronous, read, write
-- Used by: [Cancel a reservation](api.md#CancelReservation)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation)
 - Implemented by: [Cancellations as records](infra.md#CancellationRecords)
 
 <a id="Clock"></a>
@@ -130,6 +134,10 @@ The current time.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
@@ -162,7 +170,7 @@ The current time.
 
 - Owner: karim
 - Effects: time
-- Used by: [Cancel a reservation](api.md#CancelReservation), [Lead time of a cancellation](api.md#LeadTime)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Lead time of a cancellation](api.md#LeadTime), [Not started yet](rules.md#NotStartedYet)
 - Implemented by: [Stopped clock](infra.md#StoppedClock), [System clock](infra.md#SystemClock)
 
 <a id="HttpExposure"></a>
@@ -175,6 +183,10 @@ Serves entry points on a port.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
@@ -220,6 +232,10 @@ Refunds a driver. One call per idempotency key.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
@@ -252,7 +268,7 @@ Refunds a driver. One call per idempotency key.
 
 - Owner: karim
 - Effects: asynchronous, network, read, third-party
-- Used by: [Cancel a reservation](api.md#CancelReservation)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation)
 - Implemented by: [Real payment provider](infra.md#HttpPayment), [Simulated payment provider](infra.md#SimulatedPayment)
 
 <a id="PaymentLog"></a>
@@ -265,6 +281,10 @@ The calls made to the provider. It exists only where the provider is simulated.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
@@ -309,6 +329,10 @@ Finds a reservation by its identifier.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
@@ -341,7 +365,7 @@ Finds a reservation by its identifier.
 
 - Owner: karim
 - Effects: asynchronous, read
-- Used by: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Not started yet](rules.md#NotStartedYet), [On an ultra charger](rules.md#OnAnUltraCharger)
 - Implemented by: [Reservations as records](infra.md#ReservationRecords)
 
 ## Architecture rules

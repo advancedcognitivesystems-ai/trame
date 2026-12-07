@@ -7,7 +7,7 @@ import { CancelReservation } from "./api"
 import {
   HttpPayment, KeptAsTables, RecordRepositories, ScenarioDatabase, LocalDatabase, ProductionDatabase, FirstReservationsOutsideProduction,
   EmptyInProduction, ProviderApi, SimulatedProvider, ScenarioClock, RealClock, HttpServerChoice, SignedInWithAccounts, HashedByNode,
-  CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine,
+  CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine, RulesOfTheService,
 } from "./infra"
 import { JudgedOurWay } from "./judgment"
 import { CommandsOnThisMachine, PullRequestsOpened } from "./sdlc"
@@ -159,4 +159,22 @@ export const KnownBeforeTheBody = adr({
   },
   serves: [CancelWithoutStress],
   appliedBy: [SignedInWithAccounts, HashedByNode, CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine],
+})
+
+/**
+ * What a caller may do to a reservation is ruled before the body
+ * Beyond who calls: a relation to the reservation (a station's manager), its attributes and the moment (support
+ * cancels before the start, never on an ultra charger), each a rule that guards the entry point; their decisions combine
+ * as deny-overrides (C7, part 2).
+ */
+export const RuledBeforeTheBody = adr({
+  owner: "karim",
+  context: "A role says what an agent may do in general; a station's manager may read only the reservations at their station, and support may cancel only some: what is allowed depends on the reservation.",
+  consequences: "The entry points name their guards (a rule and its effect, in order); the service's rules are functions the scenarios verify; the relations follow the service's model in OpenFGA's JSON, their links kept by the operators (trame relate); the decisions combine as deny-overrides.",
+  rejected: {
+    "Each body checks the reservation": "a body that forgets lets a manager read any station's reservations",
+    "A role per station": "roles would multiply with the stations, and a reservation names its station, not a role",
+  },
+  serves: [CancelWithoutStress],
+  appliedBy: [RulesOfTheService],
 })

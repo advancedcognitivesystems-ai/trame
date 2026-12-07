@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **22 technical choices for 47 ports, in 4 environments**
+> **23 technical choices for 50 ports, in 4 environments**
 
 | Port | Test | Local | Production | Browser |
 |---|---|---|---|---|
@@ -17,7 +17,10 @@
 | [How a product's sessions are](../../../libs/access/docs/accounts.md#SessionSettings) | [The service's sessions](infra.md#OurSessions) | [The service's sessions](infra.md#OurSessions) | [The service's sessions](infra.md#OurSessions) | — |
 | [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | — |
 | [The admission](../../../libs/access/docs/admission.md#CallerAdmission) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | — |
+| [How rules combine](../../../libs/access/docs/combining.md#Combining) | [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | — |
 | [Who calls](../../../libs/access/docs/identification.md#Identification) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | — |
+| [The product's model of relations](../../../libs/access/docs/relations.md#RelationsModel) | [The service's relations follow its model](rules.md#OurModel) | [The service's relations follow its model](rules.md#OurModel) | [The service's relations follow its model](rules.md#OurModel) | — |
+| [Relations](../../../libs/access/docs/relations.md#Relations) | [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | — |
 | [A database of SQL](../../../libs/data/docs/records.md#SqlDatabase) | [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory) | [Local SQLite database](infra.md#FileDatabase) | [Production Postgres database](infra.md#PostgresDatabase) | — |
 | [A dialect of SQL, for tables](../../../libs/data/docs/records.md#TableDialect) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) | — |
 | [What a new table starts with](../../../libs/data/docs/records.md#InitialRecords) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [No records to start with](../../../libs/data/docs/records.md#StartEmpty) | — |
@@ -56,7 +59,7 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [How the service is judged](judgment.md#JudgedOurWay), [Judged as the language says](../../../libs/access/docs/scenarios.md#LanguageJudgment), [Accounts on a database in memory](../../../libs/access/docs/scenarios.md#AccountsInMemory), [A provider in memory](../../../libs/access/docs/scenarios.md#ProviderInMemory), [The scenarios' settings](../../../libs/access/docs/scenarios.md#ScenarioSettings), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../../../libs/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../libs/judgment/docs/scenarios.md#StrictJudgment), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
+| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService), [How the service is judged](judgment.md#JudgedOurWay), [Judged as the language says](../../../libs/access/docs/scenarios.md#LanguageJudgment), [Accounts on a database in memory](../../../libs/access/docs/scenarios.md#AccountsInMemory), [A provider in memory](../../../libs/access/docs/scenarios.md#ProviderInMemory), [The scenarios' settings](../../../libs/access/docs/scenarios.md#ScenarioSettings), [Each algorithm where it is played](../../../libs/access/docs/scenarios.md#PermitOverridesPlayed), [First applicable, where it is played](../../../libs/access/docs/scenarios.md#FirstApplicablePlayed), [Deny unless permit, where it is played](../../../libs/access/docs/scenarios.md#DenyUnlessPermitPlayed), [Permit unless deny, where it is played](../../../libs/access/docs/scenarios.md#PermitUnlessDenyPlayed), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../../../libs/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../libs/judgment/docs/scenarios.md#StrictJudgment), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
 | [Adapter](../../../std/docs/patterns.md#Adapter) | **held** | [The provider's API in production](infra.md#ProviderApi), [Node's HTTP server](infra.md#HttpServerChoice), [The system clock elsewhere](infra.md#RealClock), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Hashed and drawn for real](../../../libs/access/docs/scenarios.md#HashedForReal), [Signatures checked for real](../../../libs/access/docs/scenarios.md#SignaturesForReal), [Compiled by the engine that plays them](../../../libs/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../../../libs/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../../../libs/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../../../libs/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../../../libs/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../../../libs/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../../../libs/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../../../libs/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../../../libs/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../../../std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../../../std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../../../std/docs/patterns.md#AbstractFactory) | **held** | [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase), [A SQLite file on the developer's machine](infra.md#LocalDatabase), [Postgres in production](infra.md#ProductionDatabase) |
 | [Repository](../../../std/docs/patterns.md#Repository) | **held** | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
@@ -68,7 +71,7 @@
 
 ### A SQLite database in memory for the scenarios
 
-`ScenarioDatabase` · `src/infra.ts:249` · status: **held**
+`ScenarioDatabase` · `src/infra.ts:252` · status: **held**
 
 The database and its dialect, chosen together.
 
@@ -95,7 +98,7 @@ Context: Every scenario starts from the initial reservations and leaves nothing 
 
 ### A SQLite file on the developer's machine
 
-`LocalDatabase` · `src/infra.ts:262` · status: **unknown**
+`LocalDatabase` · `src/infra.ts:265` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -122,7 +125,7 @@ Context: A developer runs the service without installing a database server; the 
 
 ### Postgres in production
 
-`ProductionDatabase` · `src/infra.ts:275` · status: **unknown**
+`ProductionDatabase` · `src/infra.ts:278` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -151,7 +154,7 @@ Consequences: Provisioned by Terraform with the graph's values; its statements c
 
 ### What the service keeps, as tables
 
-`KeptAsTables` · `src/infra.ts:290` · status: **held**
+`KeptAsTables` · `src/infra.ts:293` · status: **held**
 
 Each entity the service keeps is a table, made ready by a deployment, migrated from the version the previous one kept and read back checked, by the library of data, whichever database answers.
 
@@ -179,7 +182,7 @@ Consequences: No statement is written by hand: the dialect writes them from the 
 
 ### The first reservations outside production
 
-`FirstReservationsOutsideProduction` · `src/infra.ts:303` · status: **held**
+`FirstReservationsOutsideProduction` · `src/infra.ts:306` · status: **held**
 
 In [Local](infra.md#Local), [Test](infra.md#Test):
 
@@ -199,7 +202,7 @@ Context: A scenario and a developer need reservations to read and cancel, and th
 
 ### Nothing to start with in production
 
-`EmptyInProduction` · `src/infra.ts:314` · status: **unknown**
+`EmptyInProduction` · `src/infra.ts:317` · status: **unknown**
 
 In [Production](infra.md#Production):
 
@@ -219,7 +222,7 @@ Context: In production, the reservations are the drivers': a table starts empty.
 
 ### Reservations and cancellations as repositories over the records
 
-`RecordRepositories` · `src/infra.ts:325` · status: **held**
+`RecordRepositories` · `src/infra.ts:328` · status: **held**
 
 In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
 
@@ -246,7 +249,7 @@ Consequences: The repositories hold no driver and write no SQL: they name the en
 
 ### A simulated payment provider outside production
 
-`SimulatedProvider` · `src/infra.ts:338` · status: **held**
+`SimulatedProvider` · `src/infra.ts:341` · status: **held**
 
 In [Local](infra.md#Local), [Test](infra.md#Test):
 
@@ -270,7 +273,7 @@ Context: Refunds must be tried without money moving, and a scenario reads the ca
 
 ### The provider's API in production
 
-`ProviderApi` · `src/infra.ts:350` · status: **unknown**
+`ProviderApi` · `src/infra.ts:353` · status: **unknown**
 
 In [Production](infra.md#Production):
 
@@ -290,7 +293,7 @@ Context: Refunds go through the payment provider, over HTTPS, with an idempotenc
 
 ### Node's HTTP server
 
-`HttpServerChoice` · `src/infra.ts:361` · status: **unknown**
+`HttpServerChoice` · `src/infra.ts:364` · status: **unknown**
 
 In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
 
@@ -314,7 +317,7 @@ Context: The API is a handful of routes: Node's server is enough, and the scenar
 
 ### A stopped clock in the scenarios
 
-`ScenarioClock` · `src/infra.ts:373` · status: **held**
+`ScenarioClock` · `src/infra.ts:376` · status: **held**
 
 In [Test](infra.md#Test):
 
@@ -334,7 +337,7 @@ Context: The cancellation fee depends on the time left before the start: a scena
 
 ### The system clock elsewhere
 
-`RealClock` · `src/infra.ts:384` · status: **unknown**
+`RealClock` · `src/infra.ts:387` · status: **unknown**
 
 In [Local](infra.md#Local), [Production](infra.md#Production):
 
@@ -354,7 +357,7 @@ Context: Outside the scenarios, the fee is computed at the real instant.
 
 ### Drivers sign in with an account the service keeps
 
-`SignedInWithAccounts` · `src/infra.ts:396` · status: **held**
+`SignedInWithAccounts` · `src/infra.ts:399` · status: **held**
 
 The accounts, sessions and roles as the service's records, the admission before each body for drivers and support.
 
@@ -385,7 +388,7 @@ Consequences: A driver signs up with a password, signs in, and gives the token o
 
 ### Passwords hashed and tokens drawn by Node
 
-`HashedByNode` · `src/infra.ts:410` · status: **held**
+`HashedByNode` · `src/infra.ts:413` · status: **held**
 
 Node's scrypt and random source, everywhere: the scenarios hash for real.
 
@@ -408,7 +411,7 @@ Context: A double of the hashing would agree with the scenarios whatever Node do
 
 ### The caller of each request, kept by Node
 
-`CallerOfEachRequest` · `src/infra.ts:422` · status: **unknown**
+`CallerOfEachRequest` · `src/infra.ts:425` · status: **unknown**
 
 Where the service runs, each request's caller is kept for its body and what it reaches (Node's asynchronous context).
 
@@ -430,7 +433,7 @@ Context: Two requests answered at once each keep their own caller, down to the r
 
 ### The caller kept in memory in the scenarios
 
-`ScenarioCaller` · `src/infra.ts:433` · status: **held**
+`ScenarioCaller` · `src/infra.ts:436` · status: **held**
 
 In [Test](infra.md#Test):
 
@@ -450,7 +453,7 @@ Context: A scenario runs one request at a time: the caller is kept in memory.
 
 ### Sessions end by the machine's clock in production
 
-`SessionsByTheMachine` · `src/infra.ts:445` · status: **unknown**
+`SessionsByTheMachine` · `src/infra.ts:448` · status: **unknown**
 
 On a laptop, the commands the service takes bring the machine's clock already.
 
@@ -467,6 +470,36 @@ Context: A session ends at an instant: the machine's clock says when.
 - In: [Production](infra.md#Production)
 - Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
 - Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="RulesOfTheService"></a>
+
+### The rules combine as deny-overrides, on relations kept here
+
+`RulesOfTheService` · `src/infra.ts:460` · status: **held**
+
+A rule that denies wins over one that permits; relations are checked on the service's records, in its model.
+
+In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How rules combine](../../../libs/access/docs/combining.md#Combining) | [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | a function |
+| [Relations](../../../libs/access/docs/relations.md#Relations) | [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | a function |
+| [The product's model of relations](../../../libs/access/docs/relations.md#RelationsModel) | [The service's relations follow its model](rules.md#OurModel) | a function |
+
+Context: Support may cancel a reservation not started, unless it is on an ultra charger: a rule that forbids must win over one that allows, whatever their order.
+
+| Rejected | Why |
+|---|---|
+| Permit overrides | an exception that forbids would be lost as soon as any rule allows |
+| First applicable | the order of the guards would decide, and a guard added first would undo the others |
+| A server of OpenFGA | a service to run for a handful of stations, whose links fit in the service's database |
+
+- Decided by: karim
+- Chooses: [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides), [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere), [The service's relations follow its model](rules.md#OurModel)
+- In: [Test](infra.md#Test), [Local](infra.md#Local), [Production](infra.md#Production)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [What a caller may do to a reservation is ruled before the body](principles.md#RuledBeforeTheBody)
 
 ## Reservations · Judgment
 
@@ -498,7 +531,7 @@ Context: The build of the service evaluates in Test: its way of judging applies 
 
 ### Commands on this machine
 
-`CommandsOnThisMachine` · `src/sdlc.ts:78` · status: **unknown**
+`CommandsOnThisMachine` · `src/sdlc.ts:79` · status: **unknown**
 
 The programs of the SDLC offer their commands to the engine that runs them, in its own process, as the standard library realizes it: trame ship runs the ones that deploy, a person types one through trame.
 
@@ -520,7 +553,7 @@ Context: trame ship runs the programs that deploy, and a person their commands, 
 
 ### Pull requests opened by the library
 
-`PullRequestsOpened` · `src/sdlc.ts:355` · status: **unknown**
+`PullRequestsOpened` · `src/sdlc.ts:383` · status: **unknown**
 
 The service takes std's pull-request, on the machine, with its own settings; Git's and GitHub's command lines answer it there.
 

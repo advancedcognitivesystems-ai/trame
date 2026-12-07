@@ -39,6 +39,22 @@ The people who reserve a charger: each is the driver of the reservations they ma
 - May call: [Cancel a reservation](api.md#CancelReservation), [Read a reservation](api.md#ReadReservation)
 - Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
 
+<a id="StationManagers"></a>
+
+### Station managers
+
+`StationManagers` · `src/access.ts:42`
+
+The people who run a station: identified as any driver, each reads the reservations at their station, whoever's they are; which station is theirs is a relation the operators keep (C7, part 2).
+
+- Carries: a person
+- Reaches every owner's records: yes
+
+- Owner: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- May call: [Read a reservation at one's station](api.md#ReadStationReservation)
+- Used by: [What guards a reservation](scenarios.md#GuardedByRules)
+
 <a id="SupportAgents"></a>
 
 ### Support agents
@@ -54,5 +70,5 @@ The people who help drivers: identified as any driver, they hold the role suppor
 - Owner: karim
 - Admits: support
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
-- May call: [Read any reservation](api.md#ReadAnyReservation)
-- Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+- May call: [Cancel for a driver](api.md#CancelForADriver), [Read any reservation](api.md#ReadAnyReservation)
+- Used by: [What guards a reservation](scenarios.md#GuardedByRules), [Who signs in, and what they may read](scenarios.md#SignedInDrivers)

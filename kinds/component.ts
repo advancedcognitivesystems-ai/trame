@@ -1,9 +1,9 @@
 import {
   isCommandsExposure,
   defineKind, field, edge, optionalEdge, hole, doc, keysOf, fieldsOf, KindName, EdgeName, EntryField, ComponentDep,
-  type AnyNode, type Graph, type Node, type HasDeps, type Provides, type View, type Admitted, HoleCode,
+  type AnyNode, type Graph, type Node, type HasDeps, type Provides, type View, type Admitted, type GuardEffect, HoleCode,
 } from "../trame/kernel"
-import { entryKind, type Trigger, type Handler, type Request, type Response } from "./entry-point"
+import { entryKind, type Trigger, type Handler, type Request, type Response, type GuardRule } from "./entry-point"
 import words from "./words"
 
 const say = words()
@@ -24,7 +24,13 @@ export interface Exposure { serve(routes: Route[]): Promise<Started> }
  * g153): it identifies the caller and checks the roles the audience admits; it answers the refusal itself (an
  * unidentified caller, a role missing), or runs the body for that caller, within the scope of their records.
  */
-export interface Admission { admit(request: Request, asked: Admitted, handler: Handler): Promise<Response> }
+export interface Admission { admit(request: Request, asked: Admitted, handler: Handler, guards?: readonly GuardOfTheCall[]): Promise<Response> }
+
+/** A guard as the admission receives it (since g154): its effect, and its rule built. */
+export interface GuardOfTheCall {
+  readonly effect: GuardEffect
+  readonly rule: GuardRule
+}
 
 const fields = {
   owner: field.owner(),
@@ -73,7 +79,8 @@ const kind = defineKind({
   /**
    * Started, it gives its exposure its entry points; before the body of one whose audience carries an identity (what the
    * assembly wrote of it, since g153), it asks its admission: a program that has none for such an entry point does not
-   * start, rather than let whoever reaches it call as one of its audience.
+   * start, rather than let whoever reaches it call as one of its audience. The rules that guard the entry point, built
+   * in their order (since g154), go to the admission with their effects.
    */
   async start(self, entries, ctx) {
     const wired = (await ctx.wireDeps(self)) as Record<string, unknown>
@@ -83,9 +90,14 @@ const kind = defineKind({
       const handler = e.value as Handler
       const asked = e.node.field(EntryField.admitted) as Admitted | undefined
       if (asked && !admission) throw new Error(say.componentAdmitsNobody(self.title, e.node.title))
+      const built = e.guards ?? []
+      const guards = (asked?.guards ?? []).flatMap((g, position): GuardOfTheCall[] => {
+        const rule = built.at(position)
+        return rule ? [{ effect: g.effect, rule: rule as GuardRule }] : []
+      })
       return {
         trigger: e.node.field(fieldsOf(entryKind).trigger) as Trigger, name: e.node.title,
-        handler: asked && admission ? (request: Request) => admission.admit(request, asked, handler) : handler,
+        handler: asked && admission ? (request: Request) => admission.admit(request, asked, handler, guards) : handler,
       }
     })
     return exposure.serve(routes)

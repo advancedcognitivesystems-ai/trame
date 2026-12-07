@@ -129,6 +129,7 @@ export const FrozenApi = standard({
     title: { value: "title", meaning: "The title of an entry point, given to start" },
     fields: { value: "fields", meaning: "The simple fields of an entry point, which the kind of the component reads" },
     entry: { value: "value", meaning: "What an entry point is, once built" },
+    guards: { value: "guards", meaning: "The rules that guard an entry point, built, in the order of its guards (since g154)" },
     address: { value: "address", meaning: "What start gives back when the component answers somewhere" },
     code: { value: "code", meaning: "What start gives back when the component ends with an exit code" },
     leading: { value: "leading", meaning: "The prelude's module that leads the names of packages for a program Node.js runs (since g99)" },

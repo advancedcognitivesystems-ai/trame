@@ -10,7 +10,7 @@ import { PractiseGuided } from "./product"
  * The language Poselia is written in, at the generation it pins: reached by its path in Trame's repository.
  */
 export const Language = pkg({
-  owner: "ghalaax", packageName: "trame", version: "153", joins: "language", from: "path", at: "../../generations/g153",
+  owner: "ghalaax", packageName: "trame", version: "154", joins: "language", from: "path", at: "../../generations/g154",
   serves: [PractiseGuided],
 })
 
@@ -46,7 +46,7 @@ export const Geometry = pkg({
  * What the app keeps on the device, described once: the person's breath.
  */
 export const Data = pkg({
-  owner: "ghalaax", packageName: "data", version: "0.7.0", joins: "library", from: "path", at: "../../libs/data/releases/0.7.0",
+  owner: "ghalaax", packageName: "data", version: "0.8.0", joins: "library", from: "path", at: "../../libs/data/releases/0.8.0",
   serves: [PractiseGuided],
 })
 

@@ -15,10 +15,14 @@ import { Conforms } from "#data/documents"
 import { ReadReservation, CancelReservation, FreeCancellationEnd, LeadTime } from "./api"
 import { PrepareStorage } from "./sdlc"
 import { Http } from "#std/web"
-import { ScenarioChecks, AccessChecks } from "./messages"
-import { ReadAnyReservation, SignUp, SignIn } from "./api"
-import { GrantRole } from "./sdlc"
-import { Drivers, SupportAgents } from "./access"
+import { ScenarioChecks, AccessChecks, RuleChecks } from "./messages"
+import { ReadAnyReservation, SignUp, SignIn, ReadStationReservation, CancelForADriver } from "./api"
+import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, OurModel } from "./rules"
+import { RelationsHere } from "#access/relations"
+import { DenyOverrides } from "#access/combining"
+import { GuardEffect } from "#trame/kernel"
+import { GrantRole, Relate } from "./sdlc"
+import { Drivers, SupportAgents, StationManagers } from "./access"
 import { CallerAdmission, AdmittedByRoles } from "#access/admission"
 import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens } from "#access/accounts"
 import { BearerToken } from "#access/identification"
@@ -184,5 +188,63 @@ export const SignedInDrivers = scenario({
     await grant({ params: {}, body: { args: [], arguments: { person: r1.driver, role } } })
     const agent = await admission.admit(bearing(token, r2.id), support, readAny)
     check(says.supportReadsAny(), agent.status === http.ok && (agent.body as { driver: string }).driver === r2.driver)
+  },
+})
+
+/**
+ * The scenarios' relations
+ * A station's manager and a support agent, as they sign up; the links the operators write: the manager's station, and
+ * the station of two reservations.
+ */
+export const ScenarioRelations = decision<{ manager: string; agent: string; links: { object: string; relation: string; user: string }[] }>({
+  owner: "karim",
+  value: {
+    manager: "carol",
+    agent: "ada",
+    links: [
+      { object: "station:geneva", relation: "manager", user: "person:carol" },
+      { object: "reservation:R1", relation: "station", user: "station:geneva" },
+      { object: "reservation:R2", relation: "station", user: "station:lausanne" },
+    ],
+  },
+})
+
+/**
+ * What guards a reservation
+ * The operators relate a manager to their station and two reservations to theirs: the manager reads the one at their
+ * station, not the other (403). An agent granted support cancels for a driver a reservation not started yet, never one on
+ * an ultra charger: the rule that denies wins, as deny-overrides says (403).
+ */
+export const GuardedByRules = scenario({
+  owner: "karim",
+  verifies: [ReadStationReservation, CancelForADriver, ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, Relate, RelationsHere, DenyOverrides, OurModel],
+  env: Test,
+  deps: {
+    signUp: SignUp, signIn: SignIn, grant: GrantRole, relate: Relate, admission: CallerAdmission, managers: StationManagers, support: SupportAgents,
+    readAtStation: ReadStationReservation, cancelFor: CancelForADriver, managerOf: ManagerOfItsStation, notStarted: NotStartedYet, ultra: OnAnUltraCharger,
+    kept: KeptReservation, accounts: ScenarioAccounts, given: ScenarioRelations, http: Http, says: RuleChecks,
+  },
+  body: (d) => async (check) => {
+    const { http, says, given } = d
+    const [r1, r2, r3] = d.kept.seed ?? []
+    for (const { object, relation, user } of given.links) await d.relate({ params: {}, body: { args: [], arguments: { object, relation, user } } })
+    const tokenOf = async (person: string) => {
+      const credentials = { params: {}, body: { person, password: d.accounts.password } }
+      await d.signUp(credentials)
+      return ((await d.signIn(credentials)).body as { token: string }).token
+    }
+    const bearing = (t: string, id: string) => ({ params: { id }, headers: { [http.authorization]: http.bearer + t } })
+    const manager = await tokenOf(given.manager)
+    const station = [{ effect: GuardEffect.permit, rule: d.managerOf }]
+    const atTheirs = await d.admission.admit(bearing(manager, r1.id), d.managers, d.readAtStation, station)
+    const atAnother = await d.admission.admit(bearing(manager, r2.id), d.managers, d.readAtStation, station)
+    check(says.managerReadsTheirStation(), atTheirs.status === http.ok && atAnother.status === http.forbidden)
+    await d.grant({ params: {}, body: { args: [], arguments: { person: given.agent, role: d.accounts.role } } })
+    const agent = await tokenOf(given.agent)
+    const cancelling = [{ effect: GuardEffect.permit, rule: d.notStarted }, { effect: GuardEffect.deny, rule: d.ultra }]
+    const cancelled = await d.admission.admit(bearing(agent, r1.id), d.support, d.cancelFor, cancelling)
+    check(says.supportCancelsBeforeTheStart(), cancelled.status === http.ok)
+    const onUltra = await d.admission.admit(bearing(agent, r3.id), d.support, d.cancelFor, cancelling)
+    check(says.neverAnUltraCharger(), onUltra.status === http.forbidden)
   },
 })

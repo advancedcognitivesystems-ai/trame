@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 30 October 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **12 architecture decisions, 3 held by the nodes that apply them**
+> **13 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -17,6 +17,7 @@
 | [The service judges itself harder than the language](principles.md#JudgedHarder) | **held** | [How the service is judged](judgment.md#JudgedOurWay) |
 | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | **unknown** | [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened) |
 | [Who calls is known before the body](principles.md#KnownBeforeTheBody) | **unknown** | [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts) |
+| [What a caller may do to a reservation is ruled before the body](principles.md#RuledBeforeTheBody) | **held** | [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Reservations · Architecture
@@ -235,6 +236,27 @@ Consequences: The service depends on libs/access's admission: 401 without a sess
 - Decided by: karim
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Applied by: [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine)
+
+<a id="RuledBeforeTheBody"></a>
+
+### What a caller may do to a reservation is ruled before the body
+
+`RuledBeforeTheBody` · `src/principles.ts:170` · status: **held** · published
+
+Beyond who calls: a relation to the reservation (a station's manager), its attributes and the moment (support cancels before the start, never on an ultra charger), each a rule that guards the entry point; their decisions combine as deny-overrides (C7, part 2).
+
+Context: A role says what an agent may do in general; a station's manager may read only the reservations at their station, and support may cancel only some: what is allowed depends on the reservation.
+
+Consequences: The entry points name their guards (a rule and its effect, in order); the service's rules are functions the scenarios verify; the relations follow the service's model in OpenFGA's JSON, their links kept by the operators (trame relate); the decisions combine as deny-overrides.
+
+| Rejected | Why |
+|---|---|
+| Each body checks the reservation | a body that forgets lets a manager read any station's reservations |
+| A role per station | roles would multiply with the stations, and a reservation names its station, not a role |
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService)
 
 ## Reservations · What it takes
 

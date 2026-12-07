@@ -454,7 +454,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -468,7 +468,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -2631,6 +2631,10 @@
           "entry": {
             "value": "value",
             "meaning": "What an entry point is, once built"
+          },
+          "guards": {
+            "value": "guards",
+            "meaning": "The rules that guard an entry point, built, in the order of its guards (since g154)"
           },
           "address": {
             "value": "address",
@@ -5185,7 +5189,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5198,7 +5202,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5216,7 +5220,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5525,7 +5529,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -5566,7 +5570,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5587,7 +5591,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5605,7 +5609,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5652,7 +5656,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5671,7 +5675,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5789,7 +5793,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -5803,7 +5807,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5841,7 +5845,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6074,6 +6078,21 @@
         "consequences": "What Trame's commands and std's languages reach of the engine is what any project's reach: the API the language defines.",
         "rejected": {
           "Direct access for Trame": "the commands written once would not run elsewhere as they run here"
+        }
+      }
+    },
+    {
+      "id": "principles.EveryChoiceAStrategy",
+      "kind": "adr",
+      "title": "Every choice is a strategy of its domain",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Trame made technologies replaceable (a port, its realizations, a binding), but a way of doing chosen in a product's own domain (how authorization rules combine, which engine decides) could still be a decision read by a body, or a library's single answer: the same question, answered with other rules.",
+        "consequences": "Whatever the domain, a choice is the same concept: the contract abstracted (a port, at the level where the choice is made), its strategies (its realizations, in a library when they are generic), and a binding of the project that says which one applies, with its reasons. A product starts with a standard format and a local engine; a remote engine is written as another strategy only when a product needs it. A body that switches on the word of a decision is a strategy hidden in it: a law will say so.",
+        "rejected": {
+          "Strategies for technologies only": "a choice of the business (how rules combine) would hide in a decision read by a body, which the graph cannot follow",
+          "The library decides for every product": "a product that needs another way would fork the library"
         }
       }
     },
@@ -6339,7 +6358,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -6368,7 +6387,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -6609,6 +6628,14 @@
       "id": "product.SingleSource",
       "kind": "goal",
       "title": "A single source of truth",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.StrategiesOfTheirDomain",
+      "kind": "goal",
+      "title": "Every choice is a strategy of its domain",
       "fields": {
         "owner": "trame"
       }
@@ -7507,6 +7534,20 @@
         "fingerprint": "5bc1afc069bc481e",
         "language": "shared",
         "archive": "956ce63cc2ddaed6"
+      }
+    },
+    {
+      "id": "releases.G154",
+      "kind": "release",
+      "title": "Generation 154",
+      "fields": {
+        "owner": "trame",
+        "version": "g154",
+        "date": "2026-12-07",
+        "what": "An entry point's guards: its rules, in their order, each with its effect, built with the program and handed to the admission before the body (C7, part 2)",
+        "fingerprint": "a6f8d1fa14e81725",
+        "language": "shared",
+        "archive": "83b3407bcb9afc0c"
       }
     },
     {
@@ -9153,7 +9194,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "scenarios": 7
+          "scenarios": 8
         }
       }
     },
@@ -9207,6 +9248,49 @@
           "currentProcess": "architecture.Process",
           "encodings": "std/system.NodeEncodings",
           "line": "conventions.TrameCommands",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.GuardedEntry",
+      "kind": "decision",
+      "title": "An entry point guarded by rules, in the example",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "component": "ReservationsApi",
+          "environment": "Local",
+          "entry": "api.CancelForADriver",
+          "guards": [
+            {
+              "effect": "permit",
+              "rule": "rules.NotStartedYet"
+            },
+            {
+              "effect": "deny",
+              "rule": "rules.OnAnUltraCharger"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scenarios.GuardsBuiltWithTheEntry",
+      "kind": "scenario",
+      "title": "The rules that guard an entry point are built with it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "assembly": "engine.Assembly",
+          "clock": "architecture.Clock",
+          "given": "scenarios.GuardedEntry",
+          "frozen": "conventions.FrozenApi",
+          "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -9561,7 +9645,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -9644,7 +9728,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -9666,7 +9750,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -9822,7 +9906,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -18064,6 +18148,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "principles.EveryChoiceAStrategy",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
       "from": "principles.EveryLiteralDeclared",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -19386,6 +19475,16 @@
     {
       "from": "releases.G153",
       "to": "releases.G152",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G154",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G154",
+      "to": "releases.G153",
       "kind": "assembledBy"
     },
     {
@@ -20860,6 +20959,56 @@
     },
     {
       "from": "scenarios.GraphLikeBefore",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "engine.Assembly",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "typescript.TypeScriptWriter",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "engine.Assembly",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "scenarios.GuardedEntry",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "conventions.FrozenApi",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

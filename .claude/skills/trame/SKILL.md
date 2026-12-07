@@ -9,6 +9,14 @@ Trame describes a product as a graph written in TypeScript (`src/*.ts`), checks 
 documents (`docs/`) and a page, assembles the programs that realise it, and ships its versions through the same graph.
 The repository's `AGENTS.md` is the full guide; read it first, then keep to this loop.
 
+## The primary rule
+
+Every choice is a strategy of its domain, whatever the domain (business, infrastructure, communication, authorization):
+abstract the contract at each level (a port), write the options as its strategies, and let a binding of the project
+choose where each applies, with an ADR for its reasons. A value chosen among options is a decision; a way of doing is a
+strategy. A standard format and a local engine first; a remote engine is one more strategy, when needed. Never switch
+on a decision's word in a body.
+
 ## Before writing anything
 
 1. Read `AGENTS.md` and `trame.json` (which libraries and generation the project uses, the kinds and views it carries
@@ -142,7 +150,10 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
   admission: CallerAdmission }`): the program checks who calls before the body (401, 403), the body receives
   `request.caller`, and data's records keep each caller to their own (std's `TheCaller`). Choose how callers are
   identified per environment (`BySession` with the accounts the product keeps, or `ByProvider`), and
-  `CallerOfTheRequest` where the product runs (AGENTS.md, section 5d; `docs/callers.md`).
+  `CallerOfTheRequest` where the product runs. What a caller may do to a resource is the entry point's `guards:
+  [permit(Rule), deny(Other)]`: each rule a function realizing libs/access's `Guarding` (reads, never writes) or a
+  requirement; their decisions combine by the product's strategy of `Combining` (XACML 3.0's algorithms); relations
+  follow the product's model in OpenFGA's JSON, checked by `RelationsHere` (AGENTS.md, section 5d; `docs/callers.md`).
 - A rule applies a requirement of `#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with
   its `params`, never a hidden function, and says why: it `serves` a goal, or an ADR applies it.
 - Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/`, `src/releases.ts` or `evidence/` by hand.

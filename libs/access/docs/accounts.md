@@ -88,6 +88,10 @@ An account made (refused when the person has one), a session opened by the right
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [Test](scenarios.md#Test) | [Accounts as records](#AccountsAsRecords) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -99,7 +103,7 @@ An account made (refused when the person has one), a session opened by the right
 - Owner: trame
 - Effects: asynchronous, random, read, time, write
 - Implemented by: [Accounts as records](#AccountsAsRecords)
-- Used by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople)
+- Used by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople), [Rules that guard a call](scenarios.md#GuardsDecideTheCall)
 
 <a id="Passwords"></a>
 
@@ -134,6 +138,10 @@ Hashes a password as it is kept, and checks a password given against what was ke
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [Test](scenarios.md#Test) | [Scrypt in Node.js](#ScryptPasswords) | [Hashed and drawn for real](scenarios.md#HashedForReal) |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -175,6 +183,10 @@ The settings of the accounts a product keeps: a product answers them with its ow
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [Test](scenarios.md#Test) | [Sessions of the scenarios](scenarios.md#ScenarioSessions) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -220,6 +232,10 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | none | — |
 | [Test](scenarios.md#Test) | [Tokens drawn by Node.js](#RandomTokens) | [Hashed and drawn for real](scenarios.md#HashedForReal) |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |

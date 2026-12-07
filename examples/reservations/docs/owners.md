@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| karim | 1 | 0 | 20 | 140 |
-| lea | 0 | 0 | 1 | 14 |
+| karim | 1 | 0 | 20 | 155 |
+| lea | 0 | 0 | 1 | 15 |
 | trame | 0 | 0 | 3 | 0 |
 
 <a id="The operators"></a>
@@ -74,11 +74,14 @@ Nothing to decide or watch.
 |---|---|---|
 | [Drivers](access.md#Drivers) | Audience |  |
 | [Roles](access.md#Roles) | Vocabulary |  |
+| [Station managers](access.md#StationManagers) | Audience |  |
 | [Support agents](access.md#SupportAgents) | Audience |  |
+| [Cancel for a driver](api.md#CancelForADriver) | Entry point | **held** |
 | [Cancel a reservation](api.md#CancelReservation) | Entry point | **held** |
 | [Lead time of a cancellation](api.md#LeadTime) | Function | **held** |
 | [Read any reservation](api.md#ReadAnyReservation) | Entry point | **held** |
 | [Read a reservation](api.md#ReadReservation) | Entry point | **held** |
+| [Read a reservation at one's station](api.md#ReadStationReservation) | Entry point | **held** |
 | [Sign in](api.md#SignIn) | Entry point | **held** |
 | [Sign up](api.md#SignUp) | Entry point | **held** |
 | [Key of a cancellation's refund](architecture.md#CancellationKey) | Decision |  |
@@ -133,6 +136,7 @@ Nothing to decide or watch.
 | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) | Technical choice | **held** |
 | [Reservations as records](infra.md#ReservationRecords) | Function | **held** |
 | [End of a response](infra.md#ResponseEnding) | Decision |  |
+| [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService) | Technical choice | **held** |
 | [The caller kept in memory in the scenarios](infra.md#ScenarioCaller) | Technical choice | **held** |
 | [A stopped clock in the scenarios](infra.md#ScenarioClock) | Technical choice | **held** |
 | [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase) | Technical choice | **held** |
@@ -155,6 +159,7 @@ Nothing to decide or watch.
 | [Messages of access](messages.md#AccessMessages) | Message catalog |  |
 | [Messages of the API](messages.md#ApiMessages) | Message catalog |  |
 | [Language](messages.md#Language) | Decision |  |
+| [Messages of the rules](messages.md#RuleMessages) | Message catalog |  |
 | [Karim](people.md#Karim) | Actor |  |
 | [The service's team](people.md#ServiceTeam) | Actor |  |
 | [The service judges itself harder than the language](principles.md#JudgedHarder) | Architecture decision | **held** |
@@ -162,15 +167,24 @@ Nothing to decide or watch.
 | [Who calls is known before the body](principles.md#KnownBeforeTheBody) | Architecture decision | **unknown** |
 | [A cancellation refunds once](principles.md#RefundOnce) | Architecture decision | **held** |
 | [Refunds go through the provider, simulated outside production](principles.md#RefundsThroughTheProvider) | Architecture decision | **unknown** |
+| [What a caller may do to a reservation is ruled before the body](principles.md#RuledBeforeTheBody) | Architecture decision | **held** |
 | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | Architecture decision | **unknown** |
 | [Secrets stay out of the graph](principles.md#SecretsOutOfTheGraph) | Architecture decision | **unknown** |
 | [A table starts with reservations only outside production](principles.md#SeededOutsideProduction) | Architecture decision | **unknown** |
 | [The API is served by Node](principles.md#ServedByNode) | Architecture decision | **unknown** |
 | [The time is a port](principles.md#TimeAsAPort) | Architecture decision | **unknown** |
+| [A manager of its station](rules.md#ManagerOfItsStation) | Function | **held** |
+| [The words of the relations](rules.md#ModelWords) | Decision |  |
+| [Not started yet](rules.md#NotStartedYet) | Function | **held** |
+| [On an ultra charger](rules.md#OnAnUltraCharger) | Function | **held** |
+| [The service's relations follow its model](rules.md#OurModel) | Function | **held** |
+| [The service's model of relations](rules.md#ReservationsModel) | Decision |  |
+| [What guards a reservation](scenarios.md#GuardedByRules) | Scenario | **held** |
 | [Read a reservation](scenarios.md#ReadScenario) | Scenario | **held** |
 | [A read never writes](scenarios.md#ReadsNeverWrite) | Scenario | **held** |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | Scenario | **held** |
 | [The scenarios' accounts](scenarios.md#ScenarioAccounts) | Decision |  |
+| [The scenarios' relations](scenarios.md#ScenarioRelations) | Decision |  |
 | [Who signs in, and what they may read](scenarios.md#SignedInDrivers) | Scenario | **held** |
 | [The storage is prepared](scenarios.md#StoragePrepared) | Scenario | **held** |
 | [Unknown reservation](scenarios.md#UnknownReservation) | Decision |  |
@@ -199,6 +213,7 @@ Nothing to decide or watch.
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [Pull requests opened by the library](sdlc.md#PullRequestsOpened) | Technical choice | **unknown** |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [Relate](sdlc.md#Relate) | Entry point | **held** |
 | [A release](sdlc.md#Release) | Shipment | **unknown** |
 | [The way of a release](sdlc.md#ReleaseMode) | Policy |  |
 | [The service's SDLC](sdlc.md#ReservationsSdlc) | Component |  |
@@ -236,6 +251,7 @@ Nothing to decide or watch.
 | [Approval of the ultra period](committee.md#UltraPeriodApproval) | Approval |  |
 | [What the scenario of the judgment checks](judgment.md#JudgmentChecks) | Message catalog |  |
 | [Checks of who calls](messages.md#AccessChecks) | Message catalog |  |
+| [Checks of the rules](messages.md#RuleChecks) | Message catalog |  |
 | [Checks of the scenarios](messages.md#ScenarioChecks) | Message catalog |  |
 | [Léa](people.md#Lea) | Actor |  |
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | Scenario | **held** |

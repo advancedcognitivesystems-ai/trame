@@ -190,9 +190,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "153",
+        "version": "154",
         "joins": "language",
-        "at": "../../generations/g153"
+        "at": "../../generations/g154"
       },
       "diagnostics": []
     },
@@ -257,7 +257,7 @@
       "id": "records.InitialRecords",
       "kind": "port",
       "title": "What a new table starts with",
-      "source": "src/records.ts:98",
+      "source": "src/records.ts:102",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -268,7 +268,7 @@
       "id": "records.KeptByTheStore",
       "kind": "adr",
       "title": "The store keeps each caller to their own records",
-      "source": "src/records.ts:355",
+      "source": "src/records.ts:380",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -285,7 +285,7 @@
       "id": "records.PostgresTables",
       "kind": "function",
       "title": "PostgreSQL's tables",
-      "source": "src/records.ts:326",
+      "source": "src/records.ts:351",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -296,6 +296,7 @@
           "createTable": "sql.CreateTable",
           "countRows": "sql.CountRows",
           "countRowsWhere": "sql.CountRowsWhere",
+          "allConditions": "sql.AllConditions",
           "insertRow": "sql.InsertRow",
           "selectRows": "sql.SelectRows",
           "updateRows": "sql.UpdateRows",
@@ -320,7 +321,7 @@
       "id": "records.Records",
       "kind": "port",
       "title": "Records",
-      "source": "src/records.ts:137",
+      "source": "src/records.ts:145",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -334,6 +335,12 @@
             "write"
           ],
           "update": [
+            "write"
+          ],
+          "where": [
+            "read"
+          ],
+          "remove": [
             "write"
           ],
           "count": [
@@ -350,7 +357,7 @@
       "id": "records.RecordsInSql",
       "kind": "function",
       "title": "Records in SQL",
-      "source": "src/records.ts:162",
+      "source": "src/records.ts:172",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -373,7 +380,7 @@
       "id": "records.RecordWords",
       "kind": "catalog",
       "title": "What the records say",
-      "source": "src/records.ts:146",
+      "source": "src/records.ts:156",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -384,7 +391,7 @@
       "id": "records.SeedOfTheEntity",
       "kind": "function",
       "title": "The records its entity starts with",
-      "source": "src/records.ts:111",
+      "source": "src/records.ts:115",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -417,7 +424,7 @@
       "id": "records.SqliteInMemory",
       "kind": "implementation",
       "title": "SQLite in memory",
-      "source": "src/records.ts:343",
+      "source": "src/records.ts:368",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -435,7 +442,7 @@
       "id": "records.SqliteTables",
       "kind": "function",
       "title": "SQLite's tables",
-      "source": "src/records.ts:309",
+      "source": "src/records.ts:334",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -446,6 +453,7 @@
           "createTable": "sql.CreateTable",
           "countRows": "sql.CountRows",
           "countRowsWhere": "sql.CountRowsWhere",
+          "allConditions": "sql.AllConditions",
           "insertRow": "sql.InsertRow",
           "selectRows": "sql.SelectRows",
           "updateRows": "sql.UpdateRows",
@@ -470,7 +478,7 @@
       "id": "records.StartEmpty",
       "kind": "function",
       "title": "No records to start with",
-      "source": "src/records.ts:104",
+      "source": "src/records.ts:108",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -482,7 +490,7 @@
       "id": "records.TableDialect",
       "kind": "port",
       "title": "A dialect of SQL, for tables",
-      "source": "src/records.ts:76",
+      "source": "src/records.ts:80",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -493,7 +501,7 @@
       "id": "records.VersionsTable",
       "kind": "decision",
       "title": "The table of versions",
-      "source": "src/records.ts:83",
+      "source": "src/records.ts:87",
       "fields": {
         "owner": "trame",
         "value": {
@@ -644,6 +652,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_8_0",
+      "kind": "release",
+      "title": "Version 0.8.0",
+      "source": "src/releases.ts:129",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.0",
+        "date": "2026-12-07",
+        "what": "Records read by their fields (where) and removed (remove), each kept to the caller's own",
+        "fingerprint": "4fa0acfdc1a2951c",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.DataChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
@@ -658,7 +681,7 @@
       "id": "scenarios.DataGiven",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:127",
+      "source": "src/scenarios.ts:129",
       "fields": {
         "owner": "trame",
         "value": {
@@ -756,6 +779,13 @@
             },
             "another": "lent_books"
           },
+          "shelved": {
+            "reading": [
+              "Villette",
+              "Shirley"
+            ],
+            "read": "Cranford"
+          },
           "loans": {
             "reader": "ada",
             "other": "grace",
@@ -779,7 +809,7 @@
       "id": "scenarios.DocumentsKept",
       "kind": "scenario",
       "title": "Documents kept in the preferences",
-      "source": "src/scenarios.ts:193",
+      "source": "src/scenarios.ts:198",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -837,7 +867,7 @@
       "id": "scenarios.KeptAsAProductWould",
       "kind": "adr",
       "title": "The library's scenarios keep what they write as a product would",
-      "source": "src/scenarios.ts:318",
+      "source": "src/scenarios.ts:323",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -866,7 +896,7 @@
       "id": "scenarios.PostgresStatements",
       "kind": "scenario",
       "title": "PostgreSQL's statements",
-      "source": "src/scenarios.ts:280",
+      "source": "src/scenarios.ts:285",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -900,7 +930,7 @@
       "id": "scenarios.RecordsKept",
       "kind": "scenario",
       "title": "Records kept in SQL",
-      "source": "src/scenarios.ts:230",
+      "source": "src/scenarios.ts:235",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -948,7 +978,7 @@
       "id": "scenarios.RecordsKeptToTheirOwner",
       "kind": "scenario",
       "title": "Each caller kept to their own records",
-      "source": "src/scenarios.ts:336",
+      "source": "src/scenarios.ts:341",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -975,10 +1005,39 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.RecordsReadByFields",
+      "kind": "scenario",
+      "title": "Records read by their fields, and removed",
+      "source": "src/scenarios.ts:375",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "records": "records.Records",
+          "books": "shelves.Book",
+          "given": "scenarios.DataGiven",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "The records whose field holds a value are read together, and no other",
+          "status": "passed"
+        },
+        {
+          "name": "A record removed is found by nothing, and read with the others no more",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.RecordsSeeded",
       "kind": "scenario",
       "title": "Records seeded",
-      "source": "src/scenarios.ts:300",
+      "source": "src/scenarios.ts:305",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1121,6 +1180,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "scenarios.RecordsReadByFields",
+            "via": "records.RecordsInSql",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "scenarios.RecordsSeeded",
             "via": "records.SeedOfTheEntity",
             "obligation": "sdlc.FunctionsVerified"
@@ -1174,6 +1238,7 @@
           "scenarios.PostgresStatementsOnly",
           "scenarios.RecordsKept",
           "scenarios.RecordsKeptToTheirOwner",
+          "scenarios.RecordsReadByFields",
           "scenarios.RecordsSeeded",
           "scenarios.SeededForScenarios",
           "scenarios.SeededTables",
@@ -1192,6 +1257,7 @@
           "shelves.Loan",
           "shelves.Shelves",
           "sql.AddColumn",
+          "sql.AllConditions",
           "sql.ColumnDefinition",
           "sql.ColumnEquals",
           "sql.ColumnIsNull",
@@ -1327,7 +1393,7 @@
       },
       "result": {
         "path": "src",
-        "code": "59534301"
+        "code": "e474b33c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1474,7 +1540,7 @@
       "id": "sql.AddColumn",
       "kind": "syntax",
       "title": "A column added",
-      "source": "src/sql.ts:186",
+      "source": "src/sql.ts:200",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1508,10 +1574,69 @@
       "diagnostics": []
     },
     {
+      "id": "sql.AllConditions",
+      "kind": "syntax",
+      "title": "Conditions together",
+      "source": "src/sql.ts:138",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "section": "Boolean value expressions",
+        "constants": {},
+        "deps": {
+          "standard": "sql.Sql"
+        },
+        "write": "(function)",
+        "examples": [
+          {
+            "input": [
+              [
+                "object = ?",
+                "relation = ?"
+              ]
+            ],
+            "output": "object = ? AND relation = ?"
+          },
+          {
+            "input": [
+              [
+                "id = ?"
+              ]
+            ],
+            "output": "id = ?"
+          }
+        ]
+      },
+      "result": [
+        {
+          "input": [
+            [
+              "object = ?",
+              "relation = ?"
+            ]
+          ],
+          "expected": "object = ? AND relation = ?",
+          "actual": "object = ? AND relation = ?",
+          "held": true
+        },
+        {
+          "input": [
+            [
+              "id = ?"
+            ]
+          ],
+          "expected": "id = ?",
+          "actual": "id = ?",
+          "held": true
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "sql.ColumnDefinition",
       "kind": "syntax",
       "title": "Column definition",
-      "source": "src/sql.ts:151",
+      "source": "src/sql.ts:165",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1620,7 +1745,7 @@
       "id": "sql.ColumnEquals",
       "kind": "syntax",
       "title": "Condition on a column",
-      "source": "src/sql.ts:124",
+      "source": "src/sql.ts:125",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1673,7 +1798,7 @@
       "id": "sql.ColumnIsNull",
       "kind": "syntax",
       "title": "A column with no value",
-      "source": "src/sql.ts:137",
+      "source": "src/sql.ts:151",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1708,7 +1833,7 @@
       "id": "sql.CountRows",
       "kind": "syntax",
       "title": "Count",
-      "source": "src/sql.ts:226",
+      "source": "src/sql.ts:240",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1745,7 +1870,7 @@
       "id": "sql.CountRowsWhere",
       "kind": "syntax",
       "title": "Counting the rows that meet a condition",
-      "source": "src/sql.ts:239",
+      "source": "src/sql.ts:253",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1784,7 +1909,7 @@
       "id": "sql.CreateTable",
       "kind": "syntax",
       "title": "Table creation",
-      "source": "src/sql.ts:171",
+      "source": "src/sql.ts:185",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1828,7 +1953,7 @@
       "id": "sql.DeleteRows",
       "kind": "syntax",
       "title": "Deletion",
-      "source": "src/sql.ts:298",
+      "source": "src/sql.ts:312",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1865,7 +1990,7 @@
       "id": "sql.DropColumn",
       "kind": "syntax",
       "title": "A column dropped",
-      "source": "src/sql.ts:213",
+      "source": "src/sql.ts:227",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1902,7 +2027,7 @@
       "id": "sql.InsertRow",
       "kind": "syntax",
       "title": "Insertion",
-      "source": "src/sql.ts:253",
+      "source": "src/sql.ts:267",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1954,7 +2079,7 @@
       "id": "sql.PostgresParameter",
       "kind": "syntax",
       "title": "PostgreSQL parameter",
-      "source": "src/sql.ts:326",
+      "source": "src/sql.ts:340",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2003,7 +2128,7 @@
       "id": "sql.PostgresSql",
       "kind": "standard",
       "title": "PostgreSQL's dialect",
-      "source": "src/sql.ts:71",
+      "source": "src/sql.ts:72",
       "fields": {
         "owner": "trame",
         "source": "PostgreSQL: Value Expressions, Positional Parameters ($n); Numeric Types (double precision, integer); Character Types (text); The Information Schema (tables)",
@@ -2041,7 +2166,7 @@
       "id": "sql.RenameColumn",
       "kind": "syntax",
       "title": "A column renamed",
-      "source": "src/sql.ts:199",
+      "source": "src/sql.ts:213",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2080,7 +2205,7 @@
       "id": "sql.SelectRows",
       "kind": "syntax",
       "title": "Selection",
-      "source": "src/sql.ts:268",
+      "source": "src/sql.ts:282",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2151,6 +2276,10 @@
           "equals": {
             "value": "=",
             "meaning": "Compares a column with a value, or gives it one"
+          },
+          "and": {
+            "value": "AND",
+            "meaning": "Joins two conditions: a row meets both"
           },
           "select": {
             "value": "SELECT",
@@ -2240,7 +2369,7 @@
       "id": "sql.Sqlite",
       "kind": "standard",
       "title": "SQLite",
-      "source": "src/sql.ts:90",
+      "source": "src/sql.ts:91",
       "fields": {
         "owner": "trame",
         "source": "SQLite: In-Memory Databases; SQL As Understood By SQLite (BEGIN, COMMIT, ROLLBACK); Pragma statements (query_only)",
@@ -2278,7 +2407,7 @@
       "id": "sql.SqliteParameter",
       "kind": "syntax",
       "title": "SQLite parameter",
-      "source": "src/sql.ts:313",
+      "source": "src/sql.ts:327",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2327,7 +2456,7 @@
       "id": "sql.SqliteSql",
       "kind": "standard",
       "title": "SQLite's dialect",
-      "source": "src/sql.ts:53",
+      "source": "src/sql.ts:54",
       "fields": {
         "owner": "trame",
         "source": "SQLite: SQL As Understood By SQLite, Parameters (?); Datatypes In SQLite (TEXT, REAL, INTEGER); The Schema Table (sqlite_schema)",
@@ -2361,7 +2490,7 @@
       "id": "sql.SqlList",
       "kind": "syntax",
       "title": "List",
-      "source": "src/sql.ts:111",
+      "source": "src/sql.ts:112",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2402,7 +2531,7 @@
       "id": "sql.UpdateRows",
       "kind": "syntax",
       "title": "Update",
-      "source": "src/sql.ts:283",
+      "source": "src/sql.ts:297",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2738,6 +2867,11 @@
     },
     {
       "from": "records.PostgresTables",
+      "to": "sql.AllConditions",
+      "kind": "deps"
+    },
+    {
+      "from": "records.PostgresTables",
       "to": "sql.InsertRow",
       "kind": "deps"
     },
@@ -2918,6 +3052,11 @@
     },
     {
       "from": "records.SqliteTables",
+      "to": "sql.AllConditions",
+      "kind": "deps"
+    },
+    {
+      "from": "records.SqliteTables",
       "to": "sql.InsertRow",
       "kind": "deps"
     },
@@ -3028,6 +3167,11 @@
     },
     {
       "from": "releases.R0_7_0",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },
@@ -3327,6 +3471,46 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "records.RecordsInSql",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "records.SqliteTables",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "shelves.Book",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "scenarios.DataGiven",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "scenarios.DataChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsReadByFields",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.RecordsSeeded",
       "to": "records.SeedOfTheEntity",
       "kind": "verifies"
@@ -3523,6 +3707,16 @@
     },
     {
       "from": "sql.AddColumn",
+      "to": "sql.Sql",
+      "kind": "deps"
+    },
+    {
+      "from": "sql.AllConditions",
+      "to": "sql.Sql",
+      "kind": "standard"
+    },
+    {
+      "from": "sql.AllConditions",
       "to": "sql.Sql",
       "kind": "deps"
     },

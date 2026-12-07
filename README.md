@@ -22,6 +22,16 @@ cd apps/poselia && ../../trame.sh deliver          # writes the app's page, a fi
 cd examples/reservations && ../../trame.sh run ReservationsApi --env Local
 ```
 
+## The primary rule
+
+Every choice is a strategy of its domain. Whatever the domain (the business, the infrastructure, the communication, the
+authorization), the contract is abstracted at each level of the design; when nobody can choose once for all, or someone
+could choose otherwise, the options are the strategies of that contract and the project chooses one where it applies,
+with its reasons. A standard format and a local engine come first; a remote engine is one more strategy, written when it
+is needed. Trame's own technologies follow it (a port, its realizations, a binding), and so does what a product decides
+in its own domain: how its authorization rules combine is a strategy it chooses, as its database is (goal
+`StrategiesOfTheirDomain`, ADR "Every choice is a strategy of its domain").
+
 ## Where to read the graph
 
 The graph writes its own documentation at each build, in `docs/`; this README tells the story and copies none of
@@ -332,8 +342,18 @@ the provider's keys), refused as HTTP says (401 nobody identified, 403 a role mi
 finds, counts and changes only the caller's own records of an entity owned by a person, as PostgreSQL's row-level
 security would, and every owner's for an audience that reaches them. The family `Identified` counts an audience
 identified once its component asks an admission. The example's drivers sign up and sign in, read their own
-reservations and nobody else's; support's agents read any once an operator grants them the role. Next (C7, part 2):
-relations (ReBAC), attributes (ABAC), how rules combine, and engines that decide elsewhere, as composable strategies.
+reservations and nobody else's; support's agents read any once an operator grants them the role.
+
+**What a caller may do is ruled before the body** (C7 part 2, g154, access 0.2.0). An entry point names its guards, in
+their order, each a rule of the product with its effect (`guards: [permit(NotStartedYet), deny(OnAnUltraCharger)]`): a
+function that reads what it needs (a relation to the resource, its record, the moment) and never writes, or a
+requirement whose criteria play it. The program builds the rules with the entry point and hands them to the admission,
+which asks them within the caller's scope and combines their decisions as XACML 3.0 says, by the algorithm the product
+chooses (deny-overrides, permit-overrides, first-applicable, deny-unless-permit, permit-unless-deny: strategies of one
+port, as the primary rule wants). Relations are Zanzibar's: the product's model in OpenFGA's JSON, the links as its
+records in Zanzibar's notation, checked here by libs/access; a server of OpenFGA would be one more strategy, written when
+a product needs it. The example's station managers read the reservations at their station; support cancels for a
+driver a reservation not started yet, never one on an ultra charger.
 
 Poselia's graph is written by layers: its product (goals; the requirements "The breath of a moment", "A hold counts
 in breaths" and "The language of the app", each with acceptance criteria; an assumption), its principles (five ADRs),

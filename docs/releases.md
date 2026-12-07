@@ -1283,6 +1283,27 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 152](#G152)
+- Assembled: [Generation 154](#G154)
+
+<a id="G154"></a>
+
+### Generation 154
+
+`G154` · `src/releases.ts:2290`
+
+An entry point's guards: its rules, in their order, each with its effect, built with the program and handed to the admission before the body (C7, part 2)
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 153](#G153).
+
+- Version: `g154`
+- Released on: 7 December 2026
+- Fingerprint: `a6f8d1fa14e81725`
+- Language: the repository's, shared
+- Language archived: `83b3407bcb9afc0c`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 153](#G153)
 
 <a id="G16"></a>
 

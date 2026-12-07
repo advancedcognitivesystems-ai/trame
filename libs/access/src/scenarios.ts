@@ -1,7 +1,7 @@
 /** Access · Scenarios */
 
 import type { JsonWebKey } from "node:crypto"
-import { Identity, type Admitted, type Caller, type Quantity } from "#trame/kernel"
+import { Identity, GuardEffect, type Admitted, type Caller, type Quantity } from "#trame/kernel"
 import type { Request, Response } from "#trame/kinds/entry-point"
 import { environment } from "#trame/kinds/environment"
 import { binding } from "#trame/kinds/binding"
@@ -20,13 +20,17 @@ import { AsTheLanguageSays } from "#judgment/hardening"
 import { Accounts, AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, SessionSettings } from "./accounts"
 import { ByProvider, ProviderKeys, ProviderSettings, type ProviderWay } from "./provider"
 import { CallerAdmission, AdmittedByRoles } from "./admission"
+import { Combining, Xacml, DenyOverrides, PermitOverrides, FirstApplicable, DenyUnlessPermit, PermitUnlessDeny } from "./combining"
+import { Relations, RelationsHere, RelationsModel, type AuthorizationModel } from "./relations"
+import { Counts } from "#std/algebra"
 import { BearerToken } from "./identification"
 import { WordsLanguage, AccessWords } from "./words"
 import { CallersKnown } from "./product"
 
 // What the library offers is played here: the accounts a product keeps, on a database in memory, with the real
 // password hashing and tokens; a provider's tokens checked against its keys, with tokens it signed once (a sample: the
-// scenarios sign nothing); the admission refusing and running a body, within the caller's scope.
+// scenarios sign nothing); the admission refusing and running a body, within the caller's scope; the rules that guard a
+// call combined as XACML 3.0 says, each algorithm where it is chosen; relations checked as the model makes them.
 
 /**
  * Test
@@ -56,7 +60,7 @@ export const LanguageJudgment = binding({
  */
 export const AccountsInMemory = binding({
   owner: "trame",
-  chooses: [RecordsInSql, SqliteTables, StartEmpty, ClockStopped, CallerInMemory, AccountsAsRecords, BySession, AdmittedByRoles],
+  chooses: [RecordsInSql, SqliteTables, StartEmpty, ClockStopped, CallerInMemory, AccountsAsRecords, BySession, AdmittedByRoles, DenyOverrides, RelationsHere],
   environments: [Test],
   follows: [Strategy],
   serves: [CallersKnown],
@@ -141,7 +145,7 @@ export const KeysInMemory = fn({
  */
 export const ProviderInMemory = binding({
   owner: "trame",
-  chooses: [KeysInMemory, ScenarioProvider, ClockStopped, CallerInMemory, AdmittedByRoles],
+  chooses: [KeysInMemory, ScenarioProvider, ClockStopped, CallerInMemory, AdmittedByRoles, DenyOverrides],
   environments: [ProviderTest],
   follows: [Strategy],
   serves: [CallersKnown],
@@ -162,11 +166,49 @@ export const SignaturesForReal = binding({
 })
 
 /**
+ * The model of the scenarios
+ * People, teams of them, stations managed by people or by a team's members, reservations at a station: their managers
+ * are the station's; their viewers are their managers, or whoever a reservation names; their readers, the viewers it
+ * does not block; those who may change one, both a manager and a viewer.
+ */
+export const SampleModel = decision<AuthorizationModel>({
+  owner: "trame",
+  value: {
+    schema_version: "1.1",
+    type_definitions: [
+      { type: "person" },
+      { type: "team", relations: { member: { this: {} } } },
+      { type: "station", relations: { manager: { this: {} } } },
+      {
+        type: "reservation",
+        relations: {
+          station: { this: {} },
+          manager: { tupleToUserset: { tupleset: { relation: "station" }, computedUserset: { relation: "manager" } } },
+          viewer: { union: { child: [{ this: {} }, { computedUserset: { relation: "manager" } }] } },
+          blocked: { this: {} },
+          reader: { difference: { base: { computedUserset: { relation: "viewer" } }, subtract: { computedUserset: { relation: "blocked" } } } },
+          editor: { intersection: { child: [{ computedUserset: { relation: "manager" } }, { computedUserset: { relation: "viewer" } }] } },
+        },
+      },
+    ],
+  },
+})
+
+/**
+ * The model the scenarios follow
+ */
+export const ScenarioModel = fn({
+  owner: "trame", implements: [RelationsModel], serves: [CallersKnown],
+  deps: { model: SampleModel },
+  body: ({ model }) => ({ model }),
+})
+
+/**
  * The scenarios' settings
- * Where the scenarios run, the accounts' settings are theirs.
+ * Where the scenarios run, the accounts' settings and the model of the relations are theirs.
  */
 export const ScenarioSettings = binding({
-  owner: "trame", chooses: [ScenarioSessions], environments: [Test], follows: [Strategy], serves: [CallersKnown],
+  owner: "trame", chooses: [ScenarioSessions, ScenarioModel], environments: [Test], follows: [Strategy], serves: [CallersKnown],
   context: "A command of the library reads its settings through its ports: a scenario answers them with its own.",
 })
 
@@ -185,6 +227,16 @@ export const AccessChecks = catalog({
     sessionClosed: () => "A session closed identifies nobody any more",
     providerAdmits: () => "A token the provider signed, for the product, not ended, runs the body for its person and the roles its claim gives",
     providerRefuses: () => "A token for another client, ended, or whose signature was changed, identifies nobody (401)",
+    permittedRuns: () => "A call a rule permits runs the body; a denying rule that applies, a rule that does not apply or one that fails refuses it (403)",
+    combinedDenyOverrides: () => "Decisions combine as XACML 3.0's deny-overrides says: a Deny wins, then an error that could have denied",
+    combinedPermitOverrides: () => "Decisions combine as XACML 3.0's permit-overrides says: a Permit wins, then an error that could have permitted",
+    combinedFirstApplicable: () => "Decisions combine as XACML 3.0's first-applicable says: the first that applies, in their order",
+    combinedDenyUnlessPermit: () => "Decisions combine as XACML 3.0's deny-unless-permit says: Permit when one permits, Deny otherwise",
+    combinedPermitUnlessDeny: () => "Decisions combine as XACML 3.0's permit-unless-deny says: Deny when one denies, Permit otherwise",
+    relatedDirectly: () => "A user named by a link is related; one a set of users names, through that set",
+    relatedThrough: () => "A relation holds through the objects another relation names (a reservation's manager, its station's)",
+    madeOfParts: () => "A union holds by one part, an intersection by each, a difference by its base without what it takes away",
+    linkRemoved: () => "A link removed relates nobody any more",
   }),
 })
 
@@ -274,4 +326,232 @@ export const PlayedAsAProductRuns = adr({
   rejected: { "Doubles of the hashing and the signatures": "they would agree with the scenarios, whatever Node.js does" },
   serves: [CallersKnown],
   appliedBy: [AccountsInMemory, HashedForReal, ProviderInMemory, SignaturesForReal, ScenarioSettings, LanguageJudgment],
+})
+
+/**
+ * Rules that guard a call
+ * A person signed in, then admitted with guards: a rule that applies, one that does not, one that fails.
+ */
+export const GuardsDecideTheCall = scenario({
+  owner: "trame",
+  verifies: [AdmittedByRoles, DenyOverrides],
+  env: Test,
+  deps: { accounts: Accounts, admission: CallerAdmission, data: AccessData, http: Http, checks: AccessChecks },
+  body: ({ accounts, admission, data, http, checks }) => async (check) => {
+    const { person, password } = data
+    await accounts.create(person, password)
+    const opened = await accounts.open(person, password)
+    if (!opened) return
+    const asked: Admitted = { carries: [Identity.person], admits: [], everyOwner: false }
+    const request: Request = { params: {}, headers: { [http.authorization]: http.bearer + opened.token } }
+    const ran = async () => ({ status: http.ok, body: person })
+    const applies = async () => true
+    const appliesNot = async () => false
+    const fails = async (): Promise<boolean> => {
+      throw new RangeError(person)
+    }
+    const status = async (guards: { effect: GuardEffect; rule: () => Promise<boolean> }[]) => (await admission.admit(request, asked, ran, guards)).status
+    const permitted = await status([{ effect: GuardEffect.permit, rule: applies }])
+    const refused = await Promise.all([
+      status([{ effect: GuardEffect.permit, rule: applies }, { effect: GuardEffect.deny, rule: applies }]),
+      status([{ effect: GuardEffect.permit, rule: appliesNot }]),
+      status([{ effect: GuardEffect.permit, rule: fails }]),
+    ])
+    check(checks.permittedRuns(), permitted === http.ok && refused.every((s) => s === http.forbidden))
+  },
+})
+
+/**
+ * Relations of the scenarios
+ * The links written, and what is checked of them: each user, relation and object, and whether it holds.
+ */
+export const RelationSamples = decision<{
+  links: { object: string; relation: string; user: string }[]
+  direct: { user: string; relation: string; object: string; holds: boolean }[]
+  through: { user: string; relation: string; object: string; holds: boolean }[]
+  parts: { user: string; relation: string; object: string; holds: boolean }[]
+  removed: { object: string; relation: string; user: string }
+}>({
+  owner: "trame",
+  value: {
+    links: [
+      { object: "station:geneva", relation: "manager", user: "person:carol" },
+      { object: "station:geneva", relation: "manager", user: "team:night#member" },
+      { object: "team:night", relation: "member", user: "person:dan" },
+      { object: "reservation:R1", relation: "station", user: "station:geneva" },
+      { object: "reservation:R1", relation: "viewer", user: "person:erin" },
+      { object: "reservation:R1", relation: "blocked", user: "person:dan" },
+    ],
+    direct: [
+      { user: "person:carol", relation: "manager", object: "station:geneva", holds: true },
+      { user: "person:dan", relation: "manager", object: "station:geneva", holds: true },
+      { user: "person:erin", relation: "manager", object: "station:geneva", holds: false },
+    ],
+    through: [
+      { user: "person:carol", relation: "manager", object: "reservation:R1", holds: true },
+      { user: "person:dan", relation: "manager", object: "reservation:R1", holds: true },
+      { user: "person:erin", relation: "manager", object: "reservation:R1", holds: false },
+    ],
+    parts: [
+      { user: "person:erin", relation: "viewer", object: "reservation:R1", holds: true },
+      { user: "person:carol", relation: "reader", object: "reservation:R1", holds: true },
+      { user: "person:dan", relation: "reader", object: "reservation:R1", holds: false },
+      { user: "person:carol", relation: "editor", object: "reservation:R1", holds: true },
+      { user: "person:erin", relation: "editor", object: "reservation:R1", holds: false },
+    ],
+    removed: { object: "station:geneva", relation: "manager", user: "person:carol" },
+  },
+})
+
+/**
+ * Relations follow the model
+ * Links written, then checked: directly and through a set of users, through a related object, by the parts a union, an
+ * intersection and a difference are made of; a link removed relates nobody any more.
+ */
+export const RelationsFollowTheModel = scenario({
+  owner: "trame",
+  verifies: [RelationsHere, ScenarioModel],
+  env: Test,
+  deps: { relations: Relations, samples: RelationSamples, checks: AccessChecks },
+  body: ({ relations, samples, checks }) => async (check) => {
+    for (const l of samples.links) await relations.write(l.object, l.relation, l.user)
+    const asExpected = async (cases: { user: string; relation: string; object: string; holds: boolean }[]) => {
+      for (const c of cases) if ((await relations.check(c.user, c.relation, c.object)) !== c.holds) return false
+      return true
+    }
+    check(checks.relatedDirectly(), await asExpected(samples.direct))
+    check(checks.relatedThrough(), await asExpected(samples.through))
+    check(checks.madeOfParts(), await asExpected(samples.parts))
+    const { object, relation, user } = samples.removed
+    await relations.remove(object, relation, user)
+    check(checks.linkRemoved(), !(await relations.check(user, relation, object)))
+  },
+})
+
+/**
+ * Decisions to combine
+ * Sequences of decisions of XACML 3.0, and what each algorithm makes of each, in the same order.
+ */
+export const CombiningSamples = decision<{ sequences: string[][]; expected: Record<"denyOverrides" | "permitOverrides" | "firstApplicable" | "denyUnlessPermit" | "permitUnlessDeny", string[]> }>({
+  owner: "trame",
+  value: {
+    sequences: [["Permit", "Deny"], ["NotApplicable", "Permit"], ["Indeterminate{D}", "Permit"], ["Indeterminate{P}", "NotApplicable"], []],
+    expected: {
+      denyOverrides: ["Deny", "Permit", "Indeterminate{DP}", "Indeterminate{P}", "NotApplicable"],
+      permitOverrides: ["Permit", "Permit", "Permit", "Indeterminate{P}", "NotApplicable"],
+      firstApplicable: ["Permit", "Permit", "Indeterminate{D}", "Indeterminate{P}", "NotApplicable"],
+      denyUnlessPermit: ["Permit", "Permit", "Permit", "Deny", "Deny"],
+      permitUnlessDeny: ["Deny", "Permit", "Permit", "Permit", "Permit"],
+    },
+  },
+})
+
+/**
+ * Deny overrides, played
+ */
+export const CombinedDenyOverrides = scenario({
+  owner: "trame", verifies: [DenyOverrides], env: Test,
+  deps: { combining: Combining, samples: CombiningSamples, checks: AccessChecks },
+  body: ({ combining, samples, checks }) => async (check) => {
+    const made = samples.sequences.map((s) => combining.combine(s))
+    check(checks.combinedDenyOverrides(), JSON.stringify(made) === JSON.stringify(samples.expected.denyOverrides))
+  },
+})
+
+/**
+ * Permit overrides
+ * Where the scenarios play permit-overrides.
+ */
+export const PermitFirst = environment({ owner: "trame" })
+
+/**
+ * First applicable
+ * Where the scenarios play first-applicable.
+ */
+export const FirstOne = environment({ owner: "trame" })
+
+/**
+ * Deny unless permit
+ * Where the scenarios play deny-unless-permit.
+ */
+export const DeniedUnlessPermitted = environment({ owner: "trame" })
+
+/**
+ * Permit unless deny
+ * Where the scenarios play permit-unless-deny.
+ */
+export const PermittedUnlessDenied = environment({ owner: "trame" })
+
+/**
+ * Each algorithm where it is played
+ * Each rule-combining algorithm of XACML 3.0 chosen in an environment of its own, where its scenario plays it.
+ */
+export const PermitOverridesPlayed = binding({ owner: "trame", chooses: [PermitOverrides], environments: [PermitFirst], follows: [Strategy], serves: [CallersKnown] })
+/** First applicable, where it is played */
+export const FirstApplicablePlayed = binding({ owner: "trame", chooses: [FirstApplicable], environments: [FirstOne], follows: [Strategy], serves: [CallersKnown] })
+/** Deny unless permit, where it is played */
+export const DenyUnlessPermitPlayed = binding({ owner: "trame", chooses: [DenyUnlessPermit], environments: [DeniedUnlessPermitted], follows: [Strategy], serves: [CallersKnown] })
+/** Permit unless deny, where it is played */
+export const PermitUnlessDenyPlayed = binding({ owner: "trame", chooses: [PermitUnlessDeny], environments: [PermittedUnlessDenied], follows: [Strategy], serves: [CallersKnown] })
+
+/**
+ * Permit overrides, played
+ */
+export const CombinedPermitOverrides = scenario({
+  owner: "trame", verifies: [PermitOverrides], env: PermitFirst,
+  deps: { combining: Combining, samples: CombiningSamples, checks: AccessChecks },
+  body: ({ combining, samples, checks }) => async (check) => {
+    const made = samples.sequences.map((s) => combining.combine(s))
+    check(checks.combinedPermitOverrides(), JSON.stringify(made) === JSON.stringify(samples.expected.permitOverrides))
+  },
+})
+
+/**
+ * First applicable, played
+ */
+export const CombinedFirstApplicable = scenario({
+  owner: "trame", verifies: [FirstApplicable], env: FirstOne,
+  deps: { combining: Combining, samples: CombiningSamples, checks: AccessChecks },
+  body: ({ combining, samples, checks }) => async (check) => {
+    const made = samples.sequences.map((s) => combining.combine(s))
+    check(checks.combinedFirstApplicable(), JSON.stringify(made) === JSON.stringify(samples.expected.firstApplicable))
+  },
+})
+
+/**
+ * Deny unless permit, played
+ */
+export const CombinedDenyUnlessPermit = scenario({
+  owner: "trame", verifies: [DenyUnlessPermit], env: DeniedUnlessPermitted,
+  deps: { combining: Combining, samples: CombiningSamples, checks: AccessChecks },
+  body: ({ combining, samples, checks }) => async (check) => {
+    const made = samples.sequences.map((s) => combining.combine(s))
+    check(checks.combinedDenyUnlessPermit(), JSON.stringify(made) === JSON.stringify(samples.expected.denyUnlessPermit))
+  },
+})
+
+/**
+ * Permit unless deny, played
+ */
+export const CombinedPermitUnlessDeny = scenario({
+  owner: "trame", verifies: [PermitUnlessDeny], env: PermittedUnlessDenied,
+  deps: { combining: Combining, samples: CombiningSamples, checks: AccessChecks },
+  body: ({ combining, samples, checks }) => async (check) => {
+    const made = samples.sequences.map((s) => combining.combine(s))
+    check(checks.combinedPermitUnlessDeny(), JSON.stringify(made) === JSON.stringify(samples.expected.permitUnlessDeny))
+  },
+})
+
+/**
+ * Every algorithm is played
+ * Each strategy of Combining runs where a binding of the library's own chooses it: a product that chooses one reads it
+ * through its port, as these scenarios do.
+ */
+export const EachAlgorithmPlayed = adr({
+  owner: "trame",
+  context: "One environment chooses one realization of a port: five algorithms cannot all be chosen where the other scenarios run.",
+  consequences: "An environment of the library's own for each algorithm but deny-overrides (chosen where the other scenarios run), with the binding that chooses it and the scenario that plays the same samples on it.",
+  rejected: { "The algorithms wired directly by the scenarios": "a project that chooses one by a binding would find it reached directly, not through its port" },
+  serves: [CallersKnown],
+  appliedBy: [PermitOverridesPlayed, FirstApplicablePlayed, DenyUnlessPermitPlayed, PermitUnlessDenyPlayed],
 })

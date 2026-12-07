@@ -51,7 +51,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 153
+- Version: 154
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once
