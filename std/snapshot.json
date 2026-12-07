@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06",
+  "at": "2026-12-07",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -2713,10 +2713,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.2.0"
+        "at": "../libs/judgment/releases/0.3.0"
       }
     },
     {
@@ -3739,6 +3739,32 @@
         "date": "2026-12-06",
         "what": "bring-back asks again, alone, each attestation GitHub refused among many asked at once",
         "fingerprint": "16c51f3a9b83c789",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_42_0",
+      "kind": "release",
+      "title": "Version 0.42.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.42.0",
+        "date": "2026-12-06",
+        "what": "Who calls while a body runs: TheCaller, its scope, CallerOfTheRequest and CallerInMemory; HTTP's 401 and 403 (C7)",
+        "fingerprint": "8b4eee5a8bbd31bc",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_43_0",
+      "kind": "release",
+      "title": "Version 0.43.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.43.0",
+        "date": "2026-12-07",
+        "what": "HTTP's 201, 400 and 409, for a product that makes accounts (C7)",
+        "fingerprint": "1a0ec7a9181d1531",
         "language": "shared"
       }
     },
@@ -5971,7 +5997,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -5998,7 +6024,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8077,9 +8103,17 @@
             "value": 200,
             "meaning": "The request succeeded"
           },
+          "created": {
+            "value": 201,
+            "meaning": "The request succeeded, and made what it asked for (§ 15.3.2)"
+          },
           "noContent": {
             "value": 204,
             "meaning": "The request succeeded, and there is nothing to send back"
+          },
+          "badRequest": {
+            "value": 400,
+            "meaning": "The request is not one the server can read (§ 15.5.1)"
           },
           "unauthorized": {
             "value": 401,
@@ -8092,6 +8126,10 @@
           "notFound": {
             "value": 404,
             "meaning": "The requested resource does not exist"
+          },
+          "conflict": {
+            "value": 409,
+            "meaning": "The request conflicts with what is there (§ 15.5.10)"
           },
           "serverError": {
             "value": 500,
@@ -10875,6 +10913,86 @@
     },
     {
       "from": "releases.R0_41_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

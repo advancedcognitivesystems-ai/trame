@@ -15,7 +15,8 @@ what the graph guarantees. The README explains why; this file says how.
 | `kinds/`, `views/`, `engine-views/` | The language: what a node can be, which questions are asked of the graph; their words in `words.ts` | you, reviewed |
 | `trame.json` | The project: its libraries (`"libraries"`), the generation it pins (`"engine"`), the kinds and views it carries besides the language's | you |
 | `package.json` | The project as a package: the import map of the language (`#trame/*`) and of its libraries (`#std/*`), the packages of the graph | `trame manifest` |
-| `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4), each a project of its own | you |
+| `libs/` | Libraries of a domain (`libs/geometry`: vectors, angles; `libs/data`: the data a product keeps, and its kind `entity`; `libs/team`: the repository's people; `libs/machine`: the questions a project asks of its machine; `libs/access`: who
+calls a product and what each may do, C7; `libs/commands`: the commands every project runs, on std's ports of the engine; `libs/documents`: what renders a graph's documents, in the language the views speak, and the page that shows them; `libs/judgment`: what judges a graph beside the language, P4), each a project of its own | you |
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
 | `docs/`, `graph.json`, `snapshot.json` | What a build writes: documents for people, the graph and its snapshot for tools and agents | the build only |
@@ -545,7 +546,7 @@ name it is kept under (`keptAs`), and the `changes` its owner decided since a ve
 - **Whose records** (data 0.4.0): an entity that keeps what belongs to someone says by which field (`ownedBy: { person:
   "driver" }`, or `tenant`). An entry point that reaches it must be for an audience carrying that identity (section 5d).
 
-## 5d. Who calls an entry point (C6, g107)
+## 5d. Who calls an entry point (C6, g107; C7, g153)
 
 Every entry point says who calls it (`for:`); one that does not is an error. The audience is declared, where it may be
 called from is derived from its trigger (an HTTP route: the network; a command: the machine; a page: the device; a
@@ -556,14 +557,38 @@ schedule or a message: nobody, the platform calls it). `docs/callers.md` (view `
 | `Anyone` (`#std/access`) | whoever reaches it, nobody known: a person at a terminal, a public page | carries no identity |
 | `TheSystem` | the platform itself | a schedule or a message only: called by a person, an error |
 | `TheOperators` | the project's people, through the SDLC (deployment, migrations) | reaches every owner's records (`everyOwner`), as a role that bypasses row-level security |
-| the product's own | `audience({ owner, carries: [Identity.person], serves })` | carries what identifies each caller (`person`, `tenant`) |
+| the product's own | `audience({ owner, carries: [Identity.person], admits: ["support"], everyOwner, serves })` | carries what identifies each caller (`person`, `tenant`), admits the roles it names (none: any caller identified) |
 
 - An entry point that reaches, in one of its environments, an entity owned by a person (or a tenant) is for an audience
   that carries that identity, or `everyOwner`: otherwise an error, naming the entity and the environment.
-- An audience that carries an identity is a promise: nothing identifies it yet (C7 brings `libs/access`: how a caller is
-  identified, and the scope each body receives, as PostgreSQL's row-level security). Until then its owner is warned, and
-  the family `Identified` makes it a gap of a shipment (the example weighs it a warning, std's and Trame's policies an
-  error: they offer none).
+- **The check before the body** (C7, g153): the assembly writes, before the body of each entry point whose audience
+  carries an identity, what the audience admits (the prelude's `Admitted`: `carries`, `admits`, `everyOwner`), and the
+  program asks its component's `admission` (`component({ deps: { exposure, admission: CallerAdmission } })`, the
+  language's `Admission`); a program with such an entry point and no admission does not start. A body receives who
+  calls (`request.caller`, the prelude's `Caller`: the person or tenant, the roles held); a request carries its
+  `headers`, which the exposure reads. Wired, an audience gives its `Admitted` (a scenario plays an admission on the
+  audience as declared). An audience that carries an identity in a component that asks no admission is still a
+  promise: its owner is warned (`audience-not-identified`), and the family `Identified` makes it a gap (judgment
+  0.3.0 counts the admission); an audience that admits roles and carries no identity is an error.
+- **`libs/access`** (`#access/*`, access 0.1.0) offers it: `CallerAdmission`, realized by `AdmittedByRoles` (401 when
+  nobody is identified, 403 when an identity or every role admitted is missing, as HTTP says; otherwise the body runs
+  within the caller's scope); the port `Identification` and its strategies: `BySession` (the accounts a product keeps:
+  the entities `Account`, `Session`, `Holder` of libs/data, `AccountsAsRecords` behind the port `Accounts`, passwords
+  hashed by scrypt as OWASP says, `ScryptPasswords`, tokens of 256 bits kept by their digest, `RandomTokens`, a session
+  as long as the product answers `SessionSettings`) and `ByProvider` (OpenID Connect's client: an RS256 token checked
+  against the provider's keys, `KeysOfTheProvider`, its issuer, audience and times, `ProviderSettings`). Roles are words
+  of the product's vocabulary; who holds them is data, granted while the product runs (the example's operators'
+  command `grant`).
+- **Each caller kept to their own records** (std 0.42.0, data 0.7.0): std's port `TheCaller` (`current()`,
+  `within(scope, work)`), realized by `CallerOfTheRequest` (Node's asynchronous context) where a product runs and
+  `CallerInMemory` in scenarios; data's `RecordsInSql` reads it: within a person's scope, a record of an entity
+  `ownedBy` someone else is found by nothing, counted out, left as it was, refused when written for them; a scope that
+  reaches every owner's (`everyOwner`), and the work outside any scope (a deployment, the operators' commands), sees
+  every record.
+- The example proves it (`SignedInDrivers`): drivers sign up (`POST /accounts`) and sign in (`POST /sessions`) for
+  `Anyone`; a driver reads their own reservation and nobody else's; support's agents (`SupportAgents`, `admits:
+  ["support"]`, `everyOwner`) read any once an operator grants the role.
+- Next (C7, part 2): relations (ReBAC), attributes (ABAC), how rules combine, engines that decide elsewhere.
 - A webhook is called by another system that identifies itself: an audience of its own that carries an identity, never
   `TheSystem`.
 

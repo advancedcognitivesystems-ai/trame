@@ -1,0 +1,41 @@
+{
+  "shipment": "sdlc.RunnersWritten",
+  "title": "The files that run it elsewhere",
+  "target": "repository",
+  "at": "2026-12-07",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "path": "../../.github/workflows/access-pull-request.yml",
+      "fingerprint": "8d0670793bb0ac039d8c7558327dd9068876a4df10285bc187a6542fec5fdab1"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-07",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "8d0670793bb0ac039d8c7558327dd9068876a4df10285bc187a6542fec5fdab1",
+          "code": "0f8219a1",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "2763550b4a45b92c",
+          "seal": "740f8bc333b23b69748ce6d6c3c455776e24c7aeee5292626cd5801e64c64cd8"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

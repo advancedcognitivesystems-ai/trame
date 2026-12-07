@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 7 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **152 releases of 1 component; 95 releases on a language of their own**
+> **153 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 153](releases.md#G153) | 6 December 2026 | an audience admits roles; the program asks a component's admission before the body of an entry point whose audience carries an identity, and gives the body the caller (C7) | [Generation 152](releases.md#G152) | shared |
 | [Generation 152](releases.md#G152) | 6 December 2026 | a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal | [Generation 151](releases.md#G151) | shared |
 | [Generation 151](releases.md#G151) | 5 December 2026 | the page's program is found in the library that offers it, as its own graph names it | [Generation 150](releases.md#G150) | shared |
 | [Generation 150](releases.md#G150) | 5 December 2026 | trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for | [Generation 149](releases.md#G149) | shared |

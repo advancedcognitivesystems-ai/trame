@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06",
+  "at": "2026-12-07",
   "nodes": [
     {
       "id": "effects.Commands",
@@ -772,9 +772,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "152",
+        "version": "153",
         "joins": "language",
-        "at": "../../generations/g152"
+        "at": "../../generations/g153"
       }
     },
     {
@@ -797,9 +797,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.41.1",
+        "version": "0.43.0",
         "joins": "library",
-        "at": "../../std/releases/0.41.1"
+        "at": "../../std/releases/0.43.0"
       }
     },
     {
@@ -865,6 +865,19 @@
         "date": "2026-12-06",
         "what": "The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)",
         "fingerprint": "c938ecab4d82b779",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-07",
+        "what": "Identified counts an audience identified when the component of its entry points asks an admission before the body (C7)",
+        "fingerprint": "87c56a9afca5f984",
         "language": "shared"
       }
     },
@@ -1199,7 +1212,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1276,7 +1289,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The judgment",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1639,6 +1652,31 @@
     },
     {
       "from": "releases.R0_2_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

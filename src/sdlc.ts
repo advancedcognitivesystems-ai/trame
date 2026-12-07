@@ -990,3 +990,18 @@ export const AdvancedInOneCommand = scenario({
  * D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)
  */
 export const MainBranchAmendment = amend(MainBranch, { value: { pages: true } }, { owner: "claude", why: "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)", from: "2026-12-05" })
+
+/**
+ * C7: libs/access is a project of the repository; its check is required on each pull request
+ */
+export const MainBranchAmendment2 = amend(MainBranch, { value: { checks: ["trame", "std", "ci", "data", "team", "machine", "commands", "documents", "judgment", "access", "reservations", "poselia"] } }, { owner: "claude", why: "C7: libs/access is a project of the repository; its check is required on each pull request", from: "2026-12-07" })
+
+/**
+ * C7: libs/access is a project of the repository, whose graph the site exports
+ */
+export const SiteOnGitHubAmendment = amend(SiteOnGitHub, { value: { alsoInstalls: ["std", "ci", "libs/team", "libs/data", "libs/machine", "libs/judgment", "libs/commands", "libs/documents", "libs/access", "examples/reservations", "apps/poselia"] } }, { owner: "claude", why: "C7: libs/access is a project of the repository, whose graph the site exports", from: "2026-12-07" })
+
+/**
+ * C7: libs/access is a project of the repository, carried after the libraries it imports
+ */
+export const RepositoryProjectsAmendment = amend(RepositoryProjects, { value: [{ name: "trame", dir: ".", runners: "RunnersWritten", reads: ["reservations"] }, { name: "std", dir: "std", runners: "RunnersWritten" }, { name: "ci", dir: "ci", runners: "RunnersWritten" }, { name: "team", dir: "libs/team", runners: "RunnersWritten" }, { name: "data", dir: "libs/data", runners: "RunnersWritten" }, { name: "machine", dir: "libs/machine", runners: "RunnersWritten" }, { name: "judgment", dir: "libs/judgment", runners: "RunnersWritten" }, { name: "commands", dir: "libs/commands", runners: "RunnersWritten" }, { name: "documents", dir: "libs/documents", runners: "RunnersWritten" }, { name: "access", dir: "libs/access", runners: "RunnersWritten" }, { name: "geometry", dir: "libs/geometry" }, { name: "reservations", dir: "examples/reservations", runners: "RunnersWritten", scenarios: true }, { name: "poselia", dir: "apps/poselia", runners: "RunnersWritten" }] }, { owner: "claude", why: "C7: libs/access is a project of the repository, carried after the libraries it imports", from: "2026-12-07" })

@@ -27,6 +27,7 @@ import { FileRendering, Common, MarkdownSyntax, MermaidDiagrams } from "#documen
 import { VisibleText } from "./documents"
 import { Punctuation, Units, DocumentsWrittenIn, InTheDecidedLanguage } from "#documents/language"
 import { VersionOrder } from "./packages"
+import { amend } from "../kinds/amendment"
 
 /**
  * Shape of the example
@@ -440,3 +441,8 @@ export const AddOnsInOrder = scenario({
     check(messages.addOnsInOrder(), JSON.stringify(addOns.map((a) => a.name())) === JSON.stringify([samples.second, samples.first]))
   },
 })
+
+/**
+ * C7: the example plays signing in and being admitted (SignedInDrivers)
+ */
+export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 7 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers)", from: "2026-10-30" })

@@ -1,12 +1,12 @@
 # Timeline
 
-*What comes into force, stops or reaches its deadline, around 6 December 2026.*
+*What comes into force, stops or reaches its deadline, around 7 December 2026.*
 
 ```mermaid
 gantt
   dateFormat YYYY-MM-DD
   axisFormat %d.%m
-  title Around 6 December 2026
+  title Around 7 December 2026
   section D2, decided on 4 December  the runner records what it checks as itself, for the person who opened the pull request, never in their name
     In force : 2026-12-05, 2027-03-31
   section D2, decided on 4 December  the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia
@@ -14,7 +14,7 @@ gantt
   section The phone stays on the mat
     Check before : milestone, 2027-03-01, 0d
   section Date of the graph
-    6 December 2026 : milestone, 2026-12-06, 0d
+    7 December 2026 : milestone, 2026-12-07, 0d
 ```
 
 *The bars are the periods of validity, and the marks are the deadlines and reviews. The line marks the date of the graph.*

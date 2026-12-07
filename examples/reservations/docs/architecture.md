@@ -10,7 +10,7 @@
 
 ### Key of a cancellation's refund
 
-`CancellationKey` · `src/architecture.ts:88` · published
+`CancellationKey` · `src/architecture.ts:89` · published
 
 The idempotency key the provider receives: this prefix, then the reservation. A request repeated for the same reservation refunds only once.
 
@@ -24,7 +24,7 @@ The idempotency key the provider receives: this prefix, then the reservation. A 
 
 ### HTTP port of the API
 
-`HttpPort` · `src/architecture.ts:81` · published
+`HttpPort` · `src/architecture.ts:82` · published
 
 - Value: 4180
 
@@ -37,7 +37,7 @@ The idempotency key the provider receives: this prefix, then the reservation. A 
 
 ### Effects follow the request
 
-`EffectsFollowTheRequest` · `src/architecture.ts:140` · status: **held** · published
+`EffectsFollowTheRequest` · `src/architecture.ts:141` · status: **held** · published
 
 What an entry point may do follows what it is asked: a read changes nothing, a utility touches nothing, and a call to the payment provider is verified by a scenario before it reaches a driver.
 
@@ -55,17 +55,17 @@ Consequences: Three rules judge the effects of every entry point and function at
 
 ### Reservations API
 
-`ReservationsApi` · `src/architecture.ts:94`
+`ReservationsApi` · `src/architecture.ts:95`
 
 The service that reads and cancels reservations.
 
-2 entry points: [Cancel a reservation](api.md#CancelReservation), [Read a reservation](api.md#ReadReservation)
+5 entry points: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
 
 - Owner: karim
 - Language: typescript
-- Startup: `exposure` ← [HTTP exposure](#HttpExposure)
-- Effects: asynchronous, network
-- Exposes: [Cancel a reservation](api.md#CancelReservation), [Read a reservation](api.md#ReadReservation)
+- Startup: `exposure` ← [HTTP exposure](#HttpExposure) · `admission` ← [The admission](../../../libs/access/docs/admission.md#CallerAdmission)
+- Effects: asynchronous, network, read, time
+- Exposes: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
 - Produces: [The program for a laptop](sdlc.md#LocalProgram), [The program for production](sdlc.md#ProductionProgram)
 
 ## Ports
@@ -74,7 +74,7 @@ The service that reads and cancels reservations.
 
 ### Cancellation records
 
-`Cancellations` · `src/architecture.ts:52`
+`Cancellations` · `src/architecture.ts:53`
 
 Tells whether a reservation is already cancelled, and records a cancellation with its refund.
 
@@ -85,6 +85,10 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/access/docs/taken.md#Local) | none | — |
 | [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
 | [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
@@ -120,12 +124,16 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 
 ### Clock
 
-`Clock` · `src/architecture.ts:70`
+`Clock` · `src/architecture.ts:71`
 
 The current time.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/access/docs/taken.md#Local) | none | — |
 | [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
 | [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
@@ -161,12 +169,16 @@ The current time.
 
 ### HTTP exposure
 
-`HttpExposure` · `src/architecture.ts:76`
+`HttpExposure` · `src/architecture.ts:77`
 
 Serves entry points on a port.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/access/docs/taken.md#Local) | none | — |
 | [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
 | [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
@@ -202,12 +214,16 @@ Serves entry points on a port.
 
 ### Payment provider
 
-`Payment` · `src/architecture.ts:58`
+`Payment` · `src/architecture.ts:59`
 
 Refunds a driver. One call per idempotency key.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/access/docs/taken.md#Local) | none | — |
 | [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
 | [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
@@ -243,12 +259,16 @@ Refunds a driver. One call per idempotency key.
 
 ### Payment log
 
-`PaymentLog` · `src/architecture.ts:64`
+`PaymentLog` · `src/architecture.ts:65`
 
 The calls made to the provider. It exists only where the provider is simulated.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/access/docs/taken.md#Local) | none | — |
 | [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
 | [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
@@ -283,12 +303,16 @@ The calls made to the provider. It exists only where the provider is simulated.
 
 ### Reservation reading
 
-`ReservationReading` · `src/architecture.ts:46`
+`ReservationReading` · `src/architecture.ts:47`
 
 Finds a reservation by its identifier.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
+| [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
+| [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
+| [Local](../../../libs/access/docs/taken.md#Local) | none | — |
 | [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
 | [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
@@ -317,7 +341,7 @@ Finds a reservation by its identifier.
 
 - Owner: karim
 - Effects: asynchronous, read
-- Used by: [Cancel a reservation](api.md#CancelReservation), [Read a reservation](api.md#ReadReservation)
+- Used by: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation)
 - Implemented by: [Reservations as records](infra.md#ReservationRecords)
 
 ## Architecture rules
@@ -326,7 +350,7 @@ Finds a reservation by its identifier.
 
 ### A read writes nothing
 
-`ReadWithoutWrite` · `src/architecture.ts:104` · status: **held**
+`ReadWithoutWrite` · `src/architecture.ts:105` · status: **held**
 
 A GET writes neither to the database nor to a third party, not even through a distant dependency.
 
@@ -350,7 +374,7 @@ Respected everywhere.
 
 ### Every call to a third party is verified
 
-`ThirdPartiesVerified` · `src/architecture.ts:129` · status: **held**
+`ThirdPartiesVerified` · `src/architecture.ts:130` · status: **held**
 
 An entry point that calls a third party has at least one scenario that verifies it.
 
@@ -371,7 +395,7 @@ Respected everywhere.
 
 ### Utilities do not touch the world
 
-`UtilitiesWithoutWorld` · `src/architecture.ts:119` · status: **held**
+`UtilitiesWithoutWorld` · `src/architecture.ts:120` · status: **held**
 
 A utility function neither reads nor writes the database, and does not call the network. Reading the time is allowed. A function that answers a port (a repository over the database port) is not a utility: it is a realization, chosen by a technical choice.
 

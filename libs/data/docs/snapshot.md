@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -99,10 +99,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.2.0
+- Its path: ../judgment/releases/0.3.0
 - Serves: Data described once
 
 ### Trame
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.42.0
+- Version: 0.43.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.42.0
+- Its path: ../../std/releases/0.43.0
 - Serves: Data described once
 
 ## Data · Principles
@@ -368,6 +368,18 @@ Release · `R0_6_0`
 - Language: shared
 - Serves: Data described once
 
+### Version 0.7.0
+
+Release · `R0_7_0`
+
+- Released by: trame
+- Version: 0.7.0
+- Released on: 2026-12-06
+- What changes: Each caller kept to their own records: RecordsInSql reads std's TheCaller, within a person's scope finds, counts and changes only their records (C7)
+- Fingerprint: 6368cfa38483fdfe
+- Language: shared
+- Serves: Data described once
+
 ## Data · Scenarios
 
 ### What the library's scenarios are given
@@ -515,7 +527,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/data-pull-request.yml
@@ -542,7 +554,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

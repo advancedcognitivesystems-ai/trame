@@ -6,9 +6,9 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| karim | 1 | 0 | 22 | 123 |
-| lea | 0 | 0 | 1 | 13 |
-| trame | 0 | 0 | 1 | 0 |
+| karim | 1 | 0 | 20 | 140 |
+| lea | 0 | 0 | 1 | 14 |
+| trame | 0 | 0 | 3 | 0 |
 
 <a id="The operators"></a>
 
@@ -47,7 +47,6 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | blocking | `value-undecided` | Decide "Legal cap on cancellation fees" | [Legal cap on cancellation fees](legal.md#FeeCap) | karim | concerns "Late cancellation fee", "The cap, decided" |
-| warning | `audience-not-identified` | Nothing identifies it: whoever reaches its 2 entry points calls as one of it, until the component asks an admission (C7) | [Drivers](access.md#Drivers) | karim |  |
 | warning | `assumption-to-check` | Check the assumption before 1 December 2026 (in 32 days) | [Idempotent payment provider](cancellation.md#IdempotentProvider) | karim | no evidence yet |
 | warning | `slo-unmeasured` | No production measurement wired | [Immediate refund](cancellation.md#ImmediateRefund) | karim |  |
 | warning | `decision-cap-uncheckable` | Cap cannot be checked: "Legal cap on cancellation fees" is not decided | [Late cancellation fee](cancellation.md#LateFee) | karim |  |
@@ -65,7 +64,6 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: Secrets stay out of the graph is unknown | [A release](sdlc.md#Release) | karim |  |
 | warning | `shipment-awaits` | To ship: On a laptop is unknown | [A release](sdlc.md#Release) | karim |  |
 | warning | `shipment-awaits` | To ship: On staging is unknown | [A release](sdlc.md#Release) | karim |  |
-| warning | `shipment-gap` | Drivers ships, and nothing proves it (Who calls, identified) | [Drivers](access.md#Drivers) | karim |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | karim |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The service](sdlc.md#TheService) | karim |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by karim) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | karim |  |
@@ -75,9 +73,14 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [Drivers](access.md#Drivers) | Audience |  |
+| [Roles](access.md#Roles) | Vocabulary |  |
+| [Support agents](access.md#SupportAgents) | Audience |  |
 | [Cancel a reservation](api.md#CancelReservation) | Entry point | **held** |
 | [Lead time of a cancellation](api.md#LeadTime) | Function | **held** |
+| [Read any reservation](api.md#ReadAnyReservation) | Entry point | **held** |
 | [Read a reservation](api.md#ReadReservation) | Entry point | **held** |
+| [Sign in](api.md#SignIn) | Entry point | **held** |
+| [Sign up](api.md#SignUp) | Entry point | **held** |
 | [Key of a cancellation's refund](architecture.md#CancellationKey) | Decision |  |
 | [Cancellation records](architecture.md#Cancellations) | Port |  |
 | [Clock](architecture.md#Clock) | Port |  |
@@ -103,6 +106,7 @@ Nothing to decide or watch.
 | [A reservation](data.md#KeptReservation) | Entity | **held** |
 | [Statuses of a reservation](data.md#ReservationStatuses) | Vocabulary |  |
 | [Backup retention](infra.md#BackupRetention) | Decision |  |
+| [The caller of each request, kept by Node](infra.md#CallerOfEachRequest) | Technical choice | **unknown** |
 | [Cancellations as records](infra.md#CancellationRecords) | Function | **held** |
 | [Status of a cancelled reservation](infra.md#CancelledStatus) | Decision |  |
 | [Production database address](infra.md#DatabaseAddress) | Decision |  |
@@ -111,6 +115,7 @@ Nothing to decide or watch.
 | [Nothing to start with in production](infra.md#EmptyInProduction) | Technical choice | **unknown** |
 | [Local SQLite database](infra.md#FileDatabase) | Implementation | **unknown** |
 | [The first reservations outside production](infra.md#FirstReservationsOutsideProduction) | Technical choice | **held** |
+| [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode) | Technical choice | **held** |
 | [Real payment provider](infra.md#HttpPayment) | Implementation | **unknown** |
 | [Node's HTTP server](infra.md#HttpServerChoice) | Technical choice | **unknown** |
 | [What the service keeps, as tables](infra.md#KeptAsTables) | Technical choice | **held** |
@@ -118,6 +123,7 @@ Nothing to decide or watch.
 | [A SQLite file on the developer's machine](infra.md#LocalDatabase) | Technical choice | **unknown** |
 | [Local database file](infra.md#LocalDatabasePath) | Decision |  |
 | [Node HTTP server](infra.md#NodeServer) | Implementation | **unknown** |
+| [The service's sessions](infra.md#OurSessions) | Function | **held** |
 | [Production Postgres database](infra.md#PostgresDatabase) | Implementation | **unknown** |
 | [Production](infra.md#Production) | Environment |  |
 | [Postgres in production](infra.md#ProductionDatabase) | Technical choice | **unknown** |
@@ -127,8 +133,12 @@ Nothing to decide or watch.
 | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) | Technical choice | **held** |
 | [Reservations as records](infra.md#ReservationRecords) | Function | **held** |
 | [End of a response](infra.md#ResponseEnding) | Decision |  |
+| [The caller kept in memory in the scenarios](infra.md#ScenarioCaller) | Technical choice | **held** |
 | [A stopped clock in the scenarios](infra.md#ScenarioClock) | Technical choice | **held** |
 | [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase) | Technical choice | **held** |
+| [How long a session lasts](infra.md#SessionLength) | Decision |  |
+| [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine) | Technical choice | **unknown** |
+| [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts) | Technical choice | **held** |
 | [Simulated payment provider](infra.md#SimulatedPayment) | Function | **held** |
 | [A simulated payment provider outside production](infra.md#SimulatedProvider) | Technical choice | **held** |
 | [References of the simulated provider](infra.md#SimulatedReference) | Decision |  |
@@ -142,12 +152,14 @@ Nothing to decide or watch.
 | [The service's problems judged](judgment.md#OurJudgmentApplied) | Scenario | **held** |
 | [Legal cap on cancellation fees](legal.md#FeeCap) | Decision | to decide |
 | [The cap, decided](legal.md#FeeCapDecided) | Amendment | not in force |
+| [Messages of access](messages.md#AccessMessages) | Message catalog |  |
 | [Messages of the API](messages.md#ApiMessages) | Message catalog |  |
 | [Language](messages.md#Language) | Decision |  |
 | [Karim](people.md#Karim) | Actor |  |
 | [The service's team](people.md#ServiceTeam) | Actor |  |
 | [The service judges itself harder than the language](principles.md#JudgedHarder) | Architecture decision | **held** |
 | [What the service keeps is kept in SQL](principles.md#KeptInSql) | Architecture decision | **unknown** |
+| [Who calls is known before the body](principles.md#KnownBeforeTheBody) | Architecture decision | **unknown** |
 | [A cancellation refunds once](principles.md#RefundOnce) | Architecture decision | **held** |
 | [Refunds go through the provider, simulated outside production](principles.md#RefundsThroughTheProvider) | Architecture decision | **unknown** |
 | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | Architecture decision | **unknown** |
@@ -158,6 +170,8 @@ Nothing to decide or watch.
 | [Read a reservation](scenarios.md#ReadScenario) | Scenario | **held** |
 | [A read never writes](scenarios.md#ReadsNeverWrite) | Scenario | **held** |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | Scenario | **held** |
+| [The scenarios' accounts](scenarios.md#ScenarioAccounts) | Decision |  |
+| [Who signs in, and what they may read](scenarios.md#SignedInDrivers) | Scenario | **held** |
 | [The storage is prepared](scenarios.md#StoragePrepared) | Scenario | **held** |
 | [Unknown reservation](scenarios.md#UnknownReservation) | Decision |  |
 | [Who calls, identified](sdlc.md#CallersIdentified) | Obligation |  |
@@ -166,6 +180,7 @@ Nothing to decide or watch.
 | [The decisions hold](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Every check is signed](sdlc.md#EveryCheck) | Obligation |  |
 | [The requirements of the goal hold](sdlc.md#GoalServed) | Obligation |  |
+| [Grant a role](sdlc.md#GrantRole) | Entry point | **held** |
 | [How we merge](sdlc.md#HowWeMerge) | Decision |  |
 | [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
 | [What the service keeps, migrated](sdlc.md#KeptMigrates) | Obligation |  |
@@ -220,6 +235,7 @@ Nothing to decide or watch.
 | [Period for ultra chargers](committee.md#UltraPeriod) | Amendment | in force |
 | [Approval of the ultra period](committee.md#UltraPeriodApproval) | Approval |  |
 | [What the scenario of the judgment checks](judgment.md#JudgmentChecks) | Message catalog |  |
+| [Checks of who calls](messages.md#AccessChecks) | Message catalog |  |
 | [Checks of the scenarios](messages.md#ScenarioChecks) | Message catalog |  |
 | [Léa](people.md#Lea) | Actor |  |
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | Scenario | **held** |
@@ -231,3 +247,5 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code | [Production Postgres database](infra.md#PostgresDatabase) | trame |  |
+| warning | `shipment-awaits` | To ship: Each caller is kept to their own records is unknown | [A release](sdlc.md#Release) | trame |  |
+| warning | `shipment-awaits` | To ship: A command that keeps running asks the machine through ports is unknown | [A release](sdlc.md#Release) | trame |  |

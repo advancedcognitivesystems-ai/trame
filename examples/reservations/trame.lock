@@ -159,6 +159,9 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "infra.OurSessions": {
+      "constants": "6a09e667"
+    },
     "infra.ProviderUrl": {
       "statement": "abb0cf4b",
       "value": "f80f357e",
@@ -175,6 +178,13 @@
       "review": "6a09e667",
       "range": "6a09e667",
       "rejected": "6a09e667"
+    },
+    "infra.SessionLength": {
+      "statement": "c7e62811",
+      "value": "25daad45",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "ce6dbbae"
     },
     "infra.SimulatedPayment": {
       "constants": "6a09e667"
@@ -225,6 +235,12 @@
       "patch": "640331db",
       "amends": "8db420ae"
     },
+    "messages.AccessChecks": {
+      "messages": "6c881335"
+    },
+    "messages.AccessMessages": {
+      "messages": "c9a12ca3"
+    },
     "messages.ApiMessages": {
       "messages": "a887d548"
     },
@@ -271,6 +287,12 @@
       "consequences": "73d09a65",
       "rejected": "1ba86066"
     },
+    "principles.KnownBeforeTheBody": {
+      "statement": "59cc87f1",
+      "context": "d84fb2f4",
+      "consequences": "93f36fc6",
+      "rejected": "810060b5"
+    },
     "principles.RefundOnce": {
       "statement": "24745eac",
       "context": "def9bed8",
@@ -312,6 +334,13 @@
       "context": "02d8b8b1",
       "consequences": "6a09e667",
       "rejected": "6afea932"
+    },
+    "scenarios.ScenarioAccounts": {
+      "statement": "b9fa2c46",
+      "value": "a3f5a472",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
     },
     "scenarios.UnknownReservation": {
       "statement": "82182155",

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -887,10 +887,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.2.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.2.0
+- Its path: ../libs/judgment/releases/0.3.0
 - Serves: Versions that hold
 
 ### Trame
@@ -1744,6 +1744,30 @@ Release · `R0_41_1`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.42.0
+
+Release · `R0_42_0`
+
+- Released by: trame
+- Version: 0.42.0
+- Released on: 2026-12-06
+- What changes: Who calls while a body runs: TheCaller, its scope, CallerOfTheRequest and CallerInMemory; HTTP's 401 and 403 (C7)
+- Fingerprint: 8b4eee5a8bbd31bc
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.43.0
+
+Release · `R0_43_0`
+
+- Released by: trame
+- Version: 0.43.0
+- Released on: 2026-12-07
+- What changes: HTTP's 201, 400 and 409, for a product that makes accounts (C7)
+- Fingerprint: 1a0ec7a9181d1531
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.5.0
 
 Release · `R0_5_0`
@@ -2527,7 +2551,7 @@ Decision · `PullRequestsOnGitHub`
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -2554,7 +2578,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -3542,7 +3566,7 @@ Standard · `Http`
 - Maintained by: trame
 - Source: RFC 9110 (semantics), RFC 9111 (caching), RFC 9112 (connections), RFC 6750 (bearer tokens)
 - Address: https://www.rfc-editor.org/rfc/rfc9110
-- Constants: { scheme: { value: http, meaning: The scheme of HTTP addresses (§ 4.2.1) }, ok: { value: 200, meaning: The request succeeded }, noContent: { value: 204, meaning: The request succeeded, and there is nothing to send back }, unauthorized: { value: 401, meaning: Who calls is not known: the request carries no valid credentials (§ 15.5.2) }, forbidden: { value: 403, meaning: Who calls is known, and may not do this (§ 15.5.4) }, notFound: { value: 404, meaning: The requested resource does not exist }, serverError: { value: 500, meaning: The server failed }, unavailable: { value: 503, meaning: The service cannot answer for now }, post: { value: POST, meaning: Method: asks the server to act }, contentType: { value: content-type, meaning: Header: the media type of the body }, cacheControl: { value: cache-control, meaning: Header: the caching directives }, connection: { value: connection, meaning: Header: the options of the connection }, authorization: { value: authorization, meaning: Header: the credentials of the caller }, bearer: { value: Bearer , meaning: The scheme of a token and its space, before the token (RFC 6750, § 2.1) }, noCache: { value: no-cache, meaning: Directive: revalidate before any reuse }, keepAlive: { value: keep-alive, meaning: Option: keep the connection open } }
+- Constants: { scheme: { value: http, meaning: The scheme of HTTP addresses (§ 4.2.1) }, ok: { value: 200, meaning: The request succeeded }, created: { value: 201, meaning: The request succeeded, and made what it asked for (§ 15.3.2) }, noContent: { value: 204, meaning: The request succeeded, and there is nothing to send back }, badRequest: { value: 400, meaning: The request is not one the server can read (§ 15.5.1) }, unauthorized: { value: 401, meaning: Who calls is not known: the request carries no valid credentials (§ 15.5.2) }, forbidden: { value: 403, meaning: Who calls is known, and may not do this (§ 15.5.4) }, notFound: { value: 404, meaning: The requested resource does not exist }, conflict: { value: 409, meaning: The request conflicts with what is there (§ 15.5.10) }, serverError: { value: 500, meaning: The server failed }, unavailable: { value: 503, meaning: The service cannot answer for now }, post: { value: POST, meaning: Method: asks the server to act }, contentType: { value: content-type, meaning: Header: the media type of the body }, cacheControl: { value: cache-control, meaning: Header: the caching directives }, connection: { value: connection, meaning: Header: the options of the connection }, authorization: { value: authorization, meaning: Header: the credentials of the caller }, bearer: { value: Bearer , meaning: The scheme of a token and its space, before the token (RFC 6750, § 2.1) }, noCache: { value: no-cache, meaning: Directive: revalidate before any reuse }, keepAlive: { value: keep-alive, meaning: Option: keep the connection open } }
 - Serves: A published value is cited, not copied
 
 ### Media Queries Level 5

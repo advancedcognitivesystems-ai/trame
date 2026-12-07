@@ -2,7 +2,7 @@
 
 import { KindName, Severity } from "#trame/kernel"
 import { component } from "#trame/kinds/component"
-import { entryPoint, command } from "#trame/kinds/entry-point"
+import { entryPoint, command, type CommandRequest } from "#trame/kinds/entry-point"
 import { binding } from "#trame/kinds/binding"
 import { role } from "#trame/kinds/role"
 import { artifact } from "#trame/kinds/artifact"
@@ -22,9 +22,11 @@ import { ExitStatus } from "#std/system"
 import { TheOperators } from "#std/access"
 import { Adapter } from "#std/patterns"
 import { CancelWithoutStress } from "./cancellation"
+import { Roles } from "./access"
 import { ReservationsApi } from "./architecture"
 import { KeptReservation, KeptRefund } from "./data"
-import { ApiMessages } from "./messages"
+import { Account, Session, Holder, Accounts } from "#access/accounts"
+import { ApiMessages, AccessMessages } from "./messages"
 import { Production, Local, PostgresDatabase, HttpPayment, SystemClock, NodeServer, FileDatabase } from "./infra"
 import { GitHubWorkflow, MergeWays, type WorkflowSettings, type MergeWay } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
@@ -92,11 +94,37 @@ export const PrepareStorage = entryPoint({
   for: TheOperators,
   serves: [CancelWithoutStress],
   trigger: command("prepare-storage"),
-  deps: { records: Records, reservations: KeptReservation, refunds: KeptRefund, say: ApiMessages, exit: ExitStatus },
-  body: ({ records, reservations, refunds, say, exit }) => async () => {
-    await records.prepare(reservations)
-    await records.prepare(refunds)
-    return { status: exit.success, body: [say.prepared([reservations.name, refunds.name])] }
+  deps: {
+    records: Records, reservations: KeptReservation, refunds: KeptRefund, accounts: Account, sessions: Session, holders: Holder, say: ApiMessages,
+    exit: ExitStatus,
+  },
+  body: ({ records, reservations, refunds, accounts, sessions, holders, say, exit }) => async () => {
+    const kept = [reservations, refunds, accounts, sessions, holders]
+    for (const entity of kept) await records.prepare(entity)
+    return { status: exit.success, body: [say.prepared(kept.map((e) => e.name))] }
+  },
+})
+
+/**
+ * Grant a role
+ * An operator grants a person a role of the service (support): from their next request, they are admitted where the
+ * role is.
+ */
+export const GrantRole = entryPoint({
+  owner: "karim",
+  in: ReservationsSdlc,
+  for: TheOperators,
+  serves: [CancelWithoutStress],
+  trigger: command("grant", {
+    help: "Grants a person a role of the service",
+    arguments: [{ name: "person", meaning: "The person, as they signed up" }, { name: "role", meaning: "A word of the service's roles" }],
+  }),
+  deps: { accounts: Accounts, roles: Roles, say: AccessMessages, exit: ExitStatus },
+  body: ({ accounts, roles, say, exit }) => async (request) => {
+    const { person, role } = (request as CommandRequest).body?.arguments ?? {}
+    if (!person || !role || !roles.some((word) => word === role)) return { status: exit.failure, body: [say.roleUnknown(roles)] }
+    await accounts.grant(person, role)
+    return { status: exit.success, body: [say.granted(person, role)] }
   },
 })
 

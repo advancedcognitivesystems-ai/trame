@@ -3,7 +3,7 @@
 import { requirement } from "#trame/kinds/requirement"
 import { acceptance } from "#trame/kinds/acceptance"
 import { vocabulary, type WordOf } from "#trame/kinds/vocabulary"
-import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, EntryEdge, AudienceField, PublicationState } from "#trame/kernel"
+import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, EntryEdge, AudienceField, PublicationState, FieldType, ComponentDep } from "#trame/kernel"
 import type { GraphSketch, SketchNode, ObligationReach, ObligationFinding } from "#trame/kernel"
 import { Counts } from "#std/algebra"
 import { SharedRules } from "./product"
@@ -172,13 +172,17 @@ export const Safe = requirement({
  * Who calls a shipment's programs is identified
  * Each entry point the shipment reaches names its audience; an audience whose callers carry an identity (a person, a
  * tenant) is identified where the shipment runs it, or the program lets whoever reaches the entry point call as one of
- * it. Until identification comes (C7), nothing identifies one: each such audience reached is a gap.
+ * it. Since judgment 0.3.0 (C7, g153), an entry point whose component depends on an admission is identified: its program
+ * asks it before the body; an audience reached through an entry point whose component asks none is a gap.
  */
 export const Identified = requirement({
   owner: "trame",
   refines: [SharedRules],
   body: () => (sketch: GraphSketch, reach: ObligationReach): ObligationFinding => {
-    const audiences = once(reach.reached.filter((r) => kindOf(sketch, r) === KindName.entry)
+    const asks = (component: string) =>
+      Object.keys((sketch.nodes.find((n) => n.ref === component)?.field(FieldType.deps) ?? {}) as object).includes(ComponentDep.admission)
+    const admitted = (entry: string) => edgesFrom(sketch, entry, EdgeName.partOf).some(asks)
+    const audiences = once(reach.reached.filter((r) => kindOf(sketch, r) === KindName.entry && !admitted(r))
       .flatMap((e) => edgesFrom(sketch, e, EntryEdge.audience).map((a) => ({ node: a, via: e }))))
     const carries = (ref: string) => {
       const c = sketch.nodes.find((n) => n.ref === ref)?.field(AudienceField.carries)
@@ -251,11 +255,15 @@ const node = (graph: GraphSketch, ref: string) => graph.nodes.filter((n) => n.re
 const publicVersion: ObligationReach = { shipped: ["Page", "Api"], reached: ["Page", "Api"] }
 
 // Two entry points reached: one for drivers (who carry a person), one for anyone; a third, for drivers too, not reached.
+// A fourth, for support's agents (who carry a person too), is part of a component that asks an admission.
 const callers: GraphSketch = {
-  nodes: [["Read", "entry"], ["Cancel", "entry"], ["Admin", "entry"], ["Drivers", "audience"], ["Anyone", "audience"]].map(([ref, kind]): SketchNode => ({
-    ref, kind, module: "m", title: ref, effects: [], field: (path) => (ref === "Drivers" && path === AudienceField.carries ? ["person"] : undefined),
+  nodes: [["Read", "entry"], ["Cancel", "entry"], ["Admin", "entry"], ["Help", "entry"], ["Api", "component"], ["Drivers", "audience"], ["Anyone", "audience"],
+    ["Support", "audience"]].map(([ref, kind]): SketchNode => ({
+    ref, kind, module: "m", title: ref, effects: [], field: (path) =>
+      (ref !== "Anyone" && path === AudienceField.carries ? ["person"] : ref === "Api" && path === FieldType.deps ? { exposure: "Http", admission: "Admission" } : undefined),
   })),
-  edges: [["Read", "for", "Drivers"], ["Cancel", "for", "Anyone"], ["Admin", "for", "Drivers"]].map(([from, name, to]) => ({ from, to, name })),
+  edges: [["Read", "for", "Drivers"], ["Cancel", "for", "Anyone"], ["Admin", "for", "Drivers"], ["Help", "for", "Support"], ["Help", "in", "Api"]]
+    .map(([from, name, to]) => ({ from, to, name })),
 }
 
 /** Criteria of who calls */
@@ -268,6 +276,8 @@ export const IdentifiedCriteria = acceptance({
     criterion("An audience that carries none is no gap", () => Identified(callers, { shipped: [], reached: ["Cancel"] }).gaps.length === 0)
     criterion("An audience reached through several entry points is one gap", () =>
       Identified(callers, { shipped: [], reached: ["Read", "Admin"] }).gaps.join(" ") === "Drivers")
+    criterion("An audience reached through an entry point whose component asks an admission is no gap", () =>
+      Identified(callers, { shipped: [], reached: ["Help", "Cancel"] }).gaps.length === 0)
   },
 })
 

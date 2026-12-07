@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -3658,10 +3658,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.2.0"
+        "at": "../libs/judgment/releases/0.3.0"
       },
       "diagnostics": []
     },
@@ -4850,6 +4850,36 @@
         "date": "2026-12-06",
         "what": "bring-back asks again, alone, each attestation GitHub refused among many asked at once",
         "fingerprint": "16c51f3a9b83c789",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_42_0",
+      "kind": "release",
+      "title": "Version 0.42.0",
+      "source": "src/releases.ts:662",
+      "fields": {
+        "owner": "trame",
+        "version": "0.42.0",
+        "date": "2026-12-06",
+        "what": "Who calls while a body runs: TheCaller, its scope, CallerOfTheRequest and CallerInMemory; HTTP's 401 and 403 (C7)",
+        "fingerprint": "8b4eee5a8bbd31bc",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_43_0",
+      "kind": "release",
+      "title": "Version 0.43.0",
+      "source": "src/releases.ts:675",
+      "fields": {
+        "owner": "trame",
+        "version": "0.43.0",
+        "date": "2026-12-07",
+        "what": "HTTP's 201, 400 and 409, for a product that makes accounts (C7)",
+        "fingerprint": "1a0ec7a9181d1531",
         "language": "shared"
       },
       "diagnostics": []
@@ -7959,7 +7989,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:113",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -7969,9 +7999,7 @@
         "path": "../.github/workflows/std-pull-request.yml",
         "code": "f921acfb"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -7998,7 +8026,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:127",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8011,9 +8039,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -8028,7 +8054,7 @@
       },
       "result": {
         "path": "src",
-        "code": "55bbf6c7"
+        "code": "5c19f03a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -10644,7 +10670,7 @@
       "id": "web.CssomView",
       "kind": "standard",
       "title": "CSSOM View",
-      "source": "src/web.ts:125",
+      "source": "src/web.ts:128",
       "fields": {
         "owner": "trame",
         "source": "W3C, CSSOM View Module: § 5 the ScrollIntoViewOptions dictionary and the ScrollBehavior enumeration",
@@ -10684,9 +10710,17 @@
             "value": 200,
             "meaning": "The request succeeded"
           },
+          "created": {
+            "value": 201,
+            "meaning": "The request succeeded, and made what it asked for (§ 15.3.2)"
+          },
           "noContent": {
             "value": 204,
             "meaning": "The request succeeded, and there is nothing to send back"
+          },
+          "badRequest": {
+            "value": 400,
+            "meaning": "The request is not one the server can read (§ 15.5.1)"
           },
           "unauthorized": {
             "value": 401,
@@ -10699,6 +10733,10 @@
           "notFound": {
             "value": 404,
             "meaning": "The requested resource does not exist"
+          },
+          "conflict": {
+            "value": 409,
+            "meaning": "The request conflicts with what is there (§ 15.5.10)"
           },
           "serverError": {
             "value": 500,
@@ -10748,7 +10786,7 @@
       "id": "web.MediaQueries5",
       "kind": "standard",
       "title": "Media Queries Level 5",
-      "source": "src/web.ts:141",
+      "source": "src/web.ts:144",
       "fields": {
         "owner": "trame",
         "source": "W3C, Media Queries Level 5: § 12.1 prefers-reduced-motion",
@@ -10770,7 +10808,7 @@
       "id": "web.MediaTypes",
       "kind": "standard",
       "title": "Media types",
-      "source": "src/web.ts:42",
+      "source": "src/web.ts:45",
       "fields": {
         "owner": "trame",
         "source": "IANA media types registry; RFC 6838; RFC 8259, § 11 (application/json); RFC 7763 (text/markdown); RFC 2046, § 4.1.3 (text/plain); WHATWG HTML (text/event-stream)",
@@ -10808,7 +10846,7 @@
       "id": "web.ScreenWakeLockApi",
       "kind": "standard",
       "title": "Screen Wake Lock API",
-      "source": "src/web.ts:156",
+      "source": "src/web.ts:159",
       "fields": {
         "owner": "trame",
         "source": "W3C, Screen Wake Lock API: § 4 The WakeLockType enumeration",
@@ -10826,7 +10864,7 @@
       "id": "web.ServerSentEvents",
       "kind": "standard",
       "title": "Server-sent events",
-      "source": "src/web.ts:80",
+      "source": "src/web.ts:83",
       "fields": {
         "owner": "trame",
         "source": "WHATWG HTML, § Server-sent events",
@@ -10860,7 +10898,7 @@
       "id": "web.UiEvents",
       "kind": "standard",
       "title": "UI events",
-      "source": "src/web.ts:99",
+      "source": "src/web.ts:102",
       "fields": {
         "owner": "trame",
         "source": "W3C, UI Events (§ 3.4 mouse events, § 3.3 focus events, § 3.6 keyboard events), Pointer Events (pointerdown), and the HTML Living Standard (input, change, DOMContentLoaded)",
@@ -10926,7 +10964,7 @@
       "id": "web.Uri",
       "kind": "standard",
       "title": "URI",
-      "source": "src/web.ts:61",
+      "source": "src/web.ts:64",
       "fields": {
         "owner": "trame",
         "source": "RFC 3986, § 3 Syntax components and § 4.2 Relative reference; RFC 6761 (localhost)",
@@ -10964,7 +11002,7 @@
       "id": "web.WebAudioApi",
       "kind": "standard",
       "title": "Web Audio API",
-      "source": "src/web.ts:187",
+      "source": "src/web.ts:190",
       "fields": {
         "owner": "trame",
         "source": "W3C, Web Audio API 1.1: § 1.2.4 AudioContextLatencyCategory",
@@ -10982,7 +11020,7 @@
       "id": "web.WebSpeechApi",
       "kind": "standard",
       "title": "Web Speech API",
-      "source": "src/web.ts:171",
+      "source": "src/web.ts:174",
       "fields": {
         "owner": "trame",
         "source": "W3C Community Group, Web Speech API: § 4.2.9 SpeechSynthesisErrorEvent",
@@ -13509,6 +13547,86 @@
     },
     {
       "from": "releases.R0_41_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

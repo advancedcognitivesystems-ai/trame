@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06",
+  "at": "2026-12-07",
   "nodes": [
     {
       "id": "documents.Conforms",
@@ -144,10 +144,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.2.0"
+        "at": "../judgment/releases/0.3.0"
       }
     },
     {
@@ -182,9 +182,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.42.0",
+        "version": "0.43.0",
         "joins": "library",
-        "at": "../../std/releases/0.42.0"
+        "at": "../../std/releases/0.43.0"
       }
     },
     {
@@ -541,6 +541,19 @@
         "date": "2026-12-01",
         "what": "Commands and the families of obligations from the judgment library (P4), on std 0.35.0",
         "fingerprint": "fc6e6c5e1c6d8381",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_7_0",
+      "kind": "release",
+      "title": "Version 0.7.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.7.0",
+        "date": "2026-12-06",
+        "what": "Each caller kept to their own records: RecordsInSql reads std's TheCaller, within a person's scope finds, counts and changes only their records (C7)",
+        "fingerprint": "6368cfa38483fdfe",
         "language": "shared"
       }
     },
@@ -913,7 +926,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/data-pull-request.yml",
@@ -932,7 +945,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2203,6 +2216,11 @@
     },
     {
       "from": "releases.R0_6_0",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_7_0",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },

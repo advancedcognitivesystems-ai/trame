@@ -49,3 +49,36 @@ export const ScenarioChecks = catalog({
       `${id} (${charger}, ${Math.round(lead / 60)} min ahead) is refunded ${amount} CHF`,
   }),
 })
+
+/**
+ * Messages of access
+ * What the service answers to who signs up, signs in, or is granted a role (C7).
+ */
+export const AccessMessages = catalog({
+  owner: "karim",
+  language: Language,
+  messages: () => ({
+    accountWanted: () => "an account takes a person and a password",
+    accountTaken: () => "this person has an account already",
+    signInRefused: () => "the person or the password is wrong",
+    granted: (person: string, role: string) => `${person} holds ${role}`,
+    roleUnknown: (roles: readonly string[]) => `A role is one of: ${roles.join(", ")}`,
+  }),
+})
+
+/**
+ * Checks of who calls
+ * What the scenario of signing in and being admitted checks, as its report says it.
+ */
+export const AccessChecks = catalog({
+  owner: "lea",
+  language: Language,
+  messages: () => ({
+    signedUpOnce: () => "A driver signs up once: a second account for the same person is refused (409)",
+    signInWithPassword: () => "A wrong password opens no session (401); the right one gives a token",
+    nobodyRefused: () => "Without a token, reading a reservation is refused before the body (401)",
+    ownReservationRead: () => "A driver reads their own reservation, and nobody else's (404, as if it did not exist)",
+    supportNeedsTheRole: () => "Reading any reservation takes the role support (403 without it)",
+    supportReadsAny: () => "Once granted the role, an agent reads any driver's reservation",
+  }),
+})

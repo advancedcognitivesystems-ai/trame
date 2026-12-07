@@ -18,7 +18,7 @@
 
 ### The service judges itself harder than the language
 
-`JudgedHarder` · `src/principles.ts:123` · status: **held** · published
+`JudgedHarder` · `src/principles.ts:124` · status: **held** · published
 
 Its build raises the codes it decided to raise; it adopts std's decision: a project judges harder than the language, never softer.
 
@@ -37,7 +37,7 @@ Context: Some warnings of the language are, for this service, what a reviewer wo
 
 ### What the service keeps is kept in SQL
 
-`KeptInSql` · `src/principles.ts:55` · status: **unknown** · published
+`KeptInSql` · `src/principles.ts:56` · status: **unknown** · published
 
 Reservations and refunds are records of the entities the service describes, kept by SQL: in memory for the scenarios, in a file on a developer's machine, in Postgres in production; the code asks the domain's repositories, never SQL. The service adopts the library of data's decision: an entity is described once.
 
@@ -55,11 +55,32 @@ Consequences: Changing the database of an environment is changing its choice; th
 - Applied by: [What the service keeps, as tables](infra.md#KeptAsTables), [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories), [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase), [A SQLite file on the developer's machine](infra.md#LocalDatabase), [Postgres in production](infra.md#ProductionDatabase)
 - Adopts: [An entity is described once](../../../libs/data/docs/principles.md#DescribedOnce)
 
+<a id="KnownBeforeTheBody"></a>
+
+### Who calls is known before the body
+
+`KnownBeforeTheBody` · `src/principles.ts:152` · status: **unknown** · published
+
+Drivers and support's agents sign in with an account the service keeps; the program checks who calls before each body that reads or cancels a reservation, and keeps each driver to their own (C7).
+
+Context: Reading and cancelling a reservation were for drivers, each the driver of their own: a promise nothing kept, as whoever reached the service read any reservation.
+
+Consequences: The service depends on libs/access's admission: 401 without a session, 403 without the role an audience admits, each driver's records only; signing up and signing in are for anyone, granting a role is the operators'.
+
+| Rejected | Why |
+|---|---|
+| Each body checks the driver | a body that forgets shows another's reservation |
+| A provider of identities | none to trust yet: the choice changes, not the code |
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine)
+
 <a id="RefundOnce"></a>
 
 ### A cancellation refunds once
 
-`RefundOnce` · `src/principles.ts:24` · status: **held** · published
+`RefundOnce` · `src/principles.ts:25` · status: **held** · published
 
 The payment provider receives an idempotency key for each reservation: a request that arrives twice returns the refund already made.
 
@@ -79,7 +100,7 @@ Consequences: The refund is recorded with the cancellation, in one transaction; 
 
 ### Refunds go through the provider, simulated outside production
 
-`RefundsThroughTheProvider` · `src/principles.ts:84` · status: **unknown** · published
+`RefundsThroughTheProvider` · `src/principles.ts:85` · status: **unknown** · published
 
 In production a refund goes to the payment provider over HTTPS, with an idempotency key; elsewhere a simulated provider answers, and a scenario reads the calls that were made.
 
@@ -99,7 +120,7 @@ Consequences: The simulated provider keeps the calls it received: a scenario che
 
 ### The service's SDLC runs with std's tooling and commands
 
-`SdlcWithStd` · `src/principles.ts:137` · status: **unknown** · published
+`SdlcWithStd` · `src/principles.ts:138` · status: **unknown** · published
 
 The programs that deploy and check run in the engine's process; pull requests are opened by std's command, with the service's own way of merging. The service adopts std's decisions on its tooling and on the commands a library offers.
 
@@ -118,7 +139,7 @@ Context: Opening a pull request and running the programs of a shipment are the s
 
 ### Secrets stay out of the graph
 
-`SecretsOutOfTheGraph` · `src/principles.ts:37` · status: **unknown** · published
+`SecretsOutOfTheGraph` · `src/principles.ts:38` · status: **unknown** · published
 
 The payment provider's API key comes from the environment of the process, never from a decision.
 
@@ -138,7 +159,7 @@ Consequences: Without a key in the environment, the real provider makes no call 
 
 ### A table starts with reservations only outside production
 
-`SeededOutsideProduction` · `src/principles.ts:70` · status: **unknown** · published
+`SeededOutsideProduction` · `src/principles.ts:71` · status: **unknown** · published
 
 A scenario and a developer need reservations to read and cancel: there, a table starts with those its entity declares; in production, the reservations are the drivers', and a table starts empty.
 
@@ -158,7 +179,7 @@ Consequences: A seed changed after a deployment is said to its owner: a table ma
 
 ### The API is served by Node
 
-`ServedByNode` · `src/principles.ts:110` · status: **unknown** · published
+`ServedByNode` · `src/principles.ts:111` · status: **unknown** · published
 
 A handful of routes: Node's HTTP server answers them everywhere, and the scenarios call it as clients would.
 
@@ -176,7 +197,7 @@ Context: The API is four routes and a health check: what a framework would bring
 
 ### The time is a port
 
-`TimeAsAPort` · `src/principles.ts:98` · status: **unknown** · published
+`TimeAsAPort` · `src/principles.ts:99` · status: **unknown** · published
 
 The fee of a cancellation depends on the time left before the start: the scenarios stop the clock at an instant of their own; elsewhere the system's clock answers.
 

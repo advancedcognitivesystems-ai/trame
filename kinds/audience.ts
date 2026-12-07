@@ -1,6 +1,6 @@
 import {
   defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, KindName, EdgeName, AudienceField, Identity, EntryEdge, ComponentDep, type Node,
-  type View, type Graph, HoleCode,
+  type View, type Graph, type Admitted, type Provides, HoleCode,
 } from "../trame/kernel"
 import words from "./words"
 
@@ -56,6 +56,15 @@ const kind = defineKind({
     [EdgeName.serves]: optionalEdge(edge.many([KindName.requirement, KindName.goal], { label: say.adrServes(), inverse: say.adrServedBy() })),
   },
 
+  // Wired, an audience gives what its program admits (since g153): the identities its callers carry, the roles it
+  // admits, whether it reaches every owner's records; what the assembly writes before the body of each of its entry
+  // points, so that a scenario plays an admission on the audience as declared.
+  provide: (self, ctx): Admitted => ({
+    carries: carriedBy(self),
+    admits: admittedRoles(self, (x): x is string => ctx.g?.lib.values.isText(x) ?? false),
+    everyOwner: overEveryOwner(self),
+  }),
+
   holes: (self, g) => {
     const { counts, values } = g.lib
     const declared = self.field(F.carries)
@@ -99,7 +108,7 @@ interface AudienceInput {
 }
 
 /** `audience({ owner, carries: [Identity.person] })`: who may call an entry point. */
-export function audience(input: AudienceInput): Node<typeof KindName.audience> {
+export function audience(input: AudienceInput): Node<typeof KindName.audience> & Provides<Admitted> {
   return kind(input as never) as never
 }
 

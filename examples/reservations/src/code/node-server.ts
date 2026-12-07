@@ -5,7 +5,7 @@ import { createServer } from "node:http"
 import { Hole, TriggerType, type BodyOf } from "#trame/kernel"
 import type { NodeServer } from "../infra"
 
-const body: BodyOf<typeof NodeServer> = ({ port, http, mediaTypes, uri, routes, ending, messages }) => ({
+const body: BodyOf<typeof NodeServer> = ({ port, http, mediaTypes, uri, routes, ending, messages, values }) => ({
   serve(entries) {
     const segments = (path: string) => path.split(routes.separator)
     const table = entries.flatMap((r) => (r.trigger.type === TriggerType.http ? [{ ...r, method: r.trigger.method, segments: segments(r.trigger.path) }] : []))
@@ -36,7 +36,12 @@ const body: BodyOf<typeof NodeServer> = ({ port, http, mediaTypes, uri, routes, 
       for await (const chunk of req) chunks.push(chunk as Buffer)
       const text = Buffer.concat(chunks).toString()
       try {
-        const r = await found.route.handler({ params: found.params, body: text ? JSON.parse(text) : undefined })
+        // The headers Node read, by their names in lower case: one given twice is left out, as nothing reads it.
+        const headers = Object.fromEntries(Object.entries(req.headers).filter((h): h is [string, string] => {
+          const [, value] = h
+          return values.isText(value)
+        }))
+        const r = await found.route.handler({ params: found.params, body: text ? JSON.parse(text) : undefined, headers })
         send(r.status ?? http.ok, r.body)
       } catch (e) {
         if (e instanceof Hole) send(http.unavailable, { error: messages.undecidedValue(e.label) })

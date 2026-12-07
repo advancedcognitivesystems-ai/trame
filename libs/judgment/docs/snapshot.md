@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Judgment · Effects
 
@@ -272,9 +272,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 152
+- Version: 153
 - How it joins the graph: language
-- Its path: ../../generations/g152
+- Its path: ../../generations/g153
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -295,9 +295,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.41.1
+- Version: 0.43.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.41.1
+- Its path: ../../std/releases/0.43.0
 - Serves: Versions that hold
 
 ## Judgment · Product
@@ -355,6 +355,18 @@ Release · `R0_2_0`
 - Released on: 2026-12-06
 - What changes: The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)
 - Fingerprint: c938ecab4d82b779
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-07
+- What changes: Identified counts an audience identified when the component of its entry points asks an admission before the body (C7)
+- Fingerprint: 87c56a9afca5f984
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
@@ -582,7 +594,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -590,7 +602,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version

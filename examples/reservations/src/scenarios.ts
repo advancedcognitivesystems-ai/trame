@@ -15,13 +15,30 @@ import { Conforms } from "#data/documents"
 import { ReadReservation, CancelReservation, FreeCancellationEnd, LeadTime } from "./api"
 import { PrepareStorage } from "./sdlc"
 import { Http } from "#std/web"
-import { ScenarioChecks } from "./messages"
+import { ScenarioChecks, AccessChecks } from "./messages"
+import { ReadAnyReservation, SignUp, SignIn } from "./api"
+import { GrantRole } from "./sdlc"
+import { Drivers, SupportAgents } from "./access"
+import { CallerAdmission, AdmittedByRoles } from "#access/admission"
+import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens } from "#access/accounts"
+import { BearerToken } from "#access/identification"
+import { CallerInMemory } from "#std/access"
+import { OurSessions } from "./infra"
 
 /**
  * Unknown reservation
  * An identifier that no reservation has.
  */
 export const UnknownReservation = decision<string>({ owner: "karim", value: "R404" })
+
+/**
+ * The scenarios' accounts
+ * The password the drivers sign up with, a wrong one, and the role an operator grants.
+ */
+export const ScenarioAccounts = decision<{ password: string; wrong: string; role: string }>({
+  owner: "karim",
+  value: { password: "a long sentence nobody guesses", wrong: "a short guess", role: "support" },
+})
 
 /**
  * Read a reservation
@@ -125,5 +142,47 @@ export const StoragePrepared = scenario({
     const done = await prepare({ params: {} })
     const counted = [await records.count(reservations), await records.count(refunds)]
     check(says.storagePrepared(), done.status === exit.success && counted.join() === [(reservations.seed ?? []).length, counts.zero].join())
+  },
+})
+
+/**
+ * Who signs in, and what they may read
+ * Two drivers sign up (the second account of one of them refused) and sign in (a wrong password refused); before the
+ * body, the program refuses a request without a token (401), lets a driver read their own reservation and nobody
+ * else's (404), refuses support's reading to someone without the role (403); once an operator grants it, the agent reads
+ * any driver's reservation.
+ */
+export const SignedInDrivers = scenario({
+  owner: "karim",
+  verifies: [
+    SignUp, SignIn, ReadAnyReservation, GrantRole, AccountsAsRecords, BySession, BearerToken, ScryptPasswords, RandomTokens, AdmittedByRoles, CallerInMemory,
+    OurSessions,
+  ],
+  env: Test,
+  deps: {
+    signUp: SignUp, signIn: SignIn, read: ReadReservation, readAny: ReadAnyReservation, grant: GrantRole, admission: CallerAdmission, drivers: Drivers,
+    support: SupportAgents, kept: KeptReservation, given: ScenarioAccounts, http: Http, says: AccessChecks,
+  },
+  body: ({ signUp, signIn, read, readAny, grant, admission, drivers, support, kept, given, http, says }) => async (check) => {
+    const [r1, r2] = kept.seed ?? []
+    const { password, wrong, role } = given
+    const credentials = (person: string, typed: string) => ({ params: {}, body: { person, password: typed } })
+    const created = await signUp(credentials(r1.driver, password))
+    const again = await signUp(credentials(r1.driver, wrong))
+    await signUp(credentials(r2.driver, password))
+    check(says.signedUpOnce(), created.status === http.created && again.status === http.conflict)
+    const refused = await signIn(credentials(r1.driver, wrong))
+    const opened = await signIn(credentials(r1.driver, password))
+    const { token } = opened.body as { token: string }
+    check(says.signInWithPassword(), refused.status === http.unauthorized && opened.status === http.ok && !!token)
+    const bearing = (t: string, id: string) => ({ params: { id }, headers: { [http.authorization]: http.bearer + t } })
+    check(says.nobodyRefused(), (await admission.admit({ params: { id: r1.id } }, drivers, read)).status === http.unauthorized)
+    const own = await admission.admit(bearing(token, r1.id), drivers, read)
+    const others = await admission.admit(bearing(token, r2.id), drivers, read)
+    check(says.ownReservationRead(), own.status === http.ok && others.status === http.notFound)
+    check(says.supportNeedsTheRole(), (await admission.admit(bearing(token, r2.id), support, readAny)).status === http.forbidden)
+    await grant({ params: {}, body: { args: [], arguments: { person: r1.driver, role } } })
+    const agent = await admission.admit(bearing(token, r2.id), support, readAny)
+    check(says.supportReadsAny(), agent.status === http.ok && (agent.body as { driver: string }).driver === r2.driver)
   },
 })

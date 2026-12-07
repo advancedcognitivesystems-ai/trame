@@ -1,0 +1,133 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-07",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-07",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "fe875cde875c1c1bc679e7b5e61e9422973d2b98ff71e8b1da8fa650d3d9c505",
+          "code": "0592296e",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "2763550b4a45b92c",
+          "seal": "25257e81f8d732ffb40be985867ea3e60e5351ef97c7e6d281378aba4ab94e12"
+        }
+      ]
+    },
+    {
+      "node": "admission.CheckedBeforeTheBody",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "admission.AdmittedByRoles"
+    },
+    {
+      "node": "scenarios.PlayedAsAProductRuns",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.AccountsInMemory"
+    },
+    {
+      "node": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "taken.TakenFromTheLibraries",
+          "source": "adopted",
+          "fingerprint": "ccd26d79",
+          "at": "2026-12-07",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "e05a92e914e8fef5a0dfce37e032ebd68b80caa655d2047a76527376c6a3560d"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "taken.CommandsTaken"
+    },
+    {
+      "node": "scenarios.AccountsIdentifyTheirPeople",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "accounts.AccountsAsRecords",
+      "outcome": [
+        {
+          "name": "An account is made once: a second one for the same person is refused",
+          "status": "passed"
+        },
+        {
+          "name": "A wrong password opens no session",
+          "status": "passed"
+        },
+        {
+          "name": "A request that carries no session's token is refused before the body (401)",
+          "status": "passed"
+        },
+        {
+          "name": "A request that carries a session's token runs the body for its person and their roles, within their scope",
+          "status": "passed"
+        },
+        {
+          "name": "A role the caller does not hold, or no longer, is refused before the body (403)",
+          "status": "passed"
+        },
+        {
+          "name": "A session closed identifies nobody any more",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.ProviderIdentifiesItsPeople",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.FunctionsVerified",
+      "via": "admission.AdmittedByRoles",
+      "outcome": [
+        {
+          "name": "A token the provider signed, for the product, not ended, runs the body for its person and the roles its claim gives",
+          "status": "passed"
+        },
+        {
+          "name": "A token for another client, ended, or whose signature was changed, identifies nobody (401)",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}
