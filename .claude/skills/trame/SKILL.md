@@ -150,7 +150,10 @@ on a decision's word in a body.
   admission: CallerAdmission }`): the program checks who calls before the body (401, 403), the body receives
   `request.caller`, and data's records keep each caller to their own (std's `TheCaller`). Choose how callers are
   identified per environment (`BySession` with the accounts the product keeps, or `ByProvider`), and
-  `CallerOfTheRequest` where the product runs (AGENTS.md, section 5d; `docs/callers.md`).
+  `CallerOfTheRequest` where the product runs. What a caller may do to a resource is the entry point's `guards:
+  [permit(Rule), deny(Other)]`: each rule a function realizing libs/access's `Guarding` (reads, never writes) or a
+  requirement; their decisions combine by the product's strategy of `Combining` (XACML 3.0's algorithms); relations
+  follow the product's model in OpenFGA's JSON, checked by `RelationsHere` (AGENTS.md, section 5d; `docs/callers.md`).
 - A rule applies a requirement of `#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with
   its `params`, never a hidden function, and says why: it `serves` a goal, or an ADR applies it.
 - Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/`, `src/releases.ts` or `evidence/` by hand.

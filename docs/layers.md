@@ -629,7 +629,7 @@ flowchart TB
     n577["How Trame's site is made<br/><small>Function</small>"]:::held
     n578["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
     n579["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n580["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n580["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n581["Read the repository's settings<br/><small>Entry point</small>"]:::held
     n582["The repository's projects<br/><small>Decision</small>"]:::neutral
     n583["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
@@ -637,7 +637,7 @@ flowchart TB
     n585["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
     n586["The repository as decided<br/><small>Shipment</small>"]:::unknown
     n587["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
-    n588["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n588["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n589["The SDLC in memory<br/><small>Technical choice</small>"]:::held
     n590["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
     n591["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
@@ -650,7 +650,7 @@ flowchart TB
     n598["C7: libs/access is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
     n599["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
     n600["What the repository's site holds<br/><small>Decision</small>"]:::neutral
-    n601["The site's workflow<br/><small>Artefact</small>"]:::unknown
+    n601["The site's workflow<br/><small>Artefact</small>"]:::held
     n602["The engine<br/><small>Artefact</small>"]:::unknown
     n603["Trame's repository<br/><small>Decision</small>"]:::neutral
     n604["Trame's SDLC<br/><small>Component</small>"]:::neutral
