@@ -38,6 +38,7 @@ The body of a refusal: a caller nobody could identify, a caller who holds none o
     unidentified: () => "Who calls is not known: sign in, then give the token of your session",
     roleMissing: () => "Calling here takes a role you do not hold",
     identityMissing: () => "Calling here takes being known as what this audience carries (a person, a tenant)",
+    notPermitted: () => "The rules that guard this call do not permit it",
   })
 ```
 

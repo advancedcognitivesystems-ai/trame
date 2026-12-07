@@ -830,7 +830,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:422` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:461` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 

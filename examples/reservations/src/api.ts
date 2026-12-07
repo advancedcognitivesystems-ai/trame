@@ -3,12 +3,13 @@
 import { code } from "#trame/kernel"
 import { Time, type Duration } from "#std/measures"
 import { fn } from "#trame/kinds/function"
-import { entryPoint, http } from "#trame/kinds/entry-point"
+import { entryPoint, http, permit, deny } from "#trame/kinds/entry-point"
 import { FreeCancellationPeriod, Refund, CancelWithoutStress } from "./cancellation"
 import { ReservationsApi, ReservationReading, Cancellations, Payment, Clock, CancellationKey, type StoredReservation } from "./architecture"
 import { Http } from "#std/web"
 import { ApiMessages, AccessMessages } from "./messages"
-import { Drivers, SupportAgents } from "./access"
+import { Drivers, SupportAgents, StationManagers } from "./access"
+import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger } from "./rules"
 import { Anyone } from "#std/access"
 import { ValueTypes } from "#std/algebra"
 import { Accounts } from "#access/accounts"
@@ -122,4 +123,38 @@ export const SignIn = entryPoint({
     const opened = values.isText(person) && values.isText(password) ? await accounts.open(person, password) : undefined
     return opened ? { status: http.ok, body: opened } : { status: http.unauthorized, body: { error: messages.signInRefused() } }
   },
+})
+
+/**
+ * Read a reservation at one's station
+ * For a station's managers: a reservation at their station, and the moment until which it can be cancelled for free.
+ */
+export const ReadStationReservation = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: StationManagers,
+  guards: [permit(ManagerOfItsStation)],
+  serves: [CancelWithoutStress],
+  trigger: http("GET", "/stations/reservations/:id"),
+  deps: { reservations: ReservationReading, freeCancellationEnd: FreeCancellationEnd, http: Http, messages: ApiMessages },
+  body: code.file("./code/read-reservation.ts"),
+})
+
+/**
+ * Cancel for a driver
+ * Support cancels a driver's reservation that has not started yet, refunded by the rule as the driver's would be; never
+ * one on an ultra charger.
+ */
+export const CancelForADriver = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: SupportAgents,
+  guards: [permit(NotStartedYet), deny(OnAnUltraCharger)],
+  serves: [Refund],
+  trigger: http("POST", "/support/reservations/:id/cancellation"),
+  deps: {
+    reservations: ReservationReading, cancellations: Cancellations, payment: Payment, leadTime: LeadTime, refund: Refund,
+    key: CancellationKey, clock: Clock, http: Http, messages: ApiMessages,
+  },
+  body: code.file("./code/cancel-reservation.ts"),
 })

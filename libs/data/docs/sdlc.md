@@ -151,6 +151,7 @@ A version of the library of data, for the projects that import it: shipped by tr
 | [Records kept in SQL](scenarios.md#RecordsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [PostgreSQL's statements](scenarios.md#PostgresStatements) | **held** | [Its functions verified](#FunctionsVerified), for [PostgreSQL's tables](records.md#PostgresTables) |
 | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | **held** | [Its functions verified](#FunctionsVerified), for [Records in SQL](records.md#RecordsInSql) |
+| [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | **held** | [Its functions verified](#FunctionsVerified), for [Records in SQL](records.md#RecordsInSql) |
 | [Records seeded](scenarios.md#RecordsSeeded) | **held** | [Its functions verified](#FunctionsVerified), for [The records its entity starts with](records.md#SeedOfTheEntity) |
 | [What a shipment stores migrates](obligations.md#Migrated) | **held** | [Its requirements held](#RequirementsServed), for [A value of the description it is of](documents.md#Conforms) |
 

@@ -15,6 +15,9 @@ import { ValueTypes } from "#std/algebra"
 import { CallerOfTheRequest, CallerInMemory } from "#std/access"
 import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, SessionSettings } from "#access/accounts"
 import { AdmittedByRoles } from "#access/admission"
+import { DenyOverrides } from "#access/combining"
+import { RelationsHere } from "#access/relations"
+import { OurModel } from "./rules"
 import { RouteSyntax, PaymentProviderApi } from "./standards"
 import { ApiMessages } from "./messages"
 import { Adapter, Strategy, Repository, AbstractFactory } from "#std/patterns"
@@ -448,4 +451,21 @@ export const SessionsByTheMachine = binding({
   environments: [Production],
   follows: [Adapter],
   context: "A session ends at an instant: the machine's clock says when.",
+})
+
+/**
+ * The rules combine as deny-overrides, on relations kept here
+ * A rule that denies wins over one that permits; relations are checked on the service's records, in its model.
+ */
+export const RulesOfTheService = binding({
+  owner: "karim",
+  chooses: [DenyOverrides, RelationsHere, OurModel],
+  environments: [Test, Local, Production],
+  follows: [Strategy],
+  context: "Support may cancel a reservation not started, unless it is on an ultra charger: a rule that forbids must win over one that allows, whatever their order.",
+  rejected: {
+    "Permit overrides": "an exception that forbids would be lost as soon as any rule allows",
+    "First applicable": "the order of the guards would decide, and a guard added first would undo the others",
+    "A server of OpenFGA": "a service to run for a handful of stations, whose links fit in the service's database",
+  },
 })

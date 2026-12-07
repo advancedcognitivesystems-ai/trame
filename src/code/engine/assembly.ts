@@ -8,7 +8,7 @@ import type { Api as WiringApi } from "./wiring"
 import type { Plan, WireHost } from "./wiring"
 import type { Api as DriversApi } from "../languages/drivers"
 import type { Compiled } from "./compiler"
-import { AudienceField, Direction, EdgeName, EntryEdge, EntryField, FieldType, Identity, KindName, Stage, WireMode } from "../../../trame/kernel"
+import { AudienceField, Direction, EdgeName, EntryEdge, EntryField, FieldType, GuardEffect, Identity, KindName, Stage, WireMode } from "../../../trame/kernel"
 import type { Admitted, AnyNode, ProvidedBy, WireContext, Leading } from "../../../trame/kernel"
 import type { CompilerMessages } from "../../messages"
 import type { Texts, ValueTypes } from "#std/algebra"
@@ -68,6 +68,8 @@ export interface Assembly {
   componentDeps: { param: string; node: AnyNode }[]
   /** The simple (JSON) fields of each entry point, which the kind of the component reads when it starts. */
   entryFields: Map<AnyNode, Record<string, unknown>>
+  /** The rules that guard each entry point, in the order of its guards (since g154): built, and handed to start. */
+  entryGuards: Map<AnyNode, AnyNode[]>
   /**
    * Where the names of packages lead, as the engine leads them when it reads the project (since g99): each name of the
    * language to its file, each library to its sources, for the files of the project and of its libraries. Absolute
@@ -184,7 +186,18 @@ const body = (deps: Deps) => {
       names: { imports, separator, pattern, extension },
     }
     const entries = g.from(component).in(EdgeName.partOf).where((v) => v.kind === KindName.entry && (only === undefined || only.includes(v.ref))).nodes().map((v) => v.node)
-    const needed = [...depsOf(component).map(([, n]) => n), ...entries]
+    // The guards of each entry point (C7, since g154): its rules, in order, each with its effect; built with the program.
+    const guardsOf = (e: AnyNode): { effect: GuardEffect; rule: AnyNode }[] => {
+      const said = meta(e).data[EntryField.guards]
+      return Array.isArray(said)
+        ? said.flatMap((x: unknown) => {
+          const { effect, rule } = (values.isObject(x) ? x : {}) as { effect?: unknown; rule?: unknown }
+          const known = Object.values(GuardEffect).find((w) => w === effect)
+          return known && isNode(rule) ? [{ effect: known, rule }] : []
+        })
+        : []
+    }
+    const needed = [...depsOf(component).map(([, n]) => n), ...entries, ...entries.flatMap((e) => guardsOf(e).map((x) => x.rule))]
     const p = plan(host, needed, env)
     if (p.errors.length) return { errors: p.errors }
     // What a value is read with at the date of the assembly: nothing is wired.
@@ -249,11 +262,13 @@ const body = (deps: Deps) => {
       bodies.set(step.node, isFileBody(b) ? { file: bodyPath(host, step.node, b), amendments } : { inline: true, amendments })
     }
     const entryFields: Assembly["entryFields"] = new Map()
+    const entryGuards: Assembly["entryGuards"] = new Map()
     for (const e of entries) {
       const { def, data } = meta(e)
       const fields: Record<string, unknown> = {}
       for (const [k, f] of Object.entries(def.fields)) {
-        if (f.type !== FieldType.value || data[k] === undefined) continue
+        // A field that names nodes (the rules of its guards) is no simple field: what the program needs of it is written apart.
+        if (f.type !== FieldType.value || data[k] === undefined || hasNode(data[k])) continue
         const json = JSON.stringify(data[k])
         if (json !== undefined) fields[k] = JSON.parse(json)
       }
@@ -264,14 +279,19 @@ const body = (deps: Deps) => {
         return Array.isArray(said) ? said.filter(values.isText) : []
       }
       const carries = words(AudienceField.carries).filter((w): w is Identity => Object.values(Identity).some((i) => i === w))
+      const guards = guardsOf(e)
       if (audience && carries.length) {
-        const admitted: Admitted = { carries, admits: words(AudienceField.admits), everyOwner: audience.field(AudienceField.everyOwner) === true }
+        const admitted: Admitted = {
+          carries, admits: words(AudienceField.admits), everyOwner: audience.field(AudienceField.everyOwner) === true,
+          ...(guards.length ? { guards: guards.map((x) => ({ effect: x.effect, rule: refOf(x.rule) })) } : {}),
+        }
         fields[EntryField.admitted] = admitted
+        if (guards.length) entryGuards.set(e, guards.map((x) => x.rule))
       }
       entryFields.set(e, fields)
     }
     const assembly: Assembly = {
-      host, component, env, entries, plan: p, provisions, frozenValues, frozenData, bodies, entryFields, leading,
+      host, component, env, entries, plan: p, provisions, frozenValues, frozenData, bodies, entryFields, entryGuards, leading,
       prelude: deps.prelude.path,
       componentDeps: depsOf(component).map(([param, node]) => ({ param, node })),
       out: join(root, deps.layout.output, kebab(meta(env).id ?? KindName.environment)),

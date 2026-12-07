@@ -82,3 +82,29 @@ export const AccessChecks = catalog({
     supportReadsAny: () => "Once granted the role, an agent reads any driver's reservation",
   }),
 })
+
+/**
+ * Messages of the rules
+ * What the operators' command says when it relates someone to something (C7, part 2).
+ */
+export const RuleMessages = catalog({
+  owner: "karim",
+  language: Language,
+  messages: () => ({
+    related: (object: string, relation: string, user: string) => `${user} is ${relation} of ${object}`,
+  }),
+})
+
+/**
+ * Checks of the rules
+ * What the scenario of the rules that guard a call checks, as its report says it.
+ */
+export const RuleChecks = catalog({
+  owner: "lea",
+  language: Language,
+  messages: () => ({
+    managerReadsTheirStation: () => "A station's manager reads a reservation at their station, and none at another (403)",
+    supportCancelsBeforeTheStart: () => "Support cancels for a driver a reservation not started yet",
+    neverAnUltraCharger: () => "Support never cancels one on an ultra charger: the rule that denies wins (403)",
+  }),
+})

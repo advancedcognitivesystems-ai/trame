@@ -2632,6 +2632,10 @@
             "value": "value",
             "meaning": "What an entry point is, once built"
           },
+          "guards": {
+            "value": "guards",
+            "meaning": "The rules that guard an entry point, built, in the order of its guards (since g154)"
+          },
           "address": {
             "value": "address",
             "meaning": "What start gives back when the component answers somewhere"
@@ -9176,7 +9180,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "scenarios": 7
+          "scenarios": 8
         }
       }
     },
@@ -9230,6 +9234,49 @@
           "currentProcess": "architecture.Process",
           "encodings": "std/system.NodeEncodings",
           "line": "conventions.TrameCommands",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.GuardedEntry",
+      "kind": "decision",
+      "title": "An entry point guarded by rules, in the example",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "component": "ReservationsApi",
+          "environment": "Local",
+          "entry": "api.CancelForADriver",
+          "guards": [
+            {
+              "effect": "permit",
+              "rule": "rules.NotStartedYet"
+            },
+            {
+              "effect": "deny",
+              "rule": "rules.OnAnUltraCharger"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scenarios.GuardsBuiltWithTheEntry",
+      "kind": "scenario",
+      "title": "The rules that guard an entry point are built with it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "assembly": "engine.Assembly",
+          "clock": "architecture.Clock",
+          "given": "scenarios.GuardedEntry",
+          "frozen": "conventions.FrozenApi",
+          "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -9575,7 +9622,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -9626,7 +9673,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -20888,6 +20935,56 @@
     },
     {
       "from": "scenarios.GraphLikeBefore",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "engine.Assembly",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "typescript.TypeScriptWriter",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "engine.Assembly",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "scenarios.GuardedEntry",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
+      "to": "conventions.FrozenApi",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsBuiltWithTheEntry",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

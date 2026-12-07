@@ -1,6 +1,6 @@
 import {
   defineKind, field, optional, edge, optionalEdge, doc, hole, keysOf, edgesOf, Status, KindName, EdgeName, TriggerType, EntryField, EntryEdge,
-  OwnedField, Identity, isPlain, type Caller, type AnyNode, type Node, type Provides, type HasDeps, type Provided, type FileBody, type Signature, type View, type Graph, HoleCode,
+  OwnedField, Identity, isPlain, isNode, GuardEffect, type Caller, type AnyNode, type Node, type Provides, type HasDeps, type Provided, type FileBody, type Signature, type View, type Graph, HoleCode,
 } from "../trame/kernel"
 import { verifiedStatus } from "./scenario"
 import { carriedBy, bySystem, overEveryOwner } from "./audience"
@@ -73,9 +73,34 @@ export interface Response {
 }
 export type Handler = (request: Request) => Promise<Response>
 
+/**
+ * What a rule that guards an entry point is asked (C7, since g154): who calls, and their request. It answers whether it
+ * applies; a rule that fails is indeterminate, as XACML 3.0 says.
+ */
+export interface Guarded {
+  readonly caller: Caller
+  readonly request: Request
+}
+/**
+ * A rule that guards an entry point: code of the graph that answers whether it applies to a call. A requirement, whose
+ * criteria play it, when it answers at once; a function, which scenarios verify, when it reads what it needs (a
+ * relation, a record).
+ */
+export type GuardRule = (asked: Guarded) => boolean | Promise<boolean>
+/** A guard: a rule of the graph, and what it does when it applies (it permits the call, or denies it). */
+export interface Guard {
+  readonly effect: GuardEffect
+  readonly rule: Node<typeof KindName.requirement | typeof KindName.function> & Provides<GuardRule>
+}
+/** A guard that permits the call when its rule applies. */
+export const permit = (rule: Guard["rule"]): Guard => ({ effect: GuardEffect.permit, rule })
+/** A guard that denies the call when its rule applies. */
+export const deny = (rule: Guard["rule"]): Guard => ({ effect: GuardEffect.deny, rule })
+
 const fields = {
   owner: field.owner(),
   [EntryField.trigger]: field.value<Trigger>(say.entryPointTrigger()),
+  [EntryField.guards]: optional(field.value<readonly Guard[]>(say.entryPointGuards())),
   deps: optional(field.deps()),
   body: field.body(),
 }
@@ -85,7 +110,7 @@ const F = keysOf(fields)
 const kind = defineKind({
   name: KindName.entry,
   label: { one: say.entryPointEntryPoint(), many: say.entryPointEntryPoints() },
-  renderOwns: [F.trigger],
+  renderOwns: [F.trigger, F.guards],
   fields,
   edges: {
     [EdgeName.serves]: optionalEdge(edge.many([KindName.requirement, KindName.goal], { label: say.adrServes(), inverse: say.adrServedBy() })),
@@ -106,7 +131,13 @@ const kind = defineKind({
     if (!audience) return [hole.error(HoleCode.entryWithoutAudience, say.entryPointWithoutAudience(), self.owner)]
     const t = self.field(F.trigger) as Trigger | undefined
     const called = !!t && g.lib.values.isObject(t) && t.type !== TriggerType.scheduled && t.type !== TriggerType.message
+    // Its guards (since g154): each names a rule of the graph, and only an admission runs them, for callers it identifies.
+    const guards = guardsOf(self, g)
     return [
+      ...guards.filter((x) => x.rule?.kind !== KindName.requirement && x.rule?.kind !== KindName.function).map((x) =>
+        hole.error(HoleCode.guardNotARule, say.entryPointGuardNotARule(x.rule?.title ?? String(x.said)), self.owner)),
+      g.lib.counts.any(guards) && !g.lib.counts.any(carriedBy(audience)) &&
+        hole.error(HoleCode.guardsWithoutCaller, say.entryPointGuardsWithoutCaller(audience.title), self.owner),
       bySystem(audience) && called && hole.error(HoleCode.systemCalledByPeople, say.entryPointSystemCalled(audience.title, triggerWords(t)), self.owner),
       ...ownedUnreached(self, audience, g).map((u) => hole.error(HoleCode.ownerNotCarried, say.entryPointOwnedUnreached(
         audience.title, u.data.title, g.lib.texts.concat(g.lib.lists.conjunction(u.identities.map(identityWord)).map(String)),
@@ -119,6 +150,12 @@ const kind = defineKind({
     const t = self.field(F.trigger) as Trigger | undefined
     if (!t || !g.lib.values.isObject(t)) return []
     const blocks = [doc.para(say.entryPointTriggeredBy(), doc.ident(triggerWords(t)))]
+    // Its guards, in their order: what each does when its rule applies.
+    const guards = guardsOf(self, g).filter((x) => x.rule)
+    if (g.lib.counts.any(guards)) {
+      blocks.push(doc.table([say.entryPointGuardEffect(), say.entryPointGuardRule()],
+        guards.map((x) => [[x.effect === GuardEffect.permit ? say.entryPointPermits() : say.entryPointDenies()], [doc.ref(x.rule!)]])))
+    }
     if (t.type !== TriggerType.command) return blocks
     // What the command reads on its line (since 28 November): its arguments in their order, then its options.
     const args = t.arguments ?? []
@@ -134,6 +171,18 @@ const kind = defineKind({
     return blocks
   },
 })
+
+/** The guards an entry point declares, in their order: each effect, and the rule it names as the graph has it (if a node). */
+const guardsOf = (self: View, g: Graph): { effect: GuardEffect; rule?: View; said: unknown }[] => {
+  const said = self.field(F.guards)
+  if (!Array.isArray(said)) return []
+  return said.flatMap((x: unknown) => {
+    if (!g.lib.values.isObject(x)) return []
+    const { effect, rule } = x as { effect?: unknown; rule?: unknown }
+    const known = Object.values(GuardEffect).find((w) => w === effect)
+    return known ? [{ effect: known, rule: isNode(rule) ? g.view(rule as AnyNode) : undefined, said: rule }] : []
+  })
+}
 
 /** A trigger, in words. */
 const triggerWords = (t: Trigger | undefined): string =>
@@ -208,6 +257,8 @@ interface EntryPointInput<D extends Deps> {
   for: Node<typeof KindName.audience>
   serves?: readonly Node<typeof KindName.requirement | typeof KindName.goal>[]
   deps?: D
+  /** The rules that guard it, in their order, each with its effect (C7, since g154): `[permit(Rule), deny(Other)]`. */
+  guards?: readonly Guard[]
   body: ((deps: Provided<D>) => Handler | Promise<Handler>) | FileBody<(deps: Provided<D>) => Handler | Promise<Handler>>
   signature?: Signature<Handler>
 }

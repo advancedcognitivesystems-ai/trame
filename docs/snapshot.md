@@ -1022,7 +1022,7 @@ Standard · `FrozenApi`
 
 - Maintained by: trame
 - Source: Trame, the prelude (trame/internal.ts: frozen)
-- Constants: { name: { value: frozen, meaning: What the prelude exports for frozen programs }, value: { value: value, meaning: The value of a node, read from its declaration (a rule) }, body: { value: body, meaning: The body of a node written inline in its declaration }, data: { value: data, meaning: Sets the data of a node as in force at the date of the assembly, for the rules that read it }, start: { value: start, meaning: Starts the component with its dependencies and its entry points }, limited: { value: limited, meaning: A capability: a realization limited to the methods its consumer uses (since g83) }, amended: { value: amended, meaning: A body as the amendments in force at the date of the assembly make it, in their order (since g105) }, periods: { value: periods, meaning: The periods of a program whose graph changes at known dates, each built when it starts, and the one of the day (since g106) }, dated: { value: dated, meaning: An entry point of such a program: each call answered by the entry of the period of the day (since g106) }, title: { value: title, meaning: The title of an entry point, given to start }, fields: { value: fields, meaning: The simple fields of an entry point, which the kind of the component reads }, entry: { value: value, meaning: What an entry point is, once built }, address: { value: address, meaning: What start gives back when the component answers somewhere }, code: { value: code, meaning: What start gives back when the component ends with an exit code }, leading: { value: leading, meaning: The prelude's module that leads the names of packages for a program Node.js runs (since g99) }, lead: { value: lead, meaning: What that module exports: given where the names lead and the launcher's URL, it leads them } }
+- Constants: { name: { value: frozen, meaning: What the prelude exports for frozen programs }, value: { value: value, meaning: The value of a node, read from its declaration (a rule) }, body: { value: body, meaning: The body of a node written inline in its declaration }, data: { value: data, meaning: Sets the data of a node as in force at the date of the assembly, for the rules that read it }, start: { value: start, meaning: Starts the component with its dependencies and its entry points }, limited: { value: limited, meaning: A capability: a realization limited to the methods its consumer uses (since g83) }, amended: { value: amended, meaning: A body as the amendments in force at the date of the assembly make it, in their order (since g105) }, periods: { value: periods, meaning: The periods of a program whose graph changes at known dates, each built when it starts, and the one of the day (since g106) }, dated: { value: dated, meaning: An entry point of such a program: each call answered by the entry of the period of the day (since g106) }, title: { value: title, meaning: The title of an entry point, given to start }, fields: { value: fields, meaning: The simple fields of an entry point, which the kind of the component reads }, entry: { value: value, meaning: What an entry point is, once built }, guards: { value: guards, meaning: The rules that guard an entry point, built, in the order of its guards (since g154) }, address: { value: address, meaning: What start gives back when the component answers somewhere }, code: { value: code, meaning: What start gives back when the component ends with an exit code }, leading: { value: leading, meaning: The prelude's module that leads the names of packages for a program Node.js runs (since g99) }, lead: { value: lead, meaning: What that module exports: given where the names lead and the launcher's URL, it leads them } }
 
 ### Trame's commands
 
@@ -5427,7 +5427,7 @@ Decision · `DocumentWordsData`
 Decision · `ExampleShape`
 
 - Decided by: trame
-- Value: { scenarios: 7 }
+- Value: { scenarios: 8 }
 
 ### Expected differences on the example
 
@@ -5442,6 +5442,13 @@ Decision · `ExtensionSamples`
 
 - Decided by: trame
 - Value: { first: first, second: second }
+
+### An entry point guarded by rules, in the example
+
+Decision · `GuardedEntry`
+
+- Decided by: trame
+- Value: { component: ReservationsApi, environment: Local, entry: api.CancelForADriver, guards: { effect: permit, rule: rules.NotStartedYet }, { effect: deny, rule: rules.OnAnUltraCharger } }
 
 ### What the scenario of the judgment answers
 
@@ -5561,6 +5568,16 @@ Scenario · `GraphLikeBefore` · **held**
 - Verifies: Preparation, Compilation API, Views, Machine outputs, Lock, Stopped clock
 - In: Test
 - Depends on: Preparation, Expected differences on the example, Project layout, File reading, Paths, Process, Trame's commands, Messages of the scenarios
+
+### The rules that guard an entry point are built with it
+
+Scenario · `GuardsBuiltWithTheEntry` · **held**
+
+- Owner: trame
+- Parameters: { compiler: engine.Compiler, currentProcess: architecture.Process, assembly: engine.Assembly, clock: architecture.Clock, given: scenarios.GuardedEntry, frozen: conventions.FrozenApi, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Assembly, TypeScript writer
+- In: Test
+- Depends on: Compiler, Process, Assembly, Clock, An entry point guarded by rules, in the example, The frozen API, Messages of the scenarios
 
 ### A project judges harder, never softer
 
@@ -5929,7 +5946,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -5981,7 +5998,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine

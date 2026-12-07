@@ -41,5 +41,5 @@ Writes the program of an assembled component, always frozen, with std's syntax e
 - Body: `./code/typescript/writer.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Verified by: [A component assembled](command-scenarios.md#ComponentAssembled), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun)
+- Verified by: [A component assembled](command-scenarios.md#ComponentAssembled), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry)
 - Used by: [Drivers](languages.md#Drivers)

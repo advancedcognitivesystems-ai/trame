@@ -119,6 +119,45 @@ export const AdmissionWrittenBeforeTheBody = scenario({
 })
 
 /**
+ * An entry point guarded by rules, in the example
+ * The example's entry point whose guards permit by one rule and deny by another, in that order, with the rules by
+ * their references.
+ */
+export const GuardedEntry = decision<{ component: string; environment: string; entry: string; guards: { effect: string; rule: string }[] }>({
+  owner: "trame",
+  value: {
+    component: "ReservationsApi", environment: "Local", entry: "api.CancelForADriver",
+    guards: [{ effect: "permit", rule: "rules.NotStartedYet" }, { effect: "deny", rule: "rules.OnAnUltraCharger" }],
+  },
+})
+
+/**
+ * The rules that guard an entry point are built with it
+ * The example's API assembled: the guards of an entry point are written before its body with what its audience admits,
+ * each rule by its reference and its effect, in their order; the program builds each rule and hands them to the
+ * component in the same order (C7, since g154).
+ */
+export const GuardsBuiltWithTheEntry = scenario({
+  owner: "trame",
+  verifies: [Assembly, TypeScriptWriter],
+  env: Test,
+  deps: { compiler: Compiler, currentProcess: Process, assembly: Assembly, clock: Clock, given: GuardedEntry, frozen: FrozenApi, counts: Counts, messages: ScenarioMessages },
+  body: ({ compiler, currentProcess, assembly, clock, given, frozen, counts, messages }) => async (check) => {
+    const root = currentProcess.cwd()
+    const c = await compiler.compileAt(await compiler.load(root), clock.today())
+    const { assembly: a, errors } = assembly.prepareAssembly(c, root, given.component, given.environment)
+    const entry = a?.entries.find((e) => c.graph.view(e).ref === given.entry)
+    const asked = entry ? (a?.entryFields.get(entry)?.[EntryField.admitted] as Admitted | undefined) : undefined
+    const built = entry ? (a?.entryGuards.get(entry) ?? []) : []
+    const names = built.map((n) => a?.plan.names.get(n))
+    const program = a ? assembly.emitAssembly(a).files.find((f) => !f.launches)?.content : undefined
+    check(messages.guardsBuilt(given.entry), counts.isEmpty(errors) && JSON.stringify(asked?.guards) === JSON.stringify(given.guards) &&
+      JSON.stringify(built.map((n) => c.graph.view(n).ref)) === JSON.stringify(given.guards.map((g) => g.rule)) &&
+      names.every((n) => !!n && !!program?.includes(n)) && !!program?.includes(frozen.guards))
+  },
+})
+
+/**
  * A body amended runs amended
  * The example compiled on a day an amendment of a rule's body is in force: the rule called is the rule as amended (a
  * cancellation at the last moment on an ultra charger refunds the whole price) and holds its criteria; its component,
@@ -443,6 +482,6 @@ export const AddOnsInOrder = scenario({
 })
 
 /**
- * C7: the example plays signing in and being admitted (SignedInDrivers)
+ * C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)
  */
-export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 7 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers)" })
+export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 8 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)" })

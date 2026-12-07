@@ -24,6 +24,18 @@
       }
     },
     {
+      "id": "access.StationManagers",
+      "kind": "audience",
+      "title": "Station managers",
+      "fields": {
+        "owner": "karim",
+        "carries": [
+          "person"
+        ],
+        "everyOwner": true
+      }
+    },
+    {
       "id": "access.SupportAgents",
       "kind": "audience",
       "title": "Support agents",
@@ -36,6 +48,45 @@
         "admits": [
           "support"
         ]
+      }
+    },
+    {
+      "id": "api.CancelForADriver",
+      "kind": "entry",
+      "title": "Cancel for a driver",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/support/reservations/:id/cancellation"
+        },
+        "guards": [
+          {
+            "effect": "permit",
+            "rule": "rules.NotStartedYet"
+          },
+          {
+            "effect": "deny",
+            "rule": "rules.OnAnUltraCharger"
+          }
+        ],
+        "deps": {
+          "reservations": "architecture.ReservationReading",
+          "cancellations": "architecture.Cancellations",
+          "payment": "architecture.Payment",
+          "leadTime": "api.LeadTime",
+          "refund": "(function)",
+          "key": "architecture.CancellationKey",
+          "clock": "architecture.Clock",
+          "http": "std/web.Http",
+          "messages": "messages.ApiMessages"
+        },
+        "body": {
+          "file": "./code/cancel-reservation.ts",
+          "language": "typescript"
+        }
       }
     },
     {
@@ -132,6 +183,36 @@
           "method": "GET",
           "path": "/reservations/:id"
         },
+        "deps": {
+          "reservations": "architecture.ReservationReading",
+          "freeCancellationEnd": "api.FreeCancellationEnd",
+          "http": "std/web.Http",
+          "messages": "messages.ApiMessages"
+        },
+        "body": {
+          "file": "./code/read-reservation.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "api.ReadStationReservation",
+      "kind": "entry",
+      "title": "Read a reservation at one's station",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "GET",
+          "path": "/stations/reservations/:id"
+        },
+        "guards": [
+          {
+            "effect": "permit",
+            "rule": "rules.ManagerOfItsStation"
+          }
+        ],
         "deps": {
           "reservations": "architecture.ReservationReading",
           "freeCancellationEnd": "api.FreeCancellationEnd",
@@ -1037,6 +1118,21 @@
       }
     },
     {
+      "id": "infra.RulesOfTheService",
+      "kind": "binding",
+      "title": "The rules combine as deny-overrides, on relations kept here",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "Support may cancel a reservation not started, unless it is on an ultra charger: a rule that forbids must win over one that allows, whatever their order.",
+        "rejected": {
+          "Permit overrides": "an exception that forbids would be lost as soon as any rule allows",
+          "First applicable": "the order of the guards would decide, and a guard added first would undo the others",
+          "A server of OpenFGA": "a service to run for a handful of stations, whose links fit in the service's database"
+        }
+      }
+    },
+    {
       "id": "infra.ScenarioCaller",
       "kind": "binding",
       "title": "The caller kept in memory in the scenarios",
@@ -1295,6 +1391,24 @@
       }
     },
     {
+      "id": "messages.RuleChecks",
+      "kind": "catalog",
+      "title": "Checks of the rules",
+      "fields": {
+        "owner": "lea",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "messages.RuleMessages",
+      "kind": "catalog",
+      "title": "Messages of the rules",
+      "fields": {
+        "owner": "karim",
+        "messages": "(function)"
+      }
+    },
+    {
       "id": "messages.ScenarioChecks",
       "kind": "catalog",
       "title": "Checks of the scenarios",
@@ -1405,6 +1519,21 @@
       }
     },
     {
+      "id": "principles.RuledBeforeTheBody",
+      "kind": "adr",
+      "title": "What a caller may do to a reservation is ruled before the body",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "A role says what an agent may do in general; a station's manager may read only the reservations at their station, and support may cancel only some: what is allowed depends on the reservation.",
+        "consequences": "The entry points name their guards (a rule and its effect, in order); the service's rules are functions the scenarios verify; the relations follow the service's model in OpenFGA's JSON, their links kept by the operators (trame relate); the decisions combine as deny-overrides.",
+        "rejected": {
+          "Each body checks the reservation": "a body that forgets lets a manager read any station's reservations",
+          "A role per station": "roles would multiply with the stations, and a reservation names its station, not a role"
+        }
+      }
+    },
+    {
       "id": "principles.SdlcWithStd",
       "kind": "adr",
       "title": "The service's SDLC runs with std's tooling and commands",
@@ -1472,6 +1601,120 @@
       }
     },
     {
+      "id": "rules.ManagerOfItsStation",
+      "kind": "function",
+      "title": "A manager of its station",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "relations": "access/relations.Relations",
+          "words": "rules.ModelWords",
+          "notation": "access/relations.Zanzibar"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.ModelWords",
+      "kind": "decision",
+      "title": "The words of the relations",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "person": "person",
+          "station": "station",
+          "reservation": "reservation",
+          "manager": "manager"
+        }
+      }
+    },
+    {
+      "id": "rules.NotStartedYet",
+      "kind": "function",
+      "title": "Not started yet",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "reservations": "architecture.ReservationReading",
+          "clock": "architecture.Clock"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.OnAnUltraCharger",
+      "kind": "function",
+      "title": "On an ultra charger",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "reservations": "architecture.ReservationReading"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.OurModel",
+      "kind": "function",
+      "title": "The service's relations follow its model",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "model": "rules.ReservationsModel"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.ReservationsModel",
+      "kind": "decision",
+      "title": "The service's model of relations",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "schema_version": "1.1",
+          "type_definitions": [
+            {
+              "type": "person"
+            },
+            {
+              "type": "station",
+              "relations": {
+                "manager": {
+                  "this": {}
+                }
+              }
+            },
+            {
+              "type": "reservation",
+              "relations": {
+                "station": {
+                  "this": {}
+                },
+                "manager": {
+                  "tupleToUserset": {
+                    "tupleset": {
+                      "relation": "station"
+                    },
+                    "computedUserset": {
+                      "relation": "manager"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rejected": {
+          "A station's managers listed in each reservation": "a manager who joins or leaves a station would change every reservation at it"
+        }
+      }
+    },
+    {
       "id": "scenarios.ComplianceScenario",
       "kind": "scenario",
       "title": "Every reservation is refunded according to the rule",
@@ -1485,6 +1728,35 @@
           "instant": "infra.TestInstant",
           "time": "std/measures.Time",
           "says": "messages.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.GuardedByRules",
+      "kind": "scenario",
+      "title": "What guards a reservation",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "signUp": "api.SignUp",
+          "signIn": "api.SignIn",
+          "grant": "sdlc.GrantRole",
+          "relate": "sdlc.Relate",
+          "admission": "access/admission.CallerAdmission",
+          "managers": "access.StationManagers",
+          "support": "access.SupportAgents",
+          "readAtStation": "api.ReadStationReservation",
+          "cancelFor": "api.CancelForADriver",
+          "managerOf": "rules.ManagerOfItsStation",
+          "notStarted": "rules.NotStartedYet",
+          "ultra": "rules.OnAnUltraCharger",
+          "kept": "data.KeptReservation",
+          "accounts": "scenarios.ScenarioAccounts",
+          "given": "scenarios.ScenarioRelations",
+          "http": "std/web.Http",
+          "says": "messages.RuleChecks"
         },
         "body": "(function)"
       }
@@ -1557,6 +1829,35 @@
           "password": "a long sentence nobody guesses",
           "wrong": "a short guess",
           "role": "support"
+        }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioRelations",
+      "kind": "decision",
+      "title": "The scenarios' relations",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "manager": "carol",
+          "agent": "ada",
+          "links": [
+            {
+              "object": "station:geneva",
+              "relation": "manager",
+              "user": "person:carol"
+            },
+            {
+              "object": "reservation:R1",
+              "relation": "station",
+              "user": "station:geneva"
+            },
+            {
+              "object": "reservation:R2",
+              "relation": "station",
+              "user": "station:lausanne"
+            }
+          ]
         }
       }
     },
@@ -1865,6 +2166,7 @@
           "accounts": "access/accounts.Account",
           "sessions": "access/accounts.Session",
           "holders": "access/accounts.Holder",
+          "relationships": "access/relations.Relationship",
           "say": "messages.ApiMessages",
           "exit": "std/system.ExitStatus"
         },
@@ -1938,6 +2240,40 @@
         "owner": "karim",
         "path": "../../.github/workflows/reservations-pull-request.yml",
         "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.Relate",
+      "kind": "entry",
+      "title": "Relate",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "command",
+          "name": "relate",
+          "help": "Relates a user to an object, as the model of relations names them",
+          "arguments": [
+            {
+              "name": "object",
+              "meaning": "The object, as its type and its identifier: station:geneva"
+            },
+            {
+              "name": "relation",
+              "meaning": "A relation of its type in the model: manager"
+            },
+            {
+              "name": "user",
+              "meaning": "The user, or a set of users: person:carol"
+            }
+          ]
+        },
+        "deps": {
+          "relations": "access/relations.Relations",
+          "say": "messages.RuleMessages",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -2089,9 +2425,69 @@
       "kind": "serves"
     },
     {
+      "from": "access.StationManagers",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
       "from": "access.SupportAgents",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "cancellation.Refund",
+      "kind": "serves"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "access.SupportAgents",
+      "kind": "for"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "architecture.Cancellations",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "architecture.Payment",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "api.LeadTime",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "cancellation.Refund",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "architecture.CancellationKey",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "messages.ApiMessages",
+      "kind": "deps"
     },
     {
       "from": "api.CancelReservation",
@@ -2220,6 +2616,36 @@
     },
     {
       "from": "api.ReadReservation",
+      "to": "messages.ApiMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ReadStationReservation",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.ReadStationReservation",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.ReadStationReservation",
+      "to": "access.StationManagers",
+      "kind": "for"
+    },
+    {
+      "from": "api.ReadStationReservation",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ReadStationReservation",
+      "to": "api.FreeCancellationEnd",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ReadStationReservation",
       "to": "messages.ApiMessages",
       "kind": "deps"
     },
@@ -2619,6 +3045,26 @@
       "kind": "deps"
     },
     {
+      "from": "infra.RulesOfTheService",
+      "to": "rules.OurModel",
+      "kind": "chooses"
+    },
+    {
+      "from": "infra.RulesOfTheService",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.RulesOfTheService",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.RulesOfTheService",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
       "from": "infra.ScenarioCaller",
       "to": "infra.Test",
       "kind": "environments"
@@ -2764,6 +3210,16 @@
       "kind": "language"
     },
     {
+      "from": "messages.RuleChecks",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
+      "from": "messages.RuleMessages",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
       "from": "messages.ScenarioChecks",
       "to": "messages.Language",
       "kind": "language"
@@ -2899,6 +3355,16 @@
       "kind": "appliedBy"
     },
     {
+      "from": "principles.RuledBeforeTheBody",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.RuledBeforeTheBody",
+      "to": "infra.RulesOfTheService",
+      "kind": "appliedBy"
+    },
+    {
       "from": "principles.SdlcWithStd",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -2964,6 +3430,46 @@
       "kind": "appliedBy"
     },
     {
+      "from": "rules.ManagerOfItsStation",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.ManagerOfItsStation",
+      "to": "rules.ModelWords",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.NotStartedYet",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.NotStartedYet",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.NotStartedYet",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.OnAnUltraCharger",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.OnAnUltraCharger",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.OurModel",
+      "to": "rules.ReservationsModel",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ComplianceScenario",
       "to": "api.CancelReservation",
       "kind": "verifies"
@@ -3001,6 +3507,121 @@
     {
       "from": "scenarios.ComplianceScenario",
       "to": "messages.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "api.ReadStationReservation",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "api.CancelForADriver",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.ManagerOfItsStation",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.NotStartedYet",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.OnAnUltraCharger",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.Relate",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.OurModel",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "infra.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "api.SignUp",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "api.SignIn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.GrantRole",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.Relate",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "access.StationManagers",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "access.SupportAgents",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "api.ReadStationReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "api.CancelForADriver",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.ManagerOfItsStation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.NotStartedYet",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.OnAnUltraCharger",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "data.KeptReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "scenarios.ScenarioAccounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "scenarios.ScenarioRelations",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "messages.RuleChecks",
       "kind": "deps"
     },
     {
@@ -3474,6 +4095,21 @@
       "kind": "settings"
     },
     {
+      "from": "sdlc.Relate",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.Relate",
+      "to": "sdlc.ReservationsSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.Relate",
+      "to": "messages.RuleMessages",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.Release",
       "to": "sdlc.ProductionProgram",
       "kind": "ships"
@@ -3572,6 +4208,21 @@
       "from": "taken.TakenFromTheLibraries",
       "to": "taken.PageTaken",
       "kind": "appliedBy"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "rules.NotStartedYet",
+      "kind": "uses"
+    },
+    {
+      "from": "api.CancelForADriver",
+      "to": "rules.OnAnUltraCharger",
+      "kind": "uses"
+    },
+    {
+      "from": "api.ReadStationReservation",
+      "to": "rules.ManagerOfItsStation",
+      "kind": "uses"
     },
     {
       "from": "cancellation.RefundCriteria",

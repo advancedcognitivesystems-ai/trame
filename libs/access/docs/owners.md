@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 67 |
+| trame | 0 | 0 | 3 | 103 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](admission.md#Guarding) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of access is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of access](sdlc.md#TheLibrary) | trame |  |
 
@@ -35,6 +36,15 @@
 | [Admitted by identity and roles](admission.md#AdmittedByRoles) | Function | **held** |
 | [The admission](admission.md#CallerAdmission) | Port |  |
 | [Who calls is checked before the body](admission.md#CheckedBeforeTheBody) | Architecture decision | **held** |
+| [A rule that guards a call](admission.md#Guarding) | Port |  |
+| [How rules combine](combining.md#Combining) | Port |  |
+| [How rules combine is the product's strategy](combining.md#CombiningChosenByTheProduct) | Architecture decision | **held** |
+| [Deny overrides](combining.md#DenyOverrides) | Function | **held** |
+| [Deny unless permit](combining.md#DenyUnlessPermit) | Function | **held** |
+| [First applicable](combining.md#FirstApplicable) | Function | **held** |
+| [Permit overrides](combining.md#PermitOverrides) | Function | **held** |
+| [Permit unless deny](combining.md#PermitUnlessDeny) | Function | **held** |
+| [XACML 3.0](combining.md#Xacml) | Standard |  |
 | [The token a request carries](identification.md#BearerToken) | Function | **held** |
 | [Who calls](identification.md#Identification) | Port |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
@@ -49,19 +59,46 @@
 | [The keys the provider says](provider.md#KeysOfTheProvider) | Implementation |  |
 | [The provider's keys](provider.md#ProviderKeys) | Port |  |
 | [The provider a product trusts](provider.md#ProviderSettings) | Port |  |
+| [OpenFGA's model](relations.md#OpenFgaModel) | Standard |  |
+| [Relations](relations.md#Relations) | Port |  |
+| [Relations as Zanzibar keeps them](relations.md#RelationsAsZanzibar) | Architecture decision | **held** |
+| [Relations checked here](relations.md#RelationsHere) | Function | **held** |
+| [A relationship](relations.md#Relationship) | Entity | **held** |
+| [The product's model of relations](relations.md#RelationsModel) | Port |  |
+| [Zanzibar's notation](relations.md#Zanzibar) | Standard |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [What the library's scenarios check](scenarios.md#AccessChecks) | Message catalog |  |
 | [What the scenarios give](scenarios.md#AccessData) | Decision |  |
 | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | Scenario | **held** |
 | [Accounts on a database in memory](scenarios.md#AccountsInMemory) | Technical choice | **held** |
+| [Deny overrides, played](scenarios.md#CombinedDenyOverrides) | Scenario | **held** |
+| [Deny unless permit, played](scenarios.md#CombinedDenyUnlessPermit) | Scenario | **held** |
+| [First applicable, played](scenarios.md#CombinedFirstApplicable) | Scenario | **held** |
+| [Permit overrides, played](scenarios.md#CombinedPermitOverrides) | Scenario | **held** |
+| [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | Scenario | **held** |
+| [Decisions to combine](scenarios.md#CombiningSamples) | Decision |  |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | Environment |  |
+| [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed) | Technical choice | **held** |
+| [Every algorithm is played](scenarios.md#EachAlgorithmPlayed) | Architecture decision | **held** |
+| [First applicable, where it is played](scenarios.md#FirstApplicablePlayed) | Technical choice | **held** |
+| [First applicable](scenarios.md#FirstOne) | Environment |  |
+| [Rules that guard a call](scenarios.md#GuardsDecideTheCall) | Scenario | **held** |
 | [Hashed and drawn for real](scenarios.md#HashedForReal) | Technical choice | **held** |
 | [The provider's keys, in memory](scenarios.md#KeysInMemory) | Function | **held** |
 | [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
+| [Permit overrides](scenarios.md#PermitFirst) | Environment |  |
+| [Each algorithm where it is played](scenarios.md#PermitOverridesPlayed) | Technical choice | **held** |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | Environment |  |
+| [Permit unless deny, where it is played](scenarios.md#PermitUnlessDenyPlayed) | Technical choice | **held** |
 | [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | Architecture decision | **held** |
 | [A provider identifies its people](scenarios.md#ProviderIdentifiesItsPeople) | Scenario | **held** |
 | [A provider in memory](scenarios.md#ProviderInMemory) | Technical choice | **held** |
 | [A provider's sample](scenarios.md#ProviderSample) | Decision |  |
 | [A provider](scenarios.md#ProviderTest) | Environment |  |
+| [Relations of the scenarios](scenarios.md#RelationSamples) | Decision |  |
+| [Relations follow the model](scenarios.md#RelationsFollowTheModel) | Scenario | **held** |
+| [The model of the scenarios](scenarios.md#SampleModel) | Decision |  |
+| [The model the scenarios follow](scenarios.md#ScenarioModel) | Function | **held** |
 | [The provider of the scenarios](scenarios.md#ScenarioProvider) | Function | **held** |
 | [Sessions of the scenarios](scenarios.md#ScenarioSessions) | Function | **held** |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | Technical choice | **held** |

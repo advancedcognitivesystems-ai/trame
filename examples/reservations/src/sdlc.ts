@@ -26,7 +26,8 @@ import { Roles } from "./access"
 import { ReservationsApi } from "./architecture"
 import { KeptReservation, KeptRefund } from "./data"
 import { Account, Session, Holder, Accounts } from "#access/accounts"
-import { ApiMessages, AccessMessages } from "./messages"
+import { Relationship, Relations } from "#access/relations"
+import { ApiMessages, AccessMessages, RuleMessages } from "./messages"
 import { Production, Local, PostgresDatabase, HttpPayment, SystemClock, NodeServer, FileDatabase } from "./infra"
 import { GitHubWorkflow, MergeWays, type WorkflowSettings, type MergeWay } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
@@ -95,11 +96,11 @@ export const PrepareStorage = entryPoint({
   serves: [CancelWithoutStress],
   trigger: command("prepare-storage"),
   deps: {
-    records: Records, reservations: KeptReservation, refunds: KeptRefund, accounts: Account, sessions: Session, holders: Holder, say: ApiMessages,
-    exit: ExitStatus,
+    records: Records, reservations: KeptReservation, refunds: KeptRefund, accounts: Account, sessions: Session, holders: Holder,
+    relationships: Relationship, say: ApiMessages, exit: ExitStatus,
   },
-  body: ({ records, reservations, refunds, accounts, sessions, holders, say, exit }) => async () => {
-    const kept = [reservations, refunds, accounts, sessions, holders]
+  body: ({ records, reservations, refunds, accounts, sessions, holders, relationships, say, exit }) => async () => {
+    const kept = [reservations, refunds, accounts, sessions, holders, relationships]
     for (const entity of kept) await records.prepare(entity)
     return { status: exit.success, body: [say.prepared(kept.map((e) => e.name))] }
   },
@@ -125,6 +126,33 @@ export const GrantRole = entryPoint({
     if (!person || !role || !roles.some((word) => word === role)) return { status: exit.failure, body: [say.roleUnknown(roles)] }
     await accounts.grant(person, role)
     return { status: exit.success, body: [say.granted(person, role)] }
+  },
+})
+
+/**
+ * Relate
+ * An operator relates a user to an object, as the service's model of relations names them: a person who manages a
+ * station, a reservation at a station.
+ */
+export const Relate = entryPoint({
+  owner: "karim",
+  in: ReservationsSdlc,
+  for: TheOperators,
+  serves: [CancelWithoutStress],
+  trigger: command("relate", {
+    help: "Relates a user to an object, as the model of relations names them",
+    arguments: [
+      { name: "object", meaning: "The object, as its type and its identifier: station:geneva" },
+      { name: "relation", meaning: "A relation of its type in the model: manager" },
+      { name: "user", meaning: "The user, or a set of users: person:carol" },
+    ],
+  }),
+  deps: { relations: Relations, say: RuleMessages, exit: ExitStatus },
+  body: ({ relations, say, exit }) => async (request) => {
+    const { object, relation, user } = (request as CommandRequest).body?.arguments ?? {}
+    if (!object || !relation || !user) return { status: exit.failure, body: [] }
+    await relations.write(object, relation, user)
+    return { status: exit.success, body: [say.related(object, relation, user)] }
   },
 })
 

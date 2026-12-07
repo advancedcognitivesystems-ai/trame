@@ -369,13 +369,15 @@
       "id": "admission.AdmittedByRoles",
       "kind": "function",
       "title": "Admitted by identity and roles",
-      "source": "src/admission.ts:33",
+      "source": "src/admission.ts:46",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "identification": "identification.Identification",
           "scope": "std/access.TheCaller",
+          "combining": "combining.Combining",
+          "xacml": "combining.Xacml",
           "http": "std/web.Http",
           "counts": "std/algebra.Counts",
           "say": "words.AccessWords"
@@ -388,7 +390,7 @@
       "id": "admission.CallerAdmission",
       "kind": "port",
       "title": "The admission",
-      "source": "src/admission.ts:26",
+      "source": "src/admission.ts:28",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -406,7 +408,7 @@
       "id": "admission.CheckedBeforeTheBody",
       "kind": "adr",
       "title": "Who calls is checked before the body",
-      "source": "src/admission.ts:52",
+      "source": "src/admission.ts:83",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -415,6 +417,164 @@
         "rejected": {
           "The body asks": "a body that forgets lets anyone in, and nothing proves it does not",
           "The HTTP server, chosen by environment": "where the check is made would not be in the graph, and a command or a message would need another"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "admission.Guarding",
+      "kind": "port",
+      "title": "A rule that guards a call",
+      "source": "src/admission.ts:36",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": [
+          "read",
+          "time",
+          "asynchronous"
+        ]
+      },
+      "diagnostics": [
+        "warning: No realization, in any environment"
+      ]
+    },
+    {
+      "id": "combining.Combining",
+      "kind": "port",
+      "title": "How rules combine",
+      "source": "src/combining.ts:47",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.CombiningChosenByTheProduct",
+      "kind": "adr",
+      "title": "How rules combine is the product's strategy",
+      "source": "src/combining.ts:136",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Several rules may guard one entry point: a role, a relation to the resource, an attribute of it. How their answers make one decision is a choice products make differently (a forbidding rule that always wins, a permitting one that does), which XACML 3.0 names and specifies.",
+        "consequences": "The port Combining has XACML 3.0's rule-combining algorithms as strategies (deny-overrides, permit-overrides, first-applicable, deny-unless-permit, permit-unless-deny); a product chooses one by a binding, where its admission runs. The admission runs the body on Permit only.",
+        "rejected": {
+          "One algorithm for every product (as Cedar's: forbid overrides)": "a product written for another way would have to bend its rules to it",
+          "A decision naming the algorithm, read by the admission": "a strategy hidden in a body"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.DenyOverrides",
+      "kind": "function",
+      "title": "Deny overrides",
+      "source": "src/combining.ts:54",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "xacml": "combining.Xacml"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.DenyUnlessPermit",
+      "kind": "function",
+      "title": "Deny unless permit",
+      "source": "src/combining.ts:111",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "xacml": "combining.Xacml"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.FirstApplicable",
+      "kind": "function",
+      "title": "First applicable",
+      "source": "src/combining.ts:98",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "xacml": "combining.Xacml"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.PermitOverrides",
+      "kind": "function",
+      "title": "Permit overrides",
+      "source": "src/combining.ts:76",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "xacml": "combining.Xacml"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.PermitUnlessDeny",
+      "kind": "function",
+      "title": "Permit unless deny",
+      "source": "src/combining.ts:124",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "xacml": "combining.Xacml"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "combining.Xacml",
+      "kind": "standard",
+      "title": "XACML 3.0",
+      "source": "src/combining.ts:20",
+      "fields": {
+        "owner": "trame",
+        "source": "eXtensible Access Control Markup Language (XACML) Version 3.0, OASIS Standard, 22 January 2013: § 5.14, § 7.11, § 7.13, Appendix C",
+        "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html",
+        "constants": {
+          "permit": {
+            "value": "Permit",
+            "meaning": "The requested access is permitted"
+          },
+          "deny": {
+            "value": "Deny",
+            "meaning": "The requested access is denied"
+          },
+          "notApplicable": {
+            "value": "NotApplicable",
+            "meaning": "No rule applies to the request"
+          },
+          "indeterminateD": {
+            "value": "Indeterminate{D}",
+            "meaning": "An error occurred where a Deny could have been the decision"
+          },
+          "indeterminateP": {
+            "value": "Indeterminate{P}",
+            "meaning": "An error occurred where a Permit could have been the decision"
+          },
+          "indeterminateDP": {
+            "value": "Indeterminate{DP}",
+            "meaning": "An error occurred where either decision could have been given"
+          }
         }
       },
       "diagnostics": []
@@ -475,10 +635,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "data",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../data/releases/0.7.0"
+        "at": "../data/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -700,6 +860,219 @@
       "diagnostics": []
     },
     {
+      "id": "relations.OpenFgaModel",
+      "kind": "standard",
+      "title": "OpenFGA's model",
+      "source": "src/relations.ts:41",
+      "fields": {
+        "owner": "trame",
+        "source": "OpenFGA, the authorization model (schema 1.1) and its JSON; the server's resolve node limit",
+        "url": "https://openfga.dev/docs/configuration-language",
+        "constants": {
+          "schema": {
+            "value": "1.1",
+            "meaning": "The version of the schema of the models the engine reads"
+          },
+          "direct": {
+            "value": "this",
+            "meaning": "A relation that holds when a relationship says it: the users related directly"
+          },
+          "computed": {
+            "value": "computedUserset",
+            "meaning": "A relation that holds when another relation of the same object does"
+          },
+          "through": {
+            "value": "tupleToUserset",
+            "meaning": "A relation that holds through a related object: a relation of the objects a relation names"
+          },
+          "tupleset": {
+            "value": "tupleset",
+            "meaning": "In a relation through a related object: the relation that names the related objects"
+          },
+          "union": {
+            "value": "union",
+            "meaning": "A relation that holds when one of its parts does"
+          },
+          "intersection": {
+            "value": "intersection",
+            "meaning": "A relation that holds when each of its parts does"
+          },
+          "difference": {
+            "value": "difference",
+            "meaning": "A relation that holds when its base does and what it subtracts does not"
+          },
+          "child": {
+            "value": "child",
+            "meaning": "The parts of a union or an intersection"
+          },
+          "base": {
+            "value": "base",
+            "meaning": "What a difference starts from"
+          },
+          "subtract": {
+            "value": "subtract",
+            "meaning": "What a difference takes away"
+          },
+          "depth": {
+            "value": 25,
+            "meaning": "How many relations a check may follow before it gives up (OpenFGA's resolve node limit)"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "relations.Relations",
+      "kind": "port",
+      "title": "Relations",
+      "source": "src/relations.ts:119",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "check": [
+            "read",
+            "asynchronous"
+          ],
+          "write": [
+            "read",
+            "write",
+            "asynchronous"
+          ],
+          "remove": [
+            "write",
+            "asynchronous"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "relations.RelationsAsZanzibar",
+      "kind": "adr",
+      "title": "Relations as Zanzibar keeps them",
+      "source": "src/relations.ts:210",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Who may read or change a resource often follows from a link to it (the manager of the station a reservation is at), which neither a role nor an attribute says: Zanzibar keeps such links as relationships, and OpenFGA writes their schema as a model in JSON.",
+        "consequences": "A product decides its model in OpenFGA's JSON (schema 1.1) and answers RelationsModel with it; its links are records of the entity Relationship, written and removed while it runs; RelationsHere checks them, following the model to the depth OpenFGA's server allows. A server of OpenFGA, reading the same model, is one more strategy of Relations, written when a product needs it.",
+        "rejected": {
+          "Relations read from the fields of an entity": "no link through another object (a station, a team), and every entity would carry the lists",
+          "A server of OpenFGA from the start": "a service to run for every product, where the model and its links fit in its database"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "relations.RelationsHere",
+      "kind": "function",
+      "title": "Relations checked here",
+      "source": "src/relations.ts:130",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "records": "data/records.Records",
+          "relationships": "relations.Relationship",
+          "settings": "relations.RelationsModel",
+          "fga": "relations.OpenFgaModel",
+          "notation": "relations.Zanzibar",
+          "values": "std/algebra.ValueTypes",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "relations.Relationship",
+      "kind": "entity",
+      "title": "A relationship",
+      "source": "src/relations.ts:99",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "tuple": {
+            "type": "text"
+          },
+          "object": {
+            "type": "text"
+          },
+          "relation": {
+            "type": "text"
+          },
+          "user": {
+            "type": "text"
+          }
+        },
+        "key": "tuple",
+        "keptAs": "relationships"
+      },
+      "result": {
+        "deployed": {
+          "fields": {
+            "tuple": {
+              "type": "text"
+            },
+            "object": {
+              "type": "text"
+            },
+            "relation": {
+              "type": "text"
+            },
+            "user": {
+              "type": "text"
+            }
+          },
+          "key": "tuple"
+        },
+        "version": "66873543",
+        "first": "66873543",
+        "migrations": [],
+        "undecided": [],
+        "kept": []
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "relations.RelationsModel",
+      "kind": "port",
+      "title": "The product's model of relations",
+      "source": "src/relations.ts:92",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "relations.Zanzibar",
+      "kind": "standard",
+      "title": "Zanzibar's notation",
+      "source": "src/relations.ts:24",
+      "fields": {
+        "owner": "trame",
+        "source": "Zanzibar: Google's Consistent, Global Authorization System (USENIX ATC 2019), § 2.1; OpenFGA's relationship tuples",
+        "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
+        "constants": {
+          "type": {
+            "value": ":",
+            "meaning": "Between an object's type and its identifier: reservation:R1"
+          },
+          "relation": {
+            "value": "#",
+            "meaning": "Between an object and a relation: reservation:R1#station, a set of users group:eng#member"
+          },
+          "user": {
+            "value": "@",
+            "meaning": "Between the relation and the user: reservation:R1#station@station:geneva"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_1_0",
       "kind": "release",
       "title": "Version 0.1.0",
@@ -718,7 +1091,7 @@
       "id": "scenarios.AccessChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:176",
+      "source": "src/scenarios.ts:218",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -729,7 +1102,7 @@
       "id": "scenarios.AccessData",
       "kind": "decision",
       "title": "What the scenarios give",
-      "source": "src/scenarios.ts:83",
+      "source": "src/scenarios.ts:87",
       "fields": {
         "owner": "trame",
         "value": {
@@ -747,7 +1120,7 @@
       "id": "scenarios.AccountsIdentifyTheirPeople",
       "kind": "scenario",
       "title": "Accounts identify their people",
-      "source": "src/scenarios.ts:203",
+      "source": "src/scenarios.ts:255",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -793,7 +1166,7 @@
       "id": "scenarios.AccountsInMemory",
       "kind": "binding",
       "title": "Accounts on a database in memory",
-      "source": "src/scenarios.ts:57",
+      "source": "src/scenarios.ts:61",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -802,10 +1175,276 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.CombinedDenyOverrides",
+      "kind": "scenario",
+      "title": "Deny overrides, played",
+      "source": "src/scenarios.ts:452",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "combining": "combining.Combining",
+          "samples": "scenarios.CombiningSamples",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Decisions combine as XACML 3.0's deny-overrides says: a Deny wins, then an error that could have denied",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.CombinedDenyUnlessPermit",
+      "kind": "scenario",
+      "title": "Deny unless permit, played",
+      "source": "src/scenarios.ts:524",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "combining": "combining.Combining",
+          "samples": "scenarios.CombiningSamples",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Decisions combine as XACML 3.0's deny-unless-permit says: Permit when one permits, Deny otherwise",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.CombinedFirstApplicable",
+      "kind": "scenario",
+      "title": "First applicable, played",
+      "source": "src/scenarios.ts:512",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "combining": "combining.Combining",
+          "samples": "scenarios.CombiningSamples",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Decisions combine as XACML 3.0's first-applicable says: the first that applies, in their order",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.CombinedPermitOverrides",
+      "kind": "scenario",
+      "title": "Permit overrides, played",
+      "source": "src/scenarios.ts:500",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "combining": "combining.Combining",
+          "samples": "scenarios.CombiningSamples",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Decisions combine as XACML 3.0's permit-overrides says: a Permit wins, then an error that could have permitted",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.CombinedPermitUnlessDeny",
+      "kind": "scenario",
+      "title": "Permit unless deny, played",
+      "source": "src/scenarios.ts:536",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "combining": "combining.Combining",
+          "samples": "scenarios.CombiningSamples",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Decisions combine as XACML 3.0's permit-unless-deny says: Deny when one denies, Permit otherwise",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.CombiningSamples",
+      "kind": "decision",
+      "title": "Decisions to combine",
+      "source": "src/scenarios.ts:435",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "sequences": [
+            [
+              "Permit",
+              "Deny"
+            ],
+            [
+              "NotApplicable",
+              "Permit"
+            ],
+            [
+              "Indeterminate{D}",
+              "Permit"
+            ],
+            [
+              "Indeterminate{P}",
+              "NotApplicable"
+            ],
+            []
+          ],
+          "expected": {
+            "denyOverrides": [
+              "Deny",
+              "Permit",
+              "Indeterminate{DP}",
+              "Indeterminate{P}",
+              "NotApplicable"
+            ],
+            "permitOverrides": [
+              "Permit",
+              "Permit",
+              "Permit",
+              "Indeterminate{P}",
+              "NotApplicable"
+            ],
+            "firstApplicable": [
+              "Permit",
+              "Permit",
+              "Indeterminate{D}",
+              "Indeterminate{P}",
+              "NotApplicable"
+            ],
+            "denyUnlessPermit": [
+              "Permit",
+              "Permit",
+              "Permit",
+              "Deny",
+              "Deny"
+            ],
+            "permitUnlessDeny": [
+              "Deny",
+              "Permit",
+              "Permit",
+              "Permit",
+              "Permit"
+            ]
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.DeniedUnlessPermitted",
+      "kind": "environment",
+      "title": "Deny unless permit",
+      "source": "src/scenarios.ts:477",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.DenyUnlessPermitPlayed",
+      "kind": "binding",
+      "title": "Deny unless permit, where it is played",
+      "source": "src/scenarios.ts:493",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.EachAlgorithmPlayed",
+      "kind": "adr",
+      "title": "Every algorithm is played",
+      "source": "src/scenarios.ts:550",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "One environment chooses one realization of a port: five algorithms cannot all be chosen where the other scenarios run.",
+        "consequences": "An environment of the library's own for each algorithm but deny-overrides (chosen where the other scenarios run), with the binding that chooses it and the scenario that plays the same samples on it.",
+        "rejected": {
+          "The algorithms wired directly by the scenarios": "a project that chooses one by a binding would find it reached directly, not through its port"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.FirstApplicablePlayed",
+      "kind": "binding",
+      "title": "First applicable, where it is played",
+      "source": "src/scenarios.ts:491",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.FirstOne",
+      "kind": "environment",
+      "title": "First applicable",
+      "source": "src/scenarios.ts:471",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.GuardsDecideTheCall",
+      "kind": "scenario",
+      "title": "Rules that guard a call",
+      "source": "src/scenarios.ts:335",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "accounts": "accounts.Accounts",
+          "admission": "admission.CallerAdmission",
+          "data": "scenarios.AccessData",
+          "http": "std/web.Http",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A call a rule permits runs the body; a denying rule that applies, a rule that does not apply or one that fails refuses it (403)",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.HashedForReal",
       "kind": "binding",
       "title": "Hashed and drawn for real",
-      "source": "src/scenarios.ts:70",
+      "source": "src/scenarios.ts:74",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -817,7 +1456,7 @@
       "id": "scenarios.KeysInMemory",
       "kind": "function",
       "title": "The provider's keys, in memory",
-      "source": "src/scenarios.ts:132",
+      "source": "src/scenarios.ts:136",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -832,7 +1471,7 @@
       "id": "scenarios.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:47",
+      "source": "src/scenarios.ts:51",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -841,10 +1480,52 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.PermitFirst",
+      "kind": "environment",
+      "title": "Permit overrides",
+      "source": "src/scenarios.ts:465",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.PermitOverridesPlayed",
+      "kind": "binding",
+      "title": "Each algorithm where it is played",
+      "source": "src/scenarios.ts:489",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.PermittedUnlessDenied",
+      "kind": "environment",
+      "title": "Permit unless deny",
+      "source": "src/scenarios.ts:483",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.PermitUnlessDenyPlayed",
+      "kind": "binding",
+      "title": "Permit unless deny, where it is played",
+      "source": "src/scenarios.ts:495",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.PlayedAsAProductRuns",
       "kind": "adr",
       "title": "Played on what a product runs",
-      "source": "src/scenarios.ts:270",
+      "source": "src/scenarios.ts:322",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -860,7 +1541,7 @@
       "id": "scenarios.ProviderIdentifiesItsPeople",
       "kind": "scenario",
       "title": "A provider identifies its people",
-      "source": "src/scenarios.ts:247",
+      "source": "src/scenarios.ts:299",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -888,7 +1569,7 @@
       "id": "scenarios.ProviderInMemory",
       "kind": "binding",
       "title": "A provider in memory",
-      "source": "src/scenarios.ts:142",
+      "source": "src/scenarios.ts:146",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -900,7 +1581,7 @@
       "id": "scenarios.ProviderSample",
       "kind": "decision",
       "title": "A provider's sample",
-      "source": "src/scenarios.ts:103",
+      "source": "src/scenarios.ts:107",
       "fields": {
         "owner": "trame",
         "value": {
@@ -933,9 +1614,279 @@
       "id": "scenarios.ProviderTest",
       "kind": "environment",
       "title": "A provider",
-      "source": "src/scenarios.ts:41",
+      "source": "src/scenarios.ts:45",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.RelationSamples",
+      "kind": "decision",
+      "title": "Relations of the scenarios",
+      "source": "src/scenarios.ts:368",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "links": [
+            {
+              "object": "station:geneva",
+              "relation": "manager",
+              "user": "person:carol"
+            },
+            {
+              "object": "station:geneva",
+              "relation": "manager",
+              "user": "team:night#member"
+            },
+            {
+              "object": "team:night",
+              "relation": "member",
+              "user": "person:dan"
+            },
+            {
+              "object": "reservation:R1",
+              "relation": "station",
+              "user": "station:geneva"
+            },
+            {
+              "object": "reservation:R1",
+              "relation": "viewer",
+              "user": "person:erin"
+            },
+            {
+              "object": "reservation:R1",
+              "relation": "blocked",
+              "user": "person:dan"
+            }
+          ],
+          "direct": [
+            {
+              "user": "person:carol",
+              "relation": "manager",
+              "object": "station:geneva",
+              "holds": true
+            },
+            {
+              "user": "person:dan",
+              "relation": "manager",
+              "object": "station:geneva",
+              "holds": true
+            },
+            {
+              "user": "person:erin",
+              "relation": "manager",
+              "object": "station:geneva",
+              "holds": false
+            }
+          ],
+          "through": [
+            {
+              "user": "person:carol",
+              "relation": "manager",
+              "object": "reservation:R1",
+              "holds": true
+            },
+            {
+              "user": "person:dan",
+              "relation": "manager",
+              "object": "reservation:R1",
+              "holds": true
+            },
+            {
+              "user": "person:erin",
+              "relation": "manager",
+              "object": "reservation:R1",
+              "holds": false
+            }
+          ],
+          "parts": [
+            {
+              "user": "person:erin",
+              "relation": "viewer",
+              "object": "reservation:R1",
+              "holds": true
+            },
+            {
+              "user": "person:carol",
+              "relation": "reader",
+              "object": "reservation:R1",
+              "holds": true
+            },
+            {
+              "user": "person:dan",
+              "relation": "reader",
+              "object": "reservation:R1",
+              "holds": false
+            },
+            {
+              "user": "person:carol",
+              "relation": "editor",
+              "object": "reservation:R1",
+              "holds": true
+            },
+            {
+              "user": "person:erin",
+              "relation": "editor",
+              "object": "reservation:R1",
+              "holds": false
+            }
+          ],
+          "removed": {
+            "object": "station:geneva",
+            "relation": "manager",
+            "user": "person:carol"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.RelationsFollowTheModel",
+      "kind": "scenario",
+      "title": "Relations follow the model",
+      "source": "src/scenarios.ts:411",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "relations": "relations.Relations",
+          "samples": "scenarios.RelationSamples",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A user named by a link is related; one a set of users names, through that set",
+          "status": "passed"
+        },
+        {
+          "name": "A relation holds through the objects another relation names (a reservation's manager, its station's)",
+          "status": "passed"
+        },
+        {
+          "name": "A union holds by one part, an intersection by each, a difference by its base without what it takes away",
+          "status": "passed"
+        },
+        {
+          "name": "A link removed relates nobody any more",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.SampleModel",
+      "kind": "decision",
+      "title": "The model of the scenarios",
+      "source": "src/scenarios.ts:174",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "schema_version": "1.1",
+          "type_definitions": [
+            {
+              "type": "person"
+            },
+            {
+              "type": "team",
+              "relations": {
+                "member": {
+                  "this": {}
+                }
+              }
+            },
+            {
+              "type": "station",
+              "relations": {
+                "manager": {
+                  "this": {}
+                }
+              }
+            },
+            {
+              "type": "reservation",
+              "relations": {
+                "station": {
+                  "this": {}
+                },
+                "manager": {
+                  "tupleToUserset": {
+                    "tupleset": {
+                      "relation": "station"
+                    },
+                    "computedUserset": {
+                      "relation": "manager"
+                    }
+                  }
+                },
+                "viewer": {
+                  "union": {
+                    "child": [
+                      {
+                        "this": {}
+                      },
+                      {
+                        "computedUserset": {
+                          "relation": "manager"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "blocked": {
+                  "this": {}
+                },
+                "reader": {
+                  "difference": {
+                    "base": {
+                      "computedUserset": {
+                        "relation": "viewer"
+                      }
+                    },
+                    "subtract": {
+                      "computedUserset": {
+                        "relation": "blocked"
+                      }
+                    }
+                  }
+                },
+                "editor": {
+                  "intersection": {
+                    "child": [
+                      {
+                        "computedUserset": {
+                          "relation": "manager"
+                        }
+                      },
+                      {
+                        "computedUserset": {
+                          "relation": "viewer"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ScenarioModel",
+      "kind": "function",
+      "title": "The model the scenarios follow",
+      "source": "src/scenarios.ts:200",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "model": "scenarios.SampleModel"
+        },
+        "body": "(function)"
       },
       "diagnostics": []
     },
@@ -943,7 +1894,7 @@
       "id": "scenarios.ScenarioProvider",
       "kind": "function",
       "title": "The provider of the scenarios",
-      "source": "src/scenarios.ts:122",
+      "source": "src/scenarios.ts:126",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -958,7 +1909,7 @@
       "id": "scenarios.ScenarioSessions",
       "kind": "function",
       "title": "Sessions of the scenarios",
-      "source": "src/scenarios.ts:92",
+      "source": "src/scenarios.ts:96",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -973,7 +1924,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:168",
+      "source": "src/scenarios.ts:210",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -985,7 +1936,7 @@
       "id": "scenarios.SignaturesForReal",
       "kind": "binding",
       "title": "Signatures checked for real",
-      "source": "src/scenarios.ts:155",
+      "source": "src/scenarios.ts:159",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -997,7 +1948,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:35",
+      "source": "src/scenarios.ts:39",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -1048,8 +1999,23 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
+            "node": "combining.CombiningChosenByTheProduct",
+            "via": "combining.Combining",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "relations.RelationsAsZanzibar",
+            "via": "relations.Relations",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
             "node": "scenarios.PlayedAsAProductRuns",
             "via": "scenarios.AccountsInMemory",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "scenarios.EachAlgorithmPlayed",
+            "via": "scenarios.DenyUnlessPermitPlayed",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -1063,8 +2029,43 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "scenarios.GuardsDecideTheCall",
+            "via": "admission.AdmittedByRoles",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "scenarios.ProviderIdentifiesItsPeople",
             "via": "admission.AdmittedByRoles",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.CombinedDenyOverrides",
+            "via": "combining.DenyOverrides",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.CombinedDenyUnlessPermit",
+            "via": "combining.DenyUnlessPermit",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.CombinedFirstApplicable",
+            "via": "combining.FirstApplicable",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.CombinedPermitOverrides",
+            "via": "combining.PermitOverrides",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.CombinedPermitUnlessDeny",
+            "via": "combining.PermitUnlessDeny",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.RelationsFollowTheModel",
+            "via": "relations.RelationsHere",
             "obligation": "sdlc.FunctionsVerified"
           }
         ],
@@ -1088,6 +2089,15 @@
           "admission.AdmittedByRoles",
           "admission.CallerAdmission",
           "admission.CheckedBeforeTheBody",
+          "admission.Guarding",
+          "combining.Combining",
+          "combining.CombiningChosenByTheProduct",
+          "combining.DenyOverrides",
+          "combining.DenyUnlessPermit",
+          "combining.FirstApplicable",
+          "combining.PermitOverrides",
+          "combining.PermitUnlessDeny",
+          "combining.Xacml",
           "identification.BearerToken",
           "identification.Identification",
           "packages.ContinuousIntegration",
@@ -1102,18 +2112,45 @@
           "provider.KeysOfTheProvider",
           "provider.ProviderKeys",
           "provider.ProviderSettings",
+          "relations.OpenFgaModel",
+          "relations.Relations",
+          "relations.RelationsAsZanzibar",
+          "relations.RelationsHere",
+          "relations.Relationship",
+          "relations.RelationsModel",
+          "relations.Zanzibar",
           "scenarios.AccessChecks",
           "scenarios.AccessData",
           "scenarios.AccountsIdentifyTheirPeople",
           "scenarios.AccountsInMemory",
+          "scenarios.CombinedDenyOverrides",
+          "scenarios.CombinedDenyUnlessPermit",
+          "scenarios.CombinedFirstApplicable",
+          "scenarios.CombinedPermitOverrides",
+          "scenarios.CombinedPermitUnlessDeny",
+          "scenarios.CombiningSamples",
+          "scenarios.DeniedUnlessPermitted",
+          "scenarios.DenyUnlessPermitPlayed",
+          "scenarios.EachAlgorithmPlayed",
+          "scenarios.FirstApplicablePlayed",
+          "scenarios.FirstOne",
+          "scenarios.GuardsDecideTheCall",
           "scenarios.HashedForReal",
           "scenarios.KeysInMemory",
           "scenarios.LanguageJudgment",
+          "scenarios.PermitFirst",
+          "scenarios.PermitOverridesPlayed",
+          "scenarios.PermittedUnlessDenied",
+          "scenarios.PermitUnlessDenyPlayed",
           "scenarios.PlayedAsAProductRuns",
           "scenarios.ProviderIdentifiesItsPeople",
           "scenarios.ProviderInMemory",
           "scenarios.ProviderSample",
           "scenarios.ProviderTest",
+          "scenarios.RelationSamples",
+          "scenarios.RelationsFollowTheModel",
+          "scenarios.SampleModel",
+          "scenarios.ScenarioModel",
           "scenarios.ScenarioProvider",
           "scenarios.ScenarioSessions",
           "scenarios.ScenarioSettings",
@@ -1245,7 +2282,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5d329a8b"
+        "code": "c1e43232"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1552,6 +2589,16 @@
     },
     {
       "from": "admission.AdmittedByRoles",
+      "to": "combining.Combining",
+      "kind": "deps"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
+      "to": "combining.Xacml",
+      "kind": "deps"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
       "to": "std/web.Http",
       "kind": "deps"
     },
@@ -1579,6 +2626,126 @@
       "from": "admission.CheckedBeforeTheBody",
       "to": "admission.AdmittedByRoles",
       "kind": "appliedBy"
+    },
+    {
+      "from": "admission.CheckedBeforeTheBody",
+      "to": "admission.Guarding",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "combining.Combining",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "combining.DenyOverrides",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "combining.PermitOverrides",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "combining.FirstApplicable",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "combining.DenyUnlessPermit",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.CombiningChosenByTheProduct",
+      "to": "combining.PermitUnlessDeny",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "combining.DenyOverrides",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "combining.DenyOverrides",
+      "to": "combining.Combining",
+      "kind": "implements"
+    },
+    {
+      "from": "combining.DenyOverrides",
+      "to": "combining.Xacml",
+      "kind": "deps"
+    },
+    {
+      "from": "combining.DenyUnlessPermit",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "combining.DenyUnlessPermit",
+      "to": "combining.Combining",
+      "kind": "implements"
+    },
+    {
+      "from": "combining.DenyUnlessPermit",
+      "to": "combining.Xacml",
+      "kind": "deps"
+    },
+    {
+      "from": "combining.FirstApplicable",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "combining.FirstApplicable",
+      "to": "combining.Combining",
+      "kind": "implements"
+    },
+    {
+      "from": "combining.FirstApplicable",
+      "to": "combining.Xacml",
+      "kind": "deps"
+    },
+    {
+      "from": "combining.PermitOverrides",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "combining.PermitOverrides",
+      "to": "combining.Combining",
+      "kind": "implements"
+    },
+    {
+      "from": "combining.PermitOverrides",
+      "to": "combining.Xacml",
+      "kind": "deps"
+    },
+    {
+      "from": "combining.PermitUnlessDeny",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "combining.PermitUnlessDeny",
+      "to": "combining.Combining",
+      "kind": "implements"
+    },
+    {
+      "from": "combining.PermitUnlessDeny",
+      "to": "combining.Xacml",
+      "kind": "deps"
+    },
+    {
+      "from": "combining.Xacml",
+      "to": "product.CallersKnown",
+      "kind": "serves"
     },
     {
       "from": "identification.BearerToken",
@@ -1684,6 +2851,86 @@
       "from": "provider.KeysOfTheProvider",
       "to": "provider.JsonWebTokens",
       "kind": "deps"
+    },
+    {
+      "from": "relations.OpenFgaModel",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "relations.RelationsAsZanzibar",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "relations.RelationsAsZanzibar",
+      "to": "relations.RelationsHere",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "relations.RelationsAsZanzibar",
+      "to": "relations.Relationship",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "relations.RelationsAsZanzibar",
+      "to": "relations.Relations",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "relations.Relations",
+      "kind": "implements"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "data/records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "relations.Relationship",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "relations.RelationsModel",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "relations.OpenFgaModel",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "relations.Zanzibar",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.RelationsHere",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "relations.Relationship",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "relations.Zanzibar",
+      "to": "product.CallersKnown",
+      "kind": "serves"
     },
     {
       "from": "releases.R0_1_0",
@@ -1807,6 +3054,16 @@
     },
     {
       "from": "scenarios.AccountsInMemory",
+      "to": "combining.DenyOverrides",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
+      "to": "relations.RelationsHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -1819,6 +3076,236 @@
       "from": "scenarios.AccountsInMemory",
       "to": "product.CallersKnown",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.CombinedDenyOverrides",
+      "to": "combining.DenyOverrides",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CombinedDenyOverrides",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CombinedDenyOverrides",
+      "to": "combining.Combining",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedDenyOverrides",
+      "to": "scenarios.CombiningSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedDenyOverrides",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedDenyUnlessPermit",
+      "to": "combining.DenyUnlessPermit",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CombinedDenyUnlessPermit",
+      "to": "scenarios.DeniedUnlessPermitted",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CombinedDenyUnlessPermit",
+      "to": "combining.Combining",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedDenyUnlessPermit",
+      "to": "scenarios.CombiningSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedDenyUnlessPermit",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedFirstApplicable",
+      "to": "combining.FirstApplicable",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CombinedFirstApplicable",
+      "to": "scenarios.FirstOne",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CombinedFirstApplicable",
+      "to": "combining.Combining",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedFirstApplicable",
+      "to": "scenarios.CombiningSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedFirstApplicable",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedPermitOverrides",
+      "to": "combining.PermitOverrides",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CombinedPermitOverrides",
+      "to": "scenarios.PermitFirst",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CombinedPermitOverrides",
+      "to": "combining.Combining",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedPermitOverrides",
+      "to": "scenarios.CombiningSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedPermitOverrides",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedPermitUnlessDeny",
+      "to": "combining.PermitUnlessDeny",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CombinedPermitUnlessDeny",
+      "to": "scenarios.PermittedUnlessDenied",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CombinedPermitUnlessDeny",
+      "to": "combining.Combining",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedPermitUnlessDeny",
+      "to": "scenarios.CombiningSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CombinedPermitUnlessDeny",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DenyUnlessPermitPlayed",
+      "to": "combining.DenyUnlessPermit",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.DenyUnlessPermitPlayed",
+      "to": "scenarios.DeniedUnlessPermitted",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.DenyUnlessPermitPlayed",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.DenyUnlessPermitPlayed",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.EachAlgorithmPlayed",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.EachAlgorithmPlayed",
+      "to": "scenarios.PermitOverridesPlayed",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.EachAlgorithmPlayed",
+      "to": "scenarios.FirstApplicablePlayed",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.EachAlgorithmPlayed",
+      "to": "scenarios.DenyUnlessPermitPlayed",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.EachAlgorithmPlayed",
+      "to": "scenarios.PermitUnlessDenyPlayed",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.FirstApplicablePlayed",
+      "to": "combining.FirstApplicable",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.FirstApplicablePlayed",
+      "to": "scenarios.FirstOne",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.FirstApplicablePlayed",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.FirstApplicablePlayed",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "admission.AdmittedByRoles",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "combining.DenyOverrides",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "admission.CallerAdmission",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "std/web.Http",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardsDecideTheCall",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.HashedForReal",
@@ -1882,6 +3369,46 @@
     },
     {
       "from": "scenarios.LanguageJudgment",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PermitOverridesPlayed",
+      "to": "combining.PermitOverrides",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.PermitOverridesPlayed",
+      "to": "scenarios.PermitFirst",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.PermitOverridesPlayed",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.PermitOverridesPlayed",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PermitUnlessDenyPlayed",
+      "to": "combining.PermitUnlessDeny",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.PermitUnlessDenyPlayed",
+      "to": "scenarios.PermittedUnlessDenied",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.PermitUnlessDenyPlayed",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.PermitUnlessDenyPlayed",
       "to": "product.CallersKnown",
       "kind": "serves"
     },
@@ -1997,6 +3524,11 @@
     },
     {
       "from": "scenarios.ProviderInMemory",
+      "to": "combining.DenyOverrides",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
       "to": "scenarios.ProviderTest",
       "kind": "environments"
     },
@@ -2009,6 +3541,51 @@
       "from": "scenarios.ProviderInMemory",
       "to": "product.CallersKnown",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.RelationsFollowTheModel",
+      "to": "relations.RelationsHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RelationsFollowTheModel",
+      "to": "scenarios.ScenarioModel",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RelationsFollowTheModel",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RelationsFollowTheModel",
+      "to": "relations.Relations",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RelationsFollowTheModel",
+      "to": "scenarios.RelationSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RelationsFollowTheModel",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioModel",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioModel",
+      "to": "relations.RelationsModel",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioModel",
+      "to": "scenarios.SampleModel",
+      "kind": "deps"
     },
     {
       "from": "scenarios.ScenarioProvider",
@@ -2043,6 +3620,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioSessions",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioModel",
       "kind": "chooses"
     },
     {

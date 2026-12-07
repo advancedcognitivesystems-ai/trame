@@ -19,7 +19,7 @@ The language of what the service and its scenarios say: British English.
 | tag | en-GB |
 
 - Decided by: karim
-- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Messages of the API](#ApiMessages), [Checks of the scenarios](#ScenarioChecks)
+- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Messages of the API](#ApiMessages), [Checks of the rules](#RuleChecks), [Messages of the rules](#RuleMessages), [Checks of the scenarios](#ScenarioChecks)
 
 ## Message catalogs
 
@@ -102,7 +102,53 @@ What the service answers when it cannot do what it is asked.
 
 - Owner: karim
 - Written in: [Language](#Language)
-- Used by: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Real payment provider](infra.md#HttpPayment), [Node HTTP server](infra.md#NodeServer), [Production Postgres database](infra.md#PostgresDatabase), [Prepare the storage](sdlc.md#PrepareStorage)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Real payment provider](infra.md#HttpPayment), [Node HTTP server](infra.md#NodeServer), [Production Postgres database](infra.md#PostgresDatabase), [Prepare the storage](sdlc.md#PrepareStorage)
+
+<a id="RuleChecks"></a>
+
+### Checks of the rules
+
+`RuleChecks` · `src/messages.ts:102` · published
+
+What the scenario of the rules that guard a call checks, as its report says it.
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    managerReadsTheirStation: () => "A station's manager reads a reservation at their station, and none at another (403)",
+    supportCancelsBeforeTheStart: () => "Support cancels for a driver a reservation not started yet",
+    neverAnUltraCharger: () => "Support never cancels one on an ultra charger: the rule that denies wins (403)",
+  })
+```
+
+</details>
+
+- Owner: lea
+- Written in: [Language](#Language)
+- Used by: [What guards a reservation](scenarios.md#GuardedByRules)
+
+<a id="RuleMessages"></a>
+
+### Messages of the rules
+
+`RuleMessages` · `src/messages.ts:90` · published
+
+What the operators' command says when it relates someone to something (C7, part 2).
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    related: (object: string, relation: string, user: string) => `${user} is ${relation} of ${object}`,
+  })
+```
+
+</details>
+
+- Owner: karim
+- Written in: [Language](#Language)
+- Used by: [Relate](sdlc.md#Relate)
 
 <a id="ScenarioChecks"></a>
 

@@ -20,6 +20,15 @@ Audience · `Drivers`
 - Carries: person
 - Serves: Cancel without stress
 
+### Station managers
+
+Audience · `StationManagers`
+
+- Owner: karim
+- Carries: person
+- Reaches every owner's records: true
+- Serves: Cancel without stress
+
 ### Support agents
 
 Audience · `SupportAgents`
@@ -49,6 +58,19 @@ Function · `LeadTime` · **held**
 - Owner: karim
 - Parameters: { clock: architecture.Clock, time: std/measures.Time }
 - Depends on: Clock
+
+### Cancel for a driver
+
+Entry point · `CancelForADriver` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: POST, path: /support/reservations/:id/cancellation }
+- Guards: { effect: permit, rule: rules.NotStartedYet }, { effect: deny, rule: rules.OnAnUltraCharger }
+- Parameters: { reservations: architecture.ReservationReading, cancellations: architecture.Cancellations, payment: architecture.Payment, leadTime: api.LeadTime, refund: (rule), key: architecture.CancellationKey, clock: architecture.Clock, http: std/web.Http, messages: messages.ApiMessages }
+- Serves: Refund on cancellation
+- Part of: Reservations API
+- For: Support agents
+- Depends on: Reservation reading, Cancellation records, Payment provider, Lead time of a cancellation, Refund on cancellation, Key of a cancellation's refund, Clock, Messages of the API, Not started yet, On an ultra charger
 
 ### Cancel a reservation
 
@@ -85,6 +107,19 @@ Entry point · `ReadReservation` · **held**
 - Part of: Reservations API
 - For: Drivers
 - Depends on: Reservation reading, End of free cancellation, Messages of the API
+
+### Read a reservation at one's station
+
+Entry point · `ReadStationReservation` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: GET, path: /stations/reservations/:id }
+- Guards: { effect: permit, rule: rules.ManagerOfItsStation }
+- Parameters: { reservations: architecture.ReservationReading, freeCancellationEnd: api.FreeCancellationEnd, http: std/web.Http, messages: messages.ApiMessages }
+- Serves: Cancel without stress
+- Part of: Reservations API
+- For: Station managers
+- Depends on: Reservation reading, End of free cancellation, Messages of the API, A manager of its station
 
 ### Sign in
 
@@ -625,6 +660,16 @@ Technical choice · `RecordRepositories` · **held**
 - Chooses: Reservations as records, Cancellations as records
 - In: Test, Local, Production
 
+### The rules combine as deny-overrides, on relations kept here
+
+Technical choice · `RulesOfTheService` · **held**
+
+- Decided by: karim
+- Context: Support may cancel a reservation not started, unless it is on an ultra charger: a rule that forbids must win over one that allows, whatever their order.
+- Rejected: Permit overrides, an exception that forbids would be lost as soon as any rule allows; First applicable, the order of the guards would decide, and a guard added first would undo the others; A server of OpenFGA, a service to run for a handful of stations, whose links fit in the service's database
+- Chooses: The service's relations follow its model
+- In: Test, Local, Production
+
 ### The caller kept in memory in the scenarios
 
 Technical choice · `ScenarioCaller` · **held**
@@ -783,6 +828,20 @@ Message catalog · `ApiMessages`
 - Owner: karim
 - Written in: Language
 
+### Checks of the rules
+
+Message catalog · `RuleChecks`
+
+- Owner: lea
+- Written in: Language
+
+### Messages of the rules
+
+Message catalog · `RuleMessages`
+
+- Owner: karim
+- Written in: Language
+
 ### Checks of the scenarios
 
 Message catalog · `ScenarioChecks`
@@ -876,6 +935,17 @@ Architecture decision · `RefundsThroughTheProvider` · **unknown**
 - Serves: Cancel without stress
 - Applied by: The provider's API in production, A simulated payment provider outside production
 
+### What a caller may do to a reservation is ruled before the body
+
+Architecture decision · `RuledBeforeTheBody` · **held**
+
+- Decided by: karim
+- Context: A role says what an agent may do in general; a station's manager may read only the reservations at their station, and support may cancel only some: what is allowed depends on the reservation.
+- Consequences: The entry points name their guards (a rule and its effect, in order); the service's rules are functions the scenarios verify; the relations follow the service's model in OpenFGA's JSON, their links kept by the operators (trame relate); the decisions combine as deny-overrides.
+- Rejected: Each body checks the reservation, a body that forgets lets a manager read any station's reservations; A role per station, roles would multiply with the stations, and a reservation names its station, not a role
+- Serves: Cancel without stress
+- Applied by: The rules combine as deny-overrides, on relations kept here
+
 ### The service's SDLC runs with std's tooling and commands
 
 Architecture decision · `SdlcWithStd` · **unknown**
@@ -928,6 +998,58 @@ Architecture decision · `TimeAsAPort` · **unknown**
 - Serves: Cancel without stress
 - Applied by: A stopped clock in the scenarios, The system clock elsewhere
 
+## Reservations · Rules
+
+### The words of the relations
+
+Decision · `ModelWords`
+
+- Decided by: karim
+- Value: { person: person, station: station, reservation: reservation, manager: manager }
+
+### The service's model of relations
+
+Decision · `ReservationsModel`
+
+- Decided by: karim
+- Value: { schema_version: 1.1, type_definitions: { type: person }, { type: station, relations: { manager: { this: {  } } } }, { type: reservation, relations: { station: { this: {  } }, manager: { tupleToUserset: { tupleset: { relation: station }, computedUserset: { relation: manager } } } } } }
+- Rejected: A station's managers listed in each reservation, a manager who joins or leaves a station would change every reservation at it
+
+### A manager of its station
+
+Function · `ManagerOfItsStation` · **held**
+
+- Owner: karim
+- Parameters: { relations: access/relations.Relations, words: rules.ModelWords, notation: access/relations.Zanzibar }
+- Serves: Cancel without stress
+- Depends on: The words of the relations
+
+### Not started yet
+
+Function · `NotStartedYet` · **held**
+
+- Owner: karim
+- Parameters: { reservations: architecture.ReservationReading, clock: architecture.Clock }
+- Serves: Cancel without stress
+- Depends on: Reservation reading, Clock
+
+### On an ultra charger
+
+Function · `OnAnUltraCharger` · **held**
+
+- Owner: karim
+- Parameters: { reservations: architecture.ReservationReading }
+- Serves: Cancel without stress
+- Depends on: Reservation reading
+
+### The service's relations follow its model
+
+Function · `OurModel` · **held**
+
+- Owner: karim
+- Parameters: { model: rules.ReservationsModel }
+- Depends on: The service's model of relations
+
 ## Reservations · Scenarios
 
 ### The scenarios' accounts
@@ -936,6 +1058,13 @@ Decision · `ScenarioAccounts`
 
 - Decided by: karim
 - Value: { password: a long sentence nobody guesses, wrong: a short guess, role: support }
+
+### The scenarios' relations
+
+Decision · `ScenarioRelations`
+
+- Decided by: karim
+- Value: { manager: carol, agent: ada, links: { object: station:geneva, relation: manager, user: person:carol }, { object: reservation:R1, relation: station, user: station:geneva }, { object: reservation:R2, relation: station, user: station:lausanne } }
 
 ### Unknown reservation
 
@@ -953,6 +1082,16 @@ Scenario · `ComplianceScenario` · **held**
 - Verifies: Cancel a reservation, Refund on cancellation
 - In: Test
 - Depends on: Cancel a reservation, Refund on cancellation, A reservation, Test instant, Checks of the scenarios
+
+### What guards a reservation
+
+Scenario · `GuardedByRules` · **held**
+
+- Owner: karim
+- Parameters: { signUp: api.SignUp, signIn: api.SignIn, grant: sdlc.GrantRole, relate: sdlc.Relate, admission: access/admission.CallerAdmission, managers: access.StationManagers, support: access.SupportAgents, readAtStation: api.ReadStationReservation, cancelFor: api.CancelForADriver, managerOf: rules.ManagerOfItsStation, notStarted: rules.NotStartedYet, ultra: rules.OnAnUltraCharger, kept: data.KeptReservation, accounts: scenarios.ScenarioAccounts, given: scenarios.ScenarioRelations, http: std/web.Http, says: messages.RuleChecks }
+- Verifies: Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Relate, The service's relations follow its model
+- In: Test
+- Depends on: Sign up, Sign in, Grant a role, Relate, Station managers, Support agents, Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, A reservation, The scenarios' accounts, The scenarios' relations, Checks of the rules
 
 ### Read a reservation
 
@@ -1056,10 +1195,21 @@ Entry point · `PrepareStorage` · **held**
 
 - Owner: karim
 - Trigger: { type: command, name: prepare-storage }
-- Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, accounts: access/accounts.Account, sessions: access/accounts.Session, holders: access/accounts.Holder, say: messages.ApiMessages, exit: std/system.ExitStatus }
+- Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, accounts: access/accounts.Account, sessions: access/accounts.Session, holders: access/accounts.Holder, relationships: access/relations.Relationship, say: messages.ApiMessages, exit: std/system.ExitStatus }
 - Serves: Cancel without stress
 - Part of: The service's SDLC
 - Depends on: A reservation, The refund of a cancelled reservation, Messages of the API
+
+### Relate
+
+Entry point · `Relate` · **held**
+
+- Owner: karim
+- Trigger: { type: command, name: relate, help: Relates a user to an object, as the model of relations names them, arguments: { name: object, meaning: The object, as its type and its identifier: station:geneva }, { name: relation, meaning: A relation of its type in the model: manager }, { name: user, meaning: The user, or a set of users: person:carol } }
+- Parameters: { relations: access/relations.Relations, say: messages.RuleMessages, exit: std/system.ExitStatus }
+- Serves: Cancel without stress
+- Part of: The service's SDLC
+- Depends on: Messages of the rules
 
 ### Commands on this machine
 

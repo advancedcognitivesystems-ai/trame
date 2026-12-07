@@ -10,7 +10,7 @@
 
 ### The table of versions
 
-`VersionsTable` · `src/records.ts:83`
+`VersionsTable` · `src/records.ts:87`
 
 Where a database keeps the version of the description each of its tables holds: its name, the column of the entity and the column of the version; and the name a count is read under.
 
@@ -31,7 +31,7 @@ Where a database keeps the version of the description each of its tables holds: 
 
 ### The store keeps each caller to their own records
 
-`KeptByTheStore` · `src/records.ts:355` · status: **held**
+`KeptByTheStore` · `src/records.ts:380` · status: **held**
 
 An entity owned by a person (or a tenant) is read, counted and changed, within a caller's scope, as that caller's records only (data 0.7.0): what std's TheCaller says of the request, which the admission set before the body.
 
@@ -54,7 +54,7 @@ Consequences: RecordsInSql reads the scope: within a person's, a record of someo
 
 ### What a new table starts with
 
-`InitialRecords` · `src/records.ts:98`
+`InitialRecords` · `src/records.ts:102`
 
 The records a table holds when it is created (a service's first reservations, in a test or on a developer's machine).
 
@@ -90,7 +90,7 @@ The records a table holds when it is created (a service's first reservations, in
 
 ### Records
 
-`Records` · `src/records.ts:137`
+`Records` · `src/records.ts:145`
 
 Where the entities a product keeps as many live: a reservation found by its key, a refund inserted. A deployment makes the place of each one ready (migrated from the version it holds) before the product uses it; a store may still make it ready the first time it is used, where nothing deployed it (a scenario's database in memory).
 
@@ -100,6 +100,8 @@ Where the entities a product keeps as many live: a reservation found by its key,
 | `find` | read |
 | `insert` | write |
 | `update` | write |
+| `where` | read |
+| `remove` | write |
 | `count` | read |
 | `transaction` | write |
 
@@ -130,7 +132,7 @@ Where the entities a product keeps as many live: a reservation found by its key,
 - Owner: trame
 - Effects: read, write
 - Implemented by: [Records in SQL](#RecordsInSql)
-- Used by: [Records kept in SQL](scenarios.md#RecordsKept), [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner), [Records seeded](scenarios.md#RecordsSeeded)
+- Used by: [Records kept in SQL](scenarios.md#RecordsKept), [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner), [Records read by their fields, and removed](scenarios.md#RecordsReadByFields), [Records seeded](scenarios.md#RecordsSeeded)
 
 <a id="SqlDatabase"></a>
 
@@ -179,7 +181,7 @@ Where the tables of the entities live.
 
 ### A dialect of SQL, for tables
 
-`TableDialect` · `src/records.ts:76`
+`TableDialect` · `src/records.ts:80`
 
 The statements a table of an entity needs, written for one database.
 
@@ -217,12 +219,12 @@ The statements a table of an entity needs, written for one database.
 
 ### PostgreSQL's tables
 
-`PostgresTables` · `src/records.ts:326` · status: **held**
+`PostgresTables` · `src/records.ts:351` · status: **held**
 
 Positional parameters ($1, $2…); text, double precision and whole numbers; the information schema says a table exists.
 
 - Owner: trame
-- Parameters: `types` ← [PostgreSQL's dialect](sql.md#PostgresSql) · `parameter` ← [PostgreSQL parameter](sql.md#PostgresParameter) · `definition` ← [Column definition](sql.md#ColumnDefinition) · `createTable` ← [Table creation](sql.md#CreateTable) · `countRows` ← [Count](sql.md#CountRows) · `countRowsWhere` ← [Counting the rows that meet a condition](sql.md#CountRowsWhere) · `insertRow` ← [Insertion](sql.md#InsertRow) · `selectRows` ← [Selection](sql.md#SelectRows) · `updateRows` ← [Update](sql.md#UpdateRows) · `deleteRows` ← [Deletion](sql.md#DeleteRows) · `addColumn` ← [A column added](sql.md#AddColumn) · `renameColumn` ← [A column renamed](sql.md#RenameColumn) · `dropColumn` ← [A column dropped](sql.md#DropColumn) · `columnEquals` ← [Condition on a column](sql.md#ColumnEquals) · `isNull` ← [A column with no value](sql.md#ColumnIsNull) · `commands` ← [Commands](../.trame/judgment/docs/effects.md#Commands) · `versions` ← [The table of versions](#VersionsTable) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
+- Parameters: `types` ← [PostgreSQL's dialect](sql.md#PostgresSql) · `parameter` ← [PostgreSQL parameter](sql.md#PostgresParameter) · `definition` ← [Column definition](sql.md#ColumnDefinition) · `createTable` ← [Table creation](sql.md#CreateTable) · `countRows` ← [Count](sql.md#CountRows) · `countRowsWhere` ← [Counting the rows that meet a condition](sql.md#CountRowsWhere) · `allConditions` ← [Conditions together](sql.md#AllConditions) · `insertRow` ← [Insertion](sql.md#InsertRow) · `selectRows` ← [Selection](sql.md#SelectRows) · `updateRows` ← [Update](sql.md#UpdateRows) · `deleteRows` ← [Deletion](sql.md#DeleteRows) · `addColumn` ← [A column added](sql.md#AddColumn) · `renameColumn` ← [A column renamed](sql.md#RenameColumn) · `dropColumn` ← [A column dropped](sql.md#DropColumn) · `columnEquals` ← [Condition on a column](sql.md#ColumnEquals) · `isNull` ← [A column with no value](sql.md#ColumnIsNull) · `commands` ← [Commands](../.trame/judgment/docs/effects.md#Commands) · `versions` ← [The table of versions](#VersionsTable) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/tables.ts` (typescript)
 - Serves: [Data described once](product.md#DataDescribedOnce)
 - Implements: [A dialect of SQL, for tables](#TableDialect)
@@ -233,7 +235,7 @@ Positional parameters ($1, $2…); text, double precision and whole numbers; the
 
 ### Records in SQL
 
-`RecordsInSql` · `src/records.ts:162` · status: **held**
+`RecordsInSql` · `src/records.ts:172` · status: **held**
 
 Each entity a table, under its name: made ready when a deployment asks, or the first time it is used (created with what it starts with, or migrated from the version it holds, then that version written), in a transaction; made ready within a transaction that fails, it is made ready again. A value is written field by field (a list as JSON, yes or no as 1 or 0, nothing as NULL) and read back the same way, checked against the description: a row that does not keep it is nothing. A table older than the versions (no version kept) holds the first version deployed.
 
@@ -245,13 +247,13 @@ Each entity a table, under its name: made ready when a deployment asks, or the f
 - Implements: [Records](#Records)
 - Applies: [An entity is described once](principles.md#DescribedOnce), [The store keeps each caller to their own records](#KeptByTheStore)
 - Chosen by: [Documents, in memory](scenarios.md#InMemory), [Tables seeded, in memory](scenarios.md#SeededForScenarios)
-- Verified by: [Records kept in SQL](scenarios.md#RecordsKept), [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner)
+- Verified by: [Records kept in SQL](scenarios.md#RecordsKept), [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner), [Records read by their fields, and removed](scenarios.md#RecordsReadByFields)
 
 <a id="SeedOfTheEntity"></a>
 
 ### The records its entity starts with
 
-`SeedOfTheEntity` · `src/records.ts:111` · status: **held**
+`SeedOfTheEntity` · `src/records.ts:115` · status: **held**
 
 A table is created with the records its entity declares to start with (its seed), none if it declares none: a scenario's database, a developer's. Where a binding chooses it, a table starts so; elsewhere, StartEmpty.
 
@@ -266,23 +268,23 @@ A table is created with the records its entity declares to start with (its seed)
 
 ### SQLite's tables
 
-`SqliteTables` · `src/records.ts:309` · status: **held**
+`SqliteTables` · `src/records.ts:334` · status: **held**
 
 Parameters as question marks; text, real numbers and whole numbers; the table of the schema says a table exists.
 
 - Owner: trame
-- Parameters: `types` ← [SQLite's dialect](sql.md#SqliteSql) · `parameter` ← [SQLite parameter](sql.md#SqliteParameter) · `definition` ← [Column definition](sql.md#ColumnDefinition) · `createTable` ← [Table creation](sql.md#CreateTable) · `countRows` ← [Count](sql.md#CountRows) · `countRowsWhere` ← [Counting the rows that meet a condition](sql.md#CountRowsWhere) · `insertRow` ← [Insertion](sql.md#InsertRow) · `selectRows` ← [Selection](sql.md#SelectRows) · `updateRows` ← [Update](sql.md#UpdateRows) · `deleteRows` ← [Deletion](sql.md#DeleteRows) · `addColumn` ← [A column added](sql.md#AddColumn) · `renameColumn` ← [A column renamed](sql.md#RenameColumn) · `dropColumn` ← [A column dropped](sql.md#DropColumn) · `columnEquals` ← [Condition on a column](sql.md#ColumnEquals) · `isNull` ← [A column with no value](sql.md#ColumnIsNull) · `commands` ← [Commands](../.trame/judgment/docs/effects.md#Commands) · `versions` ← [The table of versions](#VersionsTable) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
+- Parameters: `types` ← [SQLite's dialect](sql.md#SqliteSql) · `parameter` ← [SQLite parameter](sql.md#SqliteParameter) · `definition` ← [Column definition](sql.md#ColumnDefinition) · `createTable` ← [Table creation](sql.md#CreateTable) · `countRows` ← [Count](sql.md#CountRows) · `countRowsWhere` ← [Counting the rows that meet a condition](sql.md#CountRowsWhere) · `allConditions` ← [Conditions together](sql.md#AllConditions) · `insertRow` ← [Insertion](sql.md#InsertRow) · `selectRows` ← [Selection](sql.md#SelectRows) · `updateRows` ← [Update](sql.md#UpdateRows) · `deleteRows` ← [Deletion](sql.md#DeleteRows) · `addColumn` ← [A column added](sql.md#AddColumn) · `renameColumn` ← [A column renamed](sql.md#RenameColumn) · `dropColumn` ← [A column dropped](sql.md#DropColumn) · `columnEquals` ← [Condition on a column](sql.md#ColumnEquals) · `isNull` ← [A column with no value](sql.md#ColumnIsNull) · `commands` ← [Commands](../.trame/judgment/docs/effects.md#Commands) · `versions` ← [The table of versions](#VersionsTable) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/tables.ts` (typescript)
 - Serves: [Data described once](product.md#DataDescribedOnce)
 - Implements: [A dialect of SQL, for tables](#TableDialect)
 - Chosen by: [Documents, in memory](scenarios.md#InMemory), [Tables seeded, in memory](scenarios.md#SeededForScenarios)
-- Verified by: [Records kept in SQL](scenarios.md#RecordsKept), [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner)
+- Verified by: [Records kept in SQL](scenarios.md#RecordsKept), [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner), [Records read by their fields, and removed](scenarios.md#RecordsReadByFields)
 
 <a id="StartEmpty"></a>
 
 ### No records to start with
 
-`StartEmpty` · `src/records.ts:104` · status: **held**
+`StartEmpty` · `src/records.ts:108` · status: **held**
 
 A table is created empty.
 
@@ -299,7 +301,7 @@ A table is created empty.
 
 ### What the records say
 
-`RecordWords` · `src/records.ts:146`
+`RecordWords` · `src/records.ts:156`
 
 Why a record is refused to a caller: one kept for someone else.
 
@@ -323,7 +325,7 @@ Why a record is refused to a caller: one kept for someone else.
 
 ### SQLite in memory
 
-`SqliteInMemory` · `src/records.ts:343` · status: **held**
+`SqliteInMemory` · `src/records.ts:368` · status: **held**
 
 A database new each time it is opened: what a scenario keeps its records in, and leaves nothing behind.
 

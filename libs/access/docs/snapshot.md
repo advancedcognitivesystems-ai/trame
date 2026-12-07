@@ -131,7 +131,7 @@ Architecture decision · `CheckedBeforeTheBody` · **held**
 - Consequences: A component of a product whose audiences carry an identity depends on the admission (libs/access) and chooses, where it runs, how callers are identified; its programs refuse an unidentified caller (401) or a role missing (403), and each body runs for its caller, kept to their own records.
 - Rejected: The body asks, a body that forgets lets anyone in, and nothing proves it does not; The HTTP server, chosen by environment, where the check is made would not be in the graph, and a command or a message would need another
 - Serves: Callers known
-- Applied by: The admission, Admitted by identity and roles
+- Applied by: The admission, Admitted by identity and roles, A rule that guards a call
 
 ### The admission
 
@@ -140,15 +140,102 @@ Port · `CallerAdmission`
 - Owner: trame
 - Declared effects: { admit: read, network, time, asynchronous }
 
+### A rule that guards a call
+
+Port · `Guarding`
+
+- Owner: trame
+- Declared effects: read, time, asynchronous
+
 ### Admitted by identity and roles
 
 Function · `AdmittedByRoles` · **held**
 
 - Owner: trame
-- Parameters: { identification: identification.Identification, scope: std/access.TheCaller, http: std/web.Http, counts: std/algebra.Counts, say: words.AccessWords }
+- Parameters: { identification: identification.Identification, scope: std/access.TheCaller, combining: combining.Combining, xacml: combining.Xacml, http: std/web.Http, counts: std/algebra.Counts, say: words.AccessWords }
 - Serves: Callers known
 - Implements: The admission
-- Depends on: Who calls, What the admission says
+- Depends on: Who calls, How rules combine, XACML 3.0, What the admission says
+
+## Access · Combining
+
+### XACML 3.0
+
+Standard · `Xacml`
+
+- Maintained by: trame
+- Source: eXtensible Access Control Markup Language (XACML) Version 3.0, OASIS Standard, 22 January 2013: § 5.14, § 7.11, § 7.13, Appendix C
+- Address: https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html
+- Constants: { permit: { value: Permit, meaning: The requested access is permitted }, deny: { value: Deny, meaning: The requested access is denied }, notApplicable: { value: NotApplicable, meaning: No rule applies to the request }, indeterminateD: { value: Indeterminate{D}, meaning: An error occurred where a Deny could have been the decision }, indeterminateP: { value: Indeterminate{P}, meaning: An error occurred where a Permit could have been the decision }, indeterminateDP: { value: Indeterminate{DP}, meaning: An error occurred where either decision could have been given } }
+- Serves: Callers known
+
+### How rules combine is the product's strategy
+
+Architecture decision · `CombiningChosenByTheProduct` · **held**
+
+- Decided by: trame
+- Context: Several rules may guard one entry point: a role, a relation to the resource, an attribute of it. How their answers make one decision is a choice products make differently (a forbidding rule that always wins, a permitting one that does), which XACML 3.0 names and specifies.
+- Consequences: The port Combining has XACML 3.0's rule-combining algorithms as strategies (deny-overrides, permit-overrides, first-applicable, deny-unless-permit, permit-unless-deny); a product chooses one by a binding, where its admission runs. The admission runs the body on Permit only.
+- Rejected: One algorithm for every product (as Cedar's: forbid overrides), a product written for another way would have to bend its rules to it; A decision naming the algorithm, read by the admission, a strategy hidden in a body
+- Serves: Callers known
+- Applied by: How rules combine, Deny overrides, Permit overrides, First applicable, Deny unless permit, Permit unless deny
+
+### How rules combine
+
+Port · `Combining`
+
+- Owner: trame
+- Declared effects: 
+
+### Deny overrides
+
+Function · `DenyOverrides` · **held**
+
+- Owner: trame
+- Parameters: { xacml: combining.Xacml }
+- Serves: Callers known
+- Implements: How rules combine
+- Depends on: XACML 3.0
+
+### Deny unless permit
+
+Function · `DenyUnlessPermit` · **held**
+
+- Owner: trame
+- Parameters: { xacml: combining.Xacml }
+- Serves: Callers known
+- Implements: How rules combine
+- Depends on: XACML 3.0
+
+### First applicable
+
+Function · `FirstApplicable` · **held**
+
+- Owner: trame
+- Parameters: { xacml: combining.Xacml }
+- Serves: Callers known
+- Implements: How rules combine
+- Depends on: XACML 3.0
+
+### Permit overrides
+
+Function · `PermitOverrides` · **held**
+
+- Owner: trame
+- Parameters: { xacml: combining.Xacml }
+- Serves: Callers known
+- Implements: How rules combine
+- Depends on: XACML 3.0
+
+### Permit unless deny
+
+Function · `PermitUnlessDeny` · **held**
+
+- Owner: trame
+- Parameters: { xacml: combining.Xacml }
+- Serves: Callers known
+- Implements: How rules combine
+- Depends on: XACML 3.0
 
 ## Access · Identification
 
@@ -187,10 +274,10 @@ Package · `Data`
 
 - Owner: trame
 - Name: data
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../data/releases/0.7.0
+- Its path: ../data/releases/0.8.0
 - Serves: Callers known
 
 ### The judgment
@@ -292,6 +379,73 @@ Implementation · `KeysOfTheProvider`
 - Implements: The provider's keys
 - Depends on: The provider a product trusts, JSON Web Tokens, as OpenID Connect signs them
 
+## Access · Relations
+
+### OpenFGA's model
+
+Standard · `OpenFgaModel`
+
+- Maintained by: trame
+- Source: OpenFGA, the authorization model (schema 1.1) and its JSON; the server's resolve node limit
+- Address: https://openfga.dev/docs/configuration-language
+- Constants: { schema: { value: 1.1, meaning: The version of the schema of the models the engine reads }, direct: { value: this, meaning: A relation that holds when a relationship says it: the users related directly }, computed: { value: computedUserset, meaning: A relation that holds when another relation of the same object does }, through: { value: tupleToUserset, meaning: A relation that holds through a related object: a relation of the objects a relation names }, tupleset: { value: tupleset, meaning: In a relation through a related object: the relation that names the related objects }, union: { value: union, meaning: A relation that holds when one of its parts does }, intersection: { value: intersection, meaning: A relation that holds when each of its parts does }, difference: { value: difference, meaning: A relation that holds when its base does and what it subtracts does not }, child: { value: child, meaning: The parts of a union or an intersection }, base: { value: base, meaning: What a difference starts from }, subtract: { value: subtract, meaning: What a difference takes away }, depth: { value: 25, meaning: How many relations a check may follow before it gives up (OpenFGA's resolve node limit) } }
+- Serves: Callers known
+
+### Zanzibar's notation
+
+Standard · `Zanzibar`
+
+- Maintained by: trame
+- Source: Zanzibar: Google's Consistent, Global Authorization System (USENIX ATC 2019), § 2.1; OpenFGA's relationship tuples
+- Address: https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/
+- Constants: { type: { value: :, meaning: Between an object's type and its identifier: reservation:R1 }, relation: { value: #, meaning: Between an object and a relation: reservation:R1#station, a set of users group:eng#member }, user: { value: @, meaning: Between the relation and the user: reservation:R1#station@station:geneva } }
+- Serves: Callers known
+
+### Relations as Zanzibar keeps them
+
+Architecture decision · `RelationsAsZanzibar` · **held**
+
+- Decided by: trame
+- Context: Who may read or change a resource often follows from a link to it (the manager of the station a reservation is at), which neither a role nor an attribute says: Zanzibar keeps such links as relationships, and OpenFGA writes their schema as a model in JSON.
+- Consequences: A product decides its model in OpenFGA's JSON (schema 1.1) and answers RelationsModel with it; its links are records of the entity Relationship, written and removed while it runs; RelationsHere checks them, following the model to the depth OpenFGA's server allows. A server of OpenFGA, reading the same model, is one more strategy of Relations, written when a product needs it.
+- Rejected: Relations read from the fields of an entity, no link through another object (a station, a team), and every entity would carry the lists; A server of OpenFGA from the start, a service to run for every product, where the model and its links fit in its database
+- Serves: Callers known
+- Applied by: Relations checked here, A relationship, Relations
+
+### Relations
+
+Port · `Relations`
+
+- Owner: trame
+- Declared effects: { check: read, asynchronous, write: read, write, asynchronous, remove: write, asynchronous }
+
+### The product's model of relations
+
+Port · `RelationsModel`
+
+- Owner: trame
+- Declared effects: 
+
+### Relations checked here
+
+Function · `RelationsHere` · **held**
+
+- Owner: trame
+- Parameters: { records: data/records.Records, relationships: relations.Relationship, settings: relations.RelationsModel, fga: relations.OpenFgaModel, notation: relations.Zanzibar, values: std/algebra.ValueTypes, counts: std/algebra.Counts }
+- Serves: Callers known
+- Implements: Relations
+- Depends on: A relationship, The product's model of relations, OpenFGA's model, Zanzibar's notation
+
+### A relationship
+
+Entity · `Relationship` · **held**
+
+- Owner: trame
+- Fields: { tuple: { type: text }, object: { type: text }, relation: { type: text }, user: { type: text } }
+- Key: tuple
+- Kept as: relationships
+- Serves: Callers known
+
 ## Access · Releases
 
 ### Version 0.1.0
@@ -315,12 +469,44 @@ Decision · `AccessData`
 - Decided by: trame
 - Value: { person: ada, password: correct horse battery staple, wrong: correct horse, role: support, other: operator, lasts: 8 h }
 
+### Decisions to combine
+
+Decision · `CombiningSamples`
+
+- Decided by: trame
+- Value: { sequences: Permit, Deny, NotApplicable, Permit, Indeterminate{D}, Permit, Indeterminate{P}, NotApplicable, , expected: { denyOverrides: Deny, Permit, Indeterminate{DP}, Indeterminate{P}, NotApplicable, permitOverrides: Permit, Permit, Permit, Indeterminate{P}, NotApplicable, firstApplicable: Permit, Permit, Indeterminate{D}, Indeterminate{P}, NotApplicable, denyUnlessPermit: Permit, Permit, Permit, Deny, Deny, permitUnlessDeny: Deny, Permit, Permit, Permit, Permit } }
+
 ### A provider's sample
 
 Decision · `ProviderSample`
 
 - Decided by: trame
 - Value: { provider: { issuer: https://id.example.org, audience: reservations, roles: roles }, jwks: { kty: RSA, n: 1FO8RjxgqD__8BA-5pfSiYS-8seE_bVkcaycTqzFMRMWrQM_J4jiXGHana45edKgir45isC5qnbgJWKTSN8WjmFNuNY-V7EFtU6yCqKPPrrB5o9RuFy0pOIDJCxjwF5lpZsZSzkyzX0lKblQ5I4_KYRzwXTeHMfYRUqenb1Jnn9P97pYpPVf0W4xEVacEbEmdfI32mqRxhc9OZoPHFORNjtMjBbQC8B-gukRRDdced4LGboCK03z0ASWziPYbMnGooq5YoMnBtc0hDVg7mhi930vOEJInWfQZYb6W4liA3ocg8uc9Rp8IhfEuhyhAV4MXsL4a0oSVQvU7ZMRTwryZw, e: AQAB, kid: sample-1, alg: RS256, use: sig }, valid: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evN6O1w, otherAudience: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.H3UTgI1bKSw3E9vCidq7PKVYcFsSA9pEr872lEg9Ua_0SwlXujI8cUefcWO4blKN4xSjEmPaMjBpwf8YKz8nRXWRKDUQlnm5RM2yJWPKOiCQhOcZ_mORFGp9u9ikNmhMAYj9OYDOX9I_ya-kf9GbPn0z3ds1zUF1FG04JpgulciVjWdpmz03wEfUZjpAj37ySzZEbEmzVcegXPZ4Hzu5DAN4RB2kvljCpkC95vE3dpx-3E7494XByIgqNAKLPIsDpPKMMYSAlv1XUkvAaeePpjrhxBSXk2YevemKE01Mi3RfmfKeeIfkbKCIBqPd7gFEeENBVw8ZgUfOu1fulm47qA, expired: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTc2NzIyNTYwMH0.aRzcou8fT-Hx-4TWgTELiFxGKWoHc7tNj_6iiGlZIZk8lFfgVoz1M-UhBILwePA0gL_gumQtoADM-Y5eTzNVDpTnP99eCv8Wp5tEn7fRND7bbiXaaxxfvlINxMlvHTd0Pj_vQLpHm6H4-nDR0J4jwAB-0MWsBRl_4W_97P4SoYZl_OPOStCFum4oQISqk8bl_cq0hw_LuFVgo317oAYU1LanLm7oP1BCXDvE9DaVLWTESY3rOeZDnpb2sF3sZiHJP2ASvHMI_SI7CubTvNOak1IyU-VIKVUAHztdECs4twGzldpJlGAqg7xHlXO56ENefAW5C0JwoOM3jPch9OgKVQ, forged: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evNAAAA, person: ada, role: support }
+
+### Relations of the scenarios
+
+Decision · `RelationSamples`
+
+- Decided by: trame
+- Value: { links: { object: station:geneva, relation: manager, user: person:carol }, { object: station:geneva, relation: manager, user: team:night#member }, { object: team:night, relation: member, user: person:dan }, { object: reservation:R1, relation: station, user: station:geneva }, { object: reservation:R1, relation: viewer, user: person:erin }, { object: reservation:R1, relation: blocked, user: person:dan }, direct: { user: person:carol, relation: manager, object: station:geneva, holds: true }, { user: person:dan, relation: manager, object: station:geneva, holds: true }, { user: person:erin, relation: manager, object: station:geneva, holds: false }, through: { user: person:carol, relation: manager, object: reservation:R1, holds: true }, { user: person:dan, relation: manager, object: reservation:R1, holds: true }, { user: person:erin, relation: manager, object: reservation:R1, holds: false }, parts: { user: person:erin, relation: viewer, object: reservation:R1, holds: true }, { user: person:carol, relation: reader, object: reservation:R1, holds: true }, { user: person:dan, relation: reader, object: reservation:R1, holds: false }, { user: person:carol, relation: editor, object: reservation:R1, holds: true }, { user: person:erin, relation: editor, object: reservation:R1, holds: false }, removed: { object: station:geneva, relation: manager, user: person:carol } }
+
+### The model of the scenarios
+
+Decision · `SampleModel`
+
+- Decided by: trame
+- Value: { schema_version: 1.1, type_definitions: { type: person }, { type: team, relations: { member: { this: {  } } } }, { type: station, relations: { manager: { this: {  } } } }, { type: reservation, relations: { station: { this: {  } }, manager: { tupleToUserset: { tupleset: { relation: station }, computedUserset: { relation: manager } } }, viewer: { union: { child: { this: {  } }, { computedUserset: { relation: manager } } } }, blocked: { this: {  } }, reader: { difference: { base: { computedUserset: { relation: viewer } }, subtract: { computedUserset: { relation: blocked } } } }, editor: { intersection: { child: { computedUserset: { relation: manager } }, { computedUserset: { relation: viewer } } } } } } }
+
+### Every algorithm is played
+
+Architecture decision · `EachAlgorithmPlayed` · **held**
+
+- Decided by: trame
+- Context: One environment chooses one realization of a port: five algorithms cannot all be chosen where the other scenarios run.
+- Consequences: An environment of the library's own for each algorithm but deny-overrides (chosen where the other scenarios run), with the binding that chooses it and the scenario that plays the same samples on it.
+- Rejected: The algorithms wired directly by the scenarios, a project that chooses one by a binding would find it reached directly, not through its port
+- Serves: Callers known
+- Applied by: Each algorithm where it is played, First applicable, where it is played, Deny unless permit, where it is played, Permit unless deny, where it is played
 
 ### Played on what a product runs
 
@@ -342,6 +528,16 @@ Function · `KeysInMemory` · **held**
 - Serves: Callers known
 - Implements: The provider's keys
 - Depends on: A provider's sample
+
+### The model the scenarios follow
+
+Function · `ScenarioModel` · **held**
+
+- Owner: trame
+- Parameters: { model: scenarios.SampleModel }
+- Serves: Callers known
+- Implements: The product's model of relations
+- Depends on: The model of the scenarios
 
 ### The provider of the scenarios
 
@@ -376,8 +572,26 @@ Technical choice · `AccountsInMemory` · **held**
 
 - Decided by: trame
 - Context: What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory.
-- Chooses: Accounts as records, Identified by a session, Admitted by identity and roles
+- Chooses: Accounts as records, Identified by a session, Admitted by identity and roles, Deny overrides, Relations checked here
 - In: Test
+- Serves: Callers known
+
+### Deny unless permit, where it is played
+
+Technical choice · `DenyUnlessPermitPlayed` · **held**
+
+- Decided by: trame
+- Chooses: Deny unless permit
+- In: Deny unless permit
+- Serves: Callers known
+
+### First applicable, where it is played
+
+Technical choice · `FirstApplicablePlayed` · **held**
+
+- Decided by: trame
+- Chooses: First applicable
+- In: First applicable
 - Serves: Callers known
 
 ### Hashed and drawn for real
@@ -399,13 +613,31 @@ Technical choice · `LanguageJudgment` · **held**
 - In: Test
 - Serves: Callers known
 
+### Each algorithm where it is played
+
+Technical choice · `PermitOverridesPlayed` · **held**
+
+- Decided by: trame
+- Chooses: Permit overrides
+- In: Permit overrides
+- Serves: Callers known
+
+### Permit unless deny, where it is played
+
+Technical choice · `PermitUnlessDenyPlayed` · **held**
+
+- Decided by: trame
+- Chooses: Permit unless deny
+- In: Permit unless deny
+- Serves: Callers known
+
 ### A provider in memory
 
 Technical choice · `ProviderInMemory` · **held**
 
 - Decided by: trame
 - Context: A provider's tokens are checked as a product checks them: only its keys are given.
-- Chooses: The provider's keys, in memory, The provider of the scenarios, Admitted by identity and roles
+- Chooses: The provider's keys, in memory, The provider of the scenarios, Admitted by identity and roles, Deny overrides
 - In: A provider
 - Serves: Callers known
 
@@ -415,7 +647,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: Sessions of the scenarios
+- Chooses: Sessions of the scenarios, The model the scenarios follow
 - In: Test
 - Serves: Callers known
 
@@ -428,6 +660,30 @@ Technical choice · `SignaturesForReal` · **held**
 - Chooses: Identified by the provider
 - In: A provider
 - Serves: Callers known
+
+### Deny unless permit
+
+Environment · `DeniedUnlessPermitted`
+
+- Owner: trame
+
+### First applicable
+
+Environment · `FirstOne`
+
+- Owner: trame
+
+### Permit overrides
+
+Environment · `PermitFirst`
+
+- Owner: trame
+
+### Permit unless deny
+
+Environment · `PermittedUnlessDenied`
+
+- Owner: trame
 
 ### A provider
 
@@ -452,6 +708,66 @@ Scenario · `AccountsIdentifyTheirPeople` · **held**
 - In: Test
 - Depends on: The accounts a product keeps, The admission, What the scenarios give, What the library's scenarios check
 
+### Deny overrides, played
+
+Scenario · `CombinedDenyOverrides` · **held**
+
+- Owner: trame
+- Parameters: { combining: combining.Combining, samples: scenarios.CombiningSamples, checks: scenarios.AccessChecks }
+- Verifies: Deny overrides
+- In: Test
+- Depends on: How rules combine, Decisions to combine, What the library's scenarios check
+
+### Deny unless permit, played
+
+Scenario · `CombinedDenyUnlessPermit` · **held**
+
+- Owner: trame
+- Parameters: { combining: combining.Combining, samples: scenarios.CombiningSamples, checks: scenarios.AccessChecks }
+- Verifies: Deny unless permit
+- In: Deny unless permit
+- Depends on: How rules combine, Decisions to combine, What the library's scenarios check
+
+### First applicable, played
+
+Scenario · `CombinedFirstApplicable` · **held**
+
+- Owner: trame
+- Parameters: { combining: combining.Combining, samples: scenarios.CombiningSamples, checks: scenarios.AccessChecks }
+- Verifies: First applicable
+- In: First applicable
+- Depends on: How rules combine, Decisions to combine, What the library's scenarios check
+
+### Permit overrides, played
+
+Scenario · `CombinedPermitOverrides` · **held**
+
+- Owner: trame
+- Parameters: { combining: combining.Combining, samples: scenarios.CombiningSamples, checks: scenarios.AccessChecks }
+- Verifies: Permit overrides
+- In: Permit overrides
+- Depends on: How rules combine, Decisions to combine, What the library's scenarios check
+
+### Permit unless deny, played
+
+Scenario · `CombinedPermitUnlessDeny` · **held**
+
+- Owner: trame
+- Parameters: { combining: combining.Combining, samples: scenarios.CombiningSamples, checks: scenarios.AccessChecks }
+- Verifies: Permit unless deny
+- In: Permit unless deny
+- Depends on: How rules combine, Decisions to combine, What the library's scenarios check
+
+### Rules that guard a call
+
+Scenario · `GuardsDecideTheCall` · **held**
+
+- Owner: trame
+- Parameters: { accounts: accounts.Accounts, admission: admission.CallerAdmission, data: scenarios.AccessData, http: std/web.Http, checks: scenarios.AccessChecks }
+- Verifies: Admitted by identity and roles, Deny overrides
+- In: Test
+- Depends on: The accounts a product keeps, The admission, What the scenarios give, What the library's scenarios check
+
 ### A provider identifies its people
 
 Scenario · `ProviderIdentifiesItsPeople` · **held**
@@ -461,6 +777,16 @@ Scenario · `ProviderIdentifiesItsPeople` · **held**
 - Verifies: Identified by the provider, The token a request carries, The provider's keys, in memory, The provider of the scenarios, Admitted by identity and roles
 - In: A provider
 - Depends on: The admission, A provider's sample, What the library's scenarios check
+
+### Relations follow the model
+
+Scenario · `RelationsFollowTheModel` · **held**
+
+- Owner: trame
+- Parameters: { relations: relations.Relations, samples: scenarios.RelationSamples, checks: scenarios.AccessChecks }
+- Verifies: Relations checked here, The model the scenarios follow
+- In: Test
+- Depends on: Relations, Relations of the scenarios, What the library's scenarios check
 
 ## Access · SDLC
 

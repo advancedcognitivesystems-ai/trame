@@ -73,6 +73,10 @@ The public keys a provider signs its tokens with.
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | [The provider's keys, in memory](scenarios.md#KeysInMemory) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [Test](scenarios.md#Test) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
@@ -114,6 +118,10 @@ The settings of identification by a provider: a product answers them with its ow
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | [The provider of the scenarios](scenarios.md#ScenarioProvider) | [A provider in memory](scenarios.md#ProviderInMemory) |
 | [Test](scenarios.md#Test) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |

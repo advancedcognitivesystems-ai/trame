@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 6 of 7 obligations hold.**
+> **The next version does not ship yet: 16 of 17 obligations hold.**
 
 For the target version.
 
@@ -16,12 +16,22 @@ Run elsewhere by [The pull requests' workflow](sdlc.md#PullRequestWorkflow), wri
 flowchart TB
   n0["The library of access<br/><small>Artefact</small>"]:::unknown
   n1["Who calls is checked before the body<br/><small>Architecture decision</small>"]:::held
-  n2["Played on what a product runs<br/><small>Architecture decision</small>"]:::held
-  n3["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
-  n4["Accounts identify their people<br/><small>Scenario</small>"]:::held
-  n5["A provider identifies its people<br/><small>Scenario</small>"]:::held
-  n6["The next version<br/><small>Shipment</small>"]:::unknown
-  n6 -->|Ships| n0
+  n2["How rules combine is the product's strategy<br/><small>Architecture decision</small>"]:::held
+  n3["Relations as Zanzibar keeps them<br/><small>Architecture decision</small>"]:::held
+  n4["Played on what a product runs<br/><small>Architecture decision</small>"]:::held
+  n5["Every algorithm is played<br/><small>Architecture decision</small>"]:::held
+  n6["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+  n7["Accounts identify their people<br/><small>Scenario</small>"]:::held
+  n8["Rules that guard a call<br/><small>Scenario</small>"]:::held
+  n9["A provider identifies its people<br/><small>Scenario</small>"]:::held
+  n10["Deny overrides, played<br/><small>Scenario</small>"]:::held
+  n11["Deny unless permit, played<br/><small>Scenario</small>"]:::held
+  n12["First applicable, played<br/><small>Scenario</small>"]:::held
+  n13["Permit overrides, played<br/><small>Scenario</small>"]:::held
+  n14["Permit unless deny, played<br/><small>Scenario</small>"]:::held
+  n15["Relations follow the model<br/><small>Scenario</small>"]:::held
+  n16["The next version<br/><small>Shipment</small>"]:::unknown
+  n16 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -37,11 +47,21 @@ flowchart TB
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The library of access](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 7 December 2026 by claude  |
 | 4 | prove | [Who calls is checked before the body](admission.md#CheckedBeforeTheBody) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
-| 5 | prove | [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Accounts on a database in memory](scenarios.md#AccountsInMemory) | **held** |  |
-| 6 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 7 December 2026 by claude  |
-| 7 | prove | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Accounts as records](accounts.md#AccountsAsRecords) | **held** |  |
-| 8 | prove | [A provider identifies its people](scenarios.md#ProviderIdentifiesItsPeople) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
-| 9 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-54508e80.json` |
+| 5 | prove | [How rules combine is the product's strategy](combining.md#CombiningChosenByTheProduct) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [How rules combine](combining.md#Combining) | **held** |  |
+| 6 | prove | [Relations as Zanzibar keeps them](relations.md#RelationsAsZanzibar) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Relations](relations.md#Relations) | **held** |  |
+| 7 | prove | [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Accounts on a database in memory](scenarios.md#AccountsInMemory) | **held** |  |
+| 8 | prove | [Every algorithm is played](scenarios.md#EachAlgorithmPlayed) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed) | **held** |  |
+| 9 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 7 December 2026 by claude  |
+| 10 | prove | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Accounts as records](accounts.md#AccountsAsRecords) | **held** |  |
+| 11 | prove | [Rules that guard a call](scenarios.md#GuardsDecideTheCall) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
+| 12 | prove | [A provider identifies its people](scenarios.md#ProviderIdentifiesItsPeople) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Admitted by identity and roles](admission.md#AdmittedByRoles) | **held** |  |
+| 13 | prove | [Deny overrides, played](scenarios.md#CombinedDenyOverrides) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Deny overrides](combining.md#DenyOverrides) | **held** |  |
+| 14 | prove | [Deny unless permit, played](scenarios.md#CombinedDenyUnlessPermit) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Deny unless permit](combining.md#DenyUnlessPermit) | **held** |  |
+| 15 | prove | [First applicable, played](scenarios.md#CombinedFirstApplicable) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [First applicable](combining.md#FirstApplicable) | **held** |  |
+| 16 | prove | [Permit overrides, played](scenarios.md#CombinedPermitOverrides) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Permit overrides](combining.md#PermitOverrides) | **held** |  |
+| 17 | prove | [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Permit unless deny](combining.md#PermitUnlessDeny) | **held** |  |
+| 18 | prove | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Relations checked here](relations.md#RelationsHere) | **held** |  |
+| 19 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-54508e80.json` |
 
 `trame ship NextVersion --by <name>`
 

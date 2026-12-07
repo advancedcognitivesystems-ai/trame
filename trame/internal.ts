@@ -330,10 +330,13 @@ export const frozen = {
     return provide(declared(n) as never, frozenContext() as never)
   },
   /** Starts a component with its dependencies and its entry points already built. */
-  async start(n: AnyNode, deps: Record<string, unknown>, entries: { title: string; fields: Record<string, unknown>; value: unknown }[]): Promise<unknown> {
+  async start(
+    n: AnyNode, deps: Record<string, unknown>, entries: { title: string; fields: Record<string, unknown>; value: unknown; guards?: readonly unknown[] }[],
+  ): Promise<unknown> {
     const start = meta(n).def.start
     if (!start) throw new Error(`"${refOf(n)}" cannot start`)
-    const nodes = entries.map((e) => ({ node: { title: e.title, field: (p: string) => e.fields[p] } as never, value: e.value }))
+    // The rules that guard an entry point, wired in the order its guards say (since g154): the component hands them on.
+    const nodes = entries.map((e) => ({ node: { title: e.title, field: (p: string) => e.fields[p] } as never, value: e.value, guards: e.guards }))
     return start(declared(n) as never, nodes, frozenContext(deps) as never)
   },
 }

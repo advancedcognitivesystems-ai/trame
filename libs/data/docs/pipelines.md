@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 11 of 12 obligations hold.**
+> **The next version does not ship yet: 12 of 13 obligations hold.**
 
 For the target version.
 
@@ -23,11 +23,12 @@ flowchart TB
   n6["Records kept in SQL<br/><small>Scenario</small>"]:::held
   n7["PostgreSQL's statements<br/><small>Scenario</small>"]:::held
   n8["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
-  n9["Records seeded<br/><small>Scenario</small>"]:::held
-  n10["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
-  n11["The next version<br/><small>Shipment</small>"]:::unknown
-  n1 -->|Applied by| n10
-  n11 -->|Ships| n0
+  n9["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
+  n10["Records seeded<br/><small>Scenario</small>"]:::held
+  n11["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
+  n12["The next version<br/><small>Shipment</small>"]:::unknown
+  n1 -->|Applied by| n11
+  n12 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -50,9 +51,10 @@ flowchart TB
 | 9 | prove | [Records kept in SQL](scenarios.md#RecordsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
 | 10 | prove | [PostgreSQL's statements](scenarios.md#PostgresStatements) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [PostgreSQL's tables](records.md#PostgresTables) | **held** |  |
 | 11 | prove | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
-| 12 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
-| 13 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 14 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 6 December 2026 by claude `evidence/shipments/NextVersion-2026-12-06-4262fb1e.json` |
+| 12 | prove | [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
+| 13 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
+| 14 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 15 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 6 December 2026 by claude `evidence/shipments/NextVersion-2026-12-06-4262fb1e.json` |
 
 `trame ship NextVersion --by <name>`
 

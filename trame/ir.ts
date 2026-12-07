@@ -143,6 +143,10 @@ export const HoleCode = {
   audienceCarriesUnknown: "audience-carries-unknown",
   audienceNotIdentified: "audience-not-identified",
   audienceAdmitsUnidentified: "audience-admits-unidentified",
+  /** A guard of an entry point whose rule is not a rule of the graph (a requirement), since g154. */
+  guardNotARule: "guard-not-a-rule",
+  /** Guards on an entry point whose audience identifies nobody: no admission runs them, since g154. */
+  guardsWithoutCaller: "guards-without-caller",
   // Standards, quantities, words, the languages code is written in.
   quantityWithoutUnit: "quantity-without-unit",
   translationSameLanguage: "translation-same-language",
@@ -525,7 +529,14 @@ export const PolicyEdge = { obligations: "obligations" } as const
  * What an entry point says, and what the assembly writes of it into a program: its trigger, and what its audience asks of
  * its callers (since g153), which the program reads before the body.
  */
-export const EntryField = { trigger: "trigger", admitted: "admitted" } as const
+export const EntryField = { trigger: "trigger", admitted: "admitted", guards: "guards" } as const
+
+/**
+ * What a guard of an entry point does when its rule applies (C7, since g154), as XACML 3.0 names a rule's effect: it
+ * permits the call, or denies it. How the effects of an entry's guards combine is a strategy the product chooses.
+ */
+export const GuardEffect = { permit: "permit", deny: "deny" } as const
+export type GuardEffect = (typeof GuardEffect)[keyof typeof GuardEffect]
 /** A port that is an extension point (since g120): every realization chosen answers it, in order; the engine reads it. */
 export const PortField = { extension: "extension" } as const
 
@@ -554,6 +565,11 @@ export interface Admitted {
   readonly carries: readonly Identity[]
   readonly admits: readonly string[]
   readonly everyOwner: boolean
+  /**
+   * The guards of the entry point, in their order (C7, since g154): each rule by its reference and its effect. The
+   * program hands the admission each rule wired, in the same order.
+   */
+  readonly guards?: readonly { readonly effect: GuardEffect; readonly rule: string }[]
 }
 
 /** Who calls, once admitted (since g153): what identifies them, and the roles they hold. */

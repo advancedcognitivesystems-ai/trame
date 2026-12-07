@@ -2,53 +2,56 @@
 
 *What answers each port in each environment on 7 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **8 technical choices for 39 ports, in 4 environments**
+> **12 technical choices for 42 ports, in 8 environments**
 
-| Port | Test | A provider | Local | Browser |
-|---|---|---|---|---|
-| [Passwords](accounts.md#Passwords) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | — | — | — |
-| [The tokens of sessions](accounts.md#SessionTokens) | [Tokens drawn by Node.js](accounts.md#RandomTokens) | — | — | — |
-| [How a product's sessions are](accounts.md#SessionSettings) | [Sessions of the scenarios](scenarios.md#ScenarioSessions) | — | — | — |
-| [The accounts a product keeps](accounts.md#Accounts) | [Accounts as records](accounts.md#AccountsAsRecords) | — | — | — |
-| [The admission](admission.md#CallerAdmission) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | — | — |
-| [Who calls](identification.md#Identification) | [Identified by a session](accounts.md#BySession) | [Identified by the provider](provider.md#ByProvider) | — | — |
-| [The provider a product trusts](provider.md#ProviderSettings) | — | [The provider of the scenarios](scenarios.md#ScenarioProvider) | — | — |
-| [The provider's keys](provider.md#ProviderKeys) | — | [The provider's keys, in memory](scenarios.md#KeysInMemory) | — | — |
-| [A database of SQL](../.trame/data/docs/records.md#SqlDatabase) | [SQLite in memory](../.trame/data/docs/records.md#SqliteInMemory) | — | — | — |
-| [A dialect of SQL, for tables](../.trame/data/docs/records.md#TableDialect) | [SQLite's tables](../.trame/data/docs/records.md#SqliteTables) | — | — | — |
-| [What a new table starts with](../.trame/data/docs/records.md#InitialRecords) | [No records to start with](../.trame/data/docs/records.md#StartEmpty) | — | — | — |
-| [Records](../.trame/data/docs/records.md#Records) | [Records in SQL](../.trame/data/docs/records.md#RecordsInSql) | — | — | — |
-| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
-| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
-| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
-| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
-| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | — | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
-| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
-| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | — | — | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
-| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | — | — | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
-| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | — | — | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
-| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | — | — | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
-| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | — | — | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
-| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | — | — | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
-| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
-| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
-| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
-| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | — | — | — |
-| [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | — | — |
-| [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
-| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
-| [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
-| [The clock](../.trame/std/docs/running.md#TheClock) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
-| [Timers](../.trame/std/docs/running.md#Waiting) | — | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
-| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
-| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | — | — | [The standard output](../.trame/std/docs/running.md#StandardOutput) | — |
-| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
-| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
-| [Project files](../.trame/std/docs/tooling.md#Files) | — | — | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
+| Port | Test | A provider | Permit overrides | First applicable | Deny unless permit | Permit unless deny | Local | Browser |
+|---|---|---|---|---|---|---|---|---|
+| [Passwords](accounts.md#Passwords) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | — | — | — | — | — | — | — |
+| [The tokens of sessions](accounts.md#SessionTokens) | [Tokens drawn by Node.js](accounts.md#RandomTokens) | — | — | — | — | — | — | — |
+| [How a product's sessions are](accounts.md#SessionSettings) | [Sessions of the scenarios](scenarios.md#ScenarioSessions) | — | — | — | — | — | — | — |
+| [The accounts a product keeps](accounts.md#Accounts) | [Accounts as records](accounts.md#AccountsAsRecords) | — | — | — | — | — | — | — |
+| [The admission](admission.md#CallerAdmission) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | — | — | — | — | — | — |
+| [How rules combine](combining.md#Combining) | [Deny overrides](combining.md#DenyOverrides) | [Deny overrides](combining.md#DenyOverrides) | [Permit overrides](combining.md#PermitOverrides) | [First applicable](combining.md#FirstApplicable) | [Deny unless permit](combining.md#DenyUnlessPermit) | [Permit unless deny](combining.md#PermitUnlessDeny) | — | — |
+| [Who calls](identification.md#Identification) | [Identified by a session](accounts.md#BySession) | [Identified by the provider](provider.md#ByProvider) | — | — | — | — | — | — |
+| [The provider a product trusts](provider.md#ProviderSettings) | — | [The provider of the scenarios](scenarios.md#ScenarioProvider) | — | — | — | — | — | — |
+| [The provider's keys](provider.md#ProviderKeys) | — | [The provider's keys, in memory](scenarios.md#KeysInMemory) | — | — | — | — | — | — |
+| [The product's model of relations](relations.md#RelationsModel) | [The model the scenarios follow](scenarios.md#ScenarioModel) | — | — | — | — | — | — | — |
+| [Relations](relations.md#Relations) | [Relations checked here](relations.md#RelationsHere) | — | — | — | — | — | — | — |
+| [A database of SQL](../.trame/data/docs/records.md#SqlDatabase) | [SQLite in memory](../.trame/data/docs/records.md#SqliteInMemory) | — | — | — | — | — | — | — |
+| [A dialect of SQL, for tables](../.trame/data/docs/records.md#TableDialect) | [SQLite's tables](../.trame/data/docs/records.md#SqliteTables) | — | — | — | — | — | — | — |
+| [What a new table starts with](../.trame/data/docs/records.md#InitialRecords) | [No records to start with](../.trame/data/docs/records.md#StartEmpty) | — | — | — | — | — | — | — |
+| [Records](../.trame/data/docs/records.md#Records) | [Records in SQL](../.trame/data/docs/records.md#RecordsInSql) | — | — | — | — | — | — | — |
+| [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | — | — | — | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | — | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | — | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../.trame/documents/docs/browser.md#PageAmendments) | — | — | — | — | — | — | — | [Amendments sent to trame dev](../.trame/documents/docs/browser.md#BrowserAmendments) |
+| [Evidence from the page](../.trame/documents/docs/browser.md#PageEvidence) | — | — | — | — | — | — | — | [Evidence sent to trame dev](../.trame/documents/docs/browser.md#BrowserEvidence) |
+| [Decompression](../.trame/documents/docs/browser.md#Decompression) | — | — | — | — | — | — | — | [The browser's gzip](../.trame/documents/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) | — | — | — | — | — | — | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) | [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) | — | — | — | — | — | — | [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64) | — |
+| [The page's style sheets](../.trame/documents/docs/page.md#PageSheets) | — | — | — | — | — | — | [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary) | — |
+| [Syntax of the documents written as files](../.trame/documents/docs/rendering.md#FileSyntax) | — | — | — | — | — | — | [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax) | — |
+| [Syntax of the terminal](../.trame/documents/docs/rendering.md#TerminalSyntax) | — | — | — | — | — | — | [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax) | — |
+| [Figures of the documents written as files](../.trame/documents/docs/rendering.md#FileFigures) | — | — | — | — | — | — | [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams) | — |
+| [Figures of the terminal](../.trame/documents/docs/rendering.md#TerminalFigures) | — | — | — | — | — | — | [Figures as text](../.trame/documents/docs/rendering.md#TextFigures) | — |
+| [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | — | — | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
+| [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | — | — | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
+| [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | — | — | — | — | — | — | — |
+| [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | — | — | — | — | — | — |
+| [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | — | — | — | — | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
+| [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | — | — | — | — | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
+| [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | — | — | — | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
+| [The clock](../.trame/std/docs/running.md#TheClock) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | — | — | — | — | [The machine's clock](../.trame/std/docs/running.md#MachineClock) | — |
+| [Timers](../.trame/std/docs/running.md#Waiting) | — | — | — | — | — | — | [The machine's timers](../.trame/std/docs/running.md#MachineTimers) | — |
+| [Serving HTTP](../.trame/std/docs/running.md#HttpServing) | — | — | — | — | — | — | [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing) | — |
+| [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) | — | — | — | — | — | — | [The standard output](../.trame/std/docs/running.md#StandardOutput) | — |
+| [Commands of a program](../.trame/std/docs/tooling.md#ProgramCommands) | — | — | — | — | — | — | [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine) | — |
+| [Formats of an answer](../.trame/std/docs/tooling.md#AnswerFormats) | — | — | — | — | — | — | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson) | — |
+| [Project files](../.trame/std/docs/tooling.md#Files) | — | — | — | — | — | — | [The machine's files](../.trame/std/docs/tooling.md#MachineFiles) | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [Accounts on a database in memory](scenarios.md#AccountsInMemory), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [Accounts on a database in memory](scenarios.md#AccountsInMemory), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Each algorithm where it is played](scenarios.md#PermitOverridesPlayed), [First applicable, where it is played](scenarios.md#FirstApplicablePlayed), [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed), [Permit unless deny, where it is played](scenarios.md#PermitUnlessDenyPlayed), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings) |
 | [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [Hashed and drawn for real](scenarios.md#HashedForReal), [Signatures checked for real](scenarios.md#SignaturesForReal), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../.trame/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 
 ## Access · Scenarios
@@ -57,7 +60,7 @@
 
 ### Judged as the language says
 
-`LanguageJudgment` · `src/scenarios.ts:47` · status: **held**
+`LanguageJudgment` · `src/scenarios.ts:51` · status: **held**
 
 Where the library's build evaluates, it raises nothing.
 
@@ -80,7 +83,7 @@ Context: The library raises nothing the language does not.
 
 ### Accounts on a database in memory
 
-`AccountsInMemory` · `src/scenarios.ts:57` · status: **held**
+`AccountsInMemory` · `src/scenarios.ts:61` · status: **held**
 
 The records of the scenarios in SQL, tables made empty; the clock stopped; the caller kept in memory; the accounts, the sessions and the admission as a product keeps them.
 
@@ -91,16 +94,18 @@ In [Test](scenarios.md#Test):
 | [The accounts a product keeps](accounts.md#Accounts) | [Accounts as records](accounts.md#AccountsAsRecords) | a function |
 | [Who calls](identification.md#Identification) | [Identified by a session](accounts.md#BySession) | a function |
 | [The admission](admission.md#CallerAdmission) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | a function |
+| [How rules combine](combining.md#Combining) | [Deny overrides](combining.md#DenyOverrides) | a function |
 | [Records](../.trame/data/docs/records.md#Records) | [Records in SQL](../.trame/data/docs/records.md#RecordsInSql) | a function |
 | [A dialect of SQL, for tables](../.trame/data/docs/records.md#TableDialect) | [SQLite's tables](../.trame/data/docs/records.md#SqliteTables) | a function |
 | [What a new table starts with](../.trame/data/docs/records.md#InitialRecords) | [No records to start with](../.trame/data/docs/records.md#StartEmpty) | a function |
+| [Relations](relations.md#Relations) | [Relations checked here](relations.md#RelationsHere) | a function |
 | [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | a function |
 | [The clock](../.trame/std/docs/running.md#TheClock) | [A clock stopped](../.trame/std/docs/running.md#ClockStopped) | a function |
 
 Context: What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory.
 
 - Decided by: trame
-- Chooses: [Records in SQL](../.trame/data/docs/records.md#RecordsInSql), [SQLite's tables](../.trame/data/docs/records.md#SqliteTables), [No records to start with](../.trame/data/docs/records.md#StartEmpty), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory), [Accounts as records](accounts.md#AccountsAsRecords), [Identified by a session](accounts.md#BySession), [Admitted by identity and roles](admission.md#AdmittedByRoles)
+- Chooses: [Records in SQL](../.trame/data/docs/records.md#RecordsInSql), [SQLite's tables](../.trame/data/docs/records.md#SqliteTables), [No records to start with](../.trame/data/docs/records.md#StartEmpty), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory), [Accounts as records](accounts.md#AccountsAsRecords), [Identified by a session](accounts.md#BySession), [Admitted by identity and roles](admission.md#AdmittedByRoles), [Deny overrides](combining.md#DenyOverrides), [Relations checked here](relations.md#RelationsHere)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Callers known](product.md#CallersKnown)
@@ -110,7 +115,7 @@ Context: What identifies a caller is played as a product keeps it: only the cloc
 
 ### Hashed and drawn for real
 
-`HashedForReal` · `src/scenarios.ts:70` · status: **held**
+`HashedForReal` · `src/scenarios.ts:74` · status: **held**
 
 Node.js's scrypt and random source where the scenarios run, and SQLite in memory: what a product runs, but the disk.
 
@@ -135,7 +140,7 @@ Context: A double of the hashing would agree with the scenarios whatever Node.js
 
 ### A provider in memory
 
-`ProviderInMemory` · `src/scenarios.ts:142` · status: **held**
+`ProviderInMemory` · `src/scenarios.ts:146` · status: **held**
 
 Its keys and settings the sample's; the clock stopped, the caller kept in memory, the admission a product's.
 
@@ -144,6 +149,7 @@ In [A provider](scenarios.md#ProviderTest):
 | Port | Answered by | Which is |
 |---|---|---|
 | [The admission](admission.md#CallerAdmission) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | a function |
+| [How rules combine](combining.md#Combining) | [Deny overrides](combining.md#DenyOverrides) | a function |
 | [The provider's keys](provider.md#ProviderKeys) | [The provider's keys, in memory](scenarios.md#KeysInMemory) | a function |
 | [The provider a product trusts](provider.md#ProviderSettings) | [The provider of the scenarios](scenarios.md#ScenarioProvider) | a function |
 | [Who calls](../.trame/std/docs/access.md#TheCaller) | [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory) | a function |
@@ -152,7 +158,7 @@ In [A provider](scenarios.md#ProviderTest):
 Context: A provider's tokens are checked as a product checks them: only its keys are given.
 
 - Decided by: trame
-- Chooses: [The provider's keys, in memory](scenarios.md#KeysInMemory), [The provider of the scenarios](scenarios.md#ScenarioProvider), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory), [Admitted by identity and roles](admission.md#AdmittedByRoles)
+- Chooses: [The provider's keys, in memory](scenarios.md#KeysInMemory), [The provider of the scenarios](scenarios.md#ScenarioProvider), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [The caller kept in memory](../.trame/std/docs/access.md#CallerInMemory), [Admitted by identity and roles](admission.md#AdmittedByRoles), [Deny overrides](combining.md#DenyOverrides)
 - In: [A provider](scenarios.md#ProviderTest)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Callers known](product.md#CallersKnown)
@@ -162,7 +168,7 @@ Context: A provider's tokens are checked as a product checks them: only its keys
 
 ### Signatures checked for real
 
-`SignaturesForReal` · `src/scenarios.ts:155` · status: **held**
+`SignaturesForReal` · `src/scenarios.ts:159` · status: **held**
 
 A provider's tokens checked by Node.js's verification of signatures, where its sample is played.
 
@@ -185,24 +191,111 @@ Context: A double of the verification would agree with the scenarios whatever No
 
 ### The scenarios' settings
 
-`ScenarioSettings` · `src/scenarios.ts:168` · status: **held**
+`ScenarioSettings` · `src/scenarios.ts:210` · status: **held**
 
-Where the scenarios run, the accounts' settings are theirs.
+Where the scenarios run, the accounts' settings and the model of the relations are theirs.
 
 In [Test](scenarios.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
+| [The product's model of relations](relations.md#RelationsModel) | [The model the scenarios follow](scenarios.md#ScenarioModel) | a function |
 | [How a product's sessions are](accounts.md#SessionSettings) | [Sessions of the scenarios](scenarios.md#ScenarioSessions) | a function |
 
 Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
 
 - Decided by: trame
-- Chooses: [Sessions of the scenarios](scenarios.md#ScenarioSessions)
+- Chooses: [Sessions of the scenarios](scenarios.md#ScenarioSessions), [The model the scenarios follow](scenarios.md#ScenarioModel)
 - In: [Test](scenarios.md#Test)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Callers known](product.md#CallersKnown)
 - Applies: [Played on what a product runs](scenarios.md#PlayedAsAProductRuns)
+
+<a id="PermitOverridesPlayed"></a>
+
+### Each algorithm where it is played
+
+`PermitOverridesPlayed` · `src/scenarios.ts:489` · status: **held**
+
+Each rule-combining algorithm of XACML 3.0 chosen in an environment of its own, where its scenario plays it.
+
+In [Permit overrides](scenarios.md#PermitFirst):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How rules combine](combining.md#Combining) | [Permit overrides](combining.md#PermitOverrides) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Permit overrides](combining.md#PermitOverrides)
+- In: [Permit overrides](scenarios.md#PermitFirst)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [Callers known](product.md#CallersKnown)
+- Applies: [Every algorithm is played](scenarios.md#EachAlgorithmPlayed)
+
+<a id="FirstApplicablePlayed"></a>
+
+### First applicable, where it is played
+
+`FirstApplicablePlayed` · `src/scenarios.ts:491` · status: **held**
+
+In [First applicable](scenarios.md#FirstOne):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How rules combine](combining.md#Combining) | [First applicable](combining.md#FirstApplicable) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [First applicable](combining.md#FirstApplicable)
+- In: [First applicable](scenarios.md#FirstOne)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [Callers known](product.md#CallersKnown)
+- Applies: [Every algorithm is played](scenarios.md#EachAlgorithmPlayed)
+
+<a id="DenyUnlessPermitPlayed"></a>
+
+### Deny unless permit, where it is played
+
+`DenyUnlessPermitPlayed` · `src/scenarios.ts:493` · status: **held**
+
+In [Deny unless permit](scenarios.md#DeniedUnlessPermitted):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How rules combine](combining.md#Combining) | [Deny unless permit](combining.md#DenyUnlessPermit) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Deny unless permit](combining.md#DenyUnlessPermit)
+- In: [Deny unless permit](scenarios.md#DeniedUnlessPermitted)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [Callers known](product.md#CallersKnown)
+- Applies: [Every algorithm is played](scenarios.md#EachAlgorithmPlayed)
+
+<a id="PermitUnlessDenyPlayed"></a>
+
+### Permit unless deny, where it is played
+
+`PermitUnlessDenyPlayed` · `src/scenarios.ts:495` · status: **held**
+
+In [Permit unless deny](scenarios.md#PermittedUnlessDenied):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How rules combine](combining.md#Combining) | [Permit unless deny](combining.md#PermitUnlessDeny) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Permit unless deny](combining.md#PermitUnlessDeny)
+- In: [Permit unless deny](scenarios.md#PermittedUnlessDenied)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [Callers known](product.md#CallersKnown)
+- Applies: [Every algorithm is played](scenarios.md#EachAlgorithmPlayed)
 
 ## Access · What it takes
 

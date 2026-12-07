@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 94 |
+| trame | 0 | 0 | 2 | 96 |
 
 <a id="trame"></a>
 
@@ -67,6 +67,7 @@
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | Environment |  |
 | [Records kept in SQL](scenarios.md#RecordsKept) | Scenario | **held** |
 | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | Scenario | **held** |
+| [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | Scenario | **held** |
 | [Records seeded](scenarios.md#RecordsSeeded) | Scenario | **held** |
 | [Tables seeded, in memory](scenarios.md#SeededForScenarios) | Technical choice | **held** |
 | [Seeded tables](scenarios.md#SeededTables) | Environment |  |
@@ -86,6 +87,7 @@
 | [A loan](shelves.md#Loan) | Entity | **held** |
 | [Shelves](shelves.md#Shelves) | Vocabulary |  |
 | [A column added](sql.md#AddColumn) | Syntax element | **held** |
+| [Conditions together](sql.md#AllConditions) | Syntax element | **held** |
 | [Column definition](sql.md#ColumnDefinition) | Syntax element | **held** |
 | [Condition on a column](sql.md#ColumnEquals) | Syntax element | **held** |
 | [A column with no value](sql.md#ColumnIsNull) | Syntax element | **held** |

@@ -30,20 +30,21 @@ Source: Trame, the prelude (trame/internal.ts: frozen)
 | `title` | `title` | The title of an entry point, given to start |
 | `fields` | `fields` | The simple fields of an entry point, which the kind of the component reads |
 | `entry` | `value` | What an entry point is, once built |
+| `guards` | `guards` | The rules that guard an entry point, built, in the order of its guards (since g154) |
 | `address` | `address` | What start gives back when the component answers somewhere |
 | `code` | `code` | What start gives back when the component ends with an exit code |
 | `leading` | `leading` | The prelude's module that leads the names of packages for a program Node.js runs (since g99) |
 | `lead` | `lead` | What that module exports: given where the names lead and the launcher's URL, it leads them |
 
 - Maintained by: trame
-- Used by: [A component assembled](command-scenarios.md#ComponentAssembled), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [TypeScript writer](typescript.md#TypeScriptWriter)
+- Used by: [A component assembled](command-scenarios.md#ComponentAssembled), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [TypeScript writer](typescript.md#TypeScriptWriter)
 - Applies: [The prelude: the runtime of the language](principles.md#PreludeLayer)
 
 <a id="TrameCommands"></a>
 
 ### Trame's commands
 
-`TrameCommands` · `src/conventions.ts:159`
+`TrameCommands` · `src/conventions.ts:160`
 
 How a person calls Trame in a terminal: the program, its commands, its options, the formats a view is written in. A word that names no command goes to the fallback command (in Trame: the name of a view); with no command, or an option first, Trame builds.
 
@@ -112,7 +113,7 @@ Source: Trame, its command line (the entry points of commands, in the module com
 
 ### Trame's environment
 
-`TrameEnvironment` · `src/conventions.ts:240`
+`TrameEnvironment` · `src/conventions.ts:241`
 
 The variables of the environment Trame reads.
 
@@ -132,7 +133,7 @@ Source: Trame, the variables of the environment it reads
 
 ### How an amendment is named
 
-`AmendmentNaming` · `src/conventions.ts:144`
+`AmendmentNaming` · `src/conventions.ts:145`
 
 The name of the node it amends, then this word, then a number from the second one on: LateFeeAmendment, LateFeeAmendment2.
 
@@ -148,7 +149,7 @@ The name of the node it amends, then this word, then a number from the second on
 
 ### Default rank
 
-`DefaultRank` · `src/conventions.ts:260`
+`DefaultRank` · `src/conventions.ts:261`
 
 The place of a kind or a view that does not declare one, in documents and lists.
 
@@ -161,7 +162,7 @@ The place of a kind or a view that does not declare one, in documents and lists.
 
 ### Documentation comment
 
-`DocComment` · `src/conventions.ts:267`
+`DocComment` · `src/conventions.ts:268`
 
 What the comment before a declaration says: its first lines are the node's title, the following ones its description. The lines of each are joined into one text, by a space.
 
@@ -178,7 +179,7 @@ What the comment before a declaration says: its first lines are the node's title
 
 ### The commands the engine keeps
 
-`KeptCommands` · `src/conventions.ts:226`
+`KeptCommands` · `src/conventions.ts:227`
 
 The commands that run before a graph exists or can be read, which the engine answers itself whatever the project says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the manifest that lets a graph load. Every other command is the project's to compose: one it has, chosen from a library or its own, replaces the engine's of the same name; a command named like one of these never runs.
 
@@ -304,7 +305,7 @@ What trame init writes: the module that holds the goal the project serves (its n
 
 ### Names of steps
 
-`StepNames` · `src/conventions.ts:254`
+`StepNames` · `src/conventions.ts:255`
 
 When two steps of a wiring plan would take the same name, or a step a name that is taken, the second takes its module as a prefix, with this joint.
 
@@ -319,7 +320,7 @@ When two steps of a wiring plan would take the same name, or a step a name that 
 
 ### Order of the view groups
 
-`ViewGroupOrder` · `src/conventions.ts:274`
+`ViewGroupOrder` · `src/conventions.ts:275`
 
 Where the views of each group come in the list of documents: the documents of the modules first, then the other documents, the figures, the summary, and last the views of a node.
 

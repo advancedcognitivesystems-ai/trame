@@ -21,5 +21,6 @@ export const AccessWords = catalog({
     unidentified: () => "Who calls is not known: sign in, then give the token of your session",
     roleMissing: () => "Calling here takes a role you do not hold",
     identityMissing: () => "Calling here takes being known as what this audience carries (a person, a tenant)",
+    notPermitted: () => "The rules that guard this call do not permit it",
   }),
 })

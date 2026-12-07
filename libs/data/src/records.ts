@@ -15,7 +15,7 @@ import type { Model, StoredDescription, StoredFields, ValueOfFields } from "./ki
 import { Conforms } from "./documents"
 import { DataDescribedOnce } from "./product"
 import {
-  Sqlite, SqliteSql, PostgresSql, SqliteParameter, PostgresParameter, ColumnDefinition, CreateTable, CountRows, CountRowsWhere, InsertRow, SelectRows,
+  Sqlite, SqliteSql, PostgresSql, SqliteParameter, PostgresParameter, ColumnDefinition, CreateTable, CountRows, CountRowsWhere, AllConditions, InsertRow, SelectRows,
   UpdateRows, DeleteRows, AddColumn, RenameColumn, DropColumn, ColumnEquals, ColumnIsNull,
 } from "./sql"
 
@@ -55,6 +55,10 @@ export interface TableStatements {
   count(model: Model, as: string): Command<"read">
   /** The rows whose field holds the value given (since data 0.7.0: a caller's own). */
   countWhere(model: Model, as: string, field: string): Command<"read">
+  /** The rows whose fields hold the values given, in their order (since data 0.8.0). */
+  where(model: Model, fields: readonly string[]): Command<"read">
+  /** The row of a key, removed (since data 0.8.0). */
+  remove(model: Model): Command<"write">
   addColumn(model: Model, field: string): Command<"write">
   renameColumn(model: Model, from: string, to: string): Command<"write">
   dropColumn(model: Model, field: string): Command<"write">
@@ -124,6 +128,10 @@ export interface RecordStore {
   find<F extends StoredFields>(model: Model<F>, key: string): Promise<ValueOfFields<F> | undefined>
   insert<F extends StoredFields>(model: Model<F>, value: ValueOfFields<F>): Promise<void>
   update<F extends StoredFields>(model: Model<F>, key: string, fields: Partial<ValueOfFields<F>>): Promise<void>
+  /** The records whose fields hold the values given (since data 0.8.0): within a caller's scope, their own. */
+  where<F extends StoredFields>(model: Model<F>, equals: Partial<ValueOfFields<F>>): Promise<ValueOfFields<F>[]>
+  /** The record of a key removed (since data 0.8.0): within a caller's scope, only one of their own. */
+  remove(model: Model, key: string): Promise<void>
   count(model: Model): Promise<number>
   transaction<T>(work: () => Promise<T>): Promise<T>
 }
@@ -136,7 +144,9 @@ export interface RecordStore {
  */
 export const Records = port<RecordStore>({
   owner: "trame",
-  declaredEffects: { prepare: ["write"], find: ["read"], insert: ["write"], update: ["write"], count: ["read"], transaction: ["write"] },
+  declaredEffects: {
+    prepare: ["write"], find: ["read"], insert: ["write"], update: ["write"], where: ["read"], remove: ["write"], count: ["read"], transaction: ["write"],
+  },
 })
 
 /**
@@ -285,6 +295,21 @@ export const RecordsInSql = fn({
         }
         await database.write(dialect.update(model, names), ...names.map((f) => written(model, f, (fields as Record<string, unknown>)[f])), key)
       },
+      async where<F extends StoredFields>(model: Model<F>, equals: Partial<ValueOfFields<F>>) {
+        await prepare(model)
+        const names = Object.keys(equals)
+        const rows = await database.read<Record<string, unknown>>(dialect.where(model, names), ...names.map((f) => written(model, f, (equals as Record<string, unknown>)[f])))
+        return rows.map((row) => read(model, row)).filter((value) => conforms(model, value) && theirs(model, value)) as ValueOfFields<F>[]
+      },
+      async remove(model: Model, key: string) {
+        await prepare(model)
+        // A caller removes only their own records.
+        if (ownedBy(model)) {
+          const [row] = await database.read<Record<string, unknown>>(dialect.find(model), key)
+          if (!row || !theirs(model, read(model, row))) return
+        }
+        await database.write(dialect.remove(model), key)
+      },
       async count(model: Model) {
         await prepare(model)
         const owner = ownedBy(model)
@@ -311,7 +336,7 @@ export const SqliteTables = fn({
   serves: [DataDescribedOnce],
   implements: [TableDialect],
   deps: {
-    types: SqliteSql, parameter: SqliteParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows, countRowsWhere: CountRowsWhere,
+    types: SqliteSql, parameter: SqliteParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows, countRowsWhere: CountRowsWhere, allConditions: AllConditions,
     insertRow: InsertRow, selectRows: SelectRows, updateRows: UpdateRows, deleteRows: DeleteRows, addColumn: AddColumn,
     renameColumn: RenameColumn, dropColumn: DropColumn, columnEquals: ColumnEquals, isNull: ColumnIsNull, commands: Commands,
     versions: VersionsTable, counts: Counts,
@@ -328,7 +353,7 @@ export const PostgresTables = fn({
   serves: [DataDescribedOnce],
   implements: [TableDialect],
   deps: {
-    types: PostgresSql, parameter: PostgresParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows, countRowsWhere: CountRowsWhere,
+    types: PostgresSql, parameter: PostgresParameter, definition: ColumnDefinition, createTable: CreateTable, countRows: CountRows, countRowsWhere: CountRowsWhere, allConditions: AllConditions,
     insertRow: InsertRow, selectRows: SelectRows, updateRows: UpdateRows, deleteRows: DeleteRows, addColumn: AddColumn,
     renameColumn: RenameColumn, dropColumn: DropColumn, columnEquals: ColumnEquals, isNull: ColumnIsNull, commands: Commands,
     versions: VersionsTable, counts: Counts,

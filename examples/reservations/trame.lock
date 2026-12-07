@@ -251,6 +251,12 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "messages.RuleChecks": {
+      "messages": "87d0ea7f"
+    },
+    "messages.RuleMessages": {
+      "messages": "605ad147"
+    },
     "messages.ScenarioChecks": {
       "messages": "7f76b3e0"
     },
@@ -305,6 +311,12 @@
       "consequences": "351cd084",
       "rejected": "d67f36f5"
     },
+    "principles.RuledBeforeTheBody": {
+      "statement": "b664bb90",
+      "context": "4cfce588",
+      "consequences": "ab3c7078",
+      "rejected": "5ddf025b"
+    },
     "principles.SdlcWithStd": {
       "statement": "12514505",
       "context": "5613d75a",
@@ -335,9 +347,42 @@
       "consequences": "6a09e667",
       "rejected": "6afea932"
     },
+    "rules.ManagerOfItsStation": {
+      "constants": "6a09e667"
+    },
+    "rules.ModelWords": {
+      "statement": "e28e6c60",
+      "value": "99261c6d",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
+    "rules.NotStartedYet": {
+      "constants": "6a09e667"
+    },
+    "rules.OnAnUltraCharger": {
+      "constants": "6a09e667"
+    },
+    "rules.OurModel": {
+      "constants": "6a09e667"
+    },
+    "rules.ReservationsModel": {
+      "statement": "6213184e",
+      "value": "7c5d3318",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "83d9e374"
+    },
     "scenarios.ScenarioAccounts": {
       "statement": "b9fa2c46",
       "value": "a3f5a472",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioRelations": {
+      "statement": "6c9f143f",
+      "value": "2b22061e",
       "review": "6a09e667",
       "range": "6a09e667",
       "rejected": "6a09e667"

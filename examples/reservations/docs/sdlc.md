@@ -32,7 +32,7 @@
 
 ### How we merge
 
-`HowWeMerge` · `src/sdlc.ts:330` · published
+`HowWeMerge` · `src/sdlc.ts:358` · published
 
 The service's repository, its main branch, merged by a merge commit; what people decide frozen in trame.lock, as Trame publishes it.
 
@@ -52,7 +52,7 @@ The service's repository, its main branch, merged by a merge commit; what people
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:274` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:302` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named reservations, is a check the repository requires; it writes in it the review of the branch (what its declarations not yet published add to those published), and keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -77,7 +77,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name
 
-`PullRequestsOnGitHubAmendment` · `src/sdlc.ts:366` · published
+`PullRequestsOnGitHubAmendment` · `src/sdlc.ts:394` · published
 
 **Not yet in force**: from 5 December 2026
 
@@ -104,18 +104,18 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### The service's SDLC
 
-`ReservationsSdlc` · `src/sdlc.ts:66`
+`ReservationsSdlc` · `src/sdlc.ts:67`
 
 The programs that deploy the service, run by trame ship (or by a person): the first word names the command.
 
-2 entry points: [Grant a role](#GrantRole), [Prepare the storage](#PrepareStorage)
+3 entry points: [Grant a role](#GrantRole), [Prepare the storage](#PrepareStorage), [Relate](#Relate)
 
 - Owner: karim
 - Language: typescript
 - Startup: `exposure` ← [Commands of a program](../../../std/docs/tooling.md#ProgramCommands)
 - Effects: asynchronous, terminal
 - Deployed in: [Local](infra.md#Local)
-- Exposes: [Grant a role](#GrantRole), [Prepare the storage](#PrepareStorage)
+- Exposes: [Grant a role](#GrantRole), [Prepare the storage](#PrepareStorage), [Relate](#Relate)
 
 ## Function
 
@@ -123,7 +123,7 @@ The programs that deploy the service, run by trame ship (or by a person): the fi
 
 ### Our pull requests
 
-`OurPullRequests` · `src/sdlc.ts:341` · status: **unknown** · published
+`OurPullRequests` · `src/sdlc.ts:369` · status: **unknown** · published
 
 As decided, and merged by GitHub once they hold as the pull requests' workflow says: unless they change what people decided; a person merges them when it says nothing.
 
@@ -140,7 +140,7 @@ As decided, and merged by GitHub once they hold as the pull requests' workflow s
 
 ### Grant a role
 
-`GrantRole` · `src/sdlc.ts:113` · status: **held**
+`GrantRole` · `src/sdlc.ts:114` · status: **held**
 
 An operator grants a person a role of the service (support): from their next request, they are admitted where the role is.
 
@@ -158,21 +158,21 @@ Triggered by `command grant`
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Part of: [The service's SDLC](#ReservationsSdlc)
 - For: [The operators](../../../std/docs/access.md#TheOperators)
+- Used by: [What guards a reservation](scenarios.md#GuardedByRules), [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
 - Verified by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
-- Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
 
 <a id="PrepareStorage"></a>
 
 ### Prepare the storage
 
-`PrepareStorage` · `src/sdlc.ts:91` · status: **held**
+`PrepareStorage` · `src/sdlc.ts:92` · status: **held**
 
 Makes the table of each entity the service keeps ready, before the service starts: created with what it starts with, or migrated from the version the previous deployment kept.
 
 Triggered by `command prepare-storage`
 
 - Owner: karim
-- Parameters: `records` ← [Records](../../../libs/data/docs/records.md#Records) · `reservations` ← [A reservation](data.md#KeptReservation) · `refunds` ← [The refund of a cancelled reservation](data.md#KeptRefund) · `accounts` ← [An account](../../../libs/access/docs/accounts.md#Account) · `sessions` ← [A session](../../../libs/access/docs/accounts.md#Session) · `holders` ← [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) · `say` ← [Messages of the API](messages.md#ApiMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
+- Parameters: `records` ← [Records](../../../libs/data/docs/records.md#Records) · `reservations` ← [A reservation](data.md#KeptReservation) · `refunds` ← [The refund of a cancelled reservation](data.md#KeptRefund) · `accounts` ← [An account](../../../libs/access/docs/accounts.md#Account) · `sessions` ← [A session](../../../libs/access/docs/accounts.md#Session) · `holders` ← [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) · `relationships` ← [A relationship](../../../libs/access/docs/relations.md#Relationship) · `say` ← [Messages of the API](messages.md#ApiMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
 - Effects: write
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
@@ -182,13 +182,39 @@ Triggered by `command prepare-storage`
 - Used by: [The storage is prepared](scenarios.md#StoragePrepared)
 - Deploys: [On this machine](#OnThisMachine)
 
+<a id="Relate"></a>
+
+### Relate
+
+`Relate` · `src/sdlc.ts:137` · status: **held**
+
+An operator relates a user to an object, as the service's model of relations names them: a person who manages a station, a reservation at a station.
+
+Triggered by `command relate`
+
+| Argument | Meaning |
+|---|---|
+| `object` | The object, as its type and its identifier: station:geneva |
+| `relation` | A relation of its type in the model: manager |
+| `user` | The user, or a set of users: person:carol |
+
+- Owner: karim
+- Parameters: `relations` ← [Relations](../../../libs/access/docs/relations.md#Relations) · `say` ← [Messages of the rules](messages.md#RuleMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
+- Body: inline, in the declaration
+- Effects: asynchronous, read, write
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Part of: [The service's SDLC](#ReservationsSdlc)
+- For: [The operators](../../../std/docs/access.md#TheOperators)
+- Verified by: [What guards a reservation](scenarios.md#GuardedByRules)
+- Used by: [What guards a reservation](scenarios.md#GuardedByRules)
+
 ## Technical choices
 
 <a id="CommandsOnThisMachine"></a>
 
 ### Commands on this machine
 
-`CommandsOnThisMachine` · `src/sdlc.ts:78` · status: **unknown**
+`CommandsOnThisMachine` · `src/sdlc.ts:79` · status: **unknown**
 
 The programs of the SDLC offer their commands to the engine that runs them, in its own process, as the standard library realizes it: trame ship runs the ones that deploy, a person types one through trame.
 
@@ -210,7 +236,7 @@ Context: trame ship runs the programs that deploy, and a person their commands, 
 
 ### Pull requests opened by the library
 
-`PullRequestsOpened` · `src/sdlc.ts:355` · status: **unknown**
+`PullRequestsOpened` · `src/sdlc.ts:383` · status: **unknown**
 
 The service takes std's pull-request, on the machine, with its own settings; Git's and GitHub's command lines answer it there.
 
@@ -238,7 +264,7 @@ Context: Opening a pull request is the same for every project of a repository on
 
 ### The operators
 
-`Operators` · `src/sdlc.ts:48` · published
+`Operators` · `src/sdlc.ts:49` · published
 
 Who runs the service, and checks by hand what only a machine shows. While Karim is away in December, Léa signs his checks for him (C4): the evidence is his, she is named with it.
 
@@ -257,7 +283,7 @@ Who runs the service, and checks by hand what only a machine shows. While Karim 
 
 ### The program for a laptop
 
-`LocalProgram` · `src/sdlc.ts:60` · status: **unknown**
+`LocalProgram` · `src/sdlc.ts:61` · status: **unknown**
 
 The service assembled for a developer's machine, its database in a file.
 
@@ -273,7 +299,7 @@ The service assembled for a developer's machine, its database in a file.
 
 ### The program for production
 
-`ProductionProgram` · `src/sdlc.ts:54` · status: **unknown**
+`ProductionProgram` · `src/sdlc.ts:55` · status: **unknown**
 
 The service assembled for production: what a release ships.
 
@@ -288,7 +314,7 @@ The service assembled for production: what a release ships.
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:292` · status: **unknown**
+`PullRequestWorkflow` · `src/sdlc.ts:320` · status: **unknown**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, writes the review of the branch in the pull request, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -305,7 +331,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 
 ### The service
 
-`TheService` · `src/sdlc.ts:246` · status: **unknown**
+`TheService` · `src/sdlc.ts:274` · status: **unknown**
 
 The service as its people write it: what a pull request brings into the main branch, all its code.
 
@@ -321,7 +347,7 @@ The service as its people write it: what a pull request brings into the main bra
 
 ### On a laptop
 
-`OnALaptop` · `src/sdlc.ts:152` · status: **unknown**
+`OnALaptop` · `src/sdlc.ts:180` · status: **unknown**
 
 The program for a laptop, run with its database in a file.
 
@@ -336,7 +362,7 @@ The program for a laptop, run with its database in a file.
 
 ### On staging
 
-`OnStaging` · `src/sdlc.ts:136` · status: **unknown**
+`OnStaging` · `src/sdlc.ts:164` · status: **unknown**
 
 The program for production, run on the staging machine with its database and the provider's sandbox: what no scenario in memory can show.
 
@@ -355,7 +381,7 @@ The program for production, run on the staging machine with its database and the
 
 ### Into the main branch
 
-`IntoMain` · `src/sdlc.ts:266` · status: **unknown**
+`IntoMain` · `src/sdlc.ts:294` · status: **unknown**
 
 A pull request into main: it merges once it holds, as the repository's settings say (D1).
 
@@ -376,7 +402,7 @@ Not shipped yet.
 
 ### On this machine
 
-`OnThisMachine` · `src/sdlc.ts:233` · status: **unknown**
+`OnThisMachine` · `src/sdlc.ts:261` · status: **unknown**
 
 The service on a developer's machine, the way of this machine: the program for a laptop built, and its database made ready, migrated from what the previous deployment kept.
 
@@ -391,9 +417,13 @@ The service on a developer's machine, the way of this machine: the program for a
 | [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | **held** | [The code is verified](#CodeVerified), for [Commands](../../../libs/judgment/docs/effects.md#Commands) |
 | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
+| [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Read a reservation](scenarios.md#ReadScenario) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Records seeded](../../../libs/data/docs/scenarios.md#RecordsSeeded) | **held** | [The code is verified](#CodeVerified), for [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) |
 | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
+| [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
+| [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
+| [What guards a reservation](scenarios.md#GuardedByRules) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | **held** | [The code is verified](#CodeVerified), for [Cancellations as records](infra.md#CancellationRecords) |
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | **held** | [The code is verified](#CodeVerified), for [Refund on cancellation](cancellation.md#Refund) |
 | [The storage is prepared](scenarios.md#StoragePrepared) | **held** | [The code is verified](#CodeVerified), for [Prepare the storage](#PrepareStorage) |
@@ -401,9 +431,11 @@ The service on a developer's machine, the way of this machine: the program for a
 | [The language of the documents, written](../../../libs/documents/docs/scenarios.md#LanguageWritten) | **held** | [The code is verified](#CodeVerified), for [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) |
 | [The documents, rendered](../../../libs/documents/docs/scenarios.md#DocumentsRendered) | **held** | [The code is verified](#CodeVerified), for [Common rendering](../../../libs/documents/docs/rendering.md#Common) |
 | [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | **held** | [The code is verified](#CodeVerified), for [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) |
+| [Relations follow the model](../../../libs/access/docs/scenarios.md#RelationsFollowTheModel) | **held** | [The code is verified](#CodeVerified), for [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) |
 | [An account](../../../libs/access/docs/accounts.md#Account) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [A session](../../../libs/access/docs/accounts.md#Session) | **held** | [What the service keeps, migrated](#KeptMigrates) |
+| [A relationship](../../../libs/access/docs/relations.md#Relationship) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [The refund of a cancelled reservation](data.md#KeptRefund) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [A reservation](data.md#KeptReservation) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [A read writes nothing](architecture.md#ReadWithoutWrite) | **held** | [The rules hold](#RulesHeld) |
@@ -422,7 +454,7 @@ Not shipped yet.
 
 ### A release
 
-`Release` · `src/sdlc.ts:226` · status: **unknown**
+`Release` · `src/sdlc.ts:254` · status: **unknown**
 
 The service for its users, the way of a release: the program for production, and the one developers run.
 
@@ -441,12 +473,17 @@ The service for its users, the way of a release: the program for production, and
 | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
 | [Read a reservation](scenarios.md#ReadScenario) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
 | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | **held** | [The code is verified](#CodeVerified), for [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) |
+| [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | **held** | [The code is verified](#CodeVerified), for [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) |
+| [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
+| [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
+| [What guards a reservation](scenarios.md#GuardedByRules) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | **held** | [The code is verified](#CodeVerified), for [Cancellations as records](infra.md#CancellationRecords) |
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | **held** | [The code is verified](#CodeVerified), for [Refund on cancellation](cancellation.md#Refund) |
 | [An entity is described once](../../../libs/data/docs/principles.md#DescribedOnce) | **held** | [The decisions hold](#DecisionsApplied), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
 | [Each caller is kept to their own records](../../../std/docs/access.md#KeptToTheirOwn) | **unknown** | [The decisions hold](#DecisionsApplied), for [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) |
 | [The store keeps each caller to their own records](../../../libs/data/docs/records.md#KeptByTheStore) | **held** | [The decisions hold](#DecisionsApplied), for [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) |
 | [A command that keeps running asks the machine through ports](../../../std/docs/running.md#RunningThroughPorts) | **unknown** | [The decisions hold](#DecisionsApplied), for [The machine's clock](../../../std/docs/running.md#MachineClock) |
+| [How rules combine is the product's strategy](../../../libs/access/docs/combining.md#CombiningChosenByTheProduct) | **held** | [The decisions hold](#DecisionsApplied), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
 | [Who calls is checked before the body](../../../libs/access/docs/admission.md#CheckedBeforeTheBody) | **held** | [The decisions hold](#DecisionsApplied), for [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) |
 | [Secrets stay out of the graph](principles.md#SecretsOutOfTheGraph) | **unknown** | [The decisions hold](#DecisionsApplied), for [Real payment provider](infra.md#HttpPayment) |
 | [A cancellation refunds once](principles.md#RefundOnce) | **held** | [The decisions hold](#DecisionsApplied), for [Key of a cancellation's refund](architecture.md#CancellationKey) |
@@ -475,7 +512,7 @@ Not shipped yet.
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:306` · status: **unknown**
+`RunnersWritten` · `src/sdlc.ts:334` · status: **unknown**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -496,7 +533,7 @@ Not shipped yet.
 
 ### Who calls, identified
 
-`CallersIdentified` · `src/sdlc.ts:206`
+`CallersIdentified` · `src/sdlc.ts:234`
 
 Each audience the service's entry points are for that carries an identity (drivers) is identified where a release runs it: otherwise whoever reaches the service would call as any driver. A gap is said, not yet refused: nothing can identify anyone before C7.
 
@@ -511,7 +548,7 @@ A gap it finds is a warning.
 
 ### The code is verified
 
-`CodeVerified` · `src/sdlc.ts:164`
+`CodeVerified` · `src/sdlc.ts:192`
 
 Every scenario that verifies code the program reaches; an entry point or a function nothing verifies is said.
 
@@ -534,7 +571,7 @@ A gap it finds is a warning.
 
 ### The decisions hold
 
-`DecisionsApplied` · `src/sdlc.ts:176`
+`DecisionsApplied` · `src/sdlc.ts:204`
 
 - Owner: karim
 - Applies the family: [The decisions a shipment applies hold](../../../libs/judgment/docs/obligations.md#Applied)
@@ -545,7 +582,7 @@ A gap it finds is a warning.
 
 ### Every check is signed
 
-`EveryCheck` · `src/sdlc.ts:181`
+`EveryCheck` · `src/sdlc.ts:209`
 
 <details><summary>Its parameters</summary>
 
@@ -564,7 +601,7 @@ A gap it finds is a warning.
 
 ### The requirements of the goal hold
 
-`GoalServed` · `src/sdlc.ts:171`
+`GoalServed` · `src/sdlc.ts:199`
 
 - Owner: karim
 - Applies the family: [The product a shipment serves holds](../../../libs/judgment/docs/obligations.md#Served)
@@ -575,7 +612,7 @@ A gap it finds is a warning.
 
 ### What the service keeps, migrated
 
-`KeptMigrates` · `src/sdlc.ts:198`
+`KeptMigrates` · `src/sdlc.ts:226`
 
 The reservations and the refunds migrate from every version a deployment kept: a step their owner has not decided keeps the shipment, since what drivers reserved and were refunded would be lost.
 
@@ -590,7 +627,7 @@ A gap it finds is an error of the graph.
 
 ### The packages are safe
 
-`PackagesSafe` · `src/sdlc.ts:191`
+`PackagesSafe` · `src/sdlc.ts:219`
 
 - Owner: karim
 - Applies the family: [The packages a shipment uses are safe](../../../libs/judgment/docs/obligations.md#Safe)
@@ -601,7 +638,7 @@ A gap it finds is an error of the graph.
 
 ### What people decided, published
 
-`PublishedBeforeMerging` · `src/sdlc.ts:253`
+`PublishedBeforeMerging` · `src/sdlc.ts:281`
 
 Each part of a declaration people decide (a value, a statement) is published in trame.lock before it merges: what the pull request changes of it is then its review.
 
@@ -616,7 +653,7 @@ A gap it finds is an error of the graph.
 
 ### The rules hold
 
-`RulesHeld` · `src/sdlc.ts:186`
+`RulesHeld` · `src/sdlc.ts:214`
 
 - Owner: karim
 - Applies the family: [The project's rules hold](../../../libs/judgment/docs/obligations.md#Ruled)
@@ -629,7 +666,7 @@ A gap it finds is an error of the graph.
 
 ### The way of this machine
 
-`MachineMode` · `src/sdlc.ts:220`
+`MachineMode` · `src/sdlc.ts:248`
 
 For a developer: the code verified (a gap said), the rules held, what the service keeps migrated.
 
@@ -643,7 +680,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### How a change merges
 
-`MergeMode` · `src/sdlc.ts:260`
+`MergeMode` · `src/sdlc.ts:288`
 
 The way the service takes a change into its main branch: what people decided is published; and the foundations, as always.
 
@@ -657,7 +694,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a release
 
-`ReleaseMode` · `src/sdlc.ts:211`
+`ReleaseMode` · `src/sdlc.ts:239`
 
 And, as every policy, the foundations: no literal in a body, and a sound graph (nothing undecided, no error of the graph).
 

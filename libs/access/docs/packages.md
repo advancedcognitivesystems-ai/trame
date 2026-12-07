@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 The kind entity and the records a product keeps: accounts, sessions and roles are entities, kept each caller to their own records (data 0.7.0).
 
 - Name: `data`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no data
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../data/releases/0.7.0`
+- Its path: `../data/releases/0.8.0`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)
