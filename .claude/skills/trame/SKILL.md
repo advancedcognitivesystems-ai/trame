@@ -137,9 +137,12 @@ The repository's `AGENTS.md` is the full guide; read it first, then keep to this
   keeps what belongs to someone says by which field (`ownedBy: { person: "driver" }`, or `tenant`).
 - Every entry point says who calls it (`for:`), or the build refuses: `Anyone`, `TheSystem` (a schedule or a message
   only), `TheOperators` (the SDLC's programs, every owner's records) from `#std/access`, or the product's own
-  `audience({ owner, carries: [Identity.person], serves })`. An entry point that reaches an owned entity is for an
-  audience carrying that identity; nothing identifies one yet (C7), so the family `Identified` makes it a gap
-  (AGENTS.md, section 5d; `docs/callers.md`).
+  `audience({ owner, carries: [Identity.person], admits: [role], serves })`. An entry point that reaches an owned entity
+  is for an audience carrying that identity. Its component depends on libs/access's admission (`deps: { exposure,
+  admission: CallerAdmission }`): the program checks who calls before the body (401, 403), the body receives
+  `request.caller`, and data's records keep each caller to their own (std's `TheCaller`). Choose how callers are
+  identified per environment (`BySession` with the accounts the product keeps, or `ByProvider`), and
+  `CallerOfTheRequest` where the product runs (AGENTS.md, section 5d; `docs/callers.md`).
 - A rule applies a requirement of `#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with
   its `params`, never a hidden function, and says why: it `serves` a goal, or an ADR applies it.
 - Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/`, `src/releases.ts` or `evidence/` by hand.

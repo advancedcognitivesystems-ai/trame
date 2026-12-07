@@ -1,8 +1,20 @@
 # Journal
 
-*What happened to the project, day by day, the latest first, up to the date of the graph (6 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
+*What happened to the project, day by day, the latest first, up to the date of the graph (7 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **24 days · 0 versions released · 268 pieces of evidence**
+> **25 days · 0 versions released · 282 pieces of evidence**
+
+## 7 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Built | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Shipped | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Built | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Shipped | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 
 ## 6 December 2026
 
@@ -15,6 +27,13 @@
 | Check passed | [The page opens](sdlc.md#PageOpens) | ghalaax, through github-actions |
 | Deployed | [Place the page](sdlc.md#PlaceThePage) | ghalaax, through github-actions |
 | Shipped | [A preview](sdlc.md#Preview) | ghalaax, through github-actions |
+| Built | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Shipped | [The preview's script](sdlc.md#PreviewScript) | claude |
+| Built | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Shipped | [The preview's workflow](sdlc.md#PreviewWorkflow) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The person's breath, kept](settings.md#Breath) | ghalaax, through github-actions |
 
 ## 5 December 2026

@@ -39,6 +39,8 @@ jobs:
       - run: npm ci
         working-directory: libs/documents
       - run: npm ci
+        working-directory: libs/access
+      - run: npm ci
         working-directory: examples/reservations
       - run: npm ci
         working-directory: apps/poselia

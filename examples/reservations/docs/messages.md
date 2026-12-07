@@ -19,9 +19,62 @@ The language of what the service and its scenarios say: British English.
 | tag | en-GB |
 
 - Decided by: karim
-- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Messages of the API](#ApiMessages), [Checks of the scenarios](#ScenarioChecks)
+- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Messages of the API](#ApiMessages), [Checks of the scenarios](#ScenarioChecks)
 
 ## Message catalogs
+
+<a id="AccessChecks"></a>
+
+### Checks of who calls
+
+`AccessChecks` · `src/messages.ts:73` · published
+
+What the scenario of signing in and being admitted checks, as its report says it.
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    signedUpOnce: () => "A driver signs up once: a second account for the same person is refused (409)",
+    signInWithPassword: () => "A wrong password opens no session (401); the right one gives a token",
+    nobodyRefused: () => "Without a token, reading a reservation is refused before the body (401)",
+    ownReservationRead: () => "A driver reads their own reservation, and nobody else's (404, as if it did not exist)",
+    supportNeedsTheRole: () => "Reading any reservation takes the role support (403 without it)",
+    supportReadsAny: () => "Once granted the role, an agent reads any driver's reservation",
+  })
+```
+
+</details>
+
+- Owner: lea
+- Written in: [Language](#Language)
+- Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+
+<a id="AccessMessages"></a>
+
+### Messages of access
+
+`AccessMessages` · `src/messages.ts:57` · published
+
+What the service answers to who signs up, signs in, or is granted a role (C7).
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    accountWanted: () => "an account takes a person and a password",
+    accountTaken: () => "this person has an account already",
+    signInRefused: () => "the person or the password is wrong",
+    granted: (person: string, role: string) => `${person} holds ${role}`,
+    roleUnknown: (roles: readonly string[]) => `A role is one of: ${roles.join(", ")}`,
+  })
+```
+
+</details>
+
+- Owner: karim
+- Written in: [Language](#Language)
+- Used by: [Sign in](api.md#SignIn), [Sign up](api.md#SignUp), [Grant a role](sdlc.md#GrantRole)
 
 <a id="ApiMessages"></a>
 
@@ -49,7 +102,7 @@ What the service answers when it cannot do what it is asked.
 
 - Owner: karim
 - Written in: [Language](#Language)
-- Used by: [Cancel a reservation](api.md#CancelReservation), [Read a reservation](api.md#ReadReservation), [Real payment provider](infra.md#HttpPayment), [Node HTTP server](infra.md#NodeServer), [Production Postgres database](infra.md#PostgresDatabase), [Prepare the storage](sdlc.md#PrepareStorage)
+- Used by: [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Real payment provider](infra.md#HttpPayment), [Node HTTP server](infra.md#NodeServer), [Production Postgres database](infra.md#PostgresDatabase), [Prepare the storage](sdlc.md#PrepareStorage)
 
 <a id="ScenarioChecks"></a>
 

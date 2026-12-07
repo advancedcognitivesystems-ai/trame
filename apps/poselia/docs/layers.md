@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 6 December 2026, ordered by distance to the goals.*
+*The graph in force on 7 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -228,8 +228,8 @@ flowchart TB
     n194["The way of a preview<br/><small>Policy</small>"]:::neutral
     n195["When the preview runs on GitHub, and what it keeps there<br/><small>Decision</small>"]:::neutral
     n196["D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia<br/><small>Amendment</small>"]:::neutral
-    n197["The preview's script<br/><small>Artefact</small>"]:::unknown
-    n198["The preview's workflow<br/><small>Artefact</small>"]:::unknown
+    n197["The preview's script<br/><small>Artefact</small>"]:::held
+    n198["The preview's workflow<br/><small>Artefact</small>"]:::held
     n199["The product holds<br/><small>Obligation</small>"]:::neutral
     n200["The page is checked by programs<br/><small>Obligation</small>"]:::neutral
     n201["Where the public version is shipped from on GitHub<br/><small>Decision</small>"]:::neutral
@@ -240,10 +240,10 @@ flowchart TB
     n206["Who publishes Poselia<br/><small>Role</small>"]:::neutral
     n207["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n208["D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name<br/><small>Amendment</small>"]:::neutral
-    n209["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n209["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n210["Read the public environment<br/><small>Entry point</small>"]:::held
     n211["The rules of the app hold<br/><small>Obligation</small>"]:::neutral
-    n212["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n212["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n213["The evidence of a run on GitHub comes back<br/><small>Architecture decision</small>"]:::unknown
     n214["What the scenarios of the SDLC check<br/><small>Message catalog</small>"]:::neutral
     n215["The SDLC in memory<br/><small>Technical choice</small>"]:::held

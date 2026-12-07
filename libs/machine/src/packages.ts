@@ -9,14 +9,14 @@ import { AskedOnce } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "152", joins: "language", at: "../../generations/g152", serves: [AskedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "153", joins: "language", at: "../../generations/g153", serves: [AskedOnce] })
 
 /**
  * std
  * The library the questions are written with: its extension point MachineNeeds, which they realize, and what it says
  * of the platform and of Git.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.41.1", joins: "library", at: "../../std/releases/0.41.1", serves: [AskedOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.43.0", joins: "library", at: "../../std/releases/0.43.0", serves: [AskedOnce] })
 
 /**
  * The library of continuous integration
@@ -42,4 +42,4 @@ export const People = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "path", at: "../judgment/releases/0.1.0", serves: [AskedOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.3.0", joins: "library", from: "path", at: "../judgment/releases/0.3.0", serves: [AskedOnce] })

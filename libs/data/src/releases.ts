@@ -109,3 +109,16 @@ export const R0_6_0 = release({
   language: "shared",
   serves: [DataDescribedOnce],
 })
+
+/**
+ * Version 0.7.0
+ */
+export const R0_7_0 = release({
+  owner: "trame",
+  version: "0.7.0",
+  date: "2026-12-06",
+  what: "Each caller kept to their own records: RecordsInSql reads std's TheCaller, within a person's scope finds, counts and changes only their records (C7)",
+  fingerprint: "6368cfa38483fdfe",
+  language: "shared",
+  serves: [DataDescribedOnce],
+})

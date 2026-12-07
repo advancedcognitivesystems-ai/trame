@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -831,10 +831,10 @@ Package · `Data`
 
 - Owner: ghalaax
 - Name: data
-- Version: 0.6.0
+- Version: 0.7.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/data/releases/0.6.0
+- Its path: ../../libs/data/releases/0.7.0
 - Serves: Practise yoga on one's own, guided
 
 ### Geometry
@@ -855,10 +855,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.1.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/judgment/releases/0.1.0
+- Its path: ../../libs/judgment/releases/0.3.0
 - Serves: Practise yoga on one's own, guided
 
 ### Trame
@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 152
+- Version: 153
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g152
+- Its path: ../../generations/g153
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.41.1
+- Version: 0.43.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.41.1
+- Its path: ../../std/releases/0.43.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1648,7 +1648,7 @@ Artefact · `PageFile` · **unknown**
 
 ### The preview's script
 
-Artefact · `PreviewScript` · **unknown**
+Artefact · `PreviewScript` · **held**
 
 - Owner: ghalaax
 - Path: scripts/ship-preview.sh
@@ -1657,7 +1657,7 @@ Artefact · `PreviewScript` · **unknown**
 
 ### The preview's workflow
 
-Artefact · `PreviewWorkflow` · **unknown**
+Artefact · `PreviewWorkflow` · **held**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-preview.yml
@@ -1669,7 +1669,7 @@ Artefact · `PreviewWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-pull-request.yml
@@ -1792,7 +1792,7 @@ Shipment · `PublicVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: ghalaax
 - Target: repository

@@ -10,7 +10,7 @@ import { GeometryWrittenOnce } from "./product"
  * The language the library is written in, at the generation it pins: from the registry of this machine.
  */
 export const Language = pkg({
-  owner: "ghalaax", packageName: "trame", version: "152", joins: "language", from: "registry",
+  owner: "ghalaax", packageName: "trame", version: "153", joins: "language", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -20,7 +20,7 @@ export const Language = pkg({
  * from the registry of this machine.
  */
 export const StandardLibrary = pkg({
-  owner: "ghalaax", packageName: "std", version: "0.41.1", joins: "library", from: "registry",
+  owner: "ghalaax", packageName: "std", version: "0.43.0", joins: "library", from: "registry",
   serves: [GeometryWrittenOnce],
 })
 
@@ -49,4 +49,4 @@ export const People = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.1.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.3.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })

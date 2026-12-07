@@ -13,6 +13,32 @@
       }
     },
     {
+      "id": "access.Roles",
+      "kind": "vocabulary",
+      "title": "Roles",
+      "fields": {
+        "owner": "karim",
+        "words": {
+          "support": "Helps a driver who calls: reads any reservation"
+        }
+      }
+    },
+    {
+      "id": "access.SupportAgents",
+      "kind": "audience",
+      "title": "Support agents",
+      "fields": {
+        "owner": "karim",
+        "carries": [
+          "person"
+        ],
+        "everyOwner": true,
+        "admits": [
+          "support"
+        ]
+      }
+    },
+    {
       "id": "api.CancelReservation",
       "kind": "entry",
       "title": "Cancel a reservation",
@@ -71,6 +97,30 @@
       }
     },
     {
+      "id": "api.ReadAnyReservation",
+      "kind": "entry",
+      "title": "Read any reservation",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "GET",
+          "path": "/support/reservations/:id"
+        },
+        "deps": {
+          "reservations": "architecture.ReservationReading",
+          "freeCancellationEnd": "api.FreeCancellationEnd",
+          "http": "std/web.Http",
+          "messages": "messages.ApiMessages"
+        },
+        "body": {
+          "file": "./code/read-reservation.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "api.ReadReservation",
       "kind": "entry",
       "title": "Read a reservation",
@@ -92,6 +142,48 @@
           "file": "./code/read-reservation.ts",
           "language": "typescript"
         }
+      }
+    },
+    {
+      "id": "api.SignIn",
+      "kind": "entry",
+      "title": "Sign in",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/sessions"
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "values": "std/algebra.ValueTypes",
+          "http": "std/web.Http",
+          "messages": "messages.AccessMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "api.SignUp",
+      "kind": "entry",
+      "title": "Sign up",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/accounts"
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "values": "std/algebra.ValueTypes",
+          "http": "std/web.Http",
+          "messages": "messages.AccessMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -237,7 +329,8 @@
         "owner": "karim",
         "language": "typescript",
         "deps": {
-          "exposure": "architecture.HttpExposure"
+          "exposure": "architecture.HttpExposure",
+          "admission": "access/admission.CallerAdmission"
         }
       }
     },
@@ -604,6 +697,16 @@
       }
     },
     {
+      "id": "infra.CallerOfEachRequest",
+      "kind": "binding",
+      "title": "The caller of each request, kept by Node",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "Two requests answered at once each keep their own caller, down to the records."
+      }
+    },
+    {
       "id": "infra.CancellationRecords",
       "kind": "function",
       "title": "Cancellations as records",
@@ -693,6 +796,16 @@
       "fields": {
         "owner": "karim",
         "context": "A scenario and a developer need reservations to read and cancel, and the service makes none: a table starts with the ones its entity declares."
+      }
+    },
+    {
+      "id": "infra.HashedByNode",
+      "kind": "binding",
+      "title": "Passwords hashed and tokens drawn by Node",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "A double of the hashing would agree with the scenarios whatever Node does."
       }
     },
     {
@@ -787,12 +900,26 @@
           "uri": "std/web.Uri",
           "routes": "standards.RouteSyntax",
           "ending": "infra.ResponseEnding",
-          "messages": "messages.ApiMessages"
+          "messages": "messages.ApiMessages",
+          "values": "std/algebra.ValueTypes"
         },
         "body": {
           "file": "./code/node-server.ts",
           "language": "typescript"
         }
+      }
+    },
+    {
+      "id": "infra.OurSessions",
+      "kind": "function",
+      "title": "The service's sessions",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "lasts": "infra.SessionLength"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -910,6 +1037,16 @@
       }
     },
     {
+      "id": "infra.ScenarioCaller",
+      "kind": "binding",
+      "title": "The caller kept in memory in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "A scenario runs one request at a time: the caller is kept in memory."
+      }
+    },
+    {
       "id": "infra.ScenarioClock",
       "kind": "binding",
       "title": "A stopped clock in the scenarios",
@@ -929,6 +1066,42 @@
         "context": "Every scenario starts from the initial reservations and leaves nothing behind.",
         "rejected": {
           "A shared file": "a scenario would see what the previous one wrote"
+        }
+      }
+    },
+    {
+      "id": "infra.SessionLength",
+      "kind": "decision",
+      "title": "How long a session lasts",
+      "fields": {
+        "owner": "karim",
+        "value": 28800,
+        "rejected": {
+          "A week": "a token stolen from a shared laptop would open a driver's reservations for days"
+        }
+      }
+    },
+    {
+      "id": "infra.SessionsByTheMachine",
+      "kind": "binding",
+      "title": "Sessions end by the machine's clock in production",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "A session ends at an instant: the machine's clock says when."
+      }
+    },
+    {
+      "id": "infra.SignedInWithAccounts",
+      "kind": "binding",
+      "title": "Drivers sign in with an account the service keeps",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "A driver reads and cancels their own reservations: the service must know who calls, and has no provider of identities to trust yet.",
+        "consequences": "A driver signs up with a password, signs in, and gives the token of their session with each request; support's agents hold a role the operators grant.",
+        "rejected": {
+          "A provider (OpenID Connect)": "none chosen yet for a prototype: libs/access offers it, a choice away"
         }
       }
     },
@@ -1084,6 +1257,24 @@
       }
     },
     {
+      "id": "messages.AccessChecks",
+      "kind": "catalog",
+      "title": "Checks of who calls",
+      "fields": {
+        "owner": "lea",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "messages.AccessMessages",
+      "kind": "catalog",
+      "title": "Messages of access",
+      "fields": {
+        "owner": "karim",
+        "messages": "(function)"
+      }
+    },
+    {
       "id": "messages.ApiMessages",
       "kind": "catalog",
       "title": "Messages of the API",
@@ -1167,6 +1358,21 @@
         "rejected": {
           "Files of JSON": "two instances writing at once would lose a refund",
           "An ORM's models": "a second description of what the entities already describe"
+        }
+      }
+    },
+    {
+      "id": "principles.KnownBeforeTheBody",
+      "kind": "adr",
+      "title": "Who calls is known before the body",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "Reading and cancelling a reservation were for drivers, each the driver of their own: a promise nothing kept, as whoever reached the service read any reservation.",
+        "consequences": "The service depends on libs/access's admission: 401 without a session, 403 without the role an audience admits, each driver's records only; signing up and signing in are for anyone, granting a role is the operators'.",
+        "rejected": {
+          "Each body checks the driver": "a body that forgets shows another's reservation",
+          "A provider of identities": "none to trust yet: the choice changes, not the code"
         }
       }
     },
@@ -1342,6 +1548,43 @@
       }
     },
     {
+      "id": "scenarios.ScenarioAccounts",
+      "kind": "decision",
+      "title": "The scenarios' accounts",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "password": "a long sentence nobody guesses",
+          "wrong": "a short guess",
+          "role": "support"
+        }
+      }
+    },
+    {
+      "id": "scenarios.SignedInDrivers",
+      "kind": "scenario",
+      "title": "Who signs in, and what they may read",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "signUp": "api.SignUp",
+          "signIn": "api.SignIn",
+          "read": "api.ReadReservation",
+          "readAny": "api.ReadAnyReservation",
+          "grant": "sdlc.GrantRole",
+          "admission": "access/admission.CallerAdmission",
+          "drivers": "access.Drivers",
+          "support": "access.SupportAgents",
+          "kept": "data.KeptReservation",
+          "given": "scenarios.ScenarioAccounts",
+          "http": "std/web.Http",
+          "says": "messages.AccessChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.StoragePrepared",
       "kind": "scenario",
       "title": "The storage is prepared",
@@ -1428,6 +1671,37 @@
       "title": "The requirements of the goal hold",
       "fields": {
         "owner": "karim"
+      }
+    },
+    {
+      "id": "sdlc.GrantRole",
+      "kind": "entry",
+      "title": "Grant a role",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "command",
+          "name": "grant",
+          "help": "Grants a person a role of the service",
+          "arguments": [
+            {
+              "name": "person",
+              "meaning": "The person, as they signed up"
+            },
+            {
+              "name": "role",
+              "meaning": "A word of the service's roles"
+            }
+          ]
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "roles": "access.Roles",
+          "say": "messages.AccessMessages",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -1588,6 +1862,9 @@
           "records": "data/records.Records",
           "reservations": "data.KeptReservation",
           "refunds": "data.KeptRefund",
+          "accounts": "access/accounts.Account",
+          "sessions": "access/accounts.Session",
+          "holders": "access/accounts.Holder",
           "say": "messages.ApiMessages",
           "exit": "std/system.ExitStatus"
         },
@@ -1807,6 +2084,16 @@
       "kind": "serves"
     },
     {
+      "from": "access.Roles",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "access.SupportAgents",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
       "from": "api.CancelReservation",
       "to": "cancellation.Refund",
       "kind": "serves"
@@ -1877,6 +2164,36 @@
       "kind": "deps"
     },
     {
+      "from": "api.ReadAnyReservation",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.ReadAnyReservation",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.ReadAnyReservation",
+      "to": "access.SupportAgents",
+      "kind": "for"
+    },
+    {
+      "from": "api.ReadAnyReservation",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ReadAnyReservation",
+      "to": "api.FreeCancellationEnd",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ReadAnyReservation",
+      "to": "messages.ApiMessages",
+      "kind": "deps"
+    },
+    {
       "from": "api.ReadReservation",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -1904,6 +2221,36 @@
     {
       "from": "api.ReadReservation",
       "to": "messages.ApiMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "api.SignIn",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.SignIn",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.SignIn",
+      "to": "messages.AccessMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "api.SignUp",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.SignUp",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.SignUp",
+      "to": "messages.AccessMessages",
       "kind": "deps"
     },
     {
@@ -2017,6 +2364,16 @@
       "kind": "serves"
     },
     {
+      "from": "infra.CallerOfEachRequest",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.CallerOfEachRequest",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
       "from": "infra.CancellationRecords",
       "to": "architecture.Cancellations",
       "kind": "implements"
@@ -2054,6 +2411,21 @@
     {
       "from": "infra.FirstReservationsOutsideProduction",
       "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.HashedByNode",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.HashedByNode",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.HashedByNode",
+      "to": "infra.Production",
       "kind": "environments"
     },
     {
@@ -2144,6 +2516,11 @@
     {
       "from": "infra.NodeServer",
       "to": "messages.ApiMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "infra.OurSessions",
+      "to": "infra.SessionLength",
       "kind": "deps"
     },
     {
@@ -2242,6 +2619,11 @@
       "kind": "deps"
     },
     {
+      "from": "infra.ScenarioCaller",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
       "from": "infra.ScenarioClock",
       "to": "infra.StoppedClock",
       "kind": "chooses"
@@ -2254,6 +2636,31 @@
     {
       "from": "infra.ScenarioDatabase",
       "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.SessionsByTheMachine",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.SignedInWithAccounts",
+      "to": "infra.OurSessions",
+      "kind": "chooses"
+    },
+    {
+      "from": "infra.SignedInWithAccounts",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.SignedInWithAccounts",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.SignedInWithAccounts",
+      "to": "infra.Production",
       "kind": "environments"
     },
     {
@@ -2342,6 +2749,16 @@
       "kind": "deps"
     },
     {
+      "from": "messages.AccessChecks",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
+      "from": "messages.AccessMessages",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
       "from": "messages.ApiMessages",
       "to": "messages.Language",
       "kind": "language"
@@ -2414,6 +2831,36 @@
     {
       "from": "principles.KeptInSql",
       "to": "infra.ProductionDatabase",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.KnownBeforeTheBody",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.KnownBeforeTheBody",
+      "to": "infra.SignedInWithAccounts",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.KnownBeforeTheBody",
+      "to": "infra.HashedByNode",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.KnownBeforeTheBody",
+      "to": "infra.CallerOfEachRequest",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.KnownBeforeTheBody",
+      "to": "infra.ScenarioCaller",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.KnownBeforeTheBody",
+      "to": "infra.SessionsByTheMachine",
       "kind": "appliedBy"
     },
     {
@@ -2682,6 +3129,86 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.SignUp",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.SignIn",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.ReadAnyReservation",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "sdlc.GrantRole",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "infra.OurSessions",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "infra.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.SignUp",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.SignIn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.ReadReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "api.ReadAnyReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "sdlc.GrantRole",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "access.Drivers",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "access.SupportAgents",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "data.KeptReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "scenarios.ScenarioAccounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "messages.AccessChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.StoragePrepared",
       "to": "sdlc.PrepareStorage",
       "kind": "verifies"
@@ -2740,6 +3267,26 @@
       "from": "sdlc.GoalServed",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "sdlc.GrantRole",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.GrantRole",
+      "to": "sdlc.ReservationsSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.GrantRole",
+      "to": "access.Roles",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.GrantRole",
+      "to": "messages.AccessMessages",
+      "kind": "deps"
     },
     {
       "from": "sdlc.IntoMain",

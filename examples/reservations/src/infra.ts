@@ -1,6 +1,6 @@
 /** Reservations · Infrastructure */
 
-import { code } from "#trame/kernel"
+import { code, type Quantity } from "#trame/kernel"
 import { decision } from "#trame/kinds/decision"
 import { environment } from "#trame/kinds/environment"
 import { implementation } from "#trame/kinds/implementation"
@@ -9,6 +9,12 @@ import { binding } from "#trame/kinds/binding"
 import { ReservationReading, Cancellations, Payment, PaymentLog, Clock, HttpExposure, HttpPort, type StoredReservation, type RefundRecord } from "./architecture"
 import { KeptReservation, KeptRefund } from "./data"
 import { Http, MediaTypes, Uri } from "#std/web"
+import { TheClock, MachineClock } from "#std/running"
+import { Time, h } from "#std/measures"
+import { ValueTypes } from "#std/algebra"
+import { CallerOfTheRequest, CallerInMemory } from "#std/access"
+import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, SessionSettings } from "#access/accounts"
+import { AdmittedByRoles } from "#access/admission"
 import { RouteSyntax, PaymentProviderApi } from "./standards"
 import { ApiMessages } from "./messages"
 import { Adapter, Strategy, Repository, AbstractFactory } from "#std/patterns"
@@ -68,6 +74,16 @@ export const DatabaseAddress = decision<string>({ owner: "karim", value: "postgr
  * In days.
  */
 export const BackupRetention = decision<number>({ owner: "karim", value: 7, range: [7, 35] })
+
+/**
+ * How long a session lasts
+ * From the moment a driver signs in: a working day, then they sign in again.
+ */
+export const SessionLength = decision<Quantity<typeof Time>>({
+  owner: "karim",
+  value: h(8),
+  rejected: { "A week": "a token stolen from a shared laptop would open a driver's reservations for days" },
+})
 
 /**
  * Payment provider address
@@ -163,9 +179,20 @@ export const SystemClock = implementation({
  */
 export const StoppedClock = fn({
   owner: "karim",
-  implements: [Clock],
+  implements: [Clock, TheClock],
   deps: { instant: TestInstant },
   body: ({ instant }) => ({ now: () => new Date(instant) }),
+})
+
+/**
+ * The service's sessions
+ * As long as the service decided.
+ */
+export const OurSessions = fn({
+  owner: "karim",
+  implements: [SessionSettings],
+  deps: { lasts: SessionLength },
+  body: ({ lasts }) => ({ lasts }),
 })
 
 /**
@@ -209,7 +236,7 @@ export const HttpPayment = implementation({
 export const NodeServer = implementation({
   owner: "karim",
   implements: [HttpExposure],
-  deps: { port: HttpPort, http: Http, mediaTypes: MediaTypes, uri: Uri, routes: RouteSyntax, ending: ResponseEnding, messages: ApiMessages },
+  deps: { port: HttpPort, http: Http, mediaTypes: MediaTypes, uri: Uri, routes: RouteSyntax, ending: ResponseEnding, messages: ApiMessages, values: ValueTypes },
   body: code.file("./code/node-server.ts"),
 })
 
@@ -360,4 +387,65 @@ export const RealClock = binding({
   environments: [Local, Production],
   follows: [Adapter],
   context: "Outside the scenarios, the fee is computed at the real instant.",
+})
+
+/**
+ * Drivers sign in with an account the service keeps
+ * The accounts, sessions and roles as the service's records, the admission before each body for drivers and support.
+ */
+export const SignedInWithAccounts = binding({
+  owner: "karim",
+  chooses: [AccountsAsRecords, BySession, AdmittedByRoles, OurSessions],
+  environments: [Test, Local, Production],
+  follows: [Strategy],
+  context: "A driver reads and cancels their own reservations: the service must know who calls, and has no provider of identities to trust yet.",
+  consequences: "A driver signs up with a password, signs in, and gives the token of their session with each request; support's agents hold a role the operators grant.",
+  rejected: { "A provider (OpenID Connect)": "none chosen yet for a prototype: libs/access offers it, a choice away" },
+})
+
+/**
+ * Passwords hashed and tokens drawn by Node
+ * Node's scrypt and random source, everywhere: the scenarios hash for real.
+ */
+export const HashedByNode = binding({
+  owner: "karim",
+  chooses: [ScryptPasswords, RandomTokens],
+  environments: [Test, Local, Production],
+  follows: [Adapter],
+  context: "A double of the hashing would agree with the scenarios whatever Node does.",
+})
+
+/**
+ * The caller of each request, kept by Node
+ * Where the service runs, each request's caller is kept for its body and what it reaches (Node's asynchronous context).
+ */
+export const CallerOfEachRequest = binding({
+  owner: "karim",
+  chooses: [CallerOfTheRequest],
+  environments: [Local, Production],
+  follows: [Adapter],
+  context: "Two requests answered at once each keep their own caller, down to the records.",
+})
+
+/**
+ * The caller kept in memory in the scenarios
+ */
+export const ScenarioCaller = binding({
+  owner: "karim",
+  chooses: [CallerInMemory],
+  environments: [Test],
+  follows: [Strategy],
+  context: "A scenario runs one request at a time: the caller is kept in memory.",
+})
+
+/**
+ * Sessions end by the machine's clock in production
+ * On a laptop, the commands the service takes bring the machine's clock already.
+ */
+export const SessionsByTheMachine = binding({
+  owner: "karim",
+  chooses: [MachineClock],
+  environments: [Production],
+  follows: [Adapter],
+  context: "A session ends at an instant: the machine's clock says when.",
 })

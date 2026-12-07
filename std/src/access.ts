@@ -1,7 +1,11 @@
 /** Standard library · Access */
 
+import { code, type Caller } from "#trame/kernel"
 import { audience } from "#trame/kinds/audience"
 import { adr } from "#trame/kinds/adr"
+import { port } from "#trame/kinds/port"
+import { fn } from "#trame/kinds/function"
+import { implementation } from "#trame/kinds/implementation"
 import { Identified } from "#judgment/obligations"
 import { CallersNamed } from "./product"
 
@@ -47,4 +51,78 @@ export const SaysItsAudience = adr({
   },
   serves: [CallersNamed],
   appliedBy: [Identified],
+})
+
+// Who calls, while a request runs (C7, std 0.42.0): the program's admission (libs/access) runs an entry point's body
+// within the caller's scope, which what keeps records (libs/data) reads to keep each caller to their own.
+
+/** The scope a body runs in: who calls, and whether their audience reaches every owner's records. */
+export interface Scope {
+  readonly caller: Caller
+  readonly everyOwner: boolean
+}
+
+/** Who calls, while a body runs: read by what keeps records; set by the admission, around the body. */
+export interface CallerScope {
+  /** The scope of the body running now; nothing outside one (a deployment, a command of the operators). */
+  current(): Scope | undefined
+  /** Runs the work within a scope, which whatever it awaits reads. */
+  within<T>(scope: Scope, work: () => Promise<T>): Promise<T>
+}
+
+/**
+ * Who calls
+ * The caller of the body running now, and whether their audience reaches every owner's records: what keeps each one to
+ * their own records, as PostgreSQL's row-level security does.
+ */
+export const TheCaller = port<CallerScope>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * The caller of the request
+ * On a machine, the scope follows the work it was given to, through what it awaits (Node.js's AsyncLocalStorage):
+ * requests served together each keep their own caller.
+ */
+export const CallerOfTheRequest = implementation({
+  owner: "trame", implements: [TheCaller],
+  body: code.file("./code/access/caller-of-the-request.ts"),
+})
+
+/**
+ * The caller kept in memory
+ * In a scenario, the scope is the one set around the work running now, restored after it.
+ */
+export const CallerInMemory = fn({
+  owner: "trame", implements: [TheCaller], serves: [CallersNamed],
+  body: () => {
+    let now: Scope | undefined
+    return {
+      current: () => now,
+      within: async <T>(scope: Scope, work: () => Promise<T>): Promise<T> => {
+        const before = now
+        now = scope
+        try {
+          return await work()
+        } finally {
+          now = before
+        }
+      },
+    }
+  },
+})
+
+/**
+ * Each caller is kept to their own records
+ * The body of an entry point whose audience carries an identity runs within its caller's scope, which what keeps records
+ * reads: a caller reaches only their own, unless their audience reaches every owner's (C7).
+ */
+export const KeptToTheirOwn = adr({
+  owner: "trame",
+  context: "An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.",
+  consequences: "The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.",
+  rejected: {
+    "The body checks the owner": "a body that forgets shows another's records",
+    "The scope as a parameter of every port": "each port would carry what only the store reads, and a body could pass another's",
+  },
+  serves: [CallersNamed],
+  appliedBy: [TheCaller, CallerOfTheRequest, CallerInMemory],
 })

@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 6 December 2026, and what they own.*
+*What each person must decide, settle or watch on 7 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 2 | 88 |
+| trame | 0 | 0 | 2 | 94 |
 
 <a id="trame"></a>
 
@@ -36,9 +36,11 @@
 | [An entity is described once](principles.md#DescribedOnce) | Architecture decision | **held** |
 | [Data described once](product.md#DataDescribedOnce) | Goal |  |
 | [What a new table starts with](records.md#InitialRecords) | Port |  |
+| [The store keeps each caller to their own records](records.md#KeptByTheStore) | Architecture decision | **held** |
 | [PostgreSQL's tables](records.md#PostgresTables) | Function | **held** |
 | [Records](records.md#Records) | Port |  |
 | [Records in SQL](records.md#RecordsInSql) | Function | **held** |
+| [What the records say](records.md#RecordWords) | Message catalog |  |
 | [The records its entity starts with](records.md#SeedOfTheEntity) | Function | **held** |
 | [A database of SQL](records.md#SqlDatabase) | Port |  |
 | [SQLite in memory](records.md#SqliteInMemory) | Implementation | **held** |
@@ -54,6 +56,7 @@
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.5.1](releases.md#R0_5_1) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
+| [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [What the library's scenarios check](scenarios.md#DataChecks) | Message catalog |  |
 | [What the library's scenarios are given](scenarios.md#DataGiven) | Decision |  |
 | [Documents kept in the preferences](scenarios.md#DocumentsKept) | Scenario | **held** |
@@ -63,6 +66,7 @@
 | [PostgreSQL's statements](scenarios.md#PostgresStatements) | Scenario | **held** |
 | [PostgreSQL's statements](scenarios.md#PostgresStatementsOnly) | Environment |  |
 | [Records kept in SQL](scenarios.md#RecordsKept) | Scenario | **held** |
+| [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | Scenario | **held** |
 | [Records seeded](scenarios.md#RecordsSeeded) | Scenario | **held** |
 | [Tables seeded, in memory](scenarios.md#SeededForScenarios) | Technical choice | **held** |
 | [Seeded tables](scenarios.md#SeededTables) | Environment |  |
@@ -79,12 +83,14 @@
 | [The library of data](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [A book](shelves.md#Book) | Entity | **held** |
+| [A loan](shelves.md#Loan) | Entity | **held** |
 | [Shelves](shelves.md#Shelves) | Vocabulary |  |
 | [A column added](sql.md#AddColumn) | Syntax element | **held** |
 | [Column definition](sql.md#ColumnDefinition) | Syntax element | **held** |
 | [Condition on a column](sql.md#ColumnEquals) | Syntax element | **held** |
 | [A column with no value](sql.md#ColumnIsNull) | Syntax element | **held** |
 | [Count](sql.md#CountRows) | Syntax element | **held** |
+| [Counting the rows that meet a condition](sql.md#CountRowsWhere) | Syntax element | **held** |
 | [Table creation](sql.md#CreateTable) | Syntax element | **held** |
 | [Deletion](sql.md#DeleteRows) | Syntax element | **held** |
 | [A column dropped](sql.md#DropColumn) | Syntax element | **held** |

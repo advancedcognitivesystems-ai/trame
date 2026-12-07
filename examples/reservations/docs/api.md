@@ -10,7 +10,7 @@
 
 ### End of free cancellation
 
-`FreeCancellationEnd` · `src/api.ts:17` · status: **held** · published
+`FreeCancellationEnd` · `src/api.ts:20` · status: **held** · published
 
 The moment until which a reservation can be cancelled at no cost.
 
@@ -20,14 +20,14 @@ Must stay synchronous.
 - Parameters: `freePeriod` ← [Free cancellation period](cancellation.md#FreeCancellationPeriod) · `time` ← [Time](../../../std/docs/measures.md#Time)
 - Body: inline, in the declaration
 - Serves: [Refund on cancellation](cancellation.md#Refund)
-- Used by: [Read a reservation](#ReadReservation)
+- Used by: [Read any reservation](#ReadAnyReservation), [Read a reservation](#ReadReservation)
 - Verified by: [Read a reservation](scenarios.md#ReadScenario)
 
 <a id="LeadTime"></a>
 
 ### Lead time of a cancellation
 
-`LeadTime` · `src/api.ts:30` · status: **held** · published
+`LeadTime` · `src/api.ts:33` · status: **held** · published
 
 How long before the start of the slot the reservation is cancelled, in seconds.
 
@@ -44,7 +44,7 @@ How long before the start of the slot the reservation is cancelled, in seconds.
 
 ### Cancel a reservation
 
-`CancelReservation` · `src/api.ts:55` · status: **held**
+`CancelReservation` · `src/api.ts:58` · status: **held**
 
 Refunds according to the rule, only once, even if the request arrives twice; the refund is recorded with the instant it is.
 
@@ -61,11 +61,31 @@ Triggered by `POST /reservations/:id/cancellation`
 - Verified by: [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario)
 - Used by: [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario)
 
+<a id="ReadAnyReservation"></a>
+
+### Read any reservation
+
+`ReadAnyReservation` · `src/api.ts:75` · status: **held**
+
+For support: a driver's reservation, whoever's it is, and the moment until which it can be cancelled for free.
+
+Triggered by `GET /support/reservations/:id`
+
+- Owner: karim
+- Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
+- Body: `./code/read-reservation.ts` (typescript)
+- Effects: asynchronous, read
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Part of: [Reservations API](architecture.md#ReservationsApi)
+- For: [Support agents](access.md#SupportAgents)
+- Verified by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+- Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+
 <a id="ReadReservation"></a>
 
 ### Read a reservation
 
-`ReadReservation` · `src/api.ts:40` · status: **held**
+`ReadReservation` · `src/api.ts:43` · status: **held**
 
 The reservation, and the moment until which it can be cancelled for free.
 
@@ -79,4 +99,44 @@ Triggered by `GET /reservations/:id`
 - Part of: [Reservations API](architecture.md#ReservationsApi)
 - For: [Drivers](access.md#Drivers)
 - Verified by: [Read a reservation](scenarios.md#ReadScenario)
-- Used by: [Read a reservation](scenarios.md#ReadScenario)
+- Used by: [Read a reservation](scenarios.md#ReadScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+
+<a id="SignIn"></a>
+
+### Sign in
+
+`SignIn` · `src/api.ts:113` · status: **held**
+
+A person's password opens a session: its token, to give with each request, and the instant it ends.
+
+Triggered by `POST /sessions`
+
+- Owner: karim
+- Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)
+- Body: inline, in the declaration
+- Effects: asynchronous, random, read, time, write
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Part of: [Reservations API](architecture.md#ReservationsApi)
+- For: [Anyone](../../../std/docs/access.md#Anyone)
+- Verified by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+- Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+
+<a id="SignUp"></a>
+
+### Sign up
+
+`SignUp` · `src/api.ts:95` · status: **held**
+
+A person makes their account with a password: refused when they have one already.
+
+Triggered by `POST /accounts`
+
+- Owner: karim
+- Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)
+- Body: inline, in the declaration
+- Effects: asynchronous, random, read, write
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Part of: [Reservations API](architecture.md#ReservationsApi)
+- For: [Anyone](../../../std/docs/access.md#Anyone)
+- Verified by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+- Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)

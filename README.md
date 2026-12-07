@@ -318,12 +318,22 @@ message: a person's call for it is an error) and `TheOperators` (the project's p
 owner's records, as a role that bypasses PostgreSQL's row-level security). A product declares its own, saying the
 identity each caller carries (`audience({ carries: [Identity.person] })`). An entry point that reaches, in one of its
 environments, an entity owned by a person or a tenant is for an audience carrying that identity, or an error names the
-entity and the environment. Nothing identifies an audience yet: its owner is warned, and the family `Identified` makes
-it a gap of a shipment (the example's drivers, said and not refused; std's and Trame's policies would refuse one).
-`docs/callers.md` lists each entry point, its audience, where it is called from and the owned records it reaches. The
-next step (C7, after C4) is a library of access: how a caller is identified (accounts, or a remote provider the graph
-has only the client of), RBAC, ReBAC and ABAC as composable strategies, and the scope each body receives, by which the
-records of an owned entity are read: the graph will check every path hands it on.
+entity and the environment. `docs/callers.md` lists each entry point, its audience, where it is called from and the
+owned records it reaches.
+
+**Who calls is checked before the body** (C7, g153, access 0.1.0). An audience also says the roles it admits
+(`admits`), words of the product's vocabulary whose holders are data, granted while the product runs. The assembly
+writes, before the body of each entry point whose audience carries an identity, what that audience admits; the program
+asks its component's admission (`deps: { exposure, admission }`), and does not start without one. `libs/access` offers
+it: the caller identified (by the accounts the product keeps, passwords hashed by scrypt as OWASP says and sessions
+kept by the digest of their token; or by a provider it trusts, OpenID Connect's client checking an RS256 token against
+the provider's keys), refused as HTTP says (401 nobody identified, 403 a role missing), or the body run for that caller
+(`request.caller`) within their scope. std's `TheCaller` carries the scope down to the records: data's `RecordsInSql`
+finds, counts and changes only the caller's own records of an entity owned by a person, as PostgreSQL's row-level
+security would, and every owner's for an audience that reaches them. The family `Identified` counts an audience
+identified once its component asks an admission. The example's drivers sign up and sign in, read their own
+reservations and nobody else's; support's agents read any once an operator grants them the role. Next (C7, part 2):
+relations (ReBAC), attributes (ABAC), how rules combine, and engines that decide elsewhere, as composable strategies.
 
 Poselia's graph is written by layers: its product (goals; the requirements "The breath of a moment", "A hold counts
 in breaths" and "The language of the app", each with acceptance criteria; an assumption), its principles (five ADRs),

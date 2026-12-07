@@ -1,0 +1,1668 @@
+{
+  "at": "2026-12-07",
+  "nodes": [
+    {
+      "id": "accounts.Account",
+      "kind": "entity",
+      "title": "An account",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "person": {
+            "type": "text"
+          },
+          "password": {
+            "type": "text"
+          }
+        },
+        "key": "person",
+        "keptAs": "accounts"
+      }
+    },
+    {
+      "id": "accounts.Accounts",
+      "kind": "port",
+      "title": "The accounts a product keeps",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "create": [
+            "read",
+            "write",
+            "random",
+            "asynchronous"
+          ],
+          "open": [
+            "read",
+            "write",
+            "random",
+            "time",
+            "asynchronous"
+          ],
+          "close": [
+            "write"
+          ],
+          "grant": [
+            "read",
+            "write"
+          ],
+          "revoke": [
+            "read",
+            "write"
+          ]
+        }
+      }
+    },
+    {
+      "id": "accounts.AccountsAsRecords",
+      "kind": "function",
+      "title": "Accounts as records",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "records": "data/records.Records",
+          "accounts": "accounts.Account",
+          "sessions": "accounts.Session",
+          "holders": "accounts.Holder",
+          "passwords": "accounts.Passwords",
+          "tokens": "accounts.SessionTokens",
+          "clock": "std/running.TheClock",
+          "settings": "accounts.SessionSettings",
+          "time": "std/measures.Time"
+        },
+        "body": {
+          "file": "./code/accounts-as-records.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "accounts.BySession",
+      "kind": "function",
+      "title": "Identified by a session",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "bearer": "identification.BearerToken",
+          "records": "data/records.Records",
+          "sessions": "accounts.Session",
+          "holders": "accounts.Holder",
+          "tokens": "accounts.SessionTokens",
+          "clock": "std/running.TheClock"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "accounts.Holder",
+      "kind": "entity",
+      "title": "The roles a person holds",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "person": {
+            "type": "text"
+          },
+          "roles": {
+            "type": "list",
+            "of": {
+              "type": "text"
+            }
+          }
+        },
+        "key": "person",
+        "keptAs": "roles"
+      }
+    },
+    {
+      "id": "accounts.Passwords",
+      "kind": "port",
+      "title": "Passwords",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "hash": [
+            "random",
+            "asynchronous"
+          ],
+          "verify": [
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "accounts.RandomTokens",
+      "kind": "implementation",
+      "title": "Tokens drawn by Node.js",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "size": "accounts.TokenSize",
+          "sha": "std/algorithms.Sha256",
+          "encodings": "std/system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/random-tokens.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "accounts.ScryptParameters",
+      "kind": "standard",
+      "title": "Scrypt, as OWASP says",
+      "fields": {
+        "owner": "trame",
+        "source": "RFC 7914 (The scrypt Password-Based Key Derivation Function); OWASP Password Storage Cheat Sheet (scrypt: N=2^17, r=8, p=1)",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "constants": {
+          "name": {
+            "value": "scrypt",
+            "meaning": "The name the hash is written under, first"
+          },
+          "cost": {
+            "value": 131072,
+            "meaning": "N, the CPU and memory cost: 2^17"
+          },
+          "blockSize": {
+            "value": 8,
+            "meaning": "r, the block size"
+          },
+          "parallelization": {
+            "value": 1,
+            "meaning": "p, the parallelization"
+          },
+          "salt": {
+            "value": 16,
+            "meaning": "The bytes of salt drawn for each password"
+          },
+          "length": {
+            "value": 64,
+            "meaning": "The bytes derived"
+          },
+          "memory": {
+            "value": 268435456,
+            "meaning": "The most memory Node.js may use for it (maxmem): 256 MiB, more than 128 × N × r"
+          },
+          "separator": {
+            "value": "$",
+            "meaning": "Between the parts written with the hash: its name, its parameters, the salt, the hash"
+          }
+        }
+      }
+    },
+    {
+      "id": "accounts.ScryptPasswords",
+      "kind": "implementation",
+      "title": "Scrypt in Node.js",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "scrypt": "accounts.ScryptParameters",
+          "encodings": "std/system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/scrypt-passwords.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "accounts.Session",
+      "kind": "entity",
+      "title": "A session",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "token": {
+            "type": "text"
+          },
+          "person": {
+            "type": "text"
+          },
+          "until": {
+            "type": "text"
+          }
+        },
+        "key": "token",
+        "keptAs": "sessions"
+      }
+    },
+    {
+      "id": "accounts.SessionSettings",
+      "kind": "port",
+      "title": "How a product's sessions are",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "accounts.SessionTokens",
+      "kind": "port",
+      "title": "The tokens of sessions",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "draw": [
+            "random"
+          ],
+          "digest": []
+        }
+      }
+    },
+    {
+      "id": "accounts.TokenSize",
+      "kind": "standard",
+      "title": "A session's token",
+      "fields": {
+        "owner": "trame",
+        "source": "OWASP Session Management Cheat Sheet (session ID entropy); RFC 4648, § 5 (base64url)",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+        "constants": {
+          "bytes": {
+            "value": 32,
+            "meaning": "The bytes drawn for a token: 256 bits of chance"
+          },
+          "encoding": {
+            "value": "base64url",
+            "meaning": "How a token is written: base64url, without padding"
+          }
+        }
+      }
+    },
+    {
+      "id": "admission.AdmittedByRoles",
+      "kind": "function",
+      "title": "Admitted by identity and roles",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "identification": "identification.Identification",
+          "scope": "std/access.TheCaller",
+          "http": "std/web.Http",
+          "counts": "std/algebra.Counts",
+          "say": "words.AccessWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "admission.CallerAdmission",
+      "kind": "port",
+      "title": "The admission",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "admit": [
+            "read",
+            "network",
+            "time",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "admission.CheckedBeforeTheBody",
+      "kind": "adr",
+      "title": "Who calls is checked before the body",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An audience that carried an identity was a promise: whoever reached its entry points called as one of it, and a body that wanted to know who called had nowhere to ask.",
+        "consequences": "A component of a product whose audiences carry an identity depends on the admission (libs/access) and chooses, where it runs, how callers are identified; its programs refuse an unidentified caller (401) or a role missing (403), and each body runs for its caller, kept to their own records.",
+        "rejected": {
+          "The body asks": "a body that forgets lets anyone in, and nothing proves it does not",
+          "The HTTP server, chosen by environment": "where the check is made would not be in the graph, and a command or a message would need another"
+        }
+      }
+    },
+    {
+      "id": "identification.BearerToken",
+      "kind": "function",
+      "title": "The token a request carries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "http": "std/web.Http"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "identification.Identification",
+      "kind": "port",
+      "title": "Who calls",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "identify": [
+            "read",
+            "network",
+            "time",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "packages.ContinuousIntegration",
+      "kind": "package",
+      "title": "The library of continuous integration",
+      "fields": {
+        "owner": "trame",
+        "packageName": "ci",
+        "version": "0.12.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../ci/releases/0.12.0"
+      }
+    },
+    {
+      "id": "packages.Data",
+      "kind": "package",
+      "title": "The library of data",
+      "fields": {
+        "owner": "trame",
+        "packageName": "data",
+        "version": "0.7.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../data/releases/0.7.0"
+      }
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.3.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.3.0"
+      }
+    },
+    {
+      "id": "packages.Language",
+      "kind": "package",
+      "title": "Trame",
+      "fields": {
+        "owner": "trame",
+        "packageName": "trame",
+        "version": "153",
+        "joins": "language",
+        "at": "../../generations/g153"
+      }
+    },
+    {
+      "id": "packages.People",
+      "kind": "package",
+      "title": "The people of the repository",
+      "fields": {
+        "owner": "trame",
+        "packageName": "team",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../team/releases/0.1.0"
+      }
+    },
+    {
+      "id": "packages.StandardLibrary",
+      "kind": "package",
+      "title": "std",
+      "fields": {
+        "owner": "trame",
+        "packageName": "std",
+        "version": "0.43.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../std/releases/0.43.0"
+      }
+    },
+    {
+      "id": "product.CallersKnown",
+      "kind": "goal",
+      "title": "Callers known",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "provider.ByProvider",
+      "kind": "implementation",
+      "title": "Identified by the provider",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "bearer": "identification.BearerToken",
+          "keys": "provider.ProviderKeys",
+          "settings": "provider.ProviderSettings",
+          "clock": "std/running.TheClock",
+          "jwt": "provider.JsonWebTokens",
+          "time": "std/measures.Time",
+          "encodings": "std/system.NodeEncodings",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/by-provider.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "provider.JsonWebTokens",
+      "kind": "standard",
+      "title": "JSON Web Tokens, as OpenID Connect signs them",
+      "fields": {
+        "owner": "trame",
+        "source": "RFC 7519 (JWT), RFC 7515 (JWS), RFC 7517 (JWK), RFC 7518 § 3.3 (RS256); OpenID Connect Discovery 1.0, § 4 (openid-configuration, jwks_uri)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7519",
+        "constants": {
+          "separator": {
+            "value": ".",
+            "meaning": "Between a token's header, its claims and its signature (RFC 7515, § 7.1)"
+          },
+          "encoding": {
+            "value": "base64url",
+            "meaning": "How each part is written (RFC 7515, § 2)"
+          },
+          "algorithm": {
+            "value": "alg",
+            "meaning": "The header's member that names the algorithm"
+          },
+          "keyId": {
+            "value": "kid",
+            "meaning": "The header's member that names the key"
+          },
+          "rs256": {
+            "value": "RS256",
+            "meaning": "The one algorithm accepted: RSASSA-PKCS1-v1_5 with SHA-256"
+          },
+          "hash": {
+            "value": "sha256",
+            "meaning": "The digest RS256 signs, as Node.js names it"
+          },
+          "issuer": {
+            "value": "iss",
+            "meaning": "The claim of who issued it"
+          },
+          "audience": {
+            "value": "aud",
+            "meaning": "The claim of whom it is for: a text, or a list of them"
+          },
+          "subject": {
+            "value": "sub",
+            "meaning": "The claim of whom it is about: the person"
+          },
+          "expires": {
+            "value": "exp",
+            "meaning": "The claim of when it ends, in seconds since 1970 (NumericDate)"
+          },
+          "notBefore": {
+            "value": "nbf",
+            "meaning": "The claim of when it starts, in seconds since 1970"
+          },
+          "keys": {
+            "value": "keys",
+            "meaning": "The member of a JWK set that holds its keys"
+          },
+          "format": {
+            "value": "jwk",
+            "meaning": "The format Node.js reads a public key in"
+          },
+          "discovery": {
+            "value": "/.well-known/openid-configuration",
+            "meaning": "Where a provider says what it is, after its issuer"
+          },
+          "keysAt": {
+            "value": "jwks_uri",
+            "meaning": "The member of what it says that gives the address of its keys"
+          }
+        }
+      }
+    },
+    {
+      "id": "provider.KeysOfTheProvider",
+      "kind": "implementation",
+      "title": "The keys the provider says",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "settings": "provider.ProviderSettings",
+          "jwt": "provider.JsonWebTokens"
+        },
+        "body": {
+          "file": "./code/keys-of-the-provider.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "provider.ProviderKeys",
+      "kind": "port",
+      "title": "The provider's keys",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "keys": [
+            "network",
+            "asynchronous"
+          ],
+          "again": [
+            "network",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "provider.ProviderSettings",
+      "kind": "port",
+      "title": "The provider a product trusts",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "releases.R0_1_0",
+      "kind": "release",
+      "title": "Version 0.1.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.0",
+        "date": "2026-12-07",
+        "what": "Who calls, known: accounts and sessions a product keeps, a provider it trusts, the admission before the body (C7)",
+        "fingerprint": "3fb415a27771e2ca",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "scenarios.AccessChecks",
+      "kind": "catalog",
+      "title": "What the library's scenarios check",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AccessData",
+      "kind": "decision",
+      "title": "What the scenarios give",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "person": "ada",
+          "password": "correct horse battery staple",
+          "wrong": "correct horse",
+          "role": "support",
+          "other": "operator",
+          "lasts": 28800
+        }
+      }
+    },
+    {
+      "id": "scenarios.AccountsIdentifyTheirPeople",
+      "kind": "scenario",
+      "title": "Accounts identify their people",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "accounts": "accounts.Accounts",
+          "admission": "admission.CallerAdmission",
+          "scope": "std/access.TheCaller",
+          "data": "scenarios.AccessData",
+          "http": "std/web.Http",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AccountsInMemory",
+      "kind": "binding",
+      "title": "Accounts on a database in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory."
+      }
+    },
+    {
+      "id": "scenarios.HashedForReal",
+      "kind": "binding",
+      "title": "Hashed and drawn for real",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A double of the hashing would agree with the scenarios whatever Node.js does: the passwords are hashed and the tokens drawn for real."
+      }
+    },
+    {
+      "id": "scenarios.KeysInMemory",
+      "kind": "function",
+      "title": "The provider's keys, in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sample": "scenarios.ProviderSample"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not."
+      }
+    },
+    {
+      "id": "scenarios.PlayedAsAProductRuns",
+      "kind": "adr",
+      "title": "Played on what a product runs",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "What identifies a caller fails quietly: a hash compared badly, a signature not checked, a session that never ends. A double of it would prove nothing.",
+        "consequences": "The scenarios run the real hashing, tokens and signatures; a provider's tokens are a sample it signed once, the scenarios sign nothing.",
+        "rejected": {
+          "Doubles of the hashing and the signatures": "they would agree with the scenarios, whatever Node.js does"
+        }
+      }
+    },
+    {
+      "id": "scenarios.ProviderIdentifiesItsPeople",
+      "kind": "scenario",
+      "title": "A provider identifies its people",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "admission": "admission.CallerAdmission",
+          "sample": "scenarios.ProviderSample",
+          "http": "std/web.Http",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ProviderInMemory",
+      "kind": "binding",
+      "title": "A provider in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A provider's tokens are checked as a product checks them: only its keys are given."
+      }
+    },
+    {
+      "id": "scenarios.ProviderSample",
+      "kind": "decision",
+      "title": "A provider's sample",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "provider": {
+            "issuer": "https://id.example.org",
+            "audience": "reservations",
+            "roles": "roles"
+          },
+          "jwks": [
+            {
+              "kty": "RSA",
+              "n": "1FO8RjxgqD__8BA-5pfSiYS-8seE_bVkcaycTqzFMRMWrQM_J4jiXGHana45edKgir45isC5qnbgJWKTSN8WjmFNuNY-V7EFtU6yCqKPPrrB5o9RuFy0pOIDJCxjwF5lpZsZSzkyzX0lKblQ5I4_KYRzwXTeHMfYRUqenb1Jnn9P97pYpPVf0W4xEVacEbEmdfI32mqRxhc9OZoPHFORNjtMjBbQC8B-gukRRDdced4LGboCK03z0ASWziPYbMnGooq5YoMnBtc0hDVg7mhi930vOEJInWfQZYb6W4liA3ocg8uc9Rp8IhfEuhyhAV4MXsL4a0oSVQvU7ZMRTwryZw",
+              "e": "AQAB",
+              "kid": "sample-1",
+              "alg": "RS256",
+              "use": "sig"
+            }
+          ],
+          "valid": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evN6O1w",
+          "otherAudience": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.H3UTgI1bKSw3E9vCidq7PKVYcFsSA9pEr872lEg9Ua_0SwlXujI8cUefcWO4blKN4xSjEmPaMjBpwf8YKz8nRXWRKDUQlnm5RM2yJWPKOiCQhOcZ_mORFGp9u9ikNmhMAYj9OYDOX9I_ya-kf9GbPn0z3ds1zUF1FG04JpgulciVjWdpmz03wEfUZjpAj37ySzZEbEmzVcegXPZ4Hzu5DAN4RB2kvljCpkC95vE3dpx-3E7494XByIgqNAKLPIsDpPKMMYSAlv1XUkvAaeePpjrhxBSXk2YevemKE01Mi3RfmfKeeIfkbKCIBqPd7gFEeENBVw8ZgUfOu1fulm47qA",
+          "expired": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTc2NzIyNTYwMH0.aRzcou8fT-Hx-4TWgTELiFxGKWoHc7tNj_6iiGlZIZk8lFfgVoz1M-UhBILwePA0gL_gumQtoADM-Y5eTzNVDpTnP99eCv8Wp5tEn7fRND7bbiXaaxxfvlINxMlvHTd0Pj_vQLpHm6H4-nDR0J4jwAB-0MWsBRl_4W_97P4SoYZl_OPOStCFum4oQISqk8bl_cq0hw_LuFVgo317oAYU1LanLm7oP1BCXDvE9DaVLWTESY3rOeZDnpb2sF3sZiHJP2ASvHMI_SI7CubTvNOak1IyU-VIKVUAHztdECs4twGzldpJlGAqg7xHlXO56ENefAW5C0JwoOM3jPch9OgKVQ",
+          "forged": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evNAAAA",
+          "person": "ada",
+          "role": "support"
+        }
+      }
+    },
+    {
+      "id": "scenarios.ProviderTest",
+      "kind": "environment",
+      "title": "A provider",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioProvider",
+      "kind": "function",
+      "title": "The provider of the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sample": "scenarios.ProviderSample"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioSessions",
+      "kind": "function",
+      "title": "Sessions of the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.AccessData"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioSettings",
+      "kind": "binding",
+      "title": "The scenarios' settings",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A command of the library reads its settings through its ports: a scenario answers them with its own."
+      }
+    },
+    {
+      "id": "scenarios.SignaturesForReal",
+      "kind": "binding",
+      "title": "Signatures checked for real",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A double of the verification would agree with the scenarios whatever Node.js does: the signatures are checked for real."
+      }
+    },
+    {
+      "id": "scenarios.Test",
+      "kind": "environment",
+      "title": "Test",
+      "fields": {
+        "owner": "trame",
+        "evaluates": true
+      }
+    },
+    {
+      "id": "sdlc.DecisionsApplied",
+      "kind": "obligation",
+      "title": "Its decisions applied",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.FunctionsVerified",
+      "kind": "obligation",
+      "title": "Its functions verified",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "kinds": [
+            "function"
+          ]
+        },
+        "gaps": "error"
+      }
+    },
+    {
+      "id": "sdlc.NextVersion",
+      "kind": "shipment",
+      "title": "The next version",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "version"
+      }
+    },
+    {
+      "id": "sdlc.PackagesSafe",
+      "kind": "obligation",
+      "title": "Its packages safe",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PullRequestsOnGitHub",
+      "kind": "decision",
+      "title": "How a pull request is checked on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "pullRequests": [
+              "main"
+            ]
+          },
+          "job": "access",
+          "runsOn": "ubuntu-24.04",
+          "node": 22,
+          "artefacts": {
+            "days": 30
+          },
+          "runner": "github-actions",
+          "pullRequest": {
+            "review": false,
+            "merge": "onceItHoldsUnlessDecided"
+          }
+        },
+        "rejected": {
+          "Only when a pull request touches the project": "GitHub keeps a pull request waiting for a check it requires and that never ran",
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person"
+        }
+      }
+    },
+    {
+      "id": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "title": "The pull requests' workflow",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "path": "../../.github/workflows/access-pull-request.yml",
+        "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.RequirementsServed",
+      "kind": "obligation",
+      "title": "Its requirements held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.RunnersWritten",
+      "kind": "shipment",
+      "title": "The files that run it elsewhere",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "title": "The library of access",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "src",
+        "version": true
+      }
+    },
+    {
+      "id": "sdlc.VersionMode",
+      "kind": "policy",
+      "title": "How a version is made",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.7.0",
+        "joins": "library",
+        "at": "../commands/releases/0.7.0"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "trame",
+        "packageName": "documents",
+        "version": "0.7.0",
+        "joins": "library",
+        "at": "../documents/releases/0.7.0"
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      }
+    },
+    {
+      "id": "words.AccessWords",
+      "kind": "catalog",
+      "title": "What the admission says",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "words.WordsLanguage",
+      "kind": "decision",
+      "title": "The language of the library's words",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "tag": "en-GB"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "accounts.Account",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.Accounts",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.Account",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.Session",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.Holder",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.Passwords",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.SessionTokens",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.AccountsAsRecords",
+      "to": "accounts.SessionSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.BySession",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.BySession",
+      "to": "identification.Identification",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.BySession",
+      "to": "identification.BearerToken",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.BySession",
+      "to": "accounts.Session",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.BySession",
+      "to": "accounts.Holder",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.BySession",
+      "to": "accounts.SessionTokens",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.Holder",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.RandomTokens",
+      "to": "accounts.SessionTokens",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.RandomTokens",
+      "to": "accounts.TokenSize",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.ScryptParameters",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.ScryptPasswords",
+      "to": "accounts.Passwords",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.ScryptPasswords",
+      "to": "accounts.ScryptParameters",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.Session",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.TokenSize",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
+      "to": "admission.CallerAdmission",
+      "kind": "implements"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
+      "to": "identification.Identification",
+      "kind": "deps"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
+      "to": "words.AccessWords",
+      "kind": "deps"
+    },
+    {
+      "from": "admission.CheckedBeforeTheBody",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "admission.CheckedBeforeTheBody",
+      "to": "admission.CallerAdmission",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "admission.CheckedBeforeTheBody",
+      "to": "admission.AdmittedByRoles",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "identification.BearerToken",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.ContinuousIntegration",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Data",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Language",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.People",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.StandardLibrary",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "provider.ByProvider",
+      "to": "identification.Identification",
+      "kind": "implements"
+    },
+    {
+      "from": "provider.ByProvider",
+      "to": "identification.BearerToken",
+      "kind": "deps"
+    },
+    {
+      "from": "provider.ByProvider",
+      "to": "provider.ProviderKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "provider.ByProvider",
+      "to": "provider.ProviderSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "provider.ByProvider",
+      "to": "provider.JsonWebTokens",
+      "kind": "deps"
+    },
+    {
+      "from": "provider.JsonWebTokens",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "provider.KeysOfTheProvider",
+      "to": "provider.ProviderKeys",
+      "kind": "implements"
+    },
+    {
+      "from": "provider.KeysOfTheProvider",
+      "to": "provider.ProviderSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "provider.KeysOfTheProvider",
+      "to": "provider.JsonWebTokens",
+      "kind": "deps"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.AccessChecks",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.AccountsAsRecords",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.BySession",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "identification.BearerToken",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.ScryptPasswords",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.RandomTokens",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "admission.AdmittedByRoles",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "scenarios.ScenarioSessions",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "admission.CallerAdmission",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
+      "to": "accounts.AccountsAsRecords",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
+      "to": "accounts.BySession",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
+      "to": "admission.AdmittedByRoles",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HashedForReal",
+      "to": "accounts.ScryptPasswords",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.HashedForReal",
+      "to": "accounts.RandomTokens",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.HashedForReal",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.HashedForReal",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.KeysInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.KeysInMemory",
+      "to": "provider.ProviderKeys",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.KeysInMemory",
+      "to": "scenarios.ProviderSample",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.AccountsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.HashedForReal",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.ProviderInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.SignaturesForReal",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.ScenarioSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "provider.ByProvider",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "identification.BearerToken",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "scenarios.KeysInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "scenarios.ScenarioProvider",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "admission.AdmittedByRoles",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "scenarios.ProviderTest",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "admission.CallerAdmission",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "scenarios.ProviderSample",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
+      "to": "scenarios.KeysInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
+      "to": "scenarios.ScenarioProvider",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
+      "to": "admission.AdmittedByRoles",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
+      "to": "scenarios.ProviderTest",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioProvider",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioProvider",
+      "to": "provider.ProviderSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioProvider",
+      "to": "scenarios.ProviderSample",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioSessions",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioSessions",
+      "to": "accounts.SessionSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioSessions",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioSessions",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.SignaturesForReal",
+      "to": "provider.ByProvider",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.SignaturesForReal",
+      "to": "scenarios.ProviderTest",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.SignaturesForReal",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.DecisionsApplied",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.FunctionsVerified",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.VersionMode",
+      "kind": "policy"
+    },
+    {
+      "from": "sdlc.PackagesSafe",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.NextVersion",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.PullRequestsOnGitHub",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.RequirementsServed",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.FunctionsVerified",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.RequirementsServed",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.DecisionsApplied",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "taken.commandsLibrary",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.documentsLibrary",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "words.AccessWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    }
+  ],
+  "open": []
+}

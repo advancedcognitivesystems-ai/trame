@@ -1,6 +1,6 @@
 /** Trame · Scenarios */
 
-import { HoleCode, KindName, Severity, Status } from "../trame/kernel"
+import { EntryField, HoleCode, Identity, KindName, Severity, Status, type Admitted } from "../trame/kernel"
 import { UnitSymbols } from "#std/measures"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
@@ -27,6 +27,7 @@ import { FileRendering, Common, MarkdownSyntax, MermaidDiagrams } from "#documen
 import { VisibleText } from "./documents"
 import { Punctuation, Units, DocumentsWrittenIn, InTheDecidedLanguage } from "#documents/language"
 import { VersionOrder } from "./packages"
+import { amend } from "../kinds/amendment"
 
 /**
  * Shape of the example
@@ -80,6 +81,40 @@ export const AmendedDay = decision<{
   value: {
     day: "2026-11-15", rule: "cancellation.Refund", criteria: "cancellation.RefundCriteria", amendment: "committee.UltraLaunch",
     reservation: { charger: "ultra", price: 40 }, lead: 0, component: "ReservationsApi", environment: "Local",
+  },
+})
+
+/**
+ * An entry point for callers to identify, in the example
+ * The example's component, the environment it is assembled for, and an entry point whose audience carries a person
+ * (a driver reading their reservation).
+ */
+export const AdmittedEntry = decision<{ component: string; environment: string; entry: string }>({
+  owner: "trame",
+  value: { component: "ReservationsApi", environment: "Local", entry: "api.ReadReservation" },
+})
+
+/**
+ * What an audience asks is written before the body
+ * The example's API assembled: the entry point whose audience carries a person is written into the program with what
+ * its audience asks of its callers (the person it carries, no role, not every owner's records), which the program's
+ * admission reads before its body (C7, since g153).
+ */
+export const AdmissionWrittenBeforeTheBody = scenario({
+  owner: "trame",
+  verifies: [Assembly, TypeScriptWriter],
+  env: Test,
+  deps: { compiler: Compiler, currentProcess: Process, assembly: Assembly, clock: Clock, given: AdmittedEntry, counts: Counts, messages: ScenarioMessages },
+  body: ({ compiler, currentProcess, assembly, clock, given, counts, messages }) => async (check) => {
+    const root = currentProcess.cwd()
+    const c = await compiler.compileAt(await compiler.load(root), clock.today())
+    const { assembly: a, errors } = assembly.prepareAssembly(c, root, given.component, given.environment)
+    const entry = a?.entries.find((e) => c.graph.view(e).ref === given.entry)
+    const asked = entry ? (a?.entryFields.get(entry)?.[EntryField.admitted] as Admitted | undefined) : undefined
+    const expected: Admitted = { carries: [Identity.person], admits: [], everyOwner: false }
+    const program = a ? assembly.emitAssembly(a).files.find((f) => !f.launches)?.content : undefined
+    check(messages.admissionWritten(given.entry), counts.isEmpty(errors) && JSON.stringify(asked) === JSON.stringify(expected) &&
+      !!program?.includes(JSON.stringify({ [EntryField.admitted]: expected }).slice(counts.one, -counts.one)))
   },
 })
 
@@ -406,3 +441,8 @@ export const AddOnsInOrder = scenario({
     check(messages.addOnsInOrder(), JSON.stringify(addOns.map((a) => a.name())) === JSON.stringify([samples.second, samples.first]))
   },
 })
+
+/**
+ * C7: the example plays signing in and being admitted (SignedInDrivers)
+ */
+export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 7 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers)" })

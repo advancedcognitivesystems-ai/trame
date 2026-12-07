@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 6 December 2026, and what they own.*
+*What each person must decide, settle or watch on 7 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 339 |
+| trame | 0 | 0 | 3 | 346 |
 
 <a id="trame"></a>
 
@@ -21,7 +21,11 @@
 | Node | Kind | State |
 |---|---|---|
 | [Anyone](access.md#Anyone) | Audience |  |
+| [The caller kept in memory](access.md#CallerInMemory) | Function | **held** |
+| [The caller of the request](access.md#CallerOfTheRequest) | Implementation |  |
+| [Each caller is kept to their own records](access.md#KeptToTheirOwn) | Architecture decision | **held** |
 | [An entry point says who may call it](access.md#SaysItsAudience) | Architecture decision | **held** |
+| [Who calls](access.md#TheCaller) | Port |  |
 | [The operators](access.md#TheOperators) | Audience |  |
 | [The system](access.md#TheSystem) | Audience |  |
 | [Counts](algebra.md#Counts) | Algebraic structure | **held** |
@@ -170,6 +174,8 @@
 | [Version 0.40.0](releases.md#R0_40_0) | Release |  |
 | [Version 0.41.0](releases.md#R0_41_0) | Release |  |
 | [Version 0.41.1](releases.md#R0_41_1) | Release |  |
+| [Version 0.42.0](releases.md#R0_42_0) | Release |  |
+| [Version 0.43.0](releases.md#R0_43_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
@@ -225,6 +231,7 @@
 | [The standard output](running.md#StandardOutput) | Implementation |  |
 | [The clock](running.md#TheClock) | Port |  |
 | [Timers](running.md#Waiting) | Port |  |
+| [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | Scenario | **held** |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |

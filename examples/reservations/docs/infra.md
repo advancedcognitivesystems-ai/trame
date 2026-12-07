@@ -16,7 +16,7 @@
 
 ### Backup retention
 
-`BackupRetention` · `src/infra.ts:70` · published
+`BackupRetention` · `src/infra.ts:76` · published
 
 In days.
 
@@ -30,7 +30,7 @@ In days.
 
 ### Status of a cancelled reservation
 
-`CancelledStatus` · `src/infra.ts:81` · published
+`CancelledStatus` · `src/infra.ts:97` · published
 
 As the reservations table stores it.
 
@@ -43,7 +43,7 @@ As the reservations table stores it.
 
 ### Production database address
 
-`DatabaseAddress` · `src/infra.ts:64` · published
+`DatabaseAddress` · `src/infra.ts:70` · published
 
 Where the service finds the database: the name of the database stands for each %s (as Terraform's format writes it), on the provider's internal network, on Postgres's port.
 
@@ -56,7 +56,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Production database name
 
-`DatabaseName` · `src/infra.ts:52` · published
+`DatabaseName` · `src/infra.ts:58` · published
 
 - Value: reservations
 
@@ -67,7 +67,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Production database size
 
-`DatabaseSize` · `src/infra.ts:57` · published
+`DatabaseSize` · `src/infra.ts:63` · published
 
 | Case | Value |
 |---|---|
@@ -81,7 +81,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Local database file
 
-`LocalDatabasePath` · `src/infra.ts:47` · published
+`LocalDatabasePath` · `src/infra.ts:53` · published
 
 - Value: .data/reservations.db
 
@@ -92,7 +92,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### Payment provider address
 
-`ProviderUrl` · `src/infra.ts:75` · published
+`ProviderUrl` · `src/infra.ts:91` · published
 
 - Value: https://payments.example.com/v1
 
@@ -103,7 +103,7 @@ Where the service finds the database: the name of the database stands for each %
 
 ### End of a response
 
-`ResponseEnding` · `src/infra.ts:93` · published
+`ResponseEnding` · `src/infra.ts:109` · published
 
 A JSON response ends with a line feed: a terminal shows what follows on its own line.
 
@@ -112,11 +112,26 @@ A JSON response ends with a line feed: a terminal shows what follows on its own 
 - Decided by: karim
 - Used by: [Node HTTP server](#NodeServer)
 
+<a id="SessionLength"></a>
+
+### How long a session lasts
+
+`SessionLength` · `src/infra.ts:82` · published
+
+From the moment a driver signs in: a working day, then they sign in again.
+
+- Value: 8 h
+
+- Decided by: karim
+- Rejected: A week, a token stolen from a shared laptop would open a driver's reservations for days
+- Depends on: [Time](../../../std/docs/measures.md#Time)
+- Used by: [The service's sessions](#OurSessions)
+
 <a id="SimulatedReference"></a>
 
 ### References of the simulated provider
 
-`SimulatedReference` · `src/infra.ts:87` · published
+`SimulatedReference` · `src/infra.ts:103` · published
 
 What the simulated provider answers for a refund: this prefix, then the number of the call.
 
@@ -129,7 +144,7 @@ What the simulated provider answers for a refund: this prefix, then the number o
 
 ### Test instant
 
-`TestInstant` · `src/infra.ts:42` · published
+`TestInstant` · `src/infra.ts:48` · published
 
 The time the scenarios see.
 
@@ -144,7 +159,7 @@ The time the scenarios see.
 
 ### Cancellations as records
 
-`CancellationRecords` · `src/infra.ts:136` · status: **held** · published
+`CancellationRecords` · `src/infra.ts:152` · status: **held** · published
 
 The refund of a reservation is a record of its own; recording it cancels the reservation in the same transaction.
 
@@ -156,11 +171,26 @@ The refund of a reservation is a record of its own; recording it cancels the res
 - Chosen by: [Reservations and cancellations as repositories over the records](#RecordRepositories)
 - Verified by: [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario)
 
+<a id="OurSessions"></a>
+
+### The service's sessions
+
+`OurSessions` · `src/infra.ts:191` · status: **held** · published
+
+As long as the service decided.
+
+- Owner: karim
+- Parameters: `lasts` ← [How long a session lasts](#SessionLength)
+- Body: inline, in the declaration
+- Implements: [How a product's sessions are](../../../libs/access/docs/accounts.md#SessionSettings)
+- Chosen by: [Drivers sign in with an account the service keeps](#SignedInWithAccounts)
+- Verified by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
+
 <a id="ReservationRecords"></a>
 
 ### Reservations as records
 
-`ReservationRecords` · `src/infra.ts:125` · status: **held** · published
+`ReservationRecords` · `src/infra.ts:141` · status: **held** · published
 
 A reservation is found by its identifier among the records of its entity.
 
@@ -176,7 +206,7 @@ A reservation is found by its identifier among the records of its entity.
 
 ### Simulated payment provider
 
-`SimulatedPayment` · `src/infra.ts:175` · status: **held** · published
+`SimulatedPayment` · `src/infra.ts:202` · status: **held** · published
 
 Keeps every call in memory. A key seen before returns the same reference, without a new call.
 
@@ -191,14 +221,14 @@ Keeps every call in memory. A key seen before returns the same reference, withou
 
 ### Stopped clock
 
-`StoppedClock` · `src/infra.ts:164` · status: **held** · published
+`StoppedClock` · `src/infra.ts:180` · status: **held** · published
 
 Always the test instant.
 
 - Owner: karim
 - Parameters: `instant` ← [Test instant](#TestInstant)
 - Body: inline, in the declaration
-- Implements: [Clock](architecture.md#Clock)
+- Implements: [Clock](architecture.md#Clock), [The clock](../../../std/docs/running.md#TheClock)
 - Chosen by: [A stopped clock in the scenarios](#ScenarioClock)
 - Verified by: [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario)
 
@@ -208,7 +238,7 @@ Always the test instant.
 
 ### Local SQLite database
 
-`FileDatabase` · `src/infra.ts:101` · status: **unknown**
+`FileDatabase` · `src/infra.ts:117` · status: **unknown**
 
 In a file on the developer's machine, created on the first start.
 
@@ -223,7 +253,7 @@ In a file on the developer's machine, created on the first start.
 
 ### Real payment provider
 
-`HttpPayment` · `src/infra.ts:199` · status: **unknown**
+`HttpPayment` · `src/infra.ts:226` · status: **unknown**
 
 Over HTTPS, with the idempotency key in a header.
 
@@ -239,10 +269,10 @@ Over HTTPS, with the idempotency key in a header.
 
 ### Node HTTP server
 
-`NodeServer` · `src/infra.ts:209` · status: **unknown**
+`NodeServer` · `src/infra.ts:236` · status: **unknown**
 
 - Owner: karim
-- Parameters: `port` ← [HTTP port of the API](architecture.md#HttpPort) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `mediaTypes` ← [Media types](../../../std/docs/web.md#MediaTypes) · `uri` ← [URI](../../../std/docs/web.md#Uri) · `routes` ← [Paths of entry points](standards.md#RouteSyntax) · `ending` ← [End of a response](#ResponseEnding) · `messages` ← [Messages of the API](messages.md#ApiMessages)
+- Parameters: `port` ← [HTTP port of the API](architecture.md#HttpPort) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `mediaTypes` ← [Media types](../../../std/docs/web.md#MediaTypes) · `uri` ← [URI](../../../std/docs/web.md#Uri) · `routes` ← [Paths of entry points](standards.md#RouteSyntax) · `ending` ← [End of a response](#ResponseEnding) · `messages` ← [Messages of the API](messages.md#ApiMessages) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes)
 - Body: `./code/node-server.ts` (typescript)
 - Implements: [HTTP exposure](architecture.md#HttpExposure)
 - Chosen by: [Node's HTTP server](#HttpServerChoice)
@@ -252,7 +282,7 @@ Over HTTPS, with the idempotency key in a header.
 
 ### Production Postgres database
 
-`PostgresDatabase` · `src/infra.ts:112` · status: **unknown**
+`PostgresDatabase` · `src/infra.ts:128` · status: **unknown**
 
 Provisioned by Terraform.
 
@@ -269,7 +299,7 @@ Provisioned by Terraform.
 
 ### System clock
 
-`SystemClock` · `src/infra.ts:154` · status: **unknown**
+`SystemClock` · `src/infra.ts:170` · status: **unknown**
 
 - Owner: karim
 - Body: inline, in the declaration
@@ -279,11 +309,33 @@ Provisioned by Terraform.
 
 ## Technical choices
 
+<a id="CallerOfEachRequest"></a>
+
+### The caller of each request, kept by Node
+
+`CallerOfEachRequest` · `src/infra.ts:422` · status: **unknown**
+
+Where the service runs, each request's caller is kept for its body and what it reaches (Node's asynchronous context).
+
+In [Local](#Local), [Production](#Production):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Who calls](../../../std/docs/access.md#TheCaller) | [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) | an implementation |
+
+Context: Two requests answered at once each keep their own caller, down to the records.
+
+- Decided by: karim
+- Chooses: [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest)
+- In: [Local](#Local), [Production](#Production)
+- Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
 <a id="EmptyInProduction"></a>
 
 ### Nothing to start with in production
 
-`EmptyInProduction` · `src/infra.ts:287` · status: **unknown**
+`EmptyInProduction` · `src/infra.ts:314` · status: **unknown**
 
 In [Production](#Production):
 
@@ -303,7 +355,7 @@ Context: In production, the reservations are the drivers': a table starts empty.
 
 ### The first reservations outside production
 
-`FirstReservationsOutsideProduction` · `src/infra.ts:276` · status: **held**
+`FirstReservationsOutsideProduction` · `src/infra.ts:303` · status: **held**
 
 In [Local](#Local), [Test](#Test):
 
@@ -319,11 +371,34 @@ Context: A scenario and a developer need reservations to read and cancel, and th
 - Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
 - Applies: [A table starts with reservations only outside production](principles.md#SeededOutsideProduction)
 
+<a id="HashedByNode"></a>
+
+### Passwords hashed and tokens drawn by Node
+
+`HashedByNode` · `src/infra.ts:410` · status: **held**
+
+Node's scrypt and random source, everywhere: the scenarios hash for real.
+
+In [Local](#Local), [Production](#Production), [Test](#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The tokens of sessions](../../../libs/access/docs/accounts.md#SessionTokens) | [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens) | an implementation |
+| [Passwords](../../../libs/access/docs/accounts.md#Passwords) | [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords) | an implementation |
+
+Context: A double of the hashing would agree with the scenarios whatever Node does.
+
+- Decided by: karim
+- Chooses: [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords), [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens)
+- In: [Test](#Test), [Local](#Local), [Production](#Production)
+- Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
 <a id="HttpServerChoice"></a>
 
 ### Node's HTTP server
 
-`HttpServerChoice` · `src/infra.ts:334` · status: **unknown**
+`HttpServerChoice` · `src/infra.ts:361` · status: **unknown**
 
 In [Local](#Local), [Production](#Production), [Test](#Test):
 
@@ -347,7 +422,7 @@ Context: The API is a handful of routes: Node's server is enough, and the scenar
 
 ### What the service keeps, as tables
 
-`KeptAsTables` · `src/infra.ts:263` · status: **held**
+`KeptAsTables` · `src/infra.ts:290` · status: **held**
 
 Each entity the service keeps is a table, made ready by a deployment, migrated from the version the previous one kept and read back checked, by the library of data, whichever database answers.
 
@@ -375,7 +450,7 @@ Consequences: No statement is written by hand: the dialect writes them from the 
 
 ### A SQLite file on the developer's machine
 
-`LocalDatabase` · `src/infra.ts:235` · status: **unknown**
+`LocalDatabase` · `src/infra.ts:262` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -402,7 +477,7 @@ Context: A developer runs the service without installing a database server; the 
 
 ### Postgres in production
 
-`ProductionDatabase` · `src/infra.ts:248` · status: **unknown**
+`ProductionDatabase` · `src/infra.ts:275` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -431,7 +506,7 @@ Consequences: Provisioned by Terraform with the graph's values; its statements c
 
 ### The provider's API in production
 
-`ProviderApi` · `src/infra.ts:323` · status: **unknown**
+`ProviderApi` · `src/infra.ts:350` · status: **unknown**
 
 In [Production](#Production):
 
@@ -451,7 +526,7 @@ Context: Refunds go through the payment provider, over HTTPS, with an idempotenc
 
 ### The system clock elsewhere
 
-`RealClock` · `src/infra.ts:357` · status: **unknown**
+`RealClock` · `src/infra.ts:384` · status: **unknown**
 
 In [Local](#Local), [Production](#Production):
 
@@ -471,7 +546,7 @@ Context: Outside the scenarios, the fee is computed at the real instant.
 
 ### Reservations and cancellations as repositories over the records
 
-`RecordRepositories` · `src/infra.ts:298` · status: **held**
+`RecordRepositories` · `src/infra.ts:325` · status: **held**
 
 In [Local](#Local), [Production](#Production), [Test](#Test):
 
@@ -494,17 +569,37 @@ Consequences: The repositories hold no driver and write no SQL: they name the en
 - Follows: [Repository](../../../std/docs/patterns.md#Repository)
 - Applies: [What the service keeps is kept in SQL](principles.md#KeptInSql)
 
-<a id="ScenarioClock"></a>
+<a id="ScenarioCaller"></a>
 
-### A stopped clock in the scenarios
+### The caller kept in memory in the scenarios
 
-`ScenarioClock` · `src/infra.ts:346` · status: **held**
+`ScenarioCaller` · `src/infra.ts:433` · status: **held**
 
 In [Test](#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Clock](architecture.md#Clock) | [Stopped clock](#StoppedClock) | a function |
+| [Who calls](../../../std/docs/access.md#TheCaller) | [The caller kept in memory](../../../std/docs/access.md#CallerInMemory) | a function |
+
+Context: A scenario runs one request at a time: the caller is kept in memory.
+
+- Decided by: karim
+- Chooses: [The caller kept in memory](../../../std/docs/access.md#CallerInMemory)
+- In: [Test](#Test)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="ScenarioClock"></a>
+
+### A stopped clock in the scenarios
+
+`ScenarioClock` · `src/infra.ts:373` · status: **held**
+
+In [Test](#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Clock](architecture.md#Clock), [The clock](../../../std/docs/running.md#TheClock) | [Stopped clock](#StoppedClock) | a function |
 
 Context: The cancellation fee depends on the time left before the start: a scenario needs the same instant every time.
 
@@ -518,7 +613,7 @@ Context: The cancellation fee depends on the time left before the start: a scena
 
 ### A SQLite database in memory for the scenarios
 
-`ScenarioDatabase` · `src/infra.ts:222` · status: **held**
+`ScenarioDatabase` · `src/infra.ts:249` · status: **held**
 
 The database and its dialect, chosen together.
 
@@ -541,11 +636,64 @@ Context: Every scenario starts from the initial reservations and leaves nothing 
 - Follows: [Abstract Factory](../../../std/docs/patterns.md#AbstractFactory)
 - Applies: [What the service keeps is kept in SQL](principles.md#KeptInSql)
 
+<a id="SessionsByTheMachine"></a>
+
+### Sessions end by the machine's clock in production
+
+`SessionsByTheMachine` · `src/infra.ts:445` · status: **unknown**
+
+On a laptop, the commands the service takes bring the machine's clock already.
+
+In [Production](#Production):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The clock](../../../std/docs/running.md#TheClock) | [The machine's clock](../../../std/docs/running.md#MachineClock) | an implementation |
+
+Context: A session ends at an instant: the machine's clock says when.
+
+- Decided by: karim
+- Chooses: [The machine's clock](../../../std/docs/running.md#MachineClock)
+- In: [Production](#Production)
+- Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="SignedInWithAccounts"></a>
+
+### Drivers sign in with an account the service keeps
+
+`SignedInWithAccounts` · `src/infra.ts:396` · status: **held**
+
+The accounts, sessions and roles as the service's records, the admission before each body for drivers and support.
+
+In [Local](#Local), [Production](#Production), [Test](#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | a function |
+| [Who calls](../../../libs/access/docs/identification.md#Identification) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | a function |
+| [The admission](../../../libs/access/docs/admission.md#CallerAdmission) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | a function |
+| [How a product's sessions are](../../../libs/access/docs/accounts.md#SessionSettings) | [The service's sessions](#OurSessions) | a function |
+
+Context: A driver reads and cancels their own reservations: the service must know who calls, and has no provider of identities to trust yet.
+
+Consequences: A driver signs up with a password, signs in, and gives the token of their session with each request; support's agents hold a role the operators grant.
+
+| Rejected | Why |
+|---|---|
+| A provider (OpenID Connect) | none chosen yet for a prototype: libs/access offers it, a choice away |
+
+- Decided by: karim
+- Chooses: [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords), [Identified by a session](../../../libs/access/docs/accounts.md#BySession), [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles), [The service's sessions](#OurSessions)
+- In: [Test](#Test), [Local](#Local), [Production](#Production)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
 <a id="SimulatedProvider"></a>
 
 ### A simulated payment provider outside production
 
-`SimulatedProvider` · `src/infra.ts:311` · status: **held**
+`SimulatedProvider` · `src/infra.ts:338` · status: **held**
 
 In [Local](#Local), [Test](#Test):
 
@@ -571,12 +719,12 @@ Context: Refunds must be tried without money moving, and a scenario reads the ca
 
 ### Local
 
-`Local` · `src/infra.ts:29`
+`Local` · `src/infra.ts:35`
 
 A developer's machine: a database in a file, a simulated payment provider.
 
 - Owner: karim
-- Technical choices: [The first reservations outside production](#FirstReservationsOutsideProduction), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [A SQLite file on the developer's machine](#LocalDatabase), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [A simulated payment provider outside production](#SimulatedProvider), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [A SQLite file on the developer's machine](#LocalDatabase), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Programs assembled here: [The program for a laptop](sdlc.md#LocalProgram)
 - Runs the programs of: [On this machine](sdlc.md#OnThisMachine)
 - Deploys: [The service's SDLC](sdlc.md#ReservationsSdlc)
@@ -585,21 +733,21 @@ A developer's machine: a database in a file, a simulated payment provider.
 
 ### Production
 
-`Production` · `src/infra.ts:34`
+`Production` · `src/infra.ts:40`
 
 - Owner: karim
-- Technical choices: [Nothing to start with in production](#EmptyInProduction), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Postgres in production](#ProductionDatabase), [The provider's API in production](#ProviderApi), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories)
+- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [Nothing to start with in production](#EmptyInProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Postgres in production](#ProductionDatabase), [The provider's API in production](#ProviderApi), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [Sessions end by the machine's clock in production](#SessionsByTheMachine), [Drivers sign in with an account the service keeps](#SignedInWithAccounts)
 - Runs the programs of: [A release](sdlc.md#Release)
 
 <a id="Test"></a>
 
 ### Test
 
-`Test` · `src/infra.ts:23`
+`Test` · `src/infra.ts:29`
 
 Where the scenarios run: a database in memory, a fixed time, a simulated payment provider. The build evaluates there too: the criteria, and the way the service judges its graph.
 
 - Owner: karim
 - The build evaluates here: true
-- Technical choices: [The first reservations outside production](#FirstReservationsOutsideProduction), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Reservations and cancellations as repositories over the records](#RecordRepositories), [A stopped clock in the scenarios](#ScenarioClock), [A SQLite database in memory for the scenarios](#ScenarioDatabase), [A simulated payment provider outside production](#SimulatedProvider), [How the service is judged](judgment.md#JudgedOurWay)
-- Scenarios: [The service's problems judged](judgment.md#OurJudgmentApplied), [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [Read a reservation](scenarios.md#ReadScenario), [A read never writes](scenarios.md#ReadsNeverWrite), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [The storage is prepared](scenarios.md#StoragePrepared)
+- Technical choices: [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The caller kept in memory in the scenarios](#ScenarioCaller), [A stopped clock in the scenarios](#ScenarioClock), [A SQLite database in memory for the scenarios](#ScenarioDatabase), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [How the service is judged](judgment.md#JudgedOurWay)
+- Scenarios: [The service's problems judged](judgment.md#OurJudgmentApplied), [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [Read a reservation](scenarios.md#ReadScenario), [A read never writes](scenarios.md#ReadsNeverWrite), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers), [The storage is prepared](scenarios.md#StoragePrepared)

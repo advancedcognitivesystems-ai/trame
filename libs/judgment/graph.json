@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "nodes": [
     {
       "id": "effects.Commands",
       "kind": "function",
       "title": "Commands",
-      "source": "src/effects.ts:174",
+      "source": "src/effects.ts:178",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -137,7 +137,17 @@
               ],
               "randomBytes": [
                 "random"
-              ]
+              ],
+              "scrypt": [
+                "asynchronous"
+              ],
+              "scryptSync": [],
+              "timingSafeEqual": [],
+              "createPublicKey": [],
+              "verify": []
+            },
+            "node:async_hooks": {
+              "AsyncLocalStorage": []
             },
             "node:child_process": [
               "process"
@@ -547,7 +557,7 @@
       "id": "obligations.AppliedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:347",
+      "source": "src/obligations.ts:357",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -586,7 +596,7 @@
       "id": "obligations.CheckedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:366",
+      "source": "src/obligations.ts:376",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -622,7 +632,7 @@
       "id": "obligations.Identified",
       "kind": "requirement",
       "title": "Who calls a shipment's programs is identified",
-      "source": "src/obligations.ts:177",
+      "source": "src/obligations.ts:178",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -634,7 +644,7 @@
       "id": "obligations.IdentifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of who calls",
-      "source": "src/obligations.ts:262",
+      "source": "src/obligations.ts:270",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -652,6 +662,10 @@
         {
           "name": "An audience reached through several entry points is one gap",
           "status": "passed"
+        },
+        {
+          "name": "An audience reached through an entry point whose component asks an admission is no gap",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -660,7 +674,7 @@
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:214",
+      "source": "src/obligations.ts:218",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -672,7 +686,7 @@
       "id": "obligations.PrecededCriteria",
       "kind": "acceptance",
       "title": "Criteria of the stages",
-      "source": "src/obligations.ts:298",
+      "source": "src/obligations.ts:308",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -698,7 +712,7 @@
       "id": "obligations.Published",
       "kind": "requirement",
       "title": "What people decided is published",
-      "source": "src/obligations.ts:198",
+      "source": "src/obligations.ts:202",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -710,7 +724,7 @@
       "id": "obligations.PublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of what is published",
-      "source": "src/obligations.ts:284",
+      "source": "src/obligations.ts:294",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -755,7 +769,7 @@
       "id": "obligations.ReviewedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:356",
+      "source": "src/obligations.ts:366",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -789,7 +803,7 @@
       "id": "obligations.RuledCriteria",
       "kind": "acceptance",
       "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:376",
+      "source": "src/obligations.ts:386",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -819,7 +833,7 @@
       "id": "obligations.SafeCriteria",
       "kind": "acceptance",
       "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:385",
+      "source": "src/obligations.ts:395",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -849,7 +863,7 @@
       "id": "obligations.ServedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the product served",
-      "source": "src/obligations.ts:337",
+      "source": "src/obligations.ts:347",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -886,7 +900,7 @@
       "id": "obligations.VerifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:312",
+      "source": "src/obligations.ts:322",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -967,9 +981,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "152",
+        "version": "153",
         "joins": "language",
-        "at": "../../generations/g152"
+        "at": "../../generations/g153"
       },
       "diagnostics": []
     },
@@ -996,9 +1010,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.41.1",
+        "version": "0.43.0",
         "joins": "library",
-        "at": "../../std/releases/0.41.1"
+        "at": "../../std/releases/0.43.0"
       },
       "diagnostics": []
     },
@@ -1063,6 +1077,36 @@
         "date": "2026-12-01",
         "what": "Everything that judges, out of std (P4): the families of obligations, the rules, the ways of judging harder (Hardening, Raising), the effects (Effects, PlatformEffects, Commands) and the seal of evidence (Signatures, Attribution)",
         "fingerprint": "0b873adac2fa8bc0",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_2_0",
+      "kind": "release",
+      "title": "Version 0.2.0",
+      "source": "src/releases.ts:25",
+      "fields": {
+        "owner": "trame",
+        "version": "0.2.0",
+        "date": "2026-12-06",
+        "what": "The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)",
+        "fingerprint": "c938ecab4d82b779",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "source": "src/releases.ts:38",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-07",
+        "what": "Identified counts an audience identified when the component of its entry points asks an admission before the body (C7)",
+        "fingerprint": "87c56a9afca5f984",
         "language": "shared"
       },
       "diagnostics": []
@@ -1846,7 +1890,7 @@
       },
       "result": {
         "path": "src",
-        "code": "926bda55"
+        "code": "5a6a7e91"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2219,6 +2263,56 @@
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_2_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_3_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

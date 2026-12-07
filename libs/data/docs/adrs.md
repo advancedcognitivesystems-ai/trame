@@ -1,12 +1,13 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 6 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 7 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **3 architecture decisions, 3 held by the nodes that apply them**
+> **4 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [An entity is described once](principles.md#DescribedOnce) | **held** | [A value of the description it is of](documents.md#Conforms), [Documents kept in the preferences](documents.md#DocumentsInPreferences), [A value migrated](documents.md#Migrate), [What a shipment stores migrates](obligations.md#Migrated), [Records in SQL](records.md#RecordsInSql) |
+| [The store keeps each caller to their own records](records.md#KeptByTheStore) | **held** | [Records in SQL](records.md#RecordsInSql) |
 | [The library's scenarios keep what they write as a product would](scenarios.md#KeptAsAProductWould) | **held** | [Documents, in memory](scenarios.md#InMemory), [PostgreSQL's dialect, read](scenarios.md#PostgresForScenarios), [Tables seeded, in memory](scenarios.md#SeededForScenarios), [SQLite, in memory](scenarios.md#SqliteForScenarios) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
@@ -34,13 +35,36 @@ Consequences: A project that imports the library writes entities: their fields, 
 - Serves: [Data described once](product.md#DataDescribedOnce)
 - Applied by: [What a shipment stores migrates](obligations.md#Migrated), [A value migrated](documents.md#Migrate), [A value of the description it is of](documents.md#Conforms), [Documents kept in the preferences](documents.md#DocumentsInPreferences), [Records in SQL](records.md#RecordsInSql)
 
+## Data · Records
+
+<a id="KeptByTheStore"></a>
+
+### The store keeps each caller to their own records
+
+`KeptByTheStore` · `src/records.ts:355` · status: **held**
+
+An entity owned by a person (or a tenant) is read, counted and changed, within a caller's scope, as that caller's records only (data 0.7.0): what std's TheCaller says of the request, which the admission set before the body.
+
+Context: An entity says whose its records are (ownedBy), and since g153 a program admits a caller before the body and runs it within their scope; the records were still found, counted and changed whoever asked.
+
+Consequences: RecordsInSql reads the scope: within a person's, a record of someone else's is found by nothing, counted out, left as it was, and refused when written for them or given to them; a scope that reaches every owner's, and the work outside any scope (a deployment, the operators' commands), sees every record. A caller without the identity the entity is owned by sees none.
+
+| Rejected | Why |
+|---|---|
+| Each body filters by its owner | a body that forgets shows another's records, and every product writes it again |
+| Row-level security of the database alone | SQLite has none, and the scenarios would not play what PostgreSQL would refuse; it may come as a realization of its own |
+
+- Decided by: trame
+- Serves: [Data described once](product.md#DataDescribedOnce)
+- Applied by: [Records in SQL](records.md#RecordsInSql)
+
 ## Data · Scenarios
 
 <a id="KeptAsAProductWould"></a>
 
 ### The library's scenarios keep what they write as a product would
 
-`KeptAsAProductWould` · `src/scenarios.ts:312` · status: **held**
+`KeptAsAProductWould` · `src/scenarios.ts:318` · status: **held**
 
 Documents in a device's preferences kept in memory, records in an SQLite database in memory, its tables started with what the entity declares, PostgreSQL's statements read through its dialect's port: the library's code runs against real engines of storage, and leaves nothing behind.
 

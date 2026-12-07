@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 6 December 2026, and what they own.*
+*What each person must decide, settle or watch on 7 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 83 |
+| trame | 0 | 0 | 4 | 85 |
 
 <a id="trame"></a>
 
@@ -62,6 +62,8 @@
 | [Rules applied, not written again](product.md#SharedRules) | Goal |  |
 | [Versions that hold](product.md#VersionsThatHold) | Goal |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
+| [Version 0.2.0](releases.md#R0_2_0) | Release |  |
+| [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Directions](rules.md#Directions) | Vocabulary |  |
 | [As many links as asked](rules.md#Linked) | Requirement | **held** |
 | [Criteria of as many links as asked](rules.md#LinkedCriteria) | Acceptance criteria | **held** |

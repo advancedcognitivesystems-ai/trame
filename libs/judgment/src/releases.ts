@@ -18,3 +18,29 @@ export const R0_1_0 = release({
   language: "shared",
   serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.2.0
+ */
+export const R0_2_0 = release({
+  owner: "trame",
+  version: "0.2.0",
+  date: "2026-12-06",
+  what: "The platform: scrypt, timingSafeEqual, public keys and signatures of node:crypto, and node:async_hooks's AsyncLocalStorage, which access needs (C7)",
+  fingerprint: "c938ecab4d82b779",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.3.0
+ */
+export const R0_3_0 = release({
+  owner: "trame",
+  version: "0.3.0",
+  date: "2026-12-07",
+  what: "Identified counts an audience identified when the component of its entry points asks an admission before the body (C7)",
+  fingerprint: "87c56a9afca5f984",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

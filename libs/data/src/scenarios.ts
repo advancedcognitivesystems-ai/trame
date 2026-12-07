@@ -7,11 +7,12 @@ import { catalog } from "#trame/kinds/catalog"
 import { scenario } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
 import { MemoryPreferences, PreferencesStore } from "#std/platform"
+import { TheCaller, CallerInMemory } from "#std/access"
 import { SymbolsLanguage } from "#std/measures"
 import { Counts } from "#std/algebra"
 import { Strategy, Adapter } from "#std/patterns"
 import type { Model } from "./kinds/entity"
-import { Book } from "./shelves"
+import { Book, Loan } from "./shelves"
 import { Documents, DocumentsInPreferences, DocumentForm, Migrate, Conforms } from "./documents"
 import {
   Records, RecordsInSql, SqliteTables, PostgresTables, SqliteInMemory, StartEmpty, SeedOfTheEntity, SqlDatabase, TableDialect, VersionsTable,
@@ -46,7 +47,7 @@ export const PostgresStatementsOnly = environment({ owner: "trame" })
  */
 export const InMemory = binding({
   owner: "trame",
-  chooses: [MemoryPreferences, DocumentsInPreferences, RecordsInSql, SqliteTables, StartEmpty],
+  chooses: [MemoryPreferences, DocumentsInPreferences, RecordsInSql, SqliteTables, StartEmpty, CallerInMemory],
   environments: [Test],
   follows: [Strategy],
   serves: [DataDescribedOnce],
@@ -72,7 +73,7 @@ export const SqliteForScenarios = binding({
  */
 export const SeededForScenarios = binding({
   owner: "trame",
-  chooses: [RecordsInSql, SqliteTables, SeedOfTheEntity],
+  chooses: [RecordsInSql, SqliteTables, SeedOfTheEntity, CallerInMemory],
   environments: [SeededTables],
   follows: [Strategy],
   serves: [DataDescribedOnce],
@@ -112,6 +113,8 @@ export const DataChecks = catalog({
     madeReadyAgain: () => "A table made ready in a transaction that fails is made ready again the next time it is used",
     seeded: () => "Where a binding seeds it, a table created starts with the records its entity declares: each found, and counted",
     rowNotConforming: () => "A row that does not keep its description is nothing",
+    ownRecordsOnly: () => "Within a person's scope, a record of someone else's is found by nothing, counted out, left as it was and never written for them; the person's own is found, counted, and never given to someone else",
+    everyOwnersRecords: () => "Within a scope that reaches every owner's records, and outside any scope, each record is found and counted",
     postgresWrites: () => "PostgreSQL's statements name their parameters by position, type a number as double precision, and ask the information schema whether a table exists",
   }),
 })
@@ -142,6 +145,8 @@ export const DataGiven = decision<{
     wrong: { title: string; row: (string | number | null)[] }
     another: string
   }
+  /** A reader, someone else, a book lent to the reader, one lent to the other, one the reader would lend to the other. */
+  loans: { reader: string; other: string; mine: string; theirs: string; another: string }
   /** What PostgreSQL's tables write for the book: its table, a book found, updated, a column added, whether it exists. */
   postgres: { create: string; find: string; update: string; add: string; exists: string; field: string }
 }>({
@@ -167,6 +172,7 @@ export const DataGiven = decision<{
       wrong: { title: "Lost Illusions", row: ["Lost Illusions", 780, "lost", null] },
       another: "lent_books",
     },
+    loans: { reader: "ada", other: "grace", mine: "Middlemarch", theirs: "Persuasion", another: "Emma" },
     postgres: {
       create: "CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER)",
       find: "SELECT title, pages, shelf, lent FROM books WHERE title = $1",
@@ -319,4 +325,33 @@ export const KeptAsAProductWould = adr({
   },
   serves: [DataDescribedOnce],
   appliedBy: [InMemory, SqliteForScenarios, SeededForScenarios, PostgresForScenarios],
+})
+
+/**
+ * Each caller kept to their own records
+ * Within a reader's scope, a loan of someone else's is found by nothing, counted out, left unchanged, and refused when
+ * written for them; a reader's own is found, counted, changed, but never given to someone else. Within a scope that
+ * reaches every owner's, and outside any scope, every loan is there (data 0.7.0).
+ */
+export const RecordsKeptToTheirOwner = scenario({
+  owner: "trame",
+  verifies: [RecordsInSql, SqliteTables, CallerInMemory],
+  env: Test,
+  deps: { records: Records, scope: TheCaller, loans: Loan, given: DataGiven, checks: DataChecks, counts: Counts },
+  body: ({ records, scope, loans, given, checks, counts }) => async (check) => {
+    const { reader, other, mine, theirs, another } = given.loans
+    await records.insert(loans, { book: theirs, reader: other })
+    const as = (everyOwner: boolean) => ({ caller: { person: reader, roles: [] }, everyOwner })
+    const seen = await scope.within(as(false), async () => {
+      await records.insert(loans, { book: mine, reader })
+      const refused = await records.insert(loans, { book: another, reader: other }).then(() => false, () => true)
+      await records.update(loans, theirs, { reader })
+      const given = await records.update(loans, mine, { reader: other }).then(() => false, () => true)
+      return { own: await records.find(loans, mine), others: await records.find(loans, theirs), count: await records.count(loans), refused, given }
+    })
+    check(checks.ownRecordsOnly(), seen.own?.reader === reader && seen.others === undefined && seen.count === counts.one && seen.refused && seen.given)
+    const everyOwner = await scope.within(as(true), async () => ({ others: await records.find(loans, theirs), count: await records.count(loans) }))
+    const outside = await records.find(loans, theirs)
+    check(checks.everyOwnersRecords(), everyOwner.others?.reader === other && outside?.reader === other && everyOwner.count === (await records.count(loans)))
+  },
 })

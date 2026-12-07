@@ -5,7 +5,7 @@
 // the library of data (A5): a project that imports the library writes entities.
 
 import {
-  defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, fieldsOf, isNode, KindName, EdgeName, EvidenceSource, ShipmentEdge, Status,
+  defineKind, field, optional, optionalEdge, edge, hole, doc, keysOf, fieldsOf, isNode, isPlain as plain, KindName, EdgeName, EvidenceSource, ShipmentEdge, Status,
   OwnedField, Identity, type AnyNode, type Graph, type Inline, type Lib, type Node, type Provides, type Quantity, type View,
 } from "#trame/kernel"
 import { vocabularyKind } from "#trame/kinds/vocabulary"
@@ -121,6 +121,8 @@ export interface Model<F extends StoredFields = StoredFields> {
   readonly migrations: readonly Migration[]
   /** The records a new place of it starts with, where a binding chooses to seed it (since data 0.3.0). */
   readonly seed?: readonly ValueOfFields<F>[]
+  /** Whose its records are (since data 0.7.0): the field that holds each identity, which what keeps records reads. */
+  readonly ownedBy?: { readonly [I in Identity]?: keyof F & string }
   /** The names of the types a field is stored as, and of the steps of a migration: what the code that reads it tests. */
   readonly types: typeof StoredType
   readonly ops: typeof MigrationOp
@@ -410,10 +412,12 @@ const kind = defineKind({
     const names = Object.fromEntries(Object.keys(description.fields).map((k) => [k, k]))
     const keptAs = self.field(F.keptAs)
     const seed = self.field(F.seed)
+    const owned = self.field(F.ownedBy)
     return {
       name: keptAs ?? self.ref,
       fields: description.fields, names, ...(description.key === undefined ? {} : { key: description.key }),
       version: r?.version, first: r?.first, migrations: r?.migrations ?? [], ...(Array.isArray(seed) ? { seed } : {}), types: StoredType, ops: MigrationOp,
+      ...(plain(owned) ? { ownedBy: owned } : {}),
     }
   },
 })

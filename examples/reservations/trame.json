@@ -13,7 +13,8 @@
     },
     "commands": "../../libs/commands",
     "documents": "../../libs/documents",
-    "judgment": "../../libs/judgment"
+    "judgment": "../../libs/judgment",
+    "access": "../../libs/access"
   },
-  "engine": "../../generations/g152"
+  "engine": "../../generations/g153"
 }

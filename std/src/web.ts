@@ -18,8 +18,13 @@ export const Http = standard({
   constants: {
     scheme: { value: "http", meaning: "The scheme of HTTP addresses (§ 4.2.1)" },
     ok: { value: 200, meaning: "The request succeeded" },
+    created: { value: 201, meaning: "The request succeeded, and made what it asked for (§ 15.3.2)" },
     noContent: { value: 204, meaning: "The request succeeded, and there is nothing to send back" },
+    badRequest: { value: 400, meaning: "The request is not one the server can read (§ 15.5.1)" },
+    unauthorized: { value: 401, meaning: "Who calls is not known: the request carries no valid credentials (§ 15.5.2)" },
+    forbidden: { value: 403, meaning: "Who calls is known, and may not do this (§ 15.5.4)" },
     notFound: { value: 404, meaning: "The requested resource does not exist" },
+    conflict: { value: 409, meaning: "The request conflicts with what is there (§ 15.5.10)" },
     serverError: { value: 500, meaning: "The server failed" },
     unavailable: { value: 503, meaning: "The service cannot answer for now" },
     post: { value: "POST", meaning: "Method: asks the server to act" },

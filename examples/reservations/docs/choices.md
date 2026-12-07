@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **17 technical choices for 40 ports, in 4 environments**
+> **22 technical choices for 47 ports, in 4 environments**
 
 | Port | Test | Local | Production | Browser |
 |---|---|---|---|---|
@@ -12,6 +12,12 @@
 | [Payment log](architecture.md#PaymentLog) | [Simulated payment provider](infra.md#SimulatedPayment) | [Simulated payment provider](infra.md#SimulatedPayment) | — | — |
 | [Clock](architecture.md#Clock) | [Stopped clock](infra.md#StoppedClock) | [System clock](infra.md#SystemClock) | [System clock](infra.md#SystemClock) | — |
 | [HTTP exposure](architecture.md#HttpExposure) | [Node HTTP server](infra.md#NodeServer) | [Node HTTP server](infra.md#NodeServer) | [Node HTTP server](infra.md#NodeServer) | — |
+| [Passwords](../../../libs/access/docs/accounts.md#Passwords) | [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords) | [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords) | [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords) | — |
+| [The tokens of sessions](../../../libs/access/docs/accounts.md#SessionTokens) | [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens) | [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens) | [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens) | — |
+| [How a product's sessions are](../../../libs/access/docs/accounts.md#SessionSettings) | [The service's sessions](infra.md#OurSessions) | [The service's sessions](infra.md#OurSessions) | [The service's sessions](infra.md#OurSessions) | — |
+| [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | — |
+| [The admission](../../../libs/access/docs/admission.md#CallerAdmission) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | — |
+| [Who calls](../../../libs/access/docs/identification.md#Identification) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | — |
 | [A database of SQL](../../../libs/data/docs/records.md#SqlDatabase) | [SQLite in memory](../../../libs/data/docs/records.md#SqliteInMemory) | [Local SQLite database](infra.md#FileDatabase) | [Production Postgres database](infra.md#PostgresDatabase) | — |
 | [A dialect of SQL, for tables](../../../libs/data/docs/records.md#TableDialect) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) | — |
 | [What a new table starts with](../../../libs/data/docs/records.md#InitialRecords) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | [No records to start with](../../../libs/data/docs/records.md#StartEmpty) | — |
@@ -32,6 +38,7 @@
 | [Syntax of the page](../../../libs/documents/docs/rendering.md#PageSyntax) | — | [HTML writer](../../../libs/documents/docs/rendering.md#HtmlSyntax) | — | — |
 | [Figures of the page](../../../libs/documents/docs/rendering.md#PageFigures) | — | [Figures in SVG](../../../libs/documents/docs/rendering.md#SvgFigures) | — | — |
 | [Hardening](../../../libs/judgment/docs/hardening.md#Hardening) | [Judged our way](judgment.md#OurJudgment) | — | — | — |
+| [Who calls](../../../std/docs/access.md#TheCaller) | [The caller kept in memory](../../../std/docs/access.md#CallerInMemory) | [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) | [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) | — |
 | [How pull requests are opened](../../../std/docs/commands.md#PullRequestSettings) | — | [Our pull requests](sdlc.md#OurPullRequests) | — | — |
 | [The project at hand](../../../std/docs/engine.md#TheProject) | — | [The project the engine prepared](../../../std/docs/engine.md#ProjectInTheEngine) | — | — |
 | [Reading a language](../../../std/docs/engine.md#LanguageReading) | — | [Read by the engine](../../../std/docs/engine.md#ReadByTheEngine) | — | — |
@@ -39,7 +46,7 @@
 | [The branches](../../../std/docs/repository.md#Branches) | — | [Git's branches](../../../std/docs/repository.md#GitCliBranches) | — | — |
 | [Pull requests](../../../std/docs/repository.md#PullRequests) | — | [GitHub's pull requests, by its command line](../../../std/docs/repository.md#GitHubCliPullRequests) | — | — |
 | [The automatic merge](../../../std/docs/repository.md#AutoMerge) | — | [The automatic merge, by GitHub's command line](../../../std/docs/repository.md#AutoMergeByGitHubCli) | — | — |
-| [The clock](../../../std/docs/running.md#TheClock) | — | [The machine's clock](../../../std/docs/running.md#MachineClock) | — | — |
+| [The clock](../../../std/docs/running.md#TheClock) | [Stopped clock](infra.md#StoppedClock) | [The machine's clock](../../../std/docs/running.md#MachineClock) | [The machine's clock](../../../std/docs/running.md#MachineClock) | — |
 | [Timers](../../../std/docs/running.md#Waiting) | — | [The machine's timers](../../../std/docs/running.md#MachineTimers) | — | — |
 | [Serving HTTP](../../../std/docs/running.md#HttpServing) | — | [A server of Node.js](../../../std/docs/running.md#NodeHttpServing) | — | — |
 | [Printing as it goes](../../../std/docs/running.md#LinesPrinted) | — | [The standard output](../../../std/docs/running.md#StandardOutput) | — | — |
@@ -49,8 +56,8 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [How the service is judged](judgment.md#JudgedOurWay), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../../../libs/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../libs/judgment/docs/scenarios.md#StrictJudgment), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
-| [Adapter](../../../std/docs/patterns.md#Adapter) | **held** | [The provider's API in production](infra.md#ProviderApi), [Node's HTTP server](infra.md#HttpServerChoice), [The system clock elsewhere](infra.md#RealClock), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Compiled by the engine that plays them](../../../libs/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../../../libs/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../../../libs/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../../../libs/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../../../libs/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../../../libs/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../../../libs/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../../../libs/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../../../libs/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../../../std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../../../std/docs/scenarios.md#ReadInTheEngine) |
+| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [How the service is judged](judgment.md#JudgedOurWay), [Judged as the language says](../../../libs/access/docs/scenarios.md#LanguageJudgment), [Accounts on a database in memory](../../../libs/access/docs/scenarios.md#AccountsInMemory), [A provider in memory](../../../libs/access/docs/scenarios.md#ProviderInMemory), [The scenarios' settings](../../../libs/access/docs/scenarios.md#ScenarioSettings), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../../../libs/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../libs/judgment/docs/scenarios.md#StrictJudgment), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
+| [Adapter](../../../std/docs/patterns.md#Adapter) | **held** | [The provider's API in production](infra.md#ProviderApi), [Node's HTTP server](infra.md#HttpServerChoice), [The system clock elsewhere](infra.md#RealClock), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Hashed and drawn for real](../../../libs/access/docs/scenarios.md#HashedForReal), [Signatures checked for real](../../../libs/access/docs/scenarios.md#SignaturesForReal), [Compiled by the engine that plays them](../../../libs/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../../../libs/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../../../libs/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../../../libs/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../../../libs/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../../../libs/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../../../libs/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../../../libs/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../../../libs/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../../../std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../../../std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../../../std/docs/patterns.md#AbstractFactory) | **held** | [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase), [A SQLite file on the developer's machine](infra.md#LocalDatabase), [Postgres in production](infra.md#ProductionDatabase) |
 | [Repository](../../../std/docs/patterns.md#Repository) | **held** | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
 | [Command](../../../std/docs/patterns.md#Command) | **held** | [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [The commands on a machine](../../../libs/commands/docs/compositions.md#CommandsOnAMachine) |
@@ -61,7 +68,7 @@
 
 ### A SQLite database in memory for the scenarios
 
-`ScenarioDatabase` · `src/infra.ts:222` · status: **held**
+`ScenarioDatabase` · `src/infra.ts:249` · status: **held**
 
 The database and its dialect, chosen together.
 
@@ -88,7 +95,7 @@ Context: Every scenario starts from the initial reservations and leaves nothing 
 
 ### A SQLite file on the developer's machine
 
-`LocalDatabase` · `src/infra.ts:235` · status: **unknown**
+`LocalDatabase` · `src/infra.ts:262` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -115,7 +122,7 @@ Context: A developer runs the service without installing a database server; the 
 
 ### Postgres in production
 
-`ProductionDatabase` · `src/infra.ts:248` · status: **unknown**
+`ProductionDatabase` · `src/infra.ts:275` · status: **unknown**
 
 The database and its dialect, chosen together.
 
@@ -144,7 +151,7 @@ Consequences: Provisioned by Terraform with the graph's values; its statements c
 
 ### What the service keeps, as tables
 
-`KeptAsTables` · `src/infra.ts:263` · status: **held**
+`KeptAsTables` · `src/infra.ts:290` · status: **held**
 
 Each entity the service keeps is a table, made ready by a deployment, migrated from the version the previous one kept and read back checked, by the library of data, whichever database answers.
 
@@ -172,7 +179,7 @@ Consequences: No statement is written by hand: the dialect writes them from the 
 
 ### The first reservations outside production
 
-`FirstReservationsOutsideProduction` · `src/infra.ts:276` · status: **held**
+`FirstReservationsOutsideProduction` · `src/infra.ts:303` · status: **held**
 
 In [Local](infra.md#Local), [Test](infra.md#Test):
 
@@ -192,7 +199,7 @@ Context: A scenario and a developer need reservations to read and cancel, and th
 
 ### Nothing to start with in production
 
-`EmptyInProduction` · `src/infra.ts:287` · status: **unknown**
+`EmptyInProduction` · `src/infra.ts:314` · status: **unknown**
 
 In [Production](infra.md#Production):
 
@@ -212,7 +219,7 @@ Context: In production, the reservations are the drivers': a table starts empty.
 
 ### Reservations and cancellations as repositories over the records
 
-`RecordRepositories` · `src/infra.ts:298` · status: **held**
+`RecordRepositories` · `src/infra.ts:325` · status: **held**
 
 In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
 
@@ -239,7 +246,7 @@ Consequences: The repositories hold no driver and write no SQL: they name the en
 
 ### A simulated payment provider outside production
 
-`SimulatedProvider` · `src/infra.ts:311` · status: **held**
+`SimulatedProvider` · `src/infra.ts:338` · status: **held**
 
 In [Local](infra.md#Local), [Test](infra.md#Test):
 
@@ -263,7 +270,7 @@ Context: Refunds must be tried without money moving, and a scenario reads the ca
 
 ### The provider's API in production
 
-`ProviderApi` · `src/infra.ts:323` · status: **unknown**
+`ProviderApi` · `src/infra.ts:350` · status: **unknown**
 
 In [Production](infra.md#Production):
 
@@ -283,7 +290,7 @@ Context: Refunds go through the payment provider, over HTTPS, with an idempotenc
 
 ### Node's HTTP server
 
-`HttpServerChoice` · `src/infra.ts:334` · status: **unknown**
+`HttpServerChoice` · `src/infra.ts:361` · status: **unknown**
 
 In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
 
@@ -307,13 +314,13 @@ Context: The API is a handful of routes: Node's server is enough, and the scenar
 
 ### A stopped clock in the scenarios
 
-`ScenarioClock` · `src/infra.ts:346` · status: **held**
+`ScenarioClock` · `src/infra.ts:373` · status: **held**
 
 In [Test](infra.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Clock](architecture.md#Clock) | [Stopped clock](infra.md#StoppedClock) | a function |
+| [Clock](architecture.md#Clock), [The clock](../../../std/docs/running.md#TheClock) | [Stopped clock](infra.md#StoppedClock) | a function |
 
 Context: The cancellation fee depends on the time left before the start: a scenario needs the same instant every time.
 
@@ -327,7 +334,7 @@ Context: The cancellation fee depends on the time left before the start: a scena
 
 ### The system clock elsewhere
 
-`RealClock` · `src/infra.ts:357` · status: **unknown**
+`RealClock` · `src/infra.ts:384` · status: **unknown**
 
 In [Local](infra.md#Local), [Production](infra.md#Production):
 
@@ -342,6 +349,124 @@ Context: Outside the scenarios, the fee is computed at the real instant.
 - In: [Local](infra.md#Local), [Production](infra.md#Production)
 - Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
 - Applies: [The time is a port](principles.md#TimeAsAPort)
+
+<a id="SignedInWithAccounts"></a>
+
+### Drivers sign in with an account the service keeps
+
+`SignedInWithAccounts` · `src/infra.ts:396` · status: **held**
+
+The accounts, sessions and roles as the service's records, the admission before each body for drivers and support.
+
+In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) | [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | a function |
+| [Who calls](../../../libs/access/docs/identification.md#Identification) | [Identified by a session](../../../libs/access/docs/accounts.md#BySession) | a function |
+| [The admission](../../../libs/access/docs/admission.md#CallerAdmission) | [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | a function |
+| [How a product's sessions are](../../../libs/access/docs/accounts.md#SessionSettings) | [The service's sessions](infra.md#OurSessions) | a function |
+
+Context: A driver reads and cancels their own reservations: the service must know who calls, and has no provider of identities to trust yet.
+
+Consequences: A driver signs up with a password, signs in, and gives the token of their session with each request; support's agents hold a role the operators grant.
+
+| Rejected | Why |
+|---|---|
+| A provider (OpenID Connect) | none chosen yet for a prototype: libs/access offers it, a choice away |
+
+- Decided by: karim
+- Chooses: [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords), [Identified by a session](../../../libs/access/docs/accounts.md#BySession), [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles), [The service's sessions](infra.md#OurSessions)
+- In: [Test](infra.md#Test), [Local](infra.md#Local), [Production](infra.md#Production)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="HashedByNode"></a>
+
+### Passwords hashed and tokens drawn by Node
+
+`HashedByNode` · `src/infra.ts:410` · status: **held**
+
+Node's scrypt and random source, everywhere: the scenarios hash for real.
+
+In [Local](infra.md#Local), [Production](infra.md#Production), [Test](infra.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The tokens of sessions](../../../libs/access/docs/accounts.md#SessionTokens) | [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens) | an implementation |
+| [Passwords](../../../libs/access/docs/accounts.md#Passwords) | [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords) | an implementation |
+
+Context: A double of the hashing would agree with the scenarios whatever Node does.
+
+- Decided by: karim
+- Chooses: [Scrypt in Node.js](../../../libs/access/docs/accounts.md#ScryptPasswords), [Tokens drawn by Node.js](../../../libs/access/docs/accounts.md#RandomTokens)
+- In: [Test](infra.md#Test), [Local](infra.md#Local), [Production](infra.md#Production)
+- Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="CallerOfEachRequest"></a>
+
+### The caller of each request, kept by Node
+
+`CallerOfEachRequest` · `src/infra.ts:422` · status: **unknown**
+
+Where the service runs, each request's caller is kept for its body and what it reaches (Node's asynchronous context).
+
+In [Local](infra.md#Local), [Production](infra.md#Production):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Who calls](../../../std/docs/access.md#TheCaller) | [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) | an implementation |
+
+Context: Two requests answered at once each keep their own caller, down to the records.
+
+- Decided by: karim
+- Chooses: [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest)
+- In: [Local](infra.md#Local), [Production](infra.md#Production)
+- Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="ScenarioCaller"></a>
+
+### The caller kept in memory in the scenarios
+
+`ScenarioCaller` · `src/infra.ts:433` · status: **held**
+
+In [Test](infra.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Who calls](../../../std/docs/access.md#TheCaller) | [The caller kept in memory](../../../std/docs/access.md#CallerInMemory) | a function |
+
+Context: A scenario runs one request at a time: the caller is kept in memory.
+
+- Decided by: karim
+- Chooses: [The caller kept in memory](../../../std/docs/access.md#CallerInMemory)
+- In: [Test](infra.md#Test)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
+
+<a id="SessionsByTheMachine"></a>
+
+### Sessions end by the machine's clock in production
+
+`SessionsByTheMachine` · `src/infra.ts:445` · status: **unknown**
+
+On a laptop, the commands the service takes bring the machine's clock already.
+
+In [Production](infra.md#Production):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The clock](../../../std/docs/running.md#TheClock) | [The machine's clock](../../../std/docs/running.md#MachineClock) | an implementation |
+
+Context: A session ends at an instant: the machine's clock says when.
+
+- Decided by: karim
+- Chooses: [The machine's clock](../../../std/docs/running.md#MachineClock)
+- In: [Production](infra.md#Production)
+- Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
+- Applies: [Who calls is known before the body](principles.md#KnownBeforeTheBody)
 
 ## Reservations · Judgment
 
@@ -373,7 +498,7 @@ Context: The build of the service evaluates in Test: its way of judging applies 
 
 ### Commands on this machine
 
-`CommandsOnThisMachine` · `src/sdlc.ts:76` · status: **unknown**
+`CommandsOnThisMachine` · `src/sdlc.ts:78` · status: **unknown**
 
 The programs of the SDLC offer their commands to the engine that runs them, in its own process, as the standard library realizes it: trame ship runs the ones that deploy, a person types one through trame.
 
@@ -395,7 +520,7 @@ Context: trame ship runs the programs that deploy, and a person their commands, 
 
 ### Pull requests opened by the library
 
-`PullRequestsOpened` · `src/sdlc.ts:327` · status: **unknown**
+`PullRequestsOpened` · `src/sdlc.ts:355` · status: **unknown**
 
 The service takes std's pull-request, on the machine, with its own settings; Git's and GitHub's command lines answer it there.
 

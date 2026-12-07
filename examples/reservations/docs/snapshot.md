@@ -4,12 +4,30 @@
 
 ## Reservations · Access
 
+### Roles
+
+Vocabulary · `Roles`
+
+- Owner: karim
+- Words: { support: Helps a driver who calls: reads any reservation }
+- Serves: Cancel without stress
+
 ### Drivers
 
 Audience · `Drivers`
 
 - Owner: karim
 - Carries: person
+- Serves: Cancel without stress
+
+### Support agents
+
+Audience · `SupportAgents`
+
+- Owner: karim
+- Carries: person
+- Reaches every owner's records: true
+- Admits: support
 - Serves: Cancel without stress
 
 ## Reservations · API
@@ -44,6 +62,18 @@ Entry point · `CancelReservation` · **held**
 - For: Drivers
 - Depends on: Reservation reading, Cancellation records, Payment provider, Lead time of a cancellation, Refund on cancellation, Key of a cancellation's refund, Clock, Messages of the API
 
+### Read any reservation
+
+Entry point · `ReadAnyReservation` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: GET, path: /support/reservations/:id }
+- Parameters: { reservations: architecture.ReservationReading, freeCancellationEnd: api.FreeCancellationEnd, http: std/web.Http, messages: messages.ApiMessages }
+- Serves: Cancel without stress
+- Part of: Reservations API
+- For: Support agents
+- Depends on: Reservation reading, End of free cancellation, Messages of the API
+
 ### Read a reservation
 
 Entry point · `ReadReservation` · **held**
@@ -55,6 +85,28 @@ Entry point · `ReadReservation` · **held**
 - Part of: Reservations API
 - For: Drivers
 - Depends on: Reservation reading, End of free cancellation, Messages of the API
+
+### Sign in
+
+Entry point · `SignIn` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: POST, path: /sessions }
+- Parameters: { accounts: access/accounts.Accounts, values: std/algebra.ValueTypes, http: std/web.Http, messages: messages.AccessMessages }
+- Serves: Cancel without stress
+- Part of: Reservations API
+- Depends on: Messages of access
+
+### Sign up
+
+Entry point · `SignUp` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: POST, path: /accounts }
+- Parameters: { accounts: access/accounts.Accounts, values: std/algebra.ValueTypes, http: std/web.Http, messages: messages.AccessMessages }
+- Serves: Cancel without stress
+- Part of: Reservations API
+- Depends on: Messages of access
 
 ## Reservations · Architecture
 
@@ -88,7 +140,7 @@ Component · `ReservationsApi`
 
 - Owner: karim
 - Language: typescript
-- Startup: { exposure: architecture.HttpExposure }
+- Startup: { exposure: architecture.HttpExposure, admission: access/admission.CallerAdmission }
 - Depends on: HTTP exposure
 
 ### Cancellation records
@@ -363,6 +415,14 @@ Decision · `ResponseEnding`
 - Decided by: karim
 - Value: 
 
+### How long a session lasts
+
+Decision · `SessionLength`
+
+- Decided by: karim
+- Value: 8 h
+- Rejected: A week, a token stolen from a shared laptop would open a driver's reservations for days
+
 ### References of the simulated provider
 
 Decision · `SimulatedReference`
@@ -385,6 +445,14 @@ Function · `CancellationRecords` · **held**
 - Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, cancelled: infra.CancelledStatus }
 - Implements: Cancellation records
 - Depends on: A reservation, The refund of a cancelled reservation, Status of a cancelled reservation
+
+### The service's sessions
+
+Function · `OurSessions` · **held**
+
+- Owner: karim
+- Parameters: { lasts: infra.SessionLength }
+- Depends on: How long a session lasts
 
 ### Reservations as records
 
@@ -435,7 +503,7 @@ Implementation · `HttpPayment` · **unknown**
 Implementation · `NodeServer` · **unknown**
 
 - Owner: karim
-- Parameters: { port: architecture.HttpPort, http: std/web.Http, mediaTypes: std/web.MediaTypes, uri: std/web.Uri, routes: standards.RouteSyntax, ending: infra.ResponseEnding, messages: messages.ApiMessages }
+- Parameters: { port: architecture.HttpPort, http: std/web.Http, mediaTypes: std/web.MediaTypes, uri: std/web.Uri, routes: standards.RouteSyntax, ending: infra.ResponseEnding, messages: messages.ApiMessages, values: std/algebra.ValueTypes }
 - Implements: HTTP exposure
 - Depends on: HTTP port of the API, Paths of entry points, End of a response, Messages of the API
 
@@ -455,6 +523,14 @@ Implementation · `SystemClock` · **unknown**
 - Owner: karim
 - Implements: Clock
 
+### The caller of each request, kept by Node
+
+Technical choice · `CallerOfEachRequest` · **unknown**
+
+- Decided by: karim
+- Context: Two requests answered at once each keep their own caller, down to the records.
+- In: Local, Production
+
 ### Nothing to start with in production
 
 Technical choice · `EmptyInProduction` · **unknown**
@@ -470,6 +546,14 @@ Technical choice · `FirstReservationsOutsideProduction` · **held**
 - Decided by: karim
 - Context: A scenario and a developer need reservations to read and cancel, and the service makes none: a table starts with the ones its entity declares.
 - In: Test, Local
+
+### Passwords hashed and tokens drawn by Node
+
+Technical choice · `HashedByNode` · **held**
+
+- Decided by: karim
+- Context: A double of the hashing would agree with the scenarios whatever Node does.
+- In: Test, Local, Production
 
 ### Node's HTTP server
 
@@ -541,6 +625,14 @@ Technical choice · `RecordRepositories` · **held**
 - Chooses: Reservations as records, Cancellations as records
 - In: Test, Local, Production
 
+### The caller kept in memory in the scenarios
+
+Technical choice · `ScenarioCaller` · **held**
+
+- Decided by: karim
+- Context: A scenario runs one request at a time: the caller is kept in memory.
+- In: Test
+
 ### A stopped clock in the scenarios
 
 Technical choice · `ScenarioClock` · **held**
@@ -558,6 +650,25 @@ Technical choice · `ScenarioDatabase` · **held**
 - Context: Every scenario starts from the initial reservations and leaves nothing behind.
 - Rejected: A shared file, a scenario would see what the previous one wrote
 - In: Test
+
+### Sessions end by the machine's clock in production
+
+Technical choice · `SessionsByTheMachine` · **unknown**
+
+- Decided by: karim
+- Context: A session ends at an instant: the machine's clock says when.
+- In: Production
+
+### Drivers sign in with an account the service keeps
+
+Technical choice · `SignedInWithAccounts` · **held**
+
+- Decided by: karim
+- Context: A driver reads and cancels their own reservations: the service must know who calls, and has no provider of identities to trust yet.
+- Consequences: A driver signs up with a password, signs in, and gives the token of their session with each request; support's agents hold a role the operators grant.
+- Rejected: A provider (OpenID Connect), none chosen yet for a prototype: libs/access offers it, a choice away
+- Chooses: The service's sessions
+- In: Test, Local, Production
 
 ### A simulated payment provider outside production
 
@@ -651,6 +762,20 @@ Decision · `Language`
 - Decided by: karim
 - Value: { tag: en-GB }
 
+### Checks of who calls
+
+Message catalog · `AccessChecks`
+
+- Owner: lea
+- Written in: Language
+
+### Messages of access
+
+Message catalog · `AccessMessages`
+
+- Owner: karim
+- Written in: Language
+
 ### Messages of the API
 
 Message catalog · `ApiMessages`
@@ -717,6 +842,17 @@ Architecture decision · `KeptInSql` · **unknown**
 - Rejected: Files of JSON, two instances writing at once would lose a refund; An ORM's models, a second description of what the entities already describe
 - Serves: Cancel without stress
 - Applied by: What the service keeps, as tables, Reservations and cancellations as repositories over the records, A SQLite database in memory for the scenarios, A SQLite file on the developer's machine, Postgres in production
+
+### Who calls is known before the body
+
+Architecture decision · `KnownBeforeTheBody` · **unknown**
+
+- Decided by: karim
+- Context: Reading and cancelling a reservation were for drivers, each the driver of their own: a promise nothing kept, as whoever reached the service read any reservation.
+- Consequences: The service depends on libs/access's admission: 401 without a session, 403 without the role an audience admits, each driver's records only; signing up and signing in are for anyone, granting a role is the operators'.
+- Rejected: Each body checks the driver, a body that forgets shows another's reservation; A provider of identities, none to trust yet: the choice changes, not the code
+- Serves: Cancel without stress
+- Applied by: Drivers sign in with an account the service keeps, Passwords hashed and tokens drawn by Node, The caller of each request, kept by Node, The caller kept in memory in the scenarios, Sessions end by the machine's clock in production
 
 ### A cancellation refunds once
 
@@ -794,6 +930,13 @@ Architecture decision · `TimeAsAPort` · **unknown**
 
 ## Reservations · Scenarios
 
+### The scenarios' accounts
+
+Decision · `ScenarioAccounts`
+
+- Decided by: karim
+- Value: { password: a long sentence nobody guesses, wrong: a short guess, role: support }
+
 ### Unknown reservation
 
 Decision · `UnknownReservation`
@@ -839,6 +982,16 @@ Scenario · `RepeatedCancellationScenario` · **held**
 - Verifies: Cancel a reservation, Lead time of a cancellation, Cancellations as records, Simulated payment provider, Stopped clock
 - In: Test
 - Depends on: Cancel a reservation, Payment log, Refund on cancellation, A reservation, Test instant, Checks of the scenarios
+
+### Who signs in, and what they may read
+
+Scenario · `SignedInDrivers` · **held**
+
+- Owner: karim
+- Parameters: { signUp: api.SignUp, signIn: api.SignIn, read: api.ReadReservation, readAny: api.ReadAnyReservation, grant: sdlc.GrantRole, admission: access/admission.CallerAdmission, drivers: access.Drivers, support: access.SupportAgents, kept: data.KeptReservation, given: scenarios.ScenarioAccounts, http: std/web.Http, says: messages.AccessChecks }
+- Verifies: Sign up, Sign in, Read any reservation, Grant a role, The service's sessions
+- In: Test
+- Depends on: Sign up, Sign in, Read a reservation, Read any reservation, Grant a role, Drivers, Support agents, A reservation, The scenarios' accounts, Checks of who calls
 
 ### The storage is prepared
 
@@ -886,13 +1039,24 @@ Function · `OurPullRequests` · **unknown**
 - Serves: Cancel without stress
 - Depends on: How we merge, How a pull request is checked on GitHub
 
+### Grant a role
+
+Entry point · `GrantRole` · **held**
+
+- Owner: karim
+- Trigger: { type: command, name: grant, help: Grants a person a role of the service, arguments: { name: person, meaning: The person, as they signed up }, { name: role, meaning: A word of the service's roles } }
+- Parameters: { accounts: access/accounts.Accounts, roles: access.Roles, say: messages.AccessMessages, exit: std/system.ExitStatus }
+- Serves: Cancel without stress
+- Part of: The service's SDLC
+- Depends on: Roles, Messages of access
+
 ### Prepare the storage
 
 Entry point · `PrepareStorage` · **held**
 
 - Owner: karim
 - Trigger: { type: command, name: prepare-storage }
-- Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, say: messages.ApiMessages, exit: std/system.ExitStatus }
+- Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, accounts: access/accounts.Account, sessions: access/accounts.Session, holders: access/accounts.Holder, say: messages.ApiMessages, exit: std/system.ExitStatus }
 - Serves: Cancel without stress
 - Part of: The service's SDLC
 - Depends on: A reservation, The refund of a cancelled reservation, Messages of the API

@@ -7,8 +7,11 @@ import { entryPoint, http } from "#trame/kinds/entry-point"
 import { FreeCancellationPeriod, Refund, CancelWithoutStress } from "./cancellation"
 import { ReservationsApi, ReservationReading, Cancellations, Payment, Clock, CancellationKey, type StoredReservation } from "./architecture"
 import { Http } from "#std/web"
-import { ApiMessages } from "./messages"
-import { Drivers } from "./access"
+import { ApiMessages, AccessMessages } from "./messages"
+import { Drivers, SupportAgents } from "./access"
+import { Anyone } from "#std/access"
+import { ValueTypes } from "#std/algebra"
+import { Accounts } from "#access/accounts"
 
 /**
  * End of free cancellation
@@ -63,4 +66,60 @@ export const CancelReservation = entryPoint({
     key: CancellationKey, clock: Clock, http: Http, messages: ApiMessages,
   },
   body: code.file("./code/cancel-reservation.ts"),
+})
+
+/**
+ * Read any reservation
+ * For support: a driver's reservation, whoever's it is, and the moment until which it can be cancelled for free.
+ */
+export const ReadAnyReservation = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: SupportAgents,
+  serves: [CancelWithoutStress],
+  trigger: http("GET", "/support/reservations/:id"),
+  deps: { reservations: ReservationReading, freeCancellationEnd: FreeCancellationEnd, http: Http, messages: ApiMessages },
+  body: code.file("./code/read-reservation.ts"),
+})
+
+/** What signing up or signing in posts. */
+interface Credentials {
+  person?: unknown
+  password?: unknown
+}
+
+/**
+ * Sign up
+ * A person makes their account with a password: refused when they have one already.
+ */
+export const SignUp = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: Anyone,
+  serves: [CancelWithoutStress],
+  trigger: http("POST", "/accounts"),
+  deps: { accounts: Accounts, values: ValueTypes, http: Http, messages: AccessMessages },
+  body: ({ accounts, values, http, messages }) => async (request) => {
+    const { person, password } = (request.body ?? {}) as Credentials
+    if (!values.isText(person) || !values.isText(password)) return { status: http.badRequest, body: { error: messages.accountWanted() } }
+    return (await accounts.create(person, password)) ? { status: http.created, body: { person } } : { status: http.conflict, body: { error: messages.accountTaken() } }
+  },
+})
+
+/**
+ * Sign in
+ * A person's password opens a session: its token, to give with each request, and the instant it ends.
+ */
+export const SignIn = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: Anyone,
+  serves: [CancelWithoutStress],
+  trigger: http("POST", "/sessions"),
+  deps: { accounts: Accounts, values: ValueTypes, http: Http, messages: AccessMessages },
+  body: ({ accounts, values, http, messages }) => async (request) => {
+    const { person, password } = (request.body ?? {}) as Credentials
+    const opened = values.isText(person) && values.isText(password) ? await accounts.open(person, password) : undefined
+    return opened ? { status: http.ok, body: opened } : { status: http.unauthorized, body: { error: messages.signInRefused() } }
+  },
 })

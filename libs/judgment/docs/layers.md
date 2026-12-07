@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 6 December 2026, ordered by distance to the goals.*
+*The graph in force on 7 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -56,58 +56,60 @@ flowchart TB
   end
   subgraph releases["Judgment · Releases"]
     n40["Version 0.1.0<br/><small>Release</small>"]:::neutral
+    n41["Version 0.2.0<br/><small>Release</small>"]:::neutral
+    n42["Version 0.3.0<br/><small>Release</small>"]:::neutral
   end
   subgraph rules["Judgment · Rules"]
-    n41["Directions<br/><small>Vocabulary</small>"]:::neutral
-    n42["As many links as asked<br/><small>Requirement</small>"]:::held
-    n43["Criteria of as many links as asked<br/><small>Acceptance criteria</small>"]:::held
-    n44["A node never reaches what it must not<br/><small>Requirement</small>"]:::held
-    n45["Criteria of a node that never reaches what it must not<br/><small>Acceptance criteria</small>"]:::held
-    n46["A node reaches what it must<br/><small>Requirement</small>"]:::held
-    n47["Criteria of a node that reaches what it must<br/><small>Acceptance criteria</small>"]:::held
-    n48["Effects a node may not have<br/><small>Requirement</small>"]:::held
-    n49["Criteria of effects a node may not have<br/><small>Acceptance criteria</small>"]:::held
-    n50["Words of a vocabulary<br/><small>Requirement</small>"]:::held
-    n51["Criteria of words of a vocabulary<br/><small>Acceptance criteria</small>"]:::held
+    n43["Directions<br/><small>Vocabulary</small>"]:::neutral
+    n44["As many links as asked<br/><small>Requirement</small>"]:::held
+    n45["Criteria of as many links as asked<br/><small>Acceptance criteria</small>"]:::held
+    n46["A node never reaches what it must not<br/><small>Requirement</small>"]:::held
+    n47["Criteria of a node that never reaches what it must not<br/><small>Acceptance criteria</small>"]:::held
+    n48["A node reaches what it must<br/><small>Requirement</small>"]:::held
+    n49["Criteria of a node that reaches what it must<br/><small>Acceptance criteria</small>"]:::held
+    n50["Effects a node may not have<br/><small>Requirement</small>"]:::held
+    n51["Criteria of effects a node may not have<br/><small>Acceptance criteria</small>"]:::held
+    n52["Words of a vocabulary<br/><small>Requirement</small>"]:::held
+    n53["Criteria of words of a vocabulary<br/><small>Acceptance criteria</small>"]:::held
   end
   subgraph scenarios["Judgment · Scenarios"]
-    n52["Commands are made for each effect<br/><small>Scenario</small>"]:::held
-    n53["How the library's scenarios run<br/><small>Architecture decision</small>"]:::held
-    n54["Judged as the language says<br/><small>Scenario</small>"]:::held
-    n55["Judged strictly<br/><small>Scenario</small>"]:::held
-    n56["Judged as the language says<br/><small>Technical choice</small>"]:::held
-    n57["A record holds its seal<br/><small>Scenario</small>"]:::held
-    n58["What the library's scenarios check<br/><small>Message catalog</small>"]:::neutral
-    n59["What the library's scenarios are given<br/><small>Decision</small>"]:::neutral
-    n60["Sealed by attribution<br/><small>Technical choice</small>"]:::held
-    n61["Strict<br/><small>Environment</small>"]:::neutral
-    n62["Judged strictly<br/><small>Technical choice</small>"]:::held
-    n63["Test<br/><small>Environment</small>"]:::neutral
-    n64["The language the library speaks<br/><small>Decision</small>"]:::neutral
+    n54["Commands are made for each effect<br/><small>Scenario</small>"]:::held
+    n55["How the library's scenarios run<br/><small>Architecture decision</small>"]:::held
+    n56["Judged as the language says<br/><small>Scenario</small>"]:::held
+    n57["Judged strictly<br/><small>Scenario</small>"]:::held
+    n58["Judged as the language says<br/><small>Technical choice</small>"]:::held
+    n59["A record holds its seal<br/><small>Scenario</small>"]:::held
+    n60["What the library's scenarios check<br/><small>Message catalog</small>"]:::neutral
+    n61["What the library's scenarios are given<br/><small>Decision</small>"]:::neutral
+    n62["Sealed by attribution<br/><small>Technical choice</small>"]:::held
+    n63["Strict<br/><small>Environment</small>"]:::neutral
+    n64["Judged strictly<br/><small>Technical choice</small>"]:::held
+    n65["Test<br/><small>Environment</small>"]:::neutral
+    n66["The language the library speaks<br/><small>Decision</small>"]:::neutral
   end
   subgraph sdlc["Judgment · SDLC"]
-    n65["Its code verified<br/><small>Obligation</small>"]:::neutral
-    n66["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n67["The next version<br/><small>Shipment</small>"]:::unknown
-    n68["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n69["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n70["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n71["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n72["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n73["The judgment<br/><small>Artefact</small>"]:::unknown
-    n74["How a version is made<br/><small>Policy</small>"]:::neutral
+    n67["Its code verified<br/><small>Obligation</small>"]:::neutral
+    n68["Its decisions applied<br/><small>Obligation</small>"]:::neutral
+    n69["The next version<br/><small>Shipment</small>"]:::unknown
+    n70["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n71["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n72["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n73["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n74["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n75["The judgment<br/><small>Artefact</small>"]:::unknown
+    n76["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph seals["Judgment · Seals"]
-    n75["Attribution<br/><small>Implementation</small>"]:::held
-    n76["A record is sealed with what it says<br/><small>Architecture decision</small>"]:::held
-    n77["Signatures<br/><small>Port</small>"]:::neutral
+    n77["Attribution<br/><small>Implementation</small>"]:::held
+    n78["A record is sealed with what it says<br/><small>Architecture decision</small>"]:::held
+    n79["Signatures<br/><small>Port</small>"]:::neutral
   end
   subgraph taken["Judgment · What it takes"]
-    n78["Browser<br/><small>Environment</small>"]:::neutral
-    n79["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n80["Local<br/><small>Environment</small>"]:::neutral
-    n81["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n82["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n80["Browser<br/><small>Environment</small>"]:::neutral
+    n81["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n82["Local<br/><small>Environment</small>"]:::neutral
+    n83["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n84["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Serves| n35
   n0 -->|Depends on| n1
@@ -156,9 +158,17 @@ flowchart TB
   n40 -->|Serves| n37
   n40 -->|Serves| n38
   n40 -->|Serves| n39
+  n41 -->|Serves| n35
+  n41 -->|Serves| n36
+  n41 -->|Serves| n37
   n41 -->|Serves| n38
-  n42 -->|Refines| n38
-  n43 -->|Accepts| n42
+  n41 -->|Serves| n39
+  n42 -->|Serves| n35
+  n42 -->|Serves| n36
+  n42 -->|Serves| n37
+  n42 -->|Serves| n38
+  n42 -->|Serves| n39
+  n43 -->|Serves| n38
   n44 -->|Refines| n38
   n45 -->|Accepts| n44
   n46 -->|Refines| n38
@@ -167,66 +177,68 @@ flowchart TB
   n49 -->|Accepts| n48
   n50 -->|Refines| n38
   n51 -->|Accepts| n50
-  n52 -->|Verifies| n0
-  n52 -->|In| n63
-  n52 -->|Depends on| n0
-  n52 -->|Depends on| n1
-  n52 -->|Depends on| n59
-  n52 -->|Depends on| n58
-  n53 -->|Serves| n37
-  n53 -->|Serves| n35
-  n53 -->|Applied by| n56
-  n53 -->|Applied by| n62
-  n53 -->|Applied by| n60
-  n54 -->|Verifies| n3
-  n54 -->|In| n63
-  n54 -->|Depends on| n5
-  n54 -->|Depends on| n58
-  n55 -->|Verifies| n4
-  n55 -->|In| n61
-  n55 -->|Depends on| n5
-  n55 -->|Depends on| n58
-  n56 -->|Chooses| n3
-  n56 -->|In| n63
-  n56 -->|Serves| n37
-  n57 -->|Verifies| n75
+  n52 -->|Refines| n38
+  n53 -->|Accepts| n52
+  n54 -->|Verifies| n0
+  n54 -->|In| n65
+  n54 -->|Depends on| n0
+  n54 -->|Depends on| n1
+  n54 -->|Depends on| n61
+  n54 -->|Depends on| n60
+  n55 -->|Serves| n37
+  n55 -->|Serves| n35
+  n55 -->|Applied by| n58
+  n55 -->|Applied by| n64
+  n55 -->|Applied by| n62
+  n56 -->|Verifies| n3
+  n56 -->|In| n65
+  n56 -->|Depends on| n5
+  n56 -->|Depends on| n60
+  n57 -->|Verifies| n4
   n57 -->|In| n63
-  n57 -->|Depends on| n77
-  n57 -->|Depends on| n59
-  n57 -->|Depends on| n58
-  n58 -->|Written in| n64
-  n60 -->|Chooses| n75
-  n60 -->|In| n63
-  n60 -->|Serves| n36
-  n62 -->|Chooses| n4
-  n62 -->|In| n61
-  n62 -->|Serves| n37
-  n65 -->|Applies the family| n27
-  n65 -->|Serves| n39
-  n66 -->|Applies the family| n8
-  n66 -->|Serves| n39
-  n67 -->|Ships| n73
-  n67 -->|Follows the policy| n74
-  n68 -->|Applies the family| n23
+  n57 -->|Depends on| n5
+  n57 -->|Depends on| n60
+  n58 -->|Chooses| n3
+  n58 -->|In| n65
+  n58 -->|Serves| n37
+  n59 -->|Verifies| n77
+  n59 -->|In| n65
+  n59 -->|Depends on| n79
+  n59 -->|Depends on| n61
+  n59 -->|Depends on| n60
+  n60 -->|Written in| n66
+  n62 -->|Chooses| n77
+  n62 -->|In| n65
+  n62 -->|Serves| n36
+  n64 -->|Chooses| n4
+  n64 -->|In| n63
+  n64 -->|Serves| n37
+  n67 -->|Applies the family| n27
+  n67 -->|Serves| n39
+  n68 -->|Applies the family| n8
   n68 -->|Serves| n39
-  n70 -->|Runs elsewhere| n67
-  n70 -->|Its writer's settings| n69
-  n71 -->|Applies the family| n25
-  n71 -->|Serves| n39
-  n72 -->|Ships| n70
-  n74 -->|Its obligations| n65
-  n74 -->|Its obligations| n71
-  n74 -->|Its obligations| n66
-  n74 -->|Its obligations| n68
-  n75 -->|Implements| n77
-  n76 -->|Serves| n36
-  n76 -->|Applied by| n77
-  n76 -->|Applied by| n75
-  n79 -->|In| n80
-  n81 -->|In| n78
-  n82 -->|Serves| n39
-  n82 -->|Applied by| n79
-  n82 -->|Applied by| n81
+  n69 -->|Ships| n75
+  n69 -->|Follows the policy| n76
+  n70 -->|Applies the family| n23
+  n70 -->|Serves| n39
+  n72 -->|Runs elsewhere| n69
+  n72 -->|Its writer's settings| n71
+  n73 -->|Applies the family| n25
+  n73 -->|Serves| n39
+  n74 -->|Ships| n72
+  n76 -->|Its obligations| n67
+  n76 -->|Its obligations| n73
+  n76 -->|Its obligations| n68
+  n76 -->|Its obligations| n70
+  n77 -->|Implements| n79
+  n78 -->|Serves| n36
+  n78 -->|Applied by| n79
+  n78 -->|Applied by| n77
+  n81 -->|In| n82
+  n83 -->|In| n80
+  n84 -->|Serves| n39
+  n84 -->|Applied by| n81
+  n84 -->|Applied by| n83
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

@@ -1,5 +1,6 @@
 /** Reservations · Architecture */
 
+import { CallerAdmission } from "#access/admission"
 import { KindName, EdgeName, TriggerType } from "#trame/kernel"
 import { decision } from "#trame/kinds/decision"
 import { port } from "#trame/kinds/port"
@@ -94,7 +95,7 @@ export const CancellationKey = decision<string>({ owner: "karim", value: "cancel
 export const ReservationsApi = component({
   owner: "karim",
   language: "typescript",
-  deps: { exposure: HttpExposure },
+  deps: { exposure: HttpExposure, admission: CallerAdmission },
 })
 
 /**

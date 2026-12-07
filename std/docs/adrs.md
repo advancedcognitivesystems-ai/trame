@@ -1,12 +1,13 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 6 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 7 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **11 architecture decisions, 10 held by the nodes that apply them**
+> **12 architecture decisions, 11 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [An entry point says who may call it](access.md#SaysItsAudience) | **held** | [Who calls a shipment's programs is identified](../.trame/judgment/docs/obligations.md#Identified) |
+| [Each caller is kept to their own records](access.md#KeptToTheirOwn) | **held** | [The caller kept in memory](access.md#CallerInMemory), [The caller of the request](access.md#CallerOfTheRequest), [Who calls](access.md#TheCaller) |
 | [A library offers commands, a project chooses them](commands.md#CommandsOfALibrary) | **held** | [The library's commands](commands.md#LibraryCommands), [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest), [Propagate](commands.md#Propagate), [Command](patterns.md#Command) |
 | [The engine is a provider](engine.md#EngineAsAProvider) | **held** | [Evidence kept in memory](engine.md#EvidenceInMemory), [Recorded by the engine](engine.md#EvidenceInTheEngine), [The evidence a scenario keeps](engine.md#EvidenceKept), [Reading a language](engine.md#LanguageReading), [A project compiled by the engine that plays the scenario](engine.md#ProjectCompiledHere), [The project's evidence](engine.md#ProjectEvidence), [The project the engine prepared](engine.md#ProjectInTheEngine), [The project of a scenario](engine.md#ProjectOfTheScenario), [Read by the engine](engine.md#ReadByTheEngine), [The project at hand](engine.md#TheProject) |
 | [A component in a browser starts with its page](platform.md#StartsWithThePage) | unknown | [The browser loads the page](platform.md#BrowserLoading), [Loading of a page](platform.md#PageLoading) |
@@ -24,7 +25,7 @@
 
 ### An entry point says who may call it
 
-`SaysItsAudience` · `src/access.ts:39` · status: **held**
+`SaysItsAudience` · `src/access.ts:43` · status: **held**
 
 Each entry point names its audience, and the graph checks it against what the entry point reaches: records that belong to someone (a person, a tenant) ask an audience that carries that identity.
 
@@ -41,6 +42,27 @@ Consequences: Every entry point names its audience (an error otherwise); an audi
 - Decided by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed)
 - Applied by: [Who calls a shipment's programs is identified](../.trame/judgment/docs/obligations.md#Identified)
+
+<a id="KeptToTheirOwn"></a>
+
+### Each caller is kept to their own records
+
+`KeptToTheirOwn` · `src/access.ts:118` · status: **held**
+
+The body of an entry point whose audience carries an identity runs within its caller's scope, which what keeps records reads: a caller reaches only their own, unless their audience reaches every owner's (C7).
+
+Context: An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.
+
+Consequences: The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.
+
+| Rejected | Why |
+|---|---|
+| The body checks the owner | a body that forgets shows another's records |
+| The scope as a parameter of every port | each port would carry what only the store reads, and a body could pass another's |
+
+- Decided by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed)
+- Applied by: [Who calls](access.md#TheCaller), [The caller of the request](access.md#CallerOfTheRequest), [The caller kept in memory](access.md#CallerInMemory)
 
 ## Standard library · Commands
 
@@ -203,7 +225,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:815` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:850` · status: **held**
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 

@@ -74,7 +74,11 @@ export const PlatformEffects = decision<PlatformReach>({
       },
       "node:fs/promises": ["read", "write", "asynchronous"],
       "node:os": { tmpdir: ["read"], homedir: ["read"], platform: [], EOL: [] },
-      "node:crypto": { createHash: [], randomUUID: ["random"], randomBytes: ["random"] },
+      "node:crypto": {
+        createHash: [], randomUUID: ["random"], randomBytes: ["random"], scrypt: ["asynchronous"], scryptSync: [], timingSafeEqual: [],
+        createPublicKey: [], verify: [],
+      },
+      "node:async_hooks": { AsyncLocalStorage: [] },
       "node:child_process": ["process"],
       "node:http": ["network", "asynchronous"],
       "node:https": ["network", "asynchronous"],

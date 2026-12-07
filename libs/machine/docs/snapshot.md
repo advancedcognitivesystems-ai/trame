@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 6 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -79,10 +79,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.1.0
+- Version: 0.3.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.1.0
+- Its path: ../judgment/releases/0.3.0
 - Serves: The machine is asked once
 
 ### Trame
@@ -91,9 +91,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 152
+- Version: 153
 - How it joins the graph: language
-- Its path: ../../generations/g152
+- Its path: ../../generations/g153
 - Serves: The machine is asked once
 
 ### The people of the repository
@@ -114,9 +114,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.41.1
+- Version: 0.43.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.41.1
+- Its path: ../../std/releases/0.43.0
 - Serves: The machine is asked once
 
 ## Machine · Product

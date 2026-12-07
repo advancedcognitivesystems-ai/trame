@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06",
+  "at": "2026-12-07",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -454,7 +454,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -468,7 +468,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -4910,10 +4910,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.1.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.1.0"
+        "at": "libs/judgment/releases/0.3.0"
       }
     },
     {
@@ -5004,10 +5004,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.41.1",
+        "version": "0.43.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.41.1"
+        "at": "std/releases/0.43.0"
       }
     },
     {
@@ -5185,7 +5185,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5198,7 +5198,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5216,7 +5216,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5525,7 +5525,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -5566,7 +5566,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5587,7 +5587,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5605,7 +5605,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5652,7 +5652,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5671,7 +5671,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5789,7 +5789,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -5803,7 +5803,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5841,7 +5841,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6339,7 +6339,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -6368,7 +6368,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7493,6 +7493,20 @@
         "fingerprint": "cdf91a9f32eb3974",
         "language": "shared",
         "archive": "01254cf04a5f24ec"
+      }
+    },
+    {
+      "id": "releases.G153",
+      "kind": "release",
+      "title": "Generation 153",
+      "fields": {
+        "owner": "trame",
+        "version": "g153",
+        "date": "2026-12-06",
+        "what": "an audience admits roles; the program asks a component's admission before the body of an entry point whose audience carries an identity, and gives the body the caller (C7)",
+        "fingerprint": "5bc1afc069bc481e",
+        "language": "shared",
+        "archive": "956ce63cc2ddaed6"
       }
     },
     {
@@ -8913,6 +8927,38 @@
       }
     },
     {
+      "id": "scenarios.AdmissionWrittenBeforeTheBody",
+      "kind": "scenario",
+      "title": "What an audience asks is written before the body",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "assembly": "engine.Assembly",
+          "clock": "architecture.Clock",
+          "given": "scenarios.AdmittedEntry",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.AdmittedEntry",
+      "kind": "decision",
+      "title": "An entry point for callers to identify, in the example",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "component": "ReservationsApi",
+          "environment": "Local",
+          "entry": "api.ReadReservation"
+        }
+      }
+    },
+    {
       "id": "scenarios.AmendedBodiesRun",
       "kind": "scenario",
       "title": "A body amended runs amended",
@@ -9107,7 +9153,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "scenarios": 6
+          "scenarios": 7
         }
       }
     },
@@ -9515,7 +9561,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -9598,7 +9644,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -9620,7 +9666,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -9720,6 +9766,7 @@
             "commands",
             "documents",
             "judgment",
+            "access",
             "reservations",
             "poselia"
           ],
@@ -9775,7 +9822,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -10106,6 +10153,11 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "access",
+            "dir": "libs/access",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -10309,6 +10361,7 @@
             "libs/judgment",
             "libs/commands",
             "libs/documents",
+            "libs/access",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -19326,6 +19379,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G153",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G153",
+      "to": "releases.G152",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G16",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -20422,6 +20485,51 @@
     },
     {
       "from": "scenarios.AddOnsInOrder",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "engine.Assembly",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "typescript.TypeScriptWriter",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "engine.Assembly",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
+      "to": "scenarios.AdmittedEntry",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdmissionWrittenBeforeTheBody",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

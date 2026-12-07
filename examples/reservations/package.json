@@ -1,5 +1,6 @@
 {
   "imports": {
+    "#access/*": "./.trame/access/src/*.ts",
     "#ci/*": "./.trame/ci/src/*.ts",
     "#commands/*": "./.trame/commands/src/*.ts",
     "#data/*": "./.trame/data/src/*.ts",

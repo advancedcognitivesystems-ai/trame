@@ -6,7 +6,8 @@ import { CancellationKey } from "./architecture"
 import { CancelReservation } from "./api"
 import {
   HttpPayment, KeptAsTables, RecordRepositories, ScenarioDatabase, LocalDatabase, ProductionDatabase, FirstReservationsOutsideProduction,
-  EmptyInProduction, ProviderApi, SimulatedProvider, ScenarioClock, RealClock, HttpServerChoice,
+  EmptyInProduction, ProviderApi, SimulatedProvider, ScenarioClock, RealClock, HttpServerChoice, SignedInWithAccounts, HashedByNode,
+  CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine,
 } from "./infra"
 import { JudgedOurWay } from "./judgment"
 import { CommandsOnThisMachine, PullRequestsOpened } from "./sdlc"
@@ -141,4 +142,21 @@ export const SdlcWithStd = adr({
   serves: [CancelWithoutStress],
   adopts: [ToolingAsPorts, CommandsOfALibrary],
   appliedBy: [CommandsOnThisMachine, PullRequestsOpened],
+})
+
+/**
+ * Who calls is known before the body
+ * Drivers and support's agents sign in with an account the service keeps; the program checks who calls before each body
+ * that reads or cancels a reservation, and keeps each driver to their own (C7).
+ */
+export const KnownBeforeTheBody = adr({
+  owner: "karim",
+  context: "Reading and cancelling a reservation were for drivers, each the driver of their own: a promise nothing kept, as whoever reached the service read any reservation.",
+  consequences: "The service depends on libs/access's admission: 401 without a session, 403 without the role an audience admits, each driver's records only; signing up and signing in are for anyone, granting a role is the operators'.",
+  rejected: {
+    "Each body checks the driver": "a body that forgets shows another's reservation",
+    "A provider of identities": "none to trust yet: the choice changes, not the code",
+  },
+  serves: [CancelWithoutStress],
+  appliedBy: [SignedInWithAccounts, HashedByNode, CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine],
 })

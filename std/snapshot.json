@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06",
+  "at": "2026-12-07",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -7,6 +7,43 @@
       "title": "Anyone",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "access.CallerInMemory",
+      "kind": "function",
+      "title": "The caller kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "access.CallerOfTheRequest",
+      "kind": "implementation",
+      "title": "The caller of the request",
+      "fields": {
+        "owner": "trame",
+        "body": {
+          "file": "./code/access/caller-of-the-request.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "access.KeptToTheirOwn",
+      "kind": "adr",
+      "title": "Each caller is kept to their own records",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An entity says whose its records are (ownedBy), and an entry point's audience says who calls it; nothing kept a caller from another's records once in the body.",
+        "consequences": "The admission runs the body within the caller's scope; what keeps records (libs/data) reads it, and answers, writes and changes only the caller's records, as PostgreSQL's row-level security does; outside any scope (a deployment, a command of the operators), every record.",
+        "rejected": {
+          "The body checks the owner": "a body that forgets shows another's records",
+          "The scope as a parameter of every port": "each port would carry what only the store reads, and a body could pass another's"
+        }
       }
     },
     {
@@ -23,6 +60,15 @@
           "A role, as the SDLC's": "a role names the people who sign evidence; an audience is a kind of caller, its members known only at run time",
           "A word of a vocabulary": "a word cannot say what its callers carry, nor be read against what an entry point reaches"
         }
+      }
+    },
+    {
+      "id": "access.TheCaller",
+      "kind": "port",
+      "title": "Who calls",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -2667,10 +2713,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.1.0",
+        "version": "0.3.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.1.0"
+        "at": "../libs/judgment/releases/0.3.0"
       }
     },
     {
@@ -2680,10 +2726,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "152",
+        "version": "153",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g152"
+        "at": "../generations/g153"
       }
     },
     {
@@ -3693,6 +3739,32 @@
         "date": "2026-12-06",
         "what": "bring-back asks again, alone, each attestation GitHub refused among many asked at once",
         "fingerprint": "16c51f3a9b83c789",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_42_0",
+      "kind": "release",
+      "title": "Version 0.42.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.42.0",
+        "date": "2026-12-06",
+        "what": "Who calls while a body runs: TheCaller, its scope, CallerOfTheRequest and CallerInMemory; HTTP's 401 and 403 (C7)",
+        "fingerprint": "8b4eee5a8bbd31bc",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_43_0",
+      "kind": "release",
+      "title": "Version 0.43.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.43.0",
+        "date": "2026-12-07",
+        "what": "HTTP's 201, 400 and 409, for a product that makes accounts (C7)",
+        "fingerprint": "1a0ec7a9181d1531",
         "language": "shared"
       }
     },
@@ -4998,6 +5070,21 @@
       }
     },
     {
+      "id": "scenarios.CallerKeptInMemory",
+      "kind": "scenario",
+      "title": "Who calls, kept in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "scope": "access.TheCaller",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
@@ -5585,6 +5672,10 @@
               "path": "apps/app/trame.json",
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
             }
+          },
+          "callers": {
+            "person": "ada",
+            "other": "grace"
           },
           "site": {
             "settings": {
@@ -8012,13 +8103,33 @@
             "value": 200,
             "meaning": "The request succeeded"
           },
+          "created": {
+            "value": 201,
+            "meaning": "The request succeeded, and made what it asked for (§ 15.3.2)"
+          },
           "noContent": {
             "value": 204,
             "meaning": "The request succeeded, and there is nothing to send back"
           },
+          "badRequest": {
+            "value": 400,
+            "meaning": "The request is not one the server can read (§ 15.5.1)"
+          },
+          "unauthorized": {
+            "value": 401,
+            "meaning": "Who calls is not known: the request carries no valid credentials (§ 15.5.2)"
+          },
+          "forbidden": {
+            "value": 403,
+            "meaning": "Who calls is known, and may not do this (§ 15.5.4)"
+          },
           "notFound": {
             "value": 404,
             "meaning": "The requested resource does not exist"
+          },
+          "conflict": {
+            "value": 409,
+            "meaning": "The request conflicts with what is there (§ 15.5.10)"
           },
           "serverError": {
             "value": 500,
@@ -8309,6 +8420,41 @@
       "from": "access.Anyone",
       "to": "product.CallersNamed",
       "kind": "serves"
+    },
+    {
+      "from": "access.CallerInMemory",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "access.CallerInMemory",
+      "to": "access.TheCaller",
+      "kind": "implements"
+    },
+    {
+      "from": "access.CallerOfTheRequest",
+      "to": "access.TheCaller",
+      "kind": "implements"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.TheCaller",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.CallerOfTheRequest",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "access.KeptToTheirOwn",
+      "to": "access.CallerInMemory",
+      "kind": "appliedBy"
     },
     {
       "from": "access.SaysItsAudience",
@@ -10771,6 +10917,86 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_42_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_42_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_43_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_5_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11501,6 +11727,31 @@
       "kind": "implements"
     },
     {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "access.CallerInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "access.TheCaller",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CallerKeptInMemory",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.DeviceInMemory",
       "to": "platform.MemoryPreferences",
       "kind": "verifies"
@@ -11773,6 +12024,11 @@
     {
       "from": "scenarios.InMemory",
       "to": "engine.EvidenceInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
+      "to": "access.CallerInMemory",
       "kind": "chooses"
     },
     {

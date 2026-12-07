@@ -1,0 +1,34 @@
+{
+  "title": "Access",
+  "libraries": {
+    "ci": {
+      "at": ".trame/ci",
+      "version": "0.12.0"
+    },
+    "data": {
+      "at": ".trame/data",
+      "version": "0.7.0"
+    },
+    "judgment": {
+      "at": ".trame/judgment",
+      "version": "0.3.0"
+    },
+    "team": {
+      "at": ".trame/team",
+      "version": "0.1.0"
+    },
+    "std": {
+      "at": ".trame/std",
+      "version": "0.43.0"
+    },
+    "commands": {
+      "at": ".trame/commands",
+      "version": "0.7.0"
+    },
+    "documents": {
+      "at": ".trame/documents",
+      "version": "0.7.0"
+    }
+  },
+  "engine": ".trame/trame"
+}

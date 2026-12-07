@@ -8,8 +8,8 @@ import type { Api as WiringApi } from "./wiring"
 import type { Plan, WireHost } from "./wiring"
 import type { Api as DriversApi } from "../languages/drivers"
 import type { Compiled } from "./compiler"
-import { Direction, EdgeName, FieldType, KindName, Stage, WireMode } from "../../../trame/kernel"
-import type { AnyNode, ProvidedBy, WireContext, Leading } from "../../../trame/kernel"
+import { AudienceField, Direction, EdgeName, EntryEdge, EntryField, FieldType, Identity, KindName, Stage, WireMode } from "../../../trame/kernel"
+import type { Admitted, AnyNode, ProvidedBy, WireContext, Leading } from "../../../trame/kernel"
 import type { CompilerMessages } from "../../messages"
 import type { Texts, ValueTypes } from "#std/algebra"
 import type { TrameCommands, LanguageNames } from "../../conventions"
@@ -256,6 +256,17 @@ const body = (deps: Deps) => {
         if (f.type !== FieldType.value || data[k] === undefined) continue
         const json = JSON.stringify(data[k])
         if (json !== undefined) fields[k] = JSON.parse(json)
+      }
+      // What its audience asks of its callers (C7, since g153): the program asks the component's admission before the body.
+      const audience = g.from(g.view(e)).out(EntryEdge.audience).first()
+      const words = (field: string) => {
+        const said = audience?.field(field)
+        return Array.isArray(said) ? said.filter(values.isText) : []
+      }
+      const carries = words(AudienceField.carries).filter((w): w is Identity => Object.values(Identity).some((i) => i === w))
+      if (audience && carries.length) {
+        const admitted: Admitted = { carries, admits: words(AudienceField.admits), everyOwner: audience.field(AudienceField.everyOwner) === true }
+        fields[EntryField.admitted] = admitted
       }
       entryFields.set(e, fields)
     }

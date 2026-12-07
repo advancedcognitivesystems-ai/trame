@@ -1,6 +1,6 @@
 import {
   defineKind, field, optional, edge, optionalEdge, doc, hole, keysOf, edgesOf, Status, KindName, EdgeName, TriggerType, EntryField, EntryEdge,
-  OwnedField, Identity, isPlain, type AnyNode, type Node, type Provides, type HasDeps, type Provided, type FileBody, type Signature, type View, type Graph, HoleCode,
+  OwnedField, Identity, isPlain, type Caller, type AnyNode, type Node, type Provides, type HasDeps, type Provided, type FileBody, type Signature, type View, type Graph, HoleCode,
 } from "../trame/kernel"
 import { verifiedStatus } from "./scenario"
 import { carriedBy, bySystem, overEveryOwner } from "./audience"
@@ -59,6 +59,13 @@ export const load = (): Trigger => ({ type: TriggerType.load })
 export interface Request {
   params: Record<string, string>
   body?: unknown
+  /**
+   * The request's headers, by their names in lower case, as the exposure read them (since g153): what tells who calls
+   * (Authorization), which the program's admission reads.
+   */
+  headers?: Readonly<Record<string, string>>
+  /** Who calls, once the program admitted them (C7, since g153): for an entry point whose audience carries an identity. */
+  caller?: Caller
 }
 export interface Response {
   status?: number
