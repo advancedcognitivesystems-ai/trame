@@ -290,10 +290,7 @@ export const KindLaws = scenario({
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
-  value: {
-    "graph.json": "g157: what the example's scenarios run is measured by V8, and the branches they run one way only are warned (branch-untested)",
-    "snapshot.json": "g157: the same, in the snapshot",
-  },
+  value: {},
 })
 
 /**
