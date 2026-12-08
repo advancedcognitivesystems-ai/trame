@@ -173,6 +173,10 @@ Triggered by `command grant`
 | `person` | The person, as they signed up |
 | `role` | A word of the service's roles |
 
+2 branches:
+
+- Data: 2
+
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `roles` ← [Roles](access.md#Roles) · `say` ← [Messages of access](messages.md#AccessMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
@@ -219,6 +223,10 @@ Triggered by `command relate`
 | `object` | The object, as its type and its identifier: station:geneva |
 | `relation` | A relation of its type in the model: manager |
 | `user` | The user, or a set of users: person:carol |
+
+2 branches:
+
+- Data: 2
 
 - Owner: karim
 - Parameters: `relations` ← [Relations](../../../libs/access/docs/relations.md#Relations) · `say` ← [Messages of the rules](messages.md#RuleMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)

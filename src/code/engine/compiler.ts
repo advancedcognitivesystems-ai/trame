@@ -16,12 +16,14 @@ import type { Edge, GraphImpl } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import { ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
 import type { AnyNode, AnyKind, Constant, Evidence, HoleSpec, LanguageDescription, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
 import type { PackageSource } from "#std/tooling"
-import type { Reached } from "./static-analysis"
+import type { Reached, BranchFound } from "./static-analysis"
+import type { Api as ClassingApi } from "./branch-classes"
+import type { Branch } from "./graph"
 import type { PlatformEffects, MayDo } from "#judgment/effects"
 import type { LanguageNames } from "../../conventions"
 import type { Fingerprints, References } from "../../engine"
@@ -174,6 +176,8 @@ export interface Loaded {
   referenced?: Map<AnyNode, Record<string, string[]>>
   /** What each node's bodies reach outside them (since g83). */
   reaches?: Map<AnyNode, Reached[]>
+  /** The branches of each node's bodies, by the property holding the body (since g155). */
+  branches?: Map<AnyNode, Record<string, BranchFound[]>>
   evidence: Map<string, Evidence[]>
   /** The records of evidence whose seal no longer matches what they say: not counted, each an error. */
   broken?: (Evidence & { node: string })[]
@@ -242,6 +246,10 @@ export interface Deps {
   analyses: ProvidedBy<typeof AnalysesOfTheEngine>
   /** The names a language's queries capture with. */
   captures: ProvidedBy<typeof Captures>
+  /** How a branch of a body is classed, and which classes are refused (since g155). */
+  classing: ClassingApi
+  /** The kinds whose bodies are the product's code: their branches are classed (since g155). */
+  code: { kinds: readonly string[] }
 }
 
 const body = (deps: Deps) => {
@@ -371,7 +379,7 @@ const body = (deps: Deps) => {
     for (const [name, module] of Object.entries(deps.names.modules)) paths[imports + deps.names.name + separator + name] = [join(deps.prelude.root, module)]
     // Node.js is led the same way, for the files of the project and of its libraries (since g92).
     loader.lead({ ...Object.fromEntries(libraries.map((lib) => [lib.name, join(lib.root, sources)])), ...ownSources }, [root, ...libraries.map((lib) => lib.root)])
-    const { infos: analysis, moduleTitle, rests, typeErrors, quantityErrors, uses: used, referenced: named, textAsCode, reaches: reachedBy, forgedCommands } = analyze(modules, extra, root, paths)
+    const { infos: analysis, moduleTitle, rests, typeErrors, quantityErrors, uses: used, referenced: named, textAsCode, reaches: reachedBy, forgedCommands, branches: branchedBy } = analyze(modules, extra, root, paths)
     // The nodes of the project and of its libraries: those their modules export. The registry of the kernel is shared
     // by the whole process (another project may be loaded into it): it is not read in full.
     const before = allNodes().length
@@ -393,6 +401,7 @@ const body = (deps: Deps) => {
     const uses = new Map<AnyNode, Record<string, Record<string, string[]>>>()
     const referenced = new Map<AnyNode, Record<string, string[]>>()
     const reaches = new Map<AnyNode, Reached[]>()
+    const branches = new Map<AnyNode, Record<string, BranchFound[]>>()
     for (const n of nodes) {
       const i = analysis.get(refOf(n))
       if (i) infos.set(n, i)
@@ -402,6 +411,8 @@ const body = (deps: Deps) => {
       if (named_) referenced.set(n, named_)
       const r = reachedBy.get(refOf(n))
       if (r) reaches.set(n, r)
+      const b = branchedBy.get(refOf(n))
+      if (b) branches.set(n, b)
     }
     const bodies = bodiesOf(root, nodes, infos)
     // The versions each origin holds of the packages of Trame the project references (since g100): the language at a
@@ -425,7 +436,7 @@ const body = (deps: Deps) => {
       versions,
       code: codeOf(root, nodes, infos),
       parts: partsOf(root, nodes, infos),
-      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, ...readEvidence(root), installed: loadInstalled(root),
+      root, modules: own.map((m) => m.module), moduleTitle, nodes, anonymous, infos, rests, typeErrors, quantityErrors, textAsCode, forgedCommands, uses, referenced, reaches, branches, ...readEvidence(root), installed: loadInstalled(root),
       engine: dirs.engine === undefined ? undefined : deps.engines.recorded(dirs.engine),
       libraries: libraries.map(({ name, root: at, path, version, files }) => ({ name, root: at, path, version, modules: files.map((m) => m.module) })),
       bodies: new Map([...bodies].map(([language, { sources }]) => [language, sources])),
@@ -972,6 +983,8 @@ const body = (deps: Deps) => {
     // What each node's bodies reach: what the analysis of TypeScript found, and what a module asks a platform for when
     // its language says it by a query (Terraform's resources, since g144), added as its bodies are checked below.
     const reaches = reachesOf(l, nodes)
+    // The branches of the product's code, classed as its bodies are checked below (since g155).
+    const classedBranches = new Map<AnyNode, Branch[]>()
     const g: GraphImpl = makeGraph({
       moment: Moment.consolidated, today, nodes, edges, infos, inactive, results, effects, kept, asGiven: opts.asGiven, quantities, reaches,
       capabilities,
@@ -981,6 +994,7 @@ const body = (deps: Deps) => {
       publication,
       languageCode: l.languageCode,
       engine: l.engine,
+      branches: classedBranches,
       onBlocked: (hole, what, of) => {
         const byKey = blocked.get(hole.key) ?? new Map()
         const k = JSON.stringify([what, of.ref])
@@ -1132,6 +1146,26 @@ const body = (deps: Deps) => {
       const left = everyCheck.filter((c) => !answered.has(c))
       if (any(left)) diags.push({ severity: Severity.warning, code: HoleCode.checkUnanswered, origin: Origin.code, node: n, what: messages.checksUnanswered(tag, left), owner })
     }
+    /**
+     * The branches of a body of the product's code, classed by what the graph passes it (since g155), when its language
+     * answers the check of branches: what each parameter brings, by the kind of its node and how the body reads it.
+     */
+    const branched = (n: AnyNode, driver: Driver, field: string, given: readonly [string, AnyNode][]) => {
+      const found = l.branches?.get(n)?.[field]
+      if (found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)) return
+      const passed = new Map(given)
+      const brings = (parameter: string, by: ParameterRead) => {
+        const node = passed.get(parameter)
+        if (node === undefined) return undefined
+        const kind = meta(node).def.name
+        return deps.classing.brought(kind, kind === KindName.port && isEmpty(own.get(node) ?? []), by)
+      }
+      const classed = found.map((b): Branch => {
+        const { class: cls, test, decidedBy } = deps.classing.classed(b, brings)
+        return { file: b.file, line: b.line, form: b.form, test, class: cls, condition: b.condition, reads: decidedBy.flatMap((p) => passed.get(p) ?? []) }
+      })
+      classedBranches.set(n, [...(classedBranches.get(n) ?? []), ...classed])
+    }
     /** What the graph passes a TypeScript body and it never refers to, when its language answers its parameters (since g144). */
     const neverUsed = (n: AnyNode, driver: Driver, field: string, passed: readonly string[]) => {
       const named = l.referenced?.get(n)?.[field]
@@ -1156,6 +1190,7 @@ const body = (deps: Deps) => {
             }
             unanswered(n, graphDriver())
             neverUsed(n, graphDriver(), k, deps)
+            branched(n, graphDriver(), k, depsOf(n, f.stage ?? Stage.execution))
           }
           continue
         }
@@ -1182,6 +1217,7 @@ const body = (deps: Deps) => {
         }
         unanswered(n, driver)
         neverUsed(n, driver, k, deps)
+        branched(n, driver, k, given)
       }
     }
 
@@ -1234,6 +1270,17 @@ const body = (deps: Deps) => {
     for (const n of nodes) {
       const literals = (l.literals.get(n) ?? []).flatMap((x) => x.items.map((i) => ({ ...i, file: x.file }))).filter((i) => !i.declaredBy)
       if (any(literals)) diags.push({ severity: Severity.error, code: HoleCode.literalInBody, origin: Origin.code, node: n, what: messages.literalsInBody(literals.map((i) => ({ value: i.value, where: positions.reference(i.file, i.line) }))) })
+    }
+    // A branch that hides a strategy (since g155): one problem per node, with each place, as its class is refused. The body
+    // still runs: a strategy hidden in it reaches nothing more.
+    for (const [n, found] of classedBranches) {
+      const byClass = new Map<string, Branch[]>()
+      for (const b of found) byClass.set(b.class, [...(byClass.get(b.class) ?? []), b])
+      for (const [cls, places] of byClass) {
+        const severity = deps.classing.refusal(cls as Branch["class"])
+        if (severity === undefined) continue
+        diags.push({ severity, code: HoleCode.strategyHidden, origin: Origin.code, node: n, what: messages.strategyHidden(places.map((b) => ({ condition: b.condition, where: positions.reference(b.file, b.line) }))) })
+      }
     }
     // A record of evidence changed after it was recorded is not counted: an error on the node it speaks of.
     for (const e of l.broken ?? []) {

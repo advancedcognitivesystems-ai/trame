@@ -130,8 +130,13 @@ on a decision's word in a body.
   audience is a port of the project given to the library's `Rendering`.
 - A choice is a concept: when someone could do it another way, name a port, its strategies (realizations) and the
   binding that says which applies where; a choice of value stays a decision with what it rejected; what nobody would
-  change is just code. Every binding is applied by an architecture decision of its project (`choice-unbacked`
-  otherwise, g130), which may adopt a library's decision (`adopts`, a library's only) to take its reasons.
+  change is just code. Every binding is applied by an architecture decision of its project (`choice-unbacked`, an
+  error since g155), which may adopt a library's decision (`adopts`, a library's only) to take its reasons. A node
+  other than a scenario never depends on a realization, only on its port (`realization-reached-directly`, g155).
+- Every branch of code is classed by what decides it (g155, view `switches`): the word of a decision compared (a
+  strategy hidden in the body: `strategy-hidden`, an error), a rule (decided against data), data, a decided flag or
+  threshold, an answer, the body's own workings. Branch on data, never on a way of doing; a way of doing is a
+  strategy of a port, chosen by a binding (AGENTS.md, section 5e).
 - A new kind is the last resort: compose the existing kinds first and say what they cannot do; a kind lives in a
   library, never in a product, and comes with an ADR (composing as its rejected option), its laws, its words, an example
   and its documentation. A library carries its kinds and views in `src/kinds` and `src/views` (g104), its words in a

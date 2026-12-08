@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 8 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **39 technical choices for 70 ports, in 4 environments**
+> **40 technical choices for 71 ports, in 4 environments**
 
 | Port | Local | A session of Claude Code | Test | Browser |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@
 | [Terminal log](architecture.md#TerminalLog) | — | — | [Terminal in memory](platform.md#MemoryTerminal) | — |
 | [Process log](architecture.md#ProcessLog) | — | — | [Example process](platform.md#ExampleProcess) | — |
 | [What the engine needs of the machine](doctor.md#EngineNeeds) | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — |
+| [The sources of each origin](platform.md#OriginSources) | [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry) | — | [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry) | — |
 | [A sample extension point](scenarios.md#SampleAddOns) | — | — | [The first sample add-on](scenarios.md#FirstSampleAddOn), [The second sample add-on](scenarios.md#SecondSampleAddOn) | — |
 | [Window of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow) |
 | [Memory of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageMemory) | — | — | — | [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory) |
@@ -84,7 +85,7 @@
 | [Bridge](../std/releases/0.44.0/docs/patterns.md#Bridge) | **held** | [Documents in Markdown](rendering.md#DocumentsInMarkdown), [The terminal in plain text](rendering.md#TerminalInText), [The page in HTML](rendering.md#PageInHtml), [Files in Markdown, the terminal in text](../libs/commands/releases/0.7.0/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../libs/documents/releases/0.7.0/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../libs/documents/releases/0.7.0/docs/scenarios.md#TerminalInText), [The page in HTML](../libs/documents/releases/0.7.0/docs/scenarios.md#PageInHtml) |
 | [Abstract Factory](../std/releases/0.44.0/docs/patterns.md#AbstractFactory) | **held** | [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Command](../std/releases/0.44.0/docs/patterns.md#Command) | **held** | [The site Trame takes from std](sdlc.md#SiteOfStd), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands on a machine](../libs/commands/releases/0.7.0/docs/compositions.md#CommandsOnAMachine) |
-| [Plugin](../std/releases/0.44.0/docs/patterns.md#Plugin) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [The formats of a command's documents](rendering.md#AnswersAsChosen), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Answers in every format](../libs/documents/releases/0.7.0/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../libs/documents/releases/0.7.0/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../std/releases/0.44.0/docs/scenarios.md#FormatsOfTheScenarios) |
+| [Plugin](../std/releases/0.44.0/docs/patterns.md#Plugin) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [Each origin its source](platform.md#EachOriginItsSource), [The formats of a command's documents](rendering.md#AnswersAsChosen), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Answers in every format](../libs/documents/releases/0.7.0/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../libs/documents/releases/0.7.0/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../std/releases/0.44.0/docs/scenarios.md#FormatsOfTheScenarios) |
 
 ## Trame · The page in a browser
 
@@ -211,7 +212,7 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:357` · status: **held**
+`NodePlatform` · `src/platform.ts:359` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -243,7 +244,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:376` · status: **held**
+`NodeMachine` · `src/platform.ts:378` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -281,7 +282,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:392` · status: **held**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:394` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -311,7 +312,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:409` · status: **held**
+`InMemoryScenarios` · `src/platform.ts:411` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -346,7 +347,7 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 
 ### A run is kept while what it reads is as it was
 
-`RunsByWhatTheyRead` · `src/platform.ts:429` · status: **held**
+`RunsByWhatTheyRead` · `src/platform.ts:431` · status: **held**
 
 The runs of a project (its scenarios played) are told apart by the code they wire and the files the project reads; on a machine they are kept on disk, in the scenarios in the process.
 
@@ -375,7 +376,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:443` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:445` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -402,7 +403,7 @@ Consequences: Each project keeps its runs under .trame/runs, by engine; the olde
 
 ### In the scenarios, runs are kept in the process
 
-`RunsKeptInTheProcess` · `src/platform.ts:457` · status: **held**
+`RunsKeptInTheProcess` · `src/platform.ts:459` · status: **held**
 
 In [Test](architecture.md#Test):
 
@@ -429,7 +430,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:471` · status: **unknown**
+`EsbuildBundles` · `src/platform.ts:473` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -455,7 +456,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:487` · status: **held**
+`TreeSitterReads` · `src/platform.ts:489` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -482,7 +483,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:504` · status: **held**
+`TsxRuns` · `src/platform.ts:506` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -510,7 +511,7 @@ Consequences: The processes the engine starts import the same runner (the decisi
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:521` · status: **held**
+`CompilerReadsDeclarations` · `src/platform.ts:523` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -535,7 +536,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:535` · status: **held**
+`EngineFilesBesideCode` · `src/platform.ts:537` · status: **held**
 
 The prelude is found from the code of the platform, wherever the engine is.
 
@@ -562,7 +563,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 ### Each package comes from where its reference says
 
-`PackagesByTheirOrigin` · `src/platform.ts:618` · status: **held**
+`PackagesByTheirOrigin` · `src/platform.ts:636` · status: **held**
 
 The language, std, geometry and the projects that use them may be reached by their path (a package developed beside the project) or from the registry of this machine (a version published); npm will be one more origin.
 
@@ -588,11 +589,34 @@ Consequences: The import map leads each name to where the strategy placed the pa
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A package is used by its name](principles.md#PackagesByName)
 
+<a id="EachOriginItsSource"></a>
+
+### Each origin its source
+
+`EachOriginItsSource` · `src/platform.ts:654` · status: **held**
+
+The path and the local registry answer for their origins: every reference that names one of them is placed by it.
+
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The sources of each origin](platform.md#OriginSources) | [Packages by their local path](platform.md#LocalPaths) | an implementation |
+| [The sources of each origin](platform.md#OriginSources) | [Packages from the local registry](platform.md#LocalRegistry) | an implementation |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
+- Follows: [Plugin](../std/releases/0.44.0/docs/patterns.md#Plugin)
+- Applies: [The sources of the origins are chosen](platform.md#OriginsChosen)
+
 <a id="AmendmentsInPlace"></a>
 
 ### Amendments go in the sources
 
-`AmendmentsInPlace` · `src/platform.ts:636` · status: **held**
+`AmendmentsInPlace` · `src/platform.ts:681` · status: **held**
 
 Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources.
 
@@ -831,7 +855,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:461` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:523` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 
@@ -1192,7 +1216,7 @@ Consequences: Each record carries its seal; the compiler counts a record only wh
 
 ### std's languages, read by the engine
 
-`StdLanguagesRead` · `src/syntax.ts:378` · status: **held**
+`StdLanguagesRead` · `src/syntax.ts:380` · status: **held**
 
 Where Trame's build evaluates, the languages std declares for every project (HTML, CSS: their examples, and what Trame's syntax elements write in them) are read by the engine that compiles Trame, through std's port (since g129): the engine's reader, which its own languages name directly. On a machine, what the page writes is read back by the engine that writes it (since g137), which runs while it does.
 

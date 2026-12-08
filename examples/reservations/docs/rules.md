@@ -51,6 +51,10 @@ People; stations, each managed by people; reservations, each at a station, whose
 
 The caller manages the station the reservation named by the request is at.
 
+1 branch:
+
+- Data: 1
+
 - Owner: karim
 - Parameters: `relations` ← [Relations](../../../libs/access/docs/relations.md#Relations) · `words` ← [The words of the relations](#ModelWords) · `notation` ← [Zanzibar's notation](../../../libs/access/docs/relations.md#Zanzibar)
 - Body: inline, in the declaration
@@ -68,6 +72,10 @@ The caller manages the station the reservation named by the request is at.
 `NotStartedYet` · `src/rules.ts:77` · status: **held** · published
 
 The reservation named by the request starts after the moment it is.
+
+1 branch:
+
+- Data: 1
 
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `clock` ← [Clock](architecture.md#Clock)

@@ -4,7 +4,7 @@
 
 import type { Hashing, KeptResults, Paths, Prelude, RunStore, TypeScriptCompiler } from "../../architecture"
 import type ts from "typescript"
-import { CommandMark, QuantityField, QuantityMark } from "../../../trame/kernel"
+import { BranchForm, BranchTest, CommandMark, ParameterRead, QuantityField, QuantityMark } from "../../../trame/kernel"
 import type { ProvidedBy, StaticInfo } from "../../../trame/kernel"
 import type { CompilerMessages } from "../../messages"
 import type { Counts, Sequences, Texts } from "#std/algebra"
@@ -46,6 +46,32 @@ export interface Analysis {
   reaches: Map<string, Reached[]>
   /** A command made by a cast outside the module that declares its type (since g84): each refuses the build. */
   forgedCommands: string[]
+  /**
+   * The branches of each node's bodies (since g155), by the property of its declaration that holds each body: what each
+   * condition reads of the body's parameters, before the graph says what each parameter is.
+   */
+  branches: Map<string, Record<string, BranchFound[]>>
+}
+
+/**
+ * What a condition, or a side of a comparison, reads (since g155): the parameters of the body, by the key the graph
+ * passes each one under, and how (a value it holds, what one of its methods gives); whether it reads what the body
+ * receives when it runs; whether it is fixed (a literal, or a name from outside the body: an import, a constant).
+ */
+export interface Operand {
+  reads: { parameter: string; by: ParameterRead }[]
+  input: boolean
+  fixed: boolean
+}
+
+/** A branch of a body as TypeScript reads it (since g155): its form, its place, its condition and its comparisons. */
+export interface BranchFound {
+  form: BranchForm
+  file: string
+  line: number
+  condition: string
+  reads: Operand
+  comparisons: { test: BranchTest; sides: Operand[] }[]
 }
 
 /**
@@ -172,8 +198,8 @@ const body = (deps: Deps) => {
     const readKey = digest(JSON.stringify([[ts.version, root, modules, paths]]))
     const keptReading = keptUnder<Reading, WrittenReading>(root, readKey, readReading)
     const keptCheck = keptUnder<Checked, Checked>(root, checkKey, (checked) => checked)
-    if (keptReading && keptCheck?.uses && keptCheck.referenced && keptCheck.textAsCode && keptCheck.reaches && keptCheck.forgedCommands) {
-      return { ...keptReading, ...keptCheck, uses: new Map(keptCheck.uses), referenced: new Map(keptCheck.referenced), reaches: new Map(keptCheck.reaches) }
+    if (keptReading && keptCheck?.uses && keptCheck.referenced && keptCheck.textAsCode && keptCheck.reaches && keptCheck.forgedCommands && keptCheck.branches) {
+      return { ...keptReading, ...keptCheck, uses: new Map(keptCheck.uses), referenced: new Map(keptCheck.referenced), reaches: new Map(keptCheck.reaches), branches: new Map(keptCheck.branches) }
     }
     const program = ts.createProgram([...files, ...extra], {
       target: ts.ScriptTarget.ES2022,
@@ -203,9 +229,10 @@ const body = (deps: Deps) => {
     const textAsCode = keptCheck?.textAsCode ?? textAsCodeIn(program, root)
     const reaches = keptCheck?.reaches ?? reachesOf(program, exportedOf(program, modules), root)
     const forgedCommands = keptCheck?.forgedCommands ?? forgedCommandsIn(program, root)
-    const checked: Checked = { typeErrors, quantityErrors, uses, referenced, textAsCode, reaches, forgedCommands }
-    if (!keptCheck?.referenced) keep(root, checkKey, digestsOf(program.getSourceFiles().map((sf) => sf.fileName)), checked, checked)
-    return { ...reading, typeErrors, quantityErrors, textAsCode, forgedCommands, uses: new Map(uses), referenced: new Map(referenced), reaches: new Map(reaches) }
+    const branches = keptCheck?.branches ?? branchesOf(program, exportedOf(program, modules), root)
+    const checked: Checked = { typeErrors, quantityErrors, uses, referenced, textAsCode, reaches, forgedCommands, branches }
+    if (!keptCheck?.branches) keep(root, checkKey, digestsOf(program.getSourceFiles().map((sf) => sf.fileName)), checked, checked)
+    return { ...reading, typeErrors, quantityErrors, textAsCode, forgedCommands, uses: new Map(uses), referenced: new Map(referenced), reaches: new Map(reaches), branches: new Map(branches) }
   }
 
   /** What the check of a program finds: TypeScript's errors, the quantities it lets mix, what bodies use, text run as code. */
@@ -221,6 +248,8 @@ const body = (deps: Deps) => {
     textAsCode: string[]
     reaches: [string, Reached[]][]
     forgedCommands: string[]
+    /** The branches of each node's bodies, by the property that holds each body (since g155). */
+    branches: [string, Record<string, BranchFound[]>][]
   }
 
   /** The function a body is: written inline, or the default export of the file `code.file(…)` names. */
@@ -422,6 +451,194 @@ const body = (deps: Deps) => {
       if (found.size) out.push([ref, [...found.values()]])
     }
     return out
+  }
+
+  /** The branches of the bodies of each node, by the property of its declaration that holds each body (since g155). */
+  function branchesOf(program: ts.Program, exported: ReadonlyMap<ts.Node, string>, root: string): Checked["branches"] {
+    const checker = program.getTypeChecker()
+    const out: Checked["branches"] = []
+    for (const [decl, ref] of exported) {
+      const init = (decl as ts.VariableDeclaration).initializer
+      const arg = init && ts.isCallExpression(init) ? head(init.arguments) : undefined
+      if (!arg || !ts.isObjectLiteralExpression(arg)) continue
+      const byProperty: Record<string, BranchFound[]> = {}
+      for (const p of arg.properties) {
+        if (!ts.isPropertyAssignment(p)) continue
+        const fn = bodyFunction(program, p.initializer)
+        if (!fn) continue
+        const found = branchesIn(checker, fn, root)
+        if (deps.counts.any(found)) byProperty[p.name.getText()] = found
+      }
+      if (deps.counts.any(Object.keys(byProperty))) out.push([ref, byProperty])
+    }
+    return out
+  }
+
+  /**
+   * The branches of a body (since g155): each if, conditional expression, switch, logical operator outside a condition
+   * and catch, with what its condition reads. A name carries what it was made from: a parameter of the body (a
+   * dependency, by its key), what the body receives when it runs (the arguments of the functions it gives, an error it
+   * catches), or what a value holds, for a function handed to one of its methods (the elements of a list).
+   */
+  function branchesIn(checker: ts.TypeChecker, fn: ts.SignatureDeclaration, root: string): BranchFound[] {
+    const sf = fn.getSourceFile()
+    const S = ts.SyntaxKind
+    interface Origin { reads: Map<string, Set<ParameterRead>>; input: boolean }
+    const none = (): Origin => ({ reads: new Map(), input: false })
+    const received = (): Origin => ({ reads: new Map(), input: true })
+    const read = (parameter: string, by: ParameterRead): Origin => ({ reads: new Map([[parameter, new Set([by])]]), input: false })
+    const merged = (...os: Origin[]): Origin => {
+      const reads = new Map<string, Set<ParameterRead>>()
+      for (const o of os) for (const [p, bys] of o.reads) reads.set(p, new Set([...(reads.get(p) ?? []), ...bys]))
+      return { reads, input: os.some((o) => o.input) }
+    }
+    const origins = new Map<ts.Symbol, Origin>()
+    /** The body's parameters the graph passes, by their key; or the parameter itself, when the body keeps it whole. */
+    const parameters = new Map<ts.Symbol, string>()
+    let whole: ts.Symbol | undefined
+    const symbolOf = (n: ts.Identifier) =>
+      ts.isShorthandPropertyAssignment(n.parent) && n.parent.name === n ? checker.getShorthandAssignmentValueSymbol(n.parent) : checker.getSymbolAtLocation(n)
+    const inside = (s: ts.Symbol) => (s.declarations ?? []).some((d) => d.getSourceFile() === sf && d.pos >= fn.pos && d.end <= fn.end)
+    /** How a parameter is read where it stands: called, or a method of it called; any other read is of a value it holds. */
+    const readBy = (e: ts.Expression): ParameterRead => {
+      const up = e.parent
+      if (ts.isCallExpression(up) && up.expression === e) return ParameterRead.call
+      return ts.isPropertyAccessExpression(up) && up.expression === e && ts.isCallExpression(up.parent) && up.parent.expression === up ? ParameterRead.call : ParameterRead.member
+    }
+    const originOf = (e: ts.Node): Origin => {
+      if (ts.isTypeNode(e)) return none()
+      // A function of the body gives what its body reads of the graph: called, it answers from it.
+      if (ts.isFunctionLike(e)) {
+        const inner = (e as ts.SignatureDeclaration & { body?: ts.Node }).body
+        return inner ? { reads: originOf(inner).reads, input: false } : none()
+      }
+      if (ts.isIdentifier(e)) {
+        const s = symbolOf(e)
+        const key = s && parameters.get(s)
+        if (key !== undefined) return read(key, readBy(e))
+        const o = (s && origins.get(s)) ?? none()
+        // A method taken from a dependency (`const { join } = paths`), called: the dependency is asked.
+        return readBy(e) === ParameterRead.call ? { reads: new Map([...o.reads].map(([p]) => [p, new Set([ParameterRead.call])])), input: o.input } : o
+      }
+      if (ts.isPropertyAccessExpression(e) && ts.isIdentifier(e.expression) && whole !== undefined && symbolOf(e.expression) === whole) return read(e.name.text, readBy(e))
+      if (ts.isPropertyAccessExpression(e)) return originOf(e.expression)
+      // What an index reads is part of what is read: a decided table read at the case the body receives is a rule.
+      if (ts.isElementAccessExpression(e)) return merged(originOf(e.expression), originOf(e.argumentExpression))
+      // A function handed to another (a comparison to sort by, a test to filter with) gives nothing: what it is handed does.
+      const parts: Origin[] = []
+      ts.forEachChild(e, (c) => {
+        if (!ts.isFunctionLike(c)) parts.push(originOf(c))
+      })
+      return merged(...parts)
+    }
+    const bind = (name: ts.BindingName, o: Origin): void => {
+      if (ts.isIdentifier(name)) {
+        const s = checker.getSymbolAtLocation(name)
+        if (s && !parameters.has(s)) origins.set(s, merged(origins.get(s) ?? none(), o))
+        return
+      }
+      for (const el of name.elements) if (!ts.isOmittedExpression(el)) bind(el.name, o)
+    }
+    // The parameters the graph passes: destructured by their keys, or kept whole and read by them.
+    const first = head(fn.parameters)
+    if (first && ts.isObjectBindingPattern(first.name)) {
+      for (const el of first.name.elements) {
+        if (el.dotDotDotToken) continue
+        const key = (el.propertyName ?? el.name).getText(sf)
+        const s = ts.isIdentifier(el.name) ? checker.getSymbolAtLocation(el.name) : undefined
+        if (s) parameters.set(s, key)
+        else bind(el.name, read(key, ParameterRead.member))
+      }
+    } else if (first && ts.isIdentifier(first.name)) whole = checker.getSymbolAtLocation(first.name)
+    // What each name is made from, read twice: a name may be used before the line that makes it (a function declared below).
+    const learn = (n: ts.Node): void => {
+      if (ts.isFunctionDeclaration(n) && n.name && n !== fn) bind(n.name, originOf(n))
+      if (ts.isVariableDeclaration(n) && n.initializer) bind(n.name, originOf(n.initializer))
+      else if (ts.isBinaryExpression(n) && n.operatorToken.kind === S.EqualsToken && ts.isIdentifier(n.left)) bind(n.left, originOf(n.right))
+      else if ((ts.isForOfStatement(n) || ts.isForInStatement(n)) && ts.isVariableDeclarationList(n.initializer)) {
+        for (const d of n.initializer.declarations) bind(d.name, originOf(n.expression))
+      } else if (ts.isCatchClause(n) && n.variableDeclaration) bind(n.variableDeclaration.name, received())
+      else if (ts.isFunctionLike(n) && n !== fn) {
+        // A function handed to a method of a value receives what that value holds; any other, what the body receives.
+        const up = n.parent
+        const holder = ts.isCallExpression(up) && (up.arguments as readonly ts.Node[]).includes(n) && ts.isPropertyAccessExpression(up.expression) ? up.expression.expression : undefined
+        for (const p of n.parameters) bind(p.name, holder ? originOf(holder) : received())
+      }
+      ts.forEachChild(n, learn)
+    }
+    ts.forEachChild(fn, learn)
+    ts.forEachChild(fn, learn)
+    const unwrapped = (x: ts.Expression): ts.Expression =>
+      ts.isParenthesizedExpression(x) || ts.isAsExpression(x) || ts.isNonNullExpression(x) || ts.isSatisfiesExpression(x) ? unwrapped(x.expression) : x
+    /** Fixed: a literal, or a name from outside the body (an import, a constant of its module, a global). */
+    const fixed = (e: ts.Expression): boolean => {
+      const x = unwrapped(e)
+      if (ts.isLiteralExpression(x) || x.kind === S.TrueKeyword || x.kind === S.FalseKeyword || x.kind === S.NullKeyword) return true
+      let r: ts.Expression = x
+      while (ts.isPropertyAccessExpression(r) || ts.isElementAccessExpression(r)) r = r.expression
+      const s = ts.isIdentifier(r) ? symbolOf(r) : undefined
+      return s !== undefined && s !== whole && !parameters.has(s) && !inside(s)
+    }
+    /** Absent: what can only be undefined or null. */
+    const absent = (e: ts.Expression) => (checker.getTypeAtLocation(e).flags & ~(ts.TypeFlags.Undefined | ts.TypeFlags.Null)) === zero
+    const operand = (e: ts.Expression): Operand => {
+      const o = originOf(e)
+      const reads = [...o.reads].flatMap(([parameter, bys]) => [...bys].sort().map((by) => ({ parameter, by })))
+      return { reads: reads.sort((a, b) => a.parameter.localeCompare(b.parameter)), input: o.input, fixed: fixed(e) }
+    }
+    const equalities = new Set([S.EqualsEqualsEqualsToken, S.ExclamationEqualsEqualsToken, S.EqualsEqualsToken, S.ExclamationEqualsToken])
+    const orders = new Set([S.LessThanToken, S.GreaterThanToken, S.LessThanEqualsToken, S.GreaterThanEqualsToken])
+    const memberships = new Set([S.InKeyword, S.InstanceOfKeyword])
+    const logical = new Set([S.AmpersandAmpersandToken, S.BarBarToken, S.QuestionQuestionToken, S.AmpersandAmpersandEqualsToken, S.BarBarEqualsToken, S.QuestionQuestionEqualsToken])
+    const presences = new Set([S.QuestionQuestionToken, S.QuestionQuestionEqualsToken])
+    const comparisonsIn = (cond: ts.Node): BranchFound["comparisons"] => {
+      const out: BranchFound["comparisons"] = []
+      const visit = (n: ts.Node): void => {
+        if (ts.isFunctionLike(n)) return
+        if (ts.isBinaryExpression(n)) {
+          const k = n.operatorToken.kind
+          const test = equalities.has(k) ? (absent(n.left) || absent(n.right) ? BranchTest.presence : BranchTest.equality)
+            : orders.has(k) ? BranchTest.threshold : memberships.has(k) ? BranchTest.membership : undefined
+          if (test) out.push({ test, sides: [operand(n.left), operand(n.right)] })
+        }
+        ts.forEachChild(n, visit)
+      }
+      visit(cond)
+      return out
+    }
+    const found: BranchFound[] = []
+    const file = relative(root, sf.fileName)
+    const lineOf = (n: ts.Node) => lineNumber(sf.getLineAndCharacterOfPosition(n.getStart(sf)).line)
+    const record = (n: ts.Node, cond: ts.Expression, form: BranchForm, more: BranchFound["comparisons"] = []) => {
+      found.push({ form, file, line: lineOf(n), condition: squeeze(cond.getText(sf)), reads: operand(cond), comparisons: [...comparisonsIn(cond), ...more] })
+    }
+    /** A logical operator inside a condition already counted, or inside another, is part of it. */
+    const partOfCondition = (n: ts.Node): boolean => {
+      let at = n
+      let up = n.parent
+      while (up && (ts.isBinaryExpression(up) || ts.isParenthesizedExpression(up) || ts.isPrefixUnaryExpression(up))) {
+        if (ts.isBinaryExpression(up) && logical.has(up.operatorToken.kind)) return true
+        at = up
+        up = up.parent
+      }
+      return !!up && ((ts.isIfStatement(up) && up.expression === at) || (ts.isConditionalExpression(up) && up.condition === at) ||
+        (ts.isWhileStatement(up) && up.expression === at) || (ts.isDoStatement(up) && up.expression === at) || (ts.isForStatement(up) && up.condition === at))
+    }
+    const visit = (n: ts.Node): void => {
+      if (ts.isIfStatement(n)) record(n, n.expression, BranchForm.if)
+      else if (ts.isConditionalExpression(n)) record(n, n.condition, BranchForm.conditional)
+      else if (ts.isSwitchStatement(n)) {
+        const cases = n.caseBlock.clauses.flatMap((c) => (ts.isCaseClause(c) ? [{ test: BranchTest.equality, sides: [operand(n.expression), operand(c.expression)] }] : []))
+        record(n, n.expression, BranchForm.switch, cases)
+      } else if (ts.isBinaryExpression(n) && logical.has(n.operatorToken.kind) && !partOfCondition(n)) {
+        record(n, n.left, BranchForm.logical, presences.has(n.operatorToken.kind) ? [{ test: BranchTest.presence, sides: [operand(n.left)] }] : [])
+      } else if (ts.isCatchClause(n)) {
+        found.push({ form: BranchForm.catch, file, line: lineOf(n), condition: squeeze(sf.text.slice(n.getStart(sf), n.block.getStart(sf))), reads: { reads: [], input: false, fixed: false }, comparisons: [] })
+      }
+      ts.forEachChild(n, visit)
+    }
+    ts.forEachChild(fn, visit)
+    return found
   }
 
   /**

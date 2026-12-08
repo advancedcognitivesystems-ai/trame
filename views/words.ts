@@ -352,6 +352,25 @@ const body = () => ({
   claimsReplacedBy: (by?: Inline): Inline[] => ["replaced by ", ...(by ? [by] : [])],
   claimsDiscardedInFavourOf: (winners: readonly Inline[], reason?: string): Inline[] => ["discarded in favour of ", ...winners, ...(reason ? [` (${reason})`] : [])],
   claimsToBeSettledBy: (contested: Inline, arbiter?: Inline): Inline[] => [contested, ", to be settled by ", arbiter ?? "an owner yet to be named"],
+
+  // switches (since g155) --------------------------------------------------------------------------------------
+
+  switchesTitle: () => "Switches",
+  switchesUnread: () => "This engine does not read the branches of bodies: a generation from g155 reads them.",
+  switchesNone: () => "No branch of the product's code is read: the language of its bodies leaves the check of branches unanswered, or they hold none.",
+  switchesIntro: () => "Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of ",
+  switchesIntroMore: () =>
+    ". A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.",
+  switchesSummary: (branches: number, nodes: number, hidden: number) =>
+    `${plural(branches, { one: "branch", other: "branches" })} in ${plural(nodes, { one: "body", other: "bodies" })}; ${plural(hidden, { one: "strategy", other: "strategies" })} hidden`,
+  switchesClass: () => "Class",
+  switchesMeaning: () => "What decides it",
+  switchesCount: () => "Branches",
+  switchesNode: () => "Node",
+  switchesPlace: () => "Place",
+  switchesTest: () => "Test",
+  switchesCondition: () => "Condition",
+  switchesDecidedBy: () => "Decided by",
 })
 
 export type Api = ReturnType<typeof body>

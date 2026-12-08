@@ -2,6 +2,7 @@ import {
   defineKind, field, optional, edge, optionalEdge, hole, doc, isHole, recordKeyOf, keysOf, DateRole, KindName,
   type Node, type HoleSpec, type Block, type Inline, type View, type Provides, ChangeWay, HoleCode
 } from "../trame/kernel"
+import { decidingShown } from "./scenario"
 import words from "./words"
 
 const say = words()
@@ -86,7 +87,7 @@ const kind = defineKind({
       facts.push({ label: say.decisionAllowedRange(), value: say.decisionFromTo(doc.value(lo, unit), doc.value(hi, unit)) })
     }
     if (counts.any(facts)) out.push(doc.facts(facts))
-    return out
+    return [...out, ...decidingShown(self, g)]
   },
 })
 

@@ -42,6 +42,10 @@ Whatever the product decides about late fees, a reservation cancelled at least t
 | Example 2 | passed |
 | Example 3 | passed |
 
+1 branch:
+
+- Rule: 1
+
 - Owner: karim
 - Parameters: `notice` ← [Notice for a full refund](#FullRefundNotice)
 - Refines: [Cancel without stress](cancellation.md#CancelWithoutStress)
@@ -68,6 +72,10 @@ Whatever the product decides about late fees, a reservation cancelled at least t
 How long before its slot a reservation cancelled is refunded in full, as the legal team reads consumer law for a service booked in advance.
 
 - Value: 24 h
+
+Decides 1 branch of the code:
+
+- [A day ahead, a full refund](#FullRefundAhead), `src/consumer.ts:35`, Rule, `leadTime < notice`
 
 - Decided by: karim
 - Rejected: 48 h, longer than any charging slot is booked ahead

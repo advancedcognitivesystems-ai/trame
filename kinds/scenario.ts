@@ -1,10 +1,52 @@
 import {
-  defineKind, field, edge, hole, doc, Hole, Outcome, Status, KindName, EdgeName,
-  type AnyNode, type Node, type Provided, type FileBody, type Inline, type View, type Graph, HoleCode,
+  defineKind, field, edge, hole, doc, Hole, Outcome, Status, KindName, EdgeName, BranchClass, BranchTest,
+  type AnyNode, type Node, type Provided, type FileBody, type Inline, type View, type Graph, type Block, HoleCode,
 } from "../trame/kernel"
 import words from "./words"
 
 const say = words()
+
+/** Each class of branch, in its words (since g155): its name and what decides it. */
+export const branchClassWords: Record<BranchClass, { name: () => string; meaning: () => string }> = {
+  [BranchClass.word]: { name: say.branchWord, meaning: say.branchWordMeaning },
+  [BranchClass.rule]: { name: say.branchRule, meaning: say.branchRuleMeaning },
+  [BranchClass.business]: { name: say.branchBusiness, meaning: say.branchBusinessMeaning },
+  [BranchClass.decided]: { name: say.branchDecided, meaning: say.branchDecidedMeaning },
+  [BranchClass.answer]: { name: say.branchAnswer, meaning: say.branchAnswerMeaning },
+  [BranchClass.internal]: { name: say.branchInternal, meaning: say.branchInternalMeaning },
+}
+
+/** What a branch's condition tests, in words (since g155). */
+export const branchTestWords: Record<BranchTest, () => string> = {
+  [BranchTest.word]: say.branchTestWord, [BranchTest.equality]: say.branchTestEquality, [BranchTest.presence]: say.branchTestPresence,
+  [BranchTest.threshold]: say.branchTestThreshold, [BranchTest.membership]: say.branchTestMembership, [BranchTest.truth]: say.branchTestTruth,
+}
+
+/**
+ * The branches of a node's bodies, counted by class (since g155): what the code's card shows. Nothing from an engine
+ * before g155, nor while the language of its bodies leaves them unread.
+ */
+export const branchesShown = (self: View, g: Graph): Block[] => {
+  const found = g.branches?.(self) ?? []
+  const counted = Object.values(BranchClass).map((cls) => ({ cls, n: found.filter((b) => b.class === cls).length })).filter(({ n }) => n > g.lib.counts.zero)
+  return g.lib.counts.isEmpty(found) ? [] : [
+    doc.para(say.codeBranches(found.length)),
+    doc.facts(counted.map(({ cls, n }) => ({ label: branchClassWords[cls].name(), value: [String(n)] }))),
+  ]
+}
+
+/** The branches of the code a node decides (since g155): those whose condition reads it (a decision, a port's settings). */
+export const decidingShown = (self: View, g: Graph): Block[] => {
+  const { counts, positions, punctuation } = g.lib
+  const deciding = (g.branches?.() ?? []).filter((b) => b.reads.some((r) => r.ref === self.ref))
+  return counts.isEmpty(deciding) ? [] : [
+    doc.para(say.decisionDecidesBranches(deciding.length)),
+    doc.list(deciding.map((b): Inline[] => [
+      doc.ref(b.node), punctuation.items, doc.ident(positions.reference(b.file, b.line)), punctuation.items,
+      branchClassWords[b.class].name(), punctuation.items, doc.ident(b.condition),
+    ])),
+  ]
+}
 
 /**
  * The status of code from what verifies it: the scenarios, and the checks whose program runs it on a machine. Violated

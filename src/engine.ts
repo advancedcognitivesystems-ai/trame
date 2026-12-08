@@ -15,6 +15,7 @@ import { Mulberry32, MultiplicativeHash, DepthFirstSearch, Sha256 } from "#std/a
 import { EcmaScript, EcmaScriptReservedWords, TextAsCode } from "#std/ecmascript"
 import { PlatformEffects } from "#judgment/effects"
 import { Signatures } from "#judgment/seals"
+import { BranchClassing, BranchesOfCode } from "./branches"
 import { PackageSources } from "#std/tooling"
 import { TextFile, GnuPositions, JsonFormatting } from "#std/text"
 import { TypeScriptApi } from "./standards"
@@ -277,6 +278,7 @@ export const Compiler = fn({
     wiring: Wiring, drivers: Drivers, prelude: Prelude, counts: Counts, sequences: Sequences, texts: Texts, messages: CompilerMessages,
     fingerprints: Fingerprints, signatures: Signatures, engines: EngineFingerprint, runs: KeptRuns, platform: PlatformEffects, names: LanguageNames,
     packages: PackageSources, judged: JudgedHarder, answeredByQueries: AnsweredByQueries, analyses: AnalysesOfTheEngine, captures: Captures,
+    classing: BranchClassing, code: BranchesOfCode,
   },
   body: code.file<typeof import("./code/engine/compiler").default>("./code/engine/compiler.ts"),
 })

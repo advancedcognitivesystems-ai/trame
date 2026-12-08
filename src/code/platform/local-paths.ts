@@ -7,7 +7,8 @@
 import type { BodyOf } from "../../../trame/kernel"
 import type { LocalPaths } from "../../platform"
 
-const body: BodyOf<typeof LocalPaths> = ({ trees, writing, reading, paths, specifiers, sequences }) => ({
+const body: BodyOf<typeof LocalPaths> = ({ trees, writing, reading, paths, specifiers, sequences, origins: [path] }) => ({
+  origin: path,
   place: ({ project, under, name, at }) => {
     const { join, relative, dirname, sep } = paths
     const target = at ?? join(project, under, name)

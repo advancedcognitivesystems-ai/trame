@@ -13,8 +13,10 @@ for all, or someone could choose otherwise, the options are its **strategies** (
 they are generic) and a **binding** of the project says which one applies where, with its reasons (an ADR). A value
 chosen among options is a `decision`; a way of doing is a strategy. Start with a standard format and a local engine; a
 remote engine is one more strategy of the same port, written only when a product needs it. A body that switches on the
-word of a decision is a strategy hidden in it (a law will refuse it). Trame's graph states the rule as its goal
-`StrategiesOfTheirDomain` and its ADR `EveryChoiceAStrategy`; section 5 ("A choice is a concept") says how.
+word of a decision is a strategy hidden in it: the law `strategy-hidden` refuses it (g155), and a node that depends on
+a realization rather than its port, or a choice without its ADR, is an error too. Trame's graph states the rule as its
+goal `StrategiesOfTheirDomain` and its ADR `EveryChoiceAStrategy`; section 5 ("A choice is a concept", "Every branch is
+classed") says how, and section 5e how to write code that keeps it.
 
 ## 1. Where things are
 
@@ -429,7 +431,7 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
 - **A technology is chosen in one node**: a binding, which follows a pattern (Strategy, Adapter, Bridge, Abstract
   Factory, Repository) and is checked against its shape. Code that uses a port never names what answers it.
 - **Every choice has its reasons** (the law of choices, g130): a binding that no architecture decision of its project
-  applies is warned (`choice-unbacked`). Write the ADR (its context, what it rejected) and list the binding in its
+  applies is an error since g155 (`choice-unbacked`, a warning before). Write the ADR (its context, what it rejected) and list the binding in its
   `appliedBy`. A choice made with what a library offers may adopt the library's decision (`adopts: [ToolingAsPorts]`,
   imported by its package): its reasons become the project's, and the project's ADR still applies its own bindings. A
   project adopts only a library's decision; its own it applies (`adoption-not-of-a-library`: a decision of the same
@@ -466,8 +468,22 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
 - **A choice is a concept.** When there are several ways to do something, and someone could choose another, name the
   concept: a port, its strategies (its realizations) and a binding that says which one applies where, as Trame does for
   technologies. A choice of value stays a decision, with the options it rejected. What nobody would change is just code:
-  do not make a concept of it. Where amendments of the graph go, how a package is fetched, how evidence is signed: each
-  is a port with its strategies, the first one in place, the others to come.
+  do not make a concept of it. Where amendments of the graph go, how a package is fetched, how evidence is signed, how a
+  pull request is merged (std's `Merging`, 0.44.0): each is a port with its strategies, the first one in place, the
+  others to come. A realization is reached through its port (g155): a node other than a scenario that depends on a
+  realization itself chose it where no binding sees it (`realization-reached-directly`, an error); several strategies
+  that answer together are an extension point's add-ons (Trame's `OriginSources`: each origin of a package its source).
+- **Every branch is classed** (g155, ADR `EveryBranchClassed`). Every body owes the check `branches` (TypeScript answers
+  it by the engine's analysis, std 0.45.0): each if, conditional expression, switch, logical operator outside a condition
+  and catch of an entry point, a function, an implementation or a rule (`BranchesOfCode`) is read with what its
+  condition reads of the body's parameters, and classed by what the graph passes under each (`WhatADependencyGives`: a
+  decision is decided, a port's answer is an answer, a value read of a port that does nothing to the world is a
+  setting), in this order: **word** (a decided value compared with a word: a strategy hidden in the body, refused as
+  `strategy-hidden`, `BranchesRefused`), **rule** (a decided value against data: `fee > cap`), **data** (what the body
+  receives, or a port answers with it), **decided** (a flag or a threshold alone), **answer** (what a port answers
+  alone, a failure caught), **own workings** (nothing the graph passes). The view `switches` (`docs/switches.md`)
+  catalogues them; a decision's or a port's card lists the branches it decides, a code node's card counts its own. A
+  later generation measures which branches the scenarios run both ways (rules and data first).
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has
   one catalog per language, each translating the first (`translates`), and chooses the catalog of the language it
@@ -620,9 +636,29 @@ schedule or a message: nobody, the platform calls it). `docs/callers.md` (view `
   `permit(ManagerOfItsStation)`); support cancels for a driver (`CancelForADriver`, `permit(NotStartedYet)`,
   `deny(OnAnUltraCharger)`), the rules combined by deny-overrides (`RulesOfTheService`); scenario `GuardedByRules`.
 - Next: engines that decide elsewhere (a server of OpenFGA, a decision point of XACML), each one more strategy, when a
-  product needs one; a law that refuses a strategy hidden in a body (section 0).
+  product needs one. A strategy hidden in a body is refused since g155 (section 5, "Every branch is classed").
 - A webhook is called by another system that identifies itself: an audience of its own that carries an identity, never
   `TheSystem`.
+
+## 5e. Writing code that keeps the primary rule
+
+What the laws refuse is the floor; this is how to write so they never have to.
+
+- **A body branches on data, never on a way of doing.** `if (settings.mode === Modes.fast)` chooses inside the body
+  what a binding should choose: write each way as a realization of a port and let the project choose
+  (`strategy-hidden` refuses the first). A decided flag or threshold read as a value (`fee > cap`, `settings.pages`) is
+  fine: it is a value, not a way of doing; when a flag starts to select code, it has become a strategy.
+- **Depend on ports, never on a realization.** A body names what it needs (a port), never what answers it; strategies
+  that answer together are an extension point's add-ons, each saying what it answers for (an origin, a format), and the
+  body picks among them by data (`realization-reached-directly` refuses a direct dependency).
+- **Every choice has its ADR.** A binding without an architecture decision that applies it is an error
+  (`choice-unbacked`): write the context and what was rejected, or adopt a library's decision.
+- **Keep each branch's class honest.** A helper that hides where a value comes from (a local function that reads a
+  decision and returns a word) still classes what it reads; prefer naming the port or the decision at the place of the
+  branch. Read `docs/switches.md` after a change: a new rule or a new data branch is code the scenarios must run both
+  ways.
+- **Scenarios run both ways.** For each rule and each data branch, play the case that takes it and the one that does
+  not; a later generation measures it (branch coverage, a warning while one way is not run).
 
 ## 6. Writing kinds and views
 

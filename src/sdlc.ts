@@ -661,13 +661,13 @@ export const SiteFiles = artifact({ owner: "trame", path: "site", producedBy: Ma
 /**
  * What the repository's site holds
  * On GitHub Pages, one site made again at each push on main (decided on 5 December): the page of Trame's graph at its
- * root, the page of each other project's graph under graphs/<its name>/, and Poselia under poselia/, the page its public
+ * root (the project named root), the page of each other project's graph under graphs/<its name>/, and Poselia under poselia/, the page its public
  * version shipped, which its shipment OnTheSite gives the site. The graphs are those of the projects GitHub's runners
  * build: geometry runs from the registry of a machine.
  */
-export const SiteParts = decision<{ graphs: string; apps: readonly { project: string; shipment: string; file: string; at: string }[] }>({
+export const SiteParts = decision<{ root: string; graphs: string; apps: readonly { project: string; shipment: string; file: string; at: string }[] }>({
   owner: "trame",
-  value: { graphs: "graphs", apps: [{ project: "poselia", shipment: "OnTheSite", file: "dist/poselia.html", at: "poselia" }] },
+  value: { root: "trame", graphs: "graphs", apps: [{ project: "poselia", shipment: "OnTheSite", file: "dist/poselia.html", at: "poselia" }] },
   rejected: {
     "A home page that lists every part": "Trame's graph already leads to each project",
     "Every graph under graphs/, Trame's too": "the repository is Trame's: its address opens Trame's graph",
@@ -688,7 +688,7 @@ export const OurSite = fn({
     dir: site.path,
     graphs: projects
       .filter((p) => p.runners !== undefined)
-      .map((p) => ({ dir: p.dir, at: p.dir === posix.currentDirectory ? texts.empty : texts.concat([parts.graphs, posix.slash, p.name]) })),
+      .map((p) => ({ dir: p.dir, at: p.name === parts.root ? texts.empty : texts.concat([parts.graphs, posix.slash, p.name]) })),
     apps: parts.apps.map((a) => ({ dir: projects.find((p) => p.name === a.project)?.dir ?? a.project, shipment: a.shipment, file: a.file, at: a.at })),
   }),
 })

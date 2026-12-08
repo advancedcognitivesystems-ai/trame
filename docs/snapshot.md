@@ -226,6 +226,52 @@ Environment · `Test`
 - Owner: trame
 - The build evaluates here: true
 
+## Trame · Branches
+
+### The branches of code
+
+Decision · `BranchesOfCode`
+
+- Decided by: trame
+- Value: { kinds: entry, function, implementation, requirement }
+- Rejected: Every body, a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product
+
+### Which branches are refused
+
+Decision · `BranchesRefused`
+
+- Decided by: trame
+- Value: { classes: word, severity: error }
+- Rejected: Every branch on a decided value, a flag or a threshold people decide is a value, not a way of doing; A warning, a strategy hidden in a body would stay where no choice sees it
+
+### What a dependency brings a branch
+
+Decision · `WhatADependencyGives`
+
+- Decided by: trame
+- Value: { kinds: { decision: decided, dataset: decided, port: answer, implementation: answer, function: computed, requirement: computed }, settings: decided, otherwise: constant }
+- Rejected: The names of the parameters, a name says nothing of what the graph passes under it; Every port's answer decided, a port that reads or writes answers what the world holds, not what people decided
+
+### Every branch is classed by what decides it
+
+Architecture decision · `EveryBranchClassed` · **held**
+
+- Decided by: trame
+- Context: A way of doing chosen inside a body (a switch on the word of a decision) is a strategy no binding sees; and most of a body's branches, on the product's data, are what its scenarios must run both ways. Whether a branch hides a choice or needs a scenario depends on what decides it, which the graph knows and the syntax alone does not.
+- Consequences: Every body owes the check of branches: TypeScript's analysis reads each if, conditional expression, switch, logical operator and catch of a body, and what its condition reads of the body's parameters; the engine classes each branch of the product's code (BranchesOfCode) by what the graph passes under each parameter (WhatADependencyGives). A word of a decision compared is refused (strategy-hidden, BranchesRefused); the rest is catalogued by the view switches, and on each decision's card where it decides a branch. A later generation measures which branches the scenarios run both ways.
+- Rejected: Detect only a switch on a word, the other branches would stay unseen, and nothing would say which ones the scenarios run; Class by the syntax alone, a parameter's name says nothing of what the graph passes under it: a decision, a port, a constant; Refuse every branch on a decided value, a flag or a threshold is a value people decide; refusing it would turn every setting into a strategy
+- Serves: Every choice is a strategy of its domain
+- Applied by: The branches of code, What a dependency brings a branch, Which branches are refused, How a branch is classed
+
+### How a branch is classed
+
+Function · `BranchClassing` · **held**
+
+- Owner: trame
+- Parameters: { gives: branches.WhatADependencyGives, refused: branches.BranchesRefused, counts: std/algebra.Counts }
+- Serves: Every choice is a strategy of its domain
+- Depends on: What a dependency brings a branch, Which branches are refused
+
 ## Trame · The page in a browser
 
 ### Trame's page, assembled
@@ -1388,9 +1434,9 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode }
 - Serves: A specification that runs
-- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures
+- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code
 
 ### Cycles
 
@@ -2278,6 +2324,25 @@ Decision · `TypeScriptRunner`
 - Decided by: trame
 - Value: tsx
 
+### The sources of the origins are chosen
+
+Architecture decision · `OriginsChosen` · **held**
+
+- Decided by: trame
+- Context: The packages by their origin held their two strategies by name (the path, the registry) and dispatched to them: a choice made in a body, which no binding saw and no other origin could join without changing that body.
+- Consequences: Each strategy answers for its origin (a word of std's PackageOrigins) as an add-on of the extension point OriginSources; a choice takes them all (EachOriginItsSource, pattern Plugin), and PackagesByOrigin asks the one whose origin a reference names. npm will be one more add-on, chosen the same way (since g155).
+- Rejected: Strategies named by the dispatch, the dispatch chose them where no choice of the graph sees it; One port per origin, every user of the packages would have to know the origins
+- Serves: A technology is changed in one node
+- Applied by: The sources of each origin, Each origin its source, Packages by their origin
+
+### The sources of each origin
+
+Port · `OriginSources`
+
+- Owner: trame
+- Declared effects: { origin: , place: read, write, publish: read, write, versions: read }
+- Extension point: true
+
 ### Example process
 
 Function · `ExampleProcess` · **held**
@@ -2314,14 +2379,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2329,7 +2394,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2353,18 +2418,20 @@ Implementation · `InPlaceSources` · **held**
 
 ### Packages by their local path
 
-Implementation · `LocalPaths`
+Implementation · `LocalPaths` · **held**
 
 - Owner: trame
-- Parameters: { trees: architecture.FileTrees, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, specifiers: std/system.NodeModuleSpecifiers, sequences: std/algebra.Sequences }
+- Parameters: { trees: architecture.FileTrees, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, specifiers: std/system.NodeModuleSpecifiers, sequences: std/algebra.Sequences, origins: std/tooling.PackageOrigins }
+- Implements: The sources of each origin
 - Depends on: File trees, File writing, File reading, Paths
 
 ### Packages from the local registry
 
-Implementation · `LocalRegistry`
+Implementation · `LocalRegistry` · **held**
 
 - Owner: trame
-- Parameters: { trees: architecture.FileTrees, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, place: platform.LocalRegistryPlace, npm: std/system.NpmManifest, layout: conventions.Layout }
+- Parameters: { trees: architecture.FileTrees, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, place: platform.LocalRegistryPlace, npm: std/system.NpmManifest, layout: conventions.Layout, origins: std/tooling.PackageOrigins }
+- Implements: The sources of each origin
 - Depends on: File trees, File writing, File reading, Paths, Where the local registry is, Project layout
 
 ### Files in memory, over the disk
@@ -2401,7 +2468,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2410,7 +2477,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2419,7 +2486,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2437,7 +2504,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2445,7 +2512,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2456,8 +2523,8 @@ Implementation · `NpmReports` · **held**
 Implementation · `PackagesByOrigin` · **held**
 
 - Owner: trame
-- Parameters: { path: platform.LocalPaths, registry: platform.LocalRegistry }
-- Depends on: Packages by their local path, Packages from the local registry
+- Parameters: { sources: platform.OriginSources, origins: std/tooling.PackageOrigins }
+- Depends on: The sources of each origin
 
 ### TypeScript compiler
 
@@ -2483,7 +2550,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2492,7 +2559,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2551,6 +2618,14 @@ Technical choice · `CompilerReadsDeclarations` · **held**
 - In: Local, Test
 - Serves: A technology is changed in one node
 
+### Each origin its source
+
+Technical choice · `EachOriginItsSource` · **held**
+
+- Decided by: trame
+- Chooses: Packages by their local path, Packages from the local registry
+- In: Local, Test
+
 ### The engine's own files sit beside its code
 
 Technical choice · `EngineFilesBesideCode` · **held**
@@ -2599,7 +2674,7 @@ Technical choice · `InMemoryScenarios` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2659,7 +2734,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -2988,7 +3063,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3010,7 +3085,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5429,6 +5504,13 @@ Decision · `AmendedDay`
 - Decided by: trame
 - Value: { day: 2026-11-15, rule: cancellation.Refund, criteria: cancellation.RefundCriteria, amendment: committee.UltraLaunch, reservation: { charger: ultra, price: 40 }, lead: 0, component: ReservationsApi, environment: Local }
 
+### Branches to class
+
+Decision · `BranchSamples`
+
+- Decided by: trame
+- Value: { hidden: { form: if, file: sample.ts, line: 1, condition: settings.mode === Modes.fast, reads: { reads: { parameter: settings, by: member }, input: false, fixed: false }, comparisons: { test: equality, sides: { reads: { parameter: settings, by: member }, input: false, fixed: false }, { reads: , input: false, fixed: true } } }, rule: { form: conditional, file: sample.ts, line: 2, condition: fee > limit.value, reads: { reads: { parameter: limit, by: member }, input: true, fixed: false }, comparisons: { test: threshold, sides: { reads: , input: true, fixed: false }, { reads: { parameter: limit, by: member }, input: false, fixed: false } } }, brings: { settings: decided, limit: decided }, data: rules.NotStartedYet }
+
 ### How the documents write what they show, checked
 
 Decision · `DocumentWordsData`
@@ -5448,7 +5530,7 @@ Decision · `ExampleShape`
 Decision · `ExpectedDifferences`
 
 - Decided by: trame
-- Value: {  }
+- Value: { graph.json: g155: std's TypeScript answers the check of branches, which the engine in place does not keep (answer-unkept) and the candidate does, snapshot.json: g155: the same, in the snapshot }
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
@@ -5542,6 +5624,16 @@ Scenario · `AmendedBodiesRun` · **held**
 - Verifies: Compiler, Wiring, Assembly, TypeScript writer
 - In: Test
 - Depends on: Compiler, Process, Assembly, The frozen API, A day an amendment of a body is in force, Messages of the scenarios
+
+### Each branch classed by what decides it
+
+Scenario · `BranchesClassed` · **held**
+
+- Owner: trame
+- Parameters: { classing: branches.BranchClassing, given: scenarios.BranchSamples, compiler: engine.Compiler, currentProcess: architecture.Process, clock: architecture.Clock, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: How a branch is classed, Compiler, Static reading
+- In: Test
+- Depends on: How a branch is classed, Branches to class, Compiler, Process, Clock, Messages of the scenarios
 
 ### The described engine compiles the example
 
@@ -5696,7 +5788,7 @@ Decision · `SiteOnGitHub`
 Decision · `SiteParts`
 
 - Decided by: trame
-- Value: { graphs: graphs, apps: { project: poselia, shipment: OnTheSite, file: dist/poselia.html, at: poselia } }
+- Value: { root: trame, graphs: graphs, apps: { project: poselia, shipment: OnTheSite, file: dist/poselia.html, at: poselia } }
 - Rejected: A home page that lists every part, Trame's graph already leads to each project; Every graph under graphs/, Trame's too, the repository is Trame's: its address opens Trame's graph; Poselia's preview too, a preview is for the few its author shows it to; the site is for anyone
 
 ### Trame's repository
@@ -5978,7 +6070,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6030,7 +6122,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6039,7 +6131,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6093,7 +6185,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
@@ -6310,21 +6402,21 @@ Standard · `Captures`
 - Maintained by: trame
 - Source: Trame, the contract between the language nodes and the syntax reader; local.definition follows tree-sitter's locals convention
 - Address: https://tree-sitter.github.io/tree-sitter/4-code-navigation.html
-- Constants: { literalText: { value: literal.text, meaning: A text written as a value. Its value is its parts, escape sequences decoded }, literalNumber: { value: literal.number, meaning: A number, its minus sign included: -1 is one literal }, literalRegex: { value: literal.regex, meaning: A regular expression }, literalTemplate: { value: literal.template, meaning: A text with substitutions; without any, it is a text. What it substitutes is read on its own }, literalKey: { value: literal.key, meaning: A key that is not an identifier: a value written where a name goes. No name capture removes it }, literalPart: { value: literal.part, meaning: A fixed part of a text or a template, as written }, literalEscape: { value: literal.escape, meaning: An escape sequence of a text or a template, decoded as the language's escapes say }, literalSubstitution: { value: literal.substitution, meaning: What a template substitutes: shown as an ellipsis, read as code }, name: { value: name, meaning: Written like a value but names something (an identifier key, a module, a type): no literal, import or global inside it counts }, importValue: { value: import.value, meaning: A module imported as a value. It wins over import.type for the same module }, importType: { value: import.type, meaning: A module imported: for its types only, unless import.value names it too }, importComputed: { value: import.computed, meaning: An import whose path is computed: no reading can tell what it loads }, localDefinition: { value: local.definition, meaning: A name the body defines (tree-sitter's locals convention). It hides a global of the same name }, global: { value: global, meaning: What may reach outside the body: an identifier, a member, a construction }, globalName: { value: global.name, meaning: In the match of a global, the name a local definition would hide (Date, in Date.now) }, entry: { value: entry, meaning: What the body gives: its default export }, declaration: { value: declaration, meaning: A declaration of a module: an inline body is looked for in the one on its line }, body: { value: body, meaning: In a declaration, the value of a property: the body, when the property is the body's field }, bodyName: { value: body.name, meaning: In the match of a body, the name of its property }, rolePrefix: { value: role., meaning: Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles }, callee: { value: callee, meaning: In the match of a role.argument, the name of the function called }, parameter: { value: parameter, meaning: A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it }, parameterType: { value: parameter.type, meaning: In the match of a parameter, the type it declares: what the graph passes must have it (since g144) }, output: { value: output, meaning: What the body gives back by name (a Terraform output) }, effect: { value: effect, meaning: What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144) }, codeText: { value: code.text, meaning: Code made of a text (a shell's eval): refused wherever it is (since g144) } }
+- Constants: { literalText: { value: literal.text, meaning: A text written as a value. Its value is its parts, escape sequences decoded }, literalNumber: { value: literal.number, meaning: A number, its minus sign included: -1 is one literal }, literalRegex: { value: literal.regex, meaning: A regular expression }, literalTemplate: { value: literal.template, meaning: A text with substitutions; without any, it is a text. What it substitutes is read on its own }, literalKey: { value: literal.key, meaning: A key that is not an identifier: a value written where a name goes. No name capture removes it }, literalPart: { value: literal.part, meaning: A fixed part of a text or a template, as written }, literalEscape: { value: literal.escape, meaning: An escape sequence of a text or a template, decoded as the language's escapes say }, literalSubstitution: { value: literal.substitution, meaning: What a template substitutes: shown as an ellipsis, read as code }, name: { value: name, meaning: Written like a value but names something (an identifier key, a module, a type): no literal, import or global inside it counts }, importValue: { value: import.value, meaning: A module imported as a value. It wins over import.type for the same module }, importType: { value: import.type, meaning: A module imported: for its types only, unless import.value names it too }, importComputed: { value: import.computed, meaning: An import whose path is computed: no reading can tell what it loads }, localDefinition: { value: local.definition, meaning: A name the body defines (tree-sitter's locals convention). It hides a global of the same name }, global: { value: global, meaning: What may reach outside the body: an identifier, a member, a construction }, globalName: { value: global.name, meaning: In the match of a global, the name a local definition would hide (Date, in Date.now) }, entry: { value: entry, meaning: What the body gives: its default export }, declaration: { value: declaration, meaning: A declaration of a module: an inline body is looked for in the one on its line }, body: { value: body, meaning: In a declaration, the value of a property: the body, when the property is the body's field }, bodyName: { value: body.name, meaning: In the match of a body, the name of its property }, rolePrefix: { value: role., meaning: Opens the name of a role capture: role.index catches the place of an index. What follows is a role of LiteralRoles }, callee: { value: callee, meaning: In the match of a role.argument, the name of the function called }, parameter: { value: parameter, meaning: A parameter the body declares itself (a Terraform variable): the graph must pass it, and only it }, parameterType: { value: parameter.type, meaning: In the match of a parameter, the type it declares: what the graph passes must have it (since g144) }, output: { value: output, meaning: What the body gives back by name (a Terraform output) }, effect: { value: effect, meaning: What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144) }, codeText: { value: code.text, meaning: Code made of a text (a shell's eval): refused wherever it is (since g144) }, branch: { value: branch, meaning: A branch of a body, its condition: what a query must catch for its language to answer the check of branches (since g155) } }
 
 ### What the engine's analyses answer
 
 Decision · `AnalysesOfTheEngine`
 
 - Decided by: trame
-- Value: { typescript: effects, parameters, types, text-as-code }
+- Value: { typescript: effects, parameters, types, text-as-code, branches }
 
 ### What a check answered by a query reads
 
 Decision · `AnsweredByQueries`
 
 - Decided by: trame
-- Value: { grammar: , literals: literalText, literalNumber, imports: importValue, importType, importComputed, platform: global, effect, effects: effect, parameters: parameter, gives: entry, types: parameterType, text-as-code: codeText, read-back: literalText, literalNumber }
+- Value: { grammar: , literals: literalText, literalNumber, imports: importValue, importType, importComputed, platform: global, effect, effects: effect, parameters: parameter, gives: entry, types: parameterType, text-as-code: codeText, read-back: literalText, literalNumber, branches: branch }
 - Depends on: Captures
 
 ### Categories of literals

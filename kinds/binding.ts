@@ -27,6 +27,15 @@ export const bindingEdges = E
  */
 export const offered = (g: Graph, binding: View): boolean => !g.from(binding).out(E.environments).exists()
 
+/**
+ * The nodes that depend on a realization itself where no choice takes it (since g155): each chose it where no choice
+ * sees it. A scenario may name the realization it verifies; a realization a choice takes is that choice's to judge.
+ */
+export const reachedDirectly = (g: Graph, realization: View): View[] =>
+  g.lib.counts.any(portsOf(g, realization)) && !g.from(realization).in(BindingEdge.chooses).exists()
+    ? g.from(realization).in(EdgeName.deps).where((v) => v.kind !== KindName.scenario).nodes()
+    : []
+
 /** The choices in force that choose this realization (a composition offered chooses nothing anywhere). */
 export const choicesOf = (g: Graph, realization: View): View[] =>
   g.from(realization).in(E.chooses).where((v) => v.active && !offered(g, v)).nodes()
@@ -88,7 +97,8 @@ const kind = defineKind({
     if (counts.any(ownChoices(g, self)) && !g.from(self).out(E.follows).exists()) out.push(hole.warning(HoleCode.bindingWithoutPattern, say.bindingFollowsNoPatternTheShapeOf(), self.owner))
     // The law of choices (E3): a choice is code, free to change; the decision behind it is an architecture decision of
     // its project, stated, which applies it (its own reasons, or a library's it adopts).
-    if (!g.from(self).in(EdgeName.appliedBy).where((v) => v.kind === KindName.adr).exists()) out.push(hole.warning(HoleCode.choiceUnbacked, say.bindingUnbacked(), self.owner))
+    // An error since g155: a choice without its reasons is a way of doing nobody decided.
+    if (!g.from(self).in(EdgeName.appliedBy).where((v) => v.kind === KindName.adr).exists()) out.push(hole.error(HoleCode.choiceUnbacked, say.bindingUnbacked(), self.owner))
     // A command of a library is chosen to run in the project (E3): a command, a library's, and once by its name.
     const named = new Map<string, View>()
     for (const r of chosen.filter((v) => v.kind === KindName.entry)) {

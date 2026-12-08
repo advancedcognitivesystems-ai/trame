@@ -5,6 +5,7 @@ import {
 } from "../trame/kernel"
 import { acceptance } from "./acceptance"
 import { keepsItsRules } from "./dataset"
+import { branchesShown } from "./scenario"
 import words from "./words"
 
 const say = words()
@@ -161,6 +162,7 @@ const kind = defineKind({
       ...(constrained && g.lib.counts.any(played)
         ? [doc.checks(played.map((x) => ({ name: say.requirementExampleAt(x.at), outcome: x.status, detail: x.waiting ? say.requirementWaitingFor(doc.refTo(x.waiting)) : x.error ? [x.error] : undefined })), say.requirementPlayedOn(doc.ref(constrained)))]
         : []),
+      ...branchesShown(self, g),
     ]
   },
 })
