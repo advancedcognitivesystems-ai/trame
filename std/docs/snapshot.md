@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -253,11 +253,11 @@ Entry point · `OpenPullRequest` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: pull-request }
-- Parameters: { settings: commands.PullRequestSettings, branches: repository.Branches, pulls: repository.PullRequests, ways: ci/github.MergeWays, say: commands.CommandWords, exit: system.ExitStatus, counts: algebra.Counts, posix: system.Posix, texts: algebra.Texts }
+- Parameters: { settings: commands.PullRequestSettings, branches: repository.Branches, pulls: repository.PullRequests, merging: repository.Merging, say: commands.CommandWords, exit: system.ExitStatus, counts: algebra.Counts, posix: system.Posix, texts: algebra.Texts }
 - Serves: Commands chosen, not written again
 - Part of: The library's commands
 - For: The operators
-- Depends on: How pull requests are opened, The branches, Pull requests, What the library's commands say, Exit status, Counts, POSIX signals and errors, Texts
+- Depends on: How pull requests are opened, The branches, Pull requests, How a pull request is merged, What the library's commands say, Exit status, Counts, POSIX signals and errors, Texts
 
 ### Propagate
 
@@ -875,10 +875,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.12.0
+- Version: 0.13.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../ci/releases/0.12.0
+- Its path: ../ci/releases/0.13.0
 - Serves: Versions that hold
 
 ### The judgment
@@ -1768,6 +1768,18 @@ Release · `R0_43_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.44.0
+
+Release · `R0_44_0`
+
+- Released by: trame
+- Version: 0.44.0
+- Released on: 2026-12-08
+- What changes: The way a pull request merges is a strategy: the port Merging and its three ways, which pull-request asks (the primary rule)
+- Fingerprint: 528effe854138eaa
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.5.0
 
 Release · `R0_5_0`
@@ -1930,6 +1942,17 @@ Decision · `EvidenceArtefacts`
 - Value: { joint: -, word: evidence }
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
 
+### How a pull request merges is a strategy
+
+Architecture decision · `MergingAsStrategies` · **held**
+
+- Decided by: trame
+- Context: A project's way of merging was a word of a decision (ci's MergeWays) that std's command pull-request and ci's writer of workflows each compared to decide what to do: a strategy hidden in two bodies.
+- Consequences: The port Merging answers whether a person merges a pull request, given the locks it changes, and which of the lines a workflow offers keep GitHub from merging it; a project chooses MergedByAPerson, MergedWhenItHolds or MergedUnlessDecided by a binding. A new way is one more strategy.
+- Rejected: The word kept in the settings, the bodies comparing it, the primary rule: a way of doing chosen by a word is a strategy hidden in each body that reads it
+- Serves: Ports of the platform, realized once
+- Applied by: How a pull request is merged, Merged by a person, Merged when it holds, Merged once it holds, unless people decided
+
 ### A repository is set by its project's graph
 
 Architecture decision · `RepositoryThroughItsApi` · **held**
@@ -1969,6 +1992,13 @@ Port · `Branches`
 ### The branches a scenario keeps
 
 Port · `BranchesKept`
+
+- Owner: trame
+- Declared effects: 
+
+### How a pull request is merged
+
+Port · `Merging`
 
 - Owner: trame
 - Declared effects: 
@@ -2031,6 +2061,32 @@ Function · `EnvironmentCompared` · **held**
 - Parameters: { parts: repository.EnvironmentParts }
 - Serves: Ports of the platform, realized once
 - Depends on: The parts of an environment
+
+### Merged by a person
+
+Function · `MergedByAPerson` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: How a pull request is merged
+
+### Merged once it holds, unless people decided
+
+Function · `MergedUnlessDecided` · **held**
+
+- Owner: trame
+- Parameters: { counts: algebra.Counts }
+- Serves: Ports of the platform, realized once
+- Implements: How a pull request is merged
+- Depends on: Counts
+
+### Merged when it holds
+
+Function · `MergedWhenItHolds` · **held**
+
+- Owner: trame
+- Serves: Ports of the platform, realized once
+- Implements: How a pull request is merged
 
 ### Pull requests kept in memory
 
@@ -2248,6 +2304,13 @@ Implementation · `StandardOutput`
 
 ## Standard library · Scenarios
 
+### Ways of merging, played
+
+Decision · `MergingSamples`
+
+- Decided by: trame
+- Value: { decided: , apps/app/trame.lock, offered: { always: keep it, whenDecided: keep it when a lock changed }, answers: { byAPerson: { byAPerson: true, true, keeping: keep it }, onceItHolds: { byAPerson: false, false, keeping:  }, unlessDecided: { byAPerson: false, true, keeping: keep it when a lock changed } } }
+
 ### A command's line, in the scenarios
 
 Decision · `ScenarioCommand`
@@ -2260,7 +2323,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, merge: onceItHoldsUnlessDecided, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
 
 ### The language of the library's scenarios
 
@@ -2268,6 +2331,17 @@ Decision · `ScenarioLanguage`
 
 - Decided by: trame
 - Value: { tag: en-GB }
+
+### Every way of merging is played
+
+Architecture decision · `EachWayOfMergingPlayed` · **held**
+
+- Decided by: trame
+- Context: One environment chooses one realization of a port: three ways of merging cannot all be chosen where the other scenarios run.
+- Consequences: An environment of the library's own for the ways by a person and once it holds, with the binding that chooses each and its scenario; the way unless people decided is chosen where the others run.
+- Rejected: The ways wired directly by the scenarios, a project that chooses one by a binding would find it reached directly, not through its port
+- Serves: Ports of the platform, realized once
+- Applied by: Each way of merging where it is played, Merged when it holds, where it is played
 
 ### How the library's scenarios run
 
@@ -2320,12 +2394,29 @@ Function · `ScenarioSite` · **held**
 - Implements: How a site is made
 - Depends on: What the library's scenarios are given
 
+### What the scenarios of merging check
+
+Message catalog · `MergingChecks`
+
+- Owner: trame
+- Written in: The language of the library's scenarios
+
 ### What the library's scenarios check
 
 Message catalog · `ScenarioChecks`
 
 - Owner: trame
 - Written in: The language of the library's scenarios
+
+### Each way of merging where it is played
+
+Technical choice · `ByAPersonPlayed` · **held**
+
+- Decided by: trame
+- Chooses: Merged by a person
+- In: Merged by a person
+- Follows: Strategy
+- Serves: Ports of the platform, realized once
 
 ### The formats of the scenarios
 
@@ -2344,7 +2435,7 @@ Technical choice · `InMemory` · **held**
 
 - Decided by: trame
 - Context: A realization kept in memory is what a project's scenarios run in place of the device: it must keep its port's promise.
-- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory
+- Chooses: Preferences kept in memory, A voice that writes down, The screen kept awake, in memory, Frames turned by hand, Files kept in memory, A browser kept in memory, A repository kept in memory, Branches kept in memory, Pull requests kept in memory, Programs run in memory, A clock stopped, A server in memory, Lines kept, Runs kept in memory, Evidence kept in memory, The caller kept in memory, Merged once it holds, unless people decided
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2392,12 +2483,34 @@ Technical choice · `WaitingAsAPersonWould` · **held**
 - Follows: Adapter
 - Serves: Ports of the platform, realized once
 
+### Merged when it holds, where it is played
+
+Technical choice · `WhenItHoldsPlayed` · **held**
+
+- Decided by: trame
+- Chooses: Merged when it holds
+- In: Merged when it holds
+- Follows: Strategy
+- Serves: Ports of the platform, realized once
+
+### Merged by a person
+
+Environment · `MergingByAPerson`
+
+- Owner: trame
+
 ### Test
 
 Environment · `Test`
 
 - Owner: trame
 - The build evaluates here: true
+
+### Merged when it holds
+
+Environment · `WhenItHolds`
+
+- Owner: trame
 
 ### Who calls, kept in memory
 
@@ -2459,6 +2572,16 @@ Scenario · `LinesReadAnswersWritten` · **held**
 - In: Test
 - Depends on: Commands, their lines read and their answers written, A command's line, read, A command's line, in the scenarios, JSON formatting, Long options, The options of every command, Exit status, What std's exposures say of a line, What the library's scenarios check
 
+### Merged by a person, played
+
+Scenario · `MergedByAPersonPlayed` · **held**
+
+- Owner: trame
+- Parameters: { merging: repository.Merging, samples: scenarios.MergingSamples, checks: scenarios.MergingChecks }
+- Verifies: Merged by a person
+- In: Merged by a person
+- Depends on: How a pull request is merged, Ways of merging, played, What the scenarios of merging check
+
 ### A pull request merged once it holds
 
 Scenario · `MergedOnceItHolds` · **held**
@@ -2468,6 +2591,26 @@ Scenario · `MergedOnceItHolds` · **held**
 - Verifies: Merge a pull request, Open a pull request, Branches kept in memory, Pull requests kept in memory, How the scenarios' pull requests are opened
 - In: Test
 - Depends on: Open a pull request, Merge a pull request, The branches a scenario keeps, The pull requests a scenario keeps, What the library's scenarios are given, What the library's commands say, What the library's scenarios check, Counts, Exit status
+
+### Merged unless people decided, played
+
+Scenario · `MergedUnlessDecidedPlayed` · **held**
+
+- Owner: trame
+- Parameters: { merging: repository.Merging, samples: scenarios.MergingSamples, checks: scenarios.MergingChecks }
+- Verifies: Merged once it holds, unless people decided
+- In: Test
+- Depends on: How a pull request is merged, Ways of merging, played, What the scenarios of merging check
+
+### Merged when it holds, played
+
+Scenario · `MergedWhenItHoldsPlayed` · **held**
+
+- Owner: trame
+- Parameters: { merging: repository.Merging, samples: scenarios.MergingSamples, checks: scenarios.MergingChecks }
+- Verifies: Merged when it holds
+- In: Merged when it holds
+- Depends on: How a pull request is merged, Ways of merging, played, What the scenarios of merging check
 
 ### A version carried across the projects
 
@@ -2546,12 +2689,32 @@ Scenario · `ToolingInMemory` · **held**
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: std, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: std, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
+
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: trame
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: Versions that hold
+- Applied by: Merged once it holds, unless people decided
+
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: trame
+- Chooses: Merged once it holds, unless people decided
+- In: Local
+- Follows: Strategy
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -2578,7 +2741,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 7 December 2026, ordered by distance to the goals.*
+*The graph in force on 8 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -78,54 +78,56 @@ flowchart TB
   subgraph sdlc["Data · SDLC"]
     n55["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n56["Its functions verified<br/><small>Obligation</small>"]:::neutral
-    n57["The next version<br/><small>Shipment</small>"]:::unknown
-    n58["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n59["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n60["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n61["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n62["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n63["The library of data<br/><small>Artefact</small>"]:::unknown
-    n64["How a version is made<br/><small>Policy</small>"]:::neutral
+    n57["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n58["The next version<br/><small>Shipment</small>"]:::unknown
+    n59["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n60["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n61["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n62["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n63["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n64["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n65["The library of data<br/><small>Artefact</small>"]:::unknown
+    n66["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph shelves["Data · Shelves"]
-    n65["A book<br/><small>Entity</small>"]:::held
-    n66["A loan<br/><small>Entity</small>"]:::held
-    n67["Shelves<br/><small>Vocabulary</small>"]:::neutral
+    n67["A book<br/><small>Entity</small>"]:::held
+    n68["A loan<br/><small>Entity</small>"]:::held
+    n69["Shelves<br/><small>Vocabulary</small>"]:::neutral
   end
   subgraph sql["Data · SQL"]
-    n68["A column added<br/><small>Syntax element</small>"]:::held
-    n69["Conditions together<br/><small>Syntax element</small>"]:::held
-    n70["Column definition<br/><small>Syntax element</small>"]:::held
-    n71["Condition on a column<br/><small>Syntax element</small>"]:::held
-    n72["A column with no value<br/><small>Syntax element</small>"]:::held
-    n73["Count<br/><small>Syntax element</small>"]:::held
-    n74["Counting the rows that meet a condition<br/><small>Syntax element</small>"]:::held
-    n75["Table creation<br/><small>Syntax element</small>"]:::held
-    n76["Deletion<br/><small>Syntax element</small>"]:::held
-    n77["A column dropped<br/><small>Syntax element</small>"]:::held
-    n78["Insertion<br/><small>Syntax element</small>"]:::held
-    n79["PostgreSQL parameter<br/><small>Syntax element</small>"]:::held
-    n80["PostgreSQL's dialect<br/><small>Standard</small>"]:::neutral
-    n81["A column renamed<br/><small>Syntax element</small>"]:::held
-    n82["Selection<br/><small>Syntax element</small>"]:::held
-    n83["SQL<br/><small>Standard</small>"]:::neutral
-    n84["SQLite<br/><small>Standard</small>"]:::neutral
-    n85["SQLite parameter<br/><small>Syntax element</small>"]:::held
-    n86["SQLite's dialect<br/><small>Standard</small>"]:::neutral
-    n87["List<br/><small>Syntax element</small>"]:::held
-    n88["Update<br/><small>Syntax element</small>"]:::held
+    n70["A column added<br/><small>Syntax element</small>"]:::held
+    n71["Conditions together<br/><small>Syntax element</small>"]:::held
+    n72["Column definition<br/><small>Syntax element</small>"]:::held
+    n73["Condition on a column<br/><small>Syntax element</small>"]:::held
+    n74["A column with no value<br/><small>Syntax element</small>"]:::held
+    n75["Count<br/><small>Syntax element</small>"]:::held
+    n76["Counting the rows that meet a condition<br/><small>Syntax element</small>"]:::held
+    n77["Table creation<br/><small>Syntax element</small>"]:::held
+    n78["Deletion<br/><small>Syntax element</small>"]:::held
+    n79["A column dropped<br/><small>Syntax element</small>"]:::held
+    n80["Insertion<br/><small>Syntax element</small>"]:::held
+    n81["PostgreSQL parameter<br/><small>Syntax element</small>"]:::held
+    n82["PostgreSQL's dialect<br/><small>Standard</small>"]:::neutral
+    n83["A column renamed<br/><small>Syntax element</small>"]:::held
+    n84["Selection<br/><small>Syntax element</small>"]:::held
+    n85["SQL<br/><small>Standard</small>"]:::neutral
+    n86["SQLite<br/><small>Standard</small>"]:::neutral
+    n87["SQLite parameter<br/><small>Syntax element</small>"]:::held
+    n88["SQLite's dialect<br/><small>Standard</small>"]:::neutral
+    n89["List<br/><small>Syntax element</small>"]:::held
+    n90["Update<br/><small>Syntax element</small>"]:::held
   end
   subgraph taken["Data · What it takes"]
-    n89["Browser<br/><small>Environment</small>"]:::neutral
-    n90["commands<br/><small>Package</small>"]:::neutral
-    n91["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n92["documents<br/><small>Package</small>"]:::neutral
-    n93["Local<br/><small>Environment</small>"]:::neutral
-    n94["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n95["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n91["Browser<br/><small>Environment</small>"]:::neutral
+    n92["commands<br/><small>Package</small>"]:::neutral
+    n93["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n94["documents<br/><small>Package</small>"]:::neutral
+    n95["Local<br/><small>Environment</small>"]:::neutral
+    n96["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n97["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph words["Data · Words"]
-    n96["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
+    n98["Words of the kinds of data<br/><small>Message catalog</small>"]:::neutral
   end
   n0 -->|Serves| n15
   n3 -->|Serves| n15
@@ -155,22 +157,22 @@ flowchart TB
   n17 -->|Applied by| n20
   n18 -->|Serves| n15
   n18 -->|Implements| n27
-  n18 -->|Depends on| n80
-  n18 -->|Depends on| n79
-  n18 -->|Depends on| n70
+  n18 -->|Depends on| n82
+  n18 -->|Depends on| n81
+  n18 -->|Depends on| n72
+  n18 -->|Depends on| n77
   n18 -->|Depends on| n75
+  n18 -->|Depends on| n76
+  n18 -->|Depends on| n71
+  n18 -->|Depends on| n80
+  n18 -->|Depends on| n84
+  n18 -->|Depends on| n90
+  n18 -->|Depends on| n78
+  n18 -->|Depends on| n70
+  n18 -->|Depends on| n83
+  n18 -->|Depends on| n79
   n18 -->|Depends on| n73
   n18 -->|Depends on| n74
-  n18 -->|Depends on| n69
-  n18 -->|Depends on| n78
-  n18 -->|Depends on| n82
-  n18 -->|Depends on| n88
-  n18 -->|Depends on| n76
-  n18 -->|Depends on| n68
-  n18 -->|Depends on| n81
-  n18 -->|Depends on| n77
-  n18 -->|Depends on| n71
-  n18 -->|Depends on| n72
   n18 -->|Depends on| n28
   n20 -->|Serves| n15
   n20 -->|Implements| n19
@@ -183,25 +185,25 @@ flowchart TB
   n22 -->|Serves| n15
   n22 -->|Implements| n16
   n24 -->|Implements| n23
-  n24 -->|Depends on| n84
+  n24 -->|Depends on| n86
   n25 -->|Serves| n15
   n25 -->|Implements| n27
-  n25 -->|Depends on| n86
-  n25 -->|Depends on| n85
-  n25 -->|Depends on| n70
+  n25 -->|Depends on| n88
+  n25 -->|Depends on| n87
+  n25 -->|Depends on| n72
+  n25 -->|Depends on| n77
   n25 -->|Depends on| n75
+  n25 -->|Depends on| n76
+  n25 -->|Depends on| n71
+  n25 -->|Depends on| n80
+  n25 -->|Depends on| n84
+  n25 -->|Depends on| n90
+  n25 -->|Depends on| n78
+  n25 -->|Depends on| n70
+  n25 -->|Depends on| n83
+  n25 -->|Depends on| n79
   n25 -->|Depends on| n73
   n25 -->|Depends on| n74
-  n25 -->|Depends on| n69
-  n25 -->|Depends on| n78
-  n25 -->|Depends on| n82
-  n25 -->|Depends on| n88
-  n25 -->|Depends on| n76
-  n25 -->|Depends on| n68
-  n25 -->|Depends on| n81
-  n25 -->|Depends on| n77
-  n25 -->|Depends on| n71
-  n25 -->|Depends on| n72
   n25 -->|Depends on| n28
   n26 -->|Serves| n15
   n26 -->|Implements| n16
@@ -220,7 +222,7 @@ flowchart TB
   n41 -->|Verifies| n0
   n41 -->|In| n54
   n41 -->|Depends on| n2
-  n41 -->|Depends on| n65
+  n41 -->|Depends on| n67
   n41 -->|Depends on| n1
   n41 -->|Depends on| n40
   n41 -->|Depends on| n39
@@ -241,7 +243,7 @@ flowchart TB
   n45 -->|Verifies| n18
   n45 -->|In| n46
   n45 -->|Depends on| n27
-  n45 -->|Depends on| n65
+  n45 -->|Depends on| n67
   n45 -->|Depends on| n40
   n45 -->|Depends on| n39
   n47 -->|Verifies| n20
@@ -254,27 +256,27 @@ flowchart TB
   n47 -->|Depends on| n23
   n47 -->|Depends on| n27
   n47 -->|Depends on| n28
-  n47 -->|Depends on| n65
+  n47 -->|Depends on| n67
   n47 -->|Depends on| n40
   n47 -->|Depends on| n39
   n48 -->|Verifies| n20
   n48 -->|Verifies| n25
   n48 -->|In| n54
   n48 -->|Depends on| n19
-  n48 -->|Depends on| n66
+  n48 -->|Depends on| n68
   n48 -->|Depends on| n40
   n48 -->|Depends on| n39
   n49 -->|Verifies| n20
   n49 -->|Verifies| n25
   n49 -->|In| n54
   n49 -->|Depends on| n19
-  n49 -->|Depends on| n65
+  n49 -->|Depends on| n67
   n49 -->|Depends on| n40
   n49 -->|Depends on| n39
   n50 -->|Verifies| n22
   n50 -->|In| n52
   n50 -->|Depends on| n19
-  n50 -->|Depends on| n65
+  n50 -->|Depends on| n67
   n50 -->|Depends on| n39
   n51 -->|Chooses| n20
   n51 -->|Chooses| n25
@@ -287,70 +289,73 @@ flowchart TB
   n53 -->|Serves| n15
   n55 -->|Serves| n15
   n56 -->|Serves| n15
-  n57 -->|Ships| n63
-  n57 -->|Follows the policy| n64
-  n58 -->|Serves| n15
-  n60 -->|Runs elsewhere| n57
-  n60 -->|Its writer's settings| n59
-  n61 -->|Serves| n15
-  n62 -->|Ships| n60
-  n64 -->|Its obligations| n56
-  n64 -->|Its obligations| n61
-  n64 -->|Its obligations| n55
-  n64 -->|Its obligations| n58
-  n65 -->|Serves| n15
-  n66 -->|Serves| n15
+  n57 -->|Serves| n15
+  n57 -->|Applied by| n59
+  n58 -->|Ships| n65
+  n58 -->|Follows the policy| n66
+  n59 -->|In| n95
+  n60 -->|Serves| n15
+  n62 -->|Runs elsewhere| n58
+  n62 -->|Its writer's settings| n61
+  n63 -->|Serves| n15
+  n64 -->|Ships| n62
+  n66 -->|Its obligations| n56
+  n66 -->|Its obligations| n63
+  n66 -->|Its obligations| n55
+  n66 -->|Its obligations| n60
   n67 -->|Serves| n15
-  n68 -->|Defined by| n83
-  n68 -->|Depends on| n83
-  n69 -->|Defined by| n83
-  n69 -->|Depends on| n83
-  n70 -->|Defined by| n83
-  n70 -->|Depends on| n83
-  n71 -->|Defined by| n83
-  n71 -->|Depends on| n83
-  n72 -->|Defined by| n83
-  n72 -->|Depends on| n83
-  n73 -->|Defined by| n83
-  n73 -->|Depends on| n83
-  n74 -->|Defined by| n83
-  n74 -->|Depends on| n83
-  n75 -->|Defined by| n83
-  n75 -->|Depends on| n83
-  n75 -->|Depends on| n87
-  n76 -->|Defined by| n83
-  n76 -->|Depends on| n83
-  n77 -->|Defined by| n83
-  n77 -->|Depends on| n83
-  n78 -->|Defined by| n83
-  n78 -->|Depends on| n83
-  n78 -->|Depends on| n87
-  n79 -->|Defined by| n80
-  n79 -->|Depends on| n80
-  n80 -->|Serves| n15
-  n81 -->|Defined by| n83
-  n81 -->|Depends on| n83
-  n82 -->|Defined by| n83
-  n82 -->|Depends on| n83
-  n82 -->|Depends on| n87
-  n83 -->|Serves| n15
-  n84 -->|Serves| n15
-  n85 -->|Defined by| n86
-  n85 -->|Depends on| n86
+  n68 -->|Serves| n15
+  n69 -->|Serves| n15
+  n70 -->|Defined by| n85
+  n70 -->|Depends on| n85
+  n71 -->|Defined by| n85
+  n71 -->|Depends on| n85
+  n72 -->|Defined by| n85
+  n72 -->|Depends on| n85
+  n73 -->|Defined by| n85
+  n73 -->|Depends on| n85
+  n74 -->|Defined by| n85
+  n74 -->|Depends on| n85
+  n75 -->|Defined by| n85
+  n75 -->|Depends on| n85
+  n76 -->|Defined by| n85
+  n76 -->|Depends on| n85
+  n77 -->|Defined by| n85
+  n77 -->|Depends on| n85
+  n77 -->|Depends on| n89
+  n78 -->|Defined by| n85
+  n78 -->|Depends on| n85
+  n79 -->|Defined by| n85
+  n79 -->|Depends on| n85
+  n80 -->|Defined by| n85
+  n80 -->|Depends on| n85
+  n80 -->|Depends on| n89
+  n81 -->|Defined by| n82
+  n81 -->|Depends on| n82
+  n82 -->|Serves| n15
+  n83 -->|Defined by| n85
+  n83 -->|Depends on| n85
+  n84 -->|Defined by| n85
+  n84 -->|Depends on| n85
+  n84 -->|Depends on| n89
+  n85 -->|Serves| n15
   n86 -->|Serves| n15
-  n87 -->|Defined by| n83
-  n87 -->|Depends on| n83
-  n88 -->|Defined by| n83
-  n88 -->|Depends on| n83
-  n88 -->|Depends on| n87
-  n90 -->|Serves| n15
-  n91 -->|In| n93
+  n87 -->|Defined by| n88
+  n87 -->|Depends on| n88
+  n88 -->|Serves| n15
+  n89 -->|Defined by| n85
+  n89 -->|Depends on| n85
+  n90 -->|Defined by| n85
+  n90 -->|Depends on| n85
+  n90 -->|Depends on| n89
   n92 -->|Serves| n15
-  n94 -->|In| n89
-  n95 -->|Serves| n15
-  n95 -->|Applied by| n91
-  n95 -->|Applied by| n94
-  n65 -.->|Depends on| n67
+  n93 -->|In| n95
+  n94 -->|Serves| n15
+  n96 -->|In| n91
+  n97 -->|Serves| n15
+  n97 -->|Applied by| n93
+  n97 -->|Applied by| n96
+  n67 -.->|Depends on| n69
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

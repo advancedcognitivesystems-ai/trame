@@ -2,11 +2,10 @@
 
 import { standard } from "#trame/kinds/standard"
 import { YamlDocuments } from "#std/languages"
-import { EvidenceArtefacts } from "#std/repository"
+import { EvidenceArtefacts, Merging } from "#std/repository"
 import { decision } from "#trame/kinds/decision"
 import { syntax } from "#trame/kinds/syntax"
-import { vocabulary } from "#trame/kinds/vocabulary"
-import type { ProvidedBy, RunPlan } from "#trame/kernel"
+import type { RunPlan } from "#trame/kernel"
 import { OneWriterPerPlace } from "./product"
 import { YamlDocument, type YamlNode } from "./yaml"
 import { Npm } from "./npm"
@@ -21,22 +20,6 @@ import { Npm } from "./npm"
 // pull request (D1, ci 0.5.0), it writes in it the review of the branch and keeps it from merging itself as its settings
 // say.
 
-/**
- * How a pull request is merged
- * Once the checks a repository requires hold, a pull request is merged as the project decides (D1): by a person, by
- * GitHub as soon as it holds (when someone asked it to: gh pr merge --auto), or so unless it changes what people decided
- * (a trame.lock of the repository), which a person then merges.
- */
-export const MergeWays = vocabulary({
-  owner: "trame",
-  serves: [OneWriterPerPlace],
-  words: {
-    byHand: "A person merges it",
-    onceItHolds: "GitHub merges it once it holds, when someone asked it to",
-    onceItHoldsUnlessDecided: "GitHub merges it once it holds, unless it changes what people decided: a person merges it then",
-  },
-})
-export type MergeWay = ProvidedBy<typeof MergeWays>[number]
 
 /** When a workflow runs, on which machine, with which Node.js: what a project decides for each workflow it ships. */
 export interface WorkflowSettings {
@@ -55,9 +38,17 @@ export interface WorkflowSettings {
   /**
    * On a pull request: whether it writes in it the review of the branch (what its declarations not yet published add to
    * those published, against the lock of the branch it merges into), one comment for the project, written again at each
-   * push; and how the pull request is merged (a word of MergeWays).
+   * push. How it is merged is the project's strategy (std's Merging, since ci 0.13.0), which says what keeps GitHub
+   * from merging it.
    */
-  readonly pullRequest?: { readonly review: boolean; readonly merge: MergeWay }
+  readonly pullRequest?: {
+    readonly review: boolean
+    /**
+     * Read by nothing since ci 0.13.0: kept while released versions of the repository's libraries still say it; removed
+     * once none does.
+     */
+    readonly merge?: string
+  }
   /** The machine it runs on, as GitHub names its runners. */
   readonly runsOn: string
   /** The major version of Node.js it installs. */
@@ -235,9 +226,9 @@ export const GitHubWorkflow = syntax({
     approverVariable: { value: "$who", meaning: "The variable that holds who approved it" },
     deployment: { value: "deployment", meaning: "The name of the step that deploys the site, whose address is recorded after it" },
   },
-  deps: { yaml: YamlDocument, npm: Npm, actions: PinnedActions, ways: MergeWays, kept: EvidenceArtefacts, site: PagesActions },
+  deps: { yaml: YamlDocument, npm: Npm, actions: PinnedActions, merging: Merging, kept: EvidenceArtefacts, site: PagesActions },
   write: ({
-    standard: gh, job, delivered, space, quote, written, of, fromArtefact, andSettings, declaredIn, edit, named, yaml, npm, actions, ways, kept, site, deployment,
+    standard: gh, job, delivered, space, quote, written, of, fromArtefact, andSettings, declaredIn, edit, named, yaml, npm, actions, merging, kept, site, deployment,
     fetchBase, baseLock, toReview, branchLock, marked, findComment, writeComment, keepByHand, keepWhenDecided,
     tokenVariable, numberVariable, lockVariable, markerVariable, markOpen, markClose, separator, approver, approved, approverVariable, passing,
     allFiles,
@@ -265,13 +256,13 @@ export const GitHubWorkflow = syntax({
     // On a pull request: the branch it merges into, the review of the branch against its lock, written in the pull
     // request, and what keeps GitHub from merging it, as the project's settings say.
     const pr = settings.on.pullRequests ? settings.pullRequest : undefined
-    const [byHand, , unlessDecided] = ways
     const variables = { map: [
       [tokenVariable, text(gh.token)], [numberVariable, text(gh.number)], [lockVariable, text(plan.review.lock)],
       [markerVariable, text([markOpen, plan.project, markClose].join(space))],
     ] as const }
     const script = (lines: readonly string[]) => step([gh.run, { lines }], [gh.workingDirectory, text(plan.project)], [gh.env, variables])
-    const keep = pr?.merge === byHand ? [keepByHand] : pr?.merge === unlessDecided ? [keepWhenDecided] : []
+    // What keeps GitHub from merging it: of the lines the writer offers, those the project's way of merging runs.
+    const keep = pr ? merging.keeping({ always: keepByHand, whenDecided: keepWhenDecided }) : []
     const reviewed: YamlNode[] = pr ? [
       run([fetchBase], plan.project),
       ...(pr.review ? [script([baseLock, [...plan.review.command, toReview].join(space), branchLock, marked, findComment, writeComment])] : []),
@@ -521,7 +512,7 @@ export const GitHubWorkflow = syntax({
         },
         {
           on: { pullRequests: ["main"] }, job: "poselia", alsoInstalls: ["libs/geometry", "apps/poselia"], runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 },
-          pullRequest: { review: true, merge: "onceItHoldsUnlessDecided" },
+          pullRequest: { review: true },
         },
       ],
       output: [

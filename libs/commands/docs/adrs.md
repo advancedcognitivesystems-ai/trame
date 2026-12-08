@@ -1,14 +1,15 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 7 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 8 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **4 architecture decisions, 3 held by the nodes that apply them**
+> **5 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [The commands, taken whole](compositions.md#CommandsTakenWhole) | unknown | [The commands on a machine](compositions.md#CommandsOnAMachine) |
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine), [Played on a small project](scenarios.md#PlayedOnASmallProject) |
 | [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
+| [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Commands · Compositions
@@ -77,6 +78,29 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)
+
+## Commands · SDLC
+
+<a id="MergedByPeopleWhenTheyDecided"></a>
+
+### What people decided is merged by a person
+
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:105` · status: **held**
+
+A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+
+Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+
+Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+
+| Rejected | Why |
+|---|---|
+| Merged by GitHub whatever it changes | what people decided would reach main without a person |
+| Merged by a person, always | each pull request would wait for a person, even one that changes nothing people decided |
+
+- Decided by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applied by: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 
 ## Commands · What it takes
 

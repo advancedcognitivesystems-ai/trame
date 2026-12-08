@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 30 October 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **13 architecture decisions, 4 held by the nodes that apply them**
+> **14 architecture decisions, 5 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -18,6 +18,7 @@
 | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | **unknown** | [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened) |
 | [Who calls is known before the body](principles.md#KnownBeforeTheBody) | **unknown** | [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts) |
 | [What a caller may do to a reservation is ruled before the body](principles.md#RuledBeforeTheBody) | **held** | [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService) |
+| [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Reservations · Architecture
@@ -257,6 +258,29 @@ Consequences: The entry points name their guards (a rule and its effect, in orde
 - Decided by: karim
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Applied by: [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService)
+
+## Reservations · SDLC
+
+<a id="MergedByPeopleWhenTheyDecided"></a>
+
+### What people decided is merged by a person
+
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:327` · status: **held** · published
+
+A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+
+Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+
+Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+
+| Rejected | Why |
+|---|---|
+| Merged by GitHub whatever it changes | what people decided would reach main without a person |
+| Merged by a person, always | each pull request would wait for a person, even one that changes nothing people decided |
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 
 ## Reservations · What it takes
 

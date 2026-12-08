@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "nodes": [
     {
       "id": "app.BrowserScreen",
@@ -4373,10 +4373,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "ci",
-        "version": "0.12.0",
+        "version": "0.13.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.12.0"
+        "at": "../../ci/releases/0.13.0"
       },
       "diagnostics": []
     },
@@ -4478,10 +4478,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.43.0",
+        "version": "0.44.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.43.0"
+        "at": "../../std/releases/0.44.0"
       },
       "diagnostics": []
     },
@@ -5631,7 +5631,7 @@
       "id": "sdlc.AdrsServeTheProduct",
       "kind": "rule",
       "title": "Each decision of architecture serves the product",
-      "source": "src/sdlc.ts:754",
+      "source": "src/sdlc.ts:778",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5714,7 +5714,7 @@
       "id": "sdlc.BringingBackOnTheMachine",
       "kind": "binding",
       "title": "What a run on GitHub recorded, brought back",
-      "source": "src/sdlc.ts:775",
+      "source": "src/sdlc.ts:799",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -5726,7 +5726,7 @@
       "id": "sdlc.CodeServesTheProduct",
       "kind": "rule",
       "title": "Code serves the product",
-      "source": "src/sdlc.ts:740",
+      "source": "src/sdlc.ts:764",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6094,6 +6094,7 @@
           "sdlc.Machine",
           "sdlc.MachineAsked",
           "sdlc.MachineAskedFirst",
+          "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
           "sdlc.OnAPhone",
           "sdlc.OnTheMachine",
@@ -6103,6 +6104,7 @@
           "sdlc.OurBringingBack",
           "sdlc.OurMachines",
           "sdlc.OurMachineSettings",
+          "sdlc.OurWayOfMerging",
           "sdlc.PackagesSafe",
           "sdlc.PageFile",
           "sdlc.PageOpening",
@@ -6226,7 +6228,7 @@
       "id": "sdlc.MachineAskedFirst",
       "kind": "adr",
       "title": "The machine is asked first",
-      "source": "src/sdlc.ts:824",
+      "source": "src/sdlc.ts:848",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6234,6 +6236,23 @@
         "consequences": "A preview or a public version is shipped only from a machine that has what Poselia needs, as trame doctor finds it; what it lacks is said by the question that failed.",
         "rejected": {
           "Questions of Poselia's own": "each would be written again beside the library that already asks it, and a provider's version would move without them"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "source": "src/sdlc.ts:720",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
         }
       },
       "diagnostics": []
@@ -6428,7 +6447,7 @@
       "id": "sdlc.OpeningThePage",
       "kind": "scenario",
       "title": "The page is opened as a person would",
-      "source": "src/sdlc.ts:863",
+      "source": "src/sdlc.ts:887",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6497,7 +6516,7 @@
       "id": "sdlc.OurBringingBack",
       "kind": "function",
       "title": "Where Poselia's runs are brought back from",
-      "source": "src/sdlc.ts:764",
+      "source": "src/sdlc.ts:788",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -6541,6 +6560,17 @@
           "machines": "sdlc.OurMachines"
         },
         "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "source": "src/sdlc.ts:714",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax"
       },
       "diagnostics": []
     },
@@ -6661,7 +6691,7 @@
       "id": "sdlc.PlacingThePage",
       "kind": "scenario",
       "title": "The page is placed where it is served",
-      "source": "src/sdlc.ts:915",
+      "source": "src/sdlc.ts:939",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6994,7 +7024,7 @@
       "id": "sdlc.PreviewOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
-      "source": "src/sdlc.ts:932",
+      "source": "src/sdlc.ts:956",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
@@ -7040,7 +7070,7 @@
       "kind": "artifact",
       "title": "The preview's workflow",
       "source": "src/sdlc.ts:641",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -7048,9 +7078,11 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-preview.yml",
-        "code": "8abe1493"
+        "code": "7724d630"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ProductServed",
@@ -7616,7 +7648,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:945",
+      "source": "src/sdlc.ts:969",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -7636,8 +7668,8 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:714",
-      "status": "held",
+      "source": "src/sdlc.ts:738",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -7645,9 +7677,11 @@
       },
       "result": {
         "path": "../../.github/workflows/poselia-pull-request.yml",
-        "code": "58cb3eb4"
+        "code": "c7767217"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ReadThePublicEnvironment",
@@ -7687,8 +7721,8 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:729",
-      "status": "held",
+      "source": "src/sdlc.ts:753",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -7703,13 +7737,16 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The preview's workflow is unknown",
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.RunsComeBack",
       "kind": "adr",
       "title": "The evidence of a run on GitHub comes back",
-      "source": "src/sdlc.ts:788",
+      "source": "src/sdlc.ts:812",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7725,7 +7762,7 @@
       "id": "sdlc.SdlcChecks",
       "kind": "catalog",
       "title": "What the scenarios of the SDLC check",
-      "source": "src/sdlc.ts:845",
+      "source": "src/sdlc.ts:869",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -7748,7 +7785,7 @@
       "id": "sdlc.SdlcInTheGraph",
       "kind": "adr",
       "title": "The SDLC is in the graph",
-      "source": "src/sdlc.ts:803",
+      "source": "src/sdlc.ts:827",
       "status": "unknown",
       "fields": {
         "owner": "ghalaax",
@@ -7765,7 +7802,7 @@
       "id": "sdlc.SdlcScenarioData",
       "kind": "decision",
       "title": "What the scenarios of the SDLC write",
-      "source": "src/sdlc.ts:837",
+      "source": "src/sdlc.ts:861",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -7840,7 +7877,7 @@
       "id": "sdlc.SettingThePublicEnvironment",
       "kind": "scenario",
       "title": "The public environment is set as decided",
-      "source": "src/sdlc.ts:894",
+      "source": "src/sdlc.ts:918",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7905,7 +7942,7 @@
       },
       "result": {
         "path": "src",
-        "code": "f873142b"
+        "code": "e50470f7"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -11549,6 +11586,16 @@
       "kind": "appliedBy"
     },
     {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.PractiseGuided",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.MergeMode",
       "to": "sdlc.PublishedBeforeMerging",
       "kind": "obligations"
@@ -11787,6 +11834,21 @@
       "from": "sdlc.OurMachineSettings",
       "to": "sdlc.OurMachines",
       "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/repository.MergedUnlessDecided",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "sdlc.Machine",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
     },
     {
       "from": "sdlc.PackagesSafe",

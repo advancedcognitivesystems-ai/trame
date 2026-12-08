@@ -639,6 +639,12 @@
       "consequences": "3e98b6d5",
       "rejected": "b78fe65d"
     },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
     "sdlc.OurBringingBack": {
       "constants": "6a09e667"
     },

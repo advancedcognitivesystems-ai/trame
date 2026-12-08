@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Data · Documents
 
@@ -87,10 +87,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.12.0
+- Version: 0.13.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.12.0
+- Its path: ../../ci/releases/0.13.0
 - Serves: Data described once
 
 ### The judgment
@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.43.0
+- Version: 0.44.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.43.0
+- Its path: ../../std/releases/0.44.0
 - Serves: Data described once
 
 ## Data · Principles
@@ -544,12 +544,30 @@ Scenario · `RecordsSeeded` · **held**
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: data, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: data, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
+
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: trame
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: Data described once
+- Applied by: Merged once it holds, unless people decided
+
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: trame
+- In: Local
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/data-pull-request.yml
@@ -576,7 +594,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

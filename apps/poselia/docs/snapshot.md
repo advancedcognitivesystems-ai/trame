@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Poselia · The app in a browser
 
@@ -819,10 +819,10 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.12.0
+- Version: 0.13.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../ci/releases/0.12.0
+- Its path: ../../ci/releases/0.13.0
 - Serves: Practise yoga on one's own, guided
 
 ### Data
@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.43.0
+- Version: 0.44.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.43.0
+- Its path: ../../std/releases/0.44.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1395,6 +1395,17 @@ Architecture decision · `MachineAskedFirst` · **unknown**
 - Serves: Practise yoga on one's own, guided
 - Applied by: What the machine must have, The machine has what Poselia needs
 
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: ghalaax
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: Practise yoga on one's own, guided
+- Applied by: Merged once it holds, unless people decided
+
 ### The evidence of a run on GitHub comes back
 
 Architecture decision · `RunsComeBack` · **unknown**
@@ -1562,6 +1573,13 @@ Technical choice · `OnTheMachine` · **unknown**
 - Context: A check must open the page a person opens: the file delivered, in a real browser; the environment the public version waits behind is set on GitHub as it is, with the token of whoever sets it.
 - In: A machine
 
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: ghalaax
+- In: A machine
+
 ### The SDLC in memory
 
 Technical choice · `SdlcInMemory` · **held**
@@ -1657,7 +1675,7 @@ Artefact · `PreviewScript` · **held**
 
 ### The preview's workflow
 
-Artefact · `PreviewWorkflow` · **held**
+Artefact · `PreviewWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-preview.yml
@@ -1669,7 +1687,7 @@ Artefact · `PreviewWorkflow` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-pull-request.yml
@@ -1792,7 +1810,7 @@ Shipment · `PublicVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: ghalaax
 - Target: repository

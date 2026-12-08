@@ -1160,6 +1160,17 @@ Decision · `PullRequestsOnGitHub`
 - Value: { on: { pullRequests: main }, job: reservations, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true, merge: onceItHoldsUnlessDecided } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
 
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: karim
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: Cancel without stress
+- Applied by: Merged once it holds, unless people decided
+
 ### The service's SDLC
 
 Component · `ReservationsSdlc`
@@ -1174,9 +1185,9 @@ Component · `ReservationsSdlc`
 Function · `OurPullRequests` · **unknown**
 
 - Owner: karim
-- Parameters: { merging: sdlc.HowWeMerge, workflow: sdlc.PullRequestsOnGitHub, ways: ci/github.MergeWays }
+- Parameters: { merging: sdlc.HowWeMerge }
 - Serves: Cancel without stress
-- Depends on: How we merge, How a pull request is checked on GitHub
+- Depends on: How we merge
 
 ### Grant a role
 
@@ -1217,6 +1228,13 @@ Technical choice · `CommandsOnThisMachine` · **unknown**
 
 - Decided by: karim
 - Context: trame ship runs the programs that deploy, and a person their commands, through the engine that reads the graph: one compilation, the same command line.
+- In: Local
+
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: karim
 - In: Local
 
 ### Pull requests opened by the library

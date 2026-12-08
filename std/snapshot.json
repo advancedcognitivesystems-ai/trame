@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07",
+  "at": "2026-12-08",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -584,7 +584,7 @@
           "settings": "commands.PullRequestSettings",
           "branches": "repository.Branches",
           "pulls": "repository.PullRequests",
-          "ways": "ci/github.MergeWays",
+          "merging": "repository.Merging",
           "say": "commands.CommandWords",
           "exit": "system.ExitStatus",
           "counts": "algebra.Counts",
@@ -2700,10 +2700,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.12.0",
+        "version": "0.13.0",
         "joins": "library",
         "from": "path",
-        "at": "../ci/releases/0.12.0"
+        "at": "../ci/releases/0.13.0"
       }
     },
     {
@@ -3769,6 +3769,19 @@
       }
     },
     {
+      "id": "releases.R0_44_0",
+      "kind": "release",
+      "title": "Version 0.44.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.44.0",
+        "date": "2026-12-08",
+        "what": "The way a pull request merges is a strategy: the port Merging and its three ways, which pull-request asks (the primary rule)",
+        "fingerprint": "528effe854138eaa",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_5_0",
       "kind": "release",
       "title": "Version 0.5.0",
@@ -4657,6 +4670,39 @@
       }
     },
     {
+      "id": "repository.MergedByAPerson",
+      "kind": "function",
+      "title": "Merged by a person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.MergedUnlessDecided",
+      "kind": "function",
+      "title": "Merged once it holds, unless people decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "counts": "algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.MergedWhenItHolds",
+      "kind": "function",
+      "title": "Merged when it holds",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
       "id": "repository.MergeMethods",
       "kind": "vocabulary",
       "title": "How GitHub merges a pull request",
@@ -4666,6 +4712,29 @@
           "merge": "A merge commit: each commit of the branch kept",
           "squash": "One commit for the branch",
           "rebase": "Each commit replayed on the main branch"
+        }
+      }
+    },
+    {
+      "id": "repository.Merging",
+      "kind": "port",
+      "title": "How a pull request is merged",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "repository.MergingAsStrategies",
+      "kind": "adr",
+      "title": "How a pull request merges is a strategy",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project's way of merging was a word of a decision (ci's MergeWays) that std's command pull-request and ci's writer of workflows each compared to decide what to do: a strategy hidden in two bodies.",
+        "consequences": "The port Merging answers whether a person merges a pull request, given the locks it changes, and which of the lines a workflow offers keep GitHub from merging it; a project chooses MergedByAPerson, MergedWhenItHolds or MergedUnlessDecided by a binding. A new way is one more strategy.",
+        "rejected": {
+          "The word kept in the settings, the bodies comparing it": "the primary rule: a way of doing chosen by a word is a strategy hidden in each body that reads it"
         }
       }
     },
@@ -5070,6 +5139,15 @@
       }
     },
     {
+      "id": "scenarios.ByAPersonPlayed",
+      "kind": "binding",
+      "title": "Each way of merging where it is played",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "scenarios.CallerKeptInMemory",
       "kind": "scenario",
       "title": "Who calls, kept in memory",
@@ -5120,6 +5198,20 @@
           "checks": "scenarios.ScenarioChecks"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.EachWayOfMergingPlayed",
+      "kind": "adr",
+      "title": "Every way of merging is played",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "One environment chooses one realization of a port: three ways of merging cannot all be chosen where the other scenarios run.",
+        "consequences": "An environment of the library's own for the ways by a person and once it holds, with the binding that chooses each and its scenario; the way unless people decided is chosen where the others run.",
+        "rejected": {
+          "The ways wired directly by the scenarios": "a project that chooses one by a binding would find it reached directly, not through its port"
+        }
       }
     },
     {
@@ -5225,6 +5317,21 @@
       }
     },
     {
+      "id": "scenarios.MergedByAPersonPlayed",
+      "kind": "scenario",
+      "title": "Merged by a person, played",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "merging": "repository.Merging",
+          "samples": "scenarios.MergingSamples",
+          "checks": "scenarios.MergingChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
@@ -5243,6 +5350,100 @@
           "exit": "system.ExitStatus"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.MergedUnlessDecidedPlayed",
+      "kind": "scenario",
+      "title": "Merged unless people decided, played",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "merging": "repository.Merging",
+          "samples": "scenarios.MergingSamples",
+          "checks": "scenarios.MergingChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.MergedWhenItHoldsPlayed",
+      "kind": "scenario",
+      "title": "Merged when it holds, played",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "merging": "repository.Merging",
+          "samples": "scenarios.MergingSamples",
+          "checks": "scenarios.MergingChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.MergingByAPerson",
+      "kind": "environment",
+      "title": "Merged by a person",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.MergingChecks",
+      "kind": "catalog",
+      "title": "What the scenarios of merging check",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.MergingSamples",
+      "kind": "decision",
+      "title": "Ways of merging, played",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "decided": [
+            [],
+            [
+              "apps/app/trame.lock"
+            ]
+          ],
+          "offered": {
+            "always": "keep it",
+            "whenDecided": "keep it when a lock changed"
+          },
+          "answers": {
+            "byAPerson": {
+              "byAPerson": [
+                true,
+                true
+              ],
+              "keeping": [
+                "keep it"
+              ]
+            },
+            "onceItHolds": {
+              "byAPerson": [
+                false,
+                false
+              ],
+              "keeping": []
+            },
+            "unlessDecided": {
+              "byAPerson": [
+                false,
+                true
+              ],
+              "keeping": [
+                "keep it when a lock changed"
+              ]
+            }
+          }
+        }
       }
     },
     {
@@ -5582,7 +5783,6 @@
               "repository": "owner/project",
               "base": "main",
               "method": "merge",
-              "merge": "onceItHoldsUnlessDecided",
               "lock": "trame.lock",
               "projects": [
                 {
@@ -5906,6 +6106,23 @@
       }
     },
     {
+      "id": "scenarios.WhenItHolds",
+      "kind": "environment",
+      "title": "Merged when it holds",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.WhenItHoldsPlayed",
+      "kind": "binding",
+      "title": "Merged when it holds, where it is played",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "sdlc.CallersIdentified",
       "kind": "obligation",
       "title": "Its callers identified",
@@ -5946,6 +6163,21 @@
       }
     },
     {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
+      }
+    },
+    {
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
@@ -5953,6 +6185,15 @@
       "fields": {
         "owner": "trame",
         "target": "version"
+      }
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -5983,8 +6224,7 @@
           },
           "runner": "github-actions",
           "pullRequest": {
-            "review": false,
-            "merge": "onceItHoldsUnlessDecided"
+            "review": false
           }
         },
         "rejected": {
@@ -5997,7 +6237,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -6024,7 +6264,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8808,6 +9048,11 @@
     },
     {
       "from": "commands.OpenPullRequest",
+      "to": "repository.Merging",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.OpenPullRequest",
       "to": "commands.CommandWords",
       "kind": "deps"
     },
@@ -10997,6 +11242,46 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_44_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_44_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_5_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11412,9 +11697,69 @@
       "kind": "serves"
     },
     {
+      "from": "repository.MergedByAPerson",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.MergedByAPerson",
+      "to": "repository.Merging",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.MergedUnlessDecided",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.MergedUnlessDecided",
+      "to": "repository.Merging",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.MergedUnlessDecided",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.MergedWhenItHolds",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.MergedWhenItHolds",
+      "to": "repository.Merging",
+      "kind": "implements"
+    },
+    {
       "from": "repository.MergeMethods",
       "to": "product.CitedNotCopied",
       "kind": "serves"
+    },
+    {
+      "from": "repository.MergingAsStrategies",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.MergingAsStrategies",
+      "to": "repository.Merging",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.MergingAsStrategies",
+      "to": "repository.MergedByAPerson",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.MergingAsStrategies",
+      "to": "repository.MergedWhenItHolds",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.MergingAsStrategies",
+      "to": "repository.MergedUnlessDecided",
+      "kind": "appliedBy"
     },
     {
       "from": "repository.PullRequestsInMemory",
@@ -11727,6 +12072,26 @@
       "kind": "implements"
     },
     {
+      "from": "scenarios.ByAPersonPlayed",
+      "to": "repository.MergedByAPerson",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ByAPersonPlayed",
+      "to": "scenarios.MergingByAPerson",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ByAPersonPlayed",
+      "to": "patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.ByAPersonPlayed",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.CallerKeptInMemory",
       "to": "access.CallerInMemory",
       "kind": "verifies"
@@ -11855,6 +12220,21 @@
       "from": "scenarios.DrawsKeepTheirPromise",
       "to": "scenarios.ScenarioChecks",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.EachWayOfMergingPlayed",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.EachWayOfMergingPlayed",
+      "to": "scenarios.ByAPersonPlayed",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.EachWayOfMergingPlayed",
+      "to": "scenarios.WhenItHoldsPlayed",
+      "kind": "appliedBy"
     },
     {
       "from": "scenarios.EnvironmentInMemoryKeeps",
@@ -12033,6 +12413,11 @@
     },
     {
       "from": "scenarios.InMemory",
+      "to": "repository.MergedUnlessDecided",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.InMemory",
       "to": "scenarios.Test",
       "kind": "environments"
     },
@@ -12172,6 +12557,31 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.MergedByAPersonPlayed",
+      "to": "repository.MergedByAPerson",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.MergedByAPersonPlayed",
+      "to": "scenarios.MergingByAPerson",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.MergedByAPersonPlayed",
+      "to": "repository.Merging",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedByAPersonPlayed",
+      "to": "scenarios.MergingSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedByAPersonPlayed",
+      "to": "scenarios.MergingChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.MergedOnceItHolds",
       "to": "commands.MergePullRequest",
       "kind": "verifies"
@@ -12245,6 +12655,61 @@
       "from": "scenarios.MergedOnceItHolds",
       "to": "system.ExitStatus",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedUnlessDecidedPlayed",
+      "to": "repository.MergedUnlessDecided",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.MergedUnlessDecidedPlayed",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.MergedUnlessDecidedPlayed",
+      "to": "repository.Merging",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedUnlessDecidedPlayed",
+      "to": "scenarios.MergingSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedUnlessDecidedPlayed",
+      "to": "scenarios.MergingChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedWhenItHoldsPlayed",
+      "to": "repository.MergedWhenItHolds",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.MergedWhenItHoldsPlayed",
+      "to": "scenarios.WhenItHolds",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.MergedWhenItHoldsPlayed",
+      "to": "repository.Merging",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedWhenItHoldsPlayed",
+      "to": "scenarios.MergingSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedWhenItHoldsPlayed",
+      "to": "scenarios.MergingChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergingChecks",
+      "to": "scenarios.ScenarioLanguage",
+      "kind": "language"
     },
     {
       "from": "scenarios.PropagatedInOrder",
@@ -12827,6 +13292,26 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.WhenItHoldsPlayed",
+      "to": "repository.MergedWhenItHolds",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.WhenItHoldsPlayed",
+      "to": "scenarios.WhenItHolds",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.WhenItHoldsPlayed",
+      "to": "patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.WhenItHoldsPlayed",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.CallersIdentified",
       "to": "product.VersionsThatHold",
       "kind": "serves"
@@ -12847,6 +13332,16 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.NextVersion",
       "to": "sdlc.TheLibrary",
       "kind": "ships"
@@ -12855,6 +13350,21 @@
       "from": "sdlc.NextVersion",
       "to": "sdlc.VersionMode",
       "kind": "policy"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "repository.MergedUnlessDecided",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "patterns.Strategy",
+      "kind": "follows"
     },
     {
       "from": "sdlc.PackagesSafe",

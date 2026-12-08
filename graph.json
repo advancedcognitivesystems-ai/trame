@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -5976,10 +5976,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.12.0",
+        "version": "0.13.0",
         "joins": "library",
         "from": "path",
-        "at": "ci/releases/0.12.0"
+        "at": "ci/releases/0.13.0"
       },
       "diagnostics": []
     },
@@ -6191,10 +6191,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.43.0",
+        "version": "0.44.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.43.0"
+        "at": "std/releases/0.44.0"
       },
       "diagnostics": []
     },
@@ -10852,7 +10852,7 @@
           "status": "passed"
         },
         {
-          "name": "The example has 171 nodes, 8 scenarios among them",
+          "name": "The example has 173 nodes, 8 scenarios among them",
           "status": "passed"
         },
         {
@@ -11474,7 +11474,7 @@
       "id": "sdlc.AdvanceAGeneration",
       "kind": "entry",
       "title": "Advance",
-      "source": "src/sdlc.ts:940",
+      "source": "src/sdlc.ts:959",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11509,7 +11509,7 @@
       "id": "sdlc.AdvancedInOneCommand",
       "kind": "scenario",
       "title": "A generation advanced in one command",
-      "source": "src/sdlc.ts:967",
+      "source": "src/sdlc.ts:986",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11543,7 +11543,7 @@
       "id": "sdlc.AdvanceSample",
       "kind": "decision",
       "title": "Who advances, and what changes",
-      "source": "src/sdlc.ts:956",
+      "source": "src/sdlc.ts:975",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11557,7 +11557,7 @@
       "id": "sdlc.ApplyTheRepositorySettings",
       "kind": "entry",
       "title": "Set the repository's settings",
-      "source": "src/sdlc.ts:506",
+      "source": "src/sdlc.ts:530",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11605,7 +11605,7 @@
       "id": "sdlc.AutoMergeInASession",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked in a session",
-      "source": "src/sdlc.ts:859",
+      "source": "src/sdlc.ts:878",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -11617,7 +11617,7 @@
       "id": "sdlc.AutoMergeOnTheMachine",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked by its command line",
-      "source": "src/sdlc.ts:847",
+      "source": "src/sdlc.ts:866",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -11670,7 +11670,7 @@
       "id": "sdlc.CommandsOfStd",
       "kind": "binding",
       "title": "The commands Trame takes from std",
-      "source": "src/sdlc.ts:805",
+      "source": "src/sdlc.ts:824",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11685,7 +11685,7 @@
       "id": "sdlc.CommandsWrittenOnce",
       "kind": "binding",
       "title": "The commands Trame takes from libs/commands",
-      "source": "src/sdlc.ts:821",
+      "source": "src/sdlc.ts:840",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -11839,7 +11839,7 @@
       "id": "sdlc.HowAGenerationAdvances",
       "kind": "decision",
       "title": "How a generation advances",
-      "source": "src/sdlc.ts:925",
+      "source": "src/sdlc.ts:944",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12541,6 +12541,7 @@
           "sdlc.MainBranchAmendment",
           "sdlc.MainBranchAmendment2",
           "sdlc.Maintainers",
+          "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
           "sdlc.NextGeneration",
           "sdlc.OneSiteFromTheGraphs",
@@ -12553,6 +12554,7 @@
           "sdlc.OurPullRequests",
           "sdlc.OurSettingsInTheScenarios",
           "sdlc.OurSite",
+          "sdlc.OurWayOfMerging",
           "sdlc.PlanRunsInTheEngine",
           "sdlc.PullRequestsOnGitHub",
           "sdlc.PullRequestWorkflow",
@@ -12654,7 +12656,7 @@
       "id": "sdlc.MainBranch",
       "kind": "decision",
       "title": "How the repository merges into main",
-      "source": "src/sdlc.ts:464",
+      "source": "src/sdlc.ts:488",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12708,7 +12710,7 @@
       "id": "sdlc.MainBranchAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
-      "source": "src/sdlc.ts:992",
+      "source": "src/sdlc.ts:1011",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
@@ -12728,7 +12730,7 @@
       "id": "sdlc.MainBranchAmendment2",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository; its check is required on each pull request",
-      "source": "src/sdlc.ts:997",
+      "source": "src/sdlc.ts:1016",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository; its check is required on each pull request",
@@ -12780,6 +12782,23 @@
             "until": "2027-06-30"
           }
         ]
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "source": "src/sdlc.ts:454",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
       },
       "diagnostics": []
     },
@@ -13560,7 +13579,7 @@
       "id": "sdlc.OneSiteFromTheGraphs",
       "kind": "adr",
       "title": "One site, made from the graphs",
-      "source": "src/sdlc.ts:736",
+      "source": "src/sdlc.ts:760",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -13639,7 +13658,7 @@
       "id": "sdlc.OurCommandsSettled",
       "kind": "scenario",
       "title": "Trame's settings, as std's commands read them",
-      "source": "src/sdlc.ts:886",
+      "source": "src/sdlc.ts:905",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13655,7 +13674,6 @@
           "layout": "conventions.Layout",
           "line": "conventions.TrameCommands",
           "day": "platform.TestDay",
-          "workflow": "sdlc.PullRequestsOnGitHub",
           "texts": "std/algebra.Texts",
           "messages": "messages.ScenarioMessages"
         },
@@ -13717,7 +13735,7 @@
       "id": "sdlc.OurPropagation",
       "kind": "function",
       "title": "How a version is carried across Trame's repository",
-      "source": "src/sdlc.ts:782",
+      "source": "src/sdlc.ts:801",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13740,17 +13758,15 @@
       "id": "sdlc.OurPullRequests",
       "kind": "function",
       "title": "How Trame's pull requests are opened",
-      "source": "src/sdlc.ts:764",
+      "source": "src/sdlc.ts:788",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "repository": "sdlc.TheRepository",
           "main": "sdlc.MainBranch",
-          "workflow": "sdlc.PullRequestsOnGitHub",
           "layout": "conventions.Layout",
-          "projects": "sdlc.RepositoryProjects",
-          "ways": "ci/github.MergeWays"
+          "projects": "sdlc.RepositoryProjects"
         },
         "body": "(function)"
       },
@@ -13760,7 +13776,7 @@
       "id": "sdlc.OurSettingsInTheScenarios",
       "kind": "binding",
       "title": "Trame's settings in the scenarios",
-      "source": "src/sdlc.ts:871",
+      "source": "src/sdlc.ts:890",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13772,7 +13788,7 @@
       "id": "sdlc.OurSite",
       "kind": "function",
       "title": "How Trame's site is made",
-      "source": "src/sdlc.ts:659",
+      "source": "src/sdlc.ts:683",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13786,6 +13802,17 @@
           "texts": "std/algebra.Texts"
         },
         "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "source": "src/sdlc.ts:448",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       },
       "diagnostics": []
     },
@@ -13829,8 +13856,7 @@
           },
           "runner": "github-actions",
           "pullRequest": {
-            "review": false,
-            "merge": "onceItHoldsUnlessDecided"
+            "review": false
           }
         },
         "rejected": {
@@ -13845,8 +13871,8 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:447",
-      "status": "held",
+      "source": "src/sdlc.ts:471",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -13854,15 +13880,17 @@
       },
       "result": {
         "path": ".github/workflows/trame-pull-request.yml",
-        "code": "038b6429"
+        "code": "d8a57640"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.ReadTheRepositorySettings",
       "kind": "entry",
       "title": "Read the repository's settings",
-      "source": "src/sdlc.ts:491",
+      "source": "src/sdlc.ts:515",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13890,7 +13918,7 @@
       "id": "sdlc.RepositoryProjects",
       "kind": "decision",
       "title": "The repository's projects",
-      "source": "src/sdlc.ts:606",
+      "source": "src/sdlc.ts:630",
       "fields": {
         "owner": "trame",
         "value": [
@@ -13982,7 +14010,7 @@
       "id": "sdlc.RepositoryProjectsAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1007",
+      "source": "src/sdlc.ts:1026",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, carried after the libraries it imports",
@@ -14069,7 +14097,7 @@
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
-      "source": "src/sdlc.ts:521",
+      "source": "src/sdlc.ts:545",
       "status": "unknown",
       "fields": {
         "owner": "trame"
@@ -14085,7 +14113,7 @@
       "id": "sdlc.RepositoryScenarioData",
       "kind": "decision",
       "title": "The repository left by hand, in the scenario",
-      "source": "src/sdlc.ts:527",
+      "source": "src/sdlc.ts:551",
       "fields": {
         "owner": "trame",
         "value": {
@@ -14111,7 +14139,7 @@
       "id": "sdlc.RepositorySet",
       "kind": "shipment",
       "title": "The repository as decided",
-      "source": "src/sdlc.ts:572",
+      "source": "src/sdlc.ts:596",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14188,7 +14216,7 @@
       "id": "sdlc.RepositoryWorkOnAMachine",
       "kind": "binding",
       "title": "The repository's work on a machine",
-      "source": "src/sdlc.ts:835",
+      "source": "src/sdlc.ts:854",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14200,8 +14228,8 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:753",
-      "status": "held",
+      "source": "src/sdlc.ts:777",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -14215,7 +14243,10 @@
           "sdlc.SiteWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown",
+        "warning: To ship: The site's workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.SdlcInMemory",
@@ -14256,7 +14287,7 @@
       "id": "sdlc.SettingsMode",
       "kind": "policy",
       "title": "How the repository is set",
-      "source": "src/sdlc.ts:564",
+      "source": "src/sdlc.ts:588",
       "fields": {
         "owner": "trame"
       },
@@ -14266,7 +14297,7 @@
       "id": "sdlc.SettingTheRepository",
       "kind": "scenario",
       "title": "The repository is set as the graph decides",
-      "source": "src/sdlc.ts:537",
+      "source": "src/sdlc.ts:561",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14304,7 +14335,7 @@
       "id": "sdlc.SiteFiles",
       "kind": "artifact",
       "title": "The repository's site",
-      "source": "src/sdlc.ts:635",
+      "source": "src/sdlc.ts:659",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14322,7 +14353,7 @@
       "id": "sdlc.SiteMode",
       "kind": "policy",
       "title": "The way of the site",
-      "source": "src/sdlc.ts:691",
+      "source": "src/sdlc.ts:715",
       "fields": {
         "owner": "trame"
       },
@@ -14332,7 +14363,7 @@
       "id": "sdlc.SiteOfStd",
       "kind": "binding",
       "title": "The site Trame takes from std",
-      "source": "src/sdlc.ts:676",
+      "source": "src/sdlc.ts:700",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14347,7 +14378,7 @@
       "id": "sdlc.SiteOnGitHub",
       "kind": "decision",
       "title": "When the site is made on GitHub",
-      "source": "src/sdlc.ts:706",
+      "source": "src/sdlc.ts:730",
       "fields": {
         "owner": "trame",
         "value": {
@@ -14397,7 +14428,7 @@
       "id": "sdlc.SiteOnGitHubAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, whose graph the site exports",
-      "source": "src/sdlc.ts:1002",
+      "source": "src/sdlc.ts:1021",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, whose graph the site exports",
@@ -14429,7 +14460,7 @@
       "id": "sdlc.SiteOnPages",
       "kind": "shipment",
       "title": "The site on GitHub Pages",
-      "source": "src/sdlc.ts:698",
+      "source": "src/sdlc.ts:722",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14464,7 +14495,6 @@
           "sdlc.OurSite",
           "sdlc.TheRepository",
           "sdlc.MainBranch",
-          "sdlc.PullRequestsOnGitHub",
           "sdlc.OurPullRequests",
           "conventions.ProjectStart",
           "conventions.TrameEnvironment",
@@ -14480,7 +14510,7 @@
       "id": "sdlc.SiteParts",
       "kind": "decision",
       "title": "What the repository's site holds",
-      "source": "src/sdlc.ts:644",
+      "source": "src/sdlc.ts:668",
       "fields": {
         "owner": "trame",
         "value": {
@@ -14506,8 +14536,8 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "source": "src/sdlc.ts:722",
-      "status": "held",
+      "source": "src/sdlc.ts:746",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -14515,9 +14545,11 @@
       },
       "result": {
         "path": ".github/workflows/trame-site.yml",
-        "code": "ce1a7631"
+        "code": "38f7e772"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.TheEngine",
@@ -14532,7 +14564,7 @@
       },
       "result": {
         "path": "src",
-        "code": "cf2a8316"
+        "code": "53cdefa5"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -14542,7 +14574,7 @@
       "id": "sdlc.TheRepository",
       "kind": "decision",
       "title": "Trame's repository",
-      "source": "src/sdlc.ts:483",
+      "source": "src/sdlc.ts:507",
       "fields": {
         "owner": "trame",
         "value": {
@@ -29340,6 +29372,16 @@
       "kind": "amends"
     },
     {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.MergeMode",
       "to": "sdlc.EngineVerified",
       "kind": "obligations"
@@ -29596,11 +29638,6 @@
     },
     {
       "from": "sdlc.OurCommandsSettled",
-      "to": "sdlc.PullRequestsOnGitHub",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurCommandsSettled",
       "to": "std/algebra.Texts",
       "kind": "deps"
     },
@@ -29696,22 +29733,12 @@
     },
     {
       "from": "sdlc.OurPullRequests",
-      "to": "sdlc.PullRequestsOnGitHub",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurPullRequests",
       "to": "conventions.Layout",
       "kind": "deps"
     },
     {
       "from": "sdlc.OurPullRequests",
       "to": "sdlc.RepositoryProjects",
-      "kind": "deps"
-    },
-    {
-      "from": "sdlc.OurPullRequests",
-      "to": "ci/github.MergeWays",
       "kind": "deps"
     },
     {
@@ -29783,6 +29810,26 @@
       "from": "sdlc.OurSite",
       "to": "std/algebra.Texts",
       "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/repository.MergedUnlessDecided",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "architecture.Session",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
     },
     {
       "from": "sdlc.PlanRunsInTheEngine",

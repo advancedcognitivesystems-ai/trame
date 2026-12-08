@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "nodes": [
     {
       "id": "commands.Build",
@@ -431,10 +431,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "ci",
-        "version": "0.12.0",
+        "version": "0.13.0",
         "joins": "library",
         "from": "path",
-        "at": "../../ci/releases/0.12.0"
+        "at": "../../ci/releases/0.13.0"
       },
       "diagnostics": []
     },
@@ -505,9 +505,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.43.0",
+        "version": "0.44.0",
         "joins": "library",
-        "at": "../../std/releases/0.43.0"
+        "at": "../../std/releases/0.44.0"
       },
       "diagnostics": []
     },
@@ -1243,7 +1243,7 @@
       "id": "sdlc.CallersIdentified",
       "kind": "obligation",
       "title": "Its callers identified",
-      "source": "src/sdlc.ts:54",
+      "source": "src/sdlc.ts:59",
       "fields": {
         "owner": "trame",
         "gaps": "error"
@@ -1254,7 +1254,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "Its code verified",
-      "source": "src/sdlc.ts:27",
+      "source": "src/sdlc.ts:32",
       "fields": {
         "owner": "trame",
         "params": {
@@ -1271,9 +1271,26 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:41",
+      "source": "src/sdlc.ts:46",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "source": "src/sdlc.ts:105",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
       },
       "diagnostics": []
     },
@@ -1281,7 +1298,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:68",
+      "source": "src/sdlc.ts:73",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1350,6 +1367,11 @@
             "obligation": "sdlc.DecisionsApplied"
           },
           {
+            "node": "sdlc.MergedByPeopleWhenTheyDecided",
+            "via": "sdlc.OurWayOfMerging",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
             "node": "taken.TakenFromTheLibraries",
             "via": "taken.CommandsTaken",
             "obligation": "sdlc.DecisionsApplied"
@@ -1415,7 +1437,9 @@
           "sdlc.CallersIdentified",
           "sdlc.CodeVerified",
           "sdlc.DecisionsApplied",
+          "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.NextVersion",
+          "sdlc.OurWayOfMerging",
           "sdlc.PackagesSafe",
           "sdlc.PullRequestsOnGitHub",
           "sdlc.PullRequestWorkflow",
@@ -1434,10 +1458,21 @@
       ]
     },
     {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "source": "src/sdlc.ts:99",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:47",
+      "source": "src/sdlc.ts:52",
       "fields": {
         "owner": "trame"
       },
@@ -1447,7 +1482,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:76",
+      "source": "src/sdlc.ts:81",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1464,8 +1499,7 @@
           },
           "runner": "github-actions",
           "pullRequest": {
-            "review": false,
-            "merge": "onceItHoldsUnlessDecided"
+            "review": false
           }
         },
         "rejected": {
@@ -1479,8 +1513,8 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:93",
-      "status": "held",
+      "source": "src/sdlc.ts:122",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -1488,15 +1522,17 @@
       },
       "result": {
         "path": "../../.github/workflows/commands-pull-request.yml",
-        "code": "a705ce2d"
+        "code": "3c7ee8ae"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:35",
+      "source": "src/sdlc.ts:40",
       "fields": {
         "owner": "trame"
       },
@@ -1506,8 +1542,8 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:107",
-      "status": "held",
+      "source": "src/sdlc.ts:136",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1520,13 +1556,15 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
-      "source": "src/sdlc.ts:21",
+      "source": "src/sdlc.ts:26",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -1535,7 +1573,7 @@
       },
       "result": {
         "path": "src",
-        "code": "643cd925"
+        "code": "cc339734"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1545,7 +1583,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:61",
+      "source": "src/sdlc.ts:66",
       "fields": {
         "owner": "trame"
       },
@@ -3299,6 +3337,16 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.NextVersion",
       "to": "sdlc.TheLibrary",
       "kind": "ships"
@@ -3307,6 +3355,21 @@
       "from": "sdlc.NextVersion",
       "to": "sdlc.VersionMode",
       "kind": "policy"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/repository.MergedUnlessDecided",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
     },
     {
       "from": "sdlc.PackagesSafe",

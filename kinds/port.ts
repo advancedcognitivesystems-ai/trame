@@ -42,7 +42,11 @@ const kind = defineKind({
   delegate(self, ctx) {
     const { counts, texts, lists } = ctx.g.lib
     if (isExtension(self)) return answering(ctx.g, self, ctx.env)
-    const all = answering(ctx.g, self, ctx.env)
+    const answered = answering(ctx.g, self, ctx.env)
+    // Without an environment, a library's choices are its own (since 8 December, ci 0.13.0): what the project chooses
+    // answers, when it chooses any.
+    const own = ctx.env ? answered : answered.filter((r) => choicesOf(ctx.g, r).some((b) => b.library === undefined))
+    const all = !ctx.env && counts.any(own) ? own : answered
     // Without an environment, when several answer: the one of the environment where the build evaluates, if the project
     // says so (a library's environments are its own).
     const evaluating = ctx.env ? undefined : ctx.g.all(KindName.environment).where((e) => e.library === undefined && e.field(environmentFields.evaluates) === true).first()

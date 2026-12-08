@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "15
  * The library the commands are written with: the ports of the engine (the project at hand), of the files and of the
  * program's command line, its structures and standards.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.43.0", joins: "library", at: "../../std/releases/0.43.0", serves: [WrittenOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.44.0", joins: "library", at: "../../std/releases/0.44.0", serves: [WrittenOnce] })
 
 /**
  * The library of continuous integration
@@ -25,7 +25,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.12.0", joins: "library", from: "path", at: "../../ci/releases/0.12.0",
+  owner: "trame", packageName: "ci", version: "0.13.0", joins: "library", from: "path", at: "../../ci/releases/0.13.0",
   serves: [WrittenOnce],
 })
 

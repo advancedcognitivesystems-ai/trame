@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -14,14 +14,6 @@ Standard · `GitHubActions`
 - Constants: { name: { value: name, meaning: The name of the workflow, or of what an action uploads }, on: { value: on, meaning: What starts the workflow }, manual: { value: workflow_dispatch, meaning: Started by hand, from GitHub }, push: { value: push, meaning: Started by a push }, branches: { value: branches, meaning: The branches a push starts it on }, tags: { value: tags, meaning: The tags a push starts it on }, schedule: { value: schedule, meaning: Started at the times a cron expression gives (UTC) }, cron: { value: cron, meaning: The cron expression of a schedule }, permissions: { value: permissions, meaning: What the workflow's token may do }, contents: { value: contents, meaning: The repository's contents }, read: { value: read, meaning: Read only }, jobs: { value: jobs, meaning: The jobs of the workflow, by their names }, runsOn: { value: runs-on, meaning: The machine a job runs on }, steps: { value: steps, meaning: The steps of a job, in order }, uses: { value: uses, meaning: The action a step uses }, with: { value: with, meaning: What the action is given }, run: { value: run, meaning: The command a step runs }, workingDirectory: { value: working-directory, meaning: Where the command of a step runs, from the repository's root }, when: { value: if, meaning: The condition a step runs on }, always: { value: always(), meaning: Whatever the steps before answered: what keeps the evidence of a shipment refused }, nodeVersion: { value: node-version, meaning: The version of Node.js setup-node installs }, path: { value: path, meaning: What upload-artifact keeps, one path a line }, retentionDays: { value: retention-days, meaning: How many days GitHub keeps what upload-artifact uploaded }, id: { value: id, meaning: The name of a step, by which a later step reads what it gives }, actor: { value: ${{ github.actor }}, meaning: The person who started the workflow }, openExpression: { value: ${{ , meaning: Opens an expression, which GitHub replaces before the step runs }, closeExpression: { value:  }}, meaning: Closes it }, outputs: { value: outputs, meaning: What a step gives, read as steps.<id>.outputs.<name> }, dot: { value: ., meaning: Between the parts of a context's path }, artifactUrl: { value: artifact-url, meaning: What upload-artifact (v4) gives: the address of the artefact it uploaded }, pullRequest: { value: pull_request, meaning: Started by a pull request, opened or pushed to }, pullRequests: { value: pull-requests, meaning: The pull requests and their comments, as a permission of the token }, write: { value: write, meaning: Read and write }, env: { value: env, meaning: The environment variables of a step }, token: { value: ${{ github.token }}, meaning: The workflow's token, which gh reads from GH_TOKEN }, number: { value: ${{ github.event.pull_request.number }}, meaning: The number of the pull request that started it }, needs: { value: needs, meaning: The job that must have succeeded before this one starts }, environment: { value: environment, meaning: The environment a job deploys to: it waits for its required reviewers }, actions: { value: actions, meaning: The workflow runs and what they hold, as a permission of the token }, idToken: { value: id-token, meaning: The token of the workflow's identity (OpenID Connect), as a permission: what signs an attestation }, attestations: { value: attestations, meaning: The attestations of the repository, as a permission of the token }, subjectPath: { value: subject-path, meaning: What actions/attest attests: one path or pattern a line }, pages: { value: pages, meaning: The repository's site on GitHub Pages, as a permission of the token: what deploys it }, pagesEnvironment: { value: github-pages, meaning: The environment GitHub keeps for the site: the job that deploys it runs there }, pageUrl: { value: page_url, meaning: What deploy-pages gives: the address of the site it deployed } }
 - Serves: Each place is a writer
 
-### How a pull request is merged
-
-Vocabulary · `MergeWays`
-
-- Owner: trame
-- Words: { byHand: A person merges it, onceItHolds: GitHub merges it once it holds, when someone asked it to, onceItHoldsUnlessDecided: GitHub merges it once it holds, unless it changes what people decided: a person merges it then }
-- Serves: Each place is a writer
-
 ### A workflow of GitHub Actions
 
 Syntax element · `GitHubWorkflow` · **held**
@@ -30,7 +22,7 @@ Syntax element · `GitHubWorkflow` · **held**
 - Section: Workflow syntax: on, permissions, jobs.<job_id>.runs-on, jobs.<job_id>.steps[*].uses, with, run, working-directory, if, env
 - Address: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 - Marks: { fetchBase: { value: git fetch --depth=1 origin "$GITHUB_BASE_REF", meaning: Fetches the branch the pull request merges into (git-fetch; GITHUB_BASE_REF, set by Actions on a pull request) }, baseLock: { value: git show "FETCH_HEAD:./$LOCK" > "$LOCK" || rm -f "$LOCK", meaning: Puts the lock of that branch in the project's, or none when it has none (git-show) }, toReview: { value: > "$RUNNER_TEMP/review.md", meaning: After the words that write the review: where it is written }, branchLock: { value: git checkout -- "$LOCK" || rm -f "$LOCK", meaning: Puts the branch's lock back, or none when it has none }, marked: { value: printf '%s\n\n' "$MARKER" | cat - "$RUNNER_TEMP/review.md" > "$RUNNER_TEMP/comment.md", meaning: The comment: the mark of the project's review, then the review }, findComment: { value: id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate --jq '[.[] | select(.body | startswith(env.MARKER))][0].id // empty')", meaning: The comment of the project's review already written, by its mark (gh api; the REST API's issue comments) }, writeComment: { value: if [ -n "$id" ]; then gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null; else gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"; fi, meaning: Writes it again, or writes it the first time }, keepByHand: { value: gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it: a person merges it (gh pr merge --disable-auto) }, keepWhenDecided: { value: git diff --quiet FETCH_HEAD -- "$LOCK" || gh pr merge "$NUMBER" --disable-auto || true, meaning: Keeps GitHub from merging it when the project's lock changed: what its people decided (git-diff --quiet; a path from the project's directory, where the step runs: each project watches its own, and a copy of a lock kept elsewhere is none) }, tokenVariable: { value: GH_TOKEN, meaning: The variable gh reads its token from }, numberVariable: { value: NUMBER, meaning: The variable that holds the pull request's number }, lockVariable: { value: LOCK, meaning: The variable that holds the project's lock }, markerVariable: { value: MARKER, meaning: The variable that holds the mark of the project's review }, markOpen: { value: <!-- The review of, meaning: Opens the mark of a project's review, a comment Markdown does not show }, markClose: { value: -->, meaning: Closes it }, job: { value: ship, meaning: The name of the one job }, delivered: { value: delivered, meaning: The name of the step that uploads what the shipment ships, whose address is recorded after it }, space: { value:  , meaning: Separates the words of a command }, quote: { value: ", meaning: Around the person's name, given to the shell as one word }, written: { value: Written by trame ship from the graph, for the shipment, meaning: What the workflow's first comment says }, of: { value: of, meaning: Between the shipment and its project, in that comment }, fromArtefact: { value: From the artefact, meaning: Opens the comment that names the nodes the file comes from (ci 0.7.0) }, andSettings: { value: and its settings, meaning: Before the decision of its settings, in that comment }, declaredIn: { value: declared in, meaning: Before the file that declares them, in that comment }, edit: { value: Do not edit: change those nodes, then ship., meaning: The comment that says where to change it }, named: { value: ·, meaning: Between the job and the shipment, in the workflow's name }, separator: { value: /, meaning: Separates the directories of a path, in a workflow }, allFiles: { value: **, meaning: After a directory: every file under it, as the patterns of actions/attest read it }, passing: { value: 1, meaning: How many days GitHub keeps the evidence a stage passes to the next, when the settings keep none }, approver: { value: who="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[] | select(.state == "approved")][0].user.login // empty')", meaning: Who approved the job's environment, by their login on GitHub (gh api; the REST API's approvals of a workflow run) }, approved: { value: test -n "$who", meaning: Fails when nobody approved it: an environment GitHub made without reviewers lets a job run unapproved }, approverVariable: { value: $who, meaning: The variable that holds who approved it }, deployment: { value: deployment, meaning: The name of the step that deploys the site, whose address is recorded after it } }
-- Parameters: { standard: github.GitHubActions, yaml: yaml.YamlDocument, npm: npm.Npm, actions: github.PinnedActions, ways: github.MergeWays, kept: std/repository.EvidenceArtefacts, site: github.PagesActions }
+- Parameters: { standard: github.GitHubActions, yaml: yaml.YamlDocument, npm: npm.Npm, actions: github.PinnedActions, merging: std/repository.Merging, kept: std/repository.EvidenceArtefacts, site: github.PagesActions }
 - Examples: { input: { shipment: Preview, title: A preview, project: apps/poselia, command: ../../trame.sh, ship, Preview, --by, for: --for, file: .github/workflows/poselia-preview.yml, toRoot: ../.., installs: ., apps/poselia, prepares: { dir: apps/poselia, run: npx playwright install --with-deps chromium }, delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts }, then: { shipment: PublicVersion, title: A public version, project: apps/poselia, command: ../../trame.sh, ship, PublicVersion, --by, for: --for, file: .github/workflows/poselia-preview.yml, toRoot: ../.., installs: ., apps/poselia, prepares: , delivers: { artifact: PageFile, path: apps/poselia/dist/poselia.html }, evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } } }, { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, attest: true, stages: { PublicVersion: { job: public, environment: poselia-public, approval: ApprovedForThePublic } } }, output: # Written by trame ship from the graph, for the shipment "A preview" of apps/poselia
 # From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts
 # Do not edit: change those nodes, then ship.
@@ -190,7 +182,7 @@ jobs:
         working-directory: "."
       - run: "./trame.sh ship Preview --by \"${{ github.actor }}\""
         working-directory: "."
- }, { input: { shipment: IntoMain, title: Into the main branch, project: apps/poselia, command: ../../trame.sh, ship, IntoMain, --by, file: .github/workflows/poselia-merge.yml, toRoot: ../.., installs: ., apps/poselia, prepares: , delivers: , evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } }, { on: { pullRequests: main }, job: poselia, alsoInstalls: libs/geometry, apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true, merge: onceItHoldsUnlessDecided } }, output: # Written by trame ship from the graph, for the shipment "Into the main branch" of apps/poselia
+ }, { input: { shipment: IntoMain, title: Into the main branch, project: apps/poselia, command: ../../trame.sh, ship, IntoMain, --by, file: .github/workflows/poselia-merge.yml, toRoot: ../.., installs: ., apps/poselia, prepares: , delivers: , evidence: apps/poselia/evidence, deployed: { command: ../../trame.sh, evidence, verdict: passed, by: --by, url: --url }, review: { command: ../../trame.sh, view, review, --format, md, lock: trame.lock }, from: { artefact: sdlc.TheFile, settings: sdlc.TheSettings, declared: apps/poselia/src/sdlc.ts } }, { on: { pullRequests: main }, job: poselia, alsoInstalls: libs/geometry, apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, pullRequest: { review: true } }, output: # Written by trame ship from the graph, for the shipment "Into the main branch" of apps/poselia
 # From the artefact sdlc.TheFile and its settings sdlc.TheSettings declared in apps/poselia/src/sdlc.ts
 # Do not edit: change those nodes, then ship.
 name: "poselia · Into the main branch"
@@ -280,7 +272,7 @@ jobs:
         working-directory: "."
  }
 - Defined by: GitHub Actions
-- Depends on: GitHub Actions, A YAML document, npm, The actions a workflow uses, How a pull request is merged, The actions that publish a site
+- Depends on: GitHub Actions, A YAML document, npm, The actions a workflow uses, The actions that publish a site
 
 ### The actions that publish a site
 
@@ -515,12 +507,30 @@ Release · `R0_9_0`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: ci, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: ci, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
+
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: trame
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: A shipment runs elsewhere as it runs here
+- Applied by: Merged once it holds, unless people decided
+
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: trame
+- In: Local
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -548,7 +558,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -621,9 +631,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.43.0
+- Version: 0.44.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.43.0
+- Its path: ../std/releases/0.44.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

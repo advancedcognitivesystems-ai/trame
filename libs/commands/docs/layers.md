@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 7 December 2026, ordered by distance to the goals.*
+*The graph in force on 8 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -84,21 +84,23 @@ flowchart TB
     n64["Its callers identified<br/><small>Obligation</small>"]:::neutral
     n65["Its code verified<br/><small>Obligation</small>"]:::neutral
     n66["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n67["The next version<br/><small>Shipment</small>"]:::unknown
-    n68["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n69["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n70["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n71["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n72["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n73["The commands of every project<br/><small>Artefact</small>"]:::unknown
-    n74["How a version is made<br/><small>Policy</small>"]:::neutral
+    n67["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n68["The next version<br/><small>Shipment</small>"]:::unknown
+    n69["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n70["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n71["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n72["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n73["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n74["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n75["The commands of every project<br/><small>Artefact</small>"]:::unknown
+    n76["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Commands · What it takes"]
-    n75["Browser<br/><small>Environment</small>"]:::neutral
-    n76["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n77["Local<br/><small>Environment</small>"]:::neutral
-    n78["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n79["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n77["Browser<br/><small>Environment</small>"]:::neutral
+    n78["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n79["Local<br/><small>Environment</small>"]:::neutral
+    n80["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n81["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   n0 -->|Serves| n24
   n0 -->|Part of| n2
@@ -267,31 +269,34 @@ flowchart TB
   n64 -->|Serves| n24
   n65 -->|Serves| n24
   n66 -->|Serves| n24
-  n67 -->|Ships| n73
-  n67 -->|Follows the policy| n74
-  n68 -->|Serves| n24
-  n70 -->|Runs elsewhere| n67
-  n70 -->|Its writer's settings| n69
-  n71 -->|Serves| n24
-  n72 -->|Ships| n70
-  n74 -->|Its obligations| n65
-  n74 -->|Its obligations| n71
-  n74 -->|Its obligations| n66
-  n74 -->|Its obligations| n68
-  n74 -->|Its obligations| n64
-  n76 -->|Chooses| n10
-  n76 -->|Chooses| n0
-  n76 -->|Chooses| n12
-  n76 -->|Chooses| n13
-  n76 -->|Chooses| n8
-  n76 -->|Chooses| n7
-  n76 -->|Chooses| n4
-  n76 -->|Takes| n16
-  n76 -->|In| n77
-  n78 -->|In| n75
-  n79 -->|Serves| n24
-  n79 -->|Applied by| n76
-  n79 -->|Applied by| n78
+  n67 -->|Serves| n24
+  n67 -->|Applied by| n69
+  n68 -->|Ships| n75
+  n68 -->|Follows the policy| n76
+  n69 -->|In| n79
+  n70 -->|Serves| n24
+  n72 -->|Runs elsewhere| n68
+  n72 -->|Its writer's settings| n71
+  n73 -->|Serves| n24
+  n74 -->|Ships| n72
+  n76 -->|Its obligations| n65
+  n76 -->|Its obligations| n73
+  n76 -->|Its obligations| n66
+  n76 -->|Its obligations| n70
+  n76 -->|Its obligations| n64
+  n78 -->|Chooses| n10
+  n78 -->|Chooses| n0
+  n78 -->|Chooses| n12
+  n78 -->|Chooses| n13
+  n78 -->|Chooses| n8
+  n78 -->|Chooses| n7
+  n78 -->|Chooses| n4
+  n78 -->|Takes| n16
+  n78 -->|In| n79
+  n80 -->|In| n77
+  n81 -->|Serves| n24
+  n81 -->|Applied by| n78
+  n81 -->|Applied by| n80
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

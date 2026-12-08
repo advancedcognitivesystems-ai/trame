@@ -1,8 +1,8 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 7 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 8 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **11 architecture decisions, 4 held by the nodes that apply them**
+> **12 architecture decisions, 5 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -13,6 +13,7 @@
 | [A page first, the phones after](principles.md#PageFirst) | **unknown** | [The browser's realizations](app.md#InTheBrowser), [Poselia's page](app.md#PoseliaPage), [Poselia in a browser](architecture.md#PoseliaApp), [The page opens](sdlc.md#PageOpens) |
 | [The app is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [The app in memory](scenarios.md#InMemory) |
 | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | **held** | [Kept in the preferences of the device](settings.md#KeptOnTheDevice) |
+| [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [The evidence of a run on GitHub comes back](sdlc.md#RunsComeBack) | **unknown** | [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine), [Where Poselia's runs are brought back from](sdlc.md#OurBringingBack) |
 | [The SDLC is in the graph](sdlc.md#SdlcInTheGraph) | **unknown** | [Each decision of architecture serves the product](sdlc.md#AdrsServeTheProduct), [Code serves the product](sdlc.md#CodeServesTheProduct), [The content, reviewed](sdlc.md#ContentReviewed), [On a phone](sdlc.md#OnAPhone), [On the machine](sdlc.md#OnTheMachine), [Open the page](sdlc.md#OpenThePage), [The page opens](sdlc.md#PageOpens), [Place the page](sdlc.md#PlaceThePage), [A preview](sdlc.md#Preview), [The preview's script](sdlc.md#PreviewScript), [The preview's workflow](sdlc.md#PreviewWorkflow), [A public version](sdlc.md#PublicVersion), [The files that run it elsewhere](sdlc.md#RunnersWritten), [The SDLC in memory](sdlc.md#SdlcInMemory) |
 | [The machine is asked first](sdlc.md#MachineAskedFirst) | **unknown** | [The machine has what Poselia needs](sdlc.md#MachineAsked), [What the machine must have](sdlc.md#WhatTheMachineMustHave) |
@@ -164,11 +165,32 @@ Consequences: A version that changes what is kept migrates it as the entity says
 
 ## Poselia · SDLC
 
+<a id="MergedByPeopleWhenTheyDecided"></a>
+
+### What people decided is merged by a person
+
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:720` · status: **held** · published
+
+A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+
+Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+
+Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+
+| Rejected | Why |
+|---|---|
+| Merged by GitHub whatever it changes | what people decided would reach main without a person |
+| Merged by a person, always | each pull request would wait for a person, even one that changes nothing people decided |
+
+- Decided by: ghalaax
+- Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
+- Applied by: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
+
 <a id="RunsComeBack"></a>
 
 ### The evidence of a run on GitHub comes back
 
-`RunsComeBack` · `src/sdlc.ts:788` · status: **unknown** · published
+`RunsComeBack` · `src/sdlc.ts:812` · status: **unknown** · published
 
 What the preview and the public version record on GitHub (the approval, the checks, the deployment) is brought back into Poselia's evidence by std's bring-back, then reaches main by a pull request.
 
@@ -188,7 +210,7 @@ Consequences: After a run, bring-back <run> adds what it recorded, refused unles
 
 ### The SDLC is in the graph
 
-`SdlcInTheGraph` · `src/sdlc.ts:803` · status: **unknown** · published
+`SdlcInTheGraph` · `src/sdlc.ts:827` · status: **unknown** · published
 
 What makes a version of Poselia available is declared with the rest: its artefact, the checks and the review it requires and who signs them, the programs that check and deploy it, tested in memory; trame ship runs it and keeps the evidence. The rules of the graph are rules of the std library, applied with their parameters.
 
@@ -209,7 +231,7 @@ Consequences: trame ship refuses a version while a check, a review or a scenario
 
 ### The machine is asked first
 
-`MachineAskedFirst` · `src/sdlc.ts:824` · status: **unknown** · published
+`MachineAskedFirst` · `src/sdlc.ts:848` · status: **unknown** · published
 
 Before a version is checked and placed, trame doctor asks the machine it ships from what Poselia needs of it: a question each, an add-on a provider's adapter or libs/machine offers, chosen here with Poselia's decision about its machines.
 

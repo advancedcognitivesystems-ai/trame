@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -2001,10 +2001,10 @@ Package · `ContinuousIntegration`
 
 - Owner: trame
 - Name: ci
-- Version: 0.12.0
+- Version: 0.13.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ci/releases/0.12.0
+- Its path: ci/releases/0.13.0
 - Serves: A single source of truth
 
 ### Grammar of CSS
@@ -2125,10 +2125,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.43.0
+- Version: 0.44.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.43.0
+- Its path: std/releases/0.44.0
 - Serves: A single source of truth
 
 ### tsx
@@ -5665,7 +5665,7 @@ Decision · `OurMachines`
 Decision · `PullRequestsOnGitHub`
 
 - Decided by: trame
-- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false, merge: onceItHoldsUnlessDecided } }
+- Value: { on: { pullRequests: main }, job: trame, alsoInstalls: apps/poselia, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 30 }, runner: github-actions, pullRequest: { review: false } }
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person; The review of the branch, Trame publishes nothing yet: its graph is published once the plan is done
 
 ### The repository's projects
@@ -5705,6 +5705,17 @@ Decision · `TheRepository`
 
 - Decided by: trame
 - Value: { name: advancedcognitivesystems-ai/trame }
+
+### What people decided is merged by a person
+
+Architecture decision · `MergedByPeopleWhenTheyDecided` · **held**
+
+- Decided by: trame
+- Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+- Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+- Rejected: Merged by GitHub whatever it changes, what people decided would reach main without a person; Merged by a person, always, each pull request would wait for a person, even one that changes nothing people decided
+- Serves: A specification that runs
+- Applied by: Merged once it holds, unless people decided
 
 ### One site, made from the graphs
 
@@ -5756,9 +5767,9 @@ Function · `OurPropagation` · **held**
 Function · `OurPullRequests` · **held**
 
 - Owner: trame
-- Parameters: { repository: sdlc.TheRepository, main: sdlc.MainBranch, workflow: sdlc.PullRequestsOnGitHub, layout: conventions.Layout, projects: sdlc.RepositoryProjects, ways: ci/github.MergeWays }
+- Parameters: { repository: sdlc.TheRepository, main: sdlc.MainBranch, layout: conventions.Layout, projects: sdlc.RepositoryProjects }
 - Serves: A specification that runs
-- Depends on: Trame's repository, How the repository merges into main, How a pull request is checked on GitHub, Project layout, The repository's projects
+- Depends on: Trame's repository, How the repository merges into main, Project layout, The repository's projects
 
 ### How Trame's site is made
 
@@ -5866,6 +5877,13 @@ Technical choice · `OurSettingsInTheScenarios` · **held**
 - Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made
 - In: Test
 
+### Merged once it holds, unless people decided
+
+Technical choice · `OurWayOfMerging` · **held**
+
+- Decided by: trame
+- In: Local, A session of Claude Code
+
 ### The repository's work on a machine
 
 Technical choice · `RepositoryWorkOnAMachine` · **unknown**
@@ -5935,10 +5953,10 @@ Scenario · `OpeningTheGraphPage` · **held**
 Scenario · `OurCommandsSettled` · **held**
 
 - Owner: trame
-- Parameters: { pulls: std/commands.PullRequestSettings, carried: std/commands.PropagationSettings, site: std/commands.SiteSettings, files: sdlc.SiteFiles, parts: sdlc.SiteParts, repository: sdlc.TheRepository, main: sdlc.MainBranch, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, day: platform.TestDay, workflow: sdlc.PullRequestsOnGitHub, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
+- Parameters: { pulls: std/commands.PullRequestSettings, carried: std/commands.PropagationSettings, site: std/commands.SiteSettings, files: sdlc.SiteFiles, parts: sdlc.SiteParts, repository: sdlc.TheRepository, main: sdlc.MainBranch, projects: sdlc.RepositoryProjects, layout: conventions.Layout, line: conventions.TrameCommands, day: platform.TestDay, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
 - Verifies: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made
 - In: Test
-- Depends on: The repository's site, What the repository's site holds, Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, How a pull request is checked on GitHub, Messages of the scenarios
+- Depends on: The repository's site, What the repository's site holds, Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, Messages of the scenarios
 
 ### The repository is set as the graph decides
 
@@ -5976,7 +5994,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -5993,7 +6011,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6097,7 +6115,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

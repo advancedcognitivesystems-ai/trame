@@ -681,3 +681,16 @@ export const R0_43_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.44.0
+ */
+export const R0_44_0 = release({
+  owner: "trame",
+  version: "0.44.0",
+  date: "2026-12-08",
+  what: "The way a pull request merges is a strategy: the port Merging and its three ways, which pull-request asks (the primary rule)",
+  fingerprint: "528effe854138eaa",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

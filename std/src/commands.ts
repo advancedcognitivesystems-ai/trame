@@ -7,12 +7,10 @@ import { entryPoint, command } from "#trame/kinds/entry-point"
 import { catalog } from "#trame/kinds/catalog"
 import { decision } from "#trame/kinds/decision"
 import { adr } from "#trame/kinds/adr"
-import { MergeWays } from "#ci/github"
-import type { MergeWay } from "#ci/github"
 import { ChosenCommands } from "./product"
 import { TheOperators } from "./access"
 import { ProgramCommands, Files, ProgramRuns, CommandLanguage } from "./tooling"
-import { Branches, PullRequests, Runs, GitHubPagesSite } from "./repository"
+import { Branches, PullRequests, Runs, GitHubPagesSite, Merging } from "./repository"
 import type { MergeMethod } from "./repository"
 import { ExitStatus, Posix } from "./system"
 import { Counts, Sequences, Texts, ValueTypes } from "./algebra"
@@ -43,8 +41,6 @@ export interface PullRequestWay {
   readonly base: string
   /** How it is merged. */
   readonly method: MergeMethod
-  /** Whether GitHub merges it once it holds (a word of ci's MergeWays). */
-  readonly merge: MergeWay
   /** The file a project freezes what people decide in. */
   readonly lock: string
   /** The repository's projects, by their name and directory from its root: a lock changed in one is what people decided. */
@@ -182,7 +178,7 @@ export const OpenPullRequest = entryPoint({
   serves: [ChosenCommands],
   trigger: command("pull-request"),
   deps: {
-    settings: PullRequestSettings, branches: Branches, pulls: PullRequests, ways: MergeWays, say: CommandWords, exit: ExitStatus, counts: Counts,
+    settings: PullRequestSettings, branches: Branches, pulls: PullRequests, merging: Merging, say: CommandWords, exit: ExitStatus, counts: Counts,
     posix: Posix, texts: Texts,
   },
   body: code.file("./code/commands/open-pull-request.ts"),

@@ -1,17 +1,15 @@
 // trame pull-request "Title" ["What it changes"]: the branch checked out pushed, its pull request opened into the base
 // (or the one open found), saying which projects it changes and whether it changes what people decided (a project's
-// lock); GitHub then asked to merge it once it holds, unless the way decided keeps that for a person.
+// lock); GitHub then asked to merge it once it holds, unless the project's way of merging keeps that for a person.
 
 import type { BodyOf } from "#trame/kernel"
 import type { OpenPullRequest } from "../../commands"
-import type { MergeWay } from "#ci/github"
 
-const body: BodyOf<typeof OpenPullRequest> = ({ settings, branches, pulls, ways, say, exit, counts, posix, texts }) => async (req) => {
+const body: BodyOf<typeof OpenPullRequest> = ({ settings, branches, pulls, merging, say, exit, counts, posix, texts }) => async (req) => {
   const [title, description] = (req.body as { args: readonly string[] }).args
   const refused = (line: string) => ({ status: exit.failure, body: [line] })
   if (!title) return refused(say.pullRequestUsage())
-  const { repository, base, method, merge, lock, projects } = settings
-  const [byHand, onceItHolds] = ways as readonly MergeWay[]
+  const { repository, base, method, lock, projects } = settings
   const branch = await branches.current()
   if (branch === undefined) return refused(say.noBranch())
   if (branch === base) return refused(say.onTheBase(base))
@@ -34,11 +32,10 @@ const body: BodyOf<typeof OpenPullRequest> = ({ settings, branches, pulls, ways,
   const made = found ?? (await pulls.open(repository, { title, head: branch, base, body: say.pullRequestBody(description ?? texts.empty, names, decided) }))
   if (!made) return refused(say.openRefused())
   const lines = [found ? say.alreadyOpen(made.number, made.url) : say.opened(made.number, made.url)]
-  // GitHub merges it once it holds when the way says so: always, or unless it changes what people decided.
-  const automatic = merge === onceItHolds || (merge !== byHand && counts.isEmpty(decided))
-  if (counts.any(decided) && merge !== onceItHolds) lines.push(say.decided(decided))
-  else if (merge === byHand) lines.push(say.byHand())
-  if (automatic) lines.push((await pulls.mergeOnceItHolds(repository, made.number, method)) ? say.mergesOnceItHolds(method) : say.mergeRefused())
+  // GitHub merges it once it holds, unless the project's way keeps it for a person: then, why.
+  const kept = merging.byAPerson(decided)
+  if (kept) lines.push(counts.any(decided) ? say.decided(decided) : say.byHand())
+  else lines.push((await pulls.mergeOnceItHolds(repository, made.number, method)) ? say.mergesOnceItHolds(method) : say.mergeRefused())
   return { status: exit.success, body: lines }
 }
 

@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 7 December 2026, and what they own.*
+*What each person must decide, settle or watch on 8 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 346 |
+| trame | 0 | 0 | 5 | 364 |
 
 <a id="trame"></a>
 
@@ -13,6 +13,8 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |
 
@@ -176,6 +178,7 @@
 | [Version 0.41.1](releases.md#R0_41_1) | Release |  |
 | [Version 0.42.0](releases.md#R0_42_0) | Release |  |
 | [Version 0.43.0](releases.md#R0_43_0) | Release |  |
+| [Version 0.44.0](releases.md#R0_44_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
@@ -201,7 +204,12 @@
 | [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
 | [GitHub's runs and attestations](repository.md#GitHubRunsCli) | Standard |  |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
+| [Merged by a person](repository.md#MergedByAPerson) | Function | **held** |
+| [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | Function | **held** |
+| [Merged when it holds](repository.md#MergedWhenItHolds) | Function | **held** |
 | [How GitHub merges a pull request](repository.md#MergeMethods) | Vocabulary |  |
+| [How a pull request is merged](repository.md#Merging) | Port |  |
+| [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | Architecture decision | **held** |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
@@ -231,9 +239,11 @@
 | [The standard output](running.md#StandardOutput) | Implementation |  |
 | [The clock](running.md#TheClock) | Port |  |
 | [Timers](running.md#Waiting) | Port |  |
+| [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) | Technical choice | **held** |
 | [Who calls, kept in memory](scenarios.md#CallerKeptInMemory) | Scenario | **held** |
 | [The device, in memory](scenarios.md#DeviceInMemory) | Scenario | **held** |
 | [Seeded draws keep their promise](scenarios.md#DrawsKeepTheirPromise) | Scenario | **held** |
+| [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | Architecture decision | **held** |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | Technical choice | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
@@ -241,7 +251,13 @@
 | [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
 | [The languages read by the engine](scenarios.md#LanguagesRead) | Scenario | **held** |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | Scenario | **held** |
+| [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | Scenario | **held** |
 | [A pull request merged once it holds](scenarios.md#MergedOnceItHolds) | Scenario | **held** |
+| [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | Scenario | **held** |
+| [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed) | Scenario | **held** |
+| [Merged by a person](scenarios.md#MergingByAPerson) | Environment |  |
+| [What the scenarios of merging check](scenarios.md#MergingChecks) | Message catalog |  |
+| [Ways of merging, played](scenarios.md#MergingSamples) | Decision |  |
 | [A version carried across the projects](scenarios.md#PropagatedInOrder) | Scenario | **held** |
 | [A pull request opened](scenarios.md#PullRequestOpened) | Scenario | **held** |
 | [Read by the engine that builds](scenarios.md#ReadInTheEngine) | Technical choice | **held** |
@@ -261,17 +277,21 @@
 | [Test](scenarios.md#Test) | Environment |  |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | Scenario | **held** |
 | [Waiting on the machine](scenarios.md#WaitingAsAPersonWould) | Technical choice | **held** |
+| [Merged when it holds](scenarios.md#WhenItHolds) | Environment |  |
+| [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed) | Technical choice | **held** |
 | [Its callers identified](sdlc.md#CallersIdentified) | Obligation |  |
 | [Its data reviewed](sdlc.md#DataReviewed) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Its functions verified](sdlc.md#FunctionsVerified) | Obligation |  |
+| [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
+| [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [Its rules held](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The standard library](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Exit status](system.md#ExitStatus) | Standard |  |
