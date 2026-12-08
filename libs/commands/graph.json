@@ -476,9 +476,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "154",
+        "version": "155",
         "joins": "language",
-        "at": "../../generations/g154"
+        "at": "../../generations/g155"
       },
       "diagnostics": []
     },
@@ -505,9 +505,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.44.0",
+        "version": "0.45.0",
         "joins": "library",
-        "at": "../../std/releases/0.44.0"
+        "at": "../../std/releases/0.45.0"
       },
       "diagnostics": []
     },
@@ -1514,7 +1514,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:122",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -1524,9 +1524,7 @@
         "path": "../../.github/workflows/commands-pull-request.yml",
         "code": "3c7ee8ae"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1543,7 +1541,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:136",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1556,9 +1554,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1573,7 +1569,7 @@
       },
       "result": {
         "path": "src",
-        "code": "cc339734"
+        "code": "2dbf7d11"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

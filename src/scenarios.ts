@@ -265,10 +265,7 @@ export const KindLaws = scenario({
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
-  value: {
-    "graph.json": "g155: std's TypeScript answers the check of branches, which the engine in place does not keep (answer-unkept) and the candidate does",
-    "snapshot.json": "g155: the same, in the snapshot",
-  },
+  value: {},
 })
 
 /**

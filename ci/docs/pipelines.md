@@ -35,13 +35,13 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The library of writers](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 5 December 2026 by claude  |
+| 1 | produce | [The library of writers](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 8 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The library of writers](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 5 December 2026 by claude  |
+| 3 | prove | [The library of writers](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 8 December 2026 by claude  |
 | 4 | prove | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | the shipment | **held** |  |
 | 5 | prove | [A script of Bash](shell.md#ShellScript) | — | the shipment | **held** |  |
 | 6 | prove | [A YAML document](yaml.md#YamlDocument) | — | the shipment | **held** |  |
-| 7 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 5 December 2026 by claude `evidence/shipments/NextVersion-2026-12-05-8e95fcb2.json` |
+| 7 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 8 December 2026 by claude `evidence/shipments/NextVersion-2026-12-08-e03d4d0a.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -49,15 +49,15 @@ flowchart TB
 
 ## The files that run it elsewhere
 
-> **The files that run it elsewhere does not ship yet: 1 of 2 obligations holds.**
+> **The files that run it elsewhere ships: every obligation holds.**
 
 For the target repository.
 
 ```mermaid
 flowchart TB
-  n0["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+  n0["The pull requests' workflow<br/><small>Artefact</small>"]:::held
   n1["A workflow of GitHub Actions<br/><small>Syntax element</small>"]:::held
-  n2["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+  n2["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
   n0 -->|Produced by| n1
   n2 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
@@ -71,9 +71,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../.github/workflows/ci-pull-request.yml` | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | **unknown** | 7 December 2026 by claude  |
+| 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../.github/workflows/ci-pull-request.yml` | [A workflow of GitHub Actions](github.md#GitHubWorkflow) | — | **held** | 8 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** | 7 December 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-07-1de62f63.json` |
+| 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 8 December 2026 by claude  |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 8 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-08-99d96817.json` |
 
 `trame ship RunnersWritten --by <name>`

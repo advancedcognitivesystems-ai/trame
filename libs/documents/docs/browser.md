@@ -282,6 +282,11 @@ The document the page writes in and hears, and what it asks of the window around
 
 Draws the explorer of a graph too large to be read whole, where the engine left its place: the map of its layers, or one node and its neighbours, with the bar that moves in it. Pure: the page keeps where each explorer is.
 
+44 branches:
+
+- Data: 40
+- Own workings: 4
+
 - Owner: trame
 - Parameters: `html` ← [HTML](../.trame/std/docs/html.md#Html) · `svg` ← [SVG](../.trame/std/docs/html.md#Svg) · `aria` ← [WAI-ARIA](../.trame/std/docs/html.md#Aria) · `css` ← [CSS](../.trame/std/docs/html.md#Css) · `page` ← [The page](page.md#ThePage) · `markup` ← [Documents in the page](markup.md#DocumentMarkup) · `figures` ← [Figures in the page](markup.md#FigureMarkup) · `explorer` ← [The explorer of a graph](markup.md#ExplorerMarkup) · `drawing` ← [Drawing of the explorer](appearance.md#ExplorerDrawing) · `element` ← [HTML element](html.md#HtmlElement) · `start` ← [Start tag](html.md#HtmlStartTag) · `empty` ← [Self-closing tag](html.md#SelfClosingTag) · `path` ← [Path data](html.md#PathData) · `declaration` ← [Declaration](html.md#CssDeclaration) · `escape` ← [Escaped text](html.md#EscapedText) · `common` ← [Common rendering](rendering.md#Common) · `words` ← [Words of the page](page.md#PageWords) · `messages` ← [Words of the renderers](rendering.md#RenderingMessages) · `punctuation` ← [Punctuation](language.md#Punctuation) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/rendering/explorer.ts` (typescript)
@@ -301,6 +306,14 @@ Draws the explorer of a graph too large to be read whole, where the engine left 
 When the page loads: the state of the compilation, the dates, the navigation, then the document the person was on, in the rendering they chose; the graph comes packed in an exported page, or from trame dev at each compilation.
 
 Triggered by `the loading of the page`
+
+166 branches:
+
+- Rule: 14
+- Data: 68
+- Decided: 3
+- Answer: 1
+- Own workings: 80
 
 - Owner: trame
 - Parameters: `window` ← [Window of the page](#PageWindow) · `memory` ← [Memory of the page](#PageMemory) · `feed` ← [Feed of the graph](#GraphFeed) · `unpacking` ← [Decompression](#Decompression) · `amendments` ← [Amendments from the page](#PageAmendments) · `evidence` ← [Evidence from the page](#PageEvidence) · `explorer` ← [Explorer of a graph](#ExplorerFigures) · `common` ← [Common rendering](rendering.md#Common) · `page` ← [The page](page.md#ThePage) · `regions` ← [Regions of the page](page.md#PageRegions) · `modes` ← [The renderings of a document](page.md#RenderingModes) · `highlighting` ← [Files for tools in the page](page.md#MachineHighlighting) · `markup` ← [Documents in the page](markup.md#DocumentMarkup) · `around` ← [Around the documents](markup.md#AroundMarkup) · `explorerMarkup` ← [The explorer of a graph](markup.md#ExplorerMarkup) · `drawing` ← [Drawing of the explorer](appearance.md#ExplorerDrawing) · `ids` ← [Names of the documents](rendering.md#DocumentIds) · `slots` ← [Places in a sentence](rendering.md#SentenceSlots) · `punctuation` ← [Punctuation](language.md#Punctuation) · `language` ← [The language of the documents](language.md#DocumentLanguage) · `html` ← [HTML](../.trame/std/docs/html.md#Html) · `aria` ← [WAI-ARIA](../.trame/std/docs/html.md#Aria) · `events` ← [UI events](../.trame/std/docs/web.md#UiEvents) · `view` ← [CSSOM View](../.trame/std/docs/web.md#CssomView) · `iso` ← [ISO 8601 dates](../.trame/std/docs/measures.md#Iso8601) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `element` ← [HTML element](html.md#HtmlElement) · `escape` ← [Escaped text](html.md#EscapedText) · `attribute` ← [Attribute selector](html.md#AttributeSelector) · `presence` ← [Attribute presence](html.md#AttributePresence) · `selectors` ← [Selector list](html.md#SelectorList) · `classSelector` ← [Class selector](html.md#ClassSelector) · `words` ← [Words of the page](page.md#PageWords) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
@@ -362,6 +375,10 @@ Posted as JSON to trame dev's address of evidence, which records it as trame evi
 
 The graph an exported page carries and the mode of trame dev, in the globals the page's scripts assign; in trame dev, the last graph and the stream of compilations, at the addresses of the service.
 
+3 branches:
+
+- Decided: 3
+
 - Owner: trame
 - Parameters: `page` ← [The page](page.md#ThePage) · `service` ← [What trame dev serves](page.md#DevService) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
 - Body: `./code/browser/feed.ts` (typescript)
@@ -375,6 +392,11 @@ The graph an exported page carries and the mode of trame dev, in the globals the
 `BrowserMemory` · `src/browser.ts:182`
 
 The person's place, in the storage of the page's origin, under the name the page decides.
+
+3 branches:
+
+- Decided: 1
+- Answer: 2
 
 - Owner: trame
 - Parameters: `page` ← [The page](page.md#ThePage)

@@ -9,14 +9,14 @@ import { AskedOnce } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "154", joins: "language", at: "../../generations/g154", serves: [AskedOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "155", joins: "language", at: "../../generations/g155", serves: [AskedOnce] })
 
 /**
  * std
  * The library the questions are written with: its extension point MachineNeeds, which they realize, and what it says
  * of the platform and of Git.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.44.0", joins: "library", at: "../../std/releases/0.44.0", serves: [AskedOnce] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.45.0", joins: "library", at: "../../std/releases/0.45.0", serves: [AskedOnce] })
 
 /**
  * The library of continuous integration

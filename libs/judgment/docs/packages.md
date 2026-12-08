@@ -76,13 +76,13 @@ The documents' renderers and page, which the library takes.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `154`
+- Version: `155`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g154`
+- Its path: `../../generations/g155`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
@@ -117,13 +117,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards its seal cites.
 
 - Name: `std`
-- Version: `0.44.0`
+- Version: `0.45.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.44.0`
+- Its path: `../../std/releases/0.45.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

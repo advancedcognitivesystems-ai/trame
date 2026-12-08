@@ -143,6 +143,11 @@ What a rule of a product that guards an entry point is (C7, part 2): given who c
 
 The caller identified, then the identities the audience carries and the roles it admits checked: refused as HTTP says (401 nobody identified, 403 an identity or a role missing). Within the caller's scope, the rules that guard the entry point (since access 0.2.0) are asked in their order, each giving its effect when it applies, NotApplicable when it does not, Indeterminate when it fails; their decisions combine as the product's strategy says, and anything but Permit refuses the call (403). Then the body runs for that caller, within their scope.
 
+9 branches:
+
+- Data: 7
+- Answer: 2
+
 - Owner: trame
 - Parameters: `identification` ← [Who calls](identification.md#Identification) · `scope` ← [Who calls](../.trame/std/docs/access.md#TheCaller) · `combining` ← [How rules combine](combining.md#Combining) · `xacml` ← [XACML 3.0](combining.md#Xacml) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `say` ← [What the admission says](words.md#AccessWords)
 - Body: inline, in the declaration

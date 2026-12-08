@@ -433,9 +433,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "154",
+        "version": "155",
         "joins": "language",
-        "at": "../../generations/g154"
+        "at": "../../generations/g155"
       }
     },
     {
@@ -458,9 +458,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.44.0",
+        "version": "0.45.0",
         "joins": "library",
-        "at": "../../std/releases/0.44.0"
+        "at": "../../std/releases/0.45.0"
       }
     },
     {
@@ -1116,7 +1116,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -1135,7 +1135,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"

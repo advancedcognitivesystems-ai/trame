@@ -87,6 +87,11 @@ The settings of the questions: what the project requires of its machine, which a
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 2 branches of the code:
+
+- [Node, recent enough](#NodeRecentEnough), `src/code/node-recent-enough.ts:12`, Answer, `holds`
+- [The system, one the project runs on](#SystemSupported), `src/code/system-supported.ts:12`, Answer, `holds`
+
 - Owner: trame
 - Used by: [Node, recent enough](#NodeRecentEnough), [The system, one the project runs on](#SystemSupported)
 
@@ -127,6 +132,10 @@ The settings of the questions: what the project requires of its machine, which a
 
 Asks Git which it is: it answers when it is installed, as the pull requests and the propagation need it.
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
 - Parameters: `git` ← [Git's command line](../.trame/std/docs/repository.md#GitCommandLine) · `cli` ← [Node.js command line and child processes](../.trame/std/docs/system.md#NodeCli) · `events` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `words` ← [What the questions say](#MachineWords)
 - Body: `./code/git-installed.ts` (typescript)
@@ -140,6 +149,10 @@ Asks Git which it is: it answers when it is installed, as the pull requests and 
 
 Asks the version of Node that runs the engine: its major at least the one the project needs.
 
+1 branch:
+
+- Answer: 1
+
 - Owner: trame
 - Parameters: `settings` ← [What the machine runs](#WhatTheMachineRuns) · `versioning` ← [Semantic versioning](../.trame/std/docs/measures.md#SemanticVersioning) · `words` ← [What the questions say](#MachineWords)
 - Body: `./code/node-recent-enough.ts` (typescript)
@@ -152,6 +165,10 @@ Asks the version of Node that runs the engine: its major at least the one the pr
 `SystemSupported` · `src/machine.ts:77`
 
 Asks the system the machine runs, as Node names it, among those the project runs on.
+
+1 branch:
+
+- Answer: 1
 
 - Owner: trame
 - Parameters: `settings` ← [What the machine runs](#WhatTheMachineRuns) · `words` ← [What the questions say](#MachineWords)

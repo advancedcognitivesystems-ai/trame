@@ -535,9 +535,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "branches.BranchesOfCode",
@@ -689,9 +687,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.AdoptionSamples",
@@ -749,7 +745,7 @@
           "status": "passed"
         },
         {
-          "name": "The candidate is accepted (  ✓ trame runs g155 |   ✓ reservations runs g155 | Advance succeeded.)",
+          "name": "The candidate is accepted (  ✓ trame runs g156 |   ✓ reservations runs g156 | Advance succeeded.)",
           "status": "passed"
         },
         {
@@ -761,9 +757,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.AdvanceSamples",
@@ -877,9 +871,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.BodySamples",
@@ -948,9 +940,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ComponentAssembled",
@@ -993,9 +983,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ComponentRun",
@@ -1026,9 +1014,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.DeclarationsPublished",
@@ -1062,9 +1048,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.DoctorAsks",
@@ -1099,9 +1083,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.EngineApiGiven",
@@ -1147,9 +1129,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.EvidenceBroughtBack",
@@ -1193,9 +1173,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.EvidenceForSomeone",
@@ -1235,9 +1213,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ExampleOutputRewritten",
@@ -1269,9 +1245,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ExamplesMet",
@@ -1296,9 +1270,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.KindsCarried",
@@ -1336,9 +1308,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.LawsTested",
@@ -1367,9 +1337,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.LibraryCommandRun",
@@ -1402,9 +1370,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.LibraryReleased",
@@ -1450,9 +1416,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ManifestWritten",
@@ -1496,9 +1460,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.PackagesAudited",
@@ -1528,9 +1490,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.PackagesUpgraded",
@@ -1562,9 +1522,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.PageAsTheProjectAssemblesIt",
@@ -1589,9 +1547,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.PageDelivered",
@@ -1621,9 +1577,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.PersonSamples",
@@ -1667,9 +1621,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ProjectCommandRun",
@@ -1725,9 +1677,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ProjectRepaired",
@@ -1769,9 +1719,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ProjectSamples",
@@ -1935,9 +1883,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.PublishedValueChanged",
@@ -1975,9 +1921,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.RegistryFilled",
@@ -2006,9 +1950,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.RewritingSamples",
@@ -2123,9 +2065,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.StagesShipped",
@@ -2173,9 +2113,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.TerraformModulesChecked",
@@ -2213,9 +2151,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.TerraformSamples",
@@ -2290,9 +2226,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ViewSamples",
@@ -2334,9 +2268,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Advance",
@@ -2399,9 +2331,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Amend",
@@ -2430,9 +2360,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Amending",
@@ -2462,9 +2390,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Assemble",
@@ -2492,9 +2418,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Assembler",
@@ -2518,9 +2442,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Audit",
@@ -2558,9 +2480,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.CommandOrView",
@@ -2605,9 +2525,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Deliver",
@@ -2648,9 +2566,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Doctor",
@@ -2677,9 +2593,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.EvidenceBringing",
@@ -2703,9 +2617,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.EvidenceGiving",
@@ -2728,9 +2640,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ExampleRewriting",
@@ -2753,9 +2663,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Examples",
@@ -2787,9 +2695,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Help",
@@ -2820,9 +2726,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Init",
@@ -2884,9 +2788,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Preparation",
@@ -2939,9 +2841,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ProjectCommands",
@@ -2961,9 +2861,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ProjectPage",
@@ -2990,9 +2888,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Publish",
@@ -3023,9 +2919,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.RecordEvidence",
@@ -3055,9 +2949,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ReferencesModule",
@@ -3086,9 +2978,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Registry",
@@ -3120,9 +3010,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Release",
@@ -3175,9 +3063,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.RenderView",
@@ -3200,9 +3086,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Run",
@@ -3228,9 +3112,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Ship",
@@ -3280,9 +3162,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Taking",
@@ -3328,9 +3208,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.TestKinds",
@@ -3361,9 +3239,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Upgrade",
@@ -3402,9 +3278,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.WriteManifest",
@@ -3452,9 +3326,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "conventions.AmendmentNaming",
@@ -4132,9 +4004,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "delivery.NamesLed",
@@ -4153,9 +4023,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.Asking",
@@ -4170,9 +4038,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.ClockAnswers",
@@ -4190,9 +4056,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.DoctorProbe",
@@ -4266,9 +4130,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.InstallerAnswers",
@@ -4291,9 +4153,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.ProgramsAnswer",
@@ -4315,9 +4175,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.RegistryAnswers",
@@ -4335,9 +4193,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.RunsAnswer",
@@ -4358,9 +4214,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.ServerAnswers",
@@ -4378,9 +4232,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.TimerAnswers",
@@ -4399,9 +4251,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "doctor.TreesAnswer",
@@ -4423,9 +4273,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "documents.DocumentsInOurLanguage",
@@ -4511,9 +4359,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Assembly",
@@ -4542,9 +4388,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.CompilationApi",
@@ -4577,9 +4421,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Compiler",
@@ -4630,9 +4472,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Cycles",
@@ -4650,9 +4490,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.DateBundle",
@@ -4677,9 +4515,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.EditorLeftovers",
@@ -4727,9 +4563,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Fingerprint",
@@ -4775,9 +4609,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Generator",
@@ -4798,9 +4630,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.GraphApi",
@@ -4840,9 +4670,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.JudgedHarder",
@@ -4861,9 +4689,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.KeptRunsScope",
@@ -4933,9 +4759,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.LawsAreRequirements",
@@ -4979,9 +4803,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.MachineOutputs",
@@ -5004,9 +4826,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.PageHistory",
@@ -5053,9 +4873,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Positions",
@@ -5071,9 +4889,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Project",
@@ -5100,9 +4916,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.ProjectRuns",
@@ -5126,9 +4940,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.References",
@@ -5145,9 +4957,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.ShipmentPipeline",
@@ -5167,9 +4977,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.StaticAnalysis",
@@ -5214,9 +5022,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.TheLanguageReceivesTheGraph",
@@ -5282,9 +5088,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Watching",
@@ -5307,9 +5111,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "engine.Wiring",
@@ -5336,9 +5138,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "generations.AcceptCandidate",
@@ -5350,9 +5150,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "generations.AcceptCandidateCriteria",
@@ -5494,9 +5292,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "generations.Releases",
@@ -5548,9 +5344,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "languages.ReadBackWhatIsWritten",
@@ -5578,9 +5372,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.AnswersWithoutCrashingCriteria",
@@ -5622,9 +5414,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.BlockingHoleHasOwnerCriteria",
@@ -5662,9 +5452,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.ClosedResolutionCriteria",
@@ -5701,9 +5489,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.CompleteDeclarationCriteria",
@@ -5749,9 +5535,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.CompleteViewDeclarationCriteria",
@@ -5793,9 +5577,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.HoleHasCodeCriteria",
@@ -5833,9 +5615,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.IntermediateFormatOnlyCriteria",
@@ -5880,9 +5660,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.OrderFreeCriteria",
@@ -5919,9 +5697,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.SameInputSameAnswerCriteria",
@@ -5965,9 +5741,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "laws.UnknownWithoutEvidenceCriteria",
@@ -6012,9 +5786,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "libraries.LibraryOfAModuleCriteria",
@@ -6069,9 +5841,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "libraries.ReleaseIsSettledCriteria",
@@ -6111,9 +5881,7 @@
         },
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.CommandMessages",
@@ -6127,9 +5895,7 @@
         },
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.CompilerMessages",
@@ -6144,9 +5910,7 @@
         },
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.CountsInTheLanguage",
@@ -6174,9 +5938,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.EngineViewWords",
@@ -6190,9 +5952,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.KindWords",
@@ -6206,9 +5966,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.Language",
@@ -6236,9 +5994,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.OutputMessages",
@@ -6249,9 +6005,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.PlatformMessages",
@@ -6262,9 +6016,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.ScenarioMessages",
@@ -6278,9 +6030,7 @@
         },
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.ViewMessages",
@@ -6294,9 +6044,7 @@
         },
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "messages.ViewWords",
@@ -6310,9 +6058,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.BashGrammar",
@@ -6552,10 +6298,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.44.0",
+        "version": "0.45.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.44.0"
+        "at": "std/releases/0.45.0"
       },
       "diagnostics": []
     },
@@ -6625,9 +6371,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "packages.WebTreeSitterPackage",
@@ -6761,7 +6505,7 @@
       "kind": "implementation",
       "title": "System files, for reading",
       "source": "src/platform.ts:75",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6769,16 +6513,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
       "source": "src/platform.ts:192",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6791,16 +6533,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
       "source": "src/platform.ts:164",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6808,9 +6548,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.EachOriginItsSource",
@@ -6866,9 +6604,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.EsbuildBundles",
@@ -6906,9 +6642,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.ExampleRoot",
@@ -6986,9 +6720,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.LinesOnExit",
@@ -7023,9 +6755,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.LocalRegistry",
@@ -7050,9 +6780,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.LocalRegistryPlace",
@@ -7097,9 +6825,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.MemoryTemporary",
@@ -7132,9 +6858,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodeCommandLine",
@@ -7156,9 +6880,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodeHashing",
@@ -7173,16 +6895,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
       "source": "src/platform.ts:378",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -7206,9 +6926,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodePlatform",
@@ -7231,7 +6949,7 @@
       "kind": "implementation",
       "title": "Node process",
       "source": "src/platform.ts:172",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7247,16 +6965,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
       "source": "src/platform.ts:182",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7269,16 +6985,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
       "source": "src/platform.ts:201",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7293,9 +7007,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NoInstallsInTest",
@@ -7314,9 +7026,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NoReportsInTest",
@@ -7328,16 +7038,14 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
       "source": "src/platform.ts:134",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7351,16 +7059,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
       "source": "src/platform.ts:144",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7374,9 +7080,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.OriginsChosen",
@@ -7437,9 +7141,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.PackagesByTheirOrigin",
@@ -7471,9 +7173,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.ResultsInTheProcess",
@@ -7488,9 +7188,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.RunsByWhatTheyRead",
@@ -7521,9 +7219,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.RunsKeptInTheProcess",
@@ -7546,7 +7242,7 @@
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
       "source": "src/platform.ts:445",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -7562,7 +7258,7 @@
       "kind": "implementation",
       "title": "Runs kept on disk",
       "source": "src/platform.ts:353",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7577,9 +7273,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.StoppedClock",
@@ -7599,16 +7293,14 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
       "source": "src/platform.ts:210",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7621,9 +7313,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.TestDay",
@@ -7663,9 +7353,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.TreeSitterReads",
@@ -7703,9 +7391,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "platform.TsxRuns",
@@ -7751,9 +7437,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.ActorsDeclared",
@@ -8064,7 +7748,7 @@
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
       "source": "src/principles.ts:583",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -8210,7 +7894,7 @@
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
       "source": "src/principles.ts:533",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -8246,7 +7930,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:454",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -8500,9 +8184,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "product.SeverityOrderCriteria",
@@ -9581,6 +9263,23 @@
         "fingerprint": "a6f8d1fa14e81725",
         "language": "shared",
         "archive": "83b3407bcb9afc0c"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.G155",
+      "kind": "release",
+      "title": "Generation 155",
+      "source": "src/releases.ts:2305",
+      "fields": {
+        "owner": "trame",
+        "version": "g155",
+        "date": "2026-12-08",
+        "what": "Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches",
+        "fingerprint": "1362f55ab2e3364e",
+        "language": "shared",
+        "archive": "eecd797856b2bdf2",
+        "differences": "differences.diff"
       },
       "diagnostics": []
     },
@@ -11195,7 +10894,7 @@
       "id": "scenarios.AddOnsInOrder",
       "kind": "scenario",
       "title": "Add-ons, in the order chosen",
-      "source": "src/scenarios.ts:536",
+      "source": "src/scenarios.ts:533",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11212,9 +10911,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.AdmissionWrittenBeforeTheBody",
@@ -11241,9 +10938,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.AdmittedEntry",
@@ -11289,9 +10984,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.AmendedDay",
@@ -11353,9 +11046,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.BranchSamples",
@@ -11490,15 +11181,13 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.DocumentWords",
       "kind": "scenario",
       "title": "The documents write in the decided language",
-      "source": "src/scenarios.ts:469",
+      "source": "src/scenarios.ts:466",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11551,15 +11240,13 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.DocumentWordsData",
       "kind": "decision",
       "title": "How the documents write what they show, checked",
-      "source": "src/scenarios.ts:434",
+      "source": "src/scenarios.ts:431",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11649,7 +11336,7 @@
     {
       "id": "scenarios.EngineReckons",
       "kind": "scenario",
-      "source": "src/scenarios.ts:391",
+      "source": "src/scenarios.ts:388",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11706,9 +11393,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.ExampleShape",
@@ -11735,7 +11420,7 @@
       "id": "scenarios.ExampleShapeAmendment",
       "kind": "amendment",
       "title": "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)",
-      "source": "src/scenarios.ts:549",
+      "source": "src/scenarios.ts:546",
       "fields": {
         "owner": "claude",
         "why": "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)",
@@ -11757,10 +11442,7 @@
       "source": "src/scenarios.ts:266",
       "fields": {
         "owner": "trame",
-        "value": {
-          "graph.json": "g155: std's TypeScript answers the check of branches, which the engine in place does not keep (answer-unkept) and the candidate does",
-          "snapshot.json": "g155: the same, in the snapshot"
-        }
+        "value": {}
       },
       "diagnostics": []
     },
@@ -11768,7 +11450,7 @@
       "id": "scenarios.ExtensionSamples",
       "kind": "decision",
       "title": "The names the sample add-ons give, and the order a choice gives them in: the second first.",
-      "source": "src/scenarios.ts:497",
+      "source": "src/scenarios.ts:494",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11782,7 +11464,7 @@
       "id": "scenarios.FirstSampleAddOn",
       "kind": "function",
       "title": "The first sample add-on",
-      "source": "src/scenarios.ts:506",
+      "source": "src/scenarios.ts:503",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11791,15 +11473,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.GraphLikeBefore",
       "kind": "scenario",
       "title": "The graph as before",
-      "source": "src/scenarios.ts:281",
+      "source": "src/scenarios.ts:278",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11822,9 +11502,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.GuardedEntry",
@@ -11877,15 +11555,13 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.JudgingData",
       "kind": "decision",
       "title": "What the scenario of the judgment answers",
-      "source": "src/scenarios.ts:350",
+      "source": "src/scenarios.ts:347",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11899,7 +11575,7 @@
       "id": "scenarios.JudgingHarder",
       "kind": "scenario",
       "title": "A project judges harder, never softer",
-      "source": "src/scenarios.ts:362",
+      "source": "src/scenarios.ts:359",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11920,9 +11596,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.KindLaws",
@@ -11948,15 +11622,13 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.ReckoningData",
       "kind": "decision",
       "title": "What the engine's reckoning is checked with",
-      "source": "src/scenarios.ts:306",
+      "source": "src/scenarios.ts:303",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12074,7 +11746,7 @@
       "id": "scenarios.SampleAddOns",
       "kind": "port",
       "title": "A sample extension point",
-      "source": "src/scenarios.ts:503",
+      "source": "src/scenarios.ts:500",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -12088,7 +11760,7 @@
       "id": "scenarios.SampleAddOnsInOrder",
       "kind": "binding",
       "title": "The sample add-ons, second first",
-      "source": "src/scenarios.ts:523",
+      "source": "src/scenarios.ts:520",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12100,7 +11772,7 @@
       "id": "scenarios.SecondSampleAddOn",
       "kind": "function",
       "title": "The second sample add-on",
-      "source": "src/scenarios.ts:513",
+      "source": "src/scenarios.ts:510",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12109,9 +11781,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.AdvanceAGeneration",
@@ -12146,9 +11816,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.AdvancedInOneCommand",
@@ -12182,9 +11850,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.AdvanceSample",
@@ -12226,9 +11892,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ArchitectureApplied",
@@ -12292,32 +11956,28 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:87",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "eb7f66d6"
+        "code": "02292bd8"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
       "source": "src/sdlc.ts:156",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "49dda9df"
+        "code": "6a5d4391"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.CommandsOfStd",
@@ -12363,18 +12023,16 @@
       "kind": "artifact",
       "title": "The candidate engine",
       "source": "src/sdlc.ts:81",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "7d222e02"
+        "code": "fbb681cc"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.EnginePackagesSafe",
@@ -12488,9 +12146,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.HowAGenerationAdvances",
@@ -12519,7 +12175,7 @@
       "kind": "shipment",
       "title": "Into the main branch",
       "source": "src/sdlc.ts:420",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -13291,12 +12947,7 @@
           "typescript.TypeScriptWriter"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The engine is unknown",
-        "warning: To ship: The machine has what Trame needs is unknown",
-        "warning: To ship: trame plan runs in the engine is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.LanguageServed",
@@ -13313,7 +12964,7 @@
       "kind": "check",
       "title": "The machine has what Trame needs",
       "source": "src/sdlc.ts:231",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -13321,9 +12972,7 @@
       "result": {
         "code": "1b5a8d9f"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.MainBranch",
@@ -13490,7 +13139,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:393",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -14266,11 +13915,7 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The candidate engine is unknown",
-        "warning: To ship: The candidate plays the laws is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OneSiteFromTheGraphs",
@@ -14320,9 +13965,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OpenTheGraphPage",
@@ -14351,9 +13994,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurCommandsSettled",
@@ -14394,9 +14035,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurMachines",
@@ -14424,7 +14063,7 @@
       "kind": "function",
       "title": "What the machine runs, for Trame",
       "source": "src/sdlc.ts:205",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -14432,9 +14071,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurPropagation",
@@ -14457,9 +14094,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurPullRequests",
@@ -14477,9 +14112,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurSettingsInTheScenarios",
@@ -14512,9 +14145,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -14532,16 +14163,14 @@
       "kind": "check",
       "title": "trame plan runs in the engine",
       "source": "src/sdlc.ts:241",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "3abb6a65"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.PullRequestsOnGitHub",
@@ -14583,7 +14212,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:471",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -14593,9 +14222,7 @@
         "path": ".github/workflows/trame-pull-request.yml",
         "code": "d8a57640"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.ReadTheRepositorySettings",
@@ -14623,9 +14250,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RepositoryProjects",
@@ -14922,8 +14547,7 @@
         ]
       },
       "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown",
-        "warning: To ship: The candidate runs on the machine is unknown"
+        "warning: To ship: The repository is read from GitHub is unknown"
       ]
     },
     {
@@ -14943,7 +14567,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:777",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -14957,10 +14581,7 @@
           "sdlc.SiteWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown",
-        "warning: To ship: The site's workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SdlcInMemory",
@@ -14995,9 +14616,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SettingsMode",
@@ -15045,9 +14664,7 @@
           "status": "passed"
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.SiteFiles",
@@ -15256,7 +14873,7 @@
       "kind": "artifact",
       "title": "The site's workflow",
       "source": "src/sdlc.ts:746",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -15266,16 +14883,14 @@
         "path": ".github/workflows/trame-site.yml",
         "code": "38f7e772"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheEngine",
       "kind": "artifact",
       "title": "The engine",
       "source": "src/sdlc.ts:406",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -15283,11 +14898,9 @@
       },
       "result": {
         "path": "src",
-        "code": "21c63581"
+        "code": "de1fb88a"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheRepository",
@@ -15321,7 +14934,7 @@
       "kind": "binding",
       "title": "What the machine must also have",
       "source": "src/sdlc.ts:217",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
@@ -15365,9 +14978,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.SdlcEvidence",
@@ -15394,9 +15005,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.SealedByAttribution",
@@ -15444,9 +15053,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.ShipOnlyWhatHolds",
@@ -15461,9 +15068,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "shipping.ShipOnlyWhatHoldsCriteria",
@@ -15639,9 +15244,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "syntax.Captures",
@@ -15901,9 +15504,7 @@
         "owner": "trame",
         "messages": "(function)"
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "syntax.PredicatesAsTreeSitterReadsThem",
@@ -15987,9 +15588,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.HclAttribute",
@@ -16049,9 +15648,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.HclComment",
@@ -16093,9 +15690,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.HclString",
@@ -16165,9 +15760,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.HclSyntax",
@@ -16380,9 +15973,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.ModuleBlock",
@@ -16450,9 +16041,7 @@
           "held": true
         }
       ],
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.Terraform",
@@ -16816,9 +16405,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "terraform.TerraformEffects",
@@ -16970,9 +16557,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     },
     {
       "id": "typescript.ProgramNames",
@@ -17047,9 +16632,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: Its language, typescript, leaves unanswered what every body owes: branches"
-      ]
+      "diagnostics": []
     }
   ],
   "edges": [
@@ -27611,6 +27194,16 @@
     {
       "from": "releases.G154",
       "to": "releases.G153",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G155",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G155",
+      "to": "releases.G154",
       "kind": "assembledBy"
     },
     {

@@ -694,3 +694,16 @@ export const R0_44_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.45.0
+ */
+export const R0_45_0 = release({
+  owner: "trame",
+  version: "0.45.0",
+  date: "2026-12-08",
+  what: "TypeScript answers the check of branches by the engine's analysis (g155): what decides each branch of a body is read; std's own commands choose how pull requests are merged by a binding",
+  fingerprint: "7ebf3adff84b1adb",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

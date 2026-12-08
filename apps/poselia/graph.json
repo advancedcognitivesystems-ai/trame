@@ -192,7 +192,7 @@
         }
       },
       "diagnostics": [
-        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code"
+        "warning: Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches"
       ]
     },
     {
@@ -4433,10 +4433,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "154",
+        "version": "155",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g154"
+        "at": "../../generations/g155"
       },
       "diagnostics": []
     },
@@ -4478,10 +4478,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.44.0",
+        "version": "0.45.0",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.44.0"
+        "at": "../../std/releases/0.45.0"
       },
       "diagnostics": []
     },
@@ -7053,7 +7053,7 @@
       "kind": "artifact",
       "title": "The preview's script",
       "source": "src/sdlc.ts:657",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -7063,7 +7063,9 @@
         "path": "scripts/ship-preview.sh",
         "code": "541d9b33"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.PreviewWorkflow",
@@ -7738,6 +7740,7 @@
         ]
       },
       "diagnostics": [
+        "warning: To ship: The preview's script is unknown",
         "warning: To ship: The preview's workflow is unknown",
         "warning: To ship: The pull requests' workflow is unknown"
       ]
@@ -7942,7 +7945,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e50470f7"
+        "code": "649777e4"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

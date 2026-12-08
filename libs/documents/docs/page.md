@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style sheet of a narrow screen](#NarrowScreenStyle) | trame |  |
-| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style sheet of the page](#PageStyle) | trame |  |
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of a narrow screen](#NarrowScreenStyle) | trame |  |
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of the page](#PageStyle) | trame |  |
 
 ## Vocabulary
 
@@ -551,6 +551,11 @@ The paths the page is asked at, the bundle of the graph, the stream of its chang
 | ready | bundle |
 | host | localhost |
 
+Decides 2 branches of the code:
+
+- [The globals of the page, and trame dev](browser.md#BrowserFeed), `src/code/browser/feed.ts:16`, Decided, `r.ok`
+- [The globals of the page, and trame dev](browser.md#BrowserFeed), `src/code/browser/feed.ts:16`, Decided, `b`
+
 - Decided by: trame
 - Used by: [Amendments sent to trame dev](browser.md#BrowserAmendments), [Evidence sent to trame dev](browser.md#BrowserEvidence), [The globals of the page, and trame dev](browser.md#BrowserFeed), [Dev](../.trame/commands/docs/commands.md#Dev), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage)
 
@@ -644,6 +649,10 @@ What a host gives a fragment and a standalone document must say itself: room for
 | [hidden] | { display: none!important } |
 | img | { max-width: 100% } |
 
+Decides 1 branch of the code:
+
+- [Page](#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+
 - Decided by: trame
 - Used by: [Page](#Page)
 
@@ -666,6 +675,11 @@ Trame's page shows the graph in a browser, standalone (trame export) or live (tr
 | machine | machine |
 | nodeView | impact |
 | prompt | $  |
+
+Decides 2 branches of the code:
+
+- [The globals of the page, and trame dev](browser.md#BrowserFeed), `src/code/browser/feed.ts:12`, Decided, `values.isText(packed)`
+- [Local storage](browser.md#BrowserMemory), `src/code/browser/memory.ts:10`, Decided, `localStorage.getItem(page.memory)`
 
 - Decided by: trame
 - Rejected: A page per document, the page must work without a server (trame export): one file holds the graph at every date and all its documents; A front-end framework, one program, assembled from the graph like the command line, is enough to show the intermediate format
@@ -760,6 +774,10 @@ The text of the page's style sheet and of the rules of a narrow screen, as they 
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Style sheets beside the library](#SheetsBesideTheLibrary) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
+Decides 1 branch of the code:
+
+- [Page](#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+
 - Owner: trame
 - Effects: read
 - Used by: [Page](#Page)
@@ -774,6 +792,12 @@ The text of the page's style sheet and of the rules of a narrow screen, as they 
 `Page` · `src/page.ts:919` · status: **held**
 
 The page put together: its shell, its theme and the style of a standalone document, written by the syntax elements of the page; its style sheets; its program, which the command that writes it gives, bundled; the compiled graph, packed. What it writes is read back before it is given (by std's reader, LanguageReading): the style in CSS, where each variable used must be written, and the page in HTML.
+
+4 branches:
+
+- Rule: 1
+- Data: 2
+- Own workings: 1
 
 - Owner: trame
 - Parameters: `standalone` ← [Style of the standalone document](#StandaloneStyle) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `palette` ← [Palette](appearance.md#Palette) · `typography` ← [Typography](appearance.md#Typography) · `narrowScreen` ← [Narrow screen](appearance.md#NarrowScreen) · `spacing` ← [Spacing](appearance.md#Spacing) · `radii` ← [Radii](appearance.md#Radii) · `typeScale` ← [Type scale](appearance.md#TypeScale) · `opacities` ← [Opacities](appearance.md#Opacities) · `strokes` ← [Strokes](appearance.md#Strokes) · `motion` ← [Motion](appearance.md#Motion) · `pageLayout` ← [Page layout](appearance.md#PageLayout) · `sheets` ← [The page's style sheets](#PageSheets) · `shell` ← [Shell](#Shell) · `theme` ← [Theme](#Theme) · `statusStyle` ← [Colours of a status](#StatusStyle) · `narrow` ← [Rules of a narrow screen](#NarrowScreenRule) · `fonts` ← [Fonts](#FontLinks) · `scripts` ← [Scripts of the page](#PageScripts) · `document` ← [Document of the page](#PageDocument) · `rule` ← [Rule](html.md#CssRule) · `declaration` ← [Declaration](html.md#CssDeclaration) · `words` ← [Words of the page](#PageWords) · `language` ← [The language of the documents](language.md#DocumentLanguage) · `reading` ← [Reading a language](../.trame/std/docs/engine.md#LanguageReading) · `markup` ← [HTML markup](../.trame/std/docs/languages.md#HtmlMarkup) · `css` ← [CSS style sheets](../.trame/std/docs/languages.md#CssStyleSheets) · `gnu` ← [Positions in a file](../.trame/std/docs/text.md#GnuPositions)

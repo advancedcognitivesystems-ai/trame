@@ -10,7 +10,7 @@
 
 ### Bash scripts
 
-`BashScripts` · `src/languages.ts:447`
+`BashScripts` · `src/languages.ts:448`
 
 The marks of a script of Bash: the line that names its interpreter, the options that stop it at the first failure (an unset variable, a failing command, a failing pipe), quoting, a subshell, the parameter that refuses to be missing, the directory of the script.
 
@@ -93,7 +93,7 @@ Source: TypeScript, the lib option and the declaration files under src/lib of th
 
 ### YAML
 
-`Yaml` · `src/languages.ts:426`
+`Yaml` · `src/languages.ts:427`
 
 The marks of a YAML document in the block style: what ends a key, opens an entry of a sequence, opens a literal block, opens a comment, ends a line.
 
@@ -151,7 +151,7 @@ The globals through which a body would touch the world: the network, the process
 
 ### Bash
 
-`BashScriptsRead` · `src/languages.ts:533` · status: **held**
+`BashScriptsRead` · `src/languages.ts:534` · status: **held**
 
 Bash as Trame reads it, with tree-sitter's Bash grammar: the values written in a script are its texts, quoted or not, and its numbers; a text in double quotes is a template, what it expands read on its own; a variable is a name. eval makes code of a text, which nobody can read. What ci's writers write in it (the scripts that run a shipment elsewhere) is read back before it is written (P4, since std 0.36.0). Named "bash" in the graph.
 
@@ -216,6 +216,7 @@ How its driver answers each check every body owes
 | `types` | unanswered: a warning on each body |
 | `text-as-code` | `query` |
 | `read-back` | `query` |
+| `branches` | unanswered: a warning on each body |
 
 - Owner: trame
 - Defined by: [Bash scripts](#BashScripts)
@@ -317,6 +318,7 @@ How its driver answers each check every body owes
 | `types` | unanswered: a warning on each body |
 | `text-as-code` | unanswered: a warning on each body |
 | `read-back` | `query` |
+| `branches` | unanswered: a warning on each body |
 
 - Owner: trame
 - Defined by: [CSS](html.md#Css)
@@ -398,6 +400,7 @@ How its driver answers each check every body owes
 | `types` | unanswered: a warning on each body |
 | `text-as-code` | unanswered: a warning on each body |
 | `read-back` | `query` |
+| `branches` | unanswered: a warning on each body |
 
 - Owner: trame
 - Defined by: [HTML](html.md#Html)
@@ -608,6 +611,7 @@ How its driver answers each check every body owes
 | `types` | `analysis` |
 | `text-as-code` | `analysis` |
 | `read-back` | `query` |
+| `branches` | `analysis` |
 
 - Owner: trame
 - Defined by: [ECMAScript](ecmascript.md#EcmaScript)
@@ -621,7 +625,7 @@ How its driver answers each check every body owes
 
 ### YAML documents
 
-`YamlDocuments` · `src/languages.ts:478` · status: **held**
+`YamlDocuments` · `src/languages.ts:479` · status: **held**
 
 YAML as Trame reads it, with tree-sitter's YAML grammar: the values written in a document are its scalars, quoted or plain, its numbers and its literal blocks; a key of a mapping names something. What ci's writers write in it (the workflows of GitHub Actions) is read back before it is written (P4, since std 0.36.0). Named "yaml" in the graph.
 
@@ -679,6 +683,7 @@ How its driver answers each check every body owes
 | `types` | unanswered: a warning on each body |
 | `text-as-code` | unanswered: a warning on each body |
 | `read-back` | `query` |
+| `branches` | unanswered: a warning on each body |
 
 - Owner: trame
 - Defined by: [YAML](#Yaml)

@@ -774,6 +774,22 @@ The way a pull request merges is a strategy: the port Merging and its three ways
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_45_0"></a>
+
+### Version 0.45.0
+
+`R0_45_0` · `src/releases.ts:701`
+
+TypeScript answers the check of branches by the engine's analysis (g155): what decides each branch of a body is read; std's own commands choose how pull requests are merged by a binding
+
+- Version: `0.45.0`
+- Released on: 8 December 2026
+- Fingerprint: `7ebf3adff84b1adb`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_5_0"></a>
 
 ### Version 0.5.0

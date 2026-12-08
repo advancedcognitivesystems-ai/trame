@@ -1304,6 +1304,28 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 153](#G153)
+- Assembled: [Generation 155](#G155)
+
+<a id="G155"></a>
+
+### Generation 155
+
+`G155` · `src/releases.ts:2305`
+
+Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 154](#G154).
+
+- Version: `g155`
+- Released on: 8 December 2026
+- Fingerprint: `1362f55ab2e3364e`
+- Language: the repository's, shared
+- Language archived: `eecd797856b2bdf2`
+- Accepted differences: `differences.diff`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 154](#G154)
 
 <a id="G16"></a>
 

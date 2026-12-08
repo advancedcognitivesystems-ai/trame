@@ -87,7 +87,7 @@ Consequences: A command a library offers changes with a release of the library; 
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce)
-- Adopts: [A library offers commands, a project chooses them](../std/releases/0.44.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.7.0/docs/compositions.md#CommandsTakenWhole)
+- Adopts: [A library offers commands, a project chooses them](../std/releases/0.45.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.7.0/docs/compositions.md#CommandsTakenWhole)
 
 <a id="DataAsDatasets"></a>
 
@@ -167,7 +167,7 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
-- Adopts: [The engine is a provider](../std/releases/0.44.0/docs/engine.md#EngineAsAProvider)
+- Adopts: [The engine is a provider](../std/releases/0.45.0/docs/engine.md#EngineAsAProvider)
 
 <a id="EveryChoiceAStrategy"></a>
 
@@ -188,7 +188,7 @@ Consequences: Whatever the domain, a choice is the same concept: the contract ab
 
 - Decided by: trame
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
-- Applied by: [Strategy](../std/releases/0.44.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.44.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.44.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.44.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.44.0/docs/patterns.md#Repository)
+- Applied by: [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.45.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.45.0/docs/patterns.md#Repository)
 
 <a id="EveryLiteralDeclared"></a>
 
@@ -268,7 +268,7 @@ Consequences: The static reading takes titles, lines, references and type errors
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Static reading](engine.md#StaticAnalysis), [TypeScript compiler](architecture.md#TypeScriptCompiler), [TypeScript](../std/releases/0.44.0/docs/languages.md#TypeScript), [Documentation comment](conventions.md#DocComment)
+- Applied by: [Static reading](engine.md#StaticAnalysis), [TypeScript compiler](architecture.md#TypeScriptCompiler), [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript), [Documentation comment](conventions.md#DocComment)
 
 <a id="GraphLayer"></a>
 
@@ -377,7 +377,7 @@ Consequences: trame.json names each library by a path, or by a path and a versio
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **unknown**
+`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **held**
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 
@@ -558,7 +558,7 @@ Consequences: The graph describes the prelude as a port; a body imports only its
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:533` · status: **unknown**
+`RunsKept` · `src/principles.ts:533` · status: **held**
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 
@@ -594,13 +594,13 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession)
-- Adopts: [The SDLC's tooling is realized once](../std/releases/0.44.0/docs/tooling.md#ToolingAsPorts), [A repository is set by its project's graph](../std/releases/0.44.0/docs/repository.md#RepositoryThroughItsApi)
+- Adopts: [The SDLC's tooling is realized once](../std/releases/0.45.0/docs/tooling.md#ToolingAsPorts), [A repository is set by its project's graph](../std/releases/0.45.0/docs/repository.md#RepositoryThroughItsApi)
 
 <a id="ShippedThroughTheGraph"></a>
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:454` · status: **unknown**
+`ShippedThroughTheGraph` · `src/principles.ts:454` · status: **held**
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -638,7 +638,7 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
-- Applied by: [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [Strategy](../std/releases/0.44.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.44.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.44.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.44.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.44.0/docs/patterns.md#Repository)
+- Applied by: [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy), [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.45.0/docs/patterns.md#Bridge), [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory), [Repository](../std/releases/0.45.0/docs/patterns.md#Repository)
 
 <a id="TrameBuildsTrame"></a>
 

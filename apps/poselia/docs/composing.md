@@ -30,6 +30,10 @@ The phase of the breath a body moves on from one pose to the next: it breathes i
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: ghalaax
 - Parameters: `keyOf` ← [A pose ready to move](body.md#KeyOf) · `bodyAt` ← [The body between two poses](body.md#BodyAt) · `g` ← [The space of the mat](body.md#MatSpace) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -65,6 +69,10 @@ The classes the browser's screen gives the parts of the composer, which the styl
 | problems | problems |
 | actions | actions |
 
+Decides 1 branch of the code:
+
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:243`, Decided, `app?.firstElementChild?.className === composer.composer`
+
 - Decided by: ghalaax
 - Used by: [The browser's screen](app.md#BrowserScreen), [What the page is asked](sdlc.md#PageSelectors)
 
@@ -86,6 +94,14 @@ How many poses a composed practice has (eight, from three to twelve: going down 
 | longest | 20 |
 | learning | 3 |
 
+Decides 5 branches of the code:
+
+- [Show the composer](#ShowComposer), `src/code/show-composer.ts:29`, Rule, `ids === undefined`
+- [Show the composer](#ShowComposer), `src/code/show-composer.ts:30`, Rule, `ids`
+- [Show the composer](#ShowComposer), `src/code/show-composer.ts:57`, Rule, `ids`
+- [Show the composer](#ShowComposer), `src/code/show-composer.ts:61`, Rule, `ids`
+- [Show the composer](#ShowComposer), `src/code/show-composer.ts:69`, Decided, `view(state()).practisable`
+
 - Decided by: ghalaax
 - Rejected: Holds in seconds, the breath sets the pace: a hold lasts whole breaths, whatever the person's breath
 - Used by: [Show the home page](app.md#ShowHome), [Show the composer](#ShowComposer), [Holding the poses](scenarios.md#HoldThePoses), [Learning a sequence](scenarios.md#LearnTheSequence)
@@ -99,6 +115,10 @@ How many poses a composed practice has (eight, from three to twelve: going down 
 `ComposedSequence` · `src/composing.ts:96` · status: **held** · published
 
 Poses chosen or drawn, as a sequence of one round: each step moves on the breath its movement takes (rising on a breath in), the leading leg steps back or comes forward as the level before says, and the voice says the pose's words. It touches nothing.
+
+2 branches:
+
+- Data: 2
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -120,6 +140,10 @@ Poses chosen or drawn, as a sequence of one round: each step moves on the breath
 
 What the composer shows, in the language the app speaks: how many poses to draw, how many breaths each is held, the poses chosen (drawn small, each to take out), the poses to add, and what does not make sense, if anything. It touches nothing.
 
+5 branches:
+
+- Data: 5
+
 - Owner: ghalaax
 - Parameters: `words` ← [Words of the interface](language.md#InterfaceWords) · `language` ← [The app's language](language.md#AppLanguage) · `draw` ← [The drawing of a pose](drawing.md#FigureDrawing) · `pose` ← [The body of a pose](drawing.md#PoseBody) · `sense` ← [A sequence that makes sense](content.md#MakesSense) · `leading` ← [Where the leading leg goes](content.md#LeadingLegOf) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/composer-view.ts` (typescript)
@@ -136,6 +160,12 @@ What the composer shows, in the language the app speaks: how many poses to draw,
 `DrawnSequence` · `src/composing.ts:78` · status: **held** · published
 
 Poses drawn one after the other with the seeded draws of the standard library: it starts at a standing pose; each next pose keeps the sequence sensible and near enough to standing to end there with the poses left; a pose not yet drawn, at another level, is likelier. A draw that runs into a dead end takes back its last pose and draws another, so that it always ends standing. Of several draws, the most varied is kept (the most poses and levels it visits): eight poses go down to the floor and come back up rather than stay standing. It touches nothing.
+
+12 branches:
+
+- Rule: 2
+- Data: 8
+- Own workings: 2
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -157,6 +187,11 @@ Poses drawn one after the other with the seeded draws of the standard library: i
 `ShowComposer` · `src/composing.ts:126` · status: **held** · published
 
 The composer, shown again after each change: fewer or more poses drawn again, shorter or longer holds, a new draw, a pose added or taken out, all taken out; the person practises the sequence, each pose held, or goes back. What was composed stays while the app runs.
+
+5 branches:
+
+- Rule: 4
+- Decided: 1
 
 - Owner: ghalaax
 - Parameters: `screen` ← [Screen](architecture.md#Screen) · `view` ← [The composer](#ComposerViewOf) · `drawn` ← [A sequence drawn by lot](#DrawnSequence) · `composed` ← [A sequence composed](#ComposedSequence) · `defaults` ← [What a composed practice holds](#HoldingDefaults) · `play` ← [Play a practice](practice.md#PlayPractice) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)

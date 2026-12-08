@@ -154,6 +154,10 @@ Hashes a password as it is kept, and checks a password given against what was ke
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 1 branch of the code:
+
+- [Accounts as records](#AccountsAsRecords), `src/code/accounts-as-records.ts:36`, Data, `!account || !(await passwords.verify(password, account.password))`
+
 - Owner: trame
 - Effects: asynchronous, random
 - Used by: [Accounts as records](#AccountsAsRecords)
@@ -252,6 +256,12 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 3 branches of the code:
+
+- [Accounts as records](#AccountsAsRecords), `src/code/accounts-as-records.ts:45`, Data, `session`
+- [Identified by a session](#BySession), `src/accounts.ts:211`, Data, `!session || Date.parse(session.until) <= clock.now().getTime()`
+- [Identified by a session](#BySession), `src/accounts.ts:212`, Data, `(await records.find(holders, session.person))?.roles`
+
 - Owner: trame
 - Effects: random
 - Used by: [Accounts as records](#AccountsAsRecords), [Identified by a session](#BySession)
@@ -266,6 +276,10 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 `AccountsAsRecords` · `src/accounts.ts:189` · status: **held**
 
 The accounts, sessions and roles of a product kept as its records: a password hashed before it is kept, a session kept by the digest of its token until the time the product decides.
+
+7 branches:
+
+- Data: 7
 
 - Owner: trame
 - Parameters: `records` ← [Records](../.trame/data/docs/records.md#Records) · `accounts` ← [An account](#Account) · `sessions` ← [A session](#Session) · `holders` ← [The roles a person holds](#Holder) · `passwords` ← [Passwords](#Passwords) · `tokens` ← [The tokens of sessions](#SessionTokens) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `settings` ← [How a product's sessions are](#SessionSettings) · `time` ← [Time](../.trame/std/docs/measures.md#Time)
@@ -283,6 +297,10 @@ The accounts, sessions and roles of a product kept as its records: a password ha
 `BySession` · `src/accounts.ts:203` · status: **held**
 
 A request is a person's when it carries the token of a session of theirs not yet ended: the person, and the roles they hold; nothing otherwise.
+
+3 branches:
+
+- Data: 3
 
 - Owner: trame
 - Parameters: `bearer` ← [The token a request carries](identification.md#BearerToken) · `records` ← [Records](../.trame/data/docs/records.md#Records) · `sessions` ← [A session](#Session) · `holders` ← [The roles a person holds](#Holder) · `tokens` ← [The tokens of sessions](#SessionTokens) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock)
@@ -317,6 +335,10 @@ Node.js's random source for the token, SHA-256 for its digest, in hexadecimal.
 `ScryptPasswords` · `src/accounts.ts:103` · status: **held**
 
 Node.js's scrypt with OWASP's parameters, a salt drawn by its random source, the hashes compared in constant time.
+
+3 branches:
+
+- Data: 3
 
 - Owner: trame
 - Parameters: `scrypt` ← [Scrypt, as OWASP says](#ScryptParameters) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings)

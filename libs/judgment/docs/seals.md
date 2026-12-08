@@ -73,6 +73,10 @@ How a record of evidence is sealed: from what it says (who, when, on which finge
 
 A record's seal: the SHA-256 of what it says, its keys in order at every depth, its seal left out. Anyone may compute it again: it tells a record the engine wrote from one changed by hand afterwards, which is then not counted, but it proves no one's identity; a key, later, would be another realization of the port.
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
 - Parameters: `sha256` ← [SHA-256](../.trame/std/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
 - Body: `./code/seals/attribution.ts` (typescript)

@@ -29,7 +29,7 @@ flowchart TB
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
 | 1 | produce | [The service](sdlc.md#TheService) · `src` | — | — | **unknown** |  |
-| 2 | prove | The foundations (3 problems) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
+| 2 | prove | The foundations (1 problem) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
 | 3 | prove | [The service](sdlc.md#TheService) | — | the shipment | **unknown** |  |
 | 4 | record | [Into the main branch](sdlc.md#IntoMain) | — | — | **unknown** |  |
 
@@ -110,7 +110,7 @@ flowchart TB
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
 | 1 | produce | [The program for a laptop](sdlc.md#LocalProgram) · `out/local/reservations-api.ts` | [Reservations API](architecture.md#ReservationsApi) | — | **unknown** |  |
-| 2 | prove | The foundations (3 problems) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
+| 2 | prove | The foundations (1 problem) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
 | 3 | prove | [The program for a laptop](sdlc.md#LocalProgram) | — | the shipment | **unknown** |  |
 | 4 | prove | [Accounts identify their people](../../../libs/access/docs/scenarios.md#AccountsIdentifyTheirPeople) | — | [The code is verified](sdlc.md#CodeVerified) via [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) | **held** |  |
 | 5 | prove | [A provider identifies its people](../../../libs/access/docs/scenarios.md#ProviderIdentifiesItsPeople) | — | [The code is verified](sdlc.md#CodeVerified) via [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) | **held** |  |
@@ -227,7 +227,7 @@ flowchart TB
 |---|---|---|---|---|---|---|
 | 1 | produce | [The program for a laptop](sdlc.md#LocalProgram) · `out/local/reservations-api.ts` | [Reservations API](architecture.md#ReservationsApi) | — | **unknown** |  |
 | 2 | produce | [The program for production](sdlc.md#ProductionProgram) · `out/production/reservations-api.ts` | [Reservations API](architecture.md#ReservationsApi) | — | **unknown** |  |
-| 3 | prove | The foundations (3 problems) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
+| 3 | prove | The foundations (1 problem) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
 | 4 | prove | [The program for a laptop](sdlc.md#LocalProgram) | — | the shipment | **unknown** |  |
 | 5 | prove | [The program for production](sdlc.md#ProductionProgram) | — | the shipment | **unknown** |  |
 | 6 | prove | [Accounts identify their people](../../../libs/access/docs/scenarios.md#AccountsIdentifyTheirPeople) | — | [The code is verified](sdlc.md#CodeVerified) via [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) | **held** |  |
@@ -297,7 +297,7 @@ flowchart TB
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/reservations-pull-request.yml` | [A workflow of GitHub Actions](../../../ci/releases/0.13.0/docs/github.md#GitHubWorkflow) | — | **unknown** |  |
-| 2 | prove | The foundations (3 problems) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
+| 2 | prove | The foundations (1 problem) | itself | every shipment: no literal in a body, a sound graph | **violated** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **unknown** |  |
 | 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **unknown** |  |
 

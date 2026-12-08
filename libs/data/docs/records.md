@@ -21,6 +21,14 @@ Where a database keeps the version of the description each of its tables holds: 
 | version | version |
 | count | n |
 
+Decides 5 branches of the code:
+
+- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Rule, `kept && values.isText(kept[versions.version])`
+- [Records in SQL](#RecordsInSql), `src/records.ts:249`, Rule, `held === undefined`
+- [Records in SQL](#RecordsInSql), `src/records.ts:252`, Rule, `held !== model.version`
+- [Records in SQL](#RecordsInSql), `src/records.ts:264`, Rule, `held !== model.version`
+- [Records in SQL](#RecordsInSql), `src/records.ts:321`, Rule, `values.isNumber(n)`
+
 - Decided by: trame
 - Rejected: A version in each table, a table would gain a column that is not the entity's
 - Used by: [PostgreSQL's tables](#PostgresTables), [Records in SQL](#RecordsInSql), [SQLite's tables](#SqliteTables), [Records kept in SQL](scenarios.md#RecordsKept)
@@ -178,6 +186,21 @@ Where the tables of the entities live.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 12 branches of the code:
+
+- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Rule, `kept && values.isText(kept[versions.version])`
+- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Data, `there`
+- [Records in SQL](#RecordsInSql), `src/records.ts:249`, Rule, `held === undefined`
+- [Records in SQL](#RecordsInSql), `src/records.ts:252`, Rule, `held !== model.version`
+- [Records in SQL](#RecordsInSql), `src/records.ts:264`, Rule, `held !== model.version`
+- [Records in SQL](#RecordsInSql), `src/records.ts:279`, Data, `row`
+- [Records in SQL](#RecordsInSql), `src/records.ts:280`, Data, `value && conforms(model, value) && theirs(model, value)`
+- [Records in SQL](#RecordsInSql), `src/records.ts:293`, Data, `!row || !theirs(model, read(model, row))`
+- [Records in SQL](#RecordsInSql), `src/records.ts:294`, Data, `!theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) })`
+- [Records in SQL](#RecordsInSql), `src/records.ts:302`, Data, `conforms(model, value)`
+- [Records in SQL](#RecordsInSql), `src/records.ts:309`, Data, `!row || !theirs(model, read(model, row))`
+- [Records in SQL](#RecordsInSql), `src/records.ts:321`, Rule, `values.isNumber(n)`
+
 - Owner: trame
 - Effects: read, write
 - Used by: [Records in SQL](#RecordsInSql), [Records kept in SQL](scenarios.md#RecordsKept)
@@ -217,6 +240,21 @@ The statements a table of an entity needs, written for one database.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 12 branches of the code:
+
+- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Rule, `kept && values.isText(kept[versions.version])`
+- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Data, `there`
+- [Records in SQL](#RecordsInSql), `src/records.ts:249`, Rule, `held === undefined`
+- [Records in SQL](#RecordsInSql), `src/records.ts:252`, Rule, `held !== model.version`
+- [Records in SQL](#RecordsInSql), `src/records.ts:264`, Rule, `held !== model.version`
+- [Records in SQL](#RecordsInSql), `src/records.ts:279`, Data, `row`
+- [Records in SQL](#RecordsInSql), `src/records.ts:280`, Data, `value && conforms(model, value) && theirs(model, value)`
+- [Records in SQL](#RecordsInSql), `src/records.ts:293`, Data, `!row || !theirs(model, read(model, row))`
+- [Records in SQL](#RecordsInSql), `src/records.ts:294`, Data, `!theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) })`
+- [Records in SQL](#RecordsInSql), `src/records.ts:302`, Data, `conforms(model, value)`
+- [Records in SQL](#RecordsInSql), `src/records.ts:309`, Data, `!row || !theirs(model, read(model, row))`
+- [Records in SQL](#RecordsInSql), `src/records.ts:321`, Rule, `values.isNumber(n)`
+
 - Owner: trame
 - Implemented by: [PostgreSQL's tables](#PostgresTables), [SQLite's tables](#SqliteTables)
 - Used by: [Records in SQL](#RecordsInSql), [PostgreSQL's statements](scenarios.md#PostgresStatements), [Records kept in SQL](scenarios.md#RecordsKept)
@@ -230,6 +268,10 @@ The statements a table of an entity needs, written for one database.
 `PostgresTables` · `src/records.ts:351` · status: **held**
 
 Positional parameters ($1, $2…); text, double precision and whole numbers; the information schema says a table exists.
+
+6 branches:
+
+- Data: 6
 
 - Owner: trame
 - Parameters: `types` ← [PostgreSQL's dialect](sql.md#PostgresSql) · `parameter` ← [PostgreSQL parameter](sql.md#PostgresParameter) · `definition` ← [Column definition](sql.md#ColumnDefinition) · `createTable` ← [Table creation](sql.md#CreateTable) · `countRows` ← [Count](sql.md#CountRows) · `countRowsWhere` ← [Counting the rows that meet a condition](sql.md#CountRowsWhere) · `allConditions` ← [Conditions together](sql.md#AllConditions) · `insertRow` ← [Insertion](sql.md#InsertRow) · `selectRows` ← [Selection](sql.md#SelectRows) · `updateRows` ← [Update](sql.md#UpdateRows) · `deleteRows` ← [Deletion](sql.md#DeleteRows) · `addColumn` ← [A column added](sql.md#AddColumn) · `renameColumn` ← [A column renamed](sql.md#RenameColumn) · `dropColumn` ← [A column dropped](sql.md#DropColumn) · `columnEquals` ← [Condition on a column](sql.md#ColumnEquals) · `isNull` ← [A column with no value](sql.md#ColumnIsNull) · `commands` ← [Commands](../.trame/judgment/docs/effects.md#Commands) · `versions` ← [The table of versions](#VersionsTable) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
@@ -246,6 +288,13 @@ Positional parameters ($1, $2…); text, double precision and whole numbers; the
 `RecordsInSql` · `src/records.ts:172` · status: **held**
 
 Each entity a table, under its name: made ready when a deployment asks, or the first time it is used (created with what it starts with, or migrated from the version it holds, then that version written), in a transaction; made ready within a transaction that fails, it is made ready again. A value is written field by field (a list as JSON, yes or no as 1 or 0, nothing as NULL) and read back the same way, checked against the description: a row that does not keep it is nothing. A table older than the versions (no version kept) holds the first version deployed.
+
+40 branches:
+
+- Rule: 5
+- Data: 32
+- Answer: 1
+- Own workings: 2
 
 - Owner: trame
 - Parameters: `database` ← [A database of SQL](#SqlDatabase) · `dialect` ← [A dialect of SQL, for tables](#TableDialect) · `initial` ← [What a new table starts with](#InitialRecords) · `versions` ← [The table of versions](#VersionsTable) · `conforms` ← [A value of the description it is of](documents.md#Conforms) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `caller` ← [Who calls](../.trame/std/docs/access.md#TheCaller) · `say` ← [What the records say](#RecordWords)
@@ -265,6 +314,10 @@ Each entity a table, under its name: made ready when a deployment asks, or the f
 
 A table is created with the records its entity declares to start with (its seed), none if it declares none: a scenario's database, a developer's. Where a binding chooses it, a table starts so; elsewhere, StartEmpty.
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
 - Body: inline, in the declaration
 - Serves: [Data described once](product.md#DataDescribedOnce)
@@ -279,6 +332,10 @@ A table is created with the records its entity declares to start with (its seed)
 `SqliteTables` · `src/records.ts:334` · status: **held**
 
 Parameters as question marks; text, real numbers and whole numbers; the table of the schema says a table exists.
+
+6 branches:
+
+- Data: 6
 
 - Owner: trame
 - Parameters: `types` ← [SQLite's dialect](sql.md#SqliteSql) · `parameter` ← [SQLite parameter](sql.md#SqliteParameter) · `definition` ← [Column definition](sql.md#ColumnDefinition) · `createTable` ← [Table creation](sql.md#CreateTable) · `countRows` ← [Count](sql.md#CountRows) · `countRowsWhere` ← [Counting the rows that meet a condition](sql.md#CountRowsWhere) · `allConditions` ← [Conditions together](sql.md#AllConditions) · `insertRow` ← [Insertion](sql.md#InsertRow) · `selectRows` ← [Selection](sql.md#SelectRows) · `updateRows` ← [Update](sql.md#UpdateRows) · `deleteRows` ← [Deletion](sql.md#DeleteRows) · `addColumn` ← [A column added](sql.md#AddColumn) · `renameColumn` ← [A column renamed](sql.md#RenameColumn) · `dropColumn` ← [A column dropped](sql.md#DropColumn) · `columnEquals` ← [Condition on a column](sql.md#ColumnEquals) · `isNull` ← [A column with no value](sql.md#ColumnIsNull) · `commands` ← [Commands](../.trame/judgment/docs/effects.md#Commands) · `versions` ← [The table of versions](#VersionsTable) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
@@ -336,6 +393,10 @@ Why a record is refused to a caller: one kept for someone else.
 `SqliteInMemory` · `src/records.ts:368` · status: **held**
 
 A database new each time it is opened: what a scenario keeps its records in, and leaves nothing behind.
+
+1 branch:
+
+- Answer: 1
 
 - Owner: trame
 - Parameters: `sqlite` ← [SQLite](sql.md#Sqlite)

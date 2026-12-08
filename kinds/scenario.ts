@@ -35,10 +35,16 @@ export const branchesShown = (self: View, g: Graph): Block[] => {
   ]
 }
 
-/** The branches of the code a node decides (since g155): those whose condition reads it (a decision, a port's settings). */
+/** The classes of branch a node's value decides: a word compared, a rule, a flag or a threshold (since g155). */
+const decidedClasses = new Set<BranchClass>([BranchClass.word, BranchClass.rule, BranchClass.decided])
+
+/**
+ * The branches of the code a node decides (since g155): those whose condition reads its value (a decision, a port's
+ * settings) and that its value decides; a port only asked (the product's data, an answer) decides none.
+ */
 export const decidingShown = (self: View, g: Graph): Block[] => {
   const { counts, positions, punctuation } = g.lib
-  const deciding = (g.branches?.() ?? []).filter((b) => b.reads.some((r) => r.ref === self.ref))
+  const deciding = (g.branches?.() ?? []).filter((b) => decidedClasses.has(b.class) && b.reads.some((r) => r.ref === self.ref))
   return counts.isEmpty(deciding) ? [] : [
     doc.para(say.decisionDecidesBranches(deciding.length)),
     doc.list(deciding.map((b): Inline[] => [

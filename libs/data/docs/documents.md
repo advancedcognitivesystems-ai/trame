@@ -39,6 +39,14 @@ Its value and the version of the description it is of, as two members of a JSON 
 | version | version |
 | value | value |
 
+Decides 5 branches of the code:
+
+- [Documents kept in the preferences](#DocumentsInPreferences), `src/documents.ts:137`, Rule, `values.isText(stored[form.version])`
+- [Documents kept in the preferences](#DocumentsInPreferences), `src/documents.ts:138`, Rule, `versioned`
+- [Documents kept in the preferences](#DocumentsInPreferences), `src/documents.ts:139`, Rule, `versioned`
+- [Documents kept in the preferences](#DocumentsInPreferences), `src/documents.ts:140`, Rule, `value === null || !values.isObject(value) || Array.isArray(value)`
+- [Documents kept in the preferences](#DocumentsInPreferences), `src/documents.ts:142`, Rule, `now !== undefined && conforms(model, now)`
+
 - Decided by: trame
 - Used by: [Documents kept in the preferences](#DocumentsInPreferences), [Documents kept in the preferences](scenarios.md#DocumentsKept)
 
@@ -99,6 +107,10 @@ Where the entities a product keeps whole live, each under its name: a person's b
 
 A value stored is checked against the description, field by field: a text, a number that is finite, yes or no, a calendar date, a word of its vocabulary, the key of another entity, a list of such, or nothing where it is optional. A member that no field describes is not part of it.
 
+14 branches:
+
+- Data: 14
+
 - Owner: trame
 - Parameters: `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `iso` ← [ISO 8601 dates](../.trame/std/docs/measures.md#Iso8601)
 - Body: inline, in the declaration
@@ -114,6 +126,12 @@ A value stored is checked against the description, field by field: a text, a num
 `DocumentsInPreferences` · `src/documents.ts:124` · status: **held**
 
 A document is kept in the preferences of the device, under the entity's name, as JSON: its version and its value. Read, it is migrated from the version it was stored with, then checked; what cannot be read, migrated or checked is nothing, and the product does as if nothing were kept.
+
+8 branches:
+
+- Rule: 5
+- Data: 2
+- Answer: 1
 
 - Owner: trame
 - Parameters: `preferences` ← [Preferences](../.trame/std/docs/platform.md#PreferencesStore) · `form` ← [How a document is stored](#DocumentForm) · `json` ← [JSON](#Json) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `migrate` ← [A value migrated](#Migrate) · `conforms` ← [A value of the description it is of](#Conforms)
@@ -132,6 +150,10 @@ A document is kept in the preferences of the device, under the entity's name, as
 `Migrate` · `src/documents.ts:95` · status: **held**
 
 A value stored with a version deployed becomes one of the description as it is, by the steps the entity computed from the two: a field added takes its value, one renamed moves, one dropped goes, one filled takes its value where it has none. A version nothing migrates from (newer than the description, or unknown) gives nothing.
+
+5 branches:
+
+- Data: 5
 
 - Owner: trame
 - Body: inline, in the declaration

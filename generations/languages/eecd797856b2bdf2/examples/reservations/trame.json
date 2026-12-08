@@ -1,0 +1,20 @@
+{
+  "title": "Reservations",
+  "libraries": {
+    "std": "../../std",
+    "data": "../../libs/data",
+    "ci": {
+      "path": "../../ci",
+      "version": "0.13.0"
+    },
+    "team": {
+      "path": "../../libs/team",
+      "version": "0.1.0"
+    },
+    "commands": "../../libs/commands",
+    "documents": "../../libs/documents",
+    "judgment": "../../libs/judgment",
+    "access": "../../libs/access"
+  },
+  "engine": "../../generations/g154"
+}

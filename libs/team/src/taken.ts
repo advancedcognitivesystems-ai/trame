@@ -24,7 +24,7 @@ export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", 
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.44.0", joins: "library", at: "../../std/releases/0.44.0", serves: [DeclaredOnce] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.45.0", joins: "library", at: "../../std/releases/0.45.0", serves: [DeclaredOnce] })
 
 /**
  * Local

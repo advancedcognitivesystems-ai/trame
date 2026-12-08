@@ -78,6 +78,10 @@ The component whose entry points are the commands the library offers: a program'
 
 The nodes added and removed, the statuses that change, the nodes whose fields, result or edges change, the issues raised and resolved, the shipments whose obligations are touched; then said line by line, with the title and the kind of each node as either build knows it.
 
+14 branches:
+
+- Data: 14
+
 - Owner: trame
 - Parameters: `say` ← [What the commands say](#CommandWords)
 - Body: `./code/comparison.ts` (typescript)
@@ -92,6 +96,11 @@ The nodes added and removed, the statuses that change, the nodes whose fields, r
 `PayloadDifferences` · `src/commands.ts:229` · status: **held**
 
 Between two payloads of the same day, compiled one after the other: the nodes added and removed, the statuses that change, the issues raised and resolved, the overlaps new or settled differently; a document the page announces, or nothing when nothing changed. Pure: trame dev uses it, the engine's own too until it leaves.
+
+13 branches:
+
+- Data: 12
+- Own workings: 1
 
 - Owner: trame
 - Parameters: `punctuation` ← [Punctuation](../.trame/documents/docs/language.md#Punctuation) · `say` ← [What the commands say](#CommandWords)
@@ -122,6 +131,10 @@ The documents of another date that are today's but for the date of the graph: a 
 
 The reason the engine's API gives (no view of that name, no such node or module, a view that does not apply to the node), in the words of the commands: the library's view and the engine's own say it alike.
 
+3 branches:
+
+- Data: 3
+
 - Owner: trame
 - Parameters: `say` ← [What the commands say](#CommandWords) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/view-refused.ts` (typescript)
@@ -140,6 +153,10 @@ The reason the engine's API gives (no view of that name, no such node or module,
 trame build [--at <date>]: the documents of the project at hand written for people, its graph for tools and agents. The engine runs the views at the day the line says: each document a view writes as a file is written in the syntax of files (libs/documents), with where each card is; graph.json and snapshot.json as the engine gives them; the summary printed in the syntax of the terminal; then the files written, named.
 
 Triggered by `command build`
+
+1 branch:
+
+- Answer: 1
 
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `printed` ← [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
@@ -165,6 +182,11 @@ Triggered by `command dev`
 | Option | Meaning |
 |---|---|
 | `port` | the port it is served on; followed by port |
+
+17 branches:
+
+- Data: 7
+- Own workings: 10
 
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `page` ← [Page](../.trame/documents/docs/page.md#Page) · `rendering` ← [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering) · `differences` ← [What the last change changed](#PayloadDifferences) · `service` ← [What trame dev serves](../.trame/documents/docs/page.md#DevService) · `port` ← [The port of trame dev](#DevPort) · `debounce` ← [Debouncing of saves](#DevDebounce) · `server` ← [Serving HTTP](../.trame/std/docs/running.md#HttpServing) · `waiting` ← [Timers](../.trame/std/docs/running.md#Waiting) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `printing` ← [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `media` ← [Media types](../.trame/std/docs/web.md#MediaTypes) · `events` ← [Server-sent events](../.trame/std/docs/web.md#ServerSentEvents) · `node` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `uri` ← [URI](../.trame/std/docs/web.md#Uri) · `codeLines` ← [Code lines](../.trame/documents/docs/text.md#CodeLines) · `dates` ← [Dates](../.trame/documents/docs/language.md#Dates) · `lists` ← [Lists](../.trame/documents/docs/language.md#Lists) · `language` ← [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
@@ -195,6 +217,11 @@ Triggered by `command export`
 |---|---|
 | `fragment` | without the skeleton of a document, for a host that gives its own |
 
+3 branches:
+
+- Data: 2
+- Answer: 1
+
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `page` ← [Page](../.trame/documents/docs/page.md#Page) · `packing` ← [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
 - Body: `./code/export.ts` (typescript)
@@ -221,6 +248,11 @@ Triggered by `command payload`
 | `all` | at each date a page offers, not only the day of the line |
 | `history` | with --all, the last days something was given too |
 
+5 branches:
+
+- Data: 4
+- Answer: 1
+
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `printed` ← [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering) · `page` ← [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering) · `same` ← [A date's documents as today's](#SameAsToday) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
 - Body: `./code/payload.ts` (typescript)
@@ -242,6 +274,10 @@ trame plan [--at <date>]: what a build would change, written nowhere. The projec
 
 Triggered by `command plan`
 
+2 branches:
+
+- Answer: 2
+
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `comparison` ← [Two builds compared](#BuildComparison) · `lines` ← [Terminal text](../.trame/documents/docs/text.md#TerminalText) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/plan.ts` (typescript)
@@ -262,6 +298,10 @@ Triggered by `command plan`
 trame snapshot [--at <date>]: snapshot.json, the graph in force for agents, at the day the line says; then the documents of the snapshot's view, written in the syntax of files, and the files written, named.
 
 Triggered by `command snapshot`
+
+1 branch:
+
+- Answer: 1
 
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
@@ -288,6 +328,10 @@ Triggered by `command view`
 |---|---|
 | `view` | the view, by its name |
 | `subject` | the node or the module a view of a node or of a module is for (may be left out) |
+
+3 branches:
+
+- Data: 3
 
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `refused` ← [Why a view gives no document, said](#ViewRefused) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)

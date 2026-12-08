@@ -60,6 +60,10 @@ How far a movement has gone, for how far its phase has: slowly at the start, fas
 
 </details>
 
+1 branch:
+
+- Rule: 1
+
 - Owner: ghalaax
 - Parameters: `easing` ← [How a movement eases](#BreathEasing) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [The breath sets the pace](product.md#BreathSetsThePace)
@@ -102,6 +106,10 @@ The phases of the breath a pose is held for, after the movement that reaches it:
 ```
 
 </details>
+
+3 branches:
+
+- Data: 3
 
 - Owner: ghalaax
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
@@ -176,6 +184,10 @@ At a time since the start, the step under way and how far it has gone, from 0 to
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: ghalaax
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [The breath sets the pace](product.md#BreathSetsThePace)
@@ -207,6 +219,10 @@ A cubic, the same on both halves of the phase, that meet half way.
 | half | 0.5 |
 | power | 3 |
 
+Decides 1 branch of the code:
+
+- [A movement goes as a breath goes](#Eased), `src/practice.ts:84`, Rule, `t < half`
+
 - Decided by: ghalaax
 - Rejected: A straight line, the figure jerks into each movement and stops dead at its end; A square, the start and the end are still too sudden for a breath
 - Used by: [A movement goes as a breath goes](#Eased)
@@ -237,6 +253,15 @@ The classes the browser's screen gives the parts of the player, which the style 
 | progressVariable | --progress |
 | separator |  ·  |
 
+Decides 6 branches of the code:
+
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:152`, Rule, `shown?.speaking`
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:154`, Rule, `shown?.marking`
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:250`, Rule, `!shown`
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:252`, Rule, `shown.marking !== m.marking`
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:256`, Rule, `shown.listed !== m.marks`
+- [The browser's screen](app.md#BrowserScreen), `src/code/browser-screen.ts:269`, Rule, `shown.speaking !== m.speaking`
+
 - Decided by: ghalaax
 - Used by: [The browser's screen](app.md#BrowserScreen), [What the page is asked](sdlc.md#PageSelectors)
 
@@ -249,6 +274,12 @@ The classes the browser's screen gives the parts of the player, which the style 
 `MomentOf` · `src/practice.ts:247` · status: **held** · published
 
 At a time since the start, what the screen shows: the body between the two poses of the step under way, or still in its pose while it is held; the pose, the phase of the breath, what to do and what the voice says of it, the step and the round, the breaths left to hold; how full the lungs are, and how far the practice has gone; the landmarks of the pose on the body, when the person wants them and as the decision "When the landmarks are drawn" says (drawn once for a still body). It touches nothing.
+
+13 branches:
+
+- Rule: 1
+- Data: 11
+- Decided: 1
 
 - Owner: ghalaax
 - Parameters: `at` ← [Where a practice is](#MomentAt) · `eased` ← [A movement goes as a breath goes](#Eased) · `lungs` ← [How full the lungs are](#LungsFull) · `bodyAt` ← [The body between two poses](body.md#BodyAt) · `marksOn` ← [The landmarks of a pose](marks.md#MarksOn) · `sides` ← [The legs in front and behind](body.md#SidesOf) · `when` ← [When the landmarks are drawn](marks.md#MarksWhen) · `words` ← [Words of the interface](language.md#InterfaceWords) · `language` ← [The app's language](language.md#AppLanguage) · `placeholders` ← [Placeholders of a cue](content.md#CuePlaceholders) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
@@ -267,6 +298,12 @@ At a time since the start, what the screen shows: the body between the two poses
 
 Shows the player, then each moment as the screen's frames come, until the practice is done; says each movement aloud as it starts, in the app's language and in a few words (the breath, the words of the step, as the person chose), and, when a pose is held, what to do in it as the hold starts; strikes the bowl as the practice starts and ends, and, when the poses are held, as each movement starts; keeps the screen awake while it plays. The person pauses, resumes, starts again, turns the voice off or on, shows the landmarks or hides them, or goes back. On a device that cannot speak, the player says so and what to do to hear the voice, and offers no voice button.
 
+18 branches:
+
+- Data: 7
+- Answer: 4
+- Own workings: 7
+
 - Owner: ghalaax
 - Parameters: `screen` ← [Screen](architecture.md#Screen) · `frames` ← [Animation frames](../.trame/std/docs/platform.md#AnimationFrames) · `voice` ← [Speech](../.trame/std/docs/platform.md#SpeechVoice) · `awake` ← [Screen kept awake](../.trame/std/docs/platform.md#ScreenAwake) · `bowl` ← [Bowl](architecture.md#Bowl) · `choice` ← [The voice the person chose](settings.md#VoiceChoice) · `marking` ← [The landmarks the person chose](settings.md#MarksChoice) · `practiceOf` ← [A practice](#PracticeOf) · `momentOf` ← [The moment of a practice](#MomentOf) · `words` ← [Words of the interface](language.md#InterfaceWords) · `language` ← [The app's language](language.md#AppLanguage) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `stageViews` ← [Views of the stage](stage.md#StageViews)
 - Body: `./code/play-practice.ts` (typescript)
@@ -283,6 +320,11 @@ Shows the player, then each moment as the screen's frames come, until the practi
 `PracticeOf` · `src/practice.ts:232` · status: **held** · published
 
 A sequence ready to play with a person's breath (or the default one): each round, each step, its breath as the most specific level sets it, the pose before and its own, placed for the round; held, if asked, the breaths asked or those its cue takes to say, whichever is more, until the phase of the next movement.
+
+3 branches:
+
+- Data: 2
+- Own workings: 1
 
 - Owner: ghalaax
 - Parameters: `breathOf` ← [The breath of a moment](product.md#BreathOf) · `key` ← [A pose ready to move](body.md#KeyOf) · `holdPhases` ← [A hold of whole breaths](#HoldPhases) · `toSay` ← [Breaths to say a cue](#BreathsToSay) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)

@@ -4,8 +4,11 @@ import words from "./words"
 
 const say = words()
 
-/** The classes whose every branch is listed, with its place; the others are counted by node. */
-const listed = new Set<BranchClass>([BranchClass.word, BranchClass.rule, BranchClass.business, BranchClass.decided])
+/**
+ * The classes whose every branch is listed, with its place: those a decided value decides; the others (the product's
+ * data, the answers, the body's own workings) are counted by node, each node's card listing its own.
+ */
+const listed = new Set<BranchClass>([BranchClass.word, BranchClass.rule, BranchClass.decided])
 
 /**
  * Switches (since g155): every branch of the project's code, classed by what decides it, in the order of what each

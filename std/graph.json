@@ -1880,7 +1880,7 @@
       "id": "languages.BashScripts",
       "kind": "standard",
       "title": "Bash scripts",
-      "source": "src/languages.ts:447",
+      "source": "src/languages.ts:448",
       "fields": {
         "owner": "trame",
         "source": "GNU Bash Reference Manual (5.2): § 3.1.2 Quoting, § 3.2.5 Compound Commands (subshell), § 3.5.3 Shell Parameter Expansion (${parameter:?word}), § 4.3.1 The Set Builtin; env(1) for the #! line",
@@ -1958,7 +1958,7 @@
       "id": "languages.BashScriptsRead",
       "kind": "language",
       "title": "Bash",
-      "source": "src/languages.ts:533",
+      "source": "src/languages.ts:534",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2914,7 +2914,8 @@
           "gives": "query",
           "types": "analysis",
           "text-as-code": "analysis",
-          "read-back": "query"
+          "read-back": "query",
+          "branches": "analysis"
         }
       },
       "result": {
@@ -3247,7 +3248,7 @@
       "id": "languages.Yaml",
       "kind": "standard",
       "title": "YAML",
-      "source": "src/languages.ts:426",
+      "source": "src/languages.ts:427",
       "fields": {
         "owner": "trame",
         "source": "YAML Ain't Markup Language, version 1.2.2 (2021): § 5.4 line breaks, § 6.6 comments, § 8.1.2 literal style, § 8.2.1 block sequences, § 8.2.2 block mappings",
@@ -3285,7 +3286,7 @@
       "id": "languages.YamlDocuments",
       "kind": "language",
       "title": "YAML documents",
-      "source": "src/languages.ts:478",
+      "source": "src/languages.ts:479",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3673,10 +3674,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "154",
+        "version": "155",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g154"
+        "at": "../generations/g155"
       },
       "diagnostics": []
     },
@@ -4895,6 +4896,21 @@
         "date": "2026-12-08",
         "what": "The way a pull request merges is a strategy: the port Merging and its three ways, which pull-request asks (the primary rule)",
         "fingerprint": "528effe854138eaa",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_45_0",
+      "kind": "release",
+      "title": "Version 0.45.0",
+      "source": "src/releases.ts:701",
+      "fields": {
+        "owner": "trame",
+        "version": "0.45.0",
+        "date": "2026-12-08",
+        "what": "TypeScript answers the check of branches by the engine's analysis (g155): what decides each branch of a body is read; std's own commands choose how pull requests are merged by a binding",
+        "fingerprint": "7ebf3adff84b1adb",
         "language": "shared"
       },
       "diagnostics": []
@@ -7740,7 +7756,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:92",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8269,9 +8285,7 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The standard library is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8391,7 +8405,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8399,11 +8413,9 @@
       },
       "result": {
         "path": "src",
-        "code": "9ebd7dd5"
+        "code": "e1d1f62b"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -14012,6 +14024,46 @@
     },
     {
       "from": "releases.R0_44_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_45_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

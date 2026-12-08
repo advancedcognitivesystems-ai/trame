@@ -292,6 +292,10 @@ In a scenario, each line a command prints as it goes is kept, in order.
 
 A command starts it as it would a server of Node.js; the scenario asks it for a path as a browser would, reading the status, the headers and what was written (a stream of events stays open until the client goes away). Nothing listens on the network.
 
+5 branches:
+
+- Data: 5
+
 - Owner: trame
 - Parameters: `events` ← [Node.js events](system.md#NodeEvents) · `http` ← [HTTP](web.md#Http) · `texts` ← [Texts](algebra.md#Texts) · `say` ← [What a realization of this module says](#RunningWords)
 - Body: `./code/running/server-in-memory.ts` (typescript)

@@ -159,6 +159,11 @@ Where the app reads its content: the poses, then the sequences and the exercises
 | [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 
+Decides 2 branches of the code:
+
+- [Show the home page](app.md#ShowHome), `src/code/show-home.ts:18`, Answer, `sequence`
+- [Show the home page](app.md#ShowHome), `src/code/show-home.ts:22`, Answer, `sequence`
+
 - Owner: ghalaax
 - Effects: asynchronous, read
 - Implemented by: [The content the app carries](app.md#CarriedContent)

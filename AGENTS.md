@@ -482,7 +482,8 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   `strategy-hidden`, `BranchesRefused`), **rule** (a decided value against data: `fee > cap`), **data** (what the body
   receives, or a port answers with it), **decided** (a flag or a threshold alone), **answer** (what a port answers
   alone, a failure caught), **own workings** (nothing the graph passes). The view `switches` (`docs/switches.md`)
-  catalogues them; a decision's or a port's card lists the branches it decides, a code node's card counts its own. A
+  catalogues them (the branches a decided value decides listed, the others counted by node); a decision's or a port's
+  card lists the branches its value decides, a code node's card counts its own. A
   later generation measures which branches the scenarios run both ways (rules and data first).
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has

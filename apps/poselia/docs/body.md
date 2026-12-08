@@ -95,6 +95,11 @@ Part of the way from one pose to the next: the pelvis and the spine in proportio
 
 </details>
 
+9 branches:
+
+- Rule: 2
+- Data: 7
+
 - Owner: ghalaax
 - Parameters: `m` ← [Measures of the body](#BodyMeasures) · `mv` ← [How a body moves](#Movement) · `g` ← [The space of the mat](#MatSpace) · `trunkOf` ← [The trunk from its angles](#TrunkOf) · `feet` ← [A foot from its angles](#FootOf) · `stepping` ← [A leg that steps](#SteppingLeg) · `footWay` ← [A foot on its way](#FootOnItsWay) · `planted` ← [A leg on its foot](#PlantedLeg) · `handWay` ← [A hand on its way](#HandOnItsWay) · `twoBones` ← [A limb reaches its end](#TwoBones)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -146,6 +151,10 @@ Where a foot is, part of the way between two poses, as the page "Salutation au s
 
 </details>
 
+3 branches:
+
+- Rule: 3
+
 - Owner: ghalaax
 - Parameters: `mv` ← [How a body moves](#Movement) · `g` ← [The space of the mat](#MatSpace) · `angles` ← [How a foot's way is read](#FootAngles) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -192,6 +201,10 @@ Where a hand is, part of the way between two poses: one that moves less than the
 ```
 
 </details>
+
+3 branches:
+
+- Rule: 3
 
 - Owner: ghalaax
 - Parameters: `mv` ← [How a body moves](#Movement) · `g` ← [The space of the mat](#MatSpace)
@@ -247,6 +260,10 @@ A pose placed on the mat for a round: in a pose that sets the legs apart, the le
 ```
 
 </details>
+
+10 branches:
+
+- Data: 10
 
 - Owner: ghalaax
 - Parameters: `trunkOf` ← [The trunk from its angles](#TrunkOf) · `g` ← [The space of the mat](#MatSpace) · `sides` ← [The names of the sides](#SideNames) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
@@ -360,6 +377,10 @@ A leg whose foot stands where it is put, at its angles: the ankle raised if any 
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: ghalaax
 - Parameters: `m` ← [Measures of the body](#BodyMeasures) · `mv` ← [How a body moves](#Movement) · `g` ← [The space of the mat](#MatSpace) · `feet` ← [A foot from its angles](#FootOf) · `twoBones` ← [A limb reaches its end](#TwoBones) · `lift` ← [A knee kept above the mat](#KneeLift) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -405,6 +426,11 @@ The points of the body's surface within touching distance of the floor are exact
 
 </details>
 
+3 branches:
+
+- Rule: 2
+- Data: 1
+
 - Owner: ghalaax
 - Parameters: `keyOf` ← [A pose ready to move](#KeyOf) · `bodyAt` ← [The body between two poses](#BodyAt) · `surfaces` ← [The heights of the body's surface](#SurfaceHeights) · `points` ← [The points of a rest](#RestPoints) · `sides` ← [The names of the sides](#SideNames) · `touching` ← [Touching the floor](#Touching) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided), [Content checked by people who practise](product.md#CheckedContent)
@@ -439,6 +465,10 @@ In a pose that sets the legs apart, the leg that leads the round is in front whe
 ```
 
 </details>
+
+3 branches:
+
+- Data: 3
 
 - Owner: ghalaax
 - Parameters: `sides` ← [The names of the sides](#SideNames)
@@ -483,6 +513,11 @@ The point a spot names on a body: a joint on its side (half way between both sid
 
 </details>
 
+6 branches:
+
+- Rule: 2
+- Data: 4
+
 - Owner: ghalaax
 - Parameters: `g` ← [The space of the mat](#MatSpace) · `places` ← [Where a spot of the body is](#SpotPlaces) · `names` ← [The names of the sides](#SideNames)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -520,6 +555,10 @@ A leg whose foot is on its way reaches it as the page "Salutation au soleil" mov
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: ghalaax
 - Parameters: `m` ← [Measures of the body](#BodyMeasures) · `g` ← [The space of the mat](#MatSpace) · `twoBones` ← [A limb reaches its end](#TwoBones) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
@@ -661,6 +700,10 @@ Two segments from a joint toward a target: the end goes as far as the segments r
 
 </details>
 
+2 branches:
+
+- Data: 2
+
 - Owner: ghalaax
 - Parameters: `g` ← [The space of the mat](#MatSpace) · `slack` ← [How far a limb keeps from flat](#LimbSlack) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -736,6 +779,10 @@ A direction from the hip to the foot past straight up (ninety degrees) is read t
 |---|---|
 | wrapAbove | 90 |
 
+Decides 1 branch of the code:
+
+- [A foot on its way](#FootOnItsWay), `src/body.ts:572`, Rule, `a > angles.wrapAbove`
+
 - Decided by: ghalaax
 - Rejected: Straight behind (a hundred and eighty degrees), a foot stepping back swung forward and over before coming down
 - Used by: [A foot on its way](#FootOnItsWay)
@@ -797,6 +844,16 @@ Between two poses: a hand or a foot that moves less than two centimetres stays w
 | elbowsOut | 0.25 |
 | folded | 0.05 |
 
+Decides 7 branches of the code:
+
+- [The body between two poses](#BodyAt), `src/body.ts:660`, Rule, `moving`
+- [The body between two poses](#BodyAt), `src/body.ts:673`, Rule, `g.planar(w) < mv.folded`
+- [A foot on its way](#FootOnItsWay), `src/body.ts:568`, Rule, `len(sub(from, to)) < mv.still`
+- [A foot on its way](#FootOnItsWay), `src/body.ts:580`, Rule, `stride > mv.stride`
+- [A hand on its way](#HandOnItsWay), `src/body.ts:436`, Rule, `len(sub(from, to)) < mv.still`
+- [A hand on its way](#HandOnItsWay), `src/body.ts:446`, Rule, `height(place) <= mv.wristFloor + mv.still`
+- [A hand on its way](#HandOnItsWay), `src/body.ts:448`, Rule, `rises.length`
+
 - Decided by: ghalaax
 - Rejected: A foot coming down onto its place at 45°, like a hand, a foot stepping far rose 80 cm and swung around the hip; Raising the foot until the knee clears the mat, the leg stopped as the knee neared the mat, then caught up; Turning the thigh and the shin from one pose to the next, the foot went toward the hands, then forward between the arms; Turning the knee outward where it would sink, the knee swung 23 cm to the side
 - Used by: [The body between two poses](#BodyAt), [A foot from its angles](#FootOf), [A foot on its way](#FootOnItsWay), [A hand on its way](#HandOnItsWay), [A leg on its foot](#PlantedLeg), [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense), [Holding the poses](scenarios.md#HoldThePoses)
@@ -816,6 +873,10 @@ The points of the body each rest of a pose puts on the floor: a foot on its heel
 | body | { hands: wrist, tip, chest: chest, pelvis: pelvis, head: head } |
 | sided | hands |
 
+Decides 1 branch of the code:
+
+- [A pose rests on what it names](#RestsOnWhatItNames), `src/body.ts:786`, Rule, `points.sided.includes(rest)`
+
 - Decided by: ghalaax
 - Used by: [A pose rests on what it names](#RestsOnWhatItNames)
 
@@ -831,6 +892,10 @@ How a point of one side of the body is named in the rests of a pose: its side, t
 |---|---|
 | right | R |
 | left | L |
+
+Decides 1 branch of the code:
+
+- [Where a spot is](#SpotOn), `src/body.ts:923`, Rule, `side === Which.left || (side === Which.front && sides.front === names.left)`
 
 - Decided by: ghalaax
 - Rejected: The words right and left, the rests of a pose would be longer to write, for no reader but the rules
@@ -850,6 +915,10 @@ The sternum half way from the waist to the base of the neck; a point of both sid
 | between | 0.5 |
 | aboveFloor | 0.01 |
 
+Decides 1 branch of the code:
+
+- [Where a spot is](#SpotOn), `src/body.ts:925`, Rule, `named`
+
 - Decided by: ghalaax
 - Rejected: On the floor itself, a mark drawn at the height of the floor flickered through it
 - Used by: [Where a spot is](#SpotOn), [A landmark on the body](marks.md#MarkOnBody)
@@ -865,6 +934,10 @@ How close to the floor a point of the body's surface is said to rest on it: seve
 | Case | Value |
 |---|---|
 | within | 0.07 |
+
+Decides 1 branch of the code:
+
+- [A pose rests on what it names](#RestsOnWhatItNames), `src/body.ts:794`, Rule, `touches(n)`
 
 - Decided by: ghalaax
 - Rejected: Exactly on the floor, a mannequin of cylinders and ellipses rests on its curves, never on a point
@@ -895,6 +968,10 @@ The direction along the foot and the one up from its sole, from the angle of the
 `MatSpace` · `src/body.ts:212` · status: **held** · published
 
 Poselia's points in geometry's vectors: along the mat, up from the floor, across it to the right; directions in the plane of the mat's length by their angle from the front, in degrees.
+
+1 branch:
+
+- Data: 1
 
 - Owner: ghalaax
 - Parameters: `v` ← [Vectors](../.trame/geometry/docs/vectors.md#Vectors) · `angle` ← [Angle](../.trame/geometry/docs/angles.md#Angle) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)

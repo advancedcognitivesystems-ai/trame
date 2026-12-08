@@ -64,6 +64,10 @@ What a landmark draws on a body: each line from spot to spot (dashed in dashes a
 
 </details>
 
+6 branches:
+
+- Data: 6
+
 - Owner: ghalaax
 - Parameters: `g` ← [The space of the mat](body.md#MatSpace) · `spotOn` ← [Where a spot is](body.md#SpotOn) · `angleBetween` ← [The angle at a joint](body.md#AngleBetween) · `look` ← [How landmarks are drawn](#MarkLook) · `places` ← [Where a spot of the body is](body.md#SpotPlaces) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -119,6 +123,11 @@ Whenever the person wants them, in every practice: while a pose is held, at a pa
 | still | true |
 | moving | true |
 
+Decides 2 branches of the code:
+
+- [The moment of a practice](practice.md#MomentOf), `src/code/moment-of.ts:95`, Decided, `when.still`
+- [The moment of a practice](practice.md#MomentOf), `src/code/moment-of.ts:95`, Rule, `when.moving || !playing`
+
 - Decided by: ghalaax
 - Rejected: Only while the body is still, a practice that flows with the breath never stops: there the button showed nothing, and the landmarks appeared only when learning a sequence or holding poses
 - Used by: [The moment of a practice](practice.md#MomentOf)
@@ -132,6 +141,10 @@ Whenever the person wants them, in every practice: while a pose is held, at a pa
 `MarksOn` · `src/marks.ts:139` · status: **held** · published
 
 What the stage draws of a pose's landmarks on the body as it is, in the language the app speaks: each landmark's pieces, its number and its words, the measure of each angle; and the list of their sentences, numbered. It touches nothing.
+
+1 branch:
+
+- Data: 1
 
 - Owner: ghalaax
 - Parameters: `draw` ← [A landmark on the body](#MarkOnBody) · `words` ← [Words of the interface](language.md#InterfaceWords) · `language` ← [The app's language](language.md#AppLanguage) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)

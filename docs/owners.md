@@ -4,9 +4,9 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| Trame's maintainers | 0 | 0 | 5 | 0 |
+| Trame's maintainers | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 5 |
-| trame | 0 | 0 | 223 | 648 |
+| trame | 0 | 0 | 8 | 649 |
 
 <a id="Trame's maintainers"></a>
 
@@ -16,10 +16,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Trame's maintainers |  |
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Trame's maintainers |  |
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
 
 <a id="claude"></a>
@@ -46,229 +42,14 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [How a branch is classed](branches.md#BranchClassing) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A body is read and checked](command-scenarios.md#BodiesReadAndChecked) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The command line](command-scenarios.md#CommandLineChooses) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A component assembled](command-scenarios.md#ComponentAssembled) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A component run](command-scenarios.md#ComponentRun) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Declarations published](command-scenarios.md#DeclarationsPublished) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The doctor](command-scenarios.md#DoctorAsks) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The engine's API](command-scenarios.md#EngineApiGiven) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Evidence brought back](command-scenarios.md#EvidenceBroughtBack) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Evidence given for someone](command-scenarios.md#EvidenceForSomeone) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [An example's output written again](command-scenarios.md#ExampleOutputRewritten) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The examples of a project, met](command-scenarios.md#ExamplesMet) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A library carries kinds](command-scenarios.md#KindsCarried) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The laws, tested by their command](command-scenarios.md#LawsTested) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A library released](command-scenarios.md#LibraryReleased) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The manifest written](command-scenarios.md#ManifestWritten) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The packages audited](command-scenarios.md#PackagesAudited) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The packages upgraded](command-scenarios.md#PackagesUpgraded) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The page delivered](command-scenarios.md#PageDelivered) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A command of the project](command-scenarios.md#ProjectCommandRun) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A project repaired](command-scenarios.md#ProjectRepaired) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A project started](command-scenarios.md#ProjectStarted) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A published value changed](command-scenarios.md#PublishedValueChanged) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The registry filled](command-scenarios.md#RegistryFilled) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Shipments run, evidence given](command-scenarios.md#ShipmentsRun) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Stages shipped in order](command-scenarios.md#StagesShipped) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A value amended](command-scenarios.md#ValueAmended) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The add-ons of a command the engine keeps](commands.md#AddOns) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Advance](commands.md#Advance) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Amend](commands.md#Amend) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [An amendment prepared](commands.md#Amending) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Assemble a component](commands.md#Assemble) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Assembler](commands.md#Assembler) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Audit the packages](commands.md#Audit) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A command of the project, or a view](commands.md#CommandOrView) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Deliver](commands.md#Deliver) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Ask the machine](commands.md#Doctor) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Evidence brought back](commands.md#EvidenceBringing) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Evidence given](commands.md#EvidenceGiving) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Rewriting an example](commands.md#ExampleRewriting) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Examples](commands.md#Examples) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Help](commands.md#Help) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Start a project](commands.md#Init) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Preparation](commands.md#Preparation) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The project's commands](commands.md#ProjectCommands) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The project's page](commands.md#ProjectPage) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Publish](commands.md#Publish) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Record evidence](commands.md#RecordEvidence) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A module of references](commands.md#ReferencesModule) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Fill the registry](commands.md#Registry) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Release a version](commands.md#Release) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Render a view](commands.md#RenderView) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Run a component](commands.md#Run) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Ship](commands.md#Ship) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [What a project takes, written](commands.md#Taking) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Test the laws](commands.md#TestKinds) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Upgrade](commands.md#Upgrade) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Write the manifest](commands.md#WriteManifest) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Style of a delivered page](delivery.md#DeliveredStyle) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The names a bundle is led by](delivery.md#NamesLed) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Asking](doctor.md#Asking) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The clock gives the day](doctor.md#ClockAnswers) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A file written is read back](doctor.md#FilesAnswer) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The registry answers about the packages](doctor.md#RegistryAnswers) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A server listens on a port the system gives](doctor.md#ServerAnswers) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The time passes](doctor.md#TimerAnswers) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A directory copied is the same as the original](doctor.md#TreesAnswer) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Visible text](documents.md#VisibleText) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Assembly](engine.md#Assembly) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Compilation API](engine.md#CompilationApi) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Compiler](engine.md#Compiler) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Cycles](engine.md#Cycles) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Date bundle](engine.md#DateBundle) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The fingerprint of an engine](engine.md#EngineFingerprint) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Fingerprints](engine.md#Fingerprints) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Pseudo-random generator](engine.md#Generator) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Graph](engine.md#GraphApi) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Judged harder](engine.md#JudgedHarder) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Laws](engine.md#Laws) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Lock](engine.md#Lock) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Machine outputs](engine.md#MachineOutputs) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Payload](engine.md#PayloadBuilder) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Positions](engine.md#Positions) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Project](engine.md#Project) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The runs of a project](engine.md#ProjectRuns) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [References](engine.md#References) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A shipment's pipeline](engine.md#ShipmentPipeline) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Static reading](engine.md#StaticAnalysis) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Views](engine.md#Views) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Watching a project](engine.md#Watching) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Wiring](engine.md#Wiring) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Accept a candidate](generations.md#AcceptCandidate) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Records of the releases](generations.md#ReleaseRecords) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Drivers](languages.md#Drivers) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Answers without crashing](laws.md#AnswersWithoutCrashing) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The resolution returns only what it is given](laws.md#ClosedResolution) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Complete declaration](laws.md#CompleteDeclaration) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Complete declaration of a view](laws.md#CompleteViewDeclaration) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A hole says what is wrong by its code](laws.md#HoleHasCode) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Produces only the intermediate format](laws.md#IntermediateFormatOnly) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The resolution does not depend on the order](laws.md#OrderFree) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Same input, same answer](laws.md#SameInputSameAnswer) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [What belongs to a library](libraries.md#LibraryOfAModule) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A release is settled](libraries.md#ReleaseIsSettled) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of an advance](messages.md#AdvanceMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the commands](messages.md#CommandMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the compiler](messages.md#CompilerMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the drivers](messages.md#DriverMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Words of Trame's views](messages.md#EngineViewWords) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Words of the kinds](messages.md#KindWords) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the laws](messages.md#LawMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the outputs](messages.md#OutputMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the platform](messages.md#PlatformMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the scenarios](messages.md#ScenarioMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Messages of the views](messages.md#ViewMessages) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Words of the views](messages.md#ViewWords) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Order of versions](packages.md#VersionOrder) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [System files, for reading](platform.md#DiskReading) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Trees on disk](platform.md#DiskTrees) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [System files, for writing](platform.md#DiskWriting) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [esbuild](platform.md#Esbuild) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Example process](platform.md#ExampleProcess) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Amendments in place](platform.md#InPlaceSources) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Packages by their local path](platform.md#LocalPaths) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Packages from the local registry](platform.md#LocalRegistry) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Files in memory, over the disk](platform.md#MemoryFiles) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Terminal in memory](platform.md#MemoryTerminal) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Command line](platform.md#NodeCommandLine) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [SHA-256 hashes](platform.md#NodeHashing) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Node paths](platform.md#NodePaths) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Node process](platform.md#NodeProcess) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Node programs](platform.md#NodePrograms) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Node terminal](platform.md#NodeTerminal) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [No installer in test](platform.md#NoInstallsInTest) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [No registry in test](platform.md#NoReportsInTest) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [npm installs](platform.md#NpmInstall) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [npm's reports](platform.md#NpmReports) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Packages by their origin](platform.md#PackagesByOrigin) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [TypeScript compiler](platform.md#RealTypeScript) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Results kept in the process](platform.md#ResultsInTheProcess) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Runs kept in the process](platform.md#RunsInTheProcess) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Runs kept on disk](platform.md#RunsOnDisk) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Stopped clock](platform.md#StoppedClock) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [System clock](platform.md#SystemClock) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Trame's prelude](platform.md#TramePrelude) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [tsx loader](platform.md#TsxLoader) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Sort problems by severity](product.md#SeverityOrder) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A body amended runs amended](scenarios.md#AmendedBodiesRun) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Each branch classed by what decides it](scenarios.md#BranchesClassed) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The described engine compiles the example](scenarios.md#CompileExample) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The documents write in the decided language](scenarios.md#DocumentWords) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [EngineReckons](scenarios.md#EngineReckons) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The first sample add-on](scenarios.md#FirstSampleAddOn) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The graph as before](scenarios.md#GraphLikeBefore) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A project judges harder, never softer](scenarios.md#JudgingHarder) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The laws of the kinds hold](scenarios.md#KindLaws) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The second sample add-on](scenarios.md#SecondSampleAddOn) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Advance](sdlc.md#AdvanceAGeneration) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [A generation advanced in one command](sdlc.md#AdvancedInOneCommand) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Set the repository's settings](sdlc.md#ApplyTheRepositorySettings) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [What the graph page is asked](sdlc.md#GraphPageSelectors) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Open the graph page](sdlc.md#OpenTheGraphPage) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [How Trame's site is made](sdlc.md#OurSite) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [What the programs of Trame's SDLC say](sdlc.md#SdlcWords) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The repository is set as the graph decides](sdlc.md#SettingTheRepository) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Who a program is given](shipping.md#ProgramPerson) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Evidence of the SDLC](shipping.md#SdlcEvidence) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Checks of a body](syntax.md#BodyChecks) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Roles of a literal](syntax.md#LiteralRoles) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Syntax reader](syntax.md#SyntaxReader) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Attribute](terraform.md#HclAttribute) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Comment](terraform.md#HclComment) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Text](terraform.md#HclString) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Value](terraform.md#HclValue) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Module call](terraform.md#ModuleBlock) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Checks of a Terraform module](terraform.md#TerraformChecks) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [Terraform writer](terraform.md#TerraformWriter) | trame |  |
-| warning | `check-unanswered` | Its language, typescript, leaves unanswered what every body owes: branches | [TypeScript writer](typescript.md#TypeScriptWriter) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “Shape of the example” | [C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)](scenarios.md#ExampleShapeAmendment) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The candidate engine](sdlc.md#EngineCandidate) | trame |  |
-| warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
-| warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) | trame |  |
-| warning | `shipment-awaits` | To ship: The candidate engine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: The candidate plays the laws is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
-| warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
-| warning | `shipment-awaits` | To ship: The site's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “When the site is made on GitHub” | [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The site's workflow](sdlc.md#SiteWorkflow) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
 ### Owns
 
@@ -528,9 +309,9 @@ Nothing to decide or watch.
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | Architecture decision | **held** |
 | [Amendments go in the sources](platform.md#AmendmentsInPlace) | Technical choice | **held** |
 | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) | Technical choice | **held** |
-| [System files, for reading](platform.md#DiskReading) | Implementation | **unknown** |
-| [Trees on disk](platform.md#DiskTrees) | Implementation | **unknown** |
-| [System files, for writing](platform.md#DiskWriting) | Implementation | **unknown** |
+| [System files, for reading](platform.md#DiskReading) | Implementation | **held** |
+| [Trees on disk](platform.md#DiskTrees) | Implementation | **held** |
+| [System files, for writing](platform.md#DiskWriting) | Implementation | **held** |
 | [Each origin its source](platform.md#EachOriginItsSource) | Technical choice | **held** |
 | [Where the engine's own files are](platform.md#EngineFiles) | Decision |  |
 | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) | Technical choice | **held** |
@@ -550,16 +331,16 @@ Nothing to decide or watch.
 | [Terminal in memory](platform.md#MemoryTerminal) | Function | **held** |
 | [Command line](platform.md#NodeCommandLine) | Implementation | **held** |
 | [SHA-256 hashes](platform.md#NodeHashing) | Implementation | **held** |
-| [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) | Technical choice | **unknown** |
+| [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) | Technical choice | **held** |
 | [Node paths](platform.md#NodePaths) | Implementation | **held** |
 | [NodePlatform](platform.md#NodePlatform) | Technical choice | **held** |
-| [Node process](platform.md#NodeProcess) | Implementation | **unknown** |
-| [Node programs](platform.md#NodePrograms) | Implementation | **unknown** |
-| [Node terminal](platform.md#NodeTerminal) | Implementation | **unknown** |
+| [Node process](platform.md#NodeProcess) | Implementation | **held** |
+| [Node programs](platform.md#NodePrograms) | Implementation | **held** |
+| [Node terminal](platform.md#NodeTerminal) | Implementation | **held** |
 | [No installer in test](platform.md#NoInstallsInTest) | Implementation | **held** |
 | [No registry in test](platform.md#NoReportsInTest) | Function | **held** |
-| [npm installs](platform.md#NpmInstall) | Implementation | **unknown** |
-| [npm's reports](platform.md#NpmReports) | Implementation | **unknown** |
+| [npm installs](platform.md#NpmInstall) | Implementation | **held** |
+| [npm's reports](platform.md#NpmReports) | Implementation | **held** |
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | Architecture decision | **held** |
 | [The sources of each origin](platform.md#OriginSources) | Port |  |
 | [Packages by their origin](platform.md#PackagesByOrigin) | Implementation | **held** |
@@ -569,10 +350,10 @@ Nothing to decide or watch.
 | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) | Technical choice | **held** |
 | [Runs kept in the process](platform.md#RunsInTheProcess) | Implementation | **held** |
 | [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess) | Technical choice | **held** |
-| [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) | Technical choice | **unknown** |
-| [Runs kept on disk](platform.md#RunsOnDisk) | Implementation | **unknown** |
+| [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) | Technical choice | **held** |
+| [Runs kept on disk](platform.md#RunsOnDisk) | Implementation | **held** |
 | [Stopped clock](platform.md#StoppedClock) | Function | **held** |
-| [System clock](platform.md#SystemClock) | Implementation | **unknown** |
+| [System clock](platform.md#SystemClock) | Implementation | **held** |
 | [Day of the scenarios](platform.md#TestDay) | Decision |  |
 | [Time of the scenarios](platform.md#TestTime) | Decision |  |
 | [Trame's prelude](platform.md#TramePrelude) | Implementation | **held** |
@@ -599,7 +380,7 @@ Nothing to decide or watch.
 | [A key is made of its parts](principles.md#KeysOfParts) | Architecture decision | **held** |
 | [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects) | Architecture decision | **held** |
 | [A library is imported by its name](principles.md#LibrariesByName) | Architecture decision | **held** |
-| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | Architecture decision | **unknown** |
+| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | Architecture decision | **held** |
 | [Code holds no hidden decision](principles.md#NoHiddenDecision) | Architecture decision | **held** |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | Architecture decision | **held** |
 | [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage) | Architecture decision | **held** |
@@ -608,9 +389,9 @@ Nothing to decide or watch.
 | [A package is used by its name](principles.md#PackagesByName) | Architecture decision | **held** |
 | [What a command does is played in memory first](principles.md#PlayedInMemoryFirst) | Architecture decision | **held** |
 | [The prelude: the runtime of the language](principles.md#PreludeLayer) | Architecture decision | **held** |
-| [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **unknown** |
+| [A run is kept while what it reads is as it was](principles.md#RunsKept) | Architecture decision | **held** |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | Architecture decision | **unknown** |
-| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **unknown** |
+| [A version ships through the graph](principles.md#ShippedThroughTheGraph) | Architecture decision | **held** |
 | [A technology is chosen in one node](principles.md#TechnologyInOneNode) | Architecture decision | **unknown** |
 | [Trame builds Trame](principles.md#TrameBuildsTrame) | Architecture decision | **held** |
 | [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks) | Architecture decision | **held** |
@@ -692,6 +473,7 @@ Nothing to decide or watch.
 | [Generation 152](releases.md#G152) | Release |  |
 | [Generation 153](releases.md#G153) | Release |  |
 | [Generation 154](releases.md#G154) | Release |  |
+| [Generation 155](releases.md#G155) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
 | [Generation 18](releases.md#G18) | Release |  |
@@ -827,12 +609,12 @@ Nothing to decide or watch.
 | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession) | Technical choice | **unknown** |
 | [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine) | Technical choice | **unknown** |
 | [The candidate is checked by programs](sdlc.md#CandidateChecked) | Obligation |  |
-| [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Check | **unknown** |
-| [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Check | **unknown** |
+| [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Check | **held** |
+| [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Check | **held** |
 | [The commands Trame takes from std](sdlc.md#CommandsOfStd) | Technical choice | **held** |
 | [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) | Technical choice | **unknown** |
 | [Its callers identified](sdlc.md#EngineCallersIdentified) | Obligation |  |
-| [The candidate engine](sdlc.md#EngineCandidate) | Artefact | **unknown** |
+| [The candidate engine](sdlc.md#EngineCandidate) | Artefact | **held** |
 | [The packages are safe](sdlc.md#EnginePackagesSafe) | Obligation |  |
 | [The engine is verified](sdlc.md#EngineVerified) | Obligation |  |
 | [How a generation is made](sdlc.md#GenerationMode) | Policy |  |
@@ -842,35 +624,35 @@ Nothing to decide or watch.
 | [What the scenario of the graph page shows](sdlc.md#GraphPageScenarioData) | Decision |  |
 | [What the graph page is asked](sdlc.md#GraphPageSelectors) | Function | **held** |
 | [How a generation advances](sdlc.md#HowAGenerationAdvances) | Decision |  |
-| [Into the main branch](sdlc.md#IntoMain) | Shipment | **unknown** |
+| [Into the main branch](sdlc.md#IntoMain) | Shipment | **held** |
 | [The language serves what it says](sdlc.md#LanguageServed) | Obligation |  |
-| [The machine has what Trame needs](sdlc.md#MachineAsked) | Check | **unknown** |
+| [The machine has what Trame needs](sdlc.md#MachineAsked) | Check | **held** |
 | [How the repository merges into main](sdlc.md#MainBranch) | Decision |  |
 | [Trame's maintainers](sdlc.md#Maintainers) | Role |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
-| [The next generation](sdlc.md#NextGeneration) | Shipment | **unknown** |
+| [The next generation](sdlc.md#NextGeneration) | Shipment | **held** |
 | [One site, made from the graphs](sdlc.md#OneSiteFromTheGraphs) | Architecture decision | **unknown** |
 | [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage) | Scenario | **held** |
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | Entry point | **held** |
 | [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled) | Scenario | **held** |
 | [The machines Trame runs on](sdlc.md#OurMachines) | Decision |  |
-| [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | Function | **unknown** |
+| [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | Function | **held** |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | Function | **held** |
 | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | Function | **held** |
 | [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios) | Technical choice | **held** |
 | [How Trame's site is made](sdlc.md#OurSite) | Function | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
-| [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **unknown** |
+| [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Check | **held** |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Read the repository's settings](sdlc.md#ReadTheRepositorySettings) | Entry point | **held** |
 | [The repository's projects](sdlc.md#RepositoryProjects) | Decision |  |
 | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Check | **unknown** |
 | [The repository left by hand, in the scenario](sdlc.md#RepositoryScenarioData) | Decision |  |
 | [The repository as decided](sdlc.md#RepositorySet) | Shipment | **unknown** |
 | [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine) | Technical choice | **unknown** |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
 | [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) | Technical choice | **unknown** |
 | [What the programs of Trame's SDLC say](sdlc.md#SdlcWords) | Message catalog |  |
@@ -882,11 +664,11 @@ Nothing to decide or watch.
 | [When the site is made on GitHub](sdlc.md#SiteOnGitHub) | Decision |  |
 | [The site on GitHub Pages](sdlc.md#SiteOnPages) | Shipment | **unknown** |
 | [What the repository's site holds](sdlc.md#SiteParts) | Decision |  |
-| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **unknown** |
-| [The engine](sdlc.md#TheEngine) | Artefact | **unknown** |
+| [The site's workflow](sdlc.md#SiteWorkflow) | Artefact | **held** |
+| [The engine](sdlc.md#TheEngine) | Artefact | **held** |
 | [Trame's repository](sdlc.md#TheRepository) | Decision |  |
 | [Trame's SDLC](sdlc.md#TrameSdlc) | Component |  |
-| [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **unknown** |
+| [What the machine must also have](sdlc.md#WhatTheMachineMustHave) | Technical choice | **held** |
 | [The fingerprint of a program](shipping.md#ProgramBundle) | Decision |  |
 | [Who a program is given](shipping.md#ProgramPerson) | Function | **held** |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | Function | **held** |

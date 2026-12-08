@@ -95,6 +95,10 @@ Source: FIPS 180-4, Secure Hash Standard; Node.js crypto.createHash (the algorit
 
 Numbers drawn between 0 and 1, always the same from the same seed: Mulberry32 from a 32-bit state, the seed a number or a text hashed into one (multiplicative hashing); an integer drawn between two bounds, both included; an element of a list drawn by its weight. It touches nothing.
 
+3 branches:
+
+- Data: 3
+
 - Owner: trame
 - Parameters: `mulberry` ← [Mulberry32](#Mulberry32) · `hash` ← [Multiplicative hashing](#MultiplicativeHash) · `ecma` ← [ECMAScript](ecmascript.md#EcmaScript) · `counts` ← [Counts](algebra.md#Counts)
 - Body: `./code/algorithms/seeded-draws.ts` (typescript)

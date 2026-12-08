@@ -40,6 +40,10 @@ The page's style sheet and its script know a document's HTML by these names: a r
 | attributes | { reference: data-ref, doc: data-doc, view: data-view, node: data-node, figure: data-figure, amend: data-amend, value: data-value, way: data-way, units: data-units, give: data-give, givable: data-givable } |
 | headings | { title: 1, section: 2, card: 3, nested: 4 } |
 
+Decides 1 branch of the code:
+
+- [HTML writer](rendering.md#HtmlSyntax), `src/code/rendering/html.ts:102`, Rule, `depth > headings.section`
+
 - Decided by: trame
 - Rejected: Inline styles, the page's themes and its narrow screen change the look, which a style sheet does once; One heading rank per level, below a card, the ranks run out, and the outline of a long document is unreadable
 - Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [HTML writer](rendering.md#HtmlSyntax), [Figures in SVG](rendering.md#SvgFigures)
@@ -58,6 +62,26 @@ The page's style sheet paints the explorer by these classes, and its script find
 | attributes | { explore: data-explore, box: data-explore-box, place: data-box, more: data-explore-more, layer: data-layer, find: data-explore-find, from: data-a, to: data-b, selected: data-selected } |
 | joints | { box: \|, pair: > } |
 | ids | { explorer: f, suggestions: -nodes } |
+
+Decides 17 branches of the code:
+
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:166`, Rule, `x && el`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:199`, Rule, `key || svg.getAttribute(ea.selected)`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:203`, Rule, `top`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:207`, Rule, `!!k`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:209`, Rule, `!on`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:211`, Rule, `a === k`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:626`, Rule, `step`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:631`, Rule, `box`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:633`, Rule, `box.getAttribute(ea.place)`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:635`, Rule, `x`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:635`, Rule, `x.box === place`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:641`, Rule, `more`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:694`, Rule, `activate(t)`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:699`, Rule, `t.matches(activated) && activate(t)`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:707`, Decided, `box && svg`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:714`, Decided, `id`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:716`, Decided, `id && n`
 
 - Decided by: trame
 - Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph)

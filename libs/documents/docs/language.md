@@ -36,6 +36,10 @@ A value of the graph is written in decimal digits, with at most two decimals.
 | base | 10 |
 | decimals | 2 |
 
+Decides 1 branch of the code:
+
+- [Values with their units](#Units), `src/language.ts:154`, Rule, `Number.isInteger(written)`
+
 - Decided by: trame
 - Used by: [Values with their units](#Units)
 
@@ -109,6 +113,11 @@ The language the documents are written in, which the views speak: its tag and it
 | [Local](../.trame/std/docs/taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken) |
 | [Browser](taken.md#Browser) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 | [Local](taken.md#Local) | [In the language decided](#InTheDecidedLanguage) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
+
+Decides 2 branches of the code:
+
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:694`, Rule, `activate(t)`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:699`, Rule, `t.matches(activated) && activate(t)`
 
 - Owner: trame
 - Used by: [Show the graph](browser.md#ShowGraph), [Dev](../.trame/commands/docs/commands.md#Dev), [Dates](#Dates), [Lists](#Lists), [Punctuation](#Punctuation), [Page](page.md#Page)
@@ -188,6 +197,11 @@ The marks of the language of the documents that separate the parts of a line, th
 `Units` · `src/language.ts:136` · status: **held**
 
 A number written in decimal digits; a value of a quantity of the graph in the largest of its units it makes a whole number of, in the words of that unit. A number of no quantity has no unit.
+
+4 branches:
+
+- Rule: 1
+- Data: 3
 
 - Owner: trame
 - Parameters: `display` ← [How a number is written](#NumberDisplay) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)

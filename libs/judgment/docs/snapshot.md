@@ -272,9 +272,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 154
+- Version: 155
 - How it joins the graph: language
-- Its path: ../../generations/g154
+- Its path: ../../generations/g155
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -295,9 +295,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.44.0
+- Version: 0.45.0
 - How it joins the graph: library
-- Its path: ../../std/releases/0.44.0
+- Its path: ../../std/releases/0.45.0
 - Serves: Versions that hold
 
 ## Judgment · Product
@@ -602,7 +602,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../../.github/workflows/judgment-pull-request.yml
@@ -629,7 +629,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
