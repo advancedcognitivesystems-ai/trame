@@ -19,15 +19,15 @@
 
 What the body receives, or what a port answers with it: the product's data
 
-| Node | Branches |
-|---|---|
-| [Two builds compared](commands.md#BuildComparison) | 14 |
-| [Dev](commands.md#Dev) | 7 |
-| [Export](commands.md#Export) | 2 |
-| [Payload](commands.md#Payload) | 4 |
-| [What the last change changed](commands.md#PayloadDifferences) | 12 |
-| [View](commands.md#View) | 3 |
-| [Why a view gives no document, said](commands.md#ViewRefused) | 3 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Two builds compared](commands.md#BuildComparison) | 14 | 2 |
+| [Dev](commands.md#Dev) | 7 | 4 |
+| [Export](commands.md#Export) | 2 | 0 |
+| [Payload](commands.md#Payload) | 4 | 2 |
+| [What the last change changed](commands.md#PayloadDifferences) | 12 | 1 |
+| [View](commands.md#View) | 3 | 1 |
+| [Why a view gives no document, said](commands.md#ViewRefused) | 3 | 0 |
 
 <a id="answer"></a>
 
@@ -35,13 +35,13 @@ What the body receives, or what a port answers with it: the product's data
 
 What a port answers alone, or a failure caught
 
-| Node | Branches |
-|---|---|
-| [Build](commands.md#Build) | 1 |
-| [Export](commands.md#Export) | 1 |
-| [Payload](commands.md#Payload) | 1 |
-| [Plan](commands.md#Plan) | 2 |
-| [Snapshot](commands.md#Snapshot) | 1 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Build](commands.md#Build) | 1 | 1 |
+| [Export](commands.md#Export) | 1 | 0 |
+| [Payload](commands.md#Payload) | 1 | 0 |
+| [Plan](commands.md#Plan) | 2 | 2 |
+| [Snapshot](commands.md#Snapshot) | 1 | 1 |
 
 <a id="internal"></a>
 
@@ -49,8 +49,8 @@ What a port answers alone, or a failure caught
 
 Nothing the graph passes: the body's constants and its own values
 
-| Node | Branches |
-|---|---|
-| [Dev](commands.md#Dev) | 10 |
-| [What the last change changed](commands.md#PayloadDifferences) | 1 |
-| [The small project, served](scenarios.md#TheSmallProjectServed) | 2 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Dev](commands.md#Dev) | 10 | 0 |
+| [What the last change changed](commands.md#PayloadDifferences) | 1 | 1 |
+| [The small project, served](scenarios.md#TheSmallProjectServed) | 2 | 0 |

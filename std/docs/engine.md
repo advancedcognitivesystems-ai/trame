@@ -245,6 +245,8 @@ In a scenario, what is brought back is kept as it was handed, and answered as th
 
 - Own workings: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
 - Parameters: `counts` ← [Counts](algebra.md#Counts)
 - Body: inline, in the declaration
@@ -310,6 +312,8 @@ In a scenario, the project at hand is the one the scenario names (a project of t
 
 - Own workings: 2
 
+The scenarios run 0 of the 2 branches they measure each way.
+
 - Owner: trame
 - Parameters: `chosen` ← [The project of a scenario](#ProjectOfTheScenario) · `say` ← [What the engine's adapters say](#EngineWords)
 - Body: `./code/engine/project-compiled-here.ts` (typescript)
@@ -348,6 +352,8 @@ A language is read by the engine that compiles the project, with its reader, thr
 1 branch:
 
 - Own workings: 1
+
+The scenarios run 0 of the 1 branch they measure each way.
 
 - Owner: trame
 - Parameters: `say` ← [What the engine's adapters say](#EngineWords)

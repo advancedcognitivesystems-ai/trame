@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 155
+- Version: 157
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g155
+- Its path: ../../generations/g157
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine

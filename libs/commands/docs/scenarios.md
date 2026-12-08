@@ -179,6 +179,8 @@ In the scenarios of the page's commands, the project at hand is the small projec
 
 - Own workings: 2
 
+The scenarios run 0 of the 2 branches they measure each way.
+
 - Owner: trame
 - Parameters: `chosen` ← [The project of a scenario](../.trame/std/docs/engine.md#ProjectOfTheScenario) · `sample` ← [The small project's page](#PageSample) · `say` ← [What the engine's adapters say](../.trame/std/docs/engine.md#EngineWords)
 - Body: `./code/scenarios/small-project-served.ts` (typescript)

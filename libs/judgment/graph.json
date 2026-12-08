@@ -991,9 +991,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "155",
+        "version": "157",
         "joins": "language",
-        "at": "../../generations/g155"
+        "at": "../../generations/g157"
       },
       "diagnostics": []
     },
@@ -1611,7 +1611,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:69",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1833,7 +1833,9 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The judgment is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1939,7 +1941,7 @@
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1947,9 +1949,11 @@
       },
       "result": {
         "path": "src",
-        "code": "5bbebb90"
+        "code": "73204eb8"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -1979,7 +1983,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/seals/attribution.ts:10, never the way at line 10)"
+      ]
     },
     {
       "id": "seals.SealedWithWhatItSays",

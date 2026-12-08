@@ -78,13 +78,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask a component's admission before the body of an entry point whose audience carries an identity.
 
 - Name: `trame`
-- Version: `155`
+- Version: `157`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g155`
+- Its path: `../../generations/g157`
 
 - Owner: trame
 - Serves: [Callers known](product.md#CallersKnown)

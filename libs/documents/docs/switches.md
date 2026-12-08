@@ -19,25 +19,25 @@
 
 A decided value against what the body receives or is answered: a rule of the product
 
-| Node | Place | Test | Condition | Decided by |
-|---|---|---|---|---|
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:166` | a truth | `x && el` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:199` | a truth | `key \|\| svg.getAttribute(ea.selected)` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:203` | a truth | `top` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:207` | a truth | `!!k` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:209` | a truth | `!on` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:211` | an equality | `a === k` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:626` | a truth | `step` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:631` | a truth | `box` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:633` | a presence | `box.getAttribute(ea.place)` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:635` | a truth | `x` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:635` | an equality | `x.box === place` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:641` | a truth | `more` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:694` | a truth | `activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:699` | a truth | `t.matches(activated) && activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) |
-| [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) |
-| [Page](page.md#Page) | `src/code/page/page.ts:95` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) |
-| [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) |
+| Node | Place | Test | Condition | Decided by | Run by the scenarios |
+|---|---|---|---|---|---|
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:166` | a truth | `x && el` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:199` | a truth | `key \|\| svg.getAttribute(ea.selected)` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:203` | a truth | `top` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:207` | a truth | `!!k` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:209` | a truth | `!on` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:211` | an equality | `a === k` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:626` | a truth | `step` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:631` | a truth | `box` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:633` | a presence | `box.getAttribute(ea.place)` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:635` | a truth | `x` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:635` | an equality | `x.box === place` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:641` | a truth | `more` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:694` | a truth | `activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:699` | a truth | `t.matches(activated) && activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
+| [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) | both ways |
+| [Page](page.md#Page) | `src/code/page/page.ts:95` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | one way |
+| [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) | both ways |
 
 <a id="business"></a>
 
@@ -45,20 +45,20 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 What the body receives, or what a port answers with it: the product's data
 
-| Node | Branches |
-|---|---|
-| [Explorer of a graph](browser.md#ExplorerFigures) | 40 |
-| [Show the graph](browser.md#ShowGraph) | 68 |
-| [Values with their units](language.md#Units) | 3 |
-| [Page](page.md#Page) | 2 |
-| [Common rendering](rendering.md#Common) | 37 |
-| [HTML writer](rendering.md#HtmlSyntax) | 30 |
-| [Markdown writer](rendering.md#MarkdownSyntax) | 22 |
-| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 |
-| [Plain text writer](rendering.md#PlainTextSyntax) | 9 |
-| [The renderer](rendering.md#Rendering) | 15 |
-| [Figures in SVG](rendering.md#SvgFigures) | 45 |
-| [Figures as text](rendering.md#TextFigures) | 15 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 6 |
+| [Show the graph](browser.md#ShowGraph) | 68 | 0 |
+| [Values with their units](language.md#Units) | 3 | 0 |
+| [Page](page.md#Page) | 2 | 1 |
+| [Common rendering](rendering.md#Common) | 37 | 11 |
+| [HTML writer](rendering.md#HtmlSyntax) | 30 | 13 |
+| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 9 |
+| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 2 |
+| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 3 |
+| [The renderer](rendering.md#Rendering) | 15 | 10 |
+| [Figures in SVG](rendering.md#SvgFigures) | 45 | 15 |
+| [Figures as text](rendering.md#TextFigures) | 15 | 9 |
 
 <a id="decided"></a>
 
@@ -66,15 +66,15 @@ What the body receives, or what a port answers with it: the product's data
 
 A decided value alone: a flag, a threshold
 
-| Node | Place | Test | Condition | Decided by |
-|---|---|---|---|---|
-| [The globals of the page, and trame dev](browser.md#BrowserFeed) | `src/code/browser/feed.ts:12` | a truth | `values.isText(packed)` | [The page](page.md#ThePage) |
-| [The globals of the page, and trame dev](browser.md#BrowserFeed) | `src/code/browser/feed.ts:16` | a truth | `r.ok` | [What trame dev serves](page.md#DevService) |
-| [The globals of the page, and trame dev](browser.md#BrowserFeed) | `src/code/browser/feed.ts:16` | a truth | `b` | [What trame dev serves](page.md#DevService) |
-| [Local storage](browser.md#BrowserMemory) | `src/code/browser/memory.ts:10` | a presence | `localStorage.getItem(page.memory)` | [The page](page.md#ThePage) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:707` | a truth | `box && svg` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:714` | a truth | `id` | [The explorer of a graph](markup.md#ExplorerMarkup) |
-| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:716` | a truth | `id && n` | [The explorer of a graph](markup.md#ExplorerMarkup) |
+| Node | Place | Test | Condition | Decided by | Run by the scenarios |
+|---|---|---|---|---|---|
+| [The globals of the page, and trame dev](browser.md#BrowserFeed) | `src/code/browser/feed.ts:12` | a truth | `values.isText(packed)` | [The page](page.md#ThePage) | not measured |
+| [The globals of the page, and trame dev](browser.md#BrowserFeed) | `src/code/browser/feed.ts:16` | a truth | `r.ok` | [What trame dev serves](page.md#DevService) | not measured |
+| [The globals of the page, and trame dev](browser.md#BrowserFeed) | `src/code/browser/feed.ts:16` | a truth | `b` | [What trame dev serves](page.md#DevService) | not measured |
+| [Local storage](browser.md#BrowserMemory) | `src/code/browser/memory.ts:10` | a presence | `localStorage.getItem(page.memory)` | [The page](page.md#ThePage) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:707` | a truth | `box && svg` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:714` | a truth | `id` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
+| [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:716` | a truth | `id && n` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
 
 <a id="answer"></a>
 
@@ -82,10 +82,10 @@ A decided value alone: a flag, a threshold
 
 What a port answers alone, or a failure caught
 
-| Node | Branches |
-|---|---|
-| [Local storage](browser.md#BrowserMemory) | 2 |
-| [Show the graph](browser.md#ShowGraph) | 1 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Local storage](browser.md#BrowserMemory) | 2 | 0 |
+| [Show the graph](browser.md#ShowGraph) | 1 | 0 |
 
 <a id="internal"></a>
 
@@ -93,9 +93,9 @@ What a port answers alone, or a failure caught
 
 Nothing the graph passes: the body's constants and its own values
 
-| Node | Branches |
-|---|---|
-| [Explorer of a graph](browser.md#ExplorerFigures) | 4 |
-| [Show the graph](browser.md#ShowGraph) | 80 |
-| [Page](page.md#Page) | 1 |
-| [Figures in SVG](rendering.md#SvgFigures) | 7 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Explorer of a graph](browser.md#ExplorerFigures) | 4 | 1 |
+| [Show the graph](browser.md#ShowGraph) | 80 | 0 |
+| [Page](page.md#Page) | 1 | 0 |
+| [Figures in SVG](rendering.md#SvgFigures) | 7 | 3 |

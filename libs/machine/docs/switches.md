@@ -19,9 +19,9 @@
 
 What the body receives, or what a port answers with it: the product's data
 
-| Node | Branches |
-|---|---|
-| [Git, installed](machine.md#GitInstalled) | 1 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Git, installed](machine.md#GitInstalled) | 1 | 0 |
 
 <a id="answer"></a>
 
@@ -29,7 +29,7 @@ What the body receives, or what a port answers with it: the product's data
 
 What a port answers alone, or a failure caught
 
-| Node | Branches |
-|---|---|
-| [Node, recent enough](machine.md#NodeRecentEnough) | 1 |
-| [The system, one the project runs on](machine.md#SystemSupported) | 1 |
+| Node | Branches | Run both ways |
+|---|---|---|
+| [Node, recent enough](machine.md#NodeRecentEnough) | 1 | 0 |
+| [The system, one the project runs on](machine.md#SystemSupported) | 1 | 0 |

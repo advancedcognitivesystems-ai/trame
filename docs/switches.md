@@ -1,6 +1,6 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 30 October 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 8 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
 > **1912 branches in 106 bodies; 0 strategies hidden**
 
@@ -24,7 +24,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:44` | a presence | `gives.kinds[kind]` | [What a dependency brings a branch](branches.md#WhatADependencyGives) | both ways |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:72` | a truth | `refused.classes.includes(c)` | [Which branches are refused](branches.md#BranchesRefused) | both ways |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:91` | a truth | `tested.classes.includes(c)` | [Which branches the scenarios run both ways](branches.md#BranchesTested) | both ways |
-| [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | both ways |
+| [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | never |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:121` | a truth | `deps.values.isText(pinned)` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | one way |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:141` | an equality | `r.status !== deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay) | both ways |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:184` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | never |
@@ -50,8 +50,8 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:243` | a truth | `kindsRefused.length` | [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) | never |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:264` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) | one way |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:276` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) | one way |
-| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:405` | a truth | `!deps.reading.existsSync(deps.paths.join(at, configuration))` | [Process](architecture.md#Process), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout), [File reading](architecture.md#FileReading) | both ways |
-| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:408` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns), [Process](architecture.md#Process), [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout) | one way |
+| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:405` | a truth | `!deps.reading.existsSync(deps.paths.join(at, configuration))` | [Process](architecture.md#Process), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout), [File reading](architecture.md#FileReading) | one way |
+| [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:408` | a truth | `!read` | [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns), [Process](architecture.md#Process), [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText), [Paths](architecture.md#Paths), [Project layout](conventions.md#Layout) | never |
 | [Preparation](commands.md#Preparation) | `src/code/commands/preparation.ts:443` | a presence | `c.published` | [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns), [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText), [Project layout](conventions.md#Layout) | one way |
 | [Ship](commands.md#Ship) | `src/code/commands/ship.ts:238` | a presence | `fingerprint === undefined` | [Bundler](architecture.md#Bundler), [Paths](architecture.md#Paths), [The fingerprint of a program](shipping.md#ProgramBundle), [File reading](architecture.md#FileReading) | one way |
 | [Write the manifest](commands.md#WriteManifest) | `src/code/commands/manifest.ts:143` | an equality | `JSON.stringify(derived) !== JSON.stringify(configuration)` | [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | one way |
@@ -61,15 +61,15 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Compilation API](engine.md#CompilationApi) | `src/code/engine/compilation-api.ts:365` | an equality | `v.kind === k.name` | [Prelude](architecture.md#Prelude), [Default rank](conventions.md#DefaultRank) | both ways |
 | [Compilation API](engine.md#CompilationApi) | `src/code/engine/compilation-api.ts:366` | a truth | `!k.summary \|\| !mine.length` | [Prelude](architecture.md#Prelude), [Default rank](conventions.md#DefaultRank) | both ways |
 | [Compilation API](engine.md#CompilationApi) | `src/code/engine/compilation-api.ts:368` | a truth | `s` | [Prelude](architecture.md#Prelude), [Default rank](conventions.md#DefaultRank) | one way |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:305` | a truth | `!existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:305` | a truth | `!existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:308` | a presence | `lock.packages` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:309` | a truth | `path.startsWith(under)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:321` | a truth | `!existsSync(dir)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:321` | a truth | `!existsSync(dir)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:323` | a truth | `!f.endsWith(deps.layout.evidenceExtension)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:326` | a presence | `e.seal !== undefined && deps.signatures.seal({ ...e }) !== e.seal` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) | both ways |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:330` | a presence | `out.get(e.node)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:393` | a truth | `!isNode(v)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | both ways |
-| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:394` | a truth | `!meta(v).id` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | both ways |
+| [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:394` | a truth | `!meta(v).id` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:410` | a truth | `i` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | one way |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:412` | a truth | `u` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | both ways |
 | [Compiler](engine.md#Compiler) | `src/code/engine/compiler.ts:414` | a truth | `named_` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | both ways |
@@ -119,15 +119,15 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Lock](engine.md#Lock) | `src/code/engine/lock.ts:109` | a truth | `!node` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | never |
 | [Lock](engine.md#Lock) | `src/code/engine/lock.ts:122` | a presence | `lock.migrations` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | never |
 | [Lock](engine.md#Lock) | `src/code/engine/lock.ts:127` | a presence | `lock.published[ref] !== undefined \|\| !parts.length` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Prelude](architecture.md#Prelude), [File reading](architecture.md#FileReading) | one way |
-| [Project](engine.md#Project) | `src/code/engine/project.ts:87` | a truth | `existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
+| [Project](engine.md#Project) | `src/code/engine/project.ts:87` | a truth | `existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:93` | a presence | `raw.libraries` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:95` | a truth | `deps.values.isText(at)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
-| [Project](engine.md#Project) | `src/code/engine/project.ts:97` | a presence | `entry.at !== undefined` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
+| [Project](engine.md#Project) | `src/code/engine/project.ts:97` | a presence | `entry.at !== undefined` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:101` | a presence | `entry.path` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | one way |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:102` | a presence | `entry.version === undefined` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:109` | an equality | `own === names.name \|\| libraries.some((lib) => lib.name === own)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
 | [Project](engine.md#Project) | `src/code/engine/project.ts:115` | a presence | `name === undefined` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading) | both ways |
-| [Project](engine.md#Project) | `src/code/engine/project.ts:116` | a truth | `deps.values.isText(pinned)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | both ways |
+| [Project](engine.md#Project) | `src/code/engine/project.ts:116` | a truth | `deps.values.isText(pinned)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | one way |
 | [The runs of a project](engine.md#ProjectRuns) | `src/code/engine/kept-runs.ts:47` | a truth | `skipped.has(entry.name) \|\| left.has(path)` | [Paths](architecture.md#Paths), [File reading](architecture.md#FileReading), [What tells a project's runs apart](engine.md#KeptRunsScope) | both ways |
 | [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:451` | a truth | `typeOnly \|\| own(module)` | [The prelude's public API](conventions.md#PreludeApi), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
 | [Static reading](engine.md#StaticAnalysis) | `src/code/engine/static-analysis.ts:897` | a truth | `lines.slice(titleLines).join(joint)` | [Documentation comment](conventions.md#DocComment), [TypeScript compiler](architecture.md#TypeScriptCompiler) | both ways |
@@ -136,7 +136,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Views](engine.md#Views) | `src/code/engine/views.ts:185` | a truth | `written.notSerial` | [Project layout](conventions.md#Layout) | one way |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:186` | a presence | `written.unknownBlock !== undefined` | [Project layout](conventions.md#Layout) | one way |
 | [Views](engine.md#Views) | `src/code/engine/views.ts:188` | a truth | `opts.twice && !same([JSON.stringify({ ...document, ...run() }), JSON.stringify({ ...document, ...out })])` | [Project layout](conventions.md#Layout) | one way |
-| [Packages by their local path](platform.md#LocalPaths) | `src/code/platform/local-paths.ts:16` | a truth | `!base.split(sep).join(specifiers.separator).startsWith(specifiers.parent)` | [Paths](architecture.md#Paths) | both ways |
+| [Packages by their local path](platform.md#LocalPaths) | `src/code/platform/local-paths.ts:16` | a truth | `!base.split(sep).join(specifiers.separator).startsWith(specifiers.parent)` | [Paths](architecture.md#Paths) | one way |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:25` | a truth | `!reading.existsSync(at)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:29` | a truth | `!reading.existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:36` | a truth | `reading.existsSync(dir)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | one way |
@@ -187,7 +187,7 @@ What the body receives, or what a port answers with it: the product's data
 |---|---|---|
 | [How a branch is classed](branches.md#BranchClassing) | 19 | 17 |
 | [The add-ons of a command the engine keeps](commands.md#AddOns) | 11 | 0 |
-| [Advance](commands.md#Advance) | 31 | 4 |
+| [Advance](commands.md#Advance) | 31 | 3 |
 | [Amend](commands.md#Amend) | 7 | 3 |
 | [An amendment prepared](commands.md#Amending) | 20 | 3 |
 | [Assembler](commands.md#Assembler) | 17 | 8 |
@@ -201,14 +201,14 @@ What the body receives, or what a port answers with it: the product's data
 | [Examples](commands.md#Examples) | 8 | 0 |
 | [Help](commands.md#Help) | 7 | 0 |
 | [Start a project](commands.md#Init) | 16 | 10 |
-| [Preparation](commands.md#Preparation) | 37 | 8 |
+| [Preparation](commands.md#Preparation) | 37 | 6 |
 | [The project's commands](commands.md#ProjectCommands) | 12 | 8 |
 | [The project's page](commands.md#ProjectPage) | 9 | 3 |
 | [Publish](commands.md#Publish) | 5 | 2 |
 | [Record evidence](commands.md#RecordEvidence) | 8 | 2 |
 | [A module of references](commands.md#ReferencesModule) | 4 | 0 |
 | [Fill the registry](commands.md#Registry) | 5 | 1 |
-| [Release a version](commands.md#Release) | 14 | 3 |
+| [Release a version](commands.md#Release) | 14 | 2 |
 | [Render a view](commands.md#RenderView) | 5 | 0 |
 | [Run a component](commands.md#Run) | 1 | 0 |
 | [Ship](commands.md#Ship) | 60 | 13 |
@@ -219,11 +219,11 @@ What the body receives, or what a port answers with it: the product's data
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 0 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
 | [Assembly](engine.md#Assembly) | 47 | 26 |
-| [Compilation API](engine.md#CompilationApi) | 96 | 48 |
-| [Compiler](engine.md#Compiler) | 203 | 101 |
+| [Compilation API](engine.md#CompilationApi) | 96 | 47 |
+| [Compiler](engine.md#Compiler) | 203 | 99 |
 | [Cycles](engine.md#Cycles) | 3 | 3 |
 | [Date bundle](engine.md#DateBundle) | 2 | 0 |
-| [The fingerprint of an engine](engine.md#EngineFingerprint) | 8 | 3 |
+| [The fingerprint of an engine](engine.md#EngineFingerprint) | 8 | 2 |
 | [Fingerprints](engine.md#Fingerprints) | 3 | 3 |
 | [Graph](engine.md#GraphApi) | 69 | 39 |
 | [Judged harder](engine.md#JudgedHarder) | 5 | 3 |
@@ -231,14 +231,14 @@ What the body receives, or what a port answers with it: the product's data
 | [Lock](engine.md#Lock) | 16 | 2 |
 | [Machine outputs](engine.md#MachineOutputs) | 18 | 14 |
 | [Payload](engine.md#PayloadBuilder) | 7 | 2 |
-| [Project](engine.md#Project) | 3 | 0 |
+| [Project](engine.md#Project) | 3 | 1 |
 | [The runs of a project](engine.md#ProjectRuns) | 5 | 2 |
 | [References](engine.md#References) | 8 | 3 |
 | [A shipment's pipeline](engine.md#ShipmentPipeline) | 17 | 9 |
-| [Static reading](engine.md#StaticAnalysis) | 217 | 164 |
-| [Views](engine.md#Views) | 9 | 3 |
+| [Static reading](engine.md#StaticAnalysis) | 217 | 149 |
+| [Views](engine.md#Views) | 9 | 2 |
 | [Watching a project](engine.md#Watching) | 2 | 0 |
-| [Wiring](engine.md#Wiring) | 39 | 21 |
+| [Wiring](engine.md#Wiring) | 39 | 20 |
 | [Accept a candidate](generations.md#AcceptCandidate) | 1 | 0 |
 | [Records of the releases](generations.md#ReleaseRecords) | 10 | 9 |
 | [Drivers](languages.md#Drivers) | 19 | 5 |
@@ -265,15 +265,15 @@ What the body receives, or what a port answers with it: the product's data
 | [Packages by their origin](platform.md#PackagesByOrigin) | 2 | 1 |
 | [Runs kept on disk](platform.md#RunsOnDisk) | 4 | 0 |
 | [tsx loader](platform.md#TsxLoader) | 8 | 4 |
-| [V8's coverage](platform.md#V8Coverage) | 14 | 9 |
-| [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | 8 | 4 |
+| [V8's coverage](platform.md#V8Coverage) | 14 | 6 |
+| [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | 8 | 5 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 2 |
 | [Who a program is given](shipping.md#ProgramPerson) | 4 | 4 |
 | [Evidence of the SDLC](shipping.md#SdlcEvidence) | 6 | 3 |
 | [The plan of a run elsewhere](shipping.md#ShipmentRunPlan) | 12 | 7 |
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | 1 | 0 |
 | [Checks of a body](syntax.md#BodyChecks) | 7 | 6 |
-| [Syntax reader](syntax.md#SyntaxReader) | 50 | 36 |
+| [Syntax reader](syntax.md#SyntaxReader) | 50 | 22 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 23 | 11 |
 | [Terraform writer](terraform.md#TerraformWriter) | 3 | 0 |
 | [TypeScript writer](typescript.md#TypeScriptWriter) | 32 | 23 |
@@ -317,7 +317,7 @@ What a port answers alone, or a failure caught
 | [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers) | 1 | 0 |
 | [Assembly](engine.md#Assembly) | 3 | 0 |
 | [Compilation API](engine.md#CompilationApi) | 3 | 1 |
-| [Compiler](engine.md#Compiler) | 29 | 10 |
+| [Compiler](engine.md#Compiler) | 29 | 9 |
 | [Date bundle](engine.md#DateBundle) | 1 | 0 |
 | [Graph](engine.md#GraphApi) | 2 | 0 |
 | [Judged harder](engine.md#JudgedHarder) | 1 | 1 |
@@ -343,8 +343,8 @@ Nothing the graph passes: the body's constants and its own values
 | [Advance](commands.md#Advance) | 4 | 0 |
 | [Deliver](commands.md#Deliver) | 2 | 0 |
 | [Ask the machine](commands.md#Doctor) | 1 | 1 |
-| [Start a project](commands.md#Init) | 1 | 1 |
-| [Preparation](commands.md#Preparation) | 6 | 4 |
+| [Start a project](commands.md#Init) | 1 | 0 |
+| [Preparation](commands.md#Preparation) | 6 | 2 |
 | [Ship](commands.md#Ship) | 1 | 1 |
 | [What a project takes, written](commands.md#Taking) | 6 | 1 |
 | [Upgrade](commands.md#Upgrade) | 1 | 0 |
