@@ -3659,10 +3659,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.3.0"
+        "at": "../libs/judgment/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -7756,7 +7756,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:92",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8285,7 +8285,9 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The standard library is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8344,7 +8346,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:142",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/std-pull-request.yml",
@@ -8354,9 +8356,7 @@
         "path": "../.github/workflows/std-pull-request.yml",
         "code": "56012627"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -8383,7 +8383,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:156",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -8396,16 +8396,14 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8413,9 +8411,11 @@
       },
       "result": {
         "path": "src",
-        "code": "e1d1f62b"
+        "code": "6a229a69"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

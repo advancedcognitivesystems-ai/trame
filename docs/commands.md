@@ -44,7 +44,7 @@ A chosen value of a node changed by an amendment, compiled first with the graph 
 - Owner: trame
 - Parameters: `preparation` ← [Preparation](#Preparation) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `comparison` ← [Two builds compared](../libs/commands/releases/0.7.0/docs/commands.md#BuildComparison) · `prelude` ← [Prelude](architecture.md#Prelude) · `references` ← [References](engine.md#References) · `project` ← [Project](engine.md#Project) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `layout` ← [Project layout](conventions.md#Layout) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `naming` ← [How an amendment is named](conventions.md#AmendmentNaming) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Body: `./code/commands/amending.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time
+- Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A single source of truth](product.md#SingleSource)
 - Verified by: [A value amended](command-scenarios.md#ValueAmended)
 - Used by: [Amend](#Amend), [A command of the project, or a view](#CommandOrView)
@@ -64,7 +64,7 @@ The program of a component for an environment, and its infrastructure, ready to 
 - Owner: trame
 - Parameters: `preparation` ← [Preparation](#Preparation) · `assembly` ← [Assembly](engine.md#Assembly) · `layout` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `punctuation` ← [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/assembler.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time
+- Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A component assembled](command-scenarios.md#ComponentAssembled)
 - Used by: [Assemble a component](#Assemble), [A command of the project, or a view](#CommandOrView), [Deliver](#Deliver), [The project's page](#ProjectPage), [Ship](#Ship)
@@ -82,7 +82,7 @@ What a run elsewhere recorded and sealed (a runner of GitHub, D2), which a comma
 - Data: 7
 
 - Owner: trame
-- Parameters: `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `signatures` ← [Signatures](../libs/judgment/releases/0.3.0/docs/seals.md#Signatures) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/bringing.ts` (typescript)
 - Effects: read
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
@@ -148,7 +148,7 @@ Reads the options, checks and compiles the project, refuses cleanly: what all co
 - Owner: trame
 - Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `compiler` ← [Compiler](engine.md#Compiler) · `compilationApi` ← [Compilation API](engine.md#CompilationApi) · `laws` ← [Laws](engine.md#Laws) · `views` ← [Views](engine.md#Views) · `lock` ← [Lock](engine.md#Lock) · `common` ← [Common rendering](../libs/documents/releases/0.7.0/docs/rendering.md#Common) · `terminal` ← [Terminal](architecture.md#Terminal) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `devPort` ← [The port of trame dev](../libs/commands/releases/0.7.0/docs/commands.md#DevPort) · `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `layout` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.7.0/docs/text.md#PaddedCell) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `projectLayout` ← [Project layout](conventions.md#Layout) · `uri` ← [URI](../std/releases/0.45.0/docs/web.md#Uri) · `references` ← [References](engine.md#References) · `projectCommands` ← [The project's commands](#ProjectCommands) · `kept` ← [The commands the engine keeps](conventions.md#KeptCommands) · `machine` ← [Machine outputs](engine.md#MachineOutputs) · `paths` ← [Paths](architecture.md#Paths) · `reading` ← [File reading](architecture.md#FileReading) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `long` ← [Long options](../std/releases/0.45.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.45.0/docs/tooling.md#StandardOptions) · `payload` ← [Payload](engine.md#PayloadBuilder) · `dateBundle` ← [Date bundle](engine.md#DateBundle) · `watching` ← [Watching a project](engine.md#Watching) · `project` ← [Project](engine.md#Project)
 - Body: `./code/commands/preparation.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time
+- Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [The engine's API](command-scenarios.md#EngineApiGiven), [The graph as before](scenarios.md#GraphLikeBefore)
 - Used by: [The engine's API](command-scenarios.md#EngineApiGiven), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [A command of the project](command-scenarios.md#ProjectCommandRun), [Advance](#Advance), [Amend](#Amend), [An amendment prepared](#Amending), [Assemble a component](#Assemble), [Assembler](#Assembler), [Audit the packages](#Audit), [A command of the project, or a view](#CommandOrView), [Deliver](#Deliver), [Ask the machine](#Doctor), [Examples](#Examples), [Help](#Help), [Start a project](#Init), [Publish](#Publish), [Record evidence](#RecordEvidence), [Fill the registry](#Registry), [Release a version](#Release), [Render a view](#RenderView), [Ship](#Ship), [Test the laws](#TestKinds), [Upgrade](#Upgrade), [Write the manifest](#WriteManifest), [The graph as before](scenarios.md#GraphLikeBefore)
@@ -188,7 +188,7 @@ The page's program as the project assembles it, for the first of its environment
 - Owner: trame
 - Parameters: `program` ← [The page's program](page.md#PageProgram) · `assembler` ← [Assembler](#Assembler) · `assembly` ← [Assembly](engine.md#Assembly) · `bundler` ← [Bundler](architecture.md#Bundler) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `pageBundle` ← [Bundle of the page](page.md#PageBundle) · `paths` ← [Paths](architecture.md#Paths) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.45.0/docs/engine.md#ReferenceSyntax)
 - Body: `./code/page/project-page.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time
+- Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt)
 - Used by: [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [A command of the project, or a view](#CommandOrView), [Ship](#Ship)
@@ -274,7 +274,7 @@ Triggered by `command promote`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `accept` ← [Accept a candidate](generations.md#AcceptCandidate) · `example` ← [Example project](platform.md#ExampleRoot) · `day` ← [Day of the scenarios](platform.md#TestDay) · `environment` ← [Trame's environment](conventions.md#TrameEnvironment) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) · `programs` ← [Programs](architecture.md#Programs) · `trees` ← [File trees](architecture.md#FileTrees) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `fingerprint` ← [Length of a fingerprint](engine.md#Fingerprint) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `diff` ← [Unified differences](../std/releases/0.45.0/docs/text.md#UnifiedDiff) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `terminal` ← [Terminal](architecture.md#Terminal) · `table` ← [Columns](../libs/documents/releases/0.7.0/docs/text.md#Columns) · `columns` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `laws` ← [Messages of the commands](messages.md#CommandMessages) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of an advance](messages.md#AdvanceMessages) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `sharing` ← [Generations that share the language](generations.md#LanguageSharing) · `releases` ← [Releases of the engine](generations.md#Releases) · `records` ← [Records of the releases](generations.md#ReleaseRecords) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `references` ← [Trame references](../std/releases/0.45.0/docs/engine.md#ReferenceSyntax) · `clock` ← [Clock](architecture.md#Clock) · `project` ← [Project](engine.md#Project) · `packages` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames)
 - Body: `./code/commands/advance.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -300,7 +300,7 @@ Triggered by `command amend`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `amending` ← [An amendment prepared](#Amending) · `place` ← [Where an amendment goes](architecture.md#AmendmentPlace) · `text` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/amend.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -318,7 +318,7 @@ Triggered by `command assemble`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `assembler` ← [Assembler](#Assembler) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/assemble.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -342,7 +342,7 @@ Triggered by `command audit`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `reports` ← [Reports on packages](architecture.md#PackageReports) · `audit` ← [Audit of the packages](packages.md#PackageAudit) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `versions` ← [Order of versions](packages.md#VersionOrder) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `terminal` ← [Terminal](architecture.md#Terminal) · `table` ← [Columns](../libs/documents/releases/0.7.0/docs/text.md#Columns) · `columns` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/audit.ts` (typescript)
-- Effects: execution, keeps, network, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, network, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -391,7 +391,7 @@ Triggered by `command deliver`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `assembly` ← [Assembly](engine.md#Assembly) · `assembler` ← [Assembler](#Assembler) · `bundler` ← [Bundler](architecture.md#Bundler) · `led` ← [The names a bundle is led by](delivery.md#NamesLed) · `bundle` ← [Bundle of the page](page.md#PageBundle) · `document` ← [Document of the page](../libs/documents/releases/0.7.0/docs/page.md#PageDocument) · `html` ← [HTML](../std/releases/0.45.0/docs/html.md#Html) · `script` ← [Script](../libs/documents/releases/0.7.0/docs/html.md#ScriptElement) · `style` ← [Style of a delivered page](delivery.md#DeliveredStyle) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `terminal` ← [Terminal](architecture.md#Terminal) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/deliver.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -443,7 +443,7 @@ Triggered by `command examples`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `rewriting` ← [Rewriting an example](#ExampleRewriting) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/examples.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -467,7 +467,7 @@ Triggered by `command help`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `projectCommands` ← [The project's commands](#ProjectCommands) · `views` ← [Views](engine.md#Views) · `terminal` ← [Terminal](architecture.md#Terminal) · `cell` ← [Padded cell](../libs/documents/releases/0.7.0/docs/text.md#PaddedCell) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `long` ← [Long options](../std/releases/0.45.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.45.0/docs/tooling.md#StandardOptions)
 - Body: `./code/commands/help.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time
+- Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -493,7 +493,7 @@ Triggered by `command init`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `prelude` ← [Prelude](architecture.md#Prelude) · `start` ← [How a project starts](conventions.md#ProjectStart) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.45.0/docs/typescript.md#TypeScriptSyntax) · `title` ← [Title of a module](../std/releases/0.45.0/docs/typescript.md#ModuleTitle) · `doc` ← [Documentation comment](../std/releases/0.45.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.45.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.45.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.45.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.45.0/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.45.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.45.0/docs/typescript.md#StringLiteral) · `imports` ← [Import of names](../std/releases/0.45.0/docs/typescript.md#NamedImport) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `references` ← [A module of references](#ReferencesModule) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `member` ← [Property access](../std/releases/0.45.0/docs/typescript.md#MemberAccess) · `list` ← [List on one line](../std/releases/0.45.0/docs/typescript.md#InlineArray) · `addOns` ← [The add-ons of a command the engine keeps](#AddOns) · `projectCommands` ← [The project's commands](#ProjectCommands) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `taking` ← [What a project takes, written](#Taking) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint)
 - Body: `./code/commands/init.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -518,7 +518,7 @@ Triggered by `command publish`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `lock` ← [Lock](engine.md#Lock) · `writing` ← [File writing](architecture.md#FileWriting) · `terminal` ← [Terminal](architecture.md#Terminal) · `layout` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.7.0/docs/text.md#PaddedCell) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/publish.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -543,7 +543,7 @@ Triggered by `command evidence`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `preparation` ← [Preparation](#Preparation) · `giving` ← [Evidence given](#EvidenceGiving) · `sdlc` ← [Evidence of the SDLC](shipping.md#SdlcEvidence) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/evidence.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [Ship only what holds](shipping.md#ShipOnlyWhatHolds)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -568,7 +568,7 @@ Triggered by `command registry`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `packages` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `reading` ← [File reading](architecture.md#FileReading) · `trees` ← [File trees](architecture.md#FileTrees) · `paths` ← [Paths](architecture.md#Paths) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/registry.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -617,7 +617,7 @@ Triggered by `command run`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `assemble` ← [Assemble a component](#Assemble) · `currentProcess` ← [Process](architecture.md#Process) · `posix` ← [POSIX signals and errors](../std/releases/0.45.0/docs/system.md#Posix) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents)
 - Body: `./code/commands/run.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -669,7 +669,7 @@ Triggered by `command test-kinds`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `compiler` ← [Compiler](engine.md#Compiler) · `views` ← [Views](engine.md#Views) · `laws` ← [Laws](engine.md#Laws) · `terminal` ← [Terminal](architecture.md#Terminal) · `layout` ← [Terminal text](../libs/documents/releases/0.7.0/docs/text.md#TerminalText) · `columns` ← [Columns in the terminal](../libs/documents/releases/0.7.0/docs/text.md#TerminalColumns) · `cell` ← [Padded cell](../libs/documents/releases/0.7.0/docs/text.md#PaddedCell) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/test-kinds.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time
+- Effects: asynchronous, execution, keeps, process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -695,7 +695,7 @@ Triggered by `command upgrade`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `versions` ← [Order of versions](packages.md#VersionOrder) · `text` ← [Text](../std/releases/0.45.0/docs/typescript.md#StringLiteral) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `currentProcess` ← [Process](architecture.md#Process) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/upgrade.ts` (typescript)
-- Effects: execution, keeps, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)
@@ -721,7 +721,7 @@ Triggered by `command manifest`
 - Owner: trame
 - Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `preparation` ← [Preparation](#Preparation) · `npm` ← [npm's manifest](../std/releases/0.45.0/docs/system.md#NpmManifest) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](engine.md#Project) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `packages` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) · `names` ← [The language's names](conventions.md#LanguageNames) · `prelude` ← [Prelude](architecture.md#Prelude) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `installs` ← [Packages installed](architecture.md#PackageInstalls) · `lock` ← [npm's lockfile](packages.md#NpmLockfile) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) · `terminal` ← [Terminal](architecture.md#Terminal) · `messages` ← [Messages of the commands](messages.md#CommandMessages) · `currentProcess` ← [Process](architecture.md#Process) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts)
 - Body: `./code/commands/manifest.ts` (typescript)
-- Effects: execution, keeps, network, process, read, terminal, time, write
+- Effects: asynchronous, execution, keeps, network, process, read, terminal, time, write
 - Serves: [A single source of truth](product.md#SingleSource)
 - Part of: [Trame on the command line](architecture.md#TrameCli)
 - For: [Anyone](../std/releases/0.45.0/docs/access.md#Anyone)

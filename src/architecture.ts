@@ -308,6 +308,22 @@ export interface KeptRuns {
    */
   open(root: string, read: readonly string[], left: ReadonlySet<string>, instead?: ReadonlyMap<string, string>): RunsOfAProject
 }
+/** A place in a file of code (since g156): the file, its line and its column from zero. */
+export interface CodePlace {
+  file: string
+  line: number
+  column: number
+}
+/** What a piece of work gave, and how many times the code at each place asked ran while it did, in their order. */
+export interface Measured<T> {
+  result: T
+  /** None where nothing measures the code. */
+  counts?: readonly number[]
+}
+export interface CodeCoverage {
+  /** Runs the work, alone, measuring the code it runs: how many times the code at each place ran (since g156). */
+  measured<T>(work: () => Promise<T>, places: readonly CodePlace[]): Promise<Measured<T>>
+}
 export interface RunStore {
   /** The runs kept for a project, by the key that already tells them apart (what each ran, the files as they were). */
   at(root: string): RunsOfAProject
@@ -329,6 +345,13 @@ export const KeptResults = port<KeptResults>({ owner: "trame", declaredEffects: 
  * the same code.
  */
 export const KeptRuns = port<KeptRuns>({ owner: "trame", declaredEffects: effects("read", "keeps") })
+
+/**
+ * What the code ran
+ * A piece of work (a scenario played) run alone and measured: how many times the code at each place asked ran, which
+ * says the ways each branch took (since g156). Measuring is a strategy: V8's coverage of the process, or nothing.
+ */
+export const CodeCoverage = port<CodeCoverage>({ owner: "trame", declaredEffects: { measured: effects("execution", "asynchronous") } })
 
 /**
  * Where runs are kept

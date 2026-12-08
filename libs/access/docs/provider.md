@@ -87,10 +87,8 @@ The public keys a provider signs its tokens with.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 3 branches of the code:
+Decides 1 branch of the code:
 
-- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:31`, Answer, `named(await keys.keys())`
-- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:32`, Answer, `!key`
 - [Identified by the provider](#ByProvider), `src/code/by-provider.ts:40`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
 
 - Owner: trame
@@ -140,13 +138,12 @@ The settings of identification by a provider: a product answers them with its ow
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 5 branches of the code:
+Decides 4 branches of the code:
 
 - [Identified by the provider](#ByProvider), `src/code/by-provider.ts:40`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
 - [Identified by the provider](#ByProvider), `src/code/by-provider.ts:42`, Decided, `settings.roles === undefined`
 - [Identified by the provider](#ByProvider), `src/code/by-provider.ts:43`, Rule, `Array.isArray(roles)`
 - [The keys the provider says](#KeysOfTheProvider), `src/code/keys-of-the-provider.ts:14`, Decided, `Array.isArray(keys)`
-- [The keys the provider says](#KeysOfTheProvider), `src/code/keys-of-the-provider.ts:17`, Answer, `kept`
 
 - Owner: trame
 - Used by: [Identified by the provider](#ByProvider), [The keys the provider says](#KeysOfTheProvider)

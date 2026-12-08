@@ -62,10 +62,10 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.3.0/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.3.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.3.0/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.4.0/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.4.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.4.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.45.0/docs/scenarios.md#MergingByAPerson) | none | — |

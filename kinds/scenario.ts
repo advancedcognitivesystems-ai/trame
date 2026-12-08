@@ -1,5 +1,5 @@
 import {
-  defineKind, field, edge, hole, doc, Hole, Outcome, Status, KindName, EdgeName, BranchClass, BranchTest,
+  defineKind, field, edge, hole, doc, Hole, Outcome, Status, KindName, EdgeName, BranchClass, BranchTest, BranchRun,
   type AnyNode, type Node, type Provided, type FileBody, type Inline, type View, type Graph, type Block, HoleCode,
 } from "../trame/kernel"
 import words from "./words"
@@ -16,6 +16,11 @@ export const branchClassWords: Record<BranchClass, { name: () => string; meaning
   [BranchClass.internal]: { name: say.branchInternal, meaning: say.branchInternalMeaning },
 }
 
+/** How the scenarios ran a branch, in words (since g156). */
+export const branchRunWords: Record<BranchRun, () => string> = {
+  [BranchRun.both]: say.branchRunBoth, [BranchRun.oneWay]: say.branchRunOneWay, [BranchRun.never]: say.branchRunNever,
+}
+
 /** What a branch's condition tests, in words (since g155). */
 export const branchTestWords: Record<BranchTest, () => string> = {
   [BranchTest.word]: say.branchTestWord, [BranchTest.equality]: say.branchTestEquality, [BranchTest.presence]: say.branchTestPresence,
@@ -29,9 +34,12 @@ export const branchTestWords: Record<BranchTest, () => string> = {
 export const branchesShown = (self: View, g: Graph): Block[] => {
   const found = g.branches?.(self) ?? []
   const counted = Object.values(BranchClass).map((cls) => ({ cls, n: found.filter((b) => b.class === cls).length })).filter(({ n }) => n > g.lib.counts.zero)
+  const measured = found.filter((b) => b.run !== undefined)
+  const both = measured.filter((b) => b.run === BranchRun.both)
   return g.lib.counts.isEmpty(found) ? [] : [
     doc.para(say.codeBranches(found.length)),
     doc.facts(counted.map(({ cls, n }) => ({ label: branchClassWords[cls].name(), value: [String(n)] }))),
+    ...(g.lib.counts.any(measured) ? [doc.para(say.codeBranchesRunBothWays(both.length, measured.length))] : []),
   ]
 }
 
@@ -142,7 +150,9 @@ const kind = defineKind({
     if (!g.kept) return played()
     const code = g.code?.([self, ...wiredBy(g, self.dependencies.map((d) => d.node), self.env)])
     const held = (r: Result[]) => g.lib.counts.any(r) && r.every((x) => x.status === Outcome.passed)
-    return code === undefined ? played() : g.kept([self.ref, self.env?.ref, code], played, held)
+    // Inside a measure of the code it runs, when the engine measures (since g156).
+    const run = g.played ?? g.kept
+    return code === undefined ? played() : run([self.ref, self.env?.ref, code], played, held)
   },
 
   status(self, g) {

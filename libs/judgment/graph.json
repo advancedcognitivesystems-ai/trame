@@ -5,7 +5,7 @@
       "id": "effects.Commands",
       "kind": "function",
       "title": "Commands",
-      "source": "src/effects.ts:178",
+      "source": "src/effects.ts:179",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -174,8 +174,15 @@
               ],
               "registerHooks": [
                 "execution"
+              ],
+              "findSourceMap": [
+                "execution"
               ]
             },
+            "node:inspector/promises": [
+              "execution",
+              "asynchronous"
+            ],
             "node:readline": [
               "terminal",
               "asynchronous"
@@ -239,6 +246,9 @@
               ],
               "hrtime": [
                 "time"
+              ],
+              "setSourceMapsEnabled": [
+                "execution"
               ]
             },
             "Buffer": [],
@@ -1112,6 +1122,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-08",
+        "what": "The platform's table describes Node.js's inspector (node:inspector/promises), its source maps (node:module's findSourceMap, process.setSourceMapsEnabled): what measures the code scenarios run",
+        "fingerprint": "85a909ba6095bc91",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "rules.Directions",
       "kind": "vocabulary",
       "title": "Directions",
@@ -1586,7 +1611,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:69",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1808,9 +1833,7 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The judgment is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1916,7 +1939,7 @@
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1924,11 +1947,9 @@
       },
       "result": {
         "path": "src",
-        "code": "99e53865"
+        "code": "5bbebb90"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2347,6 +2368,31 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

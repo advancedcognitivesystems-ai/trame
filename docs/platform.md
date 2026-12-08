@@ -218,10 +218,10 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
-| [Strict](../libs/judgment/releases/0.3.0/docs/scenarios.md#Strict) | none | — |
-| [Test](../libs/judgment/releases/0.3.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/judgment/releases/0.3.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/judgment/releases/0.3.0/docs/taken.md#Local) | none | — |
+| [Strict](../libs/judgment/releases/0.4.0/docs/scenarios.md#Strict) | none | — |
+| [Test](../libs/judgment/releases/0.4.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/judgment/releases/0.4.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.45.0/docs/scenarios.md#MergingByAPerson) | none | — |
@@ -307,7 +307,7 @@ The scenarios ask no registry: no package is reported on.
 
 ### System files, for reading
 
-`DiskReading` · `src/platform.ts:75` · status: **held**
+`DiskReading` · `src/platform.ts:75` · status: **unknown**
 
 - Owner: trame
 - Body: `./code/platform/disk-reading.ts` (typescript)
@@ -319,7 +319,7 @@ The scenarios ask no registry: no package is reported on.
 
 ### Trees on disk
 
-`DiskTrees` · `src/platform.ts:192` · status: **held**
+`DiskTrees` · `src/platform.ts:192` · status: **unknown**
 
 Copies, links and removes with Node's file system; compares with GNU diff.
 
@@ -338,7 +338,7 @@ Copies, links and removes with Node's file system; compares with GNU diff.
 
 ### System files, for writing
 
-`DiskWriting` · `src/platform.ts:164` · status: **held**
+`DiskWriting` · `src/platform.ts:164` · status: **unknown**
 
 - Owner: trame
 - Body: `./code/platform/disk-writing.ts` (typescript)
@@ -492,7 +492,7 @@ The first argument chooses the command; the following ones are passed to it as t
 
 ### Node process
 
-`NodeProcess` · `src/platform.ts:172` · status: **held**
+`NodeProcess` · `src/platform.ts:172` · status: **unknown**
 
 6 branches:
 
@@ -510,7 +510,7 @@ The first argument chooses the command; the following ones are passed to it as t
 
 ### Node programs
 
-`NodePrograms` · `src/platform.ts:182` · status: **held**
+`NodePrograms` · `src/platform.ts:182` · status: **unknown**
 
 Another engine, run with the same loader; what it prints on its standard output is read, its errors reach the terminal.
 
@@ -529,7 +529,7 @@ Another engine, run with the same loader; what it prints on its standard output 
 
 ### Node terminal
 
-`NodeTerminal` · `src/platform.ts:201` · status: **held**
+`NodeTerminal` · `src/platform.ts:201` · status: **unknown**
 
 2 branches:
 
@@ -562,7 +562,7 @@ The scenarios install nothing: an installation asked succeeds and writes, in mem
 
 ### npm installs
 
-`NpmInstall` · `src/platform.ts:134` · status: **held**
+`NpmInstall` · `src/platform.ts:134` · status: **unknown**
 
 The packages a project's manifest names, installed by npm's command line in the project's directory, which writes what it installed into the lockfile; without the registry's audit, which trame audit asks.
 
@@ -581,7 +581,7 @@ The packages a project's manifest names, installed by npm's command line in the 
 
 ### npm's reports
 
-`NpmReports` · `src/platform.ts:144` · status: **held**
+`NpmReports` · `src/platform.ts:144` · status: **unknown**
 
 The registry's reports on the packages a project installs, asked of npm's command line.
 
@@ -663,7 +663,7 @@ One map for the whole process, by keys that already tell the projects and the st
 
 ### Runs kept on disk
 
-`RunsOnDisk` · `src/platform.ts:353` · status: **held**
+`RunsOnDisk` · `src/platform.ts:353` · status: **unknown**
 
 Under the project's library links, one directory per engine (found from where its code is), one file per run: the next build, the assembly after a build and the generation that builds the same graph again find what was played.
 
@@ -685,7 +685,7 @@ Under the project's library links, one directory per engine (found from where it
 
 ### System clock
 
-`SystemClock` · `src/platform.ts:210` · status: **held**
+`SystemClock` · `src/platform.ts:210` · status: **unknown**
 
 1 branch:
 
@@ -955,7 +955,7 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:378` · status: **held**
+`NodeMachine` · `src/platform.ts:378` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -1111,7 +1111,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:445` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:445` · status: **unknown**
 
 In [Local](architecture.md#Local):
 

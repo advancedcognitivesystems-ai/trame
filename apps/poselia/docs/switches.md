@@ -72,133 +72,41 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 What the body receives, or what a port answers with it: the product's data
 
-| Node | Place | Test | Condition | Decided by |
-|---|---|---|---|---|
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:13` | a presence | `text !== undefined` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:14` | a presence | `className !== undefined` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:75` | a truth | `l.current` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:103` | a truth | `s.drawing` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:158` | a presence | `view.noVoice !== undefined` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:194` | a truth | `v.on` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:198` | a presence | `view.noVoice !== undefined` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:258` | a presence | `m.marks?.list` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:267` | a presence | `m.voiceProblem` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:271` | a truth | `m.speaking` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:275` | a truth | `m.done` | — |
-| [The browser's screen](app.md#BrowserScreen) | `src/code/browser-screen.ts:277` | a truth | `m.playing` | — |
-| [The home view](app.md#HomeViewOf) | `src/code/home-view.ts:31` | a presence | `t[tag]` | — |
-| [The home view](app.md#HomeViewOf) | `src/code/home-view.ts:54` | a presence | `pose?.name` | — |
-| [The home view](app.md#HomeViewOf) | `src/code/home-view.ts:56` | a presence | `leading === undefined` | — |
-| [The home view](app.md#HomeViewOf) | `src/code/home-view.ts:57` | a truth | `pose` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:652` | a truth | `onLeft` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:653` | a truth | `onLeft` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:655` | a truth | `onLeft` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:656` | a truth | `onLeft` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:667` | a truth | `onLeft` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:668` | a truth | `onLeft` | — |
-| [The body between two poses](body.md#BodyAt) | `src/body.ts:674` | a truth | `onLeft` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:384` | an equality | `s === Stance.front` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:385` | a membership | `Stance.front in shape.legs` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:386` | an equality | `leading === Leg.right` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:387` | an equality | `leading === Leg.right` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:389` | a truth | `onLeft` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:394` | a presence | `at !== undefined \|\| fromShoulders === undefined` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:394` | a presence | `at` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:399` | a presence | `shape.rests` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:399` | a presence | `right.rests` | — |
-| [A pose ready to move](body.md#KeyOf) | `src/body.ts:399` | a presence | `left.rests` | — |
-| [The space of the mat](body.md#MatSpace) | `src/code/mat-space.ts:67` | a threshold | `v.length(across) < v.tolerance.length` | — |
-| [A leg on its foot](body.md#PlantedLeg) | `src/body.ts:530` | a threshold | `g.len(pole) < g.tolerance` | — |
-| [A pose rests on what it names](body.md#RestsOnWhatItNames) | `src/body.ts:789` | a presence | `rest === undefined` | — |
-| [The legs in front and behind](body.md#SidesOf) | `src/body.ts:890` | an equality | `leading === Leg.right` | — |
-| [The legs in front and behind](body.md#SidesOf) | `src/body.ts:891` | an equality | `leading === Leg.right` | — |
-| [The legs in front and behind](body.md#SidesOf) | `src/body.ts:892` | an equality | `stance === Stance.back` | — |
-| [Where a spot is](body.md#SpotOn) | `src/body.ts:921` | a truth | `onLeft` | — |
-| [Where a spot is](body.md#SpotOn) | `src/body.ts:925` | a presence | `spot.side === undefined \|\| spot.side === Which.both` | — |
-| [Where a spot is](body.md#SpotOn) | `src/body.ts:926` | a truth | `spot.floor` | — |
-| [Where a spot is](body.md#SpotOn) | `src/body.ts:927` | a truth | `spot.shift` | — |
-| [A leg that steps](body.md#SteppingLeg) | `src/body.ts:613` | a threshold | `g.len(normal) < g.tolerance` | — |
-| [A limb reaches its end](body.md#TwoBones) | `src/body.ts:323` | a threshold | `distance > g.tolerance` | — |
-| [A limb reaches its end](body.md#TwoBones) | `src/body.ts:328` | a threshold | `len(side) < g.tolerance` | — |
-| [Rising on a breath in](composing.md#BreathOfMove) | `src/composing.ts:39` | a threshold | `height(to) > height(from)` | — |
-| [A sequence composed](composing.md#ComposedSequence) | `src/code/composed-sequence.ts:29` | a threshold | `i > counts.zero` | — |
-| [A sequence composed](composing.md#ComposedSequence) | `src/code/composed-sequence.ts:35` | a truth | `apart(pose.shape)` | — |
-| [The composer](composing.md#ComposerViewOf) | `src/code/composer-view.ts:27` | a presence | `t[tag]` | — |
-| [The composer](composing.md#ComposerViewOf) | `src/code/composer-view.ts:31` | a truth | `counts.isEmpty(chosen)` | — |
-| [The composer](composing.md#ComposerViewOf) | `src/code/composer-view.ts:34` | a truth | `judged.begins` | — |
-| [The composer](composing.md#ComposerViewOf) | `src/code/composer-view.ts:38` | a truth | `judged.ends` | — |
-| [The composer](composing.md#ComposerViewOf) | `src/code/composer-view.ts:59` | a threshold | `i > counts.zero` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:37` | a presence | `distance.get(l)` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:44` | a truth | `judged.begins && (!last \|\| judged.ends)` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:47` | a threshold | `chosen.length >= count` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:50` | a threshold | `(distance.get(p.level) ?? Infinity) <= after` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:54` | a truth | `chosen.some((c) => c.id === p.id)` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:54` | a presence | `previous !== undefined && previous.level !== p.level` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:56` | a presence | `pick === undefined` | — |
-| [A sequence drawn by lot](composing.md#DrawnSequence) | `src/code/drawn-sequence.ts:58` | a truth | `found` | — |
-| [Where the leading leg goes](content.md#LeadingLegOf) | `src/content.ts:97` | an equality | `before === Level.standing \|\| before === Level.fold` | — |
-| [A sequence that makes sense](content.md#MakesSense) | `src/content.ts:133` | a threshold | `three >= zero && l === levels.at(two) && levels.at(one) === levels.at(three) && l !== levels.at(one)` | — |
-| [A sequence that makes sense](content.md#MakesSense) | `src/content.ts:135` | a threshold | `i > zero && p.id === steps.at(previous(i))?.id` | — |
-| [How long words take to say](content.md#Spoken) | `src/content.ts:75` | a truth | `withBreath` | — |
-| [A landmark on the body](marks.md#MarkOnBody) | `src/marks.ts:78` | a presence | `mark.shapes` | — |
-| [A landmark on the body](marks.md#MarkOnBody) | `src/marks.ts:79` | a membership | `Drawn.line in shape` | — |
-| [A landmark on the body](marks.md#MarkOnBody) | `src/marks.ts:79` | a truth | `shape.dashed` | — |
-| [A landmark on the body](marks.md#MarkOnBody) | `src/marks.ts:80` | a membership | `Drawn.plumb in shape` | — |
-| [A landmark on the body](marks.md#MarkOnBody) | `src/marks.ts:83` | a membership | `Drawn.dot in shape` | — |
-| [A landmark on the body](marks.md#MarkOnBody) | `src/marks.ts:84` | a membership | `Drawn.arrow in shape` | — |
-| [The landmarks of a pose](marks.md#MarksOn) | `src/code/marks-on.ts:24` | a presence | `t[tag]` | — |
-| [A hold of whole breaths](practice.md#HoldPhases) | `src/practice.ts:135` | a threshold | `breaths <= counts.zero` | — |
-| [A hold of whole breaths](practice.md#HoldPhases) | `src/practice.ts:141` | a presence | `order.at(k)` | — |
-| [A hold of whole breaths](practice.md#HoldPhases) | `src/practice.ts:142` | a presence | `taken >= breaths * phases && (next === undefined \|\| phase === next)` | — |
-| [Where a practice is](practice.md#MomentAt) | `src/practice.ts:39` | a threshold | `length > counts.zero && seconds < start + length` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:39` | a truth | `known` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:56` | a presence | `t[tag]` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:63` | a truth | `part.held` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:64` | a presence | `part.held !== undefined` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:67` | a presence | `drawn.get(practice)` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:71` | a truth | `known` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:85` | a truth | `part.held` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:89` | a threshold | `practice.total > counts.zero` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:90` | a truth | `playing` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:95` | a truth | `!marking` | — |
-| [The moment of a practice](practice.md#MomentOf) | `src/code/moment-of.ts:95` | a truth | `still` | — |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:39` | a presence | `t[tag]` | — |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:57` | a truth | `moment.done` | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames), [Speech](../.trame/std/docs/platform.md#SpeechVoice) |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:61` | an equality | `!moment.holding && moment.index !== moved` | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames), [Speech](../.trame/std/docs/platform.md#SpeechVoice) |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:69` | an equality | `practice.holding \|\| moment.index === counts.zero` | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames), [Speech](../.trame/std/docs/platform.md#SpeechVoice) |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:70` | an equality | `moment.holding && moment.index !== held` | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames), [Speech](../.trame/std/docs/platform.md#SpeechVoice) |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:75` | a truth | `moment.done` | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames), [Speech](../.trame/std/docs/platform.md#SpeechVoice) |
-| [Play a practice](practice.md#PlayPractice) | `src/code/play-practice.ts:115` | a truth | `!on` | — |
-| [A practice](practice.md#PracticeOf) | `src/code/practice-of.ts:25` | a truth | `!pose` | — |
-| [A practice](practice.md#PracticeOf) | `src/code/practice-of.ts:35` | a threshold | `hold > zero` | — |
-| [The breath of a moment](product.md#BreathOf) | `src/product.ts:82` | a presence | `person` | — |
-| [The breath of a moment](product.md#BreathOf) | `src/product.ts:86` | a presence | `setting` | — |
-| [The breath of a moment](product.md#BreathOf) | `src/product.ts:87` | a presence | `exact !== undefined` | — |
-| [The breath of a moment](product.md#BreathOf) | `src/product.ts:88` | a presence | `speed !== undefined` | — |
-| [The breath of a moment](product.md#BreathOf) | `src/product.ts:89` | a presence | `ratio !== undefined` | — |
-| [The language of the app](product.md#ChosenLanguage) | `src/product.ts:126` | a presence | `chosen !== undefined && offered.includes(chosen)` | — |
-| [The language of the app](product.md#ChosenLanguage) | `src/product.ts:127` | a presence | `device.map(base).find((tag) => offered.includes(tag)) ?? sequences.head(offered)` | — |
-| [A phase set by the person](settings.md#AdjustedBreath) | `src/settings.ts:95` | an equality | `phase === BreathPhase.inhale \|\| phase === BreathPhase.exhale` | — |
-| [A breath within its bounds](settings.md#BreathWithinBounds) | `src/settings.ts:68` | a threshold | `v >= least` | — |
-| [A breath measured by tapping](settings.md#MeasuredBreath) | `src/settings.ts:135` | a presence | `next === undefined` | — |
-| [A breath measured by tapping](settings.md#MeasuredBreath) | `src/settings.ts:139` | a presence | `first === undefined` | — |
-| [A breath measured by tapping](settings.md#MeasuredBreath) | `src/settings.ts:141` | a presence | `second === undefined` | — |
-| [The settings view](settings.md#SettingsViewOf) | `src/code/settings-view.ts:37` | a truth | `speaks` | — |
-| [Show the settings](settings.md#ShowSettings) | `src/code/show-settings.ts:33` | a truth | `measured` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:142` | a truth | `known` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:165` | a presence | `marks?.segments` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:166` | a presence | `marks?.dots` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:167` | a presence | `marks?.heads` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:168` | a presence | `marks?.labels` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:173` | a truth | `s.soft` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:202` | an equality | `word.shown === shown` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:205` | a truth | `l.degrees` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:207` | a presence | `l.number !== undefined` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:235` | a truth | `(e.target as Element).closest?.(html.button)` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:241` | a truth | `!f` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:272` | a truth | `el.clientHeight` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:285` | a truth | `latest` | — |
-| [The browser's stage](stage.md#BrowserStage) | `src/code/browser-stage.ts:297` | an equality | `latestMarks !== drawnMarks` | — |
+| Node | Branches |
+|---|---|
+| [The browser's screen](app.md#BrowserScreen) | 12 |
+| [The home view](app.md#HomeViewOf) | 4 |
+| [The body between two poses](body.md#BodyAt) | 7 |
+| [A pose ready to move](body.md#KeyOf) | 10 |
+| [The space of the mat](body.md#MatSpace) | 1 |
+| [A leg on its foot](body.md#PlantedLeg) | 1 |
+| [A pose rests on what it names](body.md#RestsOnWhatItNames) | 1 |
+| [The legs in front and behind](body.md#SidesOf) | 3 |
+| [Where a spot is](body.md#SpotOn) | 4 |
+| [A leg that steps](body.md#SteppingLeg) | 1 |
+| [A limb reaches its end](body.md#TwoBones) | 2 |
+| [Rising on a breath in](composing.md#BreathOfMove) | 1 |
+| [A sequence composed](composing.md#ComposedSequence) | 2 |
+| [The composer](composing.md#ComposerViewOf) | 5 |
+| [A sequence drawn by lot](composing.md#DrawnSequence) | 8 |
+| [Where the leading leg goes](content.md#LeadingLegOf) | 1 |
+| [A sequence that makes sense](content.md#MakesSense) | 2 |
+| [How long words take to say](content.md#Spoken) | 1 |
+| [A landmark on the body](marks.md#MarkOnBody) | 6 |
+| [The landmarks of a pose](marks.md#MarksOn) | 1 |
+| [A hold of whole breaths](practice.md#HoldPhases) | 3 |
+| [Where a practice is](practice.md#MomentAt) | 1 |
+| [The moment of a practice](practice.md#MomentOf) | 11 |
+| [Play a practice](practice.md#PlayPractice) | 7 |
+| [A practice](practice.md#PracticeOf) | 2 |
+| [The breath of a moment](product.md#BreathOf) | 5 |
+| [The language of the app](product.md#ChosenLanguage) | 2 |
+| [A phase set by the person](settings.md#AdjustedBreath) | 1 |
+| [A breath within its bounds](settings.md#BreathWithinBounds) | 1 |
+| [A breath measured by tapping](settings.md#MeasuredBreath) | 3 |
+| [The settings view](settings.md#SettingsViewOf) | 1 |
+| [Show the settings](settings.md#ShowSettings) | 1 |
+| [The browser's stage](stage.md#BrowserStage) | 14 |
 
 <a id="decided"></a>
 

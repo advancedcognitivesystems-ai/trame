@@ -19,53 +19,15 @@
 
 What the body receives, or what a port answers with it: the product's data
 
-| Node | Place | Test | Condition | Decided by |
-|---|---|---|---|---|
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:45` | a presence | `of.get(e.from)` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:46` | a presence | `of.get(id)` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:53` | a presence | `(n.result as { derived?: { node: string }[] } \| undefined)?.derived` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:54` | an equality | `e.from === n.id` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:60` | a presence | `n.diagnostics` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:61` | a presence | `b.diagnostics` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:80` | a truth | `x.fields \|\| x.result` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:86` | a truth | `!hasIssue.has(key(i))` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:89` | a presence | `i.node === undefined` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:93` | a truth | `touched.has(s)` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:93` | a presence | `o.get(s)` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:101` | a presence | `nodes.get(id)?.title` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:103` | a presence | `i.node === undefined` | — |
-| [Two builds compared](commands.md#BuildComparison) | `src/code/comparison.ts:117` | a presence | `nodes.get(id)?.title` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:20` | a presence | `(req as CommandRequest).body` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:22` | a presence | `asked === undefined \|\| asked === true` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:72` | a truth | `service.page.includes(url)` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:76` | an equality | `url === service.bundle` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:80` | an equality | `url === service.amend && request.method === h.post && compiled.amend` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:97` | an equality | `url === service.evidence && request.method === h.post && compiled.evidence` | — |
-| [Dev](commands.md#Dev) | `src/code/dev.ts:113` | an equality | `url === service.events` | — |
-| [Export](commands.md#Export) | `src/code/export.ts:11` | a presence | `(req as CommandRequest).body` | — |
-| [Export](commands.md#Export) | `src/code/export.ts:15` | a presence | `given?.file` | — |
-| [Payload](commands.md#Payload) | `src/code/payload.ts:12` | a presence | `(req as CommandRequest).body?.options` | — |
-| [Payload](commands.md#Payload) | `src/code/payload.ts:18` | a presence | `all === undefined` | — |
-| [Payload](commands.md#Payload) | `src/code/payload.ts:26` | an equality | `doc.id !== DocumentName.snapshot` | — |
-| [Payload](commands.md#Payload) | `src/code/payload.ts:27` | a truth | `historyOnly` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:19` | a presence | `next.nodes.find((n) => n.ref === ref)?.title ?? prev.nodes.find((n) => n.ref === ref)?.title` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:25` | a truth | `!before.has(r)` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:26` | a truth | `!after.has(r)` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:30` | a membership | `r in prev.state.statuses && old !== s` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:32` | a truth | `old` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:33` | a truth | `s` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:40` | a truth | `!oldIssues.has(i.key)` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:40` | a truth | `i.owner` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:43` | a truth | `!newIssues.has(i.key)` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:49` | a truth | `!o` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:50` | an equality | `o.outcome !== r.outcome \|\| o.applied.join() !== r.applied.join()` | — |
-| [What the last change changed](commands.md#PayloadDifferences) | `src/code/differences.ts:53` | an equality | `r.outcome === ResolutionOutcome.contested` | — |
-| [View](commands.md#View) | `src/code/view.ts:10` | a presence | `(req as CommandRequest).body?.arguments` | — |
-| [View](commands.md#View) | `src/code/view.ts:12` | a presence | `view` | — |
-| [View](commands.md#View) | `src/code/view.ts:13` | a presence | `answer.refused !== undefined` | [The project at hand](../.trame/std/docs/engine.md#TheProject) |
-| [Why a view gives no document, said](commands.md#ViewRefused) | `src/code/view-refused.ts:15` | an equality | `a.refused` | — |
-| [Why a view gives no document, said](commands.md#ViewRefused) | `src/code/view-refused.ts:18` | a presence | `a.view` | — |
-| [Why a view gives no document, said](commands.md#ViewRefused) | `src/code/view-refused.ts:18` | a presence | `a.asked` | — |
+| Node | Branches |
+|---|---|
+| [Two builds compared](commands.md#BuildComparison) | 14 |
+| [Dev](commands.md#Dev) | 7 |
+| [Export](commands.md#Export) | 2 |
+| [Payload](commands.md#Payload) | 4 |
+| [What the last change changed](commands.md#PayloadDifferences) | 12 |
+| [View](commands.md#View) | 3 |
+| [Why a view gives no document, said](commands.md#ViewRefused) | 3 |
 
 <a id="answer"></a>
 

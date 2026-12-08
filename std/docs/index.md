@@ -37,16 +37,16 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Library | Modules | Nodes | Open issues |
 |---|---|---|---|
-| [ci 0.13.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Packages, Continuous integration · Product, Continuous integration · Releases, Continuous integration · SDLC, Continuous integration · Shell, Continuous integration · What it takes, Continuous integration · YAML | 39 | 7 points to watch |
+| [ci 0.13.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Packages, Continuous integration · Product, Continuous integration · Releases, Continuous integration · SDLC, Continuous integration · Shell, Continuous integration · What it takes, Continuous integration · YAML | 39 | 8 points to watch |
 | [commands 0.7.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Packages, Commands · Product, Commands · Releases, Commands · Scenarios, Commands · SDLC, Commands · What it takes | 79 | 7 points to watch |
 | [documents 0.7.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · Packages, Documents · The page, Documents · Product, Documents · Releases, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · SDLC, Documents · What it takes, Documents · Terminal text | 237 | 8 points to watch |
-| [judgment 0.3.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Packages, Judgment · Product, Judgment · Releases, Judgment · Rules, Judgment · Scenarios, Judgment · SDLC, Judgment · Seals, Judgment · What it takes | 84 | 6 points to watch |
+| [judgment 0.4.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Packages, Judgment · Product, Judgment · Releases, Judgment · Rules, Judgment · Scenarios, Judgment · SDLC, Judgment · Seals, Judgment · What it takes | 87 | 6 points to watch |
 | [team 0.1.0](../.trame/team/docs/index.md) | Team · Packages, Team · People, Team · Product, Team · SDLC | 12 | 4 points to watch |
 
 ## Open issues
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `shipment-awaits` | To ship: The standard library is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The standard library](sdlc.md#TheLibrary) | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [Where a package comes from](tooling.md#PackageSources) | trame |  |

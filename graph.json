@@ -21,7 +21,7 @@
       "id": "architecture.Browser",
       "kind": "environment",
       "title": "Browser",
-      "source": "src/architecture.ts:438",
+      "source": "src/architecture.ts:461",
       "fields": {
         "owner": "trame"
       },
@@ -31,7 +31,7 @@
       "id": "architecture.Bundler",
       "kind": "port",
       "title": "Bundler",
-      "source": "src/architecture.ts:371",
+      "source": "src/architecture.ts:394",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -44,7 +44,7 @@
       "id": "architecture.Clock",
       "kind": "port",
       "title": "Clock",
-      "source": "src/architecture.ts:365",
+      "source": "src/architecture.ts:388",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -55,10 +55,26 @@
       "diagnostics": []
     },
     {
+      "id": "architecture.CodeCoverage",
+      "kind": "port",
+      "title": "What the code ran",
+      "source": "src/architecture.ts:354",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "measured": [
+            "execution",
+            "asynchronous"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "architecture.CommandLine",
       "kind": "port",
       "title": "Command line",
-      "source": "src/architecture.ts:408",
+      "source": "src/architecture.ts:431",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -84,7 +100,7 @@
       "id": "architecture.FileTrees",
       "kind": "port",
       "title": "File trees",
-      "source": "src/architecture.ts:396",
+      "source": "src/architecture.ts:419",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -140,7 +156,7 @@
       "id": "architecture.KeptResults",
       "kind": "port",
       "title": "Results kept",
-      "source": "src/architecture.ts:322",
+      "source": "src/architecture.ts:338",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -151,7 +167,7 @@
       "id": "architecture.KeptRuns",
       "kind": "port",
       "title": "Runs kept",
-      "source": "src/architecture.ts:331",
+      "source": "src/architecture.ts:347",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -165,7 +181,7 @@
       "id": "architecture.KnownEffects",
       "kind": "rule",
       "title": "Effects come from the vocabulary",
-      "source": "src/architecture.ts:516",
+      "source": "src/architecture.ts:539",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -190,7 +206,7 @@
       "id": "architecture.Local",
       "kind": "environment",
       "title": "Local",
-      "source": "src/architecture.ts:416",
+      "source": "src/architecture.ts:439",
       "fields": {
         "owner": "trame"
       },
@@ -220,7 +236,7 @@
       "id": "architecture.OnlyCommandsWrite",
       "kind": "rule",
       "title": "Only commands write",
-      "source": "src/architecture.ts:467",
+      "source": "src/architecture.ts:490",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -243,7 +259,7 @@
       "id": "architecture.PackageInstalls",
       "kind": "port",
       "title": "Packages installed",
-      "source": "src/architecture.ts:384",
+      "source": "src/architecture.ts:407",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -258,7 +274,7 @@
       "id": "architecture.PackageReports",
       "kind": "port",
       "title": "Reports on packages",
-      "source": "src/architecture.ts:377",
+      "source": "src/architecture.ts:400",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -296,7 +312,7 @@
       "id": "architecture.Process",
       "kind": "port",
       "title": "Process",
-      "source": "src/architecture.ts:344",
+      "source": "src/architecture.ts:367",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -340,7 +356,7 @@
       "id": "architecture.ProcessLog",
       "kind": "port",
       "title": "Process log",
-      "source": "src/architecture.ts:508",
+      "source": "src/architecture.ts:531",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -351,7 +367,7 @@
       "id": "architecture.Programs",
       "kind": "port",
       "title": "Programs",
-      "source": "src/architecture.ts:390",
+      "source": "src/architecture.ts:413",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -366,7 +382,7 @@
       "id": "architecture.RenderingWithoutGraph",
       "kind": "rule",
       "title": "Rendering does not read the graph",
-      "source": "src/architecture.ts:456",
+      "source": "src/architecture.ts:479",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -396,7 +412,7 @@
       "id": "architecture.RunStore",
       "kind": "port",
       "title": "Where runs are kept",
-      "source": "src/architecture.ts:338",
+      "source": "src/architecture.ts:361",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -410,7 +426,7 @@
       "id": "architecture.Session",
       "kind": "environment",
       "title": "A session of Claude Code",
-      "source": "src/architecture.ts:423",
+      "source": "src/architecture.ts:446",
       "fields": {
         "owner": "trame"
       },
@@ -434,7 +450,7 @@
       "id": "architecture.Terminal",
       "kind": "port",
       "title": "Terminal",
-      "source": "src/architecture.ts:357",
+      "source": "src/architecture.ts:380",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -461,7 +477,7 @@
       "id": "architecture.TerminalLog",
       "kind": "port",
       "title": "Terminal log",
-      "source": "src/architecture.ts:502",
+      "source": "src/architecture.ts:525",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -472,7 +488,7 @@
       "id": "architecture.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/architecture.ts:432",
+      "source": "src/architecture.ts:455",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -483,7 +499,7 @@
       "id": "architecture.TrameCli",
       "kind": "component",
       "title": "Trame on the command line",
-      "source": "src/architecture.ts:444",
+      "source": "src/architecture.ts:467",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -510,7 +526,7 @@
       "id": "architecture.WriteLog",
       "kind": "port",
       "title": "Write log",
-      "source": "src/architecture.ts:496",
+      "source": "src/architecture.ts:519",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -521,13 +537,14 @@
       "id": "branches.BranchClassing",
       "kind": "function",
       "title": "How a branch is classed",
-      "source": "src/branches.ts:73",
+      "source": "src/branches.ts:91",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "gives": "branches.WhatADependencyGives",
           "refused": "branches.BranchesRefused",
+          "tested": "branches.BranchesTested",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -541,7 +558,7 @@
       "id": "branches.BranchesOfCode",
       "kind": "decision",
       "title": "The branches of code",
-      "source": "src/branches.ts:22",
+      "source": "src/branches.ts:25",
       "fields": {
         "owner": "trame",
         "value": {
@@ -562,7 +579,7 @@
       "id": "branches.BranchesRefused",
       "kind": "decision",
       "title": "Which branches are refused",
-      "source": "src/branches.ts:59",
+      "source": "src/branches.ts:62",
       "fields": {
         "owner": "trame",
         "value": {
@@ -579,10 +596,61 @@
       "diagnostics": []
     },
     {
+      "id": "branches.BranchesRunBothWays",
+      "kind": "adr",
+      "title": "The scenarios run each branch both ways",
+      "source": "src/branches.ts:137",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.",
+        "consequences": "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy: nothing first, V8's coverage through Node.js's inspector once the engine in place knows what it may do (g157).",
+        "rejected": {
+          "Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8)": "two packages more, every scenario played again at each measure, nothing kept with a run",
+          "Count by line": "a line holds both ways of a conditional expression, and a logical operator's short way"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "branches.BranchesTested",
+      "kind": "decision",
+      "title": "Which branches the scenarios run both ways",
+      "source": "src/branches.ts:76",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "classes": [
+            "rule",
+            "business",
+            "decided"
+          ],
+          "severity": "warning"
+        },
+        "rejected": {
+          "The rules and the data only": "a flag people decide switches code too: the way it is not set to is code nobody ran",
+          "A rule run one way, an error": "a product would stop while its scenarios catch up, where a warning says what is left",
+          "Every branch": "an answer of the world (a failure caught) and the body's own workings are not what a scenario chooses"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "branches.CoverageOfTheScenarios",
+      "kind": "binding",
+      "title": "What the scenarios run is measured",
+      "source": "src/branches.ts:130",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "branches.EveryBranchClassed",
       "kind": "adr",
       "title": "Every branch is classed by what decides it",
-      "source": "src/branches.ts:85",
+      "source": "src/branches.ts:103",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -597,10 +665,22 @@
       "diagnostics": []
     },
     {
+      "id": "branches.NothingMeasured",
+      "kind": "function",
+      "title": "Nothing measured",
+      "source": "src/branches.ts:121",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "branches.WhatADependencyGives",
       "kind": "decision",
       "title": "What a dependency brings a branch",
-      "source": "src/branches.ts:37",
+      "source": "src/branches.ts:40",
       "fields": {
         "owner": "trame",
         "value": {
@@ -4465,7 +4545,8 @@
           "analyses": "syntax.AnalysesOfTheEngine",
           "captures": "syntax.Captures",
           "classing": "branches.BranchClassing",
-          "code": "branches.BranchesOfCode"
+          "code": "branches.BranchesOfCode",
+          "coverage": "architecture.CodeCoverage"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -5873,7 +5954,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:841",
+      "source": "src/messages.ts:848",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5887,7 +5968,7 @@
       "id": "messages.CommandMessages",
       "kind": "catalog",
       "title": "Messages of the commands",
-      "source": "src/messages.ts:361",
+      "source": "src/messages.ts:367",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5916,7 +5997,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:930",
+      "source": "src/messages.ts:937",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5933,7 +6014,7 @@
       "id": "messages.DriverMessages",
       "kind": "catalog",
       "title": "Messages of the drivers",
-      "source": "src/messages.ts:179",
+      "source": "src/messages.ts:185",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -5944,7 +6025,7 @@
       "id": "messages.EngineViewWords",
       "kind": "catalog",
       "title": "Words of Trame's views",
-      "source": "src/messages.ts:640",
+      "source": "src/messages.ts:646",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -5958,7 +6039,7 @@
       "id": "messages.KindWords",
       "kind": "catalog",
       "title": "Words of the kinds",
-      "source": "src/messages.ts:620",
+      "source": "src/messages.ts:626",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -5989,7 +6070,7 @@
       "id": "messages.LawMessages",
       "kind": "catalog",
       "title": "Messages of the laws",
-      "source": "src/messages.ts:232",
+      "source": "src/messages.ts:238",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6000,7 +6081,7 @@
       "id": "messages.OutputMessages",
       "kind": "catalog",
       "title": "Messages of the outputs",
-      "source": "src/messages.ts:334",
+      "source": "src/messages.ts:340",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6011,7 +6092,7 @@
       "id": "messages.PlatformMessages",
       "kind": "catalog",
       "title": "Messages of the platform",
-      "source": "src/messages.ts:650",
+      "source": "src/messages.ts:656",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6022,7 +6103,7 @@
       "id": "messages.ScenarioMessages",
       "kind": "catalog",
       "title": "Messages of the scenarios",
-      "source": "src/messages.ts:676",
+      "source": "src/messages.ts:682",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6036,7 +6117,7 @@
       "id": "messages.ViewMessages",
       "kind": "catalog",
       "title": "Messages of the views",
-      "source": "src/messages.ts:277",
+      "source": "src/messages.ts:283",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6050,7 +6131,7 @@
       "id": "messages.ViewWords",
       "kind": "catalog",
       "title": "Words of the views",
-      "source": "src/messages.ts:630",
+      "source": "src/messages.ts:636",
       "fields": {
         "owner": "trame",
         "messages": {
@@ -6192,10 +6273,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.3.0"
+        "at": "libs/judgment/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -6505,7 +6586,7 @@
       "kind": "implementation",
       "title": "System files, for reading",
       "source": "src/platform.ts:75",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6520,7 +6601,7 @@
       "kind": "implementation",
       "title": "Trees on disk",
       "source": "src/platform.ts:192",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6540,7 +6621,7 @@
       "kind": "implementation",
       "title": "System files, for writing",
       "source": "src/platform.ts:164",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6902,7 +6983,7 @@
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
       "source": "src/platform.ts:378",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6949,7 +7030,7 @@
       "kind": "implementation",
       "title": "Node process",
       "source": "src/platform.ts:172",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6972,7 +7053,7 @@
       "kind": "implementation",
       "title": "Node programs",
       "source": "src/platform.ts:182",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6992,7 +7073,7 @@
       "kind": "implementation",
       "title": "Node terminal",
       "source": "src/platform.ts:201",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7045,7 +7126,7 @@
       "kind": "implementation",
       "title": "npm installs",
       "source": "src/platform.ts:134",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7066,7 +7147,7 @@
       "kind": "implementation",
       "title": "npm's reports",
       "source": "src/platform.ts:144",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7242,7 +7323,7 @@
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
       "source": "src/platform.ts:445",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -7258,7 +7339,7 @@
       "kind": "implementation",
       "title": "Runs kept on disk",
       "source": "src/platform.ts:353",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7300,7 +7381,7 @@
       "kind": "implementation",
       "title": "System clock",
       "source": "src/platform.ts:210",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7894,7 +7975,7 @@
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
       "source": "src/principles.ts:533",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -7930,7 +8011,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:454",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -10894,7 +10975,7 @@
       "id": "scenarios.AddOnsInOrder",
       "kind": "scenario",
       "title": "Add-ons, in the order chosen",
-      "source": "src/scenarios.ts:533",
+      "source": "src/scenarios.ts:539",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11013,7 +11094,7 @@
       "id": "scenarios.BranchesClassed",
       "kind": "scenario",
       "title": "Each branch classed by what decides it",
-      "source": "src/scenarios.ts:225",
+      "source": "src/scenarios.ts:227",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11035,6 +11116,10 @@
         },
         {
           "name": "\"fee > limit.value\" holds a decided limit against what the body receives: a rule, a threshold, catalogued",
+          "status": "passed"
+        },
+        {
+          "name": "\"fee > limit.value\", reached three times and true each time, runs one way only: the scenarios are warned of the way left",
           "status": "passed"
         },
         {
@@ -11130,13 +11215,32 @@
                   }
                 ]
               }
-            ]
+            ],
+            "reached": {
+              "line": 1,
+              "column": 2
+            },
+            "ways": [
+              {
+                "line": 1,
+                "column": 10
+              },
+              {
+                "line": 1,
+                "column": 20
+              }
+            ],
+            "unwritten": false
           },
           "brings": {
             "settings": "decided",
             "limit": "decided"
           },
-          "data": "rules.NotStartedYet"
+          "data": "rules.NotStartedYet",
+          "counted": {
+            "[1,2]": 3,
+            "[1,10]": 3
+          }
         }
       },
       "diagnostics": []
@@ -11187,7 +11291,7 @@
       "id": "scenarios.DocumentWords",
       "kind": "scenario",
       "title": "The documents write in the decided language",
-      "source": "src/scenarios.ts:466",
+      "source": "src/scenarios.ts:472",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11246,7 +11350,7 @@
       "id": "scenarios.DocumentWordsData",
       "kind": "decision",
       "title": "How the documents write what they show, checked",
-      "source": "src/scenarios.ts:431",
+      "source": "src/scenarios.ts:437",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11336,7 +11440,7 @@
     {
       "id": "scenarios.EngineReckons",
       "kind": "scenario",
-      "source": "src/scenarios.ts:388",
+      "source": "src/scenarios.ts:394",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11420,7 +11524,7 @@
       "id": "scenarios.ExampleShapeAmendment",
       "kind": "amendment",
       "title": "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)",
-      "source": "src/scenarios.ts:546",
+      "source": "src/scenarios.ts:552",
       "fields": {
         "owner": "claude",
         "why": "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)",
@@ -11439,7 +11543,7 @@
       "id": "scenarios.ExpectedDifferences",
       "kind": "decision",
       "title": "Expected differences on the example",
-      "source": "src/scenarios.ts:266",
+      "source": "src/scenarios.ts:272",
       "fields": {
         "owner": "trame",
         "value": {}
@@ -11450,7 +11554,7 @@
       "id": "scenarios.ExtensionSamples",
       "kind": "decision",
       "title": "The names the sample add-ons give, and the order a choice gives them in: the second first.",
-      "source": "src/scenarios.ts:494",
+      "source": "src/scenarios.ts:500",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11464,7 +11568,7 @@
       "id": "scenarios.FirstSampleAddOn",
       "kind": "function",
       "title": "The first sample add-on",
-      "source": "src/scenarios.ts:503",
+      "source": "src/scenarios.ts:509",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11479,7 +11583,7 @@
       "id": "scenarios.GraphLikeBefore",
       "kind": "scenario",
       "title": "The graph as before",
-      "source": "src/scenarios.ts:278",
+      "source": "src/scenarios.ts:284",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11561,7 +11665,7 @@
       "id": "scenarios.JudgingData",
       "kind": "decision",
       "title": "What the scenario of the judgment answers",
-      "source": "src/scenarios.ts:347",
+      "source": "src/scenarios.ts:353",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11575,7 +11679,7 @@
       "id": "scenarios.JudgingHarder",
       "kind": "scenario",
       "title": "A project judges harder, never softer",
-      "source": "src/scenarios.ts:359",
+      "source": "src/scenarios.ts:365",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11602,7 +11706,7 @@
       "id": "scenarios.KindLaws",
       "kind": "scenario",
       "title": "The laws of the kinds hold",
-      "source": "src/scenarios.ts:248",
+      "source": "src/scenarios.ts:254",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11628,7 +11732,7 @@
       "id": "scenarios.ReckoningData",
       "kind": "decision",
       "title": "What the engine's reckoning is checked with",
-      "source": "src/scenarios.ts:303",
+      "source": "src/scenarios.ts:309",
       "fields": {
         "owner": "trame",
         "value": {
@@ -11746,7 +11850,7 @@
       "id": "scenarios.SampleAddOns",
       "kind": "port",
       "title": "A sample extension point",
-      "source": "src/scenarios.ts:500",
+      "source": "src/scenarios.ts:506",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -11760,7 +11864,7 @@
       "id": "scenarios.SampleAddOnsInOrder",
       "kind": "binding",
       "title": "The sample add-ons, second first",
-      "source": "src/scenarios.ts:520",
+      "source": "src/scenarios.ts:526",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11772,7 +11876,7 @@
       "id": "scenarios.SecondSampleAddOn",
       "kind": "function",
       "title": "The second sample add-on",
-      "source": "src/scenarios.ts:510",
+      "source": "src/scenarios.ts:516",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -11956,28 +12060,32 @@
       "kind": "check",
       "title": "The candidate plays the laws",
       "source": "src/sdlc.ts:87",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "02292bd8"
+        "code": "345a9dd2"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
       "source": "src/sdlc.ts:156",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "6a5d4391"
+        "code": "22477adb"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CommandsOfStd",
@@ -12023,16 +12131,18 @@
       "kind": "artifact",
       "title": "The candidate engine",
       "source": "src/sdlc.ts:81",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "fbb681cc"
+        "code": "015c4b36"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.EnginePackagesSafe",
@@ -12175,7 +12285,7 @@
       "kind": "shipment",
       "title": "Into the main branch",
       "source": "src/sdlc.ts:420",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -12451,6 +12561,7 @@
           "architecture.Browser",
           "architecture.Bundler",
           "architecture.Clock",
+          "architecture.CodeCoverage",
           "architecture.CommandLine",
           "architecture.FileReading",
           "architecture.FileTrees",
@@ -12482,7 +12593,11 @@
           "branches.BranchClassing",
           "branches.BranchesOfCode",
           "branches.BranchesRefused",
+          "branches.BranchesRunBothWays",
+          "branches.BranchesTested",
+          "branches.CoverageOfTheScenarios",
           "branches.EveryBranchClassed",
+          "branches.NothingMeasured",
           "branches.WhatADependencyGives",
           "browser.OurPageAssembled",
           "browser.TheBrowserRunsThePage",
@@ -12947,7 +13062,10 @@
           "typescript.TypeScriptWriter"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The engine is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
+      ]
     },
     {
       "id": "sdlc.LanguageServed",
@@ -13139,7 +13257,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:393",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -13264,6 +13382,11 @@
           {
             "node": "branches.EveryBranchClassed",
             "via": "branches.WhatADependencyGives",
+            "obligation": "sdlc.ArchitectureApplied"
+          },
+          {
+            "node": "branches.BranchesRunBothWays",
+            "via": "branches.BranchesTested",
             "obligation": "sdlc.ArchitectureApplied"
           },
           {
@@ -13789,8 +13912,10 @@
           "syntax.AnalysesOfTheEngine",
           "branches.WhatADependencyGives",
           "branches.BranchesRefused",
+          "branches.BranchesTested",
           "branches.BranchClassing",
           "branches.BranchesOfCode",
+          "branches.NothingMeasured",
           "engine.Compiler",
           "conventions.DefaultRank",
           "messages.ViewMessages",
@@ -13915,7 +14040,11 @@
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The candidate engine is unknown",
+        "warning: To ship: The candidate plays the laws is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
+      ]
     },
     {
       "id": "sdlc.OneSiteFromTheGraphs",
@@ -14547,7 +14676,8 @@
         ]
       },
       "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown"
+        "warning: To ship: The repository is read from GitHub is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
@@ -14890,7 +15020,7 @@
       "kind": "artifact",
       "title": "The engine",
       "source": "src/sdlc.ts:406",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -14898,9 +15028,11 @@
       },
       "result": {
         "path": "src",
-        "code": "de1fb88a"
+        "code": "22f27a1a"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.TheRepository",
@@ -16683,8 +16815,58 @@
     },
     {
       "from": "branches.BranchClassing",
+      "to": "branches.BranchesTested",
+      "kind": "deps"
+    },
+    {
+      "from": "branches.BranchClassing",
       "to": "std/algebra.Counts",
       "kind": "deps"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "branches.BranchesTested",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "branches.BranchClassing",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "branches.NothingMeasured",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "branches.CoverageOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.CoverageOfTheScenarios",
+      "to": "branches.NothingMeasured",
+      "kind": "chooses"
+    },
+    {
+      "from": "branches.CoverageOfTheScenarios",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "branches.CoverageOfTheScenarios",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "branches.CoverageOfTheScenarios",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
     },
     {
       "from": "branches.EveryBranchClassed",
@@ -16710,6 +16892,16 @@
       "from": "branches.EveryBranchClassed",
       "to": "branches.BranchClassing",
       "kind": "appliedBy"
+    },
+    {
+      "from": "branches.NothingMeasured",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "branches.NothingMeasured",
+      "to": "architecture.CodeCoverage",
+      "kind": "implements"
     },
     {
       "from": "browser.OurPageAssembled",
@@ -22742,6 +22934,11 @@
       "kind": "deps"
     },
     {
+      "from": "engine.Compiler",
+      "to": "architecture.CodeCoverage",
+      "kind": "deps"
+    },
+    {
       "from": "engine.Cycles",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -28549,6 +28746,11 @@
     {
       "from": "scenarios.BranchesClassed",
       "to": "engine.StaticAnalysis",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "branches.NothingMeasured",
       "kind": "verifies"
     },
     {

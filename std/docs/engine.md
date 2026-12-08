@@ -156,12 +156,6 @@ What the engine records of the project a command runs for: so far, what a run el
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 3 branches of the code:
-
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:28`, Data, `answer.refused !== undefined`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:29`, Data, `answer.records`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:30`, Data, `answer.dossiers`
-
 - Owner: trame
 - Effects: asynchronous, read, write
 - Used by: [Bring a run back](commands.md#BringBack)
@@ -230,15 +224,6 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
-
-Decides 6 branches of the code:
-
-- [Build](../.trame/commands/docs/commands.md#Build), `.trame/commands/src/code/build.ts:16`, Answer, `d.file === undefined`
-- [Export](../.trame/commands/docs/commands.md#Export), `.trame/commands/src/code/export.ts:14`, Answer, `bundle.error !== undefined`
-- [Plan](../.trame/commands/docs/commands.md#Plan), `.trame/commands/src/code/plan.ts:11`, Answer, `!files.exists(graph)`
-- [Plan](../.trame/commands/docs/commands.md#Plan), `.trame/commands/src/code/plan.ts:20`, Answer, `counts.any(said)`
-- [Snapshot](../.trame/commands/docs/commands.md#Snapshot), `.trame/commands/src/code/snapshot.ts:15`, Answer, `d.view !== DocumentName.snapshot || d.file === undefined`
-- [View](../.trame/commands/docs/commands.md#View), `.trame/commands/src/code/view.ts:13`, Data, `answer.refused !== undefined`
 
 - Owner: trame
 - Effects: asynchronous, read

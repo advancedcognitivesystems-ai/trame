@@ -1,8 +1,8 @@
 /** Trame · Scenarios */
 
-import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
+import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
 import type { BranchFound } from "./code/engine/static-analysis"
-import { BranchClassing } from "./branches"
+import { BranchClassing, NothingMeasured } from "./branches"
 import { UnitSymbols } from "#std/measures"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
@@ -191,7 +191,7 @@ export const AmendedBodiesRun = scenario({
  * (`settings.mode === Modes.fast`), a decided limit against what the body receives (`fee > limit.value`); and a node of
  * the example whose branch reads what a port answers for the request it receives (its guard rule NotStartedYet).
  */
-export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; brings: Record<string, DependencyGives>; data: string }>({
+export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; brings: Record<string, DependencyGives>; data: string; counted: Record<string, number> }>({
   owner: "trame",
   value: {
     hidden: {
@@ -209,9 +209,11 @@ export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; 
         { reads: [], input: true, fixed: false },
         { reads: [{ parameter: "limit", by: ParameterRead.member }], input: false, fixed: false },
       ] }],
+      reached: { line: 1, column: 2 }, ways: [{ line: 1, column: 10 }, { line: 1, column: 20 }], unwritten: false,
     },
     brings: { settings: DependencyGives.decided, limit: DependencyGives.decided },
     data: "rules.NotStartedYet",
+    counted: { "[1,2]": 3, "[1,10]": 3 },
   },
 })
 
@@ -224,7 +226,7 @@ export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; 
  */
 export const BranchesClassed = scenario({
   owner: "trame",
-  verifies: [BranchClassing, Compiler, StaticAnalysis],
+  verifies: [BranchClassing, Compiler, StaticAnalysis, NothingMeasured],
   env: Test,
   deps: { classing: BranchClassing, given: BranchSamples, compiler: Compiler, currentProcess: Process, clock: Clock, counts: Counts, messages: ScenarioMessages },
   body: ({ classing, given, compiler, currentProcess, clock, counts, messages }) => async (check) => {
@@ -234,6 +236,10 @@ export const BranchesClassed = scenario({
       classing.refusal(hidden.class) === Severity.error)
     const rule = classing.classed(given.rule, brings)
     check(messages.decidedLimitIsARule(given.rule.condition), rule.class === BranchClass.rule && rule.test === BranchTest.threshold && classing.refusal(rule.class) === undefined)
+    const [, otherWay] = given.rule.ways ?? []
+    const ran = classing.ran(given.rule, (s) => given.counted[JSON.stringify([s.line, s.column])] ?? counts.zero)
+    check(messages.ruleRunOneWay(given.rule.condition), ran?.run === BranchRun.oneWay && JSON.stringify(ran.left) === JSON.stringify([otherWay]) &&
+      classing.untested(rule.class) === Severity.warning)
     const c = await compiler.compileAt(await compiler.load(currentProcess.cwd()), clock.today())
     const data = c.nodes.map((n) => c.graph.view(n)).find((v) => v.ref === given.data)
     const found = data ? c.graph.branches?.(data) ?? [] : []

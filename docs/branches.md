@@ -10,7 +10,7 @@
 
 ### The branches of code
 
-`BranchesOfCode` · `src/branches.ts:22`
+`BranchesOfCode` · `src/branches.ts:25`
 
 The kinds whose bodies are the product's code, which scenarios verify: an entry point, a function, an implementation, a rule. Their branches are classed; a scenario's, a catalog's or an amendment's are not.
 
@@ -18,9 +18,11 @@ The kinds whose bodies are the product's code, which scenarios verify: an entry 
 |---|---|
 | kinds | entry, function, implementation, requirement |
 
-Decides 1 branch of the code:
+Decides 3 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1155`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1000`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1179`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1339`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
 
 - Decided by: trame
 - Rejected: Every body, a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product
@@ -31,7 +33,7 @@ Decides 1 branch of the code:
 
 ### Which branches are refused
 
-`BranchesRefused` · `src/branches.ts:59`
+`BranchesRefused` · `src/branches.ts:62`
 
 A branch that compares the word of a decision is a way of doing chosen inside a body: an error, until it is a strategy of its own that a binding chooses. The other classes are catalogued.
 
@@ -42,18 +44,40 @@ A branch that compares the word of a decision is a way of doing chosen inside a 
 
 Decides 1 branch of the code:
 
-- [How a branch is classed](#BranchClassing), `src/code/engine/branch-classes.ts:62`, Rule, `refused.classes.includes(c)`
+- [How a branch is classed](#BranchClassing), `src/code/engine/branch-classes.ts:72`, Rule, `refused.classes.includes(c)`
 
 - Decided by: trame
 - Rejected: Every branch on a decided value, a flag or a threshold people decide is a value, not a way of doing; A warning, a strategy hidden in a body would stay where no choice sees it
 - Used by: [How a branch is classed](#BranchClassing)
 - Applies: [Every branch is classed by what decides it](#EveryBranchClassed)
 
+<a id="BranchesTested"></a>
+
+### Which branches the scenarios run both ways
+
+`BranchesTested` · `src/branches.ts:76`
+
+A rule of the product, its data, a flag or a threshold people decide: each branch of these, in code a scenario verifies, is run each way by the scenarios, or its owner is warned (since g156: what one way does is code nobody ran).
+
+| Case | Value |
+|---|---|
+| classes | rule, business, decided |
+| severity | warning |
+
+Decides 1 branch of the code:
+
+- [How a branch is classed](#BranchClassing), `src/code/engine/branch-classes.ts:91`, Rule, `tested.classes.includes(c)`
+
+- Decided by: trame
+- Rejected: The rules and the data only, a flag people decide switches code too: the way it is not set to is code nobody ran; A rule run one way, an error, a product would stop while its scenarios catch up, where a warning says what is left; Every branch, an answer of the world (a failure caught) and the body's own workings are not what a scenario chooses
+- Used by: [How a branch is classed](#BranchClassing)
+- Applies: [The scenarios run each branch both ways](#BranchesRunBothWays)
+
 <a id="WhatADependencyGives"></a>
 
 ### What a dependency brings a branch
 
-`WhatADependencyGives` · `src/branches.ts:37`
+`WhatADependencyGives` · `src/branches.ts:40`
 
 By the kind of the node the graph passes: what people decided (a decision, a dataset), what a port or an implementation answers, what a function or a rule computes from what it is given; any other is a constant (a standard, a vocabulary, a catalog, a structure, a syntax element, a quantity, an entity). A port that does nothing to the world holds settings: a value read of it is decided, what one of its methods gives is an answer.
 
@@ -65,20 +89,41 @@ By the kind of the node the graph passes: what people decided (a decision, a dat
 
 Decides 1 branch of the code:
 
-- [How a branch is classed](#BranchClassing), `src/code/engine/branch-classes.ts:34`, Rule, `gives.kinds[kind]`
+- [How a branch is classed](#BranchClassing), `src/code/engine/branch-classes.ts:44`, Rule, `gives.kinds[kind]`
 
 - Decided by: trame
 - Rejected: The names of the parameters, a name says nothing of what the graph passes under it; Every port's answer decided, a port that reads or writes answers what the world holds, not what people decided
 - Used by: [How a branch is classed](#BranchClassing)
 - Applies: [Every branch is classed by what decides it](#EveryBranchClassed)
 
-## Architecture decision
+## Architecture decisions
+
+<a id="BranchesRunBothWays"></a>
+
+### The scenarios run each branch both ways
+
+`BranchesRunBothWays` · `src/branches.ts:137` · status: **held**
+
+What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
+
+Context: Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.
+
+Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy: nothing first, V8's coverage through Node.js's inspector once the engine in place knows what it may do (g157).
+
+| Rejected | Why |
+|---|---|
+| Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8) | two packages more, every scenario played again at each measure, nothing kept with a run |
+| Count by line | a line holds both ways of a conditional expression, and a logical operator's short way |
+
+- Decided by: trame
+- Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
+- Applied by: [Which branches the scenarios run both ways](#BranchesTested), [How a branch is classed](#BranchClassing), [Nothing measured](#NothingMeasured), [What the scenarios run is measured](#CoverageOfTheScenarios)
 
 <a id="EveryBranchClassed"></a>
 
 ### Every branch is classed by what decides it
 
-`EveryBranchClassed` · `src/branches.ts:85` · status: **held**
+`EveryBranchClassed` · `src/branches.ts:103` · status: **held**
 
 The engine reads what decides each branch of the product's code, refuses a strategy hidden in a body, and catalogues the rest.
 
@@ -96,26 +141,66 @@ Consequences: Every body owes the check of branches: TypeScript's analysis reads
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
 - Applied by: [The branches of code](#BranchesOfCode), [What a dependency brings a branch](#WhatADependencyGives), [Which branches are refused](#BranchesRefused), [How a branch is classed](#BranchClassing)
 
-## Function
+## Functions
 
 <a id="BranchClassing"></a>
 
 ### How a branch is classed
 
-`BranchClassing` · `src/branches.ts:73` · status: **held**
+`BranchClassing` · `src/branches.ts:91` · status: **held**
 
-From what its condition reads and what each parameter brings: its class, its test, and the parameters whose values decide it.
+From what its condition reads and what each parameter brings: its class, its test, and the parameters whose values decide it; once measured, whether the scenarios ran it each way, and whether that is asked of its class.
 
-18 branches:
+23 branches:
 
-- Rule: 2
-- Data: 15
+- Rule: 3
+- Data: 19
 - Own workings: 1
 
 - Owner: trame
-- Parameters: `gives` ← [What a dependency brings a branch](#WhatADependencyGives) · `refused` ← [Which branches are refused](#BranchesRefused) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
+- Parameters: `gives` ← [What a dependency brings a branch](#WhatADependencyGives) · `refused` ← [Which branches are refused](#BranchesRefused) · `tested` ← [Which branches the scenarios run both ways](#BranchesTested) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Body: `./code/engine/branch-classes.ts` (typescript)
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
-- Applies: [Every branch is classed by what decides it](#EveryBranchClassed)
+- Applies: [The scenarios run each branch both ways](#BranchesRunBothWays), [Every branch is classed by what decides it](#EveryBranchClassed)
 - Used by: [Compiler](engine.md#Compiler), [Each branch classed by what decides it](scenarios.md#BranchesClassed)
 - Verified by: [Each branch classed by what decides it](scenarios.md#BranchesClassed)
+
+<a id="NothingMeasured"></a>
+
+### Nothing measured
+
+`NothingMeasured` · `src/branches.ts:121` · status: **held**
+
+The work runs, and nothing counts the code it runs: where no measure is chosen, or one would measure itself (the scenarios of the engine, which compile a project whose own scenarios are measured).
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Implements: [What the code ran](architecture.md#CodeCoverage)
+- Applies: [The scenarios run each branch both ways](#BranchesRunBothWays)
+- Chosen by: [What the scenarios run is measured](#CoverageOfTheScenarios)
+- Verified by: [Each branch classed by what decides it](scenarios.md#BranchesClassed)
+
+## Technical choice
+
+<a id="CoverageOfTheScenarios"></a>
+
+### What the scenarios run is measured
+
+`CoverageOfTheScenarios` · `src/branches.ts:130` · status: **held**
+
+Nothing yet: V8's coverage is chosen once the engine in place knows what Node.js's inspector may do (g157).
+
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [What the code ran](architecture.md#CodeCoverage) | [Nothing measured](#NothingMeasured) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Nothing measured](#NothingMeasured)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
+- Follows: [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy)
+- Applies: [The scenarios run each branch both ways](#BranchesRunBothWays)

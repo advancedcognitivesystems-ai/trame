@@ -186,19 +186,12 @@ Where the tables of the entities live.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 12 branches of the code:
+Decides 5 branches of the code:
 
 - [Records in SQL](#RecordsInSql), `src/records.ts:248`, Rule, `kept && values.isText(kept[versions.version])`
-- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Data, `there`
 - [Records in SQL](#RecordsInSql), `src/records.ts:249`, Rule, `held === undefined`
 - [Records in SQL](#RecordsInSql), `src/records.ts:252`, Rule, `held !== model.version`
 - [Records in SQL](#RecordsInSql), `src/records.ts:264`, Rule, `held !== model.version`
-- [Records in SQL](#RecordsInSql), `src/records.ts:279`, Data, `row`
-- [Records in SQL](#RecordsInSql), `src/records.ts:280`, Data, `value && conforms(model, value) && theirs(model, value)`
-- [Records in SQL](#RecordsInSql), `src/records.ts:293`, Data, `!row || !theirs(model, read(model, row))`
-- [Records in SQL](#RecordsInSql), `src/records.ts:294`, Data, `!theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) })`
-- [Records in SQL](#RecordsInSql), `src/records.ts:302`, Data, `conforms(model, value)`
-- [Records in SQL](#RecordsInSql), `src/records.ts:309`, Data, `!row || !theirs(model, read(model, row))`
 - [Records in SQL](#RecordsInSql), `src/records.ts:321`, Rule, `values.isNumber(n)`
 
 - Owner: trame
@@ -240,19 +233,12 @@ The statements a table of an entity needs, written for one database.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 12 branches of the code:
+Decides 5 branches of the code:
 
 - [Records in SQL](#RecordsInSql), `src/records.ts:248`, Rule, `kept && values.isText(kept[versions.version])`
-- [Records in SQL](#RecordsInSql), `src/records.ts:248`, Data, `there`
 - [Records in SQL](#RecordsInSql), `src/records.ts:249`, Rule, `held === undefined`
 - [Records in SQL](#RecordsInSql), `src/records.ts:252`, Rule, `held !== model.version`
 - [Records in SQL](#RecordsInSql), `src/records.ts:264`, Rule, `held !== model.version`
-- [Records in SQL](#RecordsInSql), `src/records.ts:279`, Data, `row`
-- [Records in SQL](#RecordsInSql), `src/records.ts:280`, Data, `value && conforms(model, value) && theirs(model, value)`
-- [Records in SQL](#RecordsInSql), `src/records.ts:293`, Data, `!row || !theirs(model, read(model, row))`
-- [Records in SQL](#RecordsInSql), `src/records.ts:294`, Data, `!theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) })`
-- [Records in SQL](#RecordsInSql), `src/records.ts:302`, Data, `conforms(model, value)`
-- [Records in SQL](#RecordsInSql), `src/records.ts:309`, Data, `!row || !theirs(model, read(model, row))`
 - [Records in SQL](#RecordsInSql), `src/records.ts:321`, Rule, `values.isNumber(n)`
 
 - Owner: trame

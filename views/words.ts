@@ -371,6 +371,8 @@ const body = () => ({
   switchesTest: () => "Test",
   switchesCondition: () => "Condition",
   switchesDecidedBy: () => "Decided by",
+  switchesRun: () => "Run by the scenarios",
+  switchesRunBothWays: () => "Run both ways",
 })
 
 export type Api = ReturnType<typeof body>

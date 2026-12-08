@@ -51,7 +51,7 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "7f716d7d"
+        "code": "2d5bcd3b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

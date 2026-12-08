@@ -479,26 +479,19 @@ The branch a person works on in the repository: which it is, pushed, and what it
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 22 branches of the code:
+Decides 15 branches of the code:
 
-- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:16`, Answer, `branch === undefined`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Rule, `number === undefined`
-- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Answer, `branch`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:19`, Rule, `!read`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:20`, Rule, `!read.open`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:24`, Rule, `runs === undefined`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:25`, Rule, `counts.isEmpty(runs)`
-- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:27`, Data, `counts.any(failed)`
-- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:29`, Data, `counts.any(running)`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:32`, Rule, `(await pulls.files(repository, number))`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:36`, Rule, `!(await pulls.merge(repository, number, method))`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `branch === read.head`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `(await branches.update(read.base))`
-- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:14`, Answer, `branch === undefined`
 - [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:15`, Rule, `branch === base`
-- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:16`, Answer, `!(await branches.push(branch))`
 - [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:18`, Rule, `changed === undefined`
-- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:28`, Answer, `p`
 - [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:32`, Rule, `found`
 - [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:33`, Rule, `!made`
 - [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:34`, Rule, `found`
@@ -562,16 +555,12 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging) |
 | [Merged by a person](scenarios.md#MergingByAPerson) | [Merged by a person](#MergedByAPerson) | [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) |
 | [Test](scenarios.md#Test) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | [Merged when it holds](#MergedWhenItHolds) | [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed) |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-
-Decides 1 branch of the code:
-
-- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:37`, Answer, `kept`
 
 - Owner: trame
 - Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [Open a pull request](commands.md#OpenPullRequest), [Merged by a person, played](scenarios.md#MergedByAPersonPlayed), [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed), [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed)
@@ -617,15 +606,13 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 15 branches of the code:
+Decides 13 branches of the code:
 
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Rule, `number === undefined`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:19`, Rule, `!read`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:20`, Rule, `!read.open`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:24`, Rule, `runs === undefined`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:25`, Rule, `counts.isEmpty(runs)`
-- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:27`, Data, `counts.any(failed)`
-- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:29`, Data, `counts.any(running)`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:32`, Rule, `(await pulls.files(repository, number))`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:36`, Rule, `!(await pulls.merge(repository, number, method))`
 - [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `branch === read.head`
@@ -780,15 +767,10 @@ What a run of a workflow kept, and whether GitHub attests that each file was mad
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 7 branches of the code:
+Decides 2 branches of the code:
 
 - [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:14`, Rule, `kept === undefined`
 - [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:15`, Rule, `counts.isEmpty(kept)`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:20`, Data, `first !== undefined`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:23`, Data, `counts.isEmpty(attested)`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:28`, Data, `answer.refused !== undefined`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:29`, Data, `answer.records`
-- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:30`, Data, `answer.dossiers`
 
 - Owner: trame
 - Effects: asynchronous, network, process, read, write
@@ -896,7 +878,7 @@ GitHub merges a pull request once it holds, unless it changes what people decide
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [How a pull request is merged](#Merging)
-- Chosen by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
+- Chosen by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 - Applies: [How a pull request merges is a strategy](#MergingAsStrategies)
 - Verified by: [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed)
 

@@ -77,15 +77,10 @@ The settings of the command bring-back: a project answers it with its own decisi
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 7 branches of the code:
+Decides 2 branches of the code:
 
 - [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:14`, Rule, `kept === undefined`
 - [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:15`, Rule, `counts.isEmpty(kept)`
-- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:20`, Data, `first !== undefined`
-- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:23`, Data, `counts.isEmpty(attested)`
-- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:28`, Data, `answer.refused !== undefined`
-- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:29`, Data, `answer.records`
-- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:30`, Data, `answer.dossiers`
 
 - Owner: trame
 - Used by: [Bring a run back](#BringBack)
@@ -120,20 +115,12 @@ The settings of the command propagate: the project at the repository's root answ
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 14 branches of the code:
+Decides 6 branches of the code:
 
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:14`, Rule, `at === undefined`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:15`, Rule, `!person`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:20`, Data, `files.exists(described(p))`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:23`, Data, `text`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:23`, Data, `(JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:25`, Answer, `p.reads`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:25`, Answer, `named.has(n)`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:28`, Data, `needs.get(p.name)`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:33`, Answer, `next`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
-- [Propagate](#Propagate), `src/code/commands/propagate.ts:52`, Answer, `p.runners && JSON.stringify(references(p)) !== before`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
 - [Propagate](#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
 
@@ -170,28 +157,22 @@ The settings of the command pull-request: a project answers it with its own deci
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 21 branches of the code:
+Decides 15 branches of the code:
 
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Rule, `number === undefined`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:19`, Rule, `!read`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:20`, Rule, `!read.open`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:24`, Rule, `runs === undefined`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:25`, Rule, `counts.isEmpty(runs)`
-- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:27`, Data, `counts.any(failed)`
-- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:29`, Data, `counts.any(running)`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:32`, Rule, `(await pulls.files(repository, number))`
-- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:35`, Answer, `counts.any(decided)`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:36`, Rule, `!(await pulls.merge(repository, number, method))`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `branch === read.head`
 - [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `(await branches.update(read.base))`
 - [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:15`, Rule, `branch === base`
 - [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:18`, Rule, `changed === undefined`
-- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:28`, Answer, `p`
 - [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:32`, Rule, `found`
 - [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:33`, Rule, `!made`
 - [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:34`, Rule, `found`
-- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:37`, Answer, `kept`
-- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:37`, Answer, `counts.any(decided)`
 - [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:38`, Rule, `(await pulls.mergeOnceItHolds(repository, made.number, method))`
 
 - Owner: trame

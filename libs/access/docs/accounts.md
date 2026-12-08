@@ -154,10 +154,6 @@ Hashes a password as it is kept, and checks a password given against what was ke
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 1 branch of the code:
-
-- [Accounts as records](#AccountsAsRecords), `src/code/accounts-as-records.ts:36`, Data, `!account || !(await passwords.verify(password, account.password))`
-
 - Owner: trame
 - Effects: asynchronous, random
 - Used by: [Accounts as records](#AccountsAsRecords)
@@ -255,12 +251,6 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 | [Local](../.trame/std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
-
-Decides 3 branches of the code:
-
-- [Accounts as records](#AccountsAsRecords), `src/code/accounts-as-records.ts:45`, Data, `session`
-- [Identified by a session](#BySession), `src/accounts.ts:211`, Data, `!session || Date.parse(session.until) <= clock.now().getTime()`
-- [Identified by a session](#BySession), `src/accounts.ts:212`, Data, `(await records.find(holders, session.person))?.roles`
 
 - Owner: trame
 - Effects: random

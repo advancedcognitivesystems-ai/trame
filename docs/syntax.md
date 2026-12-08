@@ -66,10 +66,10 @@ The languages the engine analyses beyond what their readers catch, by their tag,
 
 Decides 4 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1129`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1136`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1155`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1172`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1153`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1160`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1179`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1198`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Used by: [Compiler](engine.md#Compiler)
@@ -98,11 +98,11 @@ For each check every body owes (the prelude's BodyCheck), the captures a languag
 
 Decides 5 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1126`, Rule, `deps.answeredByQueries[check as BodyCheck]`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1127`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1136`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1155`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1172`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1150`, Rule, `deps.answeredByQueries[check as BodyCheck]`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1151`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1160`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1179`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1198`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Depends on: [Captures](#Captures)

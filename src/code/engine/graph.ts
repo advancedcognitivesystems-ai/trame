@@ -6,6 +6,7 @@ import type { Prelude } from "../../architecture"
 import type { Hole } from "#trame/internal"
 import { Direction, EdgeMode, Moment, Stage, Status } from "../../../trame/kernel"
 import type { AnyNode, View, Q, Graph, EdgeInfo, StaticInfo, Evidence, Reach, SelfOf, Fields, Edges, ProvidedBy, WireMode, Lib, Noun, PartPublication, BranchInfo } from "../../../trame/kernel"
+import type { CodeCoverage, CodePlace } from "../../architecture"
 import type { CompilerMessages } from "../../messages"
 import type { Dates, Lists } from "#documents/language"
 import type { Layout } from "../../architecture"
@@ -69,6 +70,11 @@ export interface GraphState {
   engine?: string
   /** The branches of each node's bodies, classed (since g155): filled as the bodies are checked. */
   branches?: Map<AnyNode, Branch[]>
+  /**
+   * What measures the code a scenario runs, the places it counts (each by its key: its file from the root, its line,
+   * its column), what the scenarios counted there so far, and whether anything measured (since g156).
+   */
+  coverage?: { measure: CodeCoverage; places: readonly CodePlace[]; keys: readonly string[]; counted: Map<string, number>; measured: boolean }
   /** Where the runs of the project are kept: in the process, or beyond it while its files are as they were. */
   kept?: { get(key: string): unknown; set(key: string, value: unknown): void }
   /** Compiled at a day before today: evidence is judged as it was given. */
@@ -169,6 +175,17 @@ const body = (deps: Deps) => {
   }
 
   function makeGraph(st: GraphState): GraphImpl {
+    /** A run kept: given back as it was kept, computed and kept otherwise (when what it found may be kept). */
+    const keptRun = async <T,>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T> => {
+      const store = st.kept
+      if (!store) return compute()
+      const key = deps.fingerprints.of(parts)
+      const known = store.get(key)
+      if (known !== undefined) return known as T
+      const found = await compute()
+      if (keep(found)) store.set(key, found)
+      return found
+    }
     const frozen = st.moment === Moment.frozen
     let reads: Set<AnyNode> | undefined
     const touch = (n: AnyNode) => reads?.add(n)
@@ -461,15 +478,27 @@ const body = (deps: Deps) => {
         return q && deps.units.inUnits(value, q.units, q.words)
       },
       // A run kept: given back as it was kept, computed and kept otherwise (when what it found may be kept).
-      kept: async <T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T> => {
-        const store = st.kept
-        if (!store) return compute()
-        const key = deps.fingerprints.of(parts)
-        const known = store.get(key)
-        if (known !== undefined) return known as T
-        const found = await compute()
-        if (keep(found)) store.set(key, found)
-        return found
+      kept: async <T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T> => keptRun(parts, compute, keep),
+      // A scenario played inside a measure of the code it runs, alone (since g156): what it counted is kept with its run,
+      // and added to what the scenarios counted.
+      played: async <T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T> => {
+        const coverage = st.coverage
+        if (!coverage) return keptRun(parts, compute, keep)
+        interface Counted { result: T; counted?: Record<string, number> }
+        const measured = async (): Promise<Counted> => {
+          const m = await coverage.measure.measured(compute, coverage.places)
+          if (m.counts === undefined) return { result: m.result }
+          const counted: Record<string, number> = {}
+          m.counts.forEach((n, i) => {
+            const key = coverage.keys[i]
+            if (n > zero && key !== undefined) counted[key] = n
+          })
+          return { result: m.result, counted }
+        }
+        const run = await keptRun<Counted>(parts, measured, (r) => keep(r.result))
+        if (run.counted !== undefined) coverage.measured = true
+        for (const [key, n] of Object.entries(run.counted ?? {})) coverage.counted.set(key, (coverage.counted.get(key) ?? zero) + n)
+        return run.result
       },
       wire: (deps, env) => {
         if (!st.wire) return Promise.reject(new Error(messages.wiringNeedsConsolidatedGraph()))

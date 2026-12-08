@@ -887,10 +887,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.3.0
+- Its path: ../libs/judgment/releases/0.4.0
 - Serves: Versions that hold
 
 ### Trame
@@ -2726,7 +2726,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/std-pull-request.yml
@@ -2736,7 +2736,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -2744,7 +2744,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version
@@ -2753,7 +2753,7 @@ Shipment · `NextVersion` · **held**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository

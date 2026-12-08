@@ -195,17 +195,17 @@ What a view receives: the graph, plus the holes, the claims, the overlaps, the c
 
 Loads the project once (the code of each node fingerprinted), then compiles it at a date: frozen graph, claims, resolution, consolidated graph, evaluation, statuses, holes.
 
-283 branches:
+297 branches:
 
-- Rule: 35
-- Data: 198
-- Answer: 27
-- Own workings: 23
+- Rule: 37
+- Data: 203
+- Answer: 29
+- Own workings: 28
 
 - Owner: trame
-- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `cycles` ← [Cycles](#Cycles) · `references` ← [References](#References) · `positions` ← [Positions](#Positions) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `analysis` ← [Static reading](#StaticAnalysis) · `project` ← [Project](#Project) · `graph` ← [Graph](#GraphApi) · `wiring` ← [Wiring](#Wiring) · `drivers` ← [Drivers](languages.md#Drivers) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `fingerprints` ← [Fingerprints](#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.3.0/docs/seals.md#Signatures) · `engines` ← [The fingerprint of an engine](#EngineFingerprint) · `runs` ← [Runs kept](architecture.md#KeptRuns) · `platform` ← [What the platform may do](../libs/judgment/releases/0.3.0/docs/effects.md#PlatformEffects) · `names` ← [The language's names](conventions.md#LanguageNames) · `packages` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) · `judged` ← [Judged harder](#JudgedHarder) · `answeredByQueries` ← [What a check answered by a query reads](syntax.md#AnsweredByQueries) · `analyses` ← [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) · `captures` ← [Captures](syntax.md#Captures) · `classing` ← [How a branch is classed](branches.md#BranchClassing) · `code` ← [The branches of code](branches.md#BranchesOfCode)
+- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `cycles` ← [Cycles](#Cycles) · `references` ← [References](#References) · `positions` ← [Positions](#Positions) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `analysis` ← [Static reading](#StaticAnalysis) · `project` ← [Project](#Project) · `graph` ← [Graph](#GraphApi) · `wiring` ← [Wiring](#Wiring) · `drivers` ← [Drivers](languages.md#Drivers) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `fingerprints` ← [Fingerprints](#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) · `engines` ← [The fingerprint of an engine](#EngineFingerprint) · `runs` ← [Runs kept](architecture.md#KeptRuns) · `platform` ← [What the platform may do](../libs/judgment/releases/0.4.0/docs/effects.md#PlatformEffects) · `names` ← [The language's names](conventions.md#LanguageNames) · `packages` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) · `judged` ← [Judged harder](#JudgedHarder) · `answeredByQueries` ← [What a check answered by a query reads](syntax.md#AnsweredByQueries) · `analyses` ← [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) · `captures` ← [Captures](syntax.md#Captures) · `classing` ← [How a branch is classed](branches.md#BranchClassing) · `code` ← [The branches of code](branches.md#BranchesOfCode) · `coverage` ← [What the code ran](architecture.md#CodeCoverage)
 - Body: `./code/engine/compiler.ts` (typescript)
-- Effects: execution, keeps, read
+- Effects: asynchronous, execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A library carries kinds](command-scenarios.md#KindsCarried), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample)
 - Used by: [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A command of the project, or a view](commands.md#CommandOrView), [Preparation](commands.md#Preparation), [Test the laws](commands.md#TestKinds), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [The laws of the kinds hold](scenarios.md#KindLaws)
@@ -321,9 +321,9 @@ A reproducible sequence of numbers from a seed: the laws draw their test nodes w
 
 The traversal API: read-only views on the nodes, queries, the edges, recorded reading.
 
-66 branches:
+72 branches:
 
-- Data: 63
+- Data: 69
 - Answer: 2
 - Own workings: 1
 
@@ -551,10 +551,10 @@ The steps trame ship runs for a shipment, computed once, which the views show: e
 
 The TypeScript compiler reads the sources without running them: titles, lines, properties, references, type errors. A program read again in the same process, every file the compiler read as it was, gives the reading kept.
 
-220 branches:
+225 branches:
 
 - Rule: 2
-- Data: 212
+- Data: 217
 - Answer: 1
 - Own workings: 5
 

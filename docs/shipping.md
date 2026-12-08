@@ -121,7 +121,7 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 - Data: 6
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.3.0/docs/seals.md#Signatures)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures)
 - Body: `./code/commands/sdlc-evidence.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -165,7 +165,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Signatures](../libs/judgment/releases/0.3.0/docs/seals.md#Signatures) | [Attribution](../libs/judgment/releases/0.3.0/docs/seals.md#Attribution) | an implementation |
+| [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) | [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution) | an implementation |
 
 Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.
 
@@ -177,7 +177,7 @@ Consequences: Each record carries its seal; the compiler counts a record only wh
 | No seal, a rule in AGENTS.md | a rule nobody checks protects nothing |
 
 - Decided by: trame
-- Chooses: [Attribution](../libs/judgment/releases/0.3.0/docs/seals.md#Attribution)
+- Chooses: [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)

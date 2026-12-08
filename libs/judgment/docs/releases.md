@@ -53,3 +53,19 @@ Identified counts an audience identified when the component of its entry points 
 
 - Released by: trame
 - Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_4_0"></a>
+
+### Version 0.4.0
+
+`R0_4_0` · `src/releases.ts:51`
+
+The platform's table describes Node.js's inspector (node:inspector/promises), its source maps (node:module's findSourceMap, process.setSourceMapsEnabled): what measures the code scenarios run
+
+- Version: `0.4.0`
+- Released on: 8 December 2026
+- Fingerprint: `85a909ba6095bc91`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)

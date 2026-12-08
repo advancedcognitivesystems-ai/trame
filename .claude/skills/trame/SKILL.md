@@ -136,7 +136,8 @@ on a decision's word in a body.
 - Every branch of code is classed by what decides it (g155, view `switches`): the word of a decision compared (a
   strategy hidden in the body: `strategy-hidden`, an error), a rule (decided against data), data, a decided flag or
   threshold, an answer, the body's own workings. Branch on data, never on a way of doing; a way of doing is a
-  strategy of a port, chosen by a binding (AGENTS.md, section 5e).
+  strategy of a port, chosen by a binding (AGENTS.md, section 5e). What the scenarios run is measured (g156,
+  `CodeCoverage`): a rule, a data branch or a decided flag whose way no scenario takes is warned (`branch-untested`).
 - A new kind is the last resort: compose the existing kinds first and say what they cannot do; a kind lives in a
   library, never in a product, and comes with an ADR (composing as its rejected option), its laws, its words, an example
   and its documentation. A library carries its kinds and views in `src/kinds` and `src/views` (g104), its words in a

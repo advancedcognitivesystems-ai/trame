@@ -650,10 +650,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.3.0"
+        "at": "../judgment/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -2331,7 +2331,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ea8a68f7"
+        "code": "cee7d01f"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

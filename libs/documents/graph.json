@@ -4778,10 +4778,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.3.0"
+        "at": "../judgment/releases/0.4.0"
       },
       "diagnostics": []
     },
@@ -8961,7 +8961,7 @@
       },
       "result": {
         "path": "src",
-        "code": "cba514e9"
+        "code": "3c0990cc"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

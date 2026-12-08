@@ -96,10 +96,6 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 1 branch of the code:
-
-- [Admitted by identity and roles](admission.md#AdmittedByRoles), `src/admission.ts:69`, Answer, `combining.combine(decisions) !== xacml.permit`
-
 - Owner: trame
 - Used by: [Admitted by identity and roles](admission.md#AdmittedByRoles), [Deny overrides, played](scenarios.md#CombinedDenyOverrides), [Deny unless permit, played](scenarios.md#CombinedDenyUnlessPermit), [First applicable, played](scenarios.md#CombinedFirstApplicable), [Permit overrides, played](scenarios.md#CombinedPermitOverrides), [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny)
 - Applies: [How rules combine is the product's strategy](#CombiningChosenByTheProduct)

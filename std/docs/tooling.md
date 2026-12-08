@@ -263,16 +263,10 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Decides 8 branches of the code:
+Decides 2 branches of the code:
 
 - [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:35`, Rule, `!files.exists(file)`
-- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:20`, Data, `files.exists(described(p))`
-- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:23`, Data, `text`
-- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:23`, Data, `(JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries`
-- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:25`, Answer, `named.has(n)`
 - [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`
-- [Plan](../.trame/commands/docs/commands.md#Plan), `.trame/commands/src/code/plan.ts:11`, Answer, `!files.exists(graph)`
-- [Plan](../.trame/commands/docs/commands.md#Plan), `.trame/commands/src/code/plan.ts:20`, Answer, `counts.any(said)`
 
 - Owner: trame
 - Effects: read, write

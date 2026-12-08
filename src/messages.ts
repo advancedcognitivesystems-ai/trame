@@ -98,6 +98,12 @@ export const CompilerMessages = catalog({
     answerByAnalysisUnkept: (check: string, language: string) => `Answers ${check} by an analysis, and the engine has none of ${language} that answers it`,
     answerByToolUnkept: (check: string) => `Answers ${check} by a tool of the language, and no tool of a language runs yet`,
     dependencyNeverUsed: (name: string) => `The graph passes it "${name}", which it never uses: remove the dependency, or use it`,
+    /** Branches the scenarios run one way only, or never (since g156): what the way left does is code nobody ran. */
+    branchUntested: (places: { condition: string; where: string; left: string }[]) =>
+      `${plural(places.length, { one: "branch", other: "branches" })} the scenarios do not run each way: play the case that takes the way left: ${places.map((p) => `${p.condition} (${p.where}, ${p.left})`).join(", ")}`,
+    branchNeverRun: () => "never run",
+    branchWaysLeft: (lines: number[], unwritten: boolean) =>
+      [...(lines.length ? [`never the way at line ${lines.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", "),
     /** Branches that compare the word of a decision (since g155): strategies hidden in the body. */
     strategyHidden: (places: { condition: string; where: string }[]) =>
       `${plural(places.length, { one: "branch", other: "branches" })} on the word of a decision, a way of doing chosen inside the body: make each way a strategy of a port, which a binding chooses: ${places.map((p) => `${p.condition} (${p.where})`).join(", ")}`,
@@ -688,6 +694,7 @@ export const ScenarioMessages = catalog({
     decidedLimitIsARule: (condition: string) => `"${condition}" holds a decided limit against what the body receives: a rule, a threshold, catalogued`,
     exampleBranchesOnData: (node: string) => `${node} branches on the product's data: what a port answers for the request it receives`,
     noStrategyHiddenInTheExample: () => "No strategy is hidden in the example's code",
+    ruleRunOneWay: (condition: string) => `"${condition}", reached three times and true each time, runs one way only: the scenarios are warned of the way left`,
     amendedRuleRuns: (rule: string, day: string) =>
       `On ${day}, "${rule}" is called as its amendment in force makes it, and its criteria hold`,
     guardsBuilt: (entry: string) => `“${entry}”'s guards are written before its body, each rule by its reference and its effect in their order, and the program builds each rule for it`,

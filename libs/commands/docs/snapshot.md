@@ -211,10 +211,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.3.0
+- Its path: ../judgment/releases/0.4.0
 - Serves: Commands every project runs, written once
 
 ### Trame

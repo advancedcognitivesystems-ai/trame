@@ -13,7 +13,7 @@ import type {
 import {
   OPEN_KEY, DateRole, FieldType, JsonMark, Openness, RuleState, Severity, Stage, Status, Outcome, Validity, ViewGroup,
   Moment, Origin, ClaimOutcome, ClaimSide, ResolutionOutcome, WireMode, LiteralKind, PipelineStage, ChangeWay,
-  PublicationState, type BranchClass, type BranchForm, type BranchTest,
+  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun,
 } from "./ir"
 
 export { Hole, patchLeaves, getPath, isFileBody, isNode, isPlain }
@@ -629,6 +629,11 @@ export interface Graph {
    */
   branches?(v?: View): readonly BranchInfo[]
   /**
+   * A scenario played: as kept runs are (`kept`), and inside a measure of the code it runs, alone, what it counted kept
+   * with its run (since g156). Absent from an engine before g156.
+   */
+  played?<T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T>
+  /**
    * The parts of a node of the project a publication freezes, each where it stands against trame.lock (since g108):
    * none for a node whose kind freezes nothing, a library's node, or an engine before g108.
    */
@@ -1091,6 +1096,8 @@ export interface BranchInfo {
   condition: string
   /** The nodes the graph passes the body whose values decide it: the decisions and settings it reads, the ports it asks. */
   reads: readonly View[]
+  /** How the scenarios ran it, once what they run is measured (since g156): none while nothing measures it. */
+  run?: BranchRun
 }
 
 /** A literal written in a kind or a view of the project: the same record, without a node. */

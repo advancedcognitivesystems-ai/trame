@@ -35,6 +35,13 @@ Port · `Clock`
 - Owner: trame
 - Declared effects: time, read
 
+### What the code ran
+
+Port · `CodeCoverage`
+
+- Owner: trame
+- Declared effects: { measured: execution, asynchronous }
+
 ### Command line
 
 Port · `CommandLine`
@@ -244,6 +251,14 @@ Decision · `BranchesRefused`
 - Value: { classes: word, severity: error }
 - Rejected: Every branch on a decided value, a flag or a threshold people decide is a value, not a way of doing; A warning, a strategy hidden in a body would stay where no choice sees it
 
+### Which branches the scenarios run both ways
+
+Decision · `BranchesTested`
+
+- Decided by: trame
+- Value: { classes: rule, business, decided, severity: warning }
+- Rejected: The rules and the data only, a flag people decide switches code too: the way it is not set to is code nobody ran; A rule run one way, an error, a product would stop while its scenarios catch up, where a warning says what is left; Every branch, an answer of the world (a failure caught) and the body's own workings are not what a scenario chooses
+
 ### What a dependency brings a branch
 
 Decision · `WhatADependencyGives`
@@ -251,6 +266,17 @@ Decision · `WhatADependencyGives`
 - Decided by: trame
 - Value: { kinds: { decision: decided, dataset: decided, port: answer, implementation: answer, function: computed, requirement: computed }, settings: decided, otherwise: constant }
 - Rejected: The names of the parameters, a name says nothing of what the graph passes under it; Every port's answer decided, a port that reads or writes answers what the world holds, not what people decided
+
+### The scenarios run each branch both ways
+
+Architecture decision · `BranchesRunBothWays` · **held**
+
+- Decided by: trame
+- Context: Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.
+- Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy: nothing first, V8's coverage through Node.js's inspector once the engine in place knows what it may do (g157).
+- Rejected: Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8), two packages more, every scenario played again at each measure, nothing kept with a run; Count by line, a line holds both ways of a conditional expression, and a logical operator's short way
+- Serves: Every choice is a strategy of its domain
+- Applied by: Which branches the scenarios run both ways, How a branch is classed, Nothing measured, What the scenarios run is measured
 
 ### Every branch is classed by what decides it
 
@@ -268,9 +294,25 @@ Architecture decision · `EveryBranchClassed` · **held**
 Function · `BranchClassing` · **held**
 
 - Owner: trame
-- Parameters: { gives: branches.WhatADependencyGives, refused: branches.BranchesRefused, counts: std/algebra.Counts }
+- Parameters: { gives: branches.WhatADependencyGives, refused: branches.BranchesRefused, tested: branches.BranchesTested, counts: std/algebra.Counts }
 - Serves: Every choice is a strategy of its domain
-- Depends on: What a dependency brings a branch, Which branches are refused
+- Depends on: What a dependency brings a branch, Which branches are refused, Which branches the scenarios run both ways
+
+### Nothing measured
+
+Function · `NothingMeasured` · **held**
+
+- Owner: trame
+- Serves: A specification that runs
+- Implements: What the code ran
+
+### What the scenarios run is measured
+
+Technical choice · `CoverageOfTheScenarios` · **held**
+
+- Decided by: trame
+- Chooses: Nothing measured
+- In: Local, Test
 
 ## Trame · The page in a browser
 
@@ -1434,9 +1476,9 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
 - Serves: A specification that runs
-- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code
+- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
 
 ### Cycles
 
@@ -2123,10 +2165,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.3.0
+- Its path: libs/judgment/releases/0.4.0
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -2379,14 +2421,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2394,7 +2436,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2468,7 +2510,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2477,7 +2519,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2486,7 +2528,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2504,7 +2546,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2512,7 +2554,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2550,7 +2592,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2559,7 +2601,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2674,7 +2716,7 @@ Technical choice · `InMemoryScenarios` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2734,7 +2776,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3063,7 +3105,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3085,7 +3127,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5524,7 +5566,7 @@ Decision · `AmendedDay`
 Decision · `BranchSamples`
 
 - Decided by: trame
-- Value: { hidden: { form: if, file: sample.ts, line: 1, condition: settings.mode === Modes.fast, reads: { reads: { parameter: settings, by: member }, input: false, fixed: false }, comparisons: { test: equality, sides: { reads: { parameter: settings, by: member }, input: false, fixed: false }, { reads: , input: false, fixed: true } } }, rule: { form: conditional, file: sample.ts, line: 2, condition: fee > limit.value, reads: { reads: { parameter: limit, by: member }, input: true, fixed: false }, comparisons: { test: threshold, sides: { reads: , input: true, fixed: false }, { reads: { parameter: limit, by: member }, input: false, fixed: false } } }, brings: { settings: decided, limit: decided }, data: rules.NotStartedYet }
+- Value: { hidden: { form: if, file: sample.ts, line: 1, condition: settings.mode === Modes.fast, reads: { reads: { parameter: settings, by: member }, input: false, fixed: false }, comparisons: { test: equality, sides: { reads: { parameter: settings, by: member }, input: false, fixed: false }, { reads: , input: false, fixed: true } } }, rule: { form: conditional, file: sample.ts, line: 2, condition: fee > limit.value, reads: { reads: { parameter: limit, by: member }, input: true, fixed: false }, comparisons: { test: threshold, sides: { reads: , input: true, fixed: false }, { reads: { parameter: limit, by: member }, input: false, fixed: false } }, reached: { line: 1, column: 2 }, ways: { line: 1, column: 10 }, { line: 1, column: 20 }, unwritten: false }, brings: { settings: decided, limit: decided }, data: rules.NotStartedYet, counted: { [1,2]: 3, [1,10]: 3 } }
 
 ### How the documents write what they show, checked
 
@@ -5646,7 +5688,7 @@ Scenario · `BranchesClassed` · **held**
 
 - Owner: trame
 - Parameters: { classing: branches.BranchClassing, given: scenarios.BranchSamples, compiler: engine.Compiler, currentProcess: architecture.Process, clock: architecture.Clock, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: How a branch is classed, Compiler, Static reading
+- Verifies: How a branch is classed, Compiler, Static reading, Nothing measured
 - In: Test
 - Depends on: How a branch is classed, Branches to class, Compiler, Process, Clock, Messages of the scenarios
 
@@ -6085,7 +6127,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6129,7 +6171,7 @@ Artefact · `SiteWorkflow` · **held**
 
 ### The engine
 
-Artefact · `TheEngine` · **held**
+Artefact · `TheEngine` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -6137,7 +6179,7 @@ Artefact · `TheEngine` · **held**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6146,7 +6188,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6189,7 +6231,7 @@ Check · `RepositoryRead` · **unknown**
 
 ### Into the main branch
 
-Shipment · `IntoMain` · **held**
+Shipment · `IntoMain` · **unknown**
 
 - Owner: trame
 - Target: main
@@ -6200,7 +6242,7 @@ Shipment · `IntoMain` · **held**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

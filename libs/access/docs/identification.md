@@ -52,10 +52,6 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 1 branch of the code:
-
-- [Admitted by identity and roles](admission.md#AdmittedByRoles), `src/admission.ts:62`, Data, `!caller`
-
 - Owner: trame
 - Effects: asynchronous, network, read, time
 - Implemented by: [Identified by a session](accounts.md#BySession), [Identified by the provider](provider.md#ByProvider)

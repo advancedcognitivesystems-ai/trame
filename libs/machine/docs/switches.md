@@ -19,9 +19,9 @@
 
 What the body receives, or what a port answers with it: the product's data
 
-| Node | Place | Test | Condition | Decided by |
-|---|---|---|---|---|
-| [Git, installed](machine.md#GitInstalled) | `src/code/git-installed.ts:10` | a truth | `holds` | — |
+| Node | Branches |
+|---|---|
+| [Git, installed](machine.md#GitInstalled) | 1 |
 
 <a id="answer"></a>
 

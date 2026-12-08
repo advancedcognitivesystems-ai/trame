@@ -176,14 +176,9 @@ The settings of the relations: a product answers them with its decision, its mod
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 6 branches of the code:
+Decides 1 branch of the code:
 
 - [Relations checked here](#RelationsHere), `src/relations.ts:155`, Rule, `made`
-- [Relations checked here](#RelationsHere), `src/relations.ts:165`, Data, `related !== undefined && (await check(user, related, set, next))`
-- [Relations checked here](#RelationsHere), `src/relations.ts:176`, Data, `await check(user, then, l.user, next)`
-- [Relations checked here](#RelationsHere), `src/relations.ts:181`, Data, `await holds(c, user, relation, object, next)`
-- [Relations checked here](#RelationsHere), `src/relations.ts:186`, Data, `!(await holds(c, user, relation, object, next))`
-- [Relations checked here](#RelationsHere), `src/relations.ts:191`, Data, `(await holds(difference[fga.base], user, relation, object, next))`
 
 - Owner: trame
 - Used by: [Relations checked here](#RelationsHere)

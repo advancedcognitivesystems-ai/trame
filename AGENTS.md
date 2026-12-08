@@ -227,9 +227,11 @@ its policy (`MergeMode`): a project that publishes applies `Published` (a part o
 not published yet is a gap), so `trame publish` runs in the branch, before the pull request. A library's check is its
 `NextVersion`. Each project writes, with ci's `GitHubWorkflow`, the workflow that checks a pull request: its settings
 (a decision) say `on: { pullRequests: ["main"] }`, the `job` (the name of the check the repository requires) and
-`pullRequest: { review, merge }`: the review of the branch written in the pull request (one comment per project,
-against the lock of main), and a word of `MergeWays` (`onceItHoldsUnlessDecided`: the workflow keeps GitHub from
-merging a pull request that changes a `trame.lock`; a person merges it). A file written names, at its top, the nodes
+`pullRequest: { review }`: the review of the branch written in the pull request (one comment per project, against the
+lock of main). Whether GitHub merges is the project's way of merging, a strategy of std's port `Merging` its binding
+`OurWayOfMerging` chooses (std 0.44.0, ci 0.13.0): `MergedUnlessDecided` keeps GitHub from merging a pull request that
+changes a `trame.lock`, which a person merges; `MergedByAPerson`, `MergedWhenItHolds` are the others. The example's and
+Poselia's settings still say the word they published (`merge`), read by nothing. A file written names, at its top, the nodes
 it comes from (the artefact, the decision of its settings, the file that declares them: g110, ci 0.7.0); a workflow's
 name says its job. The repository's settings are a decision of Trame's graph (`MainBranch`, std's `RepositorySettings`:
 the checks, up to date or not, the approvals, the merge method, the automatic merge, merged branches deleted, the
@@ -483,8 +485,14 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   receives, or a port answers with it), **decided** (a flag or a threshold alone), **answer** (what a port answers
   alone, a failure caught), **own workings** (nothing the graph passes). The view `switches` (`docs/switches.md`)
   catalogues them (the branches a decided value decides listed, the others counted by node); a decision's or a port's
-  card lists the branches its value decides, a code node's card counts its own. A
-  later generation measures which branches the scenarios run both ways (rules and data first).
+  card lists the branches its value decides, a code node's card counts its own.
+- **The scenarios run each branch both ways** (g156, ADR `BranchesRunBothWays`). The analysis records where each branch
+  is reached and where each of its ways starts; a scenario is played inside a measure of the code it runs, alone
+  (Trame's port `CodeCoverage`, the graph's `played`), and what it counted is kept with its run. A branch of a class
+  `BranchesTested` names (a rule, data, a decided flag or threshold), in code a scenario verifies, of which a way no
+  scenario took is a warning (`branch-untested`), with the way left (a line, the way not written, never run). Measuring
+  is a strategy: `NothingMeasured` in g156, V8's coverage through Node.js's inspector once an engine in place knows
+  what it may do (judgment 0.4.0's table, frozen in g156). The view `switches` says how the scenarios ran each branch.
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has
   one catalog per language, each translating the first (`translates`), and chooses the catalog of the language it
@@ -658,8 +666,8 @@ What the laws refuse is the floor; this is how to write so they never have to.
   decision and returns a word) still classes what it reads; prefer naming the port or the decision at the place of the
   branch. Read `docs/switches.md` after a change: a new rule or a new data branch is code the scenarios must run both
   ways.
-- **Scenarios run both ways.** For each rule and each data branch, play the case that takes it and the one that does
-  not; a later generation measures it (branch coverage, a warning while one way is not run).
+- **Scenarios run both ways.** For each rule, each data branch and each decided flag, play the case that takes it and
+  the one that does not: what the scenarios run is measured, and a way none takes is warned (`branch-untested`).
 
 ## 6. Writing kinds and views
 

@@ -229,14 +229,14 @@ The grammar the engine reads std's HtmlMarkup with (since g129: the language is 
 What judges a graph beside the language (P4): the families of obligations Trame's shipments derive, the rules of its architecture, the effects of its ports and the table of the platform the engine reads, the seal of its evidence; at the version Trame uses, by its path in the repository.
 
 - Name: `judgment`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/judgment/releases/0.3.0`
+- Its path: `libs/judgment/releases/0.4.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
