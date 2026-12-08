@@ -1,17 +1,17 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 30 October 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 8 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **1894 branches in 104 bodies; 0 strategies hidden**
+> **1911 branches in 106 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
-| Rule | A decided value against what the body receives or is answered: a rule of the product | 154 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1530 |
+| Rule | A decided value against what the body receives or is answered: a rule of the product | 155 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1538 |
 | Decided | A decided value alone: a flag, a threshold | 10 |
 | Answer | What a port answers alone, or a failure caught | 77 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 123 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 131 |
 
 <a id="rule"></a>
 
@@ -24,6 +24,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:44` | a presence | `gives.kinds[kind]` | [What a dependency brings a branch](branches.md#WhatADependencyGives) | not measured |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:72` | a truth | `refused.classes.includes(c)` | [Which branches are refused](branches.md#BranchesRefused) | not measured |
 | [How a branch is classed](branches.md#BranchClassing) | `src/code/engine/branch-classes.ts:91` | a truth | `tested.classes.includes(c)` | [Which branches the scenarios run both ways](branches.md#BranchesTested) | not measured |
+| [A sample of two ways](branches.md#TwoWays) | `src/code/samples/two-ways.ts:8` | a threshold | `x > limit` | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | not measured |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:121` | a truth | `deps.values.isText(pinned)` | [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:141` | an equality | `r.status !== deps.exitStatus.success` | [Day of the scenarios](platform.md#TestDay) | not measured |
 | [Advance](commands.md#Advance) | `src/code/commands/advance.ts:184` | a presence | `built === undefined` | [Day of the scenarios](platform.md#TestDay), [Paths](architecture.md#Paths), [The engine a project runs](generations.md#EnginePin), [File reading](architecture.md#FileReading) | not measured |
@@ -264,6 +265,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Packages by their origin](platform.md#PackagesByOrigin) | 2 | 0 |
 | [Runs kept on disk](platform.md#RunsOnDisk) | 4 | 0 |
 | [tsx loader](platform.md#TsxLoader) | 8 | 0 |
+| [V8's coverage](platform.md#V8Coverage) | 8 | 0 |
 | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | 8 | 0 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 0 |
 | [Who a program is given](shipping.md#ProgramPerson) | 4 | 0 |
@@ -360,6 +362,7 @@ Nothing the graph passes: the body's constants and its own values
 | [Node process](platform.md#NodeProcess) | 1 | 0 |
 | [Node terminal](platform.md#NodeTerminal) | 2 | 0 |
 | [System clock](platform.md#SystemClock) | 1 | 0 |
+| [V8's coverage](platform.md#V8Coverage) | 8 | 0 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 0 |
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | 1 | 0 |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | 1 | 0 |

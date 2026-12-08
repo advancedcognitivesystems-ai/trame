@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 8 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **155 releases of 1 component; 95 releases on a language of their own**
+> **156 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 156](releases.md#G156) | 8 December 2026 | What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector | [Generation 155](releases.md#G155) | shared |
 | [Generation 155](releases.md#G155) | 8 December 2026 | Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches | [Generation 154](releases.md#G154) | shared |
 | [Generation 154](releases.md#G154) | 7 December 2026 | An entry point's guards: its rules, in their order, each with its effect, built with the program and handed to the admission before the body (C7, part 2) | [Generation 153](releases.md#G153) | shared |
 | [Generation 153](releases.md#G153) | 6 December 2026 | an audience admits roles; the program asks a component's admission before the body of an entry point whose audience carries an identity, and gives the body the caller (C7) | [Generation 152](releases.md#G152) | shared |

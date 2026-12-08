@@ -1,12 +1,12 @@
 # Owners
 
-*What each person must decide, settle or watch on 30 October 2026, and what they own.*
+*What each person must decide, settle or watch on 8 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| Trame's maintainers | 0 | 0 | 6 | 0 |
+| Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 5 |
-| trame | 0 | 0 | 36 | 654 |
+| trame | 0 | 0 | 22 | 665 |
 
 <a id="Trame's maintainers"></a>
 
@@ -18,10 +18,9 @@
 |---|---|---|---|---|---|
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | Trame's maintainers |  |
 | warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | Trame's maintainers |  |
-| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The graph page opens](sdlc.md#GraphPageOpens) | Trame's maintainers |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
-| warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The machine has what Trame needs](sdlc.md#MachineAsked) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | Trame's maintainers |  |
+| warning | `check-stale` | Checked on another build of its artefacts, by another version of its program or another engine: to check again | [The repository is read from GitHub](sdlc.md#RepositoryRead) | Trame's maintainers |  |
 
 <a id="claude"></a>
 
@@ -36,10 +35,10 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)](scenarios.md#ExampleShapeAmendment) | Amendment | in force |
-| [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | Amendment | not in force |
-| [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) | Amendment | not in force |
-| [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) | Amendment | not in force |
-| [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) | Amendment | not in force |
+| [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | Amendment | in force |
+| [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) | Amendment | in force |
+| [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) | Amendment | in force |
+| [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) | Amendment | in force |
 
 <a id="trame"></a>
 
@@ -47,18 +46,8 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `adoption-awaited` | Adopts The page is assembled and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence browser.OurPageAssembled adopted --by trame) | [Trame's page, assembled](browser.md#OurPageAssembled) | trame |  |
-| warning | `adoption-awaited` | Adopts The documents' choices, taken whole and The documents speak the views' language: its owner has not adopted it yet (trame evidence documents.PunctuationOfTheLanguage adopted --by trame) | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | trame |  |
-| warning | `package-unaudited` | No report yet: trame audit asks the registry | [Grammar of Bash](packages.md#BashGrammar) | trame |  |
-| warning | `package-unaudited` | No report yet: trame audit asks the registry | [Grammar of YAML](packages.md#YamlGrammar) | trame |  |
-| warning | `adoption-awaited` | Adopts The commands, taken whole and A library offers commands, a project chooses them: its owner has not adopted it yet (trame evidence principles.CommandsFromLibraries adopted --by trame) | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | trame |  |
-| warning | `adoption-awaited` | Adopts The engine is a provider: its owner has not adopted it yet (trame evidence principles.EngineProvidesForTrame adopted --by trame) | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | trame |  |
-| warning | `adoption-awaited` | Adopts A record is sealed with what it says: its owner has not adopted it yet (trame evidence principles.EvidenceSealed adopted --by trame) | [Evidence is sealed](principles.md#EvidenceSealed) | trame |  |
-| warning | `adoption-awaited` | Adopts A repository is set by its project's graph and The SDLC's tooling is realized once: its owner has not adopted it yet (trame evidence principles.SdlcWithStdTooling adopted --by trame) | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | trame |  |
-| warning | `adoption-awaited` | Adopts One renderer, its syntax a choice: its owner has not adopted it yet (trame evidence rendering.RenderedByTheLibrary adopted --by trame) | [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “Shape of the example” | [C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)](scenarios.md#ExampleShapeAmendment) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The candidate engine](sdlc.md#EngineCandidate) | trame |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The graph page](sdlc.md#GraphPage) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: The machine has what Trame needs is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
 | warning | `shipment-awaits` | To ship: trame plan runs in the engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |
@@ -66,13 +55,9 @@ Nothing to decide or watch.
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)](sdlc.md#MainBranchAmendment) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “How the repository merges into main” | [C7: libs/access is a project of the repository; its check is required on each pull request](sdlc.md#MainBranchAmendment2) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate engine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: The graph page is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate plays the laws is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: The graph page opens is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: Grammar of Bash is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `shipment-awaits` | To ship: Grammar of YAML is unknown | [The next generation](sdlc.md#NextGeneration) | trame |  |
-| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “The repository's projects” | [C7: libs/access is a project of the repository, carried after the libraries it imports](sdlc.md#RepositoryProjectsAmendment) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository is read from GitHub is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
 | warning | `shipment-awaits` | To ship: The candidate runs on the machine is unknown | [The repository as decided](sdlc.md#RepositorySet) | trame |  |
@@ -81,8 +66,8 @@ Nothing to decide or watch.
 | warning | `artifact-not-built` | Not built yet: trame ship builds it | [The repository's site](sdlc.md#SiteFiles) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “When the site is made on GitHub” | [C7: libs/access is a project of the repository, whose graph the site exports](sdlc.md#SiteOnGitHubAmendment) | trame |  |
 | warning | `shipment-awaits` | To ship: The repository's site is unknown | [The site on GitHub Pages](sdlc.md#SiteOnPages) | trame |  |
-| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The site's workflow](sdlc.md#SiteWorkflow) | trame |  |
-| warning | `artifact-not-built` | Not built yet: trame ship builds it | [The engine](sdlc.md#TheEngine) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The site's workflow](sdlc.md#SiteWorkflow) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The engine](sdlc.md#TheEngine) | trame |  |
 
 ### Owns
 
@@ -94,6 +79,7 @@ Nothing to decide or watch.
 | [Clock](architecture.md#Clock) | Port |  |
 | [What the code ran](architecture.md#CodeCoverage) | Port |  |
 | [Command line](architecture.md#CommandLine) | Port |  |
+| [Counted by V8](architecture.md#CountedByV8) | Environment |  |
 | [File reading](architecture.md#FileReading) | Port |  |
 | [File trees](architecture.md#FileTrees) | Port |  |
 | [File writing](architecture.md#FileWriting) | Port |  |
@@ -126,12 +112,14 @@ Nothing to decide or watch.
 | [Which branches are refused](branches.md#BranchesRefused) | Decision |  |
 | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | Architecture decision | **held** |
 | [Which branches the scenarios run both ways](branches.md#BranchesTested) | Decision |  |
-| [What the scenarios run is measured](branches.md#CoverageOfTheScenarios) | Technical choice | **held** |
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | Architecture decision | **held** |
 | [Nothing measured](branches.md#NothingMeasured) | Function | **held** |
+| [A sample of two ways](branches.md#TwoWays) | Function | **held** |
+| [The limit of the sample of two ways](branches.md#TwoWaysLimit) | Decision |  |
+| [Where the sample's branch is](branches.md#TwoWaysPlaces) | Decision |  |
 | [What a dependency brings a branch](branches.md#WhatADependencyGives) | Decision |  |
-| [Trame's page, assembled](browser.md#OurPageAssembled) | Architecture decision | **unknown** |
-| [The browser runs the page](browser.md#TheBrowserRunsThePage) | Technical choice | **unknown** |
+| [Trame's page, assembled](browser.md#OurPageAssembled) | Architecture decision | **held** |
+| [The browser runs the page](browser.md#TheBrowserRunsThePage) | Technical choice | **held** |
 | [An adoption recorded](command-scenarios.md#AdoptionRecorded) | Scenario | **held** |
 | [What an adoption is checked with](command-scenarios.md#AdoptionSamples) | Decision |  |
 | [An advance, in memory](command-scenarios.md#AdvanceInMemory) | Scenario | **held** |
@@ -320,7 +308,7 @@ Nothing to decide or watch.
 | [Messages of the scenarios](messages.md#ScenarioMessages) | Message catalog |  |
 | [Messages of the views](messages.md#ViewMessages) | Message catalog |  |
 | [Words of the views](messages.md#ViewWords) | Message catalog |  |
-| [Grammar of Bash](packages.md#BashGrammar) | Package | **unknown** |
+| [Grammar of Bash](packages.md#BashGrammar) | Package | **held** |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
 | [Grammar of CSS](packages.md#CssGrammar) | Package | **held** |
 | [The renderers of documents](packages.md#DocumentRenderers) | Package |  |
@@ -340,7 +328,7 @@ Nothing to decide or watch.
 | [TypeScript](packages.md#TypeScriptPackage) | Package | **held** |
 | [Order of versions](packages.md#VersionOrder) | Function | **held** |
 | [web-tree-sitter](packages.md#WebTreeSitterPackage) | Package | **held** |
-| [Grammar of YAML](packages.md#YamlGrammar) | Package | **unknown** |
+| [Grammar of YAML](packages.md#YamlGrammar) | Package | **held** |
 | [Bundle of the page](page.md#PageBundle) | Decision |  |
 | [How the engine makes a page](page.md#PageMadeOnTheMachine) | Technical choice | **held** |
 | [The page's program](page.md#PageProgram) | Decision |  |
@@ -364,6 +352,8 @@ Nothing to decide or watch.
 | [Packages by their local path](platform.md#LocalPaths) | Implementation | **held** |
 | [Packages from the local registry](platform.md#LocalRegistry) | Implementation | **held** |
 | [Where the local registry is](platform.md#LocalRegistryPlace) | Decision |  |
+| [What the scenarios run is measured by V8](platform.md#MeasuredByV8) | Technical choice | **held** |
+| [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine) | Architecture decision | **held** |
 | [Files in memory, over the disk](platform.md#MemoryFiles) | Implementation | **held** |
 | [Temporary directories in memory](platform.md#MemoryTemporary) | Decision |  |
 | [Terminal in memory](platform.md#MemoryTerminal) | Function | **held** |
@@ -377,6 +367,7 @@ Nothing to decide or watch.
 | [Node terminal](platform.md#NodeTerminal) | Implementation | **unknown** |
 | [No installer in test](platform.md#NoInstallsInTest) | Implementation | **held** |
 | [No registry in test](platform.md#NoReportsInTest) | Function | **held** |
+| [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios) | Technical choice | **held** |
 | [npm installs](platform.md#NpmInstall) | Implementation | **unknown** |
 | [npm's reports](platform.md#NpmReports) | Implementation | **unknown** |
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | Architecture decision | **held** |
@@ -395,11 +386,12 @@ Nothing to decide or watch.
 | [Day of the scenarios](platform.md#TestDay) | Decision |  |
 | [Time of the scenarios](platform.md#TestTime) | Decision |  |
 | [Trame's prelude](platform.md#TramePrelude) | Implementation | **held** |
-| [tree-sitter reads the bodies](platform.md#TreeSitterReads) | Technical choice | **unknown** |
+| [tree-sitter reads the bodies](platform.md#TreeSitterReads) | Technical choice | **held** |
 | [tsx loader](platform.md#TsxLoader) | Implementation | **held** |
 | [tsx runs TypeScript](platform.md#TsxRuns) | Technical choice | **held** |
 | [Runner of TypeScript](platform.md#TypeScriptRunner) | Decision |  |
-| [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | Implementation | **unknown** |
+| [V8's coverage](platform.md#V8Coverage) | Implementation | **held** |
+| [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | Implementation | **held** |
 | [Who acts is declared](principles.md#ActorsDeclared) | Architecture decision | **held** |
 | [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue) | Architecture decision | **held** |
 | [A change to a node is a claim](principles.md#ChangesAreClaims) | Architecture decision | **held** |
@@ -512,6 +504,7 @@ Nothing to decide or watch.
 | [Generation 153](releases.md#G153) | Release |  |
 | [Generation 154](releases.md#G154) | Release |  |
 | [Generation 155](releases.md#G155) | Release |  |
+| [Generation 156](releases.md#G156) | Release |  |
 | [Generation 16](releases.md#G16) | Release |  |
 | [Generation 17](releases.md#G17) | Release |  |
 | [Generation 18](releases.md#G18) | Release |  |
@@ -621,6 +614,7 @@ Nothing to decide or watch.
 | [Each branch classed by what decides it](scenarios.md#BranchesClassed) | Scenario | **held** |
 | [Branches to class](scenarios.md#BranchSamples) | Decision |  |
 | [The described engine compiles the example](scenarios.md#CompileExample) | Scenario | **held** |
+| [V8 counts each way](scenarios.md#CountedEachWay) | Scenario | **held** |
 | [The documents write in the decided language](scenarios.md#DocumentWords) | Scenario | **held** |
 | [How the documents write what they show, checked](scenarios.md#DocumentWordsData) | Decision |  |
 | [EngineReckons](scenarios.md#EngineReckons) | Scenario | **held** |
@@ -656,9 +650,9 @@ Nothing to decide or watch.
 | [The packages are safe](sdlc.md#EnginePackagesSafe) | Obligation |  |
 | [The engine is verified](sdlc.md#EngineVerified) | Obligation |  |
 | [How a generation is made](sdlc.md#GenerationMode) | Policy |  |
-| [The graph page](sdlc.md#GraphPage) | Artefact | **unknown** |
+| [The graph page](sdlc.md#GraphPage) | Artefact | **held** |
 | [How the graph page is opened](sdlc.md#GraphPageOpening) | Decision |  |
-| [The graph page opens](sdlc.md#GraphPageOpens) | Check | **unknown** |
+| [The graph page opens](sdlc.md#GraphPageOpens) | Check | **held** |
 | [What the scenario of the graph page shows](sdlc.md#GraphPageScenarioData) | Decision |  |
 | [What the graph page is asked](sdlc.md#GraphPageSelectors) | Function | **held** |
 | [How a generation advances](sdlc.md#HowAGenerationAdvances) | Decision |  |
@@ -715,6 +709,8 @@ Nothing to decide or watch.
 | [Ship only what holds](shipping.md#ShipOnlyWhatHolds) | Requirement | **held** |
 | [Criteria of shipping only what holds](shipping.md#ShipOnlyWhatHoldsCriteria) | Acceptance criteria | **held** |
 | [Where the SDLC's evidence is kept](shipping.md#ShippingRecords) | Decision |  |
+| [The inspector protocol](standards.md#InspectorProtocol) | Standard |  |
+| [Source maps](standards.md#SourceMaps) | Standard |  |
 | [tree-sitter API](standards.md#TreeSitterApi) | Standard |  |
 | [TypeScript compiler API](standards.md#TypeScriptApi) | Standard |  |
 | [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) | Decision |  |

@@ -491,8 +491,11 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   (Trame's port `CodeCoverage`, the graph's `played`), and what it counted is kept with its run. A branch of a class
   `BranchesTested` names (a rule, data, a decided flag or threshold), in code a scenario verifies, of which a way no
   scenario took is a warning (`branch-untested`), with the way left (a line, the way not written, never run). Measuring
-  is a strategy: `NothingMeasured` in g156, V8's coverage through Node.js's inspector once an engine in place knows
-  what it may do (judgment 0.4.0's table, frozen in g156). The view `switches` says how the scenarios ran each branch.
+  is a strategy (ADR `MeasuredByV8OnTheMachine`): on the machine, V8's coverage through Node.js's inspector since g157
+  (`V8Coverage`: precise coverage started when the engine starts, counts taken before and after each scenario, each
+  place found through tsx's source map; judgment 0.4.0 describes the inspector), nothing in the engine's own scenarios
+  (`NothingMeasured`), which compile projects whose scenarios would be measured inside them. The view `switches` says
+  how the scenarios ran each branch; a code node's card, how many of its branches run both ways.
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has
   one catalog per language, each translating the first (`translates`), and chooses the catalog of the language it

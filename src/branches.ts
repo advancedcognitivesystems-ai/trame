@@ -4,11 +4,9 @@ import { code, BranchClass, DependencyGives, KindName, Severity } from "../trame
 import { decision } from "../kinds/decision"
 import { fn } from "../kinds/function"
 import { adr } from "../kinds/adr"
-import { binding } from "../kinds/binding"
 import { StrategiesOfTheirDomain, ExecutableSpecification } from "./product"
-import { CodeCoverage, Local, Test } from "./architecture"
+import { CodeCoverage } from "./architecture"
 import { Counts } from "#std/algebra"
-import { Strategy } from "#std/patterns"
 
 // What decides each branch of a body (since g155). TypeScript's analysis reads each if, conditional expression, switch,
 // logical operator outside a condition and catch of a body, and what its condition reads of the body's parameters; the
@@ -124,10 +122,31 @@ export const NothingMeasured = fn({
 })
 
 /**
- * What the scenarios run is measured
- * Nothing yet: V8's coverage is chosen once the engine in place knows what Node.js's inspector may do (g157).
+ * The limit of the sample of two ways
+ * Past it, the sample gives it.
  */
-export const CoverageOfTheScenarios = binding({ owner: "trame", chooses: [NothingMeasured], environments: [Local, Test], follows: [Strategy] })
+export const TwoWaysLimit = decision<number>({ owner: "trame", value: 10 })
+
+/**
+ * A sample of two ways
+ * A number past the limit gives the limit, any other gives itself: what a scenario runs each way, for V8's measure.
+ */
+export const TwoWays = fn({
+  owner: "trame", serves: [ExecutableSpecification],
+  deps: { limit: TwoWaysLimit },
+  body: code.file<typeof import("./code/samples/two-ways").default>("./code/samples/two-ways.ts"),
+})
+
+/**
+ * Where the sample's branch is
+ * Its file from Trame's root, where its condition is reached and where each of its ways starts (lines and columns from
+ * zero, as TypeScript counts them), the numbers played on each side of the limit, and the counts expected: reached
+ * twice, each way once.
+ */
+export const TwoWaysPlaces = decision<{ file: string; reached: { line: number; column: number }; ways: { line: number; column: number }[]; below: number; above: number; expected: number[] }>({
+  owner: "trame",
+  value: { file: "src/code/samples/two-ways.ts", reached: { line: 7, column: 58 }, ways: [{ line: 7, column: 70 }, { line: 7, column: 78 }], below: 3, above: 30, expected: [2, 1, 1] },
+})
 
 /**
  * The scenarios run each branch both ways
@@ -137,11 +156,11 @@ export const CoverageOfTheScenarios = binding({ owner: "trame", chooses: [Nothin
 export const BranchesRunBothWays = adr({
   owner: "trame",
   context: "Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.",
-  consequences: "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy: nothing first, V8's coverage through Node.js's inspector once the engine in place knows what it may do (g157).",
+  consequences: "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).",
   rejected: {
     "Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8)": "two packages more, every scenario played again at each measure, nothing kept with a run",
     "Count by line": "a line holds both ways of a conditional expression, and a logical operator's short way",
   },
   serves: [StrategiesOfTheirDomain],
-  appliedBy: [BranchesTested, BranchClassing, NothingMeasured, CoverageOfTheScenarios],
+  appliedBy: [BranchesTested, BranchClassing, NothingMeasured],
 })

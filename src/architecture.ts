@@ -455,6 +455,13 @@ export const Session = environment({ owner: "trame" })
 export const Test = environment({ owner: "trame", evaluates: true })
 
 /**
+ * Counted by V8
+ * Where a scenario plays V8's measure of the code itself, on a sample: apart from the scenarios of the engine, which
+ * measure nothing (they compile projects whose own scenarios would be measured inside them).
+ */
+export const CountedByV8 = environment({ owner: "trame" })
+
+/**
  * Browser
  * The browser that opens a page Trame wrote: exported to a file, published, or served by trame dev.
  */

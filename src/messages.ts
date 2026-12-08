@@ -694,6 +694,7 @@ export const ScenarioMessages = catalog({
     decidedLimitIsARule: (condition: string) => `"${condition}" holds a decided limit against what the body receives: a rule, a threshold, catalogued`,
     exampleBranchesOnData: (node: string) => `${node} branches on the product's data: what a port answers for the request it receives`,
     noStrategyHiddenInTheExample: () => "No strategy is hidden in the example's code",
+    v8CountsEachWay: (file: string) => `V8 counts the branch of ${file} reached twice, and each of its ways once`,
     ruleRunOneWay: (condition: string) => `"${condition}", reached three times and true each time, runs one way only: the scenarios are warned of the way left`,
     amendedRuleRuns: (rule: string, day: string) =>
       `On ${day}, "${rule}" is called as its amendment in force makes it, and its criteria hold`,

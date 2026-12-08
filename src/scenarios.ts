@@ -2,7 +2,8 @@
 
 import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
 import type { BranchFound } from "./code/engine/static-analysis"
-import { BranchClassing, NothingMeasured } from "./branches"
+import { BranchClassing, NothingMeasured, TwoWays, TwoWaysPlaces } from "./branches"
+import { V8Coverage } from "./platform"
 import { UnitSymbols } from "#std/measures"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
@@ -10,7 +11,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { Plugin } from "#std/patterns"
-import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test } from "./architecture"
+import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CountedByV8, CodeCoverage } from "./architecture"
 import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
@@ -245,6 +246,23 @@ export const BranchesClassed = scenario({
     const found = data ? c.graph.branches?.(data) ?? [] : []
     check(messages.exampleBranchesOnData(given.data), counts.any(found) && found.every((b) => b.class === BranchClass.business))
     check(messages.noStrategyHiddenInTheExample(), c.diags.every((d) => d.code !== HoleCode.strategyHidden))
+  },
+})
+
+/**
+ * V8 counts each way
+ * The sample of two ways played on each side of its limit inside V8's measure: its condition reached twice, each way
+ * once, found through the source map tsx gives (since g157). Its file is said from where its project is.
+ */
+export const CountedEachWay = scenario({
+  owner: "trame",
+  verifies: [V8Coverage, TwoWays],
+  env: CountedByV8,
+  deps: { coverage: CodeCoverage, twoWays: TwoWays, given: TwoWaysPlaces, messages: ScenarioMessages },
+  body: ({ coverage, twoWays, given, messages }) => async (check) => {
+    const places = [given.reached, ...given.ways].map((s) => ({ file: given.file, ...s }))
+    const measured = await coverage.measured(async () => [twoWays(given.below), twoWays(given.above)], places)
+    check(messages.v8CountsEachWay(given.file), JSON.stringify(measured.counts) === JSON.stringify(given.expected))
   },
 })
 
