@@ -2,16 +2,16 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 8 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **1911 branches in 106 bodies; 0 strategies hidden**
+> **1912 branches in 106 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 155 |
-| Data | What the body receives, or what a port answers with it: the product's data | 1538 |
+| Data | What the body receives, or what a port answers with it: the product's data | 1544 |
 | Decided | A decided value alone: a flag, a threshold | 10 |
 | Answer | What a port answers alone, or a failure caught | 77 |
-| Own workings | Nothing the graph passes: the body's constants and its own values | 131 |
+| Own workings | Nothing the graph passes: the body's constants and its own values | 126 |
 
 <a id="rule"></a>
 
@@ -265,7 +265,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Packages by their origin](platform.md#PackagesByOrigin) | 2 | 0 |
 | [Runs kept on disk](platform.md#RunsOnDisk) | 4 | 0 |
 | [tsx loader](platform.md#TsxLoader) | 8 | 0 |
-| [V8's coverage](platform.md#V8Coverage) | 8 | 0 |
+| [V8's coverage](platform.md#V8Coverage) | 14 | 0 |
 | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | 8 | 0 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 0 |
 | [Who a program is given](shipping.md#ProgramPerson) | 4 | 0 |
@@ -362,7 +362,7 @@ Nothing the graph passes: the body's constants and its own values
 | [Node process](platform.md#NodeProcess) | 1 | 0 |
 | [Node terminal](platform.md#NodeTerminal) | 2 | 0 |
 | [System clock](platform.md#SystemClock) | 1 | 0 |
-| [V8's coverage](platform.md#V8Coverage) | 8 | 0 |
+| [V8's coverage](platform.md#V8Coverage) | 3 | 0 |
 | [Advance](sdlc.md#AdvanceAGeneration) | 3 | 0 |
 | [Open the graph page](sdlc.md#OpenTheGraphPage) | 1 | 0 |
 | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | 1 | 0 |

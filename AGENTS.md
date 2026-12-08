@@ -493,9 +493,10 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   scenario took is a warning (`branch-untested`), with the way left (a line, the way not written, never run). Measuring
   is a strategy (ADR `MeasuredByV8OnTheMachine`): on the machine, V8's coverage through Node.js's inspector since g157
   (`V8Coverage`: precise coverage started when the engine starts, counts taken before and after each scenario, each
-  place found through tsx's source map; judgment 0.4.0 describes the inspector), nothing in the engine's own scenarios
-  (`NothingMeasured`), which compile projects whose scenarios would be measured inside them. The view `switches` says
-  how the scenarios ran each branch; a code node's card, how many of its branches run both ways.
+  place found through tsx's source map; judgment 0.4.0 describes the inspector), in the engine's own scenarios too:
+  each take of the counts adds to every measure open, so a measure inside another (a scenario that compiles a project
+  whose scenarios are measured) leaves it whole. The view `switches` says how the scenarios ran each branch; a code
+  node's card, how many of its branches run both ways.
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has
   one catalog per language, each translating the first (`translates`), and chooses the catalog of the language it

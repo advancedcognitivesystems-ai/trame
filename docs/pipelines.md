@@ -205,7 +205,7 @@ flowchart TB
   n32["The sources of the origins are chosen<br/><small>Architecture decision</small>"]:::held
   n33["Every branch is classed by what decides it<br/><small>Architecture decision</small>"]:::held
   n34["The scenarios run each branch both ways<br/><small>Architecture decision</small>"]:::held
-  n35["What the scenarios run is measured by V8, on the machine<br/><small>Architecture decision</small>"]:::held
+  n35["What the scenarios run is measured by V8<br/><small>Architecture decision</small>"]:::held
   n36["Who acts is declared<br/><small>Architecture decision</small>"]:::held
   n37["A change to a node is a claim<br/><small>Architecture decision</small>"]:::held
   n38["The graph: the description of a product<br/><small>Architecture decision</small>"]:::held
@@ -384,7 +384,7 @@ flowchart TB
 | 31 | prove | [The sources of the origins are chosen](platform.md#OriginsChosen) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [The sources of each origin](platform.md#OriginSources) | **held** |  |
 | 32 | prove | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [What a dependency brings a branch](branches.md#WhatADependencyGives) | **held** |  |
 | 33 | prove | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Which branches the scenarios run both ways](branches.md#BranchesTested) | **held** |  |
-| 34 | prove | [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [V8's coverage](platform.md#V8Coverage) | **held** |  |
+| 34 | prove | [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [V8's coverage](platform.md#V8Coverage) | **held** |  |
 | 35 | prove | [Who acts is declared](principles.md#ActorsDeclared) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **held** |  |
 | 36 | prove | [A change to a node is a claim](principles.md#ChangesAreClaims) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **held** |  |
 | 37 | prove | [The graph: the description of a product](principles.md#GraphLayer) | — | [The decisions of the architecture hold](sdlc.md#ArchitectureApplied) via [Compiler](engine.md#Compiler) | **held** |  |

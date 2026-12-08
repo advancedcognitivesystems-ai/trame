@@ -3,8 +3,11 @@
 // measure takes the counts before the work, to start from none, and after it. Each place of a TypeScript file asked is
 // found in the code Node.js runs through the source map tsx gives it (Source Map Revision 3, its mappings in Base64
 // VLQ): the first mapping of its line at or after its column. Its count is that of the smallest block that holds it.
-// One measure at a time: what another piece of work runs meanwhile would be counted with it. A place's file is absolute,
-// or from where its project is: then any script whose path ends with it is its file.
+// Taking the counts starts them again from none, for every session of the process: each take adds what it counted to
+// every measure open, whoever opened it, so that a measure inside another (a scenario of the engine that compiles a
+// project whose scenarios are measured) leaves the outer one whole. One measure at a time by a realization: what other
+// work runs meanwhile would be counted with it. A place's file is absolute, or from where its project is: then any
+// script whose path ends with it is its file.
 
 import { Session } from "node:inspector/promises"
 import { findSourceMap } from "node:module"
@@ -18,6 +21,13 @@ interface Mapping { line: number; column: number; sourceLine: number; sourceColu
 /** A block V8 counted: where it starts and ends in the code that runs, and how many times it ran. */
 interface Block { startOffset: number; endOffset: number; count: number }
 interface ScriptCoverage { scriptId: string; url: string; functions: { ranges: Block[] }[] }
+/** A measure open: the places it counts, and what it counted so far. */
+interface Open { places: readonly { file: string; line: number; column: number }[]; counts: number[] }
+
+/** The measures open in the process, whichever realization opened them: every take of the counts adds to each. */
+const open = new Set<Open>()
+/** The mappings of each script read so far, and where each of its lines starts, by the script's identity in V8. */
+const known = new Map<string, { mappings: Mapping[]; starts: number[] }>()
 
 const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequences }) => {
   process.setSourceMapsEnabled(true)
@@ -64,7 +74,6 @@ const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequenc
   }
 
   /** Where each place asked of a script is in the code that runs, as an offset; none for a place nothing maps. */
-  const known = new Map<string, { mappings: Mapping[]; starts: number[] }>()
   const offsetsOf = async (script: ScriptCoverage, places: readonly { line: number; column: number }[]) => {
     let map = known.get(script.scriptId)
     if (!map) {
@@ -88,34 +97,49 @@ const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequenc
     })
   }
 
+  /** What a take counted at the places of a measure open, added to what it counted before. */
+  const fold = async (m: Open, scripts: readonly ScriptCoverage[]) => {
+    const byUrl = new Map<string, number[]>()
+    const within: [number, string][] = []
+    m.places.forEach((p, i) => {
+      if (!isAbsolute(p.file)) return void within.push([i, p.file])
+      const url = pathToFileURL(p.file).href
+      byUrl.set(url, [...(byUrl.get(url) ?? []), i])
+    })
+    for (const script of scripts) {
+      const asked = [...(byUrl.get(script.url) ?? []), ...within.filter(([, file]) => script.url.endsWith(file)).map(([i]) => i)]
+      if (counts.isEmpty(asked)) continue
+      const blocks = script.functions.flatMap((f) => f.ranges)
+      const offsets = await offsetsOf(script, asked.map((i) => m.places[i]!))
+      asked.forEach((i, j) => {
+        const offset = offsets[j]
+        if (offset === undefined) return
+        const holding = blocks.filter((b) => b.startOffset <= offset && offset < b.endOffset)
+          .sort((a, b) => (a.endOffset - a.startOffset) - (b.endOffset - b.startOffset))
+        m.counts[i] = (m.counts[i] ?? counts.zero) + (sequences.head(holding)?.count ?? counts.zero)
+      })
+    }
+  }
+  /** The counts since the last take, added to every measure open; they start again from none. */
+  const take = async () => {
+    const { result: scripts } = await session.post(protocol.takePreciseCoverage) as { result: ScriptCoverage[] }
+    for (const m of open) await fold(m, scripts)
+  }
+
   return {
     measured: (work, places) => {
       const turn = queue.then(async () => {
-        await session.post(protocol.takePreciseCoverage)
-        const result = await work()
-        const { result: scripts } = await session.post(protocol.takePreciseCoverage) as { result: ScriptCoverage[] }
-        const found: number[] = places.map(() => counts.zero)
-        const byUrl = new Map<string, number[]>()
-        const within: [number, string][] = []
-        places.forEach((p, i) => {
-          if (!isAbsolute(p.file)) return void within.push([i, p.file])
-          const url = pathToFileURL(p.file).href
-          byUrl.set(url, [...(byUrl.get(url) ?? []), i])
-        })
-        for (const script of scripts) {
-          const asked = [...(byUrl.get(script.url) ?? []), ...within.filter(([, file]) => script.url.endsWith(file)).map(([i]) => i)]
-          if (counts.isEmpty(asked)) continue
-          const blocks = script.functions.flatMap((f) => f.ranges)
-          const offsets = await offsetsOf(script, asked.map((i) => places[i]!))
-          asked.forEach((i, j) => {
-            const offset = offsets[j]
-            if (offset === undefined) return
-            const holding = blocks.filter((b) => b.startOffset <= offset && offset < b.endOffset)
-              .sort((a, b) => (a.endOffset - a.startOffset) - (b.endOffset - b.startOffset))
-            found[i] = sequences.head(holding)?.count ?? counts.zero
-          })
+        // What ran before belongs to the measures already open, not to this one.
+        await take()
+        const m: Open = { places, counts: places.map(() => counts.zero) }
+        open.add(m)
+        try {
+          const result = await work()
+          await take()
+          return { result, counts: m.counts }
+        } finally {
+          open.delete(m)
         }
-        return { result, counts: found }
       })
       queue = turn.catch(() => undefined)
       return turn

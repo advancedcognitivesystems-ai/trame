@@ -8,7 +8,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { adr } from "../kinds/adr"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace, CountedByV8, CodeCoverage } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
 import { PageLoading } from "#std/platform"
@@ -19,7 +19,6 @@ import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModu
 import { Iso8601 } from "#std/measures"
 import { UnifiedDiff, TextFile } from "#std/text"
 import { InspectorProtocol, SourceMaps } from "./standards"
-import { NothingMeasured } from "./branches"
 import { Punctuation } from "#documents/language"
 import { PlatformMessages } from "./messages"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -361,7 +360,7 @@ export const RunsOnDisk = implementation({
 export const NodePlatform = binding({
   owner: "trame",
   chooses: [NodePaths, NodeHashing, MachineTimers, NodeCommandLine, ResultsInTheProcess],
-  environments: [Local, Test, CountedByV8],
+  environments: [Local, Test],
   follows: [Adapter, AbstractFactory],
   serves: [ReplaceableTechnology],
   context: "The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.",
@@ -539,7 +538,7 @@ export const CompilerReadsDeclarations = binding({
 export const EngineFilesBesideCode = binding({
   owner: "trame",
   chooses: [TramePrelude],
-  environments: [Local, Test, CountedByV8],
+  environments: [Local, Test],
   follows: [Adapter],
   serves: [ReplaceableTechnology],
   context: "A frozen generation runs from its own directory, and reaches the shared language through links.",
@@ -705,29 +704,23 @@ export const V8Coverage = implementation({
 
 /**
  * What the scenarios run is measured by V8
- * On the machine, where the engine compiles a project and plays its scenarios: V8's coverage (since g157).
+ * Where the engine compiles a project and plays its scenarios, on the machine and in the engine's own scenarios, which
+ * compile projects whose scenarios are measured inside them: V8's coverage (since g157).
  */
-export const MeasuredByV8 = binding({ owner: "trame", chooses: [V8Coverage], environments: [Local, CountedByV8], follows: [Adapter] })
+export const MeasuredByV8 = binding({ owner: "trame", chooses: [V8Coverage], environments: [Local, Test], follows: [Adapter] })
 
 /**
- * Nothing measured in the engine's scenarios
- * The engine's own scenarios compile projects whose scenarios would be measured inside them: a measure inside a
- * measure would start the outer one's counts again.
- */
-export const NothingMeasuredInTheirScenarios = binding({ owner: "trame", chooses: [NothingMeasured], environments: [Test], follows: [Strategy] })
-
-/**
- * What the scenarios run is measured by V8, on the machine
- * Node.js's inspector counts each block of the code as it runs; the engine's own scenarios measure nothing.
+ * What the scenarios run is measured by V8
+ * Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
  */
 export const MeasuredByV8OnTheMachine = adr({
   owner: "trame",
-  context: "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them.",
-  consequences: "On the machine the engine measures with V8 (MeasuredByV8): precise coverage started when the engine starts, a measure's counts taken before and after it, each place found through tsx's source map. In the engine's own scenarios nothing is measured (NothingMeasuredInTheirScenarios), a measure inside a measure starting the outer one's counts again; a scenario of its own plays V8's measure on a sample, in an environment apart (CountedByV8).",
+  context: "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
+  consequences: "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
   rejected: {
     "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
     "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it",
   },
   serves: [ReplaceableTechnology],
-  appliedBy: [V8Coverage, MeasuredByV8, NothingMeasuredInTheirScenarios],
+  appliedBy: [V8Coverage, MeasuredByV8],
 })

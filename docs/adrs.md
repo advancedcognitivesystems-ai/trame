@@ -7,7 +7,7 @@
 | Decision | Status | Applied by |
 |---|---|---|
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | **held** | [How a branch is classed](branches.md#BranchClassing), [The branches of code](branches.md#BranchesOfCode), [Which branches are refused](branches.md#BranchesRefused), [What a dependency brings a branch](branches.md#WhatADependencyGives) |
-| [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [How a branch is classed](branches.md#BranchClassing), [Which branches the scenarios run both ways](branches.md#BranchesTested), [Nothing measured](branches.md#NothingMeasured) |
+| [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [How a branch is classed](branches.md#BranchClassing), [Which branches the scenarios run both ways](branches.md#BranchesTested) |
 | [Trame's page, assembled](browser.md#OurPageAssembled) | **held** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
 | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | **held** | [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language) |
 | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | **held** | [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
@@ -16,7 +16,7 @@
 | [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine) |
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [Each origin its source](platform.md#EachOriginItsSource), [The sources of each origin](platform.md#OriginSources), [Packages by their origin](platform.md#PackagesByOrigin) |
-| [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine) | **held** | [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios), [V8's coverage](platform.md#V8Coverage) |
+| [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | **held** | [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [V8's coverage](platform.md#V8Coverage) |
 | [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | **held** | [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.45.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.45.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy) |
 | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project) |
@@ -66,7 +66,7 @@
 
 ### Every branch is classed by what decides it
 
-`EveryBranchClassed` · `src/branches.ts:101` · status: **held**
+`EveryBranchClassed` · `src/branches.ts:100` · status: **held**
 
 The engine reads what decides each branch of the product's code, refuses a strategy hidden in a body, and catalogues the rest.
 
@@ -88,7 +88,7 @@ Consequences: Every body owes the check of branches: TypeScript's analysis reads
 
 ### The scenarios run each branch both ways
 
-`BranchesRunBothWays` · `src/branches.ts:156` · status: **held**
+`BranchesRunBothWays` · `src/branches.ts:145` · status: **held**
 
 What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
 
@@ -103,7 +103,7 @@ Consequences: Every branch records where the code reaches it and where each of i
 
 - Decided by: trame
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
-- Applied by: [Which branches the scenarios run both ways](branches.md#BranchesTested), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured)
+- Applied by: [Which branches the scenarios run both ways](branches.md#BranchesTested), [How a branch is classed](branches.md#BranchClassing)
 
 ## Trame · The page in a browser
 
@@ -270,7 +270,7 @@ Consequences: Page and the page's program are libs/documents'; the engine assemb
 
 ### The sources of the origins are chosen
 
-`OriginsChosen` · `src/platform.ts:667` · status: **held**
+`OriginsChosen` · `src/platform.ts:666` · status: **held**
 
 Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
 
@@ -289,15 +289,15 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 
 <a id="MeasuredByV8OnTheMachine"></a>
 
-### What the scenarios run is measured by V8, on the machine
+### What the scenarios run is measured by V8
 
-`MeasuredByV8OnTheMachine` · `src/platform.ts:723` · status: **held**
+`MeasuredByV8OnTheMachine` · `src/platform.ts:716` · status: **held**
 
-Node.js's inspector counts each block of the code as it runs; the engine's own scenarios measure nothing.
+Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
 
-Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them.
+Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.
 
-Consequences: On the machine the engine measures with V8 (MeasuredByV8): precise coverage started when the engine starts, a measure's counts taken before and after it, each place found through tsx's source map. In the engine's own scenarios nothing is measured (NothingMeasuredInTheirScenarios), a measure inside a measure starting the outer one's counts again; a scenario of its own plays V8's measure on a sample, in an environment apart (CountedByV8).
+Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
 
 | Rejected | Why |
 |---|---|
@@ -306,7 +306,7 @@ Consequences: On the machine the engine measures with V8 (MeasuredByV8): precise
 
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
-- Applied by: [V8's coverage](platform.md#V8Coverage), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios)
+- Applied by: [V8's coverage](platform.md#V8Coverage), [What the scenarios run is measured by V8](platform.md#MeasuredByV8)
 
 ## Trame · Principles
 

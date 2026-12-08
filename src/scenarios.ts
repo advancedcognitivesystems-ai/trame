@@ -2,7 +2,7 @@
 
 import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
 import type { BranchFound } from "./code/engine/static-analysis"
-import { BranchClassing, NothingMeasured, TwoWays, TwoWaysPlaces } from "./branches"
+import { BranchClassing, TwoWays, TwoWaysPlaces } from "./branches"
 import { V8Coverage } from "./platform"
 import { UnitSymbols } from "#std/measures"
 import { scenario } from "../kinds/scenario"
@@ -11,7 +11,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { Plugin } from "#std/patterns"
-import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CountedByV8, CodeCoverage } from "./architecture"
+import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage } from "./architecture"
 import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
@@ -227,7 +227,7 @@ export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; 
  */
 export const BranchesClassed = scenario({
   owner: "trame",
-  verifies: [BranchClassing, Compiler, StaticAnalysis, NothingMeasured],
+  verifies: [BranchClassing, Compiler, StaticAnalysis],
   env: Test,
   deps: { classing: BranchClassing, given: BranchSamples, compiler: Compiler, currentProcess: Process, clock: Clock, counts: Counts, messages: ScenarioMessages },
   body: ({ classing, given, compiler, currentProcess, clock, counts, messages }) => async (check) => {
@@ -252,12 +252,13 @@ export const BranchesClassed = scenario({
 /**
  * V8 counts each way
  * The sample of two ways played on each side of its limit inside V8's measure: its condition reached twice, each way
- * once, found through the source map tsx gives (since g157). Its file is said from where its project is.
+ * once, found through the source map tsx gives (since g157). Its file is said from where its project is; the
+ * engine's own measure of the scenario stays whole around it.
  */
 export const CountedEachWay = scenario({
   owner: "trame",
   verifies: [V8Coverage, TwoWays],
-  env: CountedByV8,
+  env: Test,
   deps: { coverage: CodeCoverage, twoWays: TwoWays, given: TwoWaysPlaces, messages: ScenarioMessages },
   body: ({ coverage, twoWays, given, messages }) => async (check) => {
     const places = [given.reached, ...given.ways].map((s) => ({ file: given.file, ...s }))
@@ -289,7 +290,10 @@ export const KindLaws = scenario({
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
-  value: {},
+  value: {
+    "graph.json": "g157: what the example's scenarios run is measured by V8, and the branches they run one way only are warned (branch-untested)",
+    "snapshot.json": "g157: the same, in the snapshot",
+  },
 })
 
 /**

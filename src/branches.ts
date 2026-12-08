@@ -5,7 +5,6 @@ import { decision } from "../kinds/decision"
 import { fn } from "../kinds/function"
 import { adr } from "../kinds/adr"
 import { StrategiesOfTheirDomain, ExecutableSpecification } from "./product"
-import { CodeCoverage } from "./architecture"
 import { Counts } from "#std/algebra"
 
 // What decides each branch of a body (since g155). TypeScript's analysis reads each if, conditional expression, switch,
@@ -112,16 +111,6 @@ export const EveryBranchClassed = adr({
 })
 
 /**
- * Nothing measured
- * The work runs, and nothing counts the code it runs: where no measure is chosen, or one would measure itself (the
- * scenarios of the engine, which compile a project whose own scenarios are measured).
- */
-export const NothingMeasured = fn({
-  owner: "trame", implements: [CodeCoverage], serves: [ExecutableSpecification],
-  body: () => ({ measured: async (work) => ({ result: await work() }) }),
-})
-
-/**
  * The limit of the sample of two ways
  * Past it, the sample gives it.
  */
@@ -162,5 +151,5 @@ export const BranchesRunBothWays = adr({
     "Count by line": "a line holds both ways of a conditional expression, and a logical operator's short way",
   },
   serves: [StrategiesOfTheirDomain],
-  appliedBy: [BranchesTested, BranchClassing, NothingMeasured],
+  appliedBy: [BranchesTested, BranchClassing],
 })

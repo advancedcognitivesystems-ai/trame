@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 5 |
-| trame | 0 | 0 | 22 | 665 |
+| trame | 0 | 0 | 22 | 662 |
 
 <a id="Trame's maintainers"></a>
 
@@ -79,7 +79,6 @@ Nothing to decide or watch.
 | [Clock](architecture.md#Clock) | Port |  |
 | [What the code ran](architecture.md#CodeCoverage) | Port |  |
 | [Command line](architecture.md#CommandLine) | Port |  |
-| [Counted by V8](architecture.md#CountedByV8) | Environment |  |
 | [File reading](architecture.md#FileReading) | Port |  |
 | [File trees](architecture.md#FileTrees) | Port |  |
 | [File writing](architecture.md#FileWriting) | Port |  |
@@ -113,7 +112,6 @@ Nothing to decide or watch.
 | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | Architecture decision | **held** |
 | [Which branches the scenarios run both ways](branches.md#BranchesTested) | Decision |  |
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | Architecture decision | **held** |
-| [Nothing measured](branches.md#NothingMeasured) | Function | **held** |
 | [A sample of two ways](branches.md#TwoWays) | Function | **held** |
 | [The limit of the sample of two ways](branches.md#TwoWaysLimit) | Decision |  |
 | [Where the sample's branch is](branches.md#TwoWaysPlaces) | Decision |  |
@@ -353,7 +351,7 @@ Nothing to decide or watch.
 | [Packages from the local registry](platform.md#LocalRegistry) | Implementation | **held** |
 | [Where the local registry is](platform.md#LocalRegistryPlace) | Decision |  |
 | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) | Technical choice | **held** |
-| [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine) | Architecture decision | **held** |
+| [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | Architecture decision | **held** |
 | [Files in memory, over the disk](platform.md#MemoryFiles) | Implementation | **held** |
 | [Temporary directories in memory](platform.md#MemoryTemporary) | Decision |  |
 | [Terminal in memory](platform.md#MemoryTerminal) | Function | **held** |
@@ -367,7 +365,6 @@ Nothing to decide or watch.
 | [Node terminal](platform.md#NodeTerminal) | Implementation | **unknown** |
 | [No installer in test](platform.md#NoInstallsInTest) | Implementation | **held** |
 | [No registry in test](platform.md#NoReportsInTest) | Function | **held** |
-| [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios) | Technical choice | **held** |
 | [npm installs](platform.md#NpmInstall) | Implementation | **unknown** |
 | [npm's reports](platform.md#NpmReports) | Implementation | **unknown** |
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | Architecture decision | **held** |

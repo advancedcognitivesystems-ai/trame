@@ -214,12 +214,6 @@ Environment · `Browser`
 
 - Owner: trame
 
-### Counted by V8
-
-Environment · `CountedByV8`
-
-- Owner: trame
-
 ### Local
 
 Environment · `Local`
@@ -296,7 +290,7 @@ Architecture decision · `BranchesRunBothWays` · **held**
 - Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).
 - Rejected: Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8), two packages more, every scenario played again at each measure, nothing kept with a run; Count by line, a line holds both ways of a conditional expression, and a logical operator's short way
 - Serves: Every choice is a strategy of its domain
-- Applied by: Which branches the scenarios run both ways, How a branch is classed, Nothing measured
+- Applied by: Which branches the scenarios run both ways, How a branch is classed
 
 ### Every branch is classed by what decides it
 
@@ -317,14 +311,6 @@ Function · `BranchClassing` · **held**
 - Parameters: { gives: branches.WhatADependencyGives, refused: branches.BranchesRefused, tested: branches.BranchesTested, counts: std/algebra.Counts }
 - Serves: Every choice is a strategy of its domain
 - Depends on: What a dependency brings a branch, Which branches are refused, Which branches the scenarios run both ways
-
-### Nothing measured
-
-Function · `NothingMeasured` · **held**
-
-- Owner: trame
-- Serves: A specification that runs
-- Implements: What the code ran
 
 ### A sample of two ways
 
@@ -2387,16 +2373,16 @@ Decision · `TypeScriptRunner`
 - Decided by: trame
 - Value: tsx
 
-### What the scenarios run is measured by V8, on the machine
+### What the scenarios run is measured by V8
 
 Architecture decision · `MeasuredByV8OnTheMachine` · **held**
 
 - Decided by: trame
-- Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them.
-- Consequences: On the machine the engine measures with V8 (MeasuredByV8): precise coverage started when the engine starts, a measure's counts taken before and after it, each place found through tsx's source map. In the engine's own scenarios nothing is measured (NothingMeasuredInTheirScenarios), a measure inside a measure starting the outer one's counts again; a scenario of its own plays V8's measure on a sample, in an environment apart (CountedByV8).
+- Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.
+- Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
 - Rejected: A process apart with NODE_V8_COVERAGE, converted by c8, two packages more, every scenario played again at each measure, nothing kept with a run; Counters written into the code as it is read (as Istanbul does), the code that runs would no longer be the code written, and every loader would have to do it
 - Serves: A technology is changed in one node
-- Applied by: V8's coverage, What the scenarios run is measured by V8, Nothing measured in the engine's scenarios
+- Applied by: V8's coverage, What the scenarios run is measured by V8
 
 ### The sources of the origins are chosen
 
@@ -2717,7 +2703,7 @@ Technical choice · `EngineFilesBesideCode` · **held**
 - Context: A frozen generation runs from its own directory, and reaches the shared language through links.
 - Rejected: A path set in a configuration, one more value to keep in step with where the generation is
 - Chooses: Trame's prelude
-- In: Local, Test, Counted by V8
+- In: Local, Test
 - Serves: A technology is changed in one node
 
 ### esbuild bundles the page's program
@@ -2761,7 +2747,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 - Decided by: trame
 - Chooses: V8's coverage
-- In: Local, Counted by V8
+- In: Local, Test
 
 ### On a machine, Node.js reads, writes and runs
 
@@ -2784,16 +2770,8 @@ Technical choice · `NodePlatform` · **held**
 - Consequences: Node's built-in modules appear only in these implementations; moving to another runtime is a new family of adapters and this choice changed, the engine untouched.
 - Rejected: Deno, its module resolution and its permissions would change how every package above loads; Bun, faster to start, but the WebAssembly grammars and the TypeScript compiler were not tried on it
 - Chooses: Node paths, SHA-256 hashes, Command line, Results kept in the process
-- In: Local, Test, Counted by V8
+- In: Local, Test
 - Serves: A technology is changed in one node
-
-### Nothing measured in the engine's scenarios
-
-Technical choice · `NothingMeasuredInTheirScenarios` · **held**
-
-- Decided by: trame
-- Chooses: Nothing measured
-- In: Test
 
 ### Each package comes from where its reference says
 
@@ -5658,7 +5636,7 @@ Decision · `ExampleShape`
 Decision · `ExpectedDifferences`
 
 - Decided by: trame
-- Value: {  }
+- Value: { graph.json: g157: what the example's scenarios run is measured by V8, and the branches they run one way only are warned (branch-untested), snapshot.json: g157: the same, in the snapshot }
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
@@ -5759,7 +5737,7 @@ Scenario · `BranchesClassed` · **held**
 
 - Owner: trame
 - Parameters: { classing: branches.BranchClassing, given: scenarios.BranchSamples, compiler: engine.Compiler, currentProcess: architecture.Process, clock: architecture.Clock, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: How a branch is classed, Compiler, Static reading, Nothing measured
+- Verifies: How a branch is classed, Compiler, Static reading
 - In: Test
 - Depends on: How a branch is classed, Branches to class, Compiler, Process, Clock, Messages of the scenarios
 
@@ -5780,7 +5758,7 @@ Scenario · `CountedEachWay` · **held**
 - Owner: trame
 - Parameters: { coverage: architecture.CodeCoverage, twoWays: branches.TwoWays, given: branches.TwoWaysPlaces, messages: messages.ScenarioMessages }
 - Verifies: V8's coverage, A sample of two ways
-- In: Counted by V8
+- In: Test
 - Depends on: What the code ran, A sample of two ways, Where the sample's branch is, Messages of the scenarios
 
 ### The documents write in the decided language

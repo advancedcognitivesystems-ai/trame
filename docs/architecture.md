@@ -10,7 +10,7 @@
 
 ### Trame on the command line
 
-`TrameCli` · `src/architecture.ts:474`
+`TrameCli` · `src/architecture.ts:468`
 
 The `trame` program: build, views, laws, snapshot, publication, export, dev, assembly.
 
@@ -43,7 +43,6 @@ An amendment written by trame amend or from the page is recorded where the proje
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
@@ -84,7 +83,6 @@ Gathers the page's program and what it imports into a single module for the brow
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
@@ -127,7 +125,6 @@ Decides 1 branch of the code:
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [System clock](platform.md#SystemClock) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Stopped clock](platform.md#StoppedClock) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -172,10 +169,9 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | [V8's coverage](platform.md#V8Coverage) | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) |
 | [Local](#Local) | [V8's coverage](platform.md#V8Coverage) | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) |
 | [A session of Claude Code](#Session) | none | — |
-| [Test](#Test) | [Nothing measured](branches.md#NothingMeasured) | [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios) |
+| [Test](#Test) | [V8's coverage](platform.md#V8Coverage) | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../libs/commands/releases/0.7.0/docs/scenarios.md#Served) | none | — |
@@ -217,8 +213,8 @@ Decides 15 branches of the code:
 
 - Owner: trame
 - Effects: asynchronous, execution
-- Implemented by: [Nothing measured](branches.md#NothingMeasured), [V8's coverage](platform.md#V8Coverage)
 - Used by: [Compiler](engine.md#Compiler), [V8 counts each way](scenarios.md#CountedEachWay)
+- Implemented by: [V8's coverage](platform.md#V8Coverage)
 
 <a id="CommandLine"></a>
 
@@ -231,7 +227,6 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
 | [Local](#Local) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
@@ -270,7 +265,6 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [System files, for reading](platform.md#DiskReading) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
@@ -378,7 +372,6 @@ Copies, links, removes and compares files and directories: what an advance does 
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [Trees on disk](platform.md#DiskTrees) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
@@ -423,7 +416,6 @@ Decides 3 branches of the code:
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [System files, for writing](platform.md#DiskWriting) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
@@ -462,7 +454,6 @@ Decides 3 branches of the code:
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
 | [Local](#Local) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
@@ -507,7 +498,6 @@ What a computation found, kept under its key while the process runs. Asked again
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
 | [Local](#Local) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
@@ -551,7 +541,6 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
@@ -617,7 +606,6 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
@@ -658,7 +646,6 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [npm installs](platform.md#NpmInstall) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [No installer in test](platform.md#NoInstallsInTest) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
@@ -699,7 +686,6 @@ What the registry says of the packages a project installs: their known vulnerabi
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [npm's reports](platform.md#NpmReports) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [No registry in test](platform.md#NoReportsInTest) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -740,7 +726,6 @@ Computations on file paths, without touching the files.
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
 | [Local](#Local) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
@@ -856,7 +841,6 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
 | [Local](#Local) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
@@ -963,7 +947,6 @@ The current directory, the environment, and starting other processes.
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [Node process](platform.md#NodeProcess) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -1002,14 +985,13 @@ Decides 2 branches of the code:
 
 ### Process log
 
-`ProcessLog` · `src/architecture.ts:538`
+`ProcessLog` · `src/architecture.ts:532`
 
 In a scenario: where the next commands run, what the programs started answer, and which were started.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -1049,7 +1031,6 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [Node programs](platform.md#NodePrograms) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -1094,7 +1075,6 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [Runs kept on disk](platform.md#RunsOnDisk) | [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Runs kept in the process](platform.md#RunsInTheProcess) | [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess) |
@@ -1139,7 +1119,6 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
@@ -1189,7 +1168,6 @@ The arguments, the outputs, the exit code.
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [Node terminal](platform.md#NodeTerminal) | [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -1227,14 +1205,13 @@ Decides 1 branch of the code:
 
 ### Terminal log
 
-`TerminalLog` · `src/architecture.ts:532`
+`TerminalLog` · `src/architecture.ts:526`
 
 What the engine printed, when the terminal is simulated.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -1274,7 +1251,6 @@ Reads the code of the graph and checks it.
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
@@ -1314,14 +1290,13 @@ Decides 2 branches of the code:
 
 ### Write log
 
-`WriteLog` · `src/architecture.ts:526`
+`WriteLog` · `src/architecture.ts:520`
 
 What the engine wrote, when writing is simulated.
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](#Browser) | none | — |
-| [Counted by V8](#CountedByV8) | none | — |
 | [Local](#Local) | none | — |
 | [A session of Claude Code](#Session) | none | — |
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
@@ -1356,7 +1331,7 @@ What the engine wrote, when writing is simulated.
 
 ### Effects come from the vocabulary
 
-`KnownEffects` · `src/architecture.ts:546` · status: **held**
+`KnownEffects` · `src/architecture.ts:540` · status: **held**
 
 A port that declares an effect outside the "Effects" vocabulary, or the effects the language itself reads (LanguageEffect: what is asynchronous), is refused: the rules that read effects would miss it. Every port of the graph is judged, a library's too: its effects reach the components that bind it.
 
@@ -1378,7 +1353,7 @@ Respected everywhere.
 
 ### Only commands write
 
-`OnlyCommandsWrite` · `src/architecture.ts:497` · status: **held**
+`OnlyCommandsWrite` · `src/architecture.ts:491` · status: **held**
 
 The engine computes what to write; only a command writes it to disk: no function of the engine has the effect of writing, its own or through what it depends on.
 
@@ -1399,7 +1374,7 @@ Respected everywhere.
 
 ### Rendering does not read the graph
 
-`RenderingWithoutGraph` · `src/architecture.ts:486` · status: **held**
+`RenderingWithoutGraph` · `src/architecture.ts:480` · status: **held**
 
 A renderer receives only the intermediate format: no function of the module rendering reaches the prelude, even from afar through what it depends on.
 
@@ -1423,24 +1398,12 @@ Respected everywhere.
 
 ### Browser
 
-`Browser` · `src/architecture.ts:468`
+`Browser` · `src/architecture.ts:462`
 
 The browser that opens a page Trame wrote: exported to a file, published, or served by trame dev.
 
 - Owner: trame
 - Technical choices: [The browser runs the page](browser.md#TheBrowserRunsThePage), [Documents written in the library's language](documents.md#DocumentsInOurLanguage)
-
-<a id="CountedByV8"></a>
-
-### Counted by V8
-
-`CountedByV8` · `src/architecture.ts:462`
-
-Where a scenario plays V8's measure of the code itself, on a sample: apart from the scenarios of the engine, which measure nothing (they compile projects whose own scenarios would be measured inside them).
-
-- Owner: trame
-- Technical choices: [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform)
-- Scenarios: [V8 counts each way](scenarios.md#CountedEachWay)
 
 <a id="Local"></a>
 
@@ -1477,5 +1440,5 @@ The scenarios: the engine reads the real files of the example (or of the project
 - Owner: trame
 - The build evaluates here: true
 - Deploys: [Trame on the command line](#TrameCli)
-- Scenarios: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [NodePlatform](platform.md#NodePlatform), [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Scenarios: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [V8 counts each way](scenarios.md#CountedEachWay), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)

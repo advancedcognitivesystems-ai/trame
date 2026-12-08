@@ -74,7 +74,7 @@ Two branches as TypeScript reads them, and what their parameters bring: the word
 
 ### How the documents write what they show, checked
 
-`DocumentWordsData` · `src/scenarios.ts:455`
+`DocumentWordsData` · `src/scenarios.ts:459`
 
 A day and how it is written in full, short and as its month; three items and the list they make; durations in seconds, a ratio and an amount, with how each is written; a text with a character nobody sees and how it is shown, and a text shown as it is; two versions in order, and a version behind the latest by two major releases, before and after 1.0.
 
@@ -112,12 +112,14 @@ How many scenarios the example project holds: the described engine must find the
 
 ### Expected differences on the example
 
-`ExpectedDifferences` · `src/scenarios.ts:290`
+`ExpectedDifferences` · `src/scenarios.ts:291`
 
 The files of the example that a wanted change of the engine writes differently, with the reason. The scenario "The graph as before" lets them through, and only them; a difference that is not declared here makes it fail. Once the generation that writes them is in place, the list is emptied.
 
 | string | Value |
 |---|---|
+| graph.json | g157: what the example's scenarios run is measured by V8, and the branches they run one way only are warned (branch-untested) |
+| snapshot.json | g157: the same, in the snapshot |
 
 - Decided by: trame
 - Applies: [Generations: frozen engines](principles.md#GenerationLayer)
@@ -127,7 +129,7 @@ The files of the example that a wanted change of the engine writes differently, 
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
-`ExtensionSamples` · `src/scenarios.ts:518`
+`ExtensionSamples` · `src/scenarios.ts:522`
 
 | Case | Value |
 |---|---|
@@ -159,7 +161,7 @@ The example's entry point whose guards permit by one rule and deny by another, i
 
 ### What the scenario of the judgment answers
 
-`JudgingData` · `src/scenarios.ts:371`
+`JudgingData` · `src/scenarios.ts:375`
 
 What a way of judging that is no severity answers, and the words a way that fails throws.
 
@@ -175,7 +177,7 @@ What a way of judging that is no severity answers, and the words a way that fail
 
 ### What the engine's reckoning is checked with
 
-`ReckoningData` · `src/scenarios.ts:327`
+`ReckoningData` · `src/scenarios.ts:331`
 
 A relation with one cycle, reached again from outside it; two seeds and how many numbers to draw, between which bounds; a reference and a library's module; a value, the same written in another order, and a value changed; a place in a file.
 
@@ -201,7 +203,7 @@ A relation with one cycle, reached again from outside it; two seeds and how many
 
 ### C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)
 
-`ExampleShapeAmendment` · `src/scenarios.ts:570`
+`ExampleShapeAmendment` · `src/scenarios.ts:574`
 
 **In force**
 
@@ -227,7 +229,7 @@ A relation with one cycle, reached again from outside it; two seeds and how many
 
 ### A sample extension point
 
-`SampleAddOns` · `src/scenarios.ts:524`
+`SampleAddOns` · `src/scenarios.ts:528`
 
 What the scenario of extension points wires: every add-on one choice makes in the scenarios' environment, in order.
 
@@ -240,7 +242,6 @@ An extension point: every realization chosen in an environment answers it, in th
 | Environment | Answered by | Chosen by |
 |---|---|---|
 | [Browser](architecture.md#Browser) | none | — |
-| [Counted by V8](architecture.md#CountedByV8) | none | — |
 | [Local](architecture.md#Local) | none | — |
 | [A session of Claude Code](architecture.md#Session) | none | — |
 | [Test](architecture.md#Test) | [The second sample add-on](#SecondSampleAddOn), [The first sample add-on](#FirstSampleAddOn) | [The sample add-ons, second first](#SampleAddOnsInOrder), [The sample add-ons, second first](#SampleAddOnsInOrder) |
@@ -276,7 +277,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The first sample add-on
 
-`FirstSampleAddOn` · `src/scenarios.ts:527` · status: **held**
+`FirstSampleAddOn` · `src/scenarios.ts:531` · status: **held**
 
 - Owner: trame
 - Parameters: `samples` ← [The names the sample add-ons give, and the order a choice gives them in: the second first.](#ExtensionSamples)
@@ -289,7 +290,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The second sample add-on
 
-`SecondSampleAddOn` · `src/scenarios.ts:534` · status: **held**
+`SecondSampleAddOn` · `src/scenarios.ts:538` · status: **held**
 
 - Owner: trame
 - Parameters: `samples` ← [The names the sample add-ons give, and the order a choice gives them in: the second first.](#ExtensionSamples)
@@ -304,7 +305,7 @@ An extension point: every realization chosen in an environment answers it, in th
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:544` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:548` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 
@@ -329,7 +330,7 @@ Context: An extension point is answered by every realization one choice makes, i
 
 ### Add-ons, in the order chosen
 
-`AddOnsInOrder` · `src/scenarios.ts:557` · status: **held**
+`AddOnsInOrder` · `src/scenarios.ts:561` · status: **held**
 
 Wired in the scenarios' environment, the sample extension point gives what each add-on the choice makes gives, in the order of the choice (the second first), each whole.
 
@@ -367,7 +368,7 @@ The example's API assembled: the entry point whose audience carries a person is 
 
 <details><summary>The code it runs: 44 nodes</summary>
 
-[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Assembly](engine.md#Assembly), [Stopped clock](platform.md#StoppedClock)
+[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Assembly](engine.md#Assembly), [Stopped clock](platform.md#StoppedClock)
 
 </details>
 
@@ -395,7 +396,7 @@ The example compiled on a day an amendment of a rule's body is in force: the rul
 
 <details><summary>The code it runs: 43 nodes</summary>
 
-[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Assembly](engine.md#Assembly)
+[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Assembly](engine.md#Assembly)
 
 </details>
 
@@ -426,7 +427,7 @@ The classing played on the samples: the word of a setting compared with a consta
 
 <details><summary>The code it runs: 43 nodes</summary>
 
-[How a branch is classed](branches.md#BranchClassing), [Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock)
+[How a branch is classed](branches.md#BranchClassing), [Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock)
 
 </details>
 
@@ -434,7 +435,7 @@ The classing played on the samples: the word of a setting compared with a consta
 - Parameters: `classing` ← [How a branch is classed](branches.md#BranchClassing) · `given` ← [Branches to class](#BranchSamples) · `compiler` ← [Compiler](engine.md#Compiler) · `currentProcess` ← [Process](architecture.md#Process) · `clock` ← [Clock](architecture.md#Clock) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `messages` ← [Messages of the scenarios](messages.md#ScenarioMessages)
 - Body: inline, in the declaration
 - Effects: asynchronous, execution, keeps, read, time
-- Verifies: [How a branch is classed](branches.md#BranchClassing), [Compiler](engine.md#Compiler), [Static reading](engine.md#StaticAnalysis), [Nothing measured](branches.md#NothingMeasured)
+- Verifies: [How a branch is classed](branches.md#BranchClassing), [Compiler](engine.md#Compiler), [Static reading](engine.md#StaticAnalysis)
 - In: [Test](architecture.md#Test)
 
 <a id="CompileExample"></a>
@@ -457,7 +458,7 @@ The compiler assembled from this graph loads the reservations project (its files
 
 <details><summary>The code it runs: 43 nodes</summary>
 
-[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock)
+[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock)
 
 </details>
 
@@ -473,11 +474,11 @@ The compiler assembled from this graph loads the reservations project (its files
 
 ### V8 counts each way
 
-`CountedEachWay` · `src/scenarios.ts:257` · status: **held**
+`CountedEachWay` · `src/scenarios.ts:258` · status: **held**
 
-The sample of two ways played on each side of its limit inside V8's measure: its condition reached twice, each way once, found through the source map tsx gives (since g157). Its file is said from where its project is.
+The sample of two ways played on each side of its limit inside V8's measure: its condition reached twice, each way once, found through the source map tsx gives (since g157). Its file is said from where its project is; the engine's own measure of the scenario stays whole around it.
 
-**V8 counts each way · in [Counted by V8](architecture.md#CountedByV8)**
+**V8 counts each way · in [Test](architecture.md#Test)**
 
 | Criterion | Result |
 |---|---|
@@ -494,13 +495,13 @@ The sample of two ways played on each side of its limit inside V8's measure: its
 - Body: inline, in the declaration
 - Effects: asynchronous, execution
 - Verifies: [V8's coverage](platform.md#V8Coverage), [A sample of two ways](branches.md#TwoWays)
-- In: [Counted by V8](architecture.md#CountedByV8)
+- In: [Test](architecture.md#Test)
 
 <a id="DocumentWords"></a>
 
 ### The documents write in the decided language
 
-`DocumentWords` · `src/scenarios.ts:490` · status: **held**
+`DocumentWords` · `src/scenarios.ts:494` · status: **held**
 
 A day is written in full, short and as its month in the decided language; a list joins its items with the words of the language; a value of a quantity takes the largest of its units it is a whole number of, in the words of that unit (a duration in hours, minutes or seconds, a ratio as a percentage: the units of std's Time and Ratio); a text that hides a character is shown with it escaped, another as it is; the marks between parts are those of the language decided; versions are ordered by their numbers, not as texts, and the releases that break what uses a package are counted by major version, or by minor version before 1.0.
 
@@ -533,7 +534,7 @@ A day is written in full, short and as its month in the decided language; a list
 
 ### EngineReckons
 
-`EngineReckons` · `src/scenarios.ts:412` · status: **held**
+`EngineReckons` · `src/scenarios.ts:416` · status: **held**
 
 **EngineReckons · in [Test](architecture.md#Test)**
 
@@ -566,7 +567,7 @@ A day is written in full, short and as its month in the decided language; a list
 
 ### The graph as before
 
-`GraphLikeBefore` · `src/scenarios.ts:302` · status: **held**
+`GraphLikeBefore` · `src/scenarios.ts:306` · status: **held**
 
 The engine's API, asked for the example at the day the stopped clock shows, gives character for character the graph the engine in place wrote: graph.json and snapshot.json, which trame build writes as it receives them (libs/commands', since g139). Only the differences declared as expected pass. What gives them is verified so: the preparation and the compilation the views read, the views, the machine outputs, trame.lock read for what is published.
 
@@ -578,7 +579,7 @@ The engine's API, asked for the example at the day the stopped clock shows, give
 
 <details><summary>The code it runs: 56 nodes</summary>
 
-[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [A shipment's pipeline](engine.md#ShipmentPipeline), [Compilation API](engine.md#CompilationApi), [Laws](engine.md#Laws), [Views](engine.md#Views), [Lock](engine.md#Lock), [Common rendering](../libs/documents/releases/0.7.0/docs/rendering.md#Common), [Terminal in memory](platform.md#MemoryTerminal), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock), [The project's commands](commands.md#ProjectCommands), [Machine outputs](engine.md#MachineOutputs), [Payload](engine.md#PayloadBuilder), [Date bundle](engine.md#DateBundle), [Watching a project](engine.md#Watching), [Preparation](commands.md#Preparation)
+[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [A shipment's pipeline](engine.md#ShipmentPipeline), [Compilation API](engine.md#CompilationApi), [Laws](engine.md#Laws), [Views](engine.md#Views), [Lock](engine.md#Lock), [Common rendering](../libs/documents/releases/0.7.0/docs/rendering.md#Common), [Terminal in memory](platform.md#MemoryTerminal), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock), [The project's commands](commands.md#ProjectCommands), [Machine outputs](engine.md#MachineOutputs), [Payload](engine.md#PayloadBuilder), [Date bundle](engine.md#DateBundle), [Watching a project](engine.md#Watching), [Preparation](commands.md#Preparation)
 
 </details>
 
@@ -606,7 +607,7 @@ The example's API assembled: the guards of an entry point are written before its
 
 <details><summary>The code it runs: 44 nodes</summary>
 
-[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Assembly](engine.md#Assembly), [Stopped clock](platform.md#StoppedClock)
+[Cycles](engine.md#Cycles), [References](engine.md#References), [Positions](engine.md#Positions), [Trame's prelude](platform.md#TramePrelude), [tsx loader](platform.md#TsxLoader), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [TypeScript compiler](platform.md#RealTypeScript), [Results kept in the process](platform.md#ResultsInTheProcess), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Static reading](engine.md#StaticAnalysis), [Project](engine.md#Project), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Pseudo-random generator](engine.md#Generator), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [Drivers](languages.md#Drivers), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Assembly](engine.md#Assembly), [Stopped clock](platform.md#StoppedClock)
 
 </details>
 
@@ -621,7 +622,7 @@ The example's API assembled: the guards of an entry point are written before its
 
 ### A project judges harder, never softer
 
-`JudgingHarder` · `src/scenarios.ts:383` · status: **held**
+`JudgingHarder` · `src/scenarios.ts:387` · status: **held**
 
 A way of judging that raises a missing owner to an error and would lower a literal in a body to a warning: the missing owner is an error, raised from a warning; the literal stays an error, and the lowering is said; a problem it leaves is as the language judged it. A way that answers what is no severity, or that fails, is said, and the problems stay as they were.
 
@@ -648,7 +649,7 @@ A way of judging that raises a missing owner to an error and would lower a liter
 
 ### The laws of the kinds hold
 
-`KindLaws` · `src/scenarios.ts:272` · status: **held**
+`KindLaws` · `src/scenarios.ts:273` · status: **held**
 
 **The laws of the kinds hold · in [Test](architecture.md#Test)**
 
@@ -658,7 +659,7 @@ A way of judging that raises a missing owner to an error and would lower a liter
 
 <details><summary>The code it runs: 44 nodes</summary>
 
-[Results kept in the process](platform.md#ResultsInTheProcess), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [Trame's prelude](platform.md#TramePrelude), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [tsx loader](platform.md#TsxLoader), [Drivers](languages.md#Drivers), [Pseudo-random generator](engine.md#Generator), [References](engine.md#References), [Project](engine.md#Project), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Positions](engine.md#Positions), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Cycles](engine.md#Cycles), [TypeScript compiler](platform.md#RealTypeScript), [Static reading](engine.md#StaticAnalysis), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [Nothing measured](branches.md#NothingMeasured), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock)
+[Results kept in the process](platform.md#ResultsInTheProcess), [tree-sitter in WebAssembly](platform.md#WebTreeSitter), [Node paths](platform.md#NodePaths), [Files in memory, over the disk](platform.md#MemoryFiles), [Runs kept in the process](platform.md#RunsInTheProcess), [SHA-256 hashes](platform.md#NodeHashing), [Syntax reader](syntax.md#SyntaxReader), [Checks of a body](syntax.md#BodyChecks), [Trame's prelude](platform.md#TramePrelude), [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates), [TypeScript writer](typescript.md#TypeScriptWriter), [Terraform writer](terraform.md#TerraformWriter), [Checks of a Terraform module](terraform.md#TerraformChecks), [tsx loader](platform.md#TsxLoader), [Drivers](languages.md#Drivers), [Pseudo-random generator](engine.md#Generator), [References](engine.md#References), [Project](engine.md#Project), [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation), [Positions](engine.md#Positions), [Order of versions](packages.md#VersionOrder), [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units), [Visible text](documents.md#VisibleText), [Fingerprints](engine.md#Fingerprints), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Cycles](engine.md#Cycles), [TypeScript compiler](platform.md#RealTypeScript), [Static reading](engine.md#StaticAnalysis), [Wiring](engine.md#Wiring), [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution), [The fingerprint of an engine](engine.md#EngineFingerprint), [The runs of a project](engine.md#ProjectRuns), [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry), [Packages by their origin](platform.md#PackagesByOrigin), [Judged harder](engine.md#JudgedHarder), [How a branch is classed](branches.md#BranchClassing), [V8's coverage](platform.md#V8Coverage), [Compiler](engine.md#Compiler), [Example process](platform.md#ExampleProcess), [Stopped clock](platform.md#StoppedClock)
 
 </details>
 

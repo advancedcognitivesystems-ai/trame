@@ -2,86 +2,86 @@
 
 *What answers each port in each environment on 8 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **42 technical choices for 72 ports, in 5 environments**
+> **41 technical choices for 72 ports, in 4 environments**
 
-| Port | Local | A session of Claude Code | Test | Counted by V8 | Browser |
-|---|---|---|---|---|---|
-| [Prelude](architecture.md#Prelude) | [Trame's prelude](platform.md#TramePrelude) | — | [Trame's prelude](platform.md#TramePrelude) | [Trame's prelude](platform.md#TramePrelude) | — |
-| [Where an amendment goes](architecture.md#AmendmentPlace) | [Amendments in place](platform.md#InPlaceSources) | — | [Amendments in place](platform.md#InPlaceSources) | — | — |
-| [File reading](architecture.md#FileReading) | [System files, for reading](platform.md#DiskReading) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — | — |
-| [File writing](architecture.md#FileWriting) | [System files, for writing](platform.md#DiskWriting) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — | — |
-| [Paths](architecture.md#Paths) | [Node paths](platform.md#NodePaths) | — | [Node paths](platform.md#NodePaths) | [Node paths](platform.md#NodePaths) | — |
-| [Module loader](architecture.md#ModuleLoader) | [tsx loader](platform.md#TsxLoader) | — | [tsx loader](platform.md#TsxLoader) | — | — |
-| [Syntax trees](architecture.md#SyntaxTrees) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | — | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | — | — |
-| [TypeScript compiler](architecture.md#TypeScriptCompiler) | [TypeScript compiler](platform.md#RealTypeScript) | — | [TypeScript compiler](platform.md#RealTypeScript) | — | — |
-| [Hashing](architecture.md#Hashing) | [SHA-256 hashes](platform.md#NodeHashing) | — | [SHA-256 hashes](platform.md#NodeHashing) | [SHA-256 hashes](platform.md#NodeHashing) | — |
-| [Results kept](architecture.md#KeptResults) | [Results kept in the process](platform.md#ResultsInTheProcess) | — | [Results kept in the process](platform.md#ResultsInTheProcess) | [Results kept in the process](platform.md#ResultsInTheProcess) | — |
-| [Runs kept](architecture.md#KeptRuns) | [The runs of a project](engine.md#ProjectRuns) | — | [The runs of a project](engine.md#ProjectRuns) | — | — |
-| [What the code ran](architecture.md#CodeCoverage) | [V8's coverage](platform.md#V8Coverage) | — | [Nothing measured](branches.md#NothingMeasured) | [V8's coverage](platform.md#V8Coverage) | — |
-| [Where runs are kept](architecture.md#RunStore) | [Runs kept on disk](platform.md#RunsOnDisk) | — | [Runs kept in the process](platform.md#RunsInTheProcess) | — | — |
-| [Process](architecture.md#Process) | [Node process](platform.md#NodeProcess) | — | [Example process](platform.md#ExampleProcess) | — | — |
-| [Terminal](architecture.md#Terminal) | [Node terminal](platform.md#NodeTerminal) | — | [Terminal in memory](platform.md#MemoryTerminal) | — | — |
-| [Clock](architecture.md#Clock) | [System clock](platform.md#SystemClock) | — | [Stopped clock](platform.md#StoppedClock) | — | — |
-| [Bundler](architecture.md#Bundler) | [esbuild](platform.md#Esbuild) | — | [esbuild](platform.md#Esbuild) | — | — |
-| [Reports on packages](architecture.md#PackageReports) | [npm's reports](platform.md#NpmReports) | — | [No registry in test](platform.md#NoReportsInTest) | — | — |
-| [Packages installed](architecture.md#PackageInstalls) | [npm installs](platform.md#NpmInstall) | — | [No installer in test](platform.md#NoInstallsInTest) | — | — |
-| [Programs](architecture.md#Programs) | [Node programs](platform.md#NodePrograms) | — | [Example process](platform.md#ExampleProcess) | — | — |
-| [File trees](architecture.md#FileTrees) | [Trees on disk](platform.md#DiskTrees) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — | — |
-| [Command line](architecture.md#CommandLine) | [Command line](platform.md#NodeCommandLine) | — | [Command line](platform.md#NodeCommandLine) | [Command line](platform.md#NodeCommandLine) | — |
-| [Write log](architecture.md#WriteLog) | — | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — | — |
-| [Terminal log](architecture.md#TerminalLog) | — | — | [Terminal in memory](platform.md#MemoryTerminal) | — | — |
-| [Process log](architecture.md#ProcessLog) | — | — | [Example process](platform.md#ExampleProcess) | — | — |
-| [What the engine needs of the machine](doctor.md#EngineNeeds) | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — | — |
-| [The sources of each origin](platform.md#OriginSources) | [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry) | — | [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry) | — | — |
-| [A sample extension point](scenarios.md#SampleAddOns) | — | — | [The first sample add-on](scenarios.md#FirstSampleAddOn), [The second sample add-on](scenarios.md#SecondSampleAddOn) | — | — |
-| [Window of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageWindow) | — | — | — | — | [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow) |
-| [Memory of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageMemory) | — | — | — | — | [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory) |
-| [Feed of the graph](../libs/documents/releases/0.7.0/docs/browser.md#GraphFeed) | — | — | — | — | [The globals of the page, and trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserFeed) |
-| [Amendments from the page](../libs/documents/releases/0.7.0/docs/browser.md#PageAmendments) | — | — | — | — | [Amendments sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserAmendments) |
-| [Evidence from the page](../libs/documents/releases/0.7.0/docs/browser.md#PageEvidence) | — | — | — | — | [Evidence sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserEvidence) |
-| [Decompression](../libs/documents/releases/0.7.0/docs/browser.md#Decompression) | — | — | — | — | [The browser's gzip](../libs/documents/releases/0.7.0/docs/browser.md#BrowserDecompression) |
-| [The language of the documents](../libs/documents/releases/0.7.0/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | — | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) |
-| [Packing the graph](../libs/documents/releases/0.7.0/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64) | — | [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64) | — | — |
-| [The page's style sheets](../libs/documents/releases/0.7.0/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary) | — | [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary) | — | — |
-| [Syntax of the documents written as files](../libs/documents/releases/0.7.0/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.7.0/docs/rendering.md#MarkdownSyntax) | — | [Markdown writer](../libs/documents/releases/0.7.0/docs/rendering.md#MarkdownSyntax) | — | — |
-| [Syntax of the terminal](../libs/documents/releases/0.7.0/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.7.0/docs/rendering.md#PlainTextSyntax) | — | [Plain text writer](../libs/documents/releases/0.7.0/docs/rendering.md#PlainTextSyntax) | — | — |
-| [Figures of the documents written as files](../libs/documents/releases/0.7.0/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.7.0/docs/rendering.md#MermaidDiagrams) | — | [Mermaid diagrams](../libs/documents/releases/0.7.0/docs/rendering.md#MermaidDiagrams) | — | — |
-| [Figures of the terminal](../libs/documents/releases/0.7.0/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.7.0/docs/rendering.md#TextFigures) | — | [Figures as text](../libs/documents/releases/0.7.0/docs/rendering.md#TextFigures) | — | — |
-| [Syntax of the page](../libs/documents/releases/0.7.0/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.7.0/docs/rendering.md#HtmlSyntax) | — | [HTML writer](../libs/documents/releases/0.7.0/docs/rendering.md#HtmlSyntax) | — | — |
-| [Figures of the page](../libs/documents/releases/0.7.0/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.7.0/docs/rendering.md#SvgFigures) | — | [Figures in SVG](../libs/documents/releases/0.7.0/docs/rendering.md#SvgFigures) | — | — |
-| [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) | [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution) | — | [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution) | — | — |
-| [What the machine runs](../libs/machine/releases/0.1.1/docs/machine.md#WhatTheMachineRuns) | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | — | — | — |
-| [How pull requests are opened](../std/releases/0.45.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | — | — |
-| [How a version is carried](../std/releases/0.45.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | — | — |
-| [How a site is made](../std/releases/0.45.0/docs/commands.md#SiteSettings) | [How Trame's site is made](sdlc.md#OurSite) | — | [How Trame's site is made](sdlc.md#OurSite) | — | — |
-| [The project at hand](../std/releases/0.45.0/docs/engine.md#TheProject) | [The project the engine prepared](../std/releases/0.45.0/docs/engine.md#ProjectInTheEngine) | — | — | — | — |
-| [Reading a language](../std/releases/0.45.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine) | — | [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine) | — | — |
-| [Loading of a page](../std/releases/0.45.0/docs/platform.md#PageLoading) | — | — | — | — | [The browser loads the page](../std/releases/0.45.0/docs/platform.md#BrowserLoading) |
-| [How a pull request is merged](../std/releases/0.45.0/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../std/releases/0.45.0/docs/repository.md#MergedUnlessDecided) | [Merged once it holds, unless people decided](../std/releases/0.45.0/docs/repository.md#MergedUnlessDecided) | — | — | — |
-| [A repository on GitHub](../std/releases/0.45.0/docs/repository.md#RepositoryApi) | [GitHub's command line](../std/releases/0.45.0/docs/repository.md#GitHubCliRepository) | [GitHub's command line](../std/releases/0.45.0/docs/repository.md#GitHubCliRepository) | [A repository kept in memory](../std/releases/0.45.0/docs/repository.md#RepositoryInMemory) | — | — |
-| [The repositories a scenario keeps](../std/releases/0.45.0/docs/repository.md#RepositoryKept) | — | — | [A repository kept in memory](../std/releases/0.45.0/docs/repository.md#RepositoryInMemory) | — | — |
-| [The branches](../std/releases/0.45.0/docs/repository.md#Branches) | [Git's branches](../std/releases/0.45.0/docs/repository.md#GitCliBranches) | [Git's branches](../std/releases/0.45.0/docs/repository.md#GitCliBranches) | — | — | — |
-| [Pull requests](../std/releases/0.45.0/docs/repository.md#PullRequests) | [GitHub's pull requests, by its command line](../std/releases/0.45.0/docs/repository.md#GitHubCliPullRequests) | [GitHub's pull requests, by its command line](../std/releases/0.45.0/docs/repository.md#GitHubCliPullRequests) | — | — | — |
-| [The automatic merge](../std/releases/0.45.0/docs/repository.md#AutoMerge) | [The automatic merge, by GitHub's command line](../std/releases/0.45.0/docs/repository.md#AutoMergeByGitHubCli) | [The automatic merge, in a session of Claude Code](../std/releases/0.45.0/docs/repository.md#AutoMergeInAClaudeSession) | — | — | — |
-| [The clock](../std/releases/0.45.0/docs/running.md#TheClock) | [The machine's clock](../std/releases/0.45.0/docs/running.md#MachineClock) | — | — | — | — |
-| [Timers](../std/releases/0.45.0/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers) | — | [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers) | [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers) | — |
-| [Serving HTTP](../std/releases/0.45.0/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.45.0/docs/running.md#NodeHttpServing) | — | [A server in memory](../std/releases/0.45.0/docs/running.md#ServerInMemory) | — | — |
-| [Printing as it goes](../std/releases/0.45.0/docs/running.md#LinesPrinted) | [The standard output](../std/releases/0.45.0/docs/running.md#StandardOutput) | — | — | — | — |
-| [The server asked](../std/releases/0.45.0/docs/running.md#ServerKept) | — | — | [A server in memory](../std/releases/0.45.0/docs/running.md#ServerInMemory) | — | — |
-| [Commands of a program](../std/releases/0.45.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.45.0/docs/tooling.md#CommandsInTheEngine) | [Commands run in the engine](../std/releases/0.45.0/docs/tooling.md#CommandsInTheEngine) | — | — | — |
-| [Formats of an answer](../std/releases/0.45.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.45.0/docs/tooling.md#AnswersInJson) | — | [Documents at a terminal](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.45.0/docs/tooling.md#AnswersInJson) | — | — |
-| [What the machine must also have](../std/releases/0.45.0/docs/tooling.md#MachineNeeds) | [Git, installed](../libs/machine/releases/0.1.1/docs/machine.md#GitInstalled), [Node, recent enough](../libs/machine/releases/0.1.1/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../libs/machine/releases/0.1.1/docs/machine.md#SystemSupported), [Playwright's browser, installed](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowserInstalled) | [Git, installed](../libs/machine/releases/0.1.1/docs/machine.md#GitInstalled), [Node, recent enough](../libs/machine/releases/0.1.1/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../libs/machine/releases/0.1.1/docs/machine.md#SystemSupported), [Playwright's browser, installed](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowserInstalled) | — | — | — |
-| [Project files](../std/releases/0.45.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.45.0/docs/tooling.md#MachineFiles) | [The machine's files](../std/releases/0.45.0/docs/tooling.md#MachineFiles) | [Files kept in memory](../std/releases/0.45.0/docs/tooling.md#FilesInMemory) | — | — |
-| [Files written](../std/releases/0.45.0/docs/tooling.md#FilesKept) | — | — | [Files kept in memory](../std/releases/0.45.0/docs/tooling.md#FilesInMemory) | — | — |
-| [Programs run](../std/releases/0.45.0/docs/tooling.md#ProgramRuns) | [Programs run by Node](../std/releases/0.45.0/docs/tooling.md#NodeProgramRuns) | [Programs run by Node](../std/releases/0.45.0/docs/tooling.md#NodeProgramRuns) | [Programs run in memory](../std/releases/0.45.0/docs/tooling.md#ProgramRunsInMemory) | — | — |
-| [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../std/releases/0.45.0/docs/tooling.md#ProgramRunsKept) | — | — | [Programs run in memory](../std/releases/0.45.0/docs/tooling.md#ProgramRunsInMemory) | — | — |
-| [Headless browser](../std/releases/0.45.0/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowser) | [Chromium, driven by Playwright](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowser) | [A browser kept in memory](../std/releases/0.45.0/docs/tooling.md#BrowserInMemory) | — | — |
-| [Browser script](../std/releases/0.45.0/docs/tooling.md#BrowserScripted) | — | — | [A browser kept in memory](../std/releases/0.45.0/docs/tooling.md#BrowserInMemory) | — | — |
-| [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) | [Packages by their origin](platform.md#PackagesByOrigin) | — | [Packages by their origin](platform.md#PackagesByOrigin) | — | — |
+| Port | Local | A session of Claude Code | Test | Browser |
+|---|---|---|---|---|
+| [Prelude](architecture.md#Prelude) | [Trame's prelude](platform.md#TramePrelude) | — | [Trame's prelude](platform.md#TramePrelude) | — |
+| [Where an amendment goes](architecture.md#AmendmentPlace) | [Amendments in place](platform.md#InPlaceSources) | — | [Amendments in place](platform.md#InPlaceSources) | — |
+| [File reading](architecture.md#FileReading) | [System files, for reading](platform.md#DiskReading) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — |
+| [File writing](architecture.md#FileWriting) | [System files, for writing](platform.md#DiskWriting) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — |
+| [Paths](architecture.md#Paths) | [Node paths](platform.md#NodePaths) | — | [Node paths](platform.md#NodePaths) | — |
+| [Module loader](architecture.md#ModuleLoader) | [tsx loader](platform.md#TsxLoader) | — | [tsx loader](platform.md#TsxLoader) | — |
+| [Syntax trees](architecture.md#SyntaxTrees) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | — | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | — |
+| [TypeScript compiler](architecture.md#TypeScriptCompiler) | [TypeScript compiler](platform.md#RealTypeScript) | — | [TypeScript compiler](platform.md#RealTypeScript) | — |
+| [Hashing](architecture.md#Hashing) | [SHA-256 hashes](platform.md#NodeHashing) | — | [SHA-256 hashes](platform.md#NodeHashing) | — |
+| [Results kept](architecture.md#KeptResults) | [Results kept in the process](platform.md#ResultsInTheProcess) | — | [Results kept in the process](platform.md#ResultsInTheProcess) | — |
+| [Runs kept](architecture.md#KeptRuns) | [The runs of a project](engine.md#ProjectRuns) | — | [The runs of a project](engine.md#ProjectRuns) | — |
+| [What the code ran](architecture.md#CodeCoverage) | [V8's coverage](platform.md#V8Coverage) | — | [V8's coverage](platform.md#V8Coverage) | — |
+| [Where runs are kept](architecture.md#RunStore) | [Runs kept on disk](platform.md#RunsOnDisk) | — | [Runs kept in the process](platform.md#RunsInTheProcess) | — |
+| [Process](architecture.md#Process) | [Node process](platform.md#NodeProcess) | — | [Example process](platform.md#ExampleProcess) | — |
+| [Terminal](architecture.md#Terminal) | [Node terminal](platform.md#NodeTerminal) | — | [Terminal in memory](platform.md#MemoryTerminal) | — |
+| [Clock](architecture.md#Clock) | [System clock](platform.md#SystemClock) | — | [Stopped clock](platform.md#StoppedClock) | — |
+| [Bundler](architecture.md#Bundler) | [esbuild](platform.md#Esbuild) | — | [esbuild](platform.md#Esbuild) | — |
+| [Reports on packages](architecture.md#PackageReports) | [npm's reports](platform.md#NpmReports) | — | [No registry in test](platform.md#NoReportsInTest) | — |
+| [Packages installed](architecture.md#PackageInstalls) | [npm installs](platform.md#NpmInstall) | — | [No installer in test](platform.md#NoInstallsInTest) | — |
+| [Programs](architecture.md#Programs) | [Node programs](platform.md#NodePrograms) | — | [Example process](platform.md#ExampleProcess) | — |
+| [File trees](architecture.md#FileTrees) | [Trees on disk](platform.md#DiskTrees) | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — |
+| [Command line](architecture.md#CommandLine) | [Command line](platform.md#NodeCommandLine) | — | [Command line](platform.md#NodeCommandLine) | — |
+| [Write log](architecture.md#WriteLog) | — | — | [Files in memory, over the disk](platform.md#MemoryFiles) | — |
+| [Terminal log](architecture.md#TerminalLog) | — | — | [Terminal in memory](platform.md#MemoryTerminal) | — |
+| [Process log](architecture.md#ProcessLog) | — | — | [Example process](platform.md#ExampleProcess) | — |
+| [What the engine needs of the machine](doctor.md#EngineNeeds) | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — | [The clock gives the day](doctor.md#ClockAnswers), [A file written is read back](doctor.md#FilesAnswer), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), [The registry answers about the packages](doctor.md#RegistryAnswers), [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), [A server listens on a port the system gives](doctor.md#ServerAnswers), [The time passes](doctor.md#TimerAnswers), [A directory copied is the same as the original](doctor.md#TreesAnswer) | — |
+| [The sources of each origin](platform.md#OriginSources) | [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry) | — | [Packages by their local path](platform.md#LocalPaths), [Packages from the local registry](platform.md#LocalRegistry) | — |
+| [A sample extension point](scenarios.md#SampleAddOns) | — | — | [The first sample add-on](scenarios.md#FirstSampleAddOn), [The second sample add-on](scenarios.md#SecondSampleAddOn) | — |
+| [Window of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../libs/documents/releases/0.7.0/docs/browser.md#BrowserWindow) |
+| [Memory of the page](../libs/documents/releases/0.7.0/docs/browser.md#PageMemory) | — | — | — | [Local storage](../libs/documents/releases/0.7.0/docs/browser.md#BrowserMemory) |
+| [Feed of the graph](../libs/documents/releases/0.7.0/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserFeed) |
+| [Amendments from the page](../libs/documents/releases/0.7.0/docs/browser.md#PageAmendments) | — | — | — | [Amendments sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserAmendments) |
+| [Evidence from the page](../libs/documents/releases/0.7.0/docs/browser.md#PageEvidence) | — | — | — | [Evidence sent to trame dev](../libs/documents/releases/0.7.0/docs/browser.md#BrowserEvidence) |
+| [Decompression](../libs/documents/releases/0.7.0/docs/browser.md#Decompression) | — | — | — | [The browser's gzip](../libs/documents/releases/0.7.0/docs/browser.md#BrowserDecompression) |
+| [The language of the documents](../libs/documents/releases/0.7.0/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) |
+| [Packing the graph](../libs/documents/releases/0.7.0/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64) | — | [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64) | — |
+| [The page's style sheets](../libs/documents/releases/0.7.0/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary) | — | [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary) | — |
+| [Syntax of the documents written as files](../libs/documents/releases/0.7.0/docs/rendering.md#FileSyntax) | [Markdown writer](../libs/documents/releases/0.7.0/docs/rendering.md#MarkdownSyntax) | — | [Markdown writer](../libs/documents/releases/0.7.0/docs/rendering.md#MarkdownSyntax) | — |
+| [Syntax of the terminal](../libs/documents/releases/0.7.0/docs/rendering.md#TerminalSyntax) | [Plain text writer](../libs/documents/releases/0.7.0/docs/rendering.md#PlainTextSyntax) | — | [Plain text writer](../libs/documents/releases/0.7.0/docs/rendering.md#PlainTextSyntax) | — |
+| [Figures of the documents written as files](../libs/documents/releases/0.7.0/docs/rendering.md#FileFigures) | [Mermaid diagrams](../libs/documents/releases/0.7.0/docs/rendering.md#MermaidDiagrams) | — | [Mermaid diagrams](../libs/documents/releases/0.7.0/docs/rendering.md#MermaidDiagrams) | — |
+| [Figures of the terminal](../libs/documents/releases/0.7.0/docs/rendering.md#TerminalFigures) | [Figures as text](../libs/documents/releases/0.7.0/docs/rendering.md#TextFigures) | — | [Figures as text](../libs/documents/releases/0.7.0/docs/rendering.md#TextFigures) | — |
+| [Syntax of the page](../libs/documents/releases/0.7.0/docs/rendering.md#PageSyntax) | [HTML writer](../libs/documents/releases/0.7.0/docs/rendering.md#HtmlSyntax) | — | [HTML writer](../libs/documents/releases/0.7.0/docs/rendering.md#HtmlSyntax) | — |
+| [Figures of the page](../libs/documents/releases/0.7.0/docs/rendering.md#PageFigures) | [Figures in SVG](../libs/documents/releases/0.7.0/docs/rendering.md#SvgFigures) | — | [Figures in SVG](../libs/documents/releases/0.7.0/docs/rendering.md#SvgFigures) | — |
+| [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) | [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution) | — | [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution) | — |
+| [What the machine runs](../libs/machine/releases/0.1.1/docs/machine.md#WhatTheMachineRuns) | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | [What the machine runs, for Trame](sdlc.md#OurMachineSettings) | — | — |
+| [How pull requests are opened](../std/releases/0.45.0/docs/commands.md#PullRequestSettings) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | [How Trame's pull requests are opened](sdlc.md#OurPullRequests) | — |
+| [How a version is carried](../std/releases/0.45.0/docs/commands.md#PropagationSettings) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | — |
+| [How a site is made](../std/releases/0.45.0/docs/commands.md#SiteSettings) | [How Trame's site is made](sdlc.md#OurSite) | — | [How Trame's site is made](sdlc.md#OurSite) | — |
+| [The project at hand](../std/releases/0.45.0/docs/engine.md#TheProject) | [The project the engine prepared](../std/releases/0.45.0/docs/engine.md#ProjectInTheEngine) | — | — | — |
+| [Reading a language](../std/releases/0.45.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine) | — | [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine) | — |
+| [Loading of a page](../std/releases/0.45.0/docs/platform.md#PageLoading) | — | — | — | [The browser loads the page](../std/releases/0.45.0/docs/platform.md#BrowserLoading) |
+| [How a pull request is merged](../std/releases/0.45.0/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../std/releases/0.45.0/docs/repository.md#MergedUnlessDecided) | [Merged once it holds, unless people decided](../std/releases/0.45.0/docs/repository.md#MergedUnlessDecided) | — | — |
+| [A repository on GitHub](../std/releases/0.45.0/docs/repository.md#RepositoryApi) | [GitHub's command line](../std/releases/0.45.0/docs/repository.md#GitHubCliRepository) | [GitHub's command line](../std/releases/0.45.0/docs/repository.md#GitHubCliRepository) | [A repository kept in memory](../std/releases/0.45.0/docs/repository.md#RepositoryInMemory) | — |
+| [The repositories a scenario keeps](../std/releases/0.45.0/docs/repository.md#RepositoryKept) | — | — | [A repository kept in memory](../std/releases/0.45.0/docs/repository.md#RepositoryInMemory) | — |
+| [The branches](../std/releases/0.45.0/docs/repository.md#Branches) | [Git's branches](../std/releases/0.45.0/docs/repository.md#GitCliBranches) | [Git's branches](../std/releases/0.45.0/docs/repository.md#GitCliBranches) | — | — |
+| [Pull requests](../std/releases/0.45.0/docs/repository.md#PullRequests) | [GitHub's pull requests, by its command line](../std/releases/0.45.0/docs/repository.md#GitHubCliPullRequests) | [GitHub's pull requests, by its command line](../std/releases/0.45.0/docs/repository.md#GitHubCliPullRequests) | — | — |
+| [The automatic merge](../std/releases/0.45.0/docs/repository.md#AutoMerge) | [The automatic merge, by GitHub's command line](../std/releases/0.45.0/docs/repository.md#AutoMergeByGitHubCli) | [The automatic merge, in a session of Claude Code](../std/releases/0.45.0/docs/repository.md#AutoMergeInAClaudeSession) | — | — |
+| [The clock](../std/releases/0.45.0/docs/running.md#TheClock) | [The machine's clock](../std/releases/0.45.0/docs/running.md#MachineClock) | — | — | — |
+| [Timers](../std/releases/0.45.0/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers) | — | [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers) | — |
+| [Serving HTTP](../std/releases/0.45.0/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.45.0/docs/running.md#NodeHttpServing) | — | [A server in memory](../std/releases/0.45.0/docs/running.md#ServerInMemory) | — |
+| [Printing as it goes](../std/releases/0.45.0/docs/running.md#LinesPrinted) | [The standard output](../std/releases/0.45.0/docs/running.md#StandardOutput) | — | — | — |
+| [The server asked](../std/releases/0.45.0/docs/running.md#ServerKept) | — | — | [A server in memory](../std/releases/0.45.0/docs/running.md#ServerInMemory) | — |
+| [Commands of a program](../std/releases/0.45.0/docs/tooling.md#ProgramCommands) | [Commands run in the engine](../std/releases/0.45.0/docs/tooling.md#CommandsInTheEngine) | [Commands run in the engine](../std/releases/0.45.0/docs/tooling.md#CommandsInTheEngine) | — | — |
+| [Formats of an answer](../std/releases/0.45.0/docs/tooling.md#AnswerFormats) | [Documents at a terminal](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.45.0/docs/tooling.md#AnswersInJson) | — | [Documents at a terminal](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.45.0/docs/tooling.md#AnswersInJson) | — |
+| [What the machine must also have](../std/releases/0.45.0/docs/tooling.md#MachineNeeds) | [Git, installed](../libs/machine/releases/0.1.1/docs/machine.md#GitInstalled), [Node, recent enough](../libs/machine/releases/0.1.1/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../libs/machine/releases/0.1.1/docs/machine.md#SystemSupported), [Playwright's browser, installed](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowserInstalled) | [Git, installed](../libs/machine/releases/0.1.1/docs/machine.md#GitInstalled), [Node, recent enough](../libs/machine/releases/0.1.1/docs/machine.md#NodeRecentEnough), [The system, one the project runs on](../libs/machine/releases/0.1.1/docs/machine.md#SystemSupported), [Playwright's browser, installed](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowserInstalled) | — | — |
+| [Project files](../std/releases/0.45.0/docs/tooling.md#Files) | [The machine's files](../std/releases/0.45.0/docs/tooling.md#MachineFiles) | [The machine's files](../std/releases/0.45.0/docs/tooling.md#MachineFiles) | [Files kept in memory](../std/releases/0.45.0/docs/tooling.md#FilesInMemory) | — |
+| [Files written](../std/releases/0.45.0/docs/tooling.md#FilesKept) | — | — | [Files kept in memory](../std/releases/0.45.0/docs/tooling.md#FilesInMemory) | — |
+| [Programs run](../std/releases/0.45.0/docs/tooling.md#ProgramRuns) | [Programs run by Node](../std/releases/0.45.0/docs/tooling.md#NodeProgramRuns) | [Programs run by Node](../std/releases/0.45.0/docs/tooling.md#NodeProgramRuns) | [Programs run in memory](../std/releases/0.45.0/docs/tooling.md#ProgramRunsInMemory) | — |
+| [The programs a scenario keeps: the file it says a program writes is written when that program runs.](../std/releases/0.45.0/docs/tooling.md#ProgramRunsKept) | — | — | [Programs run in memory](../std/releases/0.45.0/docs/tooling.md#ProgramRunsInMemory) | — |
+| [Headless browser](../std/releases/0.45.0/docs/tooling.md#HeadlessBrowser) | [Chromium, driven by Playwright](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowser) | [Chromium, driven by Playwright](../std/releases/0.45.0/docs/tooling.md#PlaywrightBrowser) | [A browser kept in memory](../std/releases/0.45.0/docs/tooling.md#BrowserInMemory) | — |
+| [Browser script](../std/releases/0.45.0/docs/tooling.md#BrowserScripted) | — | — | [A browser kept in memory](../std/releases/0.45.0/docs/tooling.md#BrowserInMemory) | — |
+| [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) | [Packages by their origin](platform.md#PackagesByOrigin) | — | [Packages by their origin](platform.md#PackagesByOrigin) | — |
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy) | **held** | [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Merged once it holds, unless people decided](../ci/releases/0.13.0/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../libs/commands/releases/0.7.0/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.7.0/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.7.0/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../libs/commands/releases/0.7.0/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.7.0/docs/scenarios.md#PageAsAProjectMakesIt), [In the language decided](../libs/documents/releases/0.7.0/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../libs/documents/releases/0.7.0/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../libs/documents/releases/0.7.0/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.7.0/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.7.0/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.7.0/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.7.0/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.7.0/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.7.0/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../libs/judgment/releases/0.4.0/docs/scenarios.md#LanguageJudgment), [Judged strictly](../libs/judgment/releases/0.4.0/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../libs/judgment/releases/0.4.0/docs/sdlc.md#OurWayOfMerging), [In memory](../std/releases/0.45.0/docs/scenarios.md#InMemory), [Judged as the language says](../std/releases/0.45.0/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../std/releases/0.45.0/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../std/releases/0.45.0/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../std/releases/0.45.0/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../std/releases/0.45.0/docs/sdlc.md#OurWayOfMerging) |
+| [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy) | **held** | [Scenarios run in memory](platform.md#InMemoryScenarios), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The terminal in plain text](rendering.md#TerminalInText), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The page in HTML](rendering.md#PageInHtml), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [Merged once it holds, unless people decided](../ci/releases/0.13.0/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../libs/commands/releases/0.7.0/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../libs/commands/releases/0.7.0/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../libs/commands/releases/0.7.0/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../libs/commands/releases/0.7.0/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../libs/commands/releases/0.7.0/docs/scenarios.md#PageAsAProjectMakesIt), [In the language decided](../libs/documents/releases/0.7.0/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../libs/documents/releases/0.7.0/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../libs/documents/releases/0.7.0/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../libs/documents/releases/0.7.0/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../libs/documents/releases/0.7.0/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../libs/documents/releases/0.7.0/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../libs/documents/releases/0.7.0/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../libs/documents/releases/0.7.0/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../libs/documents/releases/0.7.0/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../libs/judgment/releases/0.4.0/docs/scenarios.md#LanguageJudgment), [Judged strictly](../libs/judgment/releases/0.4.0/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../libs/judgment/releases/0.4.0/docs/sdlc.md#OurWayOfMerging), [In memory](../std/releases/0.45.0/docs/scenarios.md#InMemory), [Judged as the language says](../std/releases/0.45.0/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../std/releases/0.45.0/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../std/releases/0.45.0/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../std/releases/0.45.0/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../std/releases/0.45.0/docs/sdlc.md#OurWayOfMerging) |
 | [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine), [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [esbuild bundles the page's program](platform.md#EsbuildBundles), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [Amendments go in the sources](platform.md#AmendmentsInPlace), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead), [Compiled by the engine that plays them](../libs/commands/releases/0.7.0/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../libs/commands/releases/0.7.0/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../libs/commands/releases/0.7.0/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../libs/commands/releases/0.7.0/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../libs/documents/releases/0.7.0/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../libs/documents/releases/0.7.0/docs/compositions.md#ThePageInABrowser), [Read by the engine](../libs/documents/releases/0.7.0/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../libs/documents/releases/0.7.0/docs/scenarios.md#SheetsRead), [Sealed by attribution](../libs/judgment/releases/0.4.0/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../std/releases/0.45.0/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../std/releases/0.45.0/docs/scenarios.md#ReadInTheEngine) |
 | [Bridge](../std/releases/0.45.0/docs/patterns.md#Bridge) | **held** | [Documents in Markdown](rendering.md#DocumentsInMarkdown), [The terminal in plain text](rendering.md#TerminalInText), [The page in HTML](rendering.md#PageInHtml), [Files in Markdown, the terminal in text](../libs/commands/releases/0.7.0/docs/scenarios.md#DocumentsAsFiles), [Files in Markdown](../libs/documents/releases/0.7.0/docs/scenarios.md#FilesInMarkdown), [The terminal in text](../libs/documents/releases/0.7.0/docs/scenarios.md#TerminalInText), [The page in HTML](../libs/documents/releases/0.7.0/docs/scenarios.md#PageInHtml) |
 | [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory) | **held** | [NodePlatform](platform.md#NodePlatform), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [Scenarios run in memory](platform.md#InMemoryScenarios) |
@@ -213,9 +213,9 @@ Context: The page's style sheets are files of libs/documents, which its versions
 
 ### NodePlatform
 
-`NodePlatform` · `src/platform.ts:361` · status: **held**
+`NodePlatform` · `src/platform.ts:360` · status: **held**
 
-In [Counted by V8](architecture.md#CountedByV8), [Local](architecture.md#Local), [Test](architecture.md#Test):
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
@@ -236,7 +236,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 - Decided by: trame
 - Chooses: [Node paths](platform.md#NodePaths), [SHA-256 hashes](platform.md#NodeHashing), [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers), [Command line](platform.md#NodeCommandLine), [Results kept in the process](platform.md#ResultsInTheProcess)
-- In: [Local](architecture.md#Local), [Test](architecture.md#Test), [Counted by V8](architecture.md#CountedByV8)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
@@ -245,7 +245,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:380` · status: **unknown**
+`NodeMachine` · `src/platform.ts:379` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -283,7 +283,7 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 
 ### Scenarios write in memory, over the disk
 
-`FilesInMemoryOverTheDisk` · `src/platform.ts:396` · status: **held**
+`FilesInMemoryOverTheDisk` · `src/platform.ts:395` · status: **held**
 
 In the scenarios, the files are read from the disk and what the engine writes is kept in memory over them: one adapter that reads Node's file system and never writes it; the installer writes its lockfile there too.
 
@@ -313,7 +313,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:413` · status: **held**
+`InMemoryScenarios` · `src/platform.ts:412` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -348,7 +348,7 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 
 ### A run is kept while what it reads is as it was
 
-`RunsByWhatTheyRead` · `src/platform.ts:433` · status: **held**
+`RunsByWhatTheyRead` · `src/platform.ts:432` · status: **held**
 
 The runs of a project (its scenarios played) are told apart by the code they wire and the files the project reads; on a machine they are kept on disk, in the scenarios in the process.
 
@@ -377,7 +377,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:447` · status: **unknown**
+`RunsKeptOnDisk` · `src/platform.ts:446` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -404,7 +404,7 @@ Consequences: Each project keeps its runs under .trame/runs, by engine; the olde
 
 ### In the scenarios, runs are kept in the process
 
-`RunsKeptInTheProcess` · `src/platform.ts:461` · status: **held**
+`RunsKeptInTheProcess` · `src/platform.ts:460` · status: **held**
 
 In [Test](architecture.md#Test):
 
@@ -431,7 +431,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### esbuild bundles the page's program
 
-`EsbuildBundles` · `src/platform.ts:475` · status: **unknown**
+`EsbuildBundles` · `src/platform.ts:474` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -457,7 +457,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:491` · status: **held**
+`TreeSitterReads` · `src/platform.ts:490` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -484,7 +484,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 
 ### tsx runs TypeScript
 
-`TsxRuns` · `src/platform.ts:508` · status: **held**
+`TsxRuns` · `src/platform.ts:507` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -512,7 +512,7 @@ Consequences: The processes the engine starts import the same runner (the decisi
 
 ### The TypeScript compiler reads the declarations
 
-`CompilerReadsDeclarations` · `src/platform.ts:525` · status: **held**
+`CompilerReadsDeclarations` · `src/platform.ts:524` · status: **held**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -537,11 +537,11 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### The engine's own files sit beside its code
 
-`EngineFilesBesideCode` · `src/platform.ts:539` · status: **held**
+`EngineFilesBesideCode` · `src/platform.ts:538` · status: **held**
 
 The prelude is found from the code of the platform, wherever the engine is.
 
-In [Counted by V8](architecture.md#CountedByV8), [Local](architecture.md#Local), [Test](architecture.md#Test):
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
@@ -555,7 +555,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 - Decided by: trame
 - Chooses: [Trame's prelude](platform.md#TramePrelude)
-- In: [Local](architecture.md#Local), [Test](architecture.md#Test), [Counted by V8](architecture.md#CountedByV8)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
@@ -564,7 +564,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 
 ### Each package comes from where its reference says
 
-`PackagesByTheirOrigin` · `src/platform.ts:638` · status: **held**
+`PackagesByTheirOrigin` · `src/platform.ts:637` · status: **held**
 
 The language, std, geometry and the projects that use them may be reached by their path (a package developed beside the project) or from the registry of this machine (a version published); npm will be one more origin.
 
@@ -594,7 +594,7 @@ Consequences: The import map leads each name to where the strategy placed the pa
 
 ### Each origin its source
 
-`EachOriginItsSource` · `src/platform.ts:656` · status: **held**
+`EachOriginItsSource` · `src/platform.ts:655` · status: **held**
 
 The path and the local registry answer for their origins: every reference that names one of them is placed by it.
 
@@ -617,7 +617,7 @@ Context:
 
 ### Amendments go in the sources
 
-`AmendmentsInPlace` · `src/platform.ts:683` · status: **held**
+`AmendmentsInPlace` · `src/platform.ts:682` · status: **held**
 
 Until the repository takes them as pull requests, an amendment is written where the graph is: in its sources.
 
@@ -648,9 +648,9 @@ Consequences: The amendment is a declaration in the module of the node it amends
 
 `MeasuredByV8` · `src/platform.ts:710` · status: **held**
 
-On the machine, where the engine compiles a project and plays its scenarios: V8's coverage (since g157).
+Where the engine compiles a project and plays its scenarios, on the machine and in the engine's own scenarios, which compile projects whose scenarios are measured inside them: V8's coverage (since g157).
 
-In [Counted by V8](architecture.md#CountedByV8), [Local](architecture.md#Local):
+In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
@@ -660,31 +660,9 @@ Context:
 
 - Decided by: trame
 - Chooses: [V8's coverage](platform.md#V8Coverage)
-- In: [Local](architecture.md#Local), [Counted by V8](architecture.md#CountedByV8)
+- In: [Local](architecture.md#Local), [Test](architecture.md#Test)
 - Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
-- Applies: [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine)
-
-<a id="NothingMeasuredInTheirScenarios"></a>
-
-### Nothing measured in the engine's scenarios
-
-`NothingMeasuredInTheirScenarios` · `src/platform.ts:717` · status: **held**
-
-The engine's own scenarios compile projects whose scenarios would be measured inside them: a measure inside a measure would start the outer one's counts again.
-
-In [Test](architecture.md#Test):
-
-| Port | Answered by | Which is |
-|---|---|---|
-| [What the code ran](architecture.md#CodeCoverage) | [Nothing measured](branches.md#NothingMeasured) | a function |
-
-Context: 
-
-- Decided by: trame
-- Chooses: [Nothing measured](branches.md#NothingMeasured)
-- In: [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy)
-- Applies: [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine)
+- Applies: [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine)
 
 ## Trame · Rendering
 
@@ -900,7 +878,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:544` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:548` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 

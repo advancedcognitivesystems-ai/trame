@@ -72,14 +72,6 @@
       }
     },
     {
-      "id": "architecture.CountedByV8",
-      "kind": "environment",
-      "title": "Counted by V8",
-      "fields": {
-        "owner": "trame"
-      }
-    },
-    {
       "id": "architecture.FileReading",
       "kind": "port",
       "title": "File reading",
@@ -578,16 +570,6 @@
           "Class by the syntax alone": "a parameter's name says nothing of what the graph passes under it: a decision, a port, a constant",
           "Refuse every branch on a decided value": "a flag or a threshold is a value people decide; refusing it would turn every setting into a strategy"
         }
-      }
-    },
-    {
-      "id": "branches.NothingMeasured",
-      "kind": "function",
-      "title": "Nothing measured",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "body": "(function)"
       }
     },
     {
@@ -5686,12 +5668,12 @@
     {
       "id": "platform.MeasuredByV8OnTheMachine",
       "kind": "adr",
-      "title": "What the scenarios run is measured by V8, on the machine",
+      "title": "What the scenarios run is measured by V8",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them.",
-        "consequences": "On the machine the engine measures with V8 (MeasuredByV8): precise coverage started when the engine starts, a measure's counts taken before and after it, each place found through tsx's source map. In the engine's own scenarios nothing is measured (NothingMeasuredInTheirScenarios), a measure inside a measure starting the outer one's counts again; a scenario of its own plays V8's measure on a sample, in an environment apart (CountedByV8).",
+        "context": "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
+        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
         "rejected": {
           "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
           "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it"
@@ -5911,15 +5893,6 @@
       "fields": {
         "owner": "trame",
         "body": "(function)"
-      }
-    },
-    {
-      "id": "platform.NothingMeasuredInTheirScenarios",
-      "kind": "binding",
-      "title": "Nothing measured in the engine's scenarios",
-      "status": "held",
-      "fields": {
-        "owner": "trame"
       }
     },
     {
@@ -9706,7 +9679,10 @@
       "title": "Expected differences on the example",
       "fields": {
         "owner": "trame",
-        "value": {}
+        "value": {
+          "graph.json": "g157: what the example's scenarios run is measured by V8, and the branches they run one way only are warned (branch-untested)",
+          "snapshot.json": "g157: the same, in the snapshot"
+        }
       }
     },
     {
@@ -12495,11 +12471,6 @@
       "kind": "appliedBy"
     },
     {
-      "from": "branches.BranchesRunBothWays",
-      "to": "branches.NothingMeasured",
-      "kind": "appliedBy"
-    },
-    {
       "from": "branches.EveryBranchClassed",
       "to": "product.StrategiesOfTheirDomain",
       "kind": "serves"
@@ -12523,16 +12494,6 @@
       "from": "branches.EveryBranchClassed",
       "to": "branches.BranchClassing",
       "kind": "appliedBy"
-    },
-    {
-      "from": "branches.NothingMeasured",
-      "to": "product.ExecutableSpecification",
-      "kind": "serves"
-    },
-    {
-      "from": "branches.NothingMeasured",
-      "to": "architecture.CodeCoverage",
-      "kind": "implements"
     },
     {
       "from": "branches.TwoWays",
@@ -18046,11 +18007,6 @@
     },
     {
       "from": "platform.EngineFilesBesideCode",
-      "to": "architecture.CountedByV8",
-      "kind": "environments"
-    },
-    {
-      "from": "platform.EngineFilesBesideCode",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
     },
@@ -18256,7 +18212,7 @@
     },
     {
       "from": "platform.MeasuredByV8",
-      "to": "architecture.CountedByV8",
+      "to": "architecture.Test",
       "kind": "environments"
     },
     {
@@ -18272,11 +18228,6 @@
     {
       "from": "platform.MeasuredByV8OnTheMachine",
       "to": "platform.MeasuredByV8",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "platform.MeasuredByV8OnTheMachine",
-      "to": "platform.NothingMeasuredInTheirScenarios",
       "kind": "appliedBy"
     },
     {
@@ -18456,11 +18407,6 @@
     },
     {
       "from": "platform.NodePlatform",
-      "to": "architecture.CountedByV8",
-      "kind": "environments"
-    },
-    {
-      "from": "platform.NodePlatform",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
     },
@@ -18528,16 +18474,6 @@
       "from": "platform.NoReportsInTest",
       "to": "architecture.PackageReports",
       "kind": "implements"
-    },
-    {
-      "from": "platform.NothingMeasuredInTheirScenarios",
-      "to": "branches.NothingMeasured",
-      "kind": "chooses"
-    },
-    {
-      "from": "platform.NothingMeasuredInTheirScenarios",
-      "to": "architecture.Test",
-      "kind": "environments"
     },
     {
       "from": "platform.NpmInstall",
@@ -21546,11 +21482,6 @@
     },
     {
       "from": "scenarios.BranchesClassed",
-      "to": "branches.NothingMeasured",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.BranchesClassed",
       "to": "architecture.Test",
       "kind": "env"
     },
@@ -21686,7 +21617,7 @@
     },
     {
       "from": "scenarios.CountedEachWay",
-      "to": "architecture.CountedByV8",
+      "to": "architecture.Test",
       "kind": "env"
     },
     {

@@ -10,7 +10,7 @@
 
 ### The branches of code
 
-`BranchesOfCode` · `src/branches.ts:23`
+`BranchesOfCode` · `src/branches.ts:22`
 
 The kinds whose bodies are the product's code, which scenarios verify: an entry point, a function, an implementation, a rule. Their branches are classed; a scenario's, a catalog's or an amendment's are not.
 
@@ -33,7 +33,7 @@ Decides 3 branches of the code:
 
 ### Which branches are refused
 
-`BranchesRefused` · `src/branches.ts:60`
+`BranchesRefused` · `src/branches.ts:59`
 
 A branch that compares the word of a decision is a way of doing chosen inside a body: an error, until it is a strategy of its own that a binding chooses. The other classes are catalogued.
 
@@ -55,7 +55,7 @@ Decides 1 branch of the code:
 
 ### Which branches the scenarios run both ways
 
-`BranchesTested` · `src/branches.ts:74`
+`BranchesTested` · `src/branches.ts:73`
 
 A rule of the product, its data, a flag or a threshold people decide: each branch of these, in code a scenario verifies, is run each way by the scenarios, or its owner is warned (since g156: what one way does is code nobody ran).
 
@@ -77,7 +77,7 @@ Decides 1 branch of the code:
 
 ### The limit of the sample of two ways
 
-`TwoWaysLimit` · `src/branches.ts:128`
+`TwoWaysLimit` · `src/branches.ts:117`
 
 Past it, the sample gives it.
 
@@ -94,7 +94,7 @@ Decides 1 branch of the code:
 
 ### Where the sample's branch is
 
-`TwoWaysPlaces` · `src/branches.ts:146`
+`TwoWaysPlaces` · `src/branches.ts:135`
 
 Its file from Trame's root, where its condition is reached and where each of its ways starts (lines and columns from zero, as TypeScript counts them), the numbers played on each side of the limit, and the counts expected: reached twice, each way once.
 
@@ -114,7 +114,7 @@ Its file from Trame's root, where its condition is reached and where each of its
 
 ### What a dependency brings a branch
 
-`WhatADependencyGives` · `src/branches.ts:38`
+`WhatADependencyGives` · `src/branches.ts:37`
 
 By the kind of the node the graph passes: what people decided (a decision, a dataset), what a port or an implementation answers, what a function or a rule computes from what it is given; any other is a constant (a standard, a vocabulary, a catalog, a structure, a syntax element, a quantity, an entity). A port that does nothing to the world holds settings: a value read of it is decided, what one of its methods gives is an answer.
 
@@ -139,7 +139,7 @@ Decides 1 branch of the code:
 
 ### The scenarios run each branch both ways
 
-`BranchesRunBothWays` · `src/branches.ts:156` · status: **held**
+`BranchesRunBothWays` · `src/branches.ts:145` · status: **held**
 
 What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
 
@@ -154,13 +154,13 @@ Consequences: Every branch records where the code reaches it and where each of i
 
 - Decided by: trame
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
-- Applied by: [Which branches the scenarios run both ways](#BranchesTested), [How a branch is classed](#BranchClassing), [Nothing measured](#NothingMeasured)
+- Applied by: [Which branches the scenarios run both ways](#BranchesTested), [How a branch is classed](#BranchClassing)
 
 <a id="EveryBranchClassed"></a>
 
 ### Every branch is classed by what decides it
 
-`EveryBranchClassed` · `src/branches.ts:101` · status: **held**
+`EveryBranchClassed` · `src/branches.ts:100` · status: **held**
 
 The engine reads what decides each branch of the product's code, refuses a strategy hidden in a body, and catalogues the rest.
 
@@ -184,7 +184,7 @@ Consequences: Every body owes the check of branches: TypeScript's analysis reads
 
 ### How a branch is classed
 
-`BranchClassing` · `src/branches.ts:89` · status: **held**
+`BranchClassing` · `src/branches.ts:88` · status: **held**
 
 From what its condition reads and what each parameter brings: its class, its test, and the parameters whose values decide it; once measured, whether the scenarios ran it each way, and whether that is asked of its class.
 
@@ -202,27 +202,11 @@ From what its condition reads and what each parameter brings: its class, its tes
 - Used by: [Compiler](engine.md#Compiler), [Each branch classed by what decides it](scenarios.md#BranchesClassed)
 - Verified by: [Each branch classed by what decides it](scenarios.md#BranchesClassed)
 
-<a id="NothingMeasured"></a>
-
-### Nothing measured
-
-`NothingMeasured` · `src/branches.ts:119` · status: **held**
-
-The work runs, and nothing counts the code it runs: where no measure is chosen, or one would measure itself (the scenarios of the engine, which compile a project whose own scenarios are measured).
-
-- Owner: trame
-- Body: inline, in the declaration
-- Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Implements: [What the code ran](architecture.md#CodeCoverage)
-- Applies: [The scenarios run each branch both ways](#BranchesRunBothWays)
-- Chosen by: [Nothing measured in the engine's scenarios](platform.md#NothingMeasuredInTheirScenarios)
-- Verified by: [Each branch classed by what decides it](scenarios.md#BranchesClassed)
-
 <a id="TwoWays"></a>
 
 ### A sample of two ways
 
-`TwoWays` · `src/branches.ts:134` · status: **held**
+`TwoWays` · `src/branches.ts:123` · status: **held**
 
 A number past the limit gives the limit, any other gives itself: what a scenario runs each way, for V8's measure.
 

@@ -1768,7 +1768,7 @@ The engine as the graph describes it now, frozen into the next generation and pi
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [The sources of each origin](platform.md#OriginSources) |
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [What a dependency brings a branch](branches.md#WhatADependencyGives) |
 | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Which branches the scenarios run both ways](branches.md#BranchesTested) |
-| [What the scenarios run is measured by V8, on the machine](platform.md#MeasuredByV8OnTheMachine) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [V8's coverage](platform.md#V8Coverage) |
+| [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [V8's coverage](platform.md#V8Coverage) |
 | [Who acts is declared](principles.md#ActorsDeclared) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Compiler](engine.md#Compiler) |
 | [A change to a node is a claim](principles.md#ChangesAreClaims) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Compiler](engine.md#Compiler) |
 | [The graph: the description of a product](principles.md#GraphLayer) | **held** | [The decisions of the architecture hold](#ArchitectureApplied), for [Compiler](engine.md#Compiler) |
