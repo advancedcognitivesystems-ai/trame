@@ -2,7 +2,9 @@ import {
   defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, edgesOf, Status, KindName, EdgeName, LanguageEffect,
   type AnyNode, type Node, type Provides, type HasDeps, type Provided, type ProvidedBy, type RealizedBy, type FileBody, type Signature, type Constant, type Values, type Declares, ChangeWay, HoleCode
 } from "../trame/kernel"
-import { verifiedStatus } from "./scenario"
+import { verifiedStatus, branchesShown } from "./scenario"
+// A cycle with the kind of technical choices, whose names are read only in a hook.
+import { reachedDirectly } from "./binding"
 import words from "./words"
 
 const say = words()
@@ -49,10 +51,13 @@ const kind = defineKind({
         const extra = self.effects.filter((e) => !promised.has(e))
         return counts.any(extra) && hole.error(HoleCode.realizationExceedsPort, say.functionDoesMoreThanPromises(port.title, texts.concat(lists.enumeration(extra))))
       }),
+      // Reached through its ports (since g155): what depends on the realization itself chose it where no choice sees it.
+      ...reachedDirectly(g, self).map((user) =>
+        hole.error(HoleCode.realizationReachedDirectly, say.realizationReachedDirectly(user.title, texts.concat(lists.enumeration(self.implements.map((p) => p.title)))), user.owner)),
     ]
   },
 
-  render: (self) => (self.synchronous ? [doc.para(say.functionMustStaySynchronous2())] : []),
+  render: (self, g) => [...(self.synchronous ? [doc.para(say.functionMustStaySynchronous2())] : []), ...branchesShown(self, g)],
 })
 
 type Deps = Record<string, AnyNode>

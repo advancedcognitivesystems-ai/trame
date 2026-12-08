@@ -132,6 +132,10 @@ export const HoleCode = {
   bindingChoosesOwnCommand: "binding-chooses-own-command",
   bindingWithoutPattern: "binding-without-pattern",
   bindingPatternBroken: "binding-pattern-broken",
+  /**
+   * A realization of a port a node depends on directly (since g155 also when no choice takes it): it would not follow a
+   * choice. A scenario may name the realization it verifies.
+   */
   realizationReachedDirectly: "realization-reached-directly",
   implementationNamesEnvironments: "implementation-names-environments",
   componentUnwirable: "component-unwirable",
@@ -165,6 +169,11 @@ export const HoleCode = {
   parameterTypeUnread: "parameter-type-unread",
   /** Code made of a text, caught by a language's reader (a shell's eval; P4, since g144). */
   textAsCodeRead: "text-as-code-read",
+  /**
+   * A branch of a body that compares the word of a decision (since g155): a way of doing chosen inside the body, which
+   * is a strategy of its own, chosen by a binding (the primary rule).
+   */
+  strategyHidden: "strategy-hidden",
   // What verifies code.
   scenarioFailed: "scenario-failed",
   verifiesUnrun: "verifies-unrun",
@@ -258,8 +267,41 @@ export const BodyCheck = {
   textAsCode: "text-as-code",
   /** What a writer writes in its language is read back before it is written. */
   readBack: "read-back",
+  /** What decides each of its branches is read: a word of a decision it compares is a strategy hidden in it (since g155). */
+  branches: "branches",
 } as const
 export type BodyCheck = ValueOf<typeof BodyCheck>
+
+/**
+ * What decides a branch of a body (since g155), in the order of what each asks of the project: the word of a decision
+ * compared (a strategy hidden in the body), a decided value against what the body receives or is answered (a rule of
+ * the product), what it receives or is answered alone (the product's data), a decided value alone (a flag, a
+ * threshold), what a port answers or a failure caught, nothing the graph passes (the body's own workings).
+ */
+export const BranchClass = { word: "word", rule: "rule", business: "business", decided: "decided", answer: "answer", internal: "internal" } as const
+export type BranchClass = ValueOf<typeof BranchClass>
+
+/** The forms a branch takes in a body (since g155): an if, a conditional expression, a switch, a logical operator outside a condition, a catch. */
+export const BranchForm = { if: "if", conditional: "conditional", switch: "switch", logical: "logical", catch: "catch" } as const
+export type BranchForm = ValueOf<typeof BranchForm>
+
+/**
+ * What a branch's condition tests (since g155): a decided value compared with a word, two values compared, a value
+ * present, a threshold, a membership, a truth.
+ */
+export const BranchTest = { word: "word", equality: "equality", presence: "presence", threshold: "threshold", membership: "membership", truth: "truth" } as const
+export type BranchTest = ValueOf<typeof BranchTest>
+
+/** How a body reads one of its parameters in a condition (since g155): a value it holds, or what one of its methods gives. */
+export const ParameterRead = { member: "member", call: "call" } as const
+export type ParameterRead = ValueOf<typeof ParameterRead>
+
+/**
+ * What a dependency brings a branch's condition (since g155), as the kind of its node says: a value people decided, a
+ * constant (a standard, a word, an operation), what a port answers, what a function computes from what it is given.
+ */
+export const DependencyGives = { decided: "decided", constant: "constant", answer: "answer", computed: "computed" } as const
+export type DependencyGives = ValueOf<typeof DependencyGives>
 
 /**
  * How a language's driver answers a check: by a query of its reader (its queries catch what the check reads), by an

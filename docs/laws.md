@@ -36,6 +36,10 @@ A function of a kind answers on any value it may be given. Reading an undecided 
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws), [Views](engine.md#Views)
@@ -66,6 +70,10 @@ A hole that blocks names who must fill it: the hole's own owner, or else the own
 ```
 
 </details>
+
+2 branches:
+
+- Data: 2
 
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
@@ -133,8 +141,12 @@ A kind has a label, names that the API does not reserve, edges towards kinds tha
 
 </details>
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws)
 
@@ -171,6 +183,10 @@ A view has a name of its own and a label; it belongs to the node's views, or say
 
 </details>
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Views](engine.md#Views)
@@ -201,8 +217,12 @@ Every hole a kind reports carries its code (C4), a text: a word of the language'
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
-- Parameters: `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts)
+- Parameters: `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws)
 
@@ -234,6 +254,10 @@ A view writes a document of the intermediate format: data that survive being wri
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
@@ -297,7 +321,7 @@ Called twice on the same input, a function of a kind gives the same answer; run 
 </details>
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)
 - Used by: [Laws](engine.md#Laws), [Views](engine.md#Views), [The resolution does not depend on the order](#OrderFree)
 - Refined by: [The resolution does not depend on the order](#OrderFree)
@@ -326,6 +350,10 @@ A kind says that a node holds, or is violated, only from evidence: a measure or 
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Refines: [Kinds and views that can be trusted](#TrustedExtensions)

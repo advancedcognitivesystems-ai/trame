@@ -55,6 +55,10 @@ Triggered by `POST /support/reservations/:id/cancellation`
 | permits | [Not started yet](rules.md#NotStartedYet) |
 | denies | [On an ultra charger](rules.md#OnAnUltraCharger) |
 
+2 branches:
+
+- Data: 2
+
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `cancellations` ← [Cancellation records](architecture.md#Cancellations) · `payment` ← [Payment provider](architecture.md#Payment) · `leadTime` ← [Lead time of a cancellation](#LeadTime) · `refund` ← [Refund on cancellation](cancellation.md#Refund) · `key` ← [Key of a cancellation's refund](architecture.md#CancellationKey) · `clock` ← [Clock](architecture.md#Clock) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/cancel-reservation.ts` (typescript)
@@ -75,6 +79,10 @@ Triggered by `POST /support/reservations/:id/cancellation`
 Refunds according to the rule, only once, even if the request arrives twice; the refund is recorded with the instant it is.
 
 Triggered by `POST /reservations/:id/cancellation`
+
+2 branches:
+
+- Data: 2
 
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `cancellations` ← [Cancellation records](architecture.md#Cancellations) · `payment` ← [Payment provider](architecture.md#Payment) · `leadTime` ← [Lead time of a cancellation](#LeadTime) · `refund` ← [Refund on cancellation](cancellation.md#Refund) · `key` ← [Key of a cancellation's refund](architecture.md#CancellationKey) · `clock` ← [Clock](architecture.md#Clock) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
@@ -97,6 +105,10 @@ For support: a driver's reservation, whoever's it is, and the moment until which
 
 Triggered by `GET /support/reservations/:id`
 
+1 branch:
+
+- Data: 1
+
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/read-reservation.ts` (typescript)
@@ -116,6 +128,10 @@ Triggered by `GET /support/reservations/:id`
 The reservation, and the moment until which it can be cancelled for free.
 
 Triggered by `GET /reservations/:id`
+
+1 branch:
+
+- Data: 1
 
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
@@ -141,6 +157,10 @@ Triggered by `GET /stations/reservations/:id`
 |---|---|
 | permits | [A manager of its station](rules.md#ManagerOfItsStation) |
 
+1 branch:
+
+- Data: 1
+
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/read-reservation.ts` (typescript)
@@ -162,6 +182,10 @@ A person's password opens a session: its token, to give with each request, and t
 
 Triggered by `POST /sessions`
 
+3 branches:
+
+- Data: 3
+
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)
 - Body: inline, in the declaration
@@ -181,6 +205,10 @@ Triggered by `POST /sessions`
 A person makes their account with a password: refused when they have one already.
 
 Triggered by `POST /accounts`
+
+3 branches:
+
+- Data: 3
 
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)

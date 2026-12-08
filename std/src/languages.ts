@@ -248,10 +248,11 @@ export const TypeScript = language({
   queryLanguage: TreeSitterQueries,
   reader: LanguageReading,
   // How its driver answers each check every body owes (P4): what the reader catches, and what TypeScript's own
-  // analysis tells (the types, the effects against the ports, code made of a text, what a body uses of its parameters).
+  // analysis tells (the types, the effects against the ports, code made of a text, what a body uses of its parameters,
+  // what decides each branch: since std 0.45.0, with g155).
   answers: {
     grammar: "query", literals: "query", imports: "query", platform: "query", effects: "analysis", parameters: "analysis",
-    gives: "query", types: "analysis", "text-as-code": "analysis", "read-back": "query",
+    gives: "query", types: "analysis", "text-as-code": "analysis", "read-back": "query", branches: "analysis",
   },
   globals: WorldGlobals,
   grammar: { module: "tree-sitter-typescript/tree-sitter-typescript.wasm" },

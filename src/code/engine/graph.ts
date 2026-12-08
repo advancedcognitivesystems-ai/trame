@@ -5,7 +5,7 @@
 import type { Prelude } from "../../architecture"
 import type { Hole } from "#trame/internal"
 import { Direction, EdgeMode, Moment, Stage, Status } from "../../../trame/kernel"
-import type { AnyNode, View, Q, Graph, EdgeInfo, StaticInfo, Evidence, Reach, SelfOf, Fields, Edges, ProvidedBy, WireMode, Lib, Noun, PartPublication } from "../../../trame/kernel"
+import type { AnyNode, View, Q, Graph, EdgeInfo, StaticInfo, Evidence, Reach, SelfOf, Fields, Edges, ProvidedBy, WireMode, Lib, Noun, PartPublication, BranchInfo } from "../../../trame/kernel"
 import type { CompilerMessages } from "../../messages"
 import type { Dates, Lists } from "#documents/language"
 import type { Layout } from "../../architecture"
@@ -39,6 +39,9 @@ export interface Edge {
   stage?: Stage
 }
 
+/** A branch of a body, classed (since g155): the nodes whose values decide it, before they are views. */
+export type Branch = Omit<BranchInfo, "node" | "reads"> & { reads: AnyNode[] }
+
 export interface GraphState {
   moment: Moment
   today: string
@@ -64,6 +67,8 @@ export interface GraphState {
   publication?: Map<AnyNode, readonly PartPublication[]>
   /** The fingerprint of the engine the project pins, when its generation records it. */
   engine?: string
+  /** The branches of each node's bodies, classed (since g155): filled as the bodies are checked. */
+  branches?: Map<AnyNode, Branch[]>
   /** Where the runs of the project are kept: in the process, or beyond it while its files are as they were. */
   kept?: { get(key: string): unknown; set(key: string, value: unknown): void }
   /** Compiled at a day before today: evidence is judged as it was given. */
@@ -447,6 +452,8 @@ const body = (deps: Deps) => {
         return deps.fingerprints.of(language && st.languageCode !== undefined ? [nodes, st.languageCode] : nodes)
       },
       engine: () => st.engine,
+      branches: (v) => [...(st.branches ?? [])].filter(([n]) => !v || n === v.node)
+        .flatMap(([n, found]) => found.map((b): BranchInfo => ({ ...b, node: view(n), reads: b.reads.map(view) }))),
       publication: (v) => st.publication?.get(v.node),
       asGiven: () => st.asGiven === true,
       inUnits: (value: number, quantity: string) => {

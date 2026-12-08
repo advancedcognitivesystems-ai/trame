@@ -1,6 +1,8 @@
 /** Trame · Scenarios */
 
-import { EntryField, HoleCode, Identity, KindName, Severity, Status, type Admitted } from "../trame/kernel"
+import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
+import type { BranchFound } from "./code/engine/static-analysis"
+import { BranchClassing } from "./branches"
 import { UnitSymbols } from "#std/measures"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
@@ -180,6 +182,63 @@ export const AmendedBodiesRun = scenario({
     const program = a ? assembly.emitAssembly(a).files.find((f) => !f.launches)?.content : undefined
     check(messages.amendedBodyAssembled(given.component, given.environment), counts.isEmpty(errors) && composed?.join() === given.amendment &&
       !!program?.includes(frozen.amended))
+  },
+})
+
+/**
+ * Branches to class
+ * Two branches as TypeScript reads them, and what their parameters bring: the word of a setting compared with a constant
+ * (`settings.mode === Modes.fast`), a decided limit against what the body receives (`fee > limit.value`); and a node of
+ * the example whose branch reads what a port answers for the request it receives (its guard rule NotStartedYet).
+ */
+export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; brings: Record<string, DependencyGives>; data: string }>({
+  owner: "trame",
+  value: {
+    hidden: {
+      form: BranchForm.if, file: "sample.ts", line: 1, condition: "settings.mode === Modes.fast",
+      reads: { reads: [{ parameter: "settings", by: ParameterRead.member }], input: false, fixed: false },
+      comparisons: [{ test: BranchTest.equality, sides: [
+        { reads: [{ parameter: "settings", by: ParameterRead.member }], input: false, fixed: false },
+        { reads: [], input: false, fixed: true },
+      ] }],
+    },
+    rule: {
+      form: BranchForm.conditional, file: "sample.ts", line: 2, condition: "fee > limit.value",
+      reads: { reads: [{ parameter: "limit", by: ParameterRead.member }], input: true, fixed: false },
+      comparisons: [{ test: BranchTest.threshold, sides: [
+        { reads: [], input: true, fixed: false },
+        { reads: [{ parameter: "limit", by: ParameterRead.member }], input: false, fixed: false },
+      ] }],
+    },
+    brings: { settings: DependencyGives.decided, limit: DependencyGives.decided },
+    data: "rules.NotStartedYet",
+  },
+})
+
+/**
+ * Each branch classed by what decides it
+ * The classing played on the samples: the word of a setting compared with a constant is a strategy hidden in the body,
+ * which the language refuses; a decided limit against what the body receives is a rule, a threshold. Then the example
+ * compiled: its guard rule branches on the product's data (what a port answers for the request), and no strategy is
+ * hidden anywhere in its code (since g155).
+ */
+export const BranchesClassed = scenario({
+  owner: "trame",
+  verifies: [BranchClassing, Compiler, StaticAnalysis],
+  env: Test,
+  deps: { classing: BranchClassing, given: BranchSamples, compiler: Compiler, currentProcess: Process, clock: Clock, counts: Counts, messages: ScenarioMessages },
+  body: ({ classing, given, compiler, currentProcess, clock, counts, messages }) => async (check) => {
+    const brings = (parameter: string) => given.brings[parameter]
+    const hidden = classing.classed(given.hidden, brings)
+    check(messages.hiddenStrategyRefused(given.hidden.condition), hidden.class === BranchClass.word && hidden.test === BranchTest.word &&
+      classing.refusal(hidden.class) === Severity.error)
+    const rule = classing.classed(given.rule, brings)
+    check(messages.decidedLimitIsARule(given.rule.condition), rule.class === BranchClass.rule && rule.test === BranchTest.threshold && classing.refusal(rule.class) === undefined)
+    const c = await compiler.compileAt(await compiler.load(currentProcess.cwd()), clock.today())
+    const data = c.nodes.map((n) => c.graph.view(n)).find((v) => v.ref === given.data)
+    const found = data ? c.graph.branches?.(data) ?? [] : []
+    check(messages.exampleBranchesOnData(given.data), counts.any(found) && found.every((b) => b.class === BranchClass.business))
+    check(messages.noStrategyHiddenInTheExample(), c.diags.every((d) => d.code !== HoleCode.strategyHidden))
   },
 })
 

@@ -25,6 +25,10 @@ A phase of the person's breath made longer or shorter by steps of half a second,
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: ghalaax
 - Parameters: `b` ← [Bounds of a breath](#BreathBounds)
 - Refines: [The breath sets the pace](product.md#BreathSetsThePace)
@@ -59,6 +63,11 @@ A breath the device kept is followed only within the bounds: a breath in and out
 ```
 
 </details>
+
+2 branches:
+
+- Rule: 1
+- Data: 1
 
 - Owner: ghalaax
 - Parameters: `b` ← [Bounds of a breath](#BreathBounds)
@@ -106,6 +115,11 @@ The person taps as each breath in starts and as each breath out starts: a breath
 
 </details>
 
+4 branches:
+
+- Rule: 1
+- Data: 3
+
 - Owner: ghalaax
 - Parameters: `b` ← [Bounds of a breath](#BreathBounds) · `tapping` ← [Tapping](#Tapping) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [The breath sets the pace](product.md#BreathSetsThePace)
@@ -138,6 +152,10 @@ A phase is set half a second at a time; a breath in or out lasts at least a seco
 | least | 1 s |
 | most | 20 s |
 | none | 0 h |
+
+Decides 1 branch of the code:
+
+- [A breath within its bounds](#BreathWithinBounds), `src/settings.ts:69`, Rule, `within(p.inhale, b.least) && within(p.holdTop, b.none) && within(p.exhale, b.least)`
 
 - Decided by: ghalaax
 - Used by: [A phase set by the person](#AdjustedBreath), [A breath within its bounds](#BreathWithinBounds), [A breath measured by tapping](#MeasuredBreath)
@@ -172,6 +190,10 @@ How many taps measure a breath: at least three, a breath in and a breath out.
 |---|---|
 | least | 3 |
 
+Decides 1 branch of the code:
+
+- [A breath measured by tapping](#MeasuredBreath), `src/settings.ts:133`, Rule, `counts.count(taps) < tapping.least`
+
 - Decided by: ghalaax
 - Rejected: Two taps, one gap measures a breath in, and nothing of the breath out
 - Used by: [A breath measured by tapping](#MeasuredBreath)
@@ -190,6 +212,12 @@ What the person can turn off, each kept on the device under its name: the voice 
 | breath | poselia.voice.breath |
 | cues | poselia.voice.cues |
 | bowl | poselia.bowl |
+
+Decides 3 branches of the code:
+
+- [The voice the person chose](#VoiceChoice), `src/settings.ts:207`, Decided, `!found`
+- [The voice the person chose](#VoiceChoice), `src/settings.ts:213`, Rule, `on(parts.voice)`
+- [The voice the person chose](#VoiceChoice), `src/settings.ts:214`, Rule, `on(parts.voice)`
 
 - Decided by: ghalaax
 - Used by: [The voice the person chose](#VoiceChoice)
@@ -220,6 +248,10 @@ Whether the landmarks are drawn on the body: yes, unless the person hid them, ke
 
 The breath the person set, kept on the device; none until they set it, and the default one is followed.
 
+1 branch:
+
+- Answer: 1
+
 - Owner: ghalaax
 - Parameters: `documents` ← [Documents](../.trame/data/docs/documents.md#Documents) · `breath` ← [The person's breath, kept](#Breath) · `within` ← [A breath within its bounds](#BreathWithinBounds)
 - Body: inline, in the declaration
@@ -235,6 +267,10 @@ The breath the person set, kept on the device; none until they set it, and the d
 `SettingsViewOf` · `src/settings.ts:240` · status: **held** · published
 
 What the settings show, in the language the app speaks: each phase of the breath with its seconds, the measure by tapping and how many taps it has, the way back to the default breath, and each part of what the practice says and rings, on or off. It touches nothing.
+
+1 branch:
+
+- Data: 1
 
 - Owner: ghalaax
 - Parameters: `words` ← [Words of the interface](language.md#InterfaceWords) · `language` ← [The app's language](language.md#AppLanguage)
@@ -252,6 +288,11 @@ What the settings show, in the language the app speaks: each phase of the breath
 `ShowSettings` · `src/settings.ts:252` · status: **held** · published
 
 The settings, shown again after each change: a phase made longer or shorter, a tap, the default breath, a part of the voice turned on or off; the person goes back when done. A device that cannot speak is said so, with what to do.
+
+3 branches:
+
+- Data: 1
+- Own workings: 2
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -272,6 +313,11 @@ The settings, shown again after each change: a phase made longer or shorter, a t
 `VoiceChoice` · `src/settings.ts:197` · status: **held** · published
 
 Each part of what the practice says and rings, on unless the person turned it off, kept on the device; the voice says the breath or the cues only when it speaks at all.
+
+3 branches:
+
+- Rule: 2
+- Decided: 1
 
 - Owner: ghalaax
 - Parameters: `preferences` ← [Preferences](../.trame/std/docs/platform.md#PreferencesStore) · `parts` ← [What the practice says and rings](#VoiceParts)

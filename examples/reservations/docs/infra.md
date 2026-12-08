@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code | [Production Postgres database](#PostgresDatabase) | trame |  |
+| warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code, branches | [Production Postgres database](#PostgresDatabase) | trame |  |
 
 ## Decisions
 
@@ -95,6 +95,10 @@ Where the service finds the database: the name of the database stands for each %
 `ProviderUrl` · `src/infra.ts:94` · published
 
 - Value: https://payments.example.com/v1
+
+Decides 1 branch of the code:
+
+- [Real payment provider](#HttpPayment), `src/code/http-payment.ts:16`, Rule, `!r.ok`
 
 - Decided by: karim
 - Used by: [Real payment provider](#HttpPayment)
@@ -210,6 +214,10 @@ A reservation is found by its identifier among the records of its entity.
 
 Keeps every call in memory. A key seen before returns the same reference, without a new call.
 
+1 branch:
+
+- Data: 1
+
 - Owner: karim
 - Parameters: `prefix` ← [References of the simulated provider](#SimulatedReference)
 - Body: inline, in the declaration
@@ -242,6 +250,10 @@ Always the test instant.
 
 In a file on the developer's machine, created on the first start.
 
+1 branch:
+
+- Answer: 1
+
 - Owner: karim
 - Parameters: `path` ← [Local database file](#LocalDatabasePath) · `sqlite` ← [SQLite](../../../libs/data/docs/sql.md#Sqlite)
 - Body: `./code/sqlite-file.ts` (typescript)
@@ -257,6 +269,11 @@ In a file on the developer's machine, created on the first start.
 
 Over HTTPS, with the idempotency key in a header.
 
+2 branches:
+
+- Rule: 1
+- Own workings: 1
+
 - Owner: karim
 - Parameters: `url` ← [Payment provider address](#ProviderUrl) · `api` ← [API of the payment provider](standards.md#PaymentProviderApi) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `mediaTypes` ← [Media types](../../../std/docs/web.md#MediaTypes) · `uri` ← [URI](../../../std/docs/web.md#Uri) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/http-payment.ts` (typescript)
@@ -270,6 +287,12 @@ Over HTTPS, with the idempotency key in a header.
 ### Node HTTP server
 
 `NodeServer` · `src/infra.ts:239` · status: **unknown**
+
+12 branches:
+
+- Data: 10
+- Answer: 1
+- Own workings: 1
 
 - Owner: karim
 - Parameters: `port` ← [HTTP port of the API](architecture.md#HttpPort) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `mediaTypes` ← [Media types](../../../std/docs/web.md#MediaTypes) · `uri` ← [URI](../../../std/docs/web.md#Uri) · `routes` ← [Paths of entry points](standards.md#RouteSyntax) · `ending` ← [End of a response](#ResponseEnding) · `messages` ← [Messages of the API](messages.md#ApiMessages) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes)

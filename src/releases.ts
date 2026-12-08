@@ -2298,3 +2298,19 @@ export const G154 = release({
   archive: "83b3407bcb9afc0c",
   assembledBy: G153,
 })
+
+/**
+ * Generation 155
+ */
+export const G155 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g155",
+  date: "2026-12-08",
+  what: "Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches",
+  fingerprint: "1362f55ab2e3364e",
+  language: "shared",
+  archive: "eecd797856b2bdf2",
+  differences: "differences.diff",
+  assembledBy: G154,
+})

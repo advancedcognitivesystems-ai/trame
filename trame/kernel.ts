@@ -13,7 +13,7 @@ import type {
 import {
   OPEN_KEY, DateRole, FieldType, JsonMark, Openness, RuleState, Severity, Stage, Status, Outcome, Validity, ViewGroup,
   Moment, Origin, ClaimOutcome, ClaimSide, ResolutionOutcome, WireMode, LiteralKind, PipelineStage, ChangeWay,
-  PublicationState,
+  PublicationState, type BranchClass, type BranchForm, type BranchTest,
 } from "./ir"
 
 export { Hole, patchLeaves, getPath, isFileBody, isNode, isPlain }
@@ -247,7 +247,7 @@ export const ViewName = {
   module: "module", index: "index", snapshot: "snapshot", adrs: "adrs", choices: "choices", versions: "versions", owners: "owners",
   schedule: "schedule", review: "review", literals: "literals", layers: "layers", timeline: "timeline", overlaps: "overlaps",
   summary: "summary", impact: "impact", why: "why", history: "history", assembly: "assembly", pipelines: "pipelines",
-  journal: "journal", callers: "callers", explain: "explain",
+  journal: "journal", callers: "callers", explain: "explain", switches: "switches",
 } as const
 
 /** The place of a word in a vocabulary, from 1: the order of a kind or a view that does not give its own. */
@@ -622,6 +622,12 @@ export interface Graph {
    * With the language, also the kinds and views the project writes itself (a library that carries kinds, since g105).
    */
   code?(nodes: readonly View[], language?: boolean): string | undefined
+  /**
+   * The branches of the bodies of the project's code (since g155), of a node or of all: where each one is, its form,
+   * what its condition tests, its class, the nodes whose values decide it. None while the language of a body leaves the
+   * check of branches unanswered; absent from an engine before g155.
+   */
+  branches?(v?: View): readonly BranchInfo[]
   /**
    * The parts of a node of the project a publication freezes, each where it stands against trame.lock (since g108):
    * none for a node whose kind freezes nothing, a library's node, or an engine before g108.
@@ -1067,6 +1073,24 @@ export interface LiteralInfo {
   raw?: string | number
   /** Its role without what names its place: an argument, whatever the function called (absent from an older engine). */
   family?: string
+}
+
+/**
+ * A branch of a body (since g155): an if, a conditional expression, a switch, a logical operator outside a condition, a
+ * catch; classed by what decides it, from what its condition reads of the body's parameters and what each one is.
+ */
+export interface BranchInfo {
+  node: View
+  /** The file of the body (relative to the root), or the node's module for an inline body. */
+  file: string
+  line: number
+  form: BranchForm
+  test: BranchTest
+  class: BranchClass
+  /** The condition, as written. */
+  condition: string
+  /** The nodes the graph passes the body whose values decide it: the decisions and settings it reads, the ports it asks. */
+  reads: readonly View[]
 }
 
 /** A literal written in a kind or a view of the project: the same record, without a node. */

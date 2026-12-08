@@ -95,6 +95,11 @@ How Chromium starts without a screen: WebGL drawn by software (ANGLE on SwiftSha
 | width | 420 |
 | height | 900 |
 
+Decides 2 branches of the code:
+
+- [Chromium, driven by Playwright](#PlaywrightBrowser), `src/code/tooling/playwright-browser.ts:24`, Rule, `(await page.locator(selector).count()) > counts.zero`
+- [Chromium, driven by Playwright](#PlaywrightBrowser), `src/code/tooling/playwright-browser.ts:24`, Rule, `(await page.locator(selector).first().textContent())`
+
 - Decided by: trame
 - Rejected: Chromium as it starts, without a graphics card, WebGL fails and a page that draws in three dimensions shows nothing
 - Used by: [Chromium, driven by Playwright](#PlaywrightBrowser)
@@ -110,6 +115,17 @@ What std's exposures read on the line of any command, beside what the command de
 | Case | Value |
 |---|---|
 | format | { name: format, meaning: the format the documents a command answers are written in, takes: the word of a format the project chose } |
+
+Decides 8 branches of the code:
+
+- [A command's line, read](#CommandLineRead), `src/code/tooling/command-line.ts:38`, Rule, `everyCommand.get(name)`
+- [A command's line, read](#CommandLineRead), `src/code/tooling/command-line.ts:39`, Rule, `!option`
+- [A command's line, read](#CommandLineRead), `src/code/tooling/command-line.ts:44`, Rule, `option.takes`
+- [A command's line, read](#CommandLineRead), `src/code/tooling/command-line.ts:45`, Rule, `everyCommand.has(name)`
+- [A command's line, read](#CommandLineRead), `src/code/tooling/command-line.ts:51`, Rule, `option.takes && value !== true`
+- [Commands, their lines read and their answers written](#CommandLines), `src/code/tooling/command-lines.ts:40`, Rule, `values.isText(asked)`
+- [Commands, their lines read and their answers written](#CommandLines), `src/code/tooling/command-lines.ts:41`, Rule, `!format`
+- [Commands, their lines read and their answers written](#CommandLines), `src/code/tooling/command-lines.ts:42`, Rule, `values.isText(asked)`
 
 - Decided by: trame
 - Rejected: Each command its own format option, the same option declared again by every command that answers documents, written differently by each
@@ -165,6 +181,10 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](#AnswersInJson) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
+
+Decides 1 branch of the code:
+
+- [Commands, their lines read and their answers written](#CommandLines), `src/code/tooling/command-lines.ts:41`, Rule, `!format`
 
 - Owner: trame
 - Extension point: true
@@ -242,6 +262,17 @@ Reads, writes and copies the files of the project, and gives a file's fingerprin
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The machine's files](#MachineFiles) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
+
+Decides 8 branches of the code:
+
+- [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:35`, Rule, `!files.exists(file)`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:20`, Data, `files.exists(described(p))`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:23`, Data, `text`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:23`, Data, `(JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:25`, Answer, `named.has(n)`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`
+- [Plan](../.trame/commands/docs/commands.md#Plan), `.trame/commands/src/code/plan.ts:11`, Answer, `!files.exists(graph)`
+- [Plan](../.trame/commands/docs/commands.md#Plan), `.trame/commands/src/code/plan.ts:20`, Answer, `counts.any(said)`
 
 - Owner: trame
 - Effects: read, write
@@ -466,6 +497,15 @@ The programs a command of the library runs for a project, one after the other: t
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 6 branches of the code:
+
+- [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:25`, Rule, `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success`
+- [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:31`, Rule, `(await run(a.dir, delivering, [engine.deliver])) !== exit.success`
+- [Make the repository's site](commands.md#MakeSite), `src/code/commands/make-site.ts:33`, Rule, `(await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
+- [Propagate](commands.md#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
+
 - Owner: trame
 - Effects: asynchronous, process, read, terminal, write
 - Used by: [Make the repository's site](commands.md#MakeSite), [Propagate](commands.md#Propagate)
@@ -559,6 +599,10 @@ An extension point: every realization chosen in an environment answers it, in th
 
 A format of an answer: the documents as the intermediate format gives them, in JSON, indented; a document alone, not in a list.
 
+1 branch:
+
+- Data: 1
+
 | Constant | Value | Meaning |
 |---|---|---|
 | `word` | `json` | The word of the format, after --format |
@@ -579,6 +623,10 @@ A format of an answer: the documents as the intermediate format gives them, in J
 
 In a scenario, a page opened shows what the scenario wrote for its file (nothing found, no error, when it wrote nothing); clicks are recorded; waiting takes no time.
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
 - Parameters: `counts` ← [Counts](algebra.md#Counts)
 - Body: inline, in the declaration
@@ -595,6 +643,12 @@ In a scenario, a page opened shows what the scenario wrote for its file (nothing
 
 By what the command declares: the words before any option are its arguments, in their order; an option is the long option of its name, followed by its value when it takes one; std's options are read apart.
 
+16 branches:
+
+- Rule: 5
+- Data: 10
+- Own workings: 1
+
 - Owner: trame
 - Parameters: `long` ← [Long options](#LongOptions) · `standard` ← [The options of every command](#StandardOptions) · `sequences` ← [Sequences](algebra.md#Sequences) · `counts` ← [Counts](algebra.md#Counts)
 - Body: `./code/tooling/command-line.ts` (typescript)
@@ -609,6 +663,11 @@ By what the command declares: the words before any option are its arguments, in 
 `CommandLines` · `src/tooling.ts:152` · status: **held**
 
 What std's exposures do with each command: its line read by what it declares (refused when it lacks an argument or names an option nobody declares), then, when it answers documents, its answer written in the format the line names.
+
+9 branches:
+
+- Rule: 3
+- Data: 6
 
 - Owner: trame
 - Parameters: `read` ← [A command's line, read](#CommandLineRead) · `formats` ← [Formats of an answer](#AnswerFormats) · `long` ← [Long options](#LongOptions) · `standard` ← [The options of every command](#StandardOptions) · `exit` ← [Exit status](system.md#ExitStatus) · `values` ← [Types of values](algebra.md#ValueTypes) · `sequences` ← [Sequences](algebra.md#Sequences) · `say` ← [What std's exposures say of a line](#LineWords)
@@ -626,6 +685,10 @@ What std's exposures do with each command: its line read by what it declares (re
 
 In a scenario, the project's files are kept in memory, empty at first; a fingerprint is the hash of the text.
 
+3 branches:
+
+- Data: 3
+
 - Owner: trame
 - Parameters: `draws` ← [Seeded draws](algorithms.md#SeededDraws) · `texts` ← [Texts](algebra.md#Texts)
 - Body: inline, in the declaration
@@ -641,6 +704,10 @@ In a scenario, the project's files are kept in memory, empty at first; a fingerp
 `ProgramRunsInMemory` · `src/tooling.ts:316` · status: **held**
 
 In a scenario, a program run is kept, writes the file the scenario said it would, and succeeds unless the scenario made those of its directory fail.
+
+2 branches:
+
+- Data: 2
 
 - Owner: trame
 - Parameters: `exit` ← [Exit status](system.md#ExitStatus) · `files` ← [Project files](#Files)
@@ -707,6 +774,10 @@ In a scenario, a program run is kept, writes the file the scenario said it would
 
 The program's commands are offered to the engine that imports it, in its own process (E3, since g119): trame <name> runs the one named there, and trame ship the checks and deployments it runs, with the engine's modules at hand (compilation, views, laws, lock, assembly, evidence) rather than a second engine. Run alone, by its path, the program runs nothing and fails: its commands are typed through trame.
 
+1 branch:
+
+- Own workings: 1
+
 - Owner: trame
 - Parameters: `exit` ← [Exit status](system.md#ExitStatus) · `lines` ← [Commands, their lines read and their answers written](#CommandLines)
 - Body: `./code/tooling/engine-commands.ts` (typescript)
@@ -738,6 +809,10 @@ The files of the project on the machine, from the directory the program runs in;
 
 The first argument given to the program chooses the entry point whose command it names, which receives the others; what it answers, when it is lines of text, is written on the standard output; the program ends with the status the entry point answers, or fails when no command has that name.
 
+4 branches:
+
+- Data: 4
+
 - Owner: trame
 - Parameters: `argv` ← [Node.js process arguments](system.md#NodeArguments) · `exit` ← [Exit status](system.md#ExitStatus) · `values` ← [Types of values](algebra.md#ValueTypes) · `lines` ← [Commands, their lines read and their answers written](#CommandLines)
 - Body: `./code/tooling/node-commands.ts` (typescript)
@@ -753,6 +828,10 @@ The first argument given to the program chooses the entry point whose command it
 
 Starts the program in its directory (a path found from where the command runs), with its variables added to those of the command, on the same terminal; says first what it runs. A program that cannot start fails.
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
 - Parameters: `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `posix` ← [POSIX signals and errors](system.md#Posix)
 - Body: `./code/tooling/node-program-runs.ts` (typescript)
@@ -765,6 +844,11 @@ Starts the program in its directory (a path found from where the command runs), 
 `PlaywrightBrowser` · `src/tooling.ts:410`
 
 The headless browser of a machine: Chromium started by Playwright as decided, a page opened from the file's address, its errors kept as they come.
+
+4 branches:
+
+- Rule: 2
+- Own workings: 2
 
 - Owner: trame
 - Parameters: `chromium` ← [Chromium without a screen](#HeadlessChromium) · `api` ← [Playwright's API](#PlaywrightApi) · `counts` ← [Counts](algebra.md#Counts) · `time` ← [Time](measures.md#Time)
@@ -780,6 +864,10 @@ The headless browser of a machine: Chromium started by Playwright as decided, a 
 `PlaywrightBrowserInstalled` · `src/tooling.ts:435`
 
 An add-on of trame doctor (since g120): the Chromium the version of Playwright the project uses drives is where Playwright looks for it. A machine whose browsers moved refuses a check run by another version, which the engine's own questions do not see.
+
+1 branch:
+
+- Own workings: 1
 
 - Owner: trame
 - Parameters: `words` ← [What the library's tools say](#ToolWords)

@@ -264,6 +264,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code | [Production Postgres database](infra.md#PostgresDatabase) | trame |  |
+| warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code, branches | [Production Postgres database](infra.md#PostgresDatabase) | trame |  |
 | warning | `shipment-awaits` | To ship: Each caller is kept to their own records is unknown | [A release](sdlc.md#Release) | trame |  |
 | warning | `shipment-awaits` | To ship: A command that keeps running asks the machine through ports is unknown | [A release](sdlc.md#Release) | trame |  |

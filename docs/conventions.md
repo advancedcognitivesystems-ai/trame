@@ -155,6 +155,13 @@ The place of a kind or a view that does not declare one, in documents and lists.
 
 - Value: 100
 
+Decides 4 branches of the code:
+
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:365`, Rule, `v.kind === k.name`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:366`, Rule, `!k.summary || !mine.length`
+- [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:368`, Rule, `s`
+- [Views](engine.md#Views), `src/code/engine/views.ts:81`, Decided, `groupRank(a.group) - groupRank(b.group) || (a.order ?? deps.rank) - (b.order ?? deps.rank)`
+
 - Decided by: trame
 - Used by: [Compilation API](engine.md#CompilationApi), [Views](engine.md#Views)
 
@@ -170,6 +177,10 @@ What the comment before a declaration says: its first lines are the node's title
 |---|---|
 | titleLines | 1 |
 | joint |   |
+
+Decides 1 branch of the code:
+
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:866`, Rule, `lines.slice(titleLines).join(joint)`
 
 - Decided by: trame
 - Used by: [Static reading](engine.md#StaticAnalysis)
@@ -190,6 +201,10 @@ The commands that run before a graph exists or can be read, which the engine ans
 | 2 | help |
 | 3 | manifest |
 
+Decides 1 branch of the code:
+
+- [Command line](platform.md#NodeCommandLine), `src/code/platform/command-line.ts:20`, Rule, `own && (kept.includes(name) || !fallback)`
+
 - Decided by: trame
 - Rejected: Check, a command that compiles and judges, writing nothing, plan does it, a command like the others; Every command kept until a library offers it, a project could not replace a command of the engine, and the passage to commands the projects compose would need a second form of the rule; No command kept, a project whose graph does not load, or that does not exist yet, could not be repaired, asked about or started
 - Used by: [Preparation](commands.md#Preparation), [Command line](platform.md#NodeCommandLine)
@@ -206,6 +221,22 @@ How a project names the language it is written in, as a package (since g87): the
 |---|---|
 | name | trame |
 | modules | { kernel: trame/kernel, kinds/*: kinds/* } |
+
+Decides 13 branches of the code:
+
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:331`, Decided, `module.endsWith(specifiers.pattern)`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `prefix !== undefined && inside.startsWith(prefix)`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `inside === module`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:333`, Rule, `rest !== undefined`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:333`, Decided, `prefix !== undefined`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:359`, Rule, `leaves`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:20`, Rule, `after === undefined ? name === key : name.startsWith(before) && name.endsWith(after)`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:20`, Decided, `after === undefined`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:20`, Rule, `name.startsWith(before)`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:21`, Decided, `after === undefined`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:22`, Rule, `rest === undefined`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:42`, Rule, `specifier.startsWith(prefix)`
+- [tsx loader](platform.md#TsxLoader), `src/code/platform/tsx-loader.ts:47`, Rule, `file === undefined`
 
 - Decided by: trame
 - Used by: [The manifest written](command-scenarios.md#ManifestWritten), [A project started](command-scenarios.md#ProjectStarted), [The registry filled](command-scenarios.md#RegistryFilled), [Advance](commands.md#Advance), [Start a project](commands.md#Init), [Fill the registry](commands.md#Registry), [Write the manifest](commands.md#WriteManifest), [Assembly](engine.md#Assembly), [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project), [tsx loader](platform.md#TsxLoader)
@@ -250,6 +281,77 @@ Where a Trame project keeps its sources, its documents, its outputs; what its fi
 | runExtension | .json |
 | launcher | trame.sh |
 
+Decides 68 branches of the code:
+
+- [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
+- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:405`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
+- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:408`, Rule, `!read`
+- [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:443`, Rule, `c.published`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:302`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:305`, Rule, `lock.packages`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:306`, Rule, `path.startsWith(under)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:320`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:323`, Rule, `e.seal !== undefined && deps.signatures.seal({ ...e }) !== e.seal`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:327`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:390`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:391`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:407`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:409`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:411`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:413`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:415`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:561`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1214`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1215`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1254`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1255`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1260`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1364`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1365`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1381`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1386`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1397`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1400`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1401`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1408`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1416`, Rule, `judge`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:74`, Rule, `lock.published[refOf(node)] === undefined`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:88`, Rule, `!exists(root)`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:104`, Rule, `refused.length`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:109`, Rule, `!node`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:122`, Rule, `lock.migrations`
+- [Lock](engine.md#Lock), `src/code/engine/lock.ts:127`, Rule, `lock.published[ref] !== undefined || !parts.length`
+- [Project](engine.md#Project), `src/code/engine/project.ts:87`, Rule, `existsSync(file)`
+- [Project](engine.md#Project), `src/code/engine/project.ts:93`, Rule, `raw.libraries`
+- [Project](engine.md#Project), `src/code/engine/project.ts:95`, Rule, `deps.values.isText(at)`
+- [Project](engine.md#Project), `src/code/engine/project.ts:97`, Rule, `entry.at !== undefined`
+- [Project](engine.md#Project), `src/code/engine/project.ts:101`, Rule, `entry.path`
+- [Project](engine.md#Project), `src/code/engine/project.ts:102`, Rule, `entry.version === undefined`
+- [Project](engine.md#Project), `src/code/engine/project.ts:109`, Rule, `own === names.name || libraries.some((lib) => lib.name === own)`
+- [Project](engine.md#Project), `src/code/engine/project.ts:115`, Rule, `name === undefined`
+- [Project](engine.md#Project), `src/code/engine/project.ts:116`, Rule, `deps.values.isText(pinned)`
+- [Views](engine.md#Views), `src/code/engine/views.ts:163`, Rule, `opts.perNode === false && inst.arg.node`
+- [Views](engine.md#Views), `src/code/engine/views.ts:177`, Rule, `inst.arg.node?.ref`
+- [Views](engine.md#Views), `src/code/engine/views.ts:185`, Rule, `written.notSerial`
+- [Views](engine.md#Views), `src/code/engine/views.ts:186`, Rule, `written.unknownBlock !== undefined`
+- [Views](engine.md#Views), `src/code/engine/views.ts:188`, Rule, `opts.twice && !same([JSON.stringify({ ...document, ...run() }), JSON.stringify({ ...document, ...out })])`
+- [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:29`, Rule, `!reading.existsSync(file)`
+- [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:34`, Rule, `!existsSync(join(up, layout.configuration))`
+- [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:35`, Rule, `relative(up, root).split(sep).includes(layout.sources)`
+- [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:49`, Rule, `dir === undefined`
+- [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:54`, Rule, `file === undefined || !existsSync(file)`
+- [Runs kept on disk](platform.md#RunsOnDisk), `src/code/platform/runs-on-disk.ts:62`, Rule, `file === undefined || dir === undefined`
+- [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:48`, Rule, `read(join(root, layout.configuration))`
+- [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:54`, Rule, `values.isText(pinned)`
+- [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:82`, Rule, `lib !== undefined && locked(lib.home)`
+- [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:103`, Rule, `generationLock !== undefined && generationLock !== repositoryLock`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:326`, Rule, `reading.existsSync(deps.paths.join(dir, deps.layout.configuration))`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:341`, Rule, `project === undefined`
+- [Syntax reader](syntax.md#SyntaxReader), `src/code/syntax/reader.ts:344`, Rule, `known`
+
 - Decided by: trame
 - Used by: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A component assembled](command-scenarios.md#ComponentAssembled), [Declarations published](command-scenarios.md#DeclarationsPublished), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [Advance](commands.md#Advance), [An amendment prepared](commands.md#Amending), [Audit the packages](commands.md#Audit), [Start a project](commands.md#Init), [Preparation](commands.md#Preparation), [Fill the registry](commands.md#Registry), [Release a version](commands.md#Release), [What a project takes, written](commands.md#Taking), [Write the manifest](commands.md#WriteManifest), [The installer installs what a manifest names and writes its lockfile](doctor.md#InstallerAnswers), [Assembly](engine.md#Assembly), [Compilation API](engine.md#CompilationApi), [Compiler](engine.md#Compiler), [The fingerprint of an engine](engine.md#EngineFingerprint), [Graph](engine.md#GraphApi), [Laws](engine.md#Laws), [Lock](engine.md#Lock), [Payload](engine.md#PayloadBuilder), [Project](engine.md#Project), [Views](engine.md#Views), [Watching a project](engine.md#Watching), [Wiring](engine.md#Wiring), [Packages from the local registry](platform.md#LocalRegistry), [No installer in test](platform.md#NoInstallsInTest), [Runs kept on disk](platform.md#RunsOnDisk), [The graph as before](scenarios.md#GraphLikeBefore), [Advance](sdlc.md#AdvanceAGeneration), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [How a version is carried across Trame's repository](sdlc.md#OurPropagation), [How Trame's pull requests are opened](sdlc.md#OurPullRequests), [How Trame's site is made](sdlc.md#OurSite), [Evidence of the SDLC](shipping.md#SdlcEvidence), [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), [Syntax reader](syntax.md#SyntaxReader), [Terraform writer](terraform.md#TerraformWriter)
 
@@ -265,6 +367,11 @@ How a body names the prelude's public API (trame/kernel), the only module it may
 |---|---|
 | directory | /trame/ |
 | endings | /trame/kernel, /trame/kernel.ts, /trame/kernel.js, #trame/kernel |
+
+Decides 2 branches of the code:
+
+- [Static reading](engine.md#StaticAnalysis), `src/code/engine/static-analysis.ts:437`, Rule, `typeOnly || own(module)`
+- [Checks of a body](syntax.md#BodyChecks), `src/code/syntax/checks.ts:48`, Rule, `i.typeOnly || isPrelude(i.module)`
 
 - Decided by: trame
 - Used by: [Laws](engine.md#Laws), [Static reading](engine.md#StaticAnalysis), [Checks of a body](syntax.md#BodyChecks)
@@ -331,6 +438,10 @@ Where the views of each group come in the list of documents: the documents of th
 | 2 | figure |
 | 3 | summary |
 | 4 | node |
+
+Decides 1 branch of the code:
+
+- [Views](engine.md#Views), `src/code/engine/views.ts:81`, Decided, `groupRank(a.group) - groupRank(b.group) || (a.order ?? deps.rank) - (b.order ?? deps.rank)`
 
 - Decided by: trame
 - Used by: [Views](engine.md#Views)

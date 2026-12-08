@@ -330,6 +330,10 @@ On GitHub, a workflow keeps the evidence of a shipment in an artefact named afte
 | joint | - |
 | word | evidence |
 
+Decides 1 branch of the code:
+
+- [GitHub's command line, for runs](#GitHubCliRuns), `src/code/tooling/github-cli-runs.ts:31`, Rule, `!(await ends([gh.run, gh.download, run, gh.repo, repository, gh.pattern, pattern, gh.dir, dir]))`
+
 - Decided by: trame
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
 - Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [GitHub's command line, for runs](#GitHubCliRuns)
@@ -475,6 +479,31 @@ The branch a person works on in the repository: which it is, pushed, and what it
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 22 branches of the code:
+
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:16`, Answer, `branch === undefined`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Rule, `number === undefined`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Answer, `branch`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:19`, Rule, `!read`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:20`, Rule, `!read.open`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:24`, Rule, `runs === undefined`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:25`, Rule, `counts.isEmpty(runs)`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:27`, Data, `counts.any(failed)`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:29`, Data, `counts.any(running)`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:32`, Rule, `(await pulls.files(repository, number))`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:36`, Rule, `!(await pulls.merge(repository, number, method))`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `branch === read.head`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `(await branches.update(read.base))`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:14`, Answer, `branch === undefined`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:15`, Rule, `branch === base`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:16`, Answer, `!(await branches.push(branch))`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:18`, Rule, `changed === undefined`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:28`, Answer, `p`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:32`, Rule, `found`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:33`, Rule, `!made`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:34`, Rule, `found`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:38`, Rule, `(await pulls.mergeOnceItHolds(repository, made.number, method))`
+
 - Owner: trame
 - Effects: asynchronous, network, process, write
 - Used by: [Merge a pull request](commands.md#MergePullRequest), [Open a pull request](commands.md#OpenPullRequest)
@@ -540,6 +569,10 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 
+Decides 1 branch of the code:
+
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:37`, Answer, `kept`
+
 - Owner: trame
 - Used by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow), [Open a pull request](commands.md#OpenPullRequest), [Merged by a person, played](scenarios.md#MergedByAPersonPlayed), [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed), [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed)
 - Implemented by: [Merged by a person](#MergedByAPerson), [Merged once it holds, unless people decided](#MergedUnlessDecided), [Merged when it holds](#MergedWhenItHolds)
@@ -583,6 +616,24 @@ The pull requests of a repository on GitHub: the one a branch has open, one open
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
+
+Decides 15 branches of the code:
+
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Rule, `number === undefined`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:19`, Rule, `!read`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:20`, Rule, `!read.open`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:24`, Rule, `runs === undefined`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:25`, Rule, `counts.isEmpty(runs)`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:27`, Data, `counts.any(failed)`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:29`, Data, `counts.any(running)`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:32`, Rule, `(await pulls.files(repository, number))`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:36`, Rule, `!(await pulls.merge(repository, number, method))`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `branch === read.head`
+- [Merge a pull request](commands.md#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `(await branches.update(read.base))`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:32`, Rule, `found`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:33`, Rule, `!made`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:34`, Rule, `found`
+- [Open a pull request](commands.md#OpenPullRequest), `src/code/commands/open-pull-request.ts:38`, Rule, `(await pulls.mergeOnceItHolds(repository, made.number, method))`
 
 - Owner: trame
 - Effects: asynchronous, network, process
@@ -729,6 +780,16 @@ What a run of a workflow kept, and whether GitHub attests that each file was mad
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 7 branches of the code:
+
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:14`, Rule, `kept === undefined`
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:15`, Rule, `counts.isEmpty(kept)`
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:20`, Data, `first !== undefined`
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:23`, Data, `counts.isEmpty(attested)`
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:28`, Data, `answer.refused !== undefined`
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:29`, Data, `answer.records`
+- [Bring a run back](commands.md#BringBack), `src/code/commands/bring-back.ts:30`, Data, `answer.dossiers`
+
 - Owner: trame
 - Effects: asynchronous, network, process, read, write
 - Used by: [Bring a run back](commands.md#BringBack)
@@ -793,6 +854,10 @@ In a scenario, the branch checked out and what it changes are as the scenario se
 `EnvironmentCompared` · `src/repository.ts:235` · status: **held**
 
 The parts of an environment read back that do not hold as decided: it exists, the same reviewers in any order, and the one branch decided. Nothing when it holds them all.
+
+4 branches:
+
+- Data: 4
 
 - Owner: trame
 - Parameters: `parts` ← [The parts of an environment](#EnvironmentParts)
@@ -859,6 +924,10 @@ GitHub merges a pull request once it holds, when someone asked it to; nothing ke
 
 In a scenario, a pull request opened is numbered after those opened before it, its address the path of its call; one open from a branch is found; a merge asked, or made, is kept. A branch's last commit is named as the branch, and the checks run on it are those the scenario says; a pull request changes the files its branch changes, as the scenario says them too.
 
+4 branches:
+
+- Data: 4
+
 - Owner: trame
 - Parameters: `repos` ← [GitHub's API for a repository](#GitHubRepositoryApi) · `api` ← [GitHub's API for pull requests](#GitHubPullRequestsApi) · `texts` ← [Texts](algebra.md#Texts)
 - Body: inline, in the declaration
@@ -875,6 +944,10 @@ In a scenario, a pull request opened is numbered after those opened before it, i
 
 The parts of the settings a repository read back does not hold: it offers the one method decided and no other, the automatic merge and the deletion of merged branches as decided, its branch protected, as many approvals, the same checks in any order, up to date as decided, and its pages as decided when they were read. Nothing when it holds them all.
 
+3 branches:
+
+- Data: 3
+
 - Owner: trame
 - Parameters: `parts` ← [The parts of a repository's settings](#RepositoryParts)
 - Body: inline, in the declaration
@@ -890,6 +963,10 @@ The parts of the settings a repository read back does not hold: it offers the on
 `RepositoryInMemory` · `src/repository.ts:403` · status: **held**
 
 In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said, the pages as said; reading gives back what the repository is, protected by nothing until something was applied or set, its pages only when asked; an environment set is read back as set, none before.
+
+2 branches:
+
+- Data: 2
 
 - Owner: trame
 - Body: inline, in the declaration
@@ -925,6 +1002,10 @@ In a scenario, a run kept what the scenario says it kept; a run never kept canno
 
 gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of whoever runs it.
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
 - Parameters: `auto` ← [GitHub's ways of asking a merge once it holds](#GitHubAutoMerge) · `repos` ← [GitHub's API for a repository](#GitHubRepositoryApi) · `methods` ← [How GitHub merges a pull request](#MergeMethods) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus)
 - Body: `./code/tooling/auto-merge-by-github-cli.ts` (typescript)
@@ -951,6 +1032,11 @@ The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_
 
 Asks Git, in the directory the program runs in: the branch checked out, pushed to its remote, the files it changes since it parted from another as the remote has it.
 
+6 branches:
+
+- Data: 3
+- Own workings: 3
+
 - Owner: trame
 - Parameters: `git` ← [Git's command line](#GitCommandLine) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `texts` ← [Texts](algebra.md#Texts) · `file` ← [Text file](text.md#TextFile)
 - Body: `./code/tooling/git-cli-branches.ts` (typescript)
@@ -963,6 +1049,10 @@ Asks Git, in the directory the program runs in: the branch checked out, pushed t
 `GitHubCliPullRequests` · `src/repository.ts:686`
 
 Lists the pull requests a branch has open and opens one by gh api (REST), with the token of whoever runs it; asks the merge once it holds through the automatic merge chosen where it runs.
+
+17 branches:
+
+- Data: 17
 
 - Owner: trame
 - Parameters: `repos` ← [GitHub's API for a repository](#GitHubRepositoryApi) · `api` ← [GitHub's API for pull requests](#GitHubPullRequestsApi) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes) · `merging` ← [The automatic merge](#AutoMerge)
@@ -978,6 +1068,11 @@ Lists the pull requests a branch has open and opens one by gh api (REST), with t
 
 Applies the settings by gh api, with the token of whoever runs it: the merge methods, the automatic merge and the deletion of merged branches; the ruleset named after the branch, created or replaced, whose rule of pull requests asks nothing but the approvals decided (GitHub's defaults otherwise); the pages built by a workflow, created or replaced. Reads back the repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is answered.
 
+23 branches:
+
+- Data: 21
+- Own workings: 2
+
 - Owner: trame
 - Parameters: `api` ← [GitHub's API for a repository](#GitHubRepositoryApi) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `methods` ← [How GitHub merges a pull request](#MergeMethods) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes)
 - Body: `./code/tooling/github-cli-repository.ts` (typescript)
@@ -991,6 +1086,11 @@ Applies the settings by gh api, with the token of whoever runs it: the merge met
 `GitHubCliRuns` · `src/repository.ts:891`
 
 Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory.
+
+3 branches:
+
+- Rule: 1
+- Own workings: 2
 
 - Owner: trame
 - Parameters: `gh` ← [GitHub's runs and attestations](#GitHubRunsCli) · `named` ← [The artefact that keeps a shipment's evidence](#EvidenceArtefacts) · `sha` ← [SHA-256](algorithms.md#Sha256) · `cli` ← [Node.js command line and child processes](system.md#NodeCli) · `events` ← [Node.js events](system.md#NodeEvents) · `exit` ← [Exit status](system.md#ExitStatus) · `encodings` ← [Node.js character encodings](system.md#NodeEncodings) · `texts` ← [Texts](algebra.md#Texts)

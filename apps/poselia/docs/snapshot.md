@@ -867,10 +867,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 154
+- Version: 155
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g154
+- Its path: ../../generations/g155
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.44.0
+- Version: 0.45.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.44.0
+- Its path: ../../std/releases/0.45.0
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -1666,7 +1666,7 @@ Artefact · `PageFile` · **unknown**
 
 ### The preview's script
 
-Artefact · `PreviewScript` · **held**
+Artefact · `PreviewScript` · **unknown**
 
 - Owner: ghalaax
 - Path: scripts/ship-preview.sh

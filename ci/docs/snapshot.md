@@ -322,10 +322,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 154
+- Version: 155
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g154
+- Its path: ../generations/g155
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
@@ -401,6 +401,18 @@ Release · `R0_12_0`
 - Released on: 2026-12-05
 - What changes: A workflow publishes the repository's site on GitHub Pages (pages: true), its address recorded as evidence
 - Fingerprint: cf9a67cacb3a4113
+- Language: shared
+- Serves: Each place is a writer, A shipment runs elsewhere as it runs here
+
+### Version 0.13.0
+
+Release · `R0_13_0`
+
+- Released by: trame
+- Version: 0.13.0
+- Released on: 2026-12-08
+- What changes: The writer asks the project's way of merging (std's Merging) what keeps GitHub from merging a pull request; MergeWays is gone
+- Fingerprint: 44cc2ad23ae3dd1e
 - Language: shared
 - Serves: Each place is a writer, A shipment runs elsewhere as it runs here
 
@@ -530,7 +542,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: ../.github/workflows/ci-pull-request.yml
@@ -558,7 +570,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -631,9 +643,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.44.0
+- Version: 0.45.0
 - How it joins the graph: library
-- Its path: ../std/releases/0.44.0
+- Its path: ../std/releases/0.45.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

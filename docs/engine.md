@@ -10,13 +10,17 @@
 
 ### Files an editor leaves
 
-`EditorLeftovers` · `src/engine.ts:482`
+`EditorLeftovers` · `src/engine.ts:484`
 
 The endings of the files an editor leaves while it saves (a backup, a swap file, a temporary file): they change nothing a build reads, and nobody follows them.
 
 | Case | Value |
 |---|---|
 | endings | ~, .swp, .tmp |
+
+Decides 1 branch of the code:
+
+- [Watching a project](#Watching), `src/code/engine/watching.ts:27`, Decided, `!deps.leftovers.endings.some((ending) => path.endsWith(ending))`
 
 - Decided by: trame
 - Used by: [Watching a project](#Watching)
@@ -25,11 +29,15 @@ The endings of the files an editor leaves while it saves (a backup, a swap file,
 
 ### Length of a fingerprint
 
-`Fingerprint` · `src/engine.ts:218`
+`Fingerprint` · `src/engine.ts:219`
 
 How many hexadecimal characters of the SHA-256 digest a lock keeps to fingerprint a declaration: 64 bits.
 
 - Value: 16
+
+Decides 1 branch of the code:
+
+- [Advance](commands.md#Advance), `src/code/commands/advance.ts:332`, Rule, `!existsSync(archived)`
 
 - Decided by: trame
 - Used by: [Advance](commands.md#Advance), [Release a version](commands.md#Release), [The fingerprint of an engine](#EngineFingerprint)
@@ -38,7 +46,7 @@ How many hexadecimal characters of the SHA-256 digest a lock keeps to fingerprin
 
 ### What tells a project's runs apart
 
-`KeptRunsScope` · `src/engine.ts:292`
+`KeptRunsScope` · `src/engine.ts:294`
 
 A run kept (a scenario played) is given back while what it ran and the files the project reads are as they were: every file under its root, its libraries, its kinds and its views, but those of the directories named here. The packages installed are told by the lockfile, which is read; the repository's history is not the project; Trame's own links and runs are what it writes itself; a frozen generation is written once, with the pin that names it. On disk, the newest runs are kept, so many and no more.
 
@@ -46,6 +54,10 @@ A run kept (a scenario played) is given back while what it ran and the files the
 |---|---|
 | skipped | node_modules, .git, .trame, generations |
 | kept | 10000 |
+
+Decides 1 branch of the code:
+
+- [The runs of a project](#ProjectRuns), `src/code/engine/kept-runs.ts:47`, Rule, `skipped.has(entry.name) || left.has(path)`
 
 - Decided by: trame
 - Rejected: The code each run wires, alone, a scenario reads files besides the code it runs (the example's documents, Poselia's evidence): kept by its code alone, it would say what the files no longer say; The time each file was changed, a build writes again files that do not change, and an advance rewrites the example's documents as they were: every run would be played again
@@ -55,7 +67,7 @@ A run kept (a scenario played) is given back while what it ran and the files the
 
 ### The days of history a page offers
 
-`PageHistory` · `src/engine.ts:442`
+`PageHistory` · `src/engine.ts:444`
 
 Besides the dates where the graph changes, an export offers the last days something was given (a version released, evidence recorded), each with what was proven by then, judged as it was given: the most recent, so many. Each date is a compilation; its documents and figures that differ from today's but for the date are carried once more, without the views of each node, the snapshot and the outputs for tools.
 
@@ -71,7 +83,7 @@ Besides the dates where the graph changes, an export offers the last days someth
 
 ### Options of the static reading
 
-`TypeScriptOptions` · `src/engine.ts:181`
+`TypeScriptOptions` · `src/engine.ts:182`
 
 The ambient types the TypeScript compiler loads to read the project: Node's (the package
 
@@ -88,7 +100,7 @@ The ambient types the TypeScript compiler loads to read the project: Node's (the
 
 ### The laws are requirements
 
-`LawsAreRequirements` · `src/engine.ts:370` · status: **held**
+`LawsAreRequirements` · `src/engine.ts:372` · status: **held**
 
 Each law of the kinds and the views is a requirement of the module laws: a pure rule, with its acceptance criteria. The functions "Laws" and "Views" observe a kind on nodes drawn at random, or a view on the graph, and ask the rule whether what they saw keeps the law; they phrase what breaks it.
 
@@ -109,7 +121,7 @@ Consequences: A law reads in the graph as a requirement, refines the goal it ser
 
 ### The language receives the graph's values
 
-`TheLanguageReceivesTheGraph` · `src/engine.ts:352` · status: **held**
+`TheLanguageReceivesTheGraph` · `src/engine.ts:354` · status: **held**
 
 The kinds and the views are files, not nodes: what they write is given to them by the engine, from the graph.
 
@@ -132,12 +144,18 @@ Consequences: The engine gives them the graph's values through the graph they re
 
 ### Assembly
 
-`Assembly` · `src/engine.ts:503` · status: **held**
+`Assembly` · `src/engine.ts:505` · status: **held**
 
 The plan of a component for an environment, written as a program by the driver of its language.
 
+53 branches:
+
+- Data: 47
+- Answer: 3
+- Own workings: 3
+
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `wiring` ← [Wiring](#Wiring) · `prelude` ← [Prelude](architecture.md#Prelude) · `drivers` ← [Drivers](languages.md#Drivers) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.44.0/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.44.0/docs/languages.md#TypeScript)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `wiring` ← [Wiring](#Wiring) · `prelude` ← [Prelude](architecture.md#Prelude) · `drivers` ← [Drivers](languages.md#Drivers) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript)
 - Body: `./code/engine/assembly.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -149,12 +167,19 @@ The plan of a component for an environment, written as a program by the driver o
 
 ### Compilation API
 
-`CompilationApi` · `src/engine.ts:400` · status: **held**
+`CompilationApi` · `src/engine.ts:402` · status: **held**
 
 What a view receives: the graph, plus the holes, the claims, the overlaps, the card of a node.
 
+111 branches:
+
+- Rule: 3
+- Data: 96
+- Answer: 3
+- Own workings: 9
+
 - Owner: trame
-- Parameters: `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `rank` ← [Default rank](conventions.md#DefaultRank) · `positions` ← [Positions](#Positions) · `references` ← [References](#References) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `punctuation` ← [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation) · `ids` ← [Names of the documents](../libs/documents/releases/0.7.0/docs/rendering.md#DocumentIds) · `layout` ← [Project layout](conventions.md#Layout) · `uri` ← [URI](../std/releases/0.44.0/docs/web.md#Uri) · `messages` ← [Messages of the views](messages.md#ViewMessages) · `pipeline` ← [A shipment's pipeline](#ShipmentPipeline) · `units` ← [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units) · `line` ← [Trame's commands](conventions.md#TrameCommands)
+- Parameters: `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `rank` ← [Default rank](conventions.md#DefaultRank) · `positions` ← [Positions](#Positions) · `references` ← [References](#References) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `punctuation` ← [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation) · `ids` ← [Names of the documents](../libs/documents/releases/0.7.0/docs/rendering.md#DocumentIds) · `layout` ← [Project layout](conventions.md#Layout) · `uri` ← [URI](../std/releases/0.45.0/docs/web.md#Uri) · `messages` ← [Messages of the views](messages.md#ViewMessages) · `pipeline` ← [A shipment's pipeline](#ShipmentPipeline) · `units` ← [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units) · `line` ← [Trame's commands](conventions.md#TrameCommands)
 - Body: `./code/engine/compilation-api.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -166,29 +191,40 @@ What a view receives: the graph, plus the holes, the claims, the overlaps, the c
 
 ### Compiler
 
-`Compiler` · `src/engine.ts:272` · status: **held**
+`Compiler` · `src/engine.ts:273` · status: **held**
 
 Loads the project once (the code of each node fingerprinted), then compiles it at a date: frozen graph, claims, resolution, consolidated graph, evaluation, statuses, holes.
 
+283 branches:
+
+- Rule: 35
+- Data: 198
+- Answer: 27
+- Own workings: 23
+
 - Owner: trame
-- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `specifiers` ← [Node.js module specifiers](../std/releases/0.44.0/docs/system.md#NodeModuleSpecifiers) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `cycles` ← [Cycles](#Cycles) · `references` ← [References](#References) · `positions` ← [Positions](#Positions) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `analysis` ← [Static reading](#StaticAnalysis) · `project` ← [Project](#Project) · `graph` ← [Graph](#GraphApi) · `wiring` ← [Wiring](#Wiring) · `drivers` ← [Drivers](languages.md#Drivers) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `fingerprints` ← [Fingerprints](#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.3.0/docs/seals.md#Signatures) · `engines` ← [The fingerprint of an engine](#EngineFingerprint) · `runs` ← [Runs kept](architecture.md#KeptRuns) · `platform` ← [What the platform may do](../libs/judgment/releases/0.3.0/docs/effects.md#PlatformEffects) · `names` ← [The language's names](conventions.md#LanguageNames) · `packages` ← [Where a package comes from](../std/releases/0.44.0/docs/tooling.md#PackageSources) · `judged` ← [Judged harder](#JudgedHarder) · `answeredByQueries` ← [What a check answered by a query reads](syntax.md#AnsweredByQueries) · `analyses` ← [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) · `captures` ← [Captures](syntax.md#Captures)
+- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `cycles` ← [Cycles](#Cycles) · `references` ← [References](#References) · `positions` ← [Positions](#Positions) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `analysis` ← [Static reading](#StaticAnalysis) · `project` ← [Project](#Project) · `graph` ← [Graph](#GraphApi) · `wiring` ← [Wiring](#Wiring) · `drivers` ← [Drivers](languages.md#Drivers) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `fingerprints` ← [Fingerprints](#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.3.0/docs/seals.md#Signatures) · `engines` ← [The fingerprint of an engine](#EngineFingerprint) · `runs` ← [Runs kept](architecture.md#KeptRuns) · `platform` ← [What the platform may do](../libs/judgment/releases/0.3.0/docs/effects.md#PlatformEffects) · `names` ← [The language's names](conventions.md#LanguageNames) · `packages` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) · `judged` ← [Judged harder](#JudgedHarder) · `answeredByQueries` ← [What a check answered by a query reads](syntax.md#AnsweredByQueries) · `analyses` ← [What the engine's analyses answer](syntax.md#AnalysesOfTheEngine) · `captures` ← [Captures](syntax.md#Captures) · `classing` ← [How a branch is classed](branches.md#BranchClassing) · `code` ← [The branches of code](branches.md#BranchesOfCode)
 - Body: `./code/engine/compiler.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Verified by: [A library carries kinds](command-scenarios.md#KindsCarried), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The described engine compiles the example](scenarios.md#CompileExample)
-- Used by: [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A command of the project, or a view](commands.md#CommandOrView), [Preparation](commands.md#Preparation), [Test the laws](commands.md#TestKinds), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [The described engine compiles the example](scenarios.md#CompileExample), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [The laws of the kinds hold](scenarios.md#KindLaws)
+- Verified by: [A library carries kinds](command-scenarios.md#KindsCarried), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample)
+- Used by: [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A command of the project, or a view](commands.md#CommandOrView), [Preparation](commands.md#Preparation), [Test the laws](commands.md#TestKinds), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [The laws of the kinds hold](scenarios.md#KindLaws)
 - Applies: [Who acts is declared](principles.md#ActorsDeclared), [A change to a node is a claim](principles.md#ChangesAreClaims), [A literal in a body is an error](principles.md#EveryLiteralDeclared), [The graph: the description of a product](principles.md#GraphLayer), [A key is made of its parts](principles.md#KeysOfParts), [A library is a Trame project, imported by path](principles.md#LibrariesAreProjects), [Code holds no hidden decision](principles.md#NoHiddenDecision), [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore), [A literal in a kind or a view is an error](principles.md#NoLiteralInTheLanguage), [An undecided value blocks; it does not crash](principles.md#UndecidedBlocks)
 
 <a id="Cycles"></a>
 
 ### Cycles
 
-`Cycles` · `src/engine.ts:125` · status: **held**
+`Cycles` · `src/engine.ts:126` · status: **held**
 
 Finds the cycles of a relation with a depth-first search: the vertices from which the search closes one.
 
+3 branches:
+
+- Data: 3
+
 - Owner: trame
-- Parameters: `search` ← [Depth-first search](../std/releases/0.44.0/docs/algorithms.md#DepthFirstSearch)
+- Parameters: `search` ← [Depth-first search](../std/releases/0.45.0/docs/algorithms.md#DepthFirstSearch)
 - Body: `./code/engine/cycles.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Compiler](#Compiler), [EngineReckons](scenarios.md#EngineReckons)
@@ -198,12 +234,18 @@ Finds the cycles of a relation with a depth-first search: the vertices from whic
 
 ### Date bundle
 
-`DateBundle` · `src/engine.ts:470` · status: **held**
+`DateBundle` · `src/engine.ts:472` · status: **held**
 
 Compiles the graph at each date where it can change, in a fresh process: the engine relaunches itself.
 
+5 branches:
+
+- Data: 2
+- Answer: 1
+- Own workings: 2
+
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `events` ← [Node.js events](../std/releases/0.44.0/docs/system.md#NodeEvents) · `clock` ← [Clock](architecture.md#Clock) · `currentProcess` ← [Process](architecture.md#Process) · `exitStatus` ← [Exit status](../std/releases/0.44.0/docs/system.md#ExitStatus) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the outputs](messages.md#OutputMessages)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `clock` ← [Clock](architecture.md#Clock) · `currentProcess` ← [Process](architecture.md#Process) · `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the outputs](messages.md#OutputMessages)
 - Body: `./code/engine/date-bundle.ts` (typescript)
 - Effects: process, read, terminal, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -214,12 +256,16 @@ Compiles the graph at each date where it can change, in a fresh process: the eng
 
 ### The fingerprint of an engine
 
-`EngineFingerprint` · `src/engine.ts:243` · status: **held**
+`EngineFingerprint` · `src/engine.ts:244` · status: **held**
 
 Each file with its SHA-256, as a generation keeps them: what its origin says (its programs, its graph and its code), and the engine itself, as evidence names it (its graph and its code, and its libraries': its programs say the day of their graph). The advance records the second beside a generation it freezes (engine.json); the engine that runs knows its own from where its program is (its generation's record, or its repository's files for a candidate). Evidence a program of the engine records carries it: it holds while the project pins that engine.
 
+8 branches:
+
+- Data: 8
+
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `language` ← [TypeScript](../std/releases/0.44.0/docs/languages.md#TypeScript) · `project` ← [Project](#Project) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.44.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `fingerprint` ← [Length of a fingerprint](#Fingerprint) · `json` ← [JSON formatting](../std/releases/0.44.0/docs/text.md#JsonFormatting) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `advancement` ← [What an advance assembles](generations.md#Advancement) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) · `project` ← [Project](#Project) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `fingerprint` ← [Length of a fingerprint](#Fingerprint) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes)
 - Body: `./code/engine/engine-fingerprint.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -230,9 +276,13 @@ Each file with its SHA-256, as a generation keeps them: what its origin says (it
 
 ### Fingerprints
 
-`Fingerprints` · `src/engine.ts:148` · status: **held**
+`Fingerprints` · `src/engine.ts:149` · status: **held**
 
 The fingerprint of a value, enough to see that it changed: what a review saw, compared with what is there now. Its JSON with the keys in order, hashed into 32 bits, in hexadecimal.
+
+3 branches:
+
+- Data: 3
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -241,7 +291,7 @@ The fingerprint of a value, enough to see that it changed: what a review saw, co
 | `pad` | `0` | What pads them on the left |
 
 - Owner: trame
-- Parameters: `hash` ← [Multiplicative hashing](../std/releases/0.44.0/docs/algorithms.md#MultiplicativeHash) · `ecma` ← [ECMAScript](../std/releases/0.44.0/docs/ecmascript.md#EcmaScript) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts)
+- Parameters: `hash` ← [Multiplicative hashing](../std/releases/0.45.0/docs/algorithms.md#MultiplicativeHash) · `ecma` ← [ECMAScript](../std/releases/0.45.0/docs/ecmascript.md#EcmaScript) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts)
 - Body: `./code/engine/fingerprints.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Compiler](#Compiler), [Graph](#GraphApi), [EngineReckons](scenarios.md#EngineReckons), [Evidence of the SDLC](shipping.md#SdlcEvidence)
@@ -252,12 +302,12 @@ The fingerprint of a value, enough to see that it changed: what a review saw, co
 
 ### Pseudo-random generator
 
-`Generator` · `src/engine.ts:136` · status: **held**
+`Generator` · `src/engine.ts:137` · status: **held**
 
 A reproducible sequence of numbers from a seed: the laws draw their test nodes with it.
 
 - Owner: trame
-- Parameters: `mulberry` ← [Mulberry32](../std/releases/0.44.0/docs/algorithms.md#Mulberry32) · `hash` ← [Multiplicative hashing](../std/releases/0.44.0/docs/algorithms.md#MultiplicativeHash) · `ecma` ← [ECMAScript](../std/releases/0.44.0/docs/ecmascript.md#EcmaScript) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts)
+- Parameters: `mulberry` ← [Mulberry32](../std/releases/0.45.0/docs/algorithms.md#Mulberry32) · `hash` ← [Multiplicative hashing](../std/releases/0.45.0/docs/algorithms.md#MultiplicativeHash) · `ecma` ← [ECMAScript](../std/releases/0.45.0/docs/ecmascript.md#EcmaScript) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Body: `./code/engine/generator.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Graph](#GraphApi), [Laws](#Laws), [EngineReckons](scenarios.md#EngineReckons)
@@ -267,12 +317,18 @@ A reproducible sequence of numbers from a seed: the laws draw their test nodes w
 
 ### Graph
 
-`GraphApi` · `src/engine.ts:164` · status: **held**
+`GraphApi` · `src/engine.ts:165` · status: **held**
 
 The traversal API: read-only views on the nodes, queries, the edges, recorded reading.
 
+66 branches:
+
+- Data: 63
+- Answer: 2
+- Own workings: 1
+
 - Owner: trame
-- Parameters: `prelude` ← [Prelude](architecture.md#Prelude) · `syntax` ← [Trame references](../std/releases/0.44.0/docs/engine.md#ReferenceSyntax) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `lists` ← [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists) · `dates` ← [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates) · `punctuation` ← [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation) · `positions` ← [Positions](#Positions) · `references` ← [References](#References) · `iso` ← [ISO 8601 dates](../std/releases/0.44.0/docs/measures.md#Iso8601) · `file` ← [Text file](../std/releases/0.44.0/docs/text.md#TextFile) · `settings` ← [Settings of the documents](documents.md#LanguageSettings) · `generator` ← [Pseudo-random generator](#Generator) · `structureDraws` ← [Values drawn by the laws of a structure](product.md#StructureDraws) · `layout` ← [Project layout](conventions.md#Layout) · `typescript` ← [TypeScript](../std/releases/0.44.0/docs/languages.md#TypeScript) · `versions` ← [Order of versions](packages.md#VersionOrder) · `units` ← [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units) · `visible` ← [Visible text](documents.md#VisibleText) · `fingerprints` ← [Fingerprints](#Fingerprints)
+- Parameters: `prelude` ← [Prelude](architecture.md#Prelude) · `syntax` ← [Trame references](../std/releases/0.45.0/docs/engine.md#ReferenceSyntax) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `lists` ← [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists) · `dates` ← [Dates](../libs/documents/releases/0.7.0/docs/language.md#Dates) · `punctuation` ← [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation) · `positions` ← [Positions](#Positions) · `references` ← [References](#References) · `iso` ← [ISO 8601 dates](../std/releases/0.45.0/docs/measures.md#Iso8601) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `settings` ← [Settings of the documents](documents.md#LanguageSettings) · `generator` ← [Pseudo-random generator](#Generator) · `structureDraws` ← [Values drawn by the laws of a structure](product.md#StructureDraws) · `layout` ← [Project layout](conventions.md#Layout) · `typescript` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) · `versions` ← [Order of versions](packages.md#VersionOrder) · `units` ← [Values with their units](../libs/documents/releases/0.7.0/docs/language.md#Units) · `visible` ← [Visible text](documents.md#VisibleText) · `fingerprints` ← [Fingerprints](#Fingerprints)
 - Body: `./code/engine/graph.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -284,9 +340,14 @@ The traversal API: read-only views on the nodes, queries, the edges, recorded re
 
 ### Judged harder
 
-`JudgedHarder` · `src/engine.ts:260` · status: **held**
+`JudgedHarder` · `src/engine.ts:261` · status: **held**
 
 A project judges harder than the language, never softer (C4, since g112): for each of the project's problems, the severity its way of judging answers (the realization of std's Hardening a binding chooses where its build evaluates) is kept when it is harder, with the one the language gave. A way that would lower a problem, answers what is no severity, or fails, is a problem of the project's judgment, and the language's severity stays.
+
+6 branches:
+
+- Data: 5
+- Answer: 1
 
 - Owner: trame
 - Parameters: `severityOrder` ← [Sort problems by severity](product.md#SeverityOrder) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages)
@@ -299,12 +360,20 @@ A project judges harder than the language, never softer (C4, since g112): for ea
 
 ### Laws
 
-`Laws` · `src/engine.ts:320` · status: **held**
+`Laws` · `src/engine.ts:322` · status: **held**
 
 Tests each kind on nodes drawn at random, and its resolution on sets of claims; checks the imports.
 
+73 branches:
+
+- Rule: 14
+- Data: 41
+- Decided: 2
+- Answer: 9
+- Own workings: 7
+
 - Owner: trame
-- Parameters: `kept` ← [Results kept](architecture.md#KeptResults) · `drivers` ← [Drivers](languages.md#Drivers) · `preludeApi` ← [The prelude's public API](conventions.md#PreludeApi) · `specifiers` ← [Node.js module specifiers](../std/releases/0.44.0/docs/system.md#NodeModuleSpecifiers) · `layout` ← [Project layout](conventions.md#Layout) · `samples` ← [Nodes drawn per kind](product.md#SampleCount) · `claimSets` ← [Claim sets](product.md#ClaimSets) · `generator` ← [Pseudo-random generator](#Generator) · `owners` ← [Owners drawn at random](product.md#SampledOwners) · `sampled` ← [Values drawn by the laws](product.md#SampledValues) · `iso` ← [ISO 8601 dates](../std/releases/0.44.0/docs/measures.md#Iso8601) · `references` ← [References](#References) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `project` ← [Project](#Project) · `graph` ← [Graph](#GraphApi) · `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the laws](messages.md#LawMessages) · `declaration` ← [Complete declaration](laws.md#CompleteDeclaration) · `answers` ← [Answers without crashing](laws.md#AnswersWithoutCrashing) · `owned` ← [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) · `coded` ← [A hole says what is wrong by its code](laws.md#HoleHasCode) · `evidence` ← [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) · `same` ← [Same input, same answer](laws.md#SameInputSameAnswer) · `orderFree` ← [The resolution does not depend on the order](laws.md#OrderFree) · `closed` ← [The resolution returns only what it is given](laws.md#ClosedResolution)
+- Parameters: `kept` ← [Results kept](architecture.md#KeptResults) · `drivers` ← [Drivers](languages.md#Drivers) · `preludeApi` ← [The prelude's public API](conventions.md#PreludeApi) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `layout` ← [Project layout](conventions.md#Layout) · `samples` ← [Nodes drawn per kind](product.md#SampleCount) · `claimSets` ← [Claim sets](product.md#ClaimSets) · `generator` ← [Pseudo-random generator](#Generator) · `owners` ← [Owners drawn at random](product.md#SampledOwners) · `sampled` ← [Values drawn by the laws](product.md#SampledValues) · `iso` ← [ISO 8601 dates](../std/releases/0.45.0/docs/measures.md#Iso8601) · `references` ← [References](#References) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `project` ← [Project](#Project) · `graph` ← [Graph](#GraphApi) · `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the laws](messages.md#LawMessages) · `declaration` ← [Complete declaration](laws.md#CompleteDeclaration) · `answers` ← [Answers without crashing](laws.md#AnswersWithoutCrashing) · `owned` ← [A blocking hole has an owner](laws.md#BlockingHoleHasOwner) · `coded` ← [A hole says what is wrong by its code](laws.md#HoleHasCode) · `evidence` ← [Without evidence, the status is unknown](laws.md#UnknownWithoutEvidence) · `same` ← [Same input, same answer](laws.md#SameInputSameAnswer) · `orderFree` ← [The resolution does not depend on the order](laws.md#OrderFree) · `closed` ← [The resolution returns only what it is given](laws.md#ClosedResolution)
 - Body: `./code/engine/laws.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -316,12 +385,17 @@ Tests each kind on nodes drawn at random, and its resolution on sets of claims; 
 
 ### Lock
 
-`Lock` · `src/engine.ts:428` · status: **held**
+`Lock` · `src/engine.ts:430` · status: **held**
 
 trame.lock: the fingerprint of each part of a declaration a publication freezes (what its kind says people decide: chosen, cited, stated), and what the code has done to them since.
 
+23 branches:
+
+- Rule: 7
+- Data: 16
+
 - Owner: trame
-- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `layout` ← [Project layout](conventions.md#Layout) · `json` ← [JSON formatting](../std/releases/0.44.0/docs/text.md#JsonFormatting) · `textFile` ← [Text file](../std/releases/0.44.0/docs/text.md#TextFile) · `references` ← [References](#References) · `codeSpan` ← [Code span](../libs/documents/releases/0.7.0/docs/markdown.md#CodeSpan) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `messages` ← [Messages of the outputs](messages.md#OutputMessages)
+- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `layout` ← [Project layout](conventions.md#Layout) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `textFile` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `references` ← [References](#References) · `codeSpan` ← [Code span](../libs/documents/releases/0.7.0/docs/markdown.md#CodeSpan) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `messages` ← [Messages of the outputs](messages.md#OutputMessages)
 - Body: `./code/engine/lock.ts` (typescript)
 - Effects: read
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -333,12 +407,16 @@ trame.lock: the fingerprint of each part of a declaration a publication freezes 
 
 ### Machine outputs
 
-`MachineOutputs` · `src/engine.ts:415` · status: **held**
+`MachineOutputs` · `src/engine.ts:417` · status: **held**
 
 graph.json and snapshot.json.
 
+18 branches:
+
+- Data: 18
+
 - Owner: trame
-- Parameters: `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `json` ← [JSON formatting](../std/releases/0.44.0/docs/text.md#JsonFormatting) · `positions` ← [Positions](#Positions) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `messages` ← [Messages of the outputs](messages.md#OutputMessages)
+- Parameters: `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `positions` ← [Positions](#Positions) · `prelude` ← [Prelude](architecture.md#Prelude) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `messages` ← [Messages of the outputs](messages.md#OutputMessages)
 - Body: `./code/engine/machine.ts` (typescript)
 - Effects: read
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -350,12 +428,16 @@ graph.json and snapshot.json.
 
 ### Payload
 
-`PayloadBuilder` · `src/engine.ts:456` · status: **held**
+`PayloadBuilder` · `src/engine.ts:458` · status: **held**
 
 The compiled graph in the intermediate format, for the page. It carries the language, so that the page writes dates as the documents do.
 
+7 branches:
+
+- Data: 7
+
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `candidateDates` ← [Candidate dates](product.md#CandidateDates) · `history` ← [The days of history a page offers](#PageHistory) · `iso` ← [ISO 8601 dates](../std/releases/0.44.0/docs/measures.md#Iso8601) · `clock` ← [Clock](architecture.md#Clock) · `machine` ← [Machine outputs](#MachineOutputs) · `views` ← [Views](#Views) · `language` ← [Language](messages.md#Language) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `candidateDates` ← [Candidate dates](product.md#CandidateDates) · `history` ← [The days of history a page offers](#PageHistory) · `iso` ← [ISO 8601 dates](../std/releases/0.45.0/docs/measures.md#Iso8601) · `clock` ← [Clock](architecture.md#Clock) · `machine` ← [Machine outputs](#MachineOutputs) · `views` ← [Views](#Views) · `language` ← [Language](messages.md#Language) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences)
 - Body: `./code/engine/payload.ts` (typescript)
 - Effects: execution, keeps, read, time
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -367,12 +449,12 @@ The compiled graph in the intermediate format, for the page. It carries the lang
 
 ### Positions
 
-`Positions` · `src/engine.ts:109` · status: **held**
+`Positions` · `src/engine.ts:110` · status: **held**
 
 Designates a place in a file as messages do ("file:line"), from what the TypeScript API gives.
 
 - Owner: trame
-- Parameters: `gnu` ← [Positions in a file](../std/releases/0.44.0/docs/text.md#GnuPositions) · `typeScriptApi` ← [TypeScript compiler API](standards.md#TypeScriptApi)
+- Parameters: `gnu` ← [Positions in a file](../std/releases/0.45.0/docs/text.md#GnuPositions) · `typeScriptApi` ← [TypeScript compiler API](standards.md#TypeScriptApi)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Compilation API](#CompilationApi), [Compiler](#Compiler), [Graph](#GraphApi), [Machine outputs](#MachineOutputs), [Static reading](#StaticAnalysis), [EngineReckons](scenarios.md#EngineReckons)
@@ -382,12 +464,17 @@ Designates a place in a file as messages do ("file:line"), from what the TypeScr
 
 ### Project
 
-`Project` · `src/engine.ts:225` · status: **held**
+`Project` · `src/engine.ts:226` · status: **held**
 
 Where the kinds and the views of a project are, and the libraries it imports (trame.json): the language's, from the engine that reads it (since g87), and those the project names besides; whether it names the language as a package.
 
+12 branches:
+
+- Rule: 9
+- Data: 3
+
 - Owner: trame
-- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.44.0/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.44.0/docs/languages.md#TypeScript)
+- Parameters: `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript)
 - Body: `./code/engine/project.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -399,12 +486,17 @@ Where the kinds and the views of a project are, and the libraries it imports (tr
 
 ### The runs of a project
 
-`ProjectRuns` · `src/engine.ts:307` · status: **held**
+`ProjectRuns` · `src/engine.ts:309` · status: **held**
 
 A run kept under the fingerprint of what it ran and of the files the project reads as they are, except those the code of its nodes covers (the fingerprint of what each run wires tells them apart): changing a body plays again only the runs that wire it. Where the runs are kept is a port of its own: in the process, or on disk beyond it.
 
+6 branches:
+
+- Rule: 1
+- Data: 5
+
 - Owner: trame
-- Parameters: `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.44.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `scope` ← [What tells a project's runs apart](#KeptRunsScope) · `store` ← [Where runs are kept](architecture.md#RunStore)
+- Parameters: `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `scope` ← [What tells a project's runs apart](#KeptRunsScope) · `store` ← [Where runs are kept](architecture.md#RunStore)
 - Body: `./code/engine/kept-runs.ts` (typescript)
 - Effects: keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -416,12 +508,16 @@ A run kept under the fingerprint of what it ran and of the files the project rea
 
 ### References
 
-`References` · `src/engine.ts:50` · status: **held**
+`References` · `src/engine.ts:51` · status: **held**
 
 Reads a reference ("module.Identifier") and a path in a field ("value.case"), following the syntax of the language; names a library's module in the graph that imports it ("std/algebra"), and says which library a module belongs to.
 
+8 branches:
+
+- Data: 8
+
 - Owner: trame
-- Parameters: `syntax` ← [Trame references](../std/releases/0.44.0/docs/engine.md#ReferenceSyntax) · `libraryOf` ← [What belongs to a library](libraries.md#LibraryOfAModule) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes)
+- Parameters: `syntax` ← [Trame references](../std/releases/0.45.0/docs/engine.md#ReferenceSyntax) · `libraryOf` ← [What belongs to a library](libraries.md#LibraryOfAModule) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes)
 - Body: inline, in the declaration
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [A published value changed](command-scenarios.md#PublishedValueChanged), [An amendment prepared](commands.md#Amending), [Preparation](commands.md#Preparation), [Compilation API](#CompilationApi), [Compiler](#Compiler), [Graph](#GraphApi), [Laws](#Laws), [Lock](#Lock), [Static reading](#StaticAnalysis), [EngineReckons](scenarios.md#EngineReckons)
@@ -432,12 +528,16 @@ Reads a reference ("module.Identifier") and a path in a field ("value.case"), fo
 
 ### A shipment's pipeline
 
-`ShipmentPipeline` · `src/engine.ts:389` · status: **held**
+`ShipmentPipeline` · `src/engine.ts:391` · status: **held**
 
 The steps trame ship runs for a shipment, computed once, which the views show: each artefact produced (by what, where it lives, as the artefact's kind says), each check a program makes and the artefacts it reads, each obligation to prove, each entry point that deploys, in order, then the dossier; and what keeps it from running (an artefact that says nowhere where it lives, programs to run with no environment to assemble them for).
 
+17 branches:
+
+- Data: 17
+
 - Owner: trame
-- Parameters: `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/engine/pipeline.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped)
@@ -447,33 +547,48 @@ The steps trame ship runs for a shipment, computed once, which the views show: e
 
 ### Static reading
 
-`StaticAnalysis` · `src/engine.ts:188` · status: **held**
+`StaticAnalysis` · `src/engine.ts:189` · status: **held**
 
 The TypeScript compiler reads the sources without running them: titles, lines, properties, references, type errors. A program read again in the same process, every file the compiler read as it was, gives the reading kept.
+
+220 branches:
+
+- Rule: 2
+- Data: 212
+- Answer: 1
+- Own workings: 5
 
 | Constant | Value | Meaning |
 |---|---|---|
 | `commandDepth` | `3` | How deep the type of a cast is searched for a command: itself, a member or what a function gives, and one step further |
 
 - Owner: trame
-- Parameters: `specifiers` ← [Node.js module specifiers](../std/releases/0.44.0/docs/system.md#NodeModuleSpecifiers) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.44.0/docs/typescript.md#TypeScriptSyntax) · `references` ← [References](#References) · `file` ← [Text file](../std/releases/0.44.0/docs/text.md#TextFile) · `options` ← [Options of the static reading](#TypeScriptOptions) · `ts` ← [TypeScript compiler](architecture.md#TypeScriptCompiler) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.44.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `paths` ← [Paths](architecture.md#Paths) · `positions` ← [Positions](#Positions) · `docComment` ← [Documentation comment](conventions.md#DocComment) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `textAsCode` ← [Text run as code](../std/releases/0.44.0/docs/ecmascript.md#TextAsCode) · `libraries` ← [TypeScript's libraries of types](../std/releases/0.44.0/docs/languages.md#TypeScriptLibraries) · `prelude` ← [The prelude's public API](conventions.md#PreludeApi) · `running` ← [Prelude](architecture.md#Prelude)
+- Parameters: `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.45.0/docs/typescript.md#TypeScriptSyntax) · `references` ← [References](#References) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `options` ← [Options of the static reading](#TypeScriptOptions) · `ts` ← [TypeScript compiler](architecture.md#TypeScriptCompiler) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `paths` ← [Paths](architecture.md#Paths) · `positions` ← [Positions](#Positions) · `docComment` ← [Documentation comment](conventions.md#DocComment) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages) · `textAsCode` ← [Text run as code](../std/releases/0.45.0/docs/ecmascript.md#TextAsCode) · `libraries` ← [TypeScript's libraries of types](../std/releases/0.45.0/docs/languages.md#TypeScriptLibraries) · `prelude` ← [The prelude's public API](conventions.md#PreludeApi) · `running` ← [Prelude](architecture.md#Prelude)
 - Body: `./code/engine/static-analysis.ts` (typescript)
 - Effects: keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Compiler](#Compiler)
 - Applies: [The graph is written in TypeScript](principles.md#GraphInTypeScript), [A key is made of its parts](principles.md#KeysOfParts)
-- Verified by: [The described engine compiles the example](scenarios.md#CompileExample)
+- Verified by: [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample)
 
 <a id="Views"></a>
 
 ### Views
 
-`Views` · `src/engine.ts:337` · status: **held**
+`Views` · `src/engine.ts:339` · status: **held**
 
 Loads them, lists their instances, runs them under their laws.
 
+31 branches:
+
+- Rule: 5
+- Data: 9
+- Decided: 1
+- Answer: 2
+- Own workings: 14
+
 - Owner: trame
-- Parameters: `drivers` ← [Drivers](languages.md#Drivers) · `rank` ← [Default rank](conventions.md#DefaultRank) · `groupOrder` ← [Order of the view groups](conventions.md#ViewGroupOrder) · `ids` ← [Names of the documents](../libs/documents/releases/0.7.0/docs/rendering.md#DocumentIds) · `uri` ← [URI](../std/releases/0.44.0/docs/web.md#Uri) · `layout` ← [Project layout](conventions.md#Layout) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `project` ← [Project](#Project) · `output` ← [Messages of the outputs](messages.md#OutputMessages) · `messages` ← [Messages of the views](messages.md#ViewMessages) · `declaration` ← [Complete declaration of a view](laws.md#CompleteViewDeclaration) · `answers` ← [Answers without crashing](laws.md#AnswersWithoutCrashing) · `same` ← [Same input, same answer](laws.md#SameInputSameAnswer) · `serial` ← [Produces only the intermediate format](laws.md#IntermediateFormatOnly)
+- Parameters: `drivers` ← [Drivers](languages.md#Drivers) · `rank` ← [Default rank](conventions.md#DefaultRank) · `groupOrder` ← [Order of the view groups](conventions.md#ViewGroupOrder) · `ids` ← [Names of the documents](../libs/documents/releases/0.7.0/docs/rendering.md#DocumentIds) · `uri` ← [URI](../std/releases/0.45.0/docs/web.md#Uri) · `layout` ← [Project layout](conventions.md#Layout) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `project` ← [Project](#Project) · `output` ← [Messages of the outputs](messages.md#OutputMessages) · `messages` ← [Messages of the views](messages.md#ViewMessages) · `declaration` ← [Complete declaration of a view](laws.md#CompleteViewDeclaration) · `answers` ← [Answers without crashing](laws.md#AnswersWithoutCrashing) · `same` ← [Same input, same answer](laws.md#SameInputSameAnswer) · `serial` ← [Produces only the intermediate format](laws.md#IntermediateFormatOnly)
 - Body: `./code/engine/views.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -485,12 +600,17 @@ Loads them, lists their instances, runs them under their laws.
 
 ### Watching a project
 
-`Watching` · `src/engine.ts:492` · status: **held**
+`Watching` · `src/engine.ts:494` · status: **held**
 
 Each file a build reads that changes, from the project's root: its sources, its kinds and views, its evidence, its lock; what an editor leaves aside. What trame dev follows, and what the engine's API gives (since g136).
 
+3 branches:
+
+- Data: 2
+- Decided: 1
+
 - Owner: trame
-- Parameters: `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](#Project) · `leftovers` ← [Files an editor leaves](#EditorLeftovers) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts)
+- Parameters: `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `project` ← [Project](#Project) · `leftovers` ← [Files an editor leaves](#EditorLeftovers) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts)
 - Body: `./code/engine/watching.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -501,12 +621,18 @@ Each file a build reads that changes, from the project's root: its sources, its 
 
 ### Wiring
 
-`Wiring` · `src/engine.ts:207` · status: **held**
+`Wiring` · `src/engine.ts:208` · status: **held**
 
 The plan: what to build, in which order, with which implementation for each port; then its execution.
 
+42 branches:
+
+- Data: 39
+- Answer: 1
+- Own workings: 2
+
 - Owner: trame
-- Parameters: `steps` ← [Names of steps](conventions.md#StepNames) · `references` ← [Trame references](../std/releases/0.44.0/docs/engine.md#ReferenceSyntax) · `values` ← [Types of values](../std/releases/0.44.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `drivers` ← [Drivers](languages.md#Drivers) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages)
+- Parameters: `steps` ← [Names of steps](conventions.md#StepNames) · `references` ← [Trame references](../std/releases/0.45.0/docs/engine.md#ReferenceSyntax) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `prelude` ← [Prelude](architecture.md#Prelude) · `drivers` ← [Drivers](languages.md#Drivers) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `messages` ← [Messages of the compiler](messages.md#CompilerMessages)
 - Body: `./code/engine/wiring.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)

@@ -96,6 +96,10 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 1 branch of the code:
+
+- [Admitted by identity and roles](admission.md#AdmittedByRoles), `src/admission.ts:69`, Answer, `combining.combine(decisions) !== xacml.permit`
+
 - Owner: trame
 - Used by: [Admitted by identity and roles](admission.md#AdmittedByRoles), [Deny overrides, played](scenarios.md#CombinedDenyOverrides), [Deny unless permit, played](scenarios.md#CombinedDenyUnlessPermit), [First applicable, played](scenarios.md#CombinedFirstApplicable), [Permit overrides, played](scenarios.md#CombinedPermitOverrides), [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny)
 - Applies: [How rules combine is the product's strategy](#CombiningChosenByTheProduct)
@@ -110,6 +114,10 @@ A rule-combining algorithm of XACML 3.0: the decisions of an entry point's rules
 `DenyOverrides` · `src/combining.ts:54` · status: **held**
 
 A Deny wins over any Permit; an error where a Deny could have been the decision wins over a Permit too (XACML 3.0, C.2: urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-overrides).
+
+5 branches:
+
+- Data: 5
 
 - Owner: trame
 - Parameters: `xacml` ← [XACML 3.0](#Xacml)
@@ -128,6 +136,10 @@ A Deny wins over any Permit; an error where a Deny could have been the decision 
 
 Permit when a rule permits; Deny otherwise, never NotApplicable nor Indeterminate (XACML 3.0, C.10: urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:deny-unless-permit).
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
 - Parameters: `xacml` ← [XACML 3.0](#Xacml)
 - Body: inline, in the declaration
@@ -144,6 +156,10 @@ Permit when a rule permits; Deny otherwise, never NotApplicable nor Indeterminat
 `FirstApplicable` · `src/combining.ts:98` · status: **held**
 
 The decision of the first rule, in their order, that is not NotApplicable (XACML 3.0, C.8: urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:first-applicable).
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Parameters: `xacml` ← [XACML 3.0](#Xacml)
@@ -162,6 +178,10 @@ The decision of the first rule, in their order, that is not NotApplicable (XACML
 
 A Permit wins over any Deny; an error where a Permit could have been the decision wins over a Deny too (XACML 3.0, C.4: urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:permit-overrides).
 
+5 branches:
+
+- Data: 5
+
 - Owner: trame
 - Parameters: `xacml` ← [XACML 3.0](#Xacml)
 - Body: inline, in the declaration
@@ -178,6 +198,10 @@ A Permit wins over any Deny; an error where a Permit could have been the decisio
 `PermitUnlessDeny` · `src/combining.ts:124` · status: **held**
 
 Deny when a rule denies; Permit otherwise, never NotApplicable nor Indeterminate (XACML 3.0, C.11: urn:oasis:names:tc:xacml:3.0:rule-combining-algorithm:permit-unless-deny).
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Parameters: `xacml` ← [XACML 3.0](#Xacml)

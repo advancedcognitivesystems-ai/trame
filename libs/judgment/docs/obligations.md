@@ -58,6 +58,10 @@ Each check of an artefact the shipment ships is to prove: those a program runs, 
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 | Constant | Value | Meaning |
 |---|---|---|
 | `every` | `all` | The word of CheckWays that takes every check of the artefacts, those made by hand too |
@@ -101,6 +105,10 @@ Each entry point the shipment reaches names its audience; an audience whose call
 ```
 
 </details>
+
+3 branches:
+
+- Data: 3
 
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
@@ -172,6 +180,10 @@ Each part of a declaration the shipment reaches that a publication freezes (what
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
 
@@ -240,6 +252,10 @@ Each rule of the project is to prove: none broken.
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
@@ -326,6 +342,10 @@ From what the shipment reaches, what it serves; from the requirements served, up
 
 </details>
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
 - Applied by the obligation: [Its requirements held](../.trame/commands/docs/sdlc.md#RequirementsServed), [Its requirements held](../.trame/documents/docs/sdlc.md#RequirementsServed), [Its requirements held](sdlc.md#RequirementsServed), [Its requirements held](../.trame/std/docs/sdlc.md#RequirementsServed)
@@ -357,6 +377,10 @@ Each scenario that verifies a node the shipment reaches, and each check whose pr
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)

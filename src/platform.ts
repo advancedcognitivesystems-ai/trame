@@ -6,11 +6,13 @@ import { decision } from "../kinds/decision"
 import { implementation } from "../kinds/implementation"
 import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
+import { extensionPoint } from "../kinds/port"
+import { adr } from "../kinds/adr"
 import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
 import { PageLoading } from "#std/platform"
-import { PackageSources } from "#std/tooling"
+import { PackageSources, PackageOrigins, type PackageSource } from "#std/tooling"
 import { Http } from "#std/web"
 import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
@@ -21,7 +23,7 @@ import { PlatformMessages } from "./messages"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { TrameCommands, TrameEnvironment, Layout, LanguageNames, KeptCommands } from "./conventions"
 import { TypeScript } from "#std/languages"
-import { Adapter, AbstractFactory, Strategy } from "#std/patterns"
+import { Adapter, AbstractFactory, Strategy, Plugin } from "#std/patterns"
 import { ReplaceableTechnology } from "./product"
 
 /**
@@ -560,6 +562,22 @@ export const InPlaceSources = implementation({
   body: code.file("./code/platform/in-place-sources.ts"),
 })
 
+/** A source of the packages of one origin: the word of PackageOrigins it answers for, and how it reaches them. */
+export interface SourceOfAnOrigin extends PackageSource {
+  readonly origin: string
+}
+
+/**
+ * The sources of each origin
+ * Where a package comes from, origin by origin: each strategy answers for one word of PackageOrigins (by its path, from
+ * the registry), and every one a choice makes is asked by the origin a reference names (since g155: reached through
+ * this point, no longer by name).
+ */
+export const OriginSources = extensionPoint<SourceOfAnOrigin>({
+  owner: "trame",
+  declaredEffects: { origin: [], place: ["read", "write"], publish: ["read", "write"], versions: ["read"] },
+})
+
 /**
  * Packages by their local path
  * A package on this machine (the generation a project pins, a library, a version it froze): reached where it is when it
@@ -567,8 +585,8 @@ export const InPlaceSources = implementation({
  */
 export const LocalPaths = implementation({
   owner: "trame",
-  implements: [PackageSources],
-  deps: { trees: FileTrees, writing: FileWriting, reading: FileReading, paths: Paths, specifiers: NodeModuleSpecifiers, sequences: Sequences },
+  implements: [OriginSources],
+  deps: { trees: FileTrees, writing: FileWriting, reading: FileReading, paths: Paths, specifiers: NodeModuleSpecifiers, sequences: Sequences, origins: PackageOrigins },
   body: code.file("./code/platform/local-paths.ts"),
 })
 
@@ -593,20 +611,20 @@ export const LocalRegistryPlace = decision<{ directory: string }>({
  */
 export const LocalRegistry = implementation({
   owner: "trame",
-  implements: [PackageSources],
-  deps: { trees: FileTrees, writing: FileWriting, reading: FileReading, paths: Paths, place: LocalRegistryPlace, npm: NpmManifest, layout: Layout },
+  implements: [OriginSources],
+  deps: { trees: FileTrees, writing: FileWriting, reading: FileReading, paths: Paths, place: LocalRegistryPlace, npm: NpmManifest, layout: Layout, origins: PackageOrigins },
   body: code.file("./code/platform/local-registry.ts"),
 })
 
 /**
  * Packages by their origin
- * Each reference says where its package comes from (by its path, from the registry): the strategy it names is applied;
- * a version is published to the registry.
+ * Each reference says where its package comes from (by its path, from the registry): the source of that origin is
+ * asked; a version is published to the registry.
  */
 export const PackagesByOrigin = implementation({
   owner: "trame",
   implements: [PackageSources],
-  deps: { path: LocalPaths, registry: LocalRegistry },
+  deps: { sources: OriginSources, origins: PackageOrigins },
   body: code.file("./code/platform/packages-by-origin.ts"),
 })
 
@@ -627,6 +645,33 @@ export const PackagesByTheirOrigin = binding({
     "One origin for every package of a project": "a library developed beside the project and a version published elsewhere are both real cases",
     "A link under node_modules": "the TypeScript compiler refuses a module of TypeScript found there",
   },
+})
+
+/**
+ * Each origin its source
+ * The path and the local registry answer for their origins: every reference that names one of them is placed by it.
+ */
+export const EachOriginItsSource = binding({
+  owner: "trame",
+  chooses: [LocalPaths, LocalRegistry],
+  environments: [Local, Test],
+  follows: [Plugin],
+})
+
+/**
+ * The sources of the origins are chosen
+ * Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
+ */
+export const OriginsChosen = adr({
+  owner: "trame",
+  context: "The packages by their origin held their two strategies by name (the path, the registry) and dispatched to them: a choice made in a body, which no binding saw and no other origin could join without changing that body.",
+  consequences: "Each strategy answers for its origin (a word of std's PackageOrigins) as an add-on of the extension point OriginSources; a choice takes them all (EachOriginItsSource, pattern Plugin), and PackagesByOrigin asks the one whose origin a reference names. npm will be one more add-on, chosen the same way (since g155).",
+  rejected: {
+    "Strategies named by the dispatch": "the dispatch chose them where no choice of the graph sees it",
+    "One port per origin": "every user of the packages would have to know the origins",
+  },
+  serves: [ReplaceableTechnology],
+  appliedBy: [OriginSources, EachOriginItsSource, PackagesByOrigin],
 })
 
 /**

@@ -121,6 +121,11 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 
+Decides 2 branches of the code:
+
+- [Cancel for a driver](api.md#CancelForADriver), `src/code/cancel-reservation.ts:9`, Data, `existing`
+- [Cancel a reservation](api.md#CancelReservation), `src/code/cancel-reservation.ts:9`, Data, `existing`
+
 - Owner: karim
 - Effects: asynchronous, read, write
 - Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation)
@@ -374,6 +379,17 @@ Finds a reservation by its identifier.
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
+
+Decides 8 branches of the code:
+
+- [Cancel for a driver](api.md#CancelForADriver), `src/code/cancel-reservation.ts:6`, Data, `!r`
+- [Cancel for a driver](api.md#CancelForADriver), `src/code/cancel-reservation.ts:9`, Data, `existing`
+- [Cancel a reservation](api.md#CancelReservation), `src/code/cancel-reservation.ts:6`, Data, `!r`
+- [Cancel a reservation](api.md#CancelReservation), `src/code/cancel-reservation.ts:9`, Data, `existing`
+- [Read any reservation](api.md#ReadAnyReservation), `src/code/read-reservation.ts:6`, Data, `!r`
+- [Read a reservation](api.md#ReadReservation), `src/code/read-reservation.ts:6`, Data, `!r`
+- [Read a reservation at one's station](api.md#ReadStationReservation), `src/code/read-reservation.ts:6`, Data, `!r`
+- [Not started yet](rules.md#NotStartedYet), `src/rules.ts:84`, Data, `!!r`
 
 - Owner: karim
 - Effects: asynchronous, read

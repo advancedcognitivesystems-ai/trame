@@ -149,6 +149,14 @@ Where the camera looks from (its turn around the body and its height, in radians
 | highest | 1.4 |
 | wheel | 0 |
 
+Decides 5 branches of the code:
+
+- [The browser's stage](#BrowserStage), `src/code/browser-stage.ts:253`, Rule, `chosen`
+- [The browser's stage](#BrowserStage), `src/code/browser-stage.ts:263`, Rule, `chosen`
+- [The browser's stage](#BrowserStage), `src/code/browser-stage.ts:276`, Rule, `w / h < views.tallBelow`
+- [The browser's stage](#BrowserStage), `src/code/browser-stage.ts:294`, Rule, `chosen`
+- [The browser's stage](#BrowserStage), `src/code/browser-stage.ts:323`, Rule, `!v`
+
 - Decided by: ghalaax
 - Used by: [Play a practice](practice.md#PlayPractice), [The browser's stage](#BrowserStage)
 
@@ -161,6 +169,12 @@ Where the camera looks from (its turn around the body and its height, in radians
 `BrowserStage` · `src/stage.ts:126` · status: **unknown**
 
 The scene drawn with three.js in a canvas of the page, again at each frame of the screen: the mannequin as the body is now, the camera following it and turning with a finger, a pinch or a wheel, and to the view asked; the landmarks over it, made again when they change, their words placed at each frame where their points are on the screen.
+
+24 branches:
+
+- Rule: 5
+- Data: 14
+- Own workings: 5
 
 - Owner: ghalaax
 - Parameters: `look` ← [Look of the mannequin](#MannequinLook) · `light` ← [Light of the stage](#StageLight) · `views` ← [Views of the stage](#StageViews) · `style` ← [Look of the landmarks](#MarkStyle) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `html` ← [HTML](../.trame/std/docs/html.md#Html)

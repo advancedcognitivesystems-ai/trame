@@ -44,6 +44,7 @@ Source: Trame, the contract between the language nodes and the syntax reader; lo
 | `output` | `output` | What the body gives back by name (a Terraform output) |
 | `effect` | `effect` | What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144) |
 | `codeText` | `code.text` | Code made of a text (a shell's eval): refused wherever it is (since g144) |
+| `branch` | `branch` | A branch of a body, its condition: what a query must catch for its language to answer the check of branches (since g155) |
 
 - Maintained by: trame
 - Used by: [Compiler](engine.md#Compiler), [Syntax reader](#SyntaxReader)
@@ -55,13 +56,20 @@ Source: Trame, the contract between the language nodes and the syntax reader; lo
 
 ### What the engine's analyses answer
 
-`AnalysesOfTheEngine` · `src/syntax.ts:331`
+`AnalysesOfTheEngine` · `src/syntax.ts:333`
 
-The languages the engine analyses beyond what their readers catch, by their tag, and the checks each analysis answers: TypeScript's compiler gives the types, what a body reaches and may do against its ports, code made of a text, and what a body uses of its parameters. A language that says an analysis answers a check that none here answers is told so (P4, since g144).
+The languages the engine analyses beyond what their readers catch, by their tag, and the checks each analysis answers: TypeScript's compiler gives the types, what a body reaches and may do against its ports, code made of a text, and what a body uses of its parameters, what decides each branch (since g155). A language that says an analysis answers a check that none here answers is told so (P4, since g144).
 
 | string | Value |
 |---|---|
-| typescript | effects, parameters, types, text-as-code |
+| typescript | effects, parameters, types, text-as-code, branches |
+
+Decides 4 branches of the code:
+
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1129`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1136`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1155`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1172`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Used by: [Compiler](engine.md#Compiler)
@@ -70,7 +78,7 @@ The languages the engine analyses beyond what their readers catch, by their tag,
 
 ### What a check answered by a query reads
 
-`AnsweredByQueries` · `src/syntax.ts:308`
+`AnsweredByQueries` · `src/syntax.ts:309`
 
 For each check every body owes (the prelude's BodyCheck), the captures a language's queries must hold for its driver to answer it by a query: one of them at least (a check that needs none, the grammar, is answered by the grammar alone). A language that says it answers a check by a query its queries cannot give is told so (P4, since g144).
 
@@ -86,6 +94,15 @@ For each check every body owes (the prelude's BodyCheck), the captures a languag
 | types | parameterType |
 | text-as-code | codeText |
 | read-back | literalText, literalNumber |
+| branches | branch |
+
+Decides 5 branches of the code:
+
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1126`, Rule, `deps.answeredByQueries[check as BodyCheck]`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1127`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1136`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1155`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1172`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
 
 - Decided by: trame
 - Depends on: [Captures](#Captures)
@@ -95,7 +112,7 @@ For each check every body owes (the prelude's BodyCheck), the captures a languag
 
 ### Categories of literals
 
-`LiteralCategories` · `src/syntax.ts:239`
+`LiteralCategories` · `src/syntax.ts:240`
 
 How the catalogue sorts the literals it lists: the first category whose rule a literal meets is its own. A hint to sort the catalogue, not a truth about the value. A rule may name the kinds of literal it takes, patterns its text must all match (a number's text is its value), and a pattern of the line it appears on.
 
@@ -122,7 +139,7 @@ How the catalogue sorts the literals it lists: the first category whose rule a l
 
 ### How a literal is shown
 
-`LiteralDisplay` · `src/syntax.ts:262`
+`LiteralDisplay` · `src/syntax.ts:263`
 
 The catalogue shows a literal as written, and the line it appears on, cut when they are too long.
 
@@ -140,7 +157,7 @@ The catalogue shows a literal as written, and the line it appears on, cut when t
 
 ### tree-sitter says what it keeps aside
 
-`PredicatesAsTreeSitterReadsThem` · `src/syntax.ts:358` · status: **held**
+`PredicatesAsTreeSitterReadsThem` · `src/syntax.ts:360` · status: **held**
 
 The predicates of a query that tree-sitter does not evaluate are those tree-sitter itself keeps aside when it compiles the query: no pattern of Trame's looks for them.
 
@@ -162,7 +179,7 @@ Consequences: The port SyntaxTrees gives, for a query, the predicates tree-sitte
 
 ### Every language is read alike, with tree-sitter
 
-`ReadLanguagesAlike` · `src/syntax.ts:341` · status: **held**
+`ReadLanguagesAlike` · `src/syntax.ts:343` · status: **held**
 
 A language is a node of the graph: its grammar, its queries, the escapes of its texts, examples of what must be found. One reader reads every body with it, and knows the captures of the queries, not the node types of any grammar.
 
@@ -185,12 +202,17 @@ Consequences: The checks of a body are the same for every language; the queries 
 
 ### Checks of a body
 
-`BodyChecks` · `src/syntax.ts:295` · status: **held**
+`BodyChecks` · `src/syntax.ts:296` · status: **held**
 
 What a body may touch, read on its reading, the same for every language: the prelude's public API only as a value import; no other module of the project (a hidden dependency: declare it as a parameter); the platform (a package, a built-in module, a computed load, a global that reaches outside) only for the kinds that may touch it. A file body exports what it gives; a body follows the grammar of its language. A refused body is never run.
 
+8 branches:
+
+- Rule: 1
+- Data: 7
+
 - Owner: trame
-- Parameters: `prelude` ← [The prelude's public API](conventions.md#PreludeApi) · `specifiers` ← [Node.js module specifiers](../std/releases/0.44.0/docs/system.md#NodeModuleSpecifiers) · `gnu` ← [Positions in a file](../std/releases/0.44.0/docs/text.md#GnuPositions) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
+- Parameters: `prelude` ← [The prelude's public API](conventions.md#PreludeApi) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `gnu` ← [Positions in a file](../std/releases/0.45.0/docs/text.md#GnuPositions) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
 - Body: `./code/syntax/checks.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A body is read and checked](command-scenarios.md#BodiesReadAndChecked)
@@ -201,12 +223,18 @@ What a body may touch, read on its reading, the same for every language: the pre
 
 ### Syntax reader
 
-`SyntaxReader` · `src/syntax.ts:277` · status: **held**
+`SyntaxReader` · `src/syntax.ts:278` · status: **held**
 
 Reads a body with the grammar and the queries of its language: the literals, the imports, what may reach outside, whether it gives something, and where it does not follow the grammar. It parses each file once in the process, again only when its text changed; an inline body is read in the property of its declaration. It knows the captures, and nothing of any grammar.
 
+64 branches:
+
+- Rule: 3
+- Data: 50
+- Own workings: 11
+
 - Owner: trame
-- Parameters: `trees` ← [Syntax trees](architecture.md#SyntaxTrees) · `captures` ← [Captures](#Captures) · `roles` ← [Roles of a literal](#LiteralRoles) · `categories` ← [Categories of literals](#LiteralCategories) · `display` ← [How a literal is shown](#LiteralDisplay) · `treeSitter` ← [tree-sitter API](standards.md#TreeSitterApi) · `gnu` ← [Positions in a file](../std/releases/0.44.0/docs/text.md#GnuPositions) · `ecma` ← [ECMAScript](../std/releases/0.44.0/docs/ecmascript.md#EcmaScript) · `textFile` ← [Text file](../std/releases/0.44.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.44.0/docs/system.md#NodeEncodings) · `reading` ← [File reading](architecture.md#FileReading) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.44.0/docs/algorithms.md#Sha256) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.44.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.44.0/docs/algebra.md#Texts)
+- Parameters: `trees` ← [Syntax trees](architecture.md#SyntaxTrees) · `captures` ← [Captures](#Captures) · `roles` ← [Roles of a literal](#LiteralRoles) · `categories` ← [Categories of literals](#LiteralCategories) · `display` ← [How a literal is shown](#LiteralDisplay) · `treeSitter` ← [tree-sitter API](standards.md#TreeSitterApi) · `gnu` ← [Positions in a file](../std/releases/0.45.0/docs/text.md#GnuPositions) · `ecma` ← [ECMAScript](../std/releases/0.45.0/docs/ecmascript.md#EcmaScript) · `textFile` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `reading` ← [File reading](architecture.md#FileReading) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts)
 - Body: `./code/syntax/reader.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification), [A single source of truth](product.md#SingleSource)
@@ -221,7 +249,7 @@ Reads a body with the grammar and the queries of its language: the literals, the
 
 ### Roles of a literal
 
-`LiteralRoles` · `src/syntax.ts:186`
+`LiteralRoles` · `src/syntax.ts:187`
 
 What a literal does, from its place in the code, and how the catalogue says it. A language catches each place with a capture named role.<role>. The role of a literal is the smallest role capture that holds it; between two of the same size, the first role here. A literal that no role capture holds is "other".
 
@@ -284,7 +312,7 @@ What a literal does, from its place in the code, and how the catalogue says it. 
 
 ### std's languages, read by the engine
 
-`StdLanguagesRead` · `src/syntax.ts:378` · status: **held**
+`StdLanguagesRead` · `src/syntax.ts:380` · status: **held**
 
 Where Trame's build evaluates, the languages std declares for every project (HTML, CSS: their examples, and what Trame's syntax elements write in them) are read by the engine that compiles Trame, through std's port (since g129): the engine's reader, which its own languages name directly. On a machine, what the page writes is read back by the engine that writes it (since g137), which runs while it does.
 
@@ -292,13 +320,13 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Reading a language](../std/releases/0.44.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.44.0/docs/engine.md#ReadByTheEngine) | an implementation |
+| [Reading a language](../std/releases/0.45.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine) | an implementation |
 
 Context: A language std declares names std's port as its reader: the engine that compiles answers it, here as in any project that imports std.
 
 - Decided by: trame
-- Chooses: [Read by the engine](../std/releases/0.44.0/docs/engine.md#ReadByTheEngine)
+- Chooses: [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.44.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame)

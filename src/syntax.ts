@@ -174,6 +174,7 @@ export const Captures = standard({
     output: { value: "output", meaning: "What the body gives back by name (a Terraform output)" },
     effect: { value: "effect", meaning: "What the body asks a platform to make or read, by its type (a Terraform resource, a data source): what it may do is its language's table's (since g144)" },
     codeText: { value: "code.text", meaning: "Code made of a text (a shell's eval): refused wherever it is (since g144)" },
+    branch: { value: "branch", meaning: "A branch of a body, its condition: what a query must catch for its language to answer the check of branches (since g155)" },
   },
 })
 
@@ -318,6 +319,7 @@ export const AnsweredByQueries = decision<Record<BodyCheck, (keyof ProvidedBy<ty
     types: ["parameterType"],
     "text-as-code": ["codeText"],
     "read-back": ["literalText", "literalNumber"],
+    branches: ["branch"],
   },
 })
 
@@ -325,12 +327,12 @@ export const AnsweredByQueries = decision<Record<BodyCheck, (keyof ProvidedBy<ty
  * What the engine's analyses answer
  * The languages the engine analyses beyond what their readers catch, by their tag, and the checks each analysis answers:
  * TypeScript's compiler gives the types, what a body reaches and may do against its ports, code made of a text, and
- * what a body uses of its parameters. A language that says an analysis answers a check that none here answers is told
- * so (P4, since g144).
+ * what a body uses of its parameters, what decides each branch (since g155). A language that says an analysis answers a
+ * check that none here answers is told so (P4, since g144).
  */
 export const AnalysesOfTheEngine = decision<Record<string, BodyCheck[]>>({
   owner: "trame",
-  value: { typescript: ["effects", "parameters", "types", "text-as-code"] },
+  value: { typescript: ["effects", "parameters", "types", "text-as-code", "branches"] },
 })
 
 /**

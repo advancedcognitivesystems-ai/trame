@@ -1271,10 +1271,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "154",
+        "version": "155",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g154"
+        "at": "../generations/g155"
       },
       "diagnostics": []
     },
@@ -1369,6 +1369,21 @@
         "date": "2026-12-05",
         "what": "A workflow publishes the repository's site on GitHub Pages (pages: true), its address recorded as evidence",
         "fingerprint": "cf9a67cacb3a4113",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_13_0",
+      "kind": "release",
+      "title": "Version 0.13.0",
+      "source": "src/releases.ts:168",
+      "fields": {
+        "owner": "trame",
+        "version": "0.13.0",
+        "date": "2026-12-08",
+        "what": "The writer asks the project's way of merging (std's Merging) what keeps GitHub from merging a pull request; MergeWays is gone",
+        "fingerprint": "44cc2ad23ae3dd1e",
         "language": "shared"
       },
       "diagnostics": []
@@ -1605,7 +1620,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:84",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1615,16 +1630,14 @@
         "path": "../.github/workflows/ci-pull-request.yml",
         "code": "d9db3b2e"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:98",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1638,9 +1651,7 @@
           "github.GitHubWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1655,7 +1666,7 @@
       },
       "result": {
         "path": "src",
-        "code": "eef7a278"
+        "code": "e256199c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1920,9 +1931,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.44.0",
+        "version": "0.45.0",
         "joins": "library",
-        "at": "../std/releases/0.44.0"
+        "at": "../std/releases/0.45.0"
       },
       "diagnostics": []
     },
@@ -2363,6 +2374,16 @@
     },
     {
       "from": "releases.R0_12_0",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_13_0",
+      "to": "product.OneWriterPerPlace",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_13_0",
       "to": "product.RunsElsewhere",
       "kind": "serves"
     },

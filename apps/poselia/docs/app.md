@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code | [Style of the page](#PageStyle) | trame |  |
+| warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style of the page](#PageStyle) | trame |  |
 
 ## Decisions
 
@@ -115,6 +115,17 @@ The classes the browser's screen gives its parts, which the style sheet styles; 
 | step | step |
 | breath | breath |
 
+Decides 8 branches of the code:
+
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:43`, Decided, `!app`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:152`, Rule, `shown?.speaking`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:154`, Rule, `shown?.marking`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:243`, Decided, `app?.firstElementChild?.className === composer.composer`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:250`, Rule, `!shown`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:252`, Rule, `shown.marking !== m.marking`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:256`, Rule, `shown.listed !== m.marks`
+- [The browser's screen](#BrowserScreen), `src/code/browser-screen.ts:269`, Rule, `shown.speaking !== m.speaking`
+
 - Decided by: ghalaax
 - Used by: [The browser's screen](#BrowserScreen), [What the page is asked](sdlc.md#PageSelectors)
 
@@ -142,6 +153,11 @@ The rows of the datasets, as the app was delivered with them.
 `HomeViewOf` · `src/app.ts:36` · status: **held** · published
 
 What the home page shows, in the language the app speaks now: built from the content and the words, it touches nothing.
+
+5 branches:
+
+- Data: 4
+- Decided: 1
 
 - Owner: ghalaax
 - Parameters: `words` ← [Words of the interface](language.md#InterfaceWords) · `language` ← [The app's language](language.md#AppLanguage) · `offered` ← [Languages offered](content.md#Languages) · `fr` ← [Words in French](language.md#WordsFr) · `en` ← [Words in English](language.md#WordsEn) · `placeholders` ← [Placeholders of a cue](content.md#CuePlaceholders) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `draw` ← [The drawing of a pose](drawing.md#FigureDrawing) · `pose` ← [The body of a pose](drawing.md#PoseBody)
@@ -177,6 +193,10 @@ When the page loads, each time the person chooses another language, and when the
 
 Triggered by `the loading of the page`
 
+2 branches:
+
+- Answer: 2
+
 - Owner: ghalaax
 - Parameters: `screen` ← [Screen](architecture.md#Screen) · `content` ← [Content](architecture.md#ContentSource) · `view` ← [The home view](#HomeViewOf) · `language` ← [The app's language](language.md#AppLanguage) · `play` ← [Play a practice](practice.md#PlayPractice) · `settings` ← [Show the settings](settings.md#ShowSettings) · `breath` ← [The person's breath](settings.md#PersonBreath) · `compose` ← [Show the composer](composing.md#ShowComposer) · `holding` ← [What a composed practice holds](composing.md#HoldingDefaults)
 - Body: `./code/show-home.ts` (typescript)
@@ -196,6 +216,12 @@ Triggered by `the loading of the page`
 `BrowserScreen` · `src/app.ts:79` · status: **unknown**
 
 The view written in the document with the elements of HTML, the drawings with those of SVG; a language chosen runs the action.
+
+20 branches:
+
+- Rule: 6
+- Data: 12
+- Decided: 2
 
 - Owner: ghalaax
 - Parameters: `html` ← [HTML](../.trame/std/docs/html.md#Html) · `aria` ← [WAI-ARIA](../.trame/std/docs/html.md#Aria) · `svg` ← [SVG](../.trame/std/docs/html.md#Svg) · `events` ← [UI events](../.trame/std/docs/web.md#UiEvents) · `screen` ← [Names of the screen](#ScreenNames) · `parts` ← [Parts of a drawing](drawing.md#DrawingParts) · `player` ← [Names of the player](practice.md#PlayerNames) · `settings` ← [Names of the settings](settings.md#SettingsNames) · `composer` ← [Names of the composer](composing.md#ComposerNames) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts) · `stage` ← [Stage](architecture.md#Stage) · `time` ← [Time](../.trame/std/docs/measures.md#Time)

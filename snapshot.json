@@ -451,6 +451,101 @@
       }
     },
     {
+      "id": "branches.BranchClassing",
+      "kind": "function",
+      "title": "How a branch is classed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "gives": "branches.WhatADependencyGives",
+          "refused": "branches.BranchesRefused",
+          "counts": "std/algebra.Counts"
+        },
+        "body": {
+          "file": "./code/engine/branch-classes.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "branches.BranchesOfCode",
+      "kind": "decision",
+      "title": "The branches of code",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "kinds": [
+            "entry",
+            "function",
+            "implementation",
+            "requirement"
+          ]
+        },
+        "rejected": {
+          "Every body": "a scenario's branches are what verifies the code, a catalog's choose words: neither is a way of doing of the product"
+        }
+      }
+    },
+    {
+      "id": "branches.BranchesRefused",
+      "kind": "decision",
+      "title": "Which branches are refused",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "classes": [
+            "word"
+          ],
+          "severity": "error"
+        },
+        "rejected": {
+          "Every branch on a decided value": "a flag or a threshold people decide is a value, not a way of doing",
+          "A warning": "a strategy hidden in a body would stay where no choice sees it"
+        }
+      }
+    },
+    {
+      "id": "branches.EveryBranchClassed",
+      "kind": "adr",
+      "title": "Every branch is classed by what decides it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A way of doing chosen inside a body (a switch on the word of a decision) is a strategy no binding sees; and most of a body's branches, on the product's data, are what its scenarios must run both ways. Whether a branch hides a choice or needs a scenario depends on what decides it, which the graph knows and the syntax alone does not.",
+        "consequences": "Every body owes the check of branches: TypeScript's analysis reads each if, conditional expression, switch, logical operator and catch of a body, and what its condition reads of the body's parameters; the engine classes each branch of the product's code (BranchesOfCode) by what the graph passes under each parameter (WhatADependencyGives). A word of a decision compared is refused (strategy-hidden, BranchesRefused); the rest is catalogued by the view switches, and on each decision's card where it decides a branch. A later generation measures which branches the scenarios run both ways.",
+        "rejected": {
+          "Detect only a switch on a word": "the other branches would stay unseen, and nothing would say which ones the scenarios run",
+          "Class by the syntax alone": "a parameter's name says nothing of what the graph passes under it: a decision, a port, a constant",
+          "Refuse every branch on a decided value": "a flag or a threshold is a value people decide; refusing it would turn every setting into a strategy"
+        }
+      }
+    },
+    {
+      "id": "branches.WhatADependencyGives",
+      "kind": "decision",
+      "title": "What a dependency brings a branch",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "kinds": {
+            "decision": "decided",
+            "dataset": "decided",
+            "port": "answer",
+            "implementation": "answer",
+            "function": "computed",
+            "requirement": "computed"
+          },
+          "settings": "decided",
+          "otherwise": "constant"
+        },
+        "rejected": {
+          "The names of the parameters": "a name says nothing of what the graph passes under it",
+          "Every port's answer decided": "a port that reads or writes answers what the world holds, not what people decided"
+        }
+      }
+    },
+    {
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
@@ -3571,7 +3666,9 @@
           "judged": "engine.JudgedHarder",
           "answeredByQueries": "syntax.AnsweredByQueries",
           "analyses": "syntax.AnalysesOfTheEngine",
-          "captures": "syntax.Captures"
+          "captures": "syntax.Captures",
+          "classing": "branches.BranchClassing",
+          "code": "branches.BranchesOfCode"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -5008,10 +5105,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.44.0",
+        "version": "0.45.0",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.44.0"
+        "at": "std/releases/0.45.0"
       }
     },
     {
@@ -5230,6 +5327,15 @@
       }
     },
     {
+      "id": "platform.EachOriginItsSource",
+      "kind": "binding",
+      "title": "Each origin its source",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "platform.EngineFiles",
       "kind": "decision",
       "title": "Where the engine's own files are",
@@ -5385,6 +5491,7 @@
       "id": "platform.LocalPaths",
       "kind": "implementation",
       "title": "Packages by their local path",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5393,7 +5500,8 @@
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
           "specifiers": "std/system.NodeModuleSpecifiers",
-          "sequences": "std/algebra.Sequences"
+          "sequences": "std/algebra.Sequences",
+          "origins": "std/tooling.PackageOrigins"
         },
         "body": {
           "file": "./code/platform/local-paths.ts",
@@ -5405,6 +5513,7 @@
       "id": "platform.LocalRegistry",
       "kind": "implementation",
       "title": "Packages from the local registry",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5414,7 +5523,8 @@
           "paths": "architecture.Paths",
           "place": "platform.LocalRegistryPlace",
           "npm": "std/system.NpmManifest",
-          "layout": "conventions.Layout"
+          "layout": "conventions.Layout",
+          "origins": "std/tooling.PackageOrigins"
         },
         "body": {
           "file": "./code/platform/local-registry.ts",
@@ -5691,6 +5801,44 @@
       }
     },
     {
+      "id": "platform.OriginsChosen",
+      "kind": "adr",
+      "title": "The sources of the origins are chosen",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The packages by their origin held their two strategies by name (the path, the registry) and dispatched to them: a choice made in a body, which no binding saw and no other origin could join without changing that body.",
+        "consequences": "Each strategy answers for its origin (a word of std's PackageOrigins) as an add-on of the extension point OriginSources; a choice takes them all (EachOriginItsSource, pattern Plugin), and PackagesByOrigin asks the one whose origin a reference names. npm will be one more add-on, chosen the same way (since g155).",
+        "rejected": {
+          "Strategies named by the dispatch": "the dispatch chose them where no choice of the graph sees it",
+          "One port per origin": "every user of the packages would have to know the origins"
+        }
+      }
+    },
+    {
+      "id": "platform.OriginSources",
+      "kind": "port",
+      "title": "The sources of each origin",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "origin": [],
+          "place": [
+            "read",
+            "write"
+          ],
+          "publish": [
+            "read",
+            "write"
+          ],
+          "versions": [
+            "read"
+          ]
+        },
+        "extension": true
+      }
+    },
+    {
       "id": "platform.PackagesByOrigin",
       "kind": "implementation",
       "title": "Packages by their origin",
@@ -5698,8 +5846,8 @@
       "fields": {
         "owner": "trame",
         "deps": {
-          "path": "platform.LocalPaths",
-          "registry": "platform.LocalRegistry"
+          "sources": "platform.OriginSources",
+          "origins": "std/tooling.PackageOrigins"
         },
         "body": {
           "file": "./code/platform/packages-by-origin.ts",
@@ -6230,7 +6378,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -7548,6 +7696,21 @@
         "fingerprint": "a6f8d1fa14e81725",
         "language": "shared",
         "archive": "83b3407bcb9afc0c"
+      }
+    },
+    {
+      "id": "releases.G155",
+      "kind": "release",
+      "title": "Generation 155",
+      "fields": {
+        "owner": "trame",
+        "version": "g155",
+        "date": "2026-12-08",
+        "what": "Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches",
+        "fingerprint": "1362f55ab2e3364e",
+        "language": "shared",
+        "archive": "eecd797856b2bdf2",
+        "differences": "differences.diff"
       }
     },
     {
@@ -9040,6 +9203,116 @@
       }
     },
     {
+      "id": "scenarios.BranchesClassed",
+      "kind": "scenario",
+      "title": "Each branch classed by what decides it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "classing": "branches.BranchClassing",
+          "given": "scenarios.BranchSamples",
+          "compiler": "engine.Compiler",
+          "currentProcess": "architecture.Process",
+          "clock": "architecture.Clock",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.BranchSamples",
+      "kind": "decision",
+      "title": "Branches to class",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "hidden": {
+            "form": "if",
+            "file": "sample.ts",
+            "line": 1,
+            "condition": "settings.mode === Modes.fast",
+            "reads": {
+              "reads": [
+                {
+                  "parameter": "settings",
+                  "by": "member"
+                }
+              ],
+              "input": false,
+              "fixed": false
+            },
+            "comparisons": [
+              {
+                "test": "equality",
+                "sides": [
+                  {
+                    "reads": [
+                      {
+                        "parameter": "settings",
+                        "by": "member"
+                      }
+                    ],
+                    "input": false,
+                    "fixed": false
+                  },
+                  {
+                    "reads": [],
+                    "input": false,
+                    "fixed": true
+                  }
+                ]
+              }
+            ]
+          },
+          "rule": {
+            "form": "conditional",
+            "file": "sample.ts",
+            "line": 2,
+            "condition": "fee > limit.value",
+            "reads": {
+              "reads": [
+                {
+                  "parameter": "limit",
+                  "by": "member"
+                }
+              ],
+              "input": true,
+              "fixed": false
+            },
+            "comparisons": [
+              {
+                "test": "threshold",
+                "sides": [
+                  {
+                    "reads": [],
+                    "input": true,
+                    "fixed": false
+                  },
+                  {
+                    "reads": [
+                      {
+                        "parameter": "limit",
+                        "by": "member"
+                      }
+                    ],
+                    "input": false,
+                    "fixed": false
+                  }
+                ]
+              }
+            ]
+          },
+          "brings": {
+            "settings": "decided",
+            "limit": "decided"
+          },
+          "data": "rules.NotStartedYet"
+        }
+      }
+    },
+    {
       "id": "scenarios.CompileExample",
       "kind": "scenario",
       "title": "The described engine compiles the example",
@@ -9808,7 +10081,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -9826,7 +10099,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -10038,7 +10311,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10126,7 +10399,7 @@
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10168,7 +10441,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -10340,7 +10613,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -10493,6 +10766,7 @@
       "fields": {
         "owner": "trame",
         "value": {
+          "root": "trame",
           "graphs": "graphs",
           "apps": [
             {
@@ -10514,7 +10788,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -10525,7 +10799,7 @@
       "id": "sdlc.TheEngine",
       "kind": "artifact",
       "title": "The engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -10559,7 +10833,7 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
@@ -10754,7 +11028,8 @@
             "effects",
             "parameters",
             "types",
-            "text-as-code"
+            "text-as-code",
+            "branches"
           ]
         }
       }
@@ -10798,6 +11073,9 @@
           "read-back": [
             "literalText",
             "literalNumber"
+          ],
+          "branches": [
+            "branch"
           ]
         }
       }
@@ -10934,6 +11212,10 @@
           "codeText": {
             "value": "code.text",
             "meaning": "Code made of a text (a shell's eval): refused wherever it is (since g144)"
+          },
+          "branch": {
+            "value": "branch",
+            "meaning": "A branch of a body, its condition: what a query must catch for its language to answer the check of branches (since g155)"
           }
         }
       }
@@ -11871,6 +12153,46 @@
       "from": "architecture.TrameCli",
       "to": "architecture.CommandLine",
       "kind": "deps"
+    },
+    {
+      "from": "branches.BranchClassing",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
+      "from": "branches.BranchClassing",
+      "to": "branches.WhatADependencyGives",
+      "kind": "deps"
+    },
+    {
+      "from": "branches.BranchClassing",
+      "to": "branches.BranchesRefused",
+      "kind": "deps"
+    },
+    {
+      "from": "branches.EveryBranchClassed",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
+      "from": "branches.EveryBranchClassed",
+      "to": "branches.BranchesOfCode",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.EveryBranchClassed",
+      "to": "branches.WhatADependencyGives",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.EveryBranchClassed",
+      "to": "branches.BranchesRefused",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.EveryBranchClassed",
+      "to": "branches.BranchClassing",
+      "kind": "appliedBy"
     },
     {
       "from": "browser.OurPageAssembled",
@@ -16148,6 +16470,16 @@
       "kind": "deps"
     },
     {
+      "from": "engine.Compiler",
+      "to": "branches.BranchClassing",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Compiler",
+      "to": "branches.BranchesOfCode",
+      "kind": "deps"
+    },
+    {
       "from": "engine.Cycles",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -17323,6 +17655,26 @@
       "kind": "implements"
     },
     {
+      "from": "platform.EachOriginItsSource",
+      "to": "platform.LocalPaths",
+      "kind": "chooses"
+    },
+    {
+      "from": "platform.EachOriginItsSource",
+      "to": "platform.LocalRegistry",
+      "kind": "chooses"
+    },
+    {
+      "from": "platform.EachOriginItsSource",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "platform.EachOriginItsSource",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
       "from": "platform.EngineFilesBesideCode",
       "to": "platform.TramePrelude",
       "kind": "chooses"
@@ -17474,6 +17826,11 @@
     },
     {
       "from": "platform.LocalPaths",
+      "to": "platform.OriginSources",
+      "kind": "implements"
+    },
+    {
+      "from": "platform.LocalPaths",
       "to": "architecture.FileTrees",
       "kind": "deps"
     },
@@ -17491,6 +17848,11 @@
       "from": "platform.LocalPaths",
       "to": "architecture.Paths",
       "kind": "deps"
+    },
+    {
+      "from": "platform.LocalRegistry",
+      "to": "platform.OriginSources",
+      "kind": "implements"
     },
     {
       "from": "platform.LocalRegistry",
@@ -17778,13 +18140,28 @@
       "kind": "implements"
     },
     {
-      "from": "platform.PackagesByOrigin",
-      "to": "platform.LocalPaths",
-      "kind": "deps"
+      "from": "platform.OriginsChosen",
+      "to": "product.ReplaceableTechnology",
+      "kind": "serves"
+    },
+    {
+      "from": "platform.OriginsChosen",
+      "to": "platform.OriginSources",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "platform.OriginsChosen",
+      "to": "platform.EachOriginItsSource",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "platform.OriginsChosen",
+      "to": "platform.PackagesByOrigin",
+      "kind": "appliedBy"
     },
     {
       "from": "platform.PackagesByOrigin",
-      "to": "platform.LocalRegistry",
+      "to": "platform.OriginSources",
       "kind": "deps"
     },
     {
@@ -19508,6 +19885,16 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G155",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G155",
+      "to": "releases.G154",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G16",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -20704,6 +21091,56 @@
     },
     {
       "from": "scenarios.AmendedBodiesRun",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "branches.BranchClassing",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "engine.StaticAnalysis",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "branches.BranchClassing",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "scenarios.BranchSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "engine.Compiler",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
+      "to": "architecture.Clock",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.BranchesClassed",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

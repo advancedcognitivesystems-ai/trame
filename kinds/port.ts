@@ -1,6 +1,7 @@
 import { defineKind, field, hole, doc, keysOf, isNode, KindName, EdgeName, BindingEdge, PortField, type Graph, type Node, type Provides, type Realizes, type View, HoleCode } from "../trame/kernel"
 import { choicesOf, holdsIn } from "./binding"
 import { environmentFields } from "./environment"
+import { decidingShown } from "./scenario"
 import words from "./words"
 
 const say = words()
@@ -90,6 +91,7 @@ const kind = defineKind({
         const by = mine.flatMap((r) => choicesOf(g, r).filter((b) => holdsIn(g, b, env)))
         return [[doc.ref(env)], refs(mine, say.portNone()), refs(by, punctuation.absent)]
       })),
+      ...decidingShown(self, g),
     ]
   },
 })

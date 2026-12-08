@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 7 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -29,7 +29,7 @@ Package · `ContinuousIntegration`
 
 - Owner: ghalaax
 - Name: ci
-- Version: 0.12.0
+- Version: 0.13.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -51,7 +51,7 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 154
+- Version: 155
 - How it joins the graph: language
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.43.0
+- Version: 0.45.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

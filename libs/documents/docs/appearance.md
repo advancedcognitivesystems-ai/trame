@@ -32,6 +32,11 @@ A graph too large to be read whole is explored: the map of its layers, a frame p
 | neighbours | 15 |
 | trail | 8 |
 
+Decides 2 branches of the code:
+
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:694`, Rule, `activate(t)`
+- [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:699`, Rule, `t.matches(activated) && activate(t)`
+
 - Decided by: trame
 - Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph)
 
@@ -93,6 +98,10 @@ How long the page moves: the pulse of a compilation running, the flash of the no
 | duration-pulse | 1s |
 | duration-flash | 1.6s |
 
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+
 - Decided by: trame
 - Used by: [Page](page.md#Page)
 - Variables used by: [Style sheet of the page](page.md#PageStyle)
@@ -129,6 +138,10 @@ How much shows of what fades: full, then from strong to faintest (what is inacti
 | opacity-link | 0.1 |
 | opacity-link-dimmed | 0 |
 
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+
 - Decided by: trame
 - Used by: [Page](page.md#Page)
 - Variables used by: [Style sheet of the page](page.md#PageStyle)
@@ -156,6 +169,10 @@ The widths of the page and of its parts: the navigator, the whole page, the meas
 | indent-compact | 1.1em |
 | indent-doc | 1.2em |
 | date-mark-line | 1.2em |
+
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
 
 - Decided by: trame
 - Variables used by: [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Style sheet of the page](page.md#PageStyle)
@@ -200,6 +217,10 @@ The rounding of corners, from the mark of an open value (2xs) to a chip (3xl); r
 | radius-3xl | 14px |
 | radius-round | 50% |
 
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+
 - Decided by: trame
 - Used by: [Page](page.md#Page)
 - Variables used by: [Style sheet of the page](page.md#PageStyle)
@@ -240,6 +261,10 @@ The space around and between things: margins, paddings, gaps, offsets. The steps
 | page-inset-bottom-narrow | 48px |
 | safe-area-default | 0px |
 
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+
 - Decided by: trame
 - Variables used by: [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Style sheet of the page](page.md#PageStyle)
 - Used by: [Page](page.md#Page)
@@ -272,6 +297,10 @@ The width of lines (a border, an underline), of the focus ring and its offset, t
 | dash-computed | 6 4 |
 | dash-discarded | 5 4 |
 | dash-today | 4 3 |
+
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
 
 - Decided by: trame
 - Used by: [Page](page.md#Page)
@@ -348,6 +377,10 @@ The sizes of text, its weights, its line heights and its letter spacing. The siz
 | tracking-md | 0.06em |
 | tracking-lg | 0.08em |
 | tracking-xl | 0.09em |
+
+Decides 1 branch of the code:
+
+- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
 
 - Decided by: trame
 - Variables used by: [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Style sheet of the page](page.md#PageStyle)

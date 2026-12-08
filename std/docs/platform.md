@@ -437,6 +437,10 @@ For a scenario: what would be said is kept, in order, and stopping forgets nothi
 
 The browser calls back before each repaint (requestAnimationFrame, HTML § 8.10), and the seconds come from its high-resolution clock (performance.now, High Resolution Time).
 
+1 branch:
+
+- Own workings: 1
+
 - Owner: trame
 - Parameters: `time` ← [Time](measures.md#Time)
 - Body: `./code/platform/frames.ts` (typescript)
@@ -451,6 +455,10 @@ The browser calls back before each repaint (requestAnimationFrame, HTML § 8.10)
 
 Those the browser sends with each request (navigator.languages), or its one language when it gives no list.
 
+1 branch:
+
+- Own workings: 1
+
 - Owner: trame
 - Body: `./code/platform/languages.ts` (typescript)
 - Implements: [Languages of the device](#DeviceLanguages)
@@ -463,6 +471,10 @@ Those the browser sends with each request (navigator.languages), or its one lang
 `BrowserLoading` · `src/platform.ts:27`
 
 The entry points triggered by the loading run once the document is parsed.
+
+1 branch:
+
+- Own workings: 1
 
 - Owner: trame
 - Parameters: `events` ← [UI events](web.md#UiEvents)
@@ -479,6 +491,11 @@ The entry points triggered by the loading run once the document is parsed.
 
 In the storage of the page's origin. A browser that keeps nothing (a private window, storage refused) forgets them when the page closes, and the product starts as it would the first time.
 
+3 branches:
+
+- Data: 1
+- Answer: 2
+
 - Owner: trame
 - Body: `./code/platform/preferences.ts` (typescript)
 - Implements: [Preferences](#PreferencesStore)
@@ -491,6 +508,11 @@ In the storage of the page's origin. A browser that keeps nothing (a private win
 `BrowserSpeech` · `src/platform.ts:129`
 
 The speech synthesis of the browser (Web Speech API): a voice of the device in the language asked (the same tag, else the same language, one on the device first), named on each utterance with its own tag, which Chrome on Android needs; the voices are read again when the browser says they changed. A browser without speech synthesis (the WebView of an Android app) says it cannot speak; an utterance that fails (not one cut short) is kept as the failure until one starts.
+
+8 branches:
+
+- Data: 3
+- Own workings: 5
 
 - Owner: trame
 - Parameters: `tags` ← [Language tags](measures.md#LanguageTags) · `speech` ← [Web Speech API](web.md#WebSpeechApi)
@@ -505,6 +527,10 @@ The speech synthesis of the browser (Web Speech API): a voice of the device in t
 `BrowserWakeLock` · `src/platform.ts:181`
 
 Through the Screen Wake Lock API, where the browser has it; elsewhere the screen sleeps as it would.
+
+1 branch:
+
+- Answer: 1
 
 - Owner: trame
 - Parameters: `wake` ← [Screen Wake Lock API](web.md#ScreenWakeLockApi)

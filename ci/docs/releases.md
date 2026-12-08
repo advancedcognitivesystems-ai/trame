@@ -70,6 +70,22 @@ A workflow publishes the repository's site on GitHub Pages (pages: true), its ad
 - Released by: trame
 - Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
 
+<a id="R0_13_0"></a>
+
+### Version 0.13.0
+
+`R0_13_0` · `src/releases.ts:168`
+
+The writer asks the project's way of merging (std's Merging) what keeps GitHub from merging a pull request; MergeWays is gone
+
+- Version: `0.13.0`
+- Released on: 8 December 2026
+- Fingerprint: `44cc2ad23ae3dd1e`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Each place is a writer](product.md#OneWriterPerPlace), [A shipment runs elsewhere as it runs here](product.md#RunsElsewhere)
+
 <a id="R0_2_0"></a>
 
 ### Version 0.2.0

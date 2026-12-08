@@ -230,7 +230,7 @@ flowchart TB
     n196["The way of a preview<br/><small>Policy</small>"]:::neutral
     n197["When the preview runs on GitHub, and what it keeps there<br/><small>Decision</small>"]:::neutral
     n198["D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia<br/><small>Amendment</small>"]:::neutral
-    n199["The preview's script<br/><small>Artefact</small>"]:::held
+    n199["The preview's script<br/><small>Artefact</small>"]:::unknown
     n200["The preview's workflow<br/><small>Artefact</small>"]:::unknown
     n201["The product holds<br/><small>Obligation</small>"]:::neutral
     n202["The page is checked by programs<br/><small>Obligation</small>"]:::neutral

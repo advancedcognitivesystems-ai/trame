@@ -2,8 +2,8 @@ import {
   defineKind, field, optional, edge, optionalEdge, hole, keysOf, Stage, Status, KindName, EdgeName, CoveredEffects,
   type AnyNode, type Node, type Provides, type HasDeps, type Provided, type ProvidedBy, type RealizedBy, type FileBody, type Signature, type View, type Reach, HoleCode,
 } from "../trame/kernel"
-import { choicesOf, onlyTaken } from "./binding"
-import { verifiedStatus } from "./scenario"
+import { choicesOf, onlyTaken, reachedDirectly } from "./binding"
+import { verifiedStatus, branchesShown } from "./scenario"
 import words from "./words"
 
 const say = words()
@@ -53,6 +53,8 @@ const kind = defineKind({
 
   // What it does goes through its dependencies, and through what its body reaches (since g83: a module, a package, a
   // global): if more comes out than its ports promise, or what it reaches says nothing, it is an error.
+  render: (self, g) => branchesShown(self, g),
+
   holes: (self, g) => {
     const { counts, texts, lists } = g.lib
     // A promise may cover another (what keeps writes, only it reads).
@@ -72,6 +74,9 @@ const kind = defineKind({
       }),
       g.from(self).out(E.environments).exists() && g.lib.counts.any(choicesOf(g, self)) &&
         hole.warning(HoleCode.implementationNamesEnvironments, say.implementationNamesItsOwnEnvironmentsAndIs()),
+      // Reached through its ports (since g155): what depends on the realization itself chose it where no choice sees it.
+      ...reachedDirectly(g, self).map((user) =>
+        hole.error(HoleCode.realizationReachedDirectly, say.realizationReachedDirectly(user.title, texts.concat(lists.enumeration(self.implements.map((p) => p.title)))), user.owner)),
     ]
   },
 })

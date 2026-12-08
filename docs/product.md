@@ -28,7 +28,7 @@ A product's graph is written in code, checks itself, renders into documents, and
 The code that uses an abstraction never names what answers it: a technical choice does, in one node, with its reasons. Replacing a technology is writing its realization and changing that choice.
 
 - Owner: trame
-- Served by: [The browser runs the page](browser.md#TheBrowserRunsThePage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [A technology is chosen in one node](principles.md#TechnologyInOneNode), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText)
+- Served by: [The browser runs the page](browser.md#TheBrowserRunsThePage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [The sources of the origins are chosen](platform.md#OriginsChosen), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [A technology is chosen in one node](principles.md#TechnologyInOneNode), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText)
 
 <a id="SingleSource"></a>
 
@@ -50,7 +50,7 @@ A value is decided once, in the graph; code, documents and infrastructure read i
 The primary rule: whatever the domain (the business, the infrastructure, the communication, the authorization…), the contract is abstracted at each level of the design, and a choice nobody can make once for all, or that someone could make otherwise, is a strategy of that contract, chosen where it applies. A standard format and a local engine come first; a remote one is one more strategy, written when it is needed.
 
 - Owner: trame
-- Served by: [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy)
+- Served by: [How a branch is classed](branches.md#BranchClassing), [Every branch is classed by what decides it](branches.md#EveryBranchClassed), [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy)
 
 <a id="WrittenOnce"></a>
 
@@ -138,6 +138,10 @@ How many nodes drawn at random to test the laws of a kind.
 - Value: 50
 - Allowed range: from 10 to 500
 
+Decides 1 branch of the code:
+
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:218`, Rule, `known && known.kinds.length === kinds.length && known.kinds.every((k, i) => k === kinds[i])`
+
 - Decided by: trame
 - Used by: [Laws](engine.md#Laws)
 
@@ -153,6 +157,17 @@ The names that the laws give to the nodes they make. Neutral: they are the peopl
 |---|---|
 | 0 | person-a |
 | 1 | person-b |
+
+Decides 8 branches of the code:
+
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:255`, Rule, `r instanceof Promise`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:268`, Rule, `!same([JSON.stringify(a), JSON.stringify(b)])`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:269`, Rule, `a.holes`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:270`, Rule, `!owned(x, ownerOf(n))`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:271`, Rule, `!coded(x)`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:273`, Rule, `!evidence(a.status, g !== bare)`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:275`, Rule, `def.claims?.(frozen.self(n) as never, frozen)`
+- [Laws](engine.md#Laws), `src/code/engine/laws.ts:276`, Rule, `c.target && !isNode(c.target.node)`
 
 - Decided by: trame
 - Used by: [Laws](engine.md#Laws)

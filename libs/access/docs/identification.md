@@ -52,6 +52,10 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 1 branch of the code:
+
+- [Admitted by identity and roles](admission.md#AdmittedByRoles), `src/admission.ts:62`, Data, `!caller`
+
 - Owner: trame
 - Effects: asynchronous, network, read, time
 - Implemented by: [Identified by a session](accounts.md#BySession), [Identified by the provider](provider.md#ByProvider)
@@ -66,6 +70,10 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 `BearerToken` · `src/identification.ts:35` · status: **held**
 
 Read from its Authorization header, after the scheme Bearer and its space (RFC 6750, § 2.1); nothing without one.
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Parameters: `http` ← [HTTP](../.trame/std/docs/web.md#Http)

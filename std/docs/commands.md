@@ -77,6 +77,16 @@ The settings of the command bring-back: a project answers it with its own decisi
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 7 branches of the code:
+
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:14`, Rule, `kept === undefined`
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:15`, Rule, `counts.isEmpty(kept)`
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:20`, Data, `first !== undefined`
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:23`, Data, `counts.isEmpty(attested)`
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:28`, Data, `answer.refused !== undefined`
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:29`, Data, `answer.records`
+- [Bring a run back](#BringBack), `src/code/commands/bring-back.ts:30`, Data, `answer.dossiers`
+
 - Owner: trame
 - Used by: [Bring a run back](#BringBack)
 - Implemented by: [Where the scenarios' runs are brought back from](scenarios.md#ScenarioBringingBack)
@@ -109,6 +119,23 @@ The settings of the command propagate: the project at the repository's root answ
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
+
+Decides 14 branches of the code:
+
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:14`, Rule, `at === undefined`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:15`, Rule, `!person`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:20`, Data, `files.exists(described(p))`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:23`, Data, `text`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:23`, Data, `(JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:25`, Answer, `p.reads`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:25`, Answer, `named.has(n)`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:28`, Data, `needs.get(p.name)`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:33`, Answer, `next`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:45`, Rule, `files.exists(path)`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:50`, Rule, `(await run(p, upgrading, [engine.upgrade])) !== exit.success`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:52`, Answer, `p.runners && JSON.stringify(references(p)) !== before`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:54`, Rule, `(await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success`
+- [Propagate](#Propagate), `src/code/commands/propagate.ts:57`, Rule, `(await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success`
 
 - Owner: trame
 - Used by: [Propagate](#Propagate)
@@ -143,6 +170,30 @@ The settings of the command pull-request: a project answers it with its own deci
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 21 branches of the code:
+
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:17`, Rule, `number === undefined`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:19`, Rule, `!read`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:20`, Rule, `!read.open`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:24`, Rule, `runs === undefined`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:25`, Rule, `counts.isEmpty(runs)`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:27`, Data, `counts.any(failed)`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:29`, Data, `counts.any(running)`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:32`, Rule, `(await pulls.files(repository, number))`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:35`, Answer, `counts.any(decided)`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:36`, Rule, `!(await pulls.merge(repository, number, method))`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `branch === read.head`
+- [Merge a pull request](#MergePullRequest), `src/code/commands/merge-pull-request.ts:38`, Rule, `(await branches.update(read.base))`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:15`, Rule, `branch === base`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:18`, Rule, `changed === undefined`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:28`, Answer, `p`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:32`, Rule, `found`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:33`, Rule, `!made`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:34`, Rule, `found`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:37`, Answer, `kept`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:37`, Answer, `counts.any(decided)`
+- [Open a pull request](#OpenPullRequest), `src/code/commands/open-pull-request.ts:38`, Rule, `(await pulls.mergeOnceItHolds(repository, made.number, method))`
+
 - Owner: trame
 - Used by: [Merge a pull request](#MergePullRequest), [Open a pull request](#OpenPullRequest)
 - Implemented by: [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests)
@@ -176,6 +227,13 @@ The settings of the command make-site: a project answers it with its own decisio
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 4 branches of the code:
+
+- [Make the repository's site](#MakeSite), `src/code/commands/make-site.ts:25`, Rule, `(await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success`
+- [Make the repository's site](#MakeSite), `src/code/commands/make-site.ts:31`, Rule, `(await run(a.dir, delivering, [engine.deliver])) !== exit.success`
+- [Make the repository's site](#MakeSite), `src/code/commands/make-site.ts:33`, Rule, `(await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success`
+- [Make the repository's site](#MakeSite), `src/code/commands/make-site.ts:35`, Rule, `!files.exists(file)`
+
 - Owner: trame
 - Used by: [Make the repository's site](#MakeSite)
 - Implemented by: [How the scenarios' site is made](scenarios.md#ScenarioSite)
@@ -195,6 +253,11 @@ Triggered by `command bring-back`
 | Argument | Meaning |
 |---|---|
 | `run` | The run's identifier on GitHub |
+
+8 branches:
+
+- Rule: 2
+- Data: 6
 
 - Owner: trame
 - Parameters: `settings` ← [How runs are brought back](#BringingBackSettings) · `runs` ← [The runs of a repository](repository.md#Runs) · `evidence` ← [The project's evidence](engine.md#ProjectEvidence) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `texts` ← [Texts](algebra.md#Texts) · `posix` ← [POSIX signals and errors](system.md#Posix)
@@ -221,6 +284,11 @@ Triggered by `command make-site`
 | `by` | Who makes it: the person each app's shipment is attributed to; followed by a handle |
 | `for` | For whom, when an agent makes it under a delegation; followed by a handle |
 
+9 branches:
+
+- Rule: 4
+- Data: 5
+
 - Owner: trame
 - Parameters: `settings` ← [How a site is made](#SiteSettings) · `files` ← [Project files](tooling.md#Files) · `programs` ← [Programs run](tooling.md#ProgramRuns) · `pages` ← [A site on GitHub Pages](repository.md#GitHubPagesSite) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes) · `counts` ← [Counts](algebra.md#Counts)
 - Body: `./code/commands/make-site.ts` (typescript)
@@ -240,6 +308,12 @@ Triggered by `command make-site`
 trame merge [number]: the pull request of the branch checked out, or the one named by its number. Refused while no check ran on its last commit, or one failed or still runs; says whose decisions it changes (a project's lock); merges it now by the method decided; then, when its branch was the one checked out, checks the base out as the repository has it.
 
 Triggered by `command merge`
+
+18 branches:
+
+- Rule: 9
+- Data: 6
+- Answer: 3
 
 - Owner: trame
 - Parameters: `settings` ← [How pull requests are opened](#PullRequestSettings) · `branches` ← [The branches](repository.md#Branches) · `pulls` ← [Pull requests](repository.md#PullRequests) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts) · `values` ← [Types of values](algebra.md#ValueTypes)
@@ -262,6 +336,12 @@ trame pull-request "Title" ["What it changes"]: pushes the branch checked out, o
 
 Triggered by `command pull-request`
 
+15 branches:
+
+- Rule: 6
+- Data: 4
+- Answer: 5
+
 - Owner: trame
 - Parameters: `settings` ← [How pull requests are opened](#PullRequestSettings) · `branches` ← [The branches](repository.md#Branches) · `pulls` ← [Pull requests](repository.md#PullRequests) · `merging` ← [How a pull request is merged](repository.md#Merging) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `counts` ← [Counts](algebra.md#Counts) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts)
 - Body: `./code/commands/open-pull-request.ts` (typescript)
@@ -282,6 +362,13 @@ Triggered by `command pull-request`
 trame propagate --by <name>: carries the versions published across the projects of the repository, each after the libraries it imports and the projects it reads (two that import each other: the one decided first): its packages at their newest versions, its files that run elsewhere written again when a reference moved, its documents built again (at its day, when it has one). It stops at the first step that fails, saying where.
 
 Triggered by `command propagate`
+
+16 branches:
+
+- Rule: 6
+- Data: 5
+- Answer: 4
+- Own workings: 1
 
 - Owner: trame
 - Parameters: `settings` ← [How a version is carried](#PropagationSettings) · `files` ← [Project files](tooling.md#Files) · `programs` ← [Programs run](tooling.md#ProgramRuns) · `say` ← [What the library's commands say](#CommandWords) · `exit` ← [Exit status](system.md#ExitStatus) · `sequences` ← [Sequences](algebra.md#Sequences) · `posix` ← [POSIX signals and errors](system.md#Posix) · `texts` ← [Texts](algebra.md#Texts)

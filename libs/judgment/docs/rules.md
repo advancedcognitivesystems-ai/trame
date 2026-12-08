@@ -37,6 +37,10 @@ Each node the rule judges has, one way, at least and at most the number of edges
 
 </details>
 
+6 branches:
+
+- Data: 6
+
 - Owner: trame
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Rules applied, not written again](product.md#SharedRules)
@@ -72,6 +76,10 @@ No node the rule judges reaches, through edges of the names given, any node of t
 
 </details>
 
+2 branches:
+
+- Data: 2
+
 - Owner: trame
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Rules applied, not written again](product.md#SharedRules)
@@ -104,6 +112,10 @@ Each node the rule judges reaches, through edges of the names given (followed on
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Refines: [Rules applied, not written again](product.md#SharedRules)
@@ -144,6 +156,10 @@ No node the rule judges has one of these effects, its own or through what it dep
 
 </details>
 
+3 branches:
+
+- Data: 3
+
 - Owner: trame
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Rules applied, not written again](product.md#SharedRules)
@@ -180,6 +196,10 @@ The words a node lists in a field (the effects a port declares) are words of a v
 ```
 
 </details>
+
+6 branches:
+
+- Data: 6
 
 - Owner: trame
 - Parameters: `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)

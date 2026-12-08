@@ -2,7 +2,38 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (8 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **40 days · 154 versions released · 1070 pieces of evidence**
+> **41 days · 155 versions released · 1095 pieces of evidence**
+
+## 8 December 2026
+
+| What | Node | By |
+|---|---|---|
+| Released as g155 | [Generation 155](releases.md#G155) | trame |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Deployed | [Advance](commands.md#Advance) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Check passed | [The candidate runs on the machine](sdlc.md#CandidateRunsOnTheMachine) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Shipped | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The candidate engine](sdlc.md#EngineCandidate) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Shipped | [The graph page](sdlc.md#GraphPage) | claude |
+| Built | [The graph page](sdlc.md#GraphPage) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The graph page opens](sdlc.md#GraphPageOpens) | claude |
+| Check passed | [The machine has what Trame needs](sdlc.md#MachineAsked) | claude |
+| Shipped | [The next generation](sdlc.md#NextGeneration) | claude |
+| Check passed | [trame plan runs in the engine](sdlc.md#PlanRunsInTheEngine) | claude |
+| Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
+| Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
+| Shipped | [The site's workflow](sdlc.md#SiteWorkflow) | claude |
+| Built | [The engine](sdlc.md#TheEngine) | claude |
 
 ## 7 December 2026
 

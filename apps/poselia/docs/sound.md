@@ -41,6 +41,10 @@ A Tibetan singing bowl, struck: its first tone (220 Hz), its partials (their rat
 
 The bowl made with the Web Audio API: for each partial, two oscillators a beat apart, each fading from the strike to silence; the mallet a burst of noise through a low filter. The sound starts once the person has touched the page. Its audio context asks for the latency of playback, and is suspended once the bowl is silent, so that it leaves the device's audio output to the voice between two strikes.
 
+4 branches:
+
+- Own workings: 4
+
 - Owner: ghalaax
 - Parameters: `sound` ← [Sound of the bowl](#BowlSound) · `audio` ← [Web Audio API](../.trame/std/docs/web.md#WebAudioApi) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Body: `./code/browser-bowl.ts` (typescript)

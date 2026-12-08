@@ -46,6 +46,10 @@ The amount returned to the driver when they cancel their reservation.
 
 </details>
 
+1 branch:
+
+- Rule: 1
+
 - Owner: lea
 - Parameters: `period` ← [Free cancellation period](#FreeCancellationPeriod) · `fee` ← [Late cancellation fee](#LateFee)
 - Refines: [Cancel without stress](#CancelWithoutStress)
@@ -101,6 +105,10 @@ Up to this long before the slot starts, cancelling costs nothing.
 | ultra | 15 min · amended by [Period for ultra chargers](committee.md#UltraPeriod) |
 
 - Allowed range: from 5 min to 20 min
+
+Decides 1 branch of the code:
+
+- [Refund on cancellation](#Refund), `src/cancellation.ts:91`, Rule, `leadTime >= period[r.charger]`
 
 > Overlap on `value.ultra` of [Free cancellation period](#FreeCancellationPeriod), between [Period for ultra chargers](committee.md#UltraPeriod) and [Ultra period requested by support](support.md#SupportUltraPeriod): [Period for ultra chargers](committee.md#UltraPeriod) prevails (approved by lea, owner of "Free cancellation period"; see [Approval of the ultra period](committee.md#UltraPeriodApproval)).
 

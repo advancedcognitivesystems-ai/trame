@@ -98,6 +98,9 @@ export const CompilerMessages = catalog({
     answerByAnalysisUnkept: (check: string, language: string) => `Answers ${check} by an analysis, and the engine has none of ${language} that answers it`,
     answerByToolUnkept: (check: string) => `Answers ${check} by a tool of the language, and no tool of a language runs yet`,
     dependencyNeverUsed: (name: string) => `The graph passes it "${name}", which it never uses: remove the dependency, or use it`,
+    /** Branches that compare the word of a decision (since g155): strategies hidden in the body. */
+    strategyHidden: (places: { condition: string; where: string }[]) =>
+      `${plural(places.length, { one: "branch", other: "branches" })} on the word of a decision, a way of doing chosen inside the body: make each way a strategy of a port, which a binding chooses: ${places.map((p) => `${p.condition} (${p.where})`).join(", ")}`,
     /** Values written in a body without anything declaring them: each is an error. */
     literalsInBody: (places: { value: string; where: string }[]) =>
       `${plural(places.length, { one: "literal", other: "literals" })} in the body, to declare in the graph (a standard, a decision, a structure, a catalog): ${places.map((p) => `${p.value} (${p.where})`).join(", ")}`,
@@ -681,6 +684,10 @@ export const ScenarioMessages = catalog({
     exampleNodes: (nodes: number, scenarios: number) => `The example has ${plural(nodes, { one: "node", other: "nodes" })}, ${plural(scenarios, { one: "scenario", other: "scenarios" })} among them`,
     noErrorInTheExample: () => "No error in the example",
     exampleScenariosHold: () => "The scenarios of the example hold",
+    hiddenStrategyRefused: (condition: string) => `"${condition}" compares the word of a setting: a strategy hidden in the body, refused as an error`,
+    decidedLimitIsARule: (condition: string) => `"${condition}" holds a decided limit against what the body receives: a rule, a threshold, catalogued`,
+    exampleBranchesOnData: (node: string) => `${node} branches on the product's data: what a port answers for the request it receives`,
+    noStrategyHiddenInTheExample: () => "No strategy is hidden in the example's code",
     amendedRuleRuns: (rule: string, day: string) =>
       `On ${day}, "${rule}" is called as its amendment in force makes it, and its criteria hold`,
     guardsBuilt: (entry: string) => `“${entry}”'s guards are written before its body, each rule by its reference and its effect in their order, and the program builds each rule for it`,

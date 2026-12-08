@@ -22,6 +22,10 @@ In a pose that sets the legs apart, reached from a level above (standing, folded
 
 </details>
 
+1 branch:
+
+- Data: 1
+
 - Owner: ghalaax
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Used by: [A sequence composed](composing.md#ComposedSequence), [The composer](composing.md#ComposerViewOf)
@@ -69,6 +73,11 @@ The poses of a sequence, judged by their level: it begins standing and ends stan
 
 </details>
 
+3 branches:
+
+- Rule: 1
+- Data: 2
+
 - Owner: ghalaax
 - Parameters: `ways` ← [The ways between levels](#LevelWays) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `seq` ← [Sequences](../.trame/std/docs/algebra.md#Sequences)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -107,6 +116,10 @@ The seconds a voice takes to say a text, at the rate voices speak, with the brea
 ```
 
 </details>
+
+1 branch:
+
+- Data: 1
 
 - Owner: ghalaax
 - Parameters: `rate` ← [How fast a voice speaks](#SpeechRate) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
@@ -154,6 +167,15 @@ The languages the content is written in: each text of a row holds each of them.
 | 0 | fr |
 | 1 | en |
 
+Decides 6 branches of the code:
+
+- [The home view](app.md#HomeViewOf), `src/code/home-view.ts:38`, Decided, `catalogs[l]`
+- [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:15`, Rule, `await none(selectors.poses)`
+- [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:16`, Rule, `await none(selectors.sequences)`
+- [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:17`, Rule, `!(await none(selectors.play))`
+- [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:21`, Rule, `await none(selectors.player)`
+- [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:22`, Rule, `await none(selectors.landmarks)`
+
 - Decided by: ghalaax
 - Used by: [The home view](app.md#HomeViewOf), [The app's language](language.md#AppLanguage), [The page is opened as a person would](sdlc.md#OpeningThePage), [Open the page](sdlc.md#OpenThePage)
 - Languages of: [Poses](#Poses), [Sequences](#Sequences)
@@ -177,6 +199,12 @@ From each level, the levels a body reaches in one movement, one foot stepping at
 | prone | plank, dog |
 | kneeling | dog, allFours |
 | allFours | plank, dog, kneeling |
+
+Decides 3 branches of the code:
+
+- [A sequence drawn by lot](composing.md#DrawnSequence), `src/code/drawn-sequence.ts:35`, Rule, `ways[l]`
+- [A sequence drawn by lot](composing.md#DrawnSequence), `src/code/drawn-sequence.ts:36`, Rule, `distance.has(m)`
+- [A sequence that makes sense](#MakesSense), `src/content.ts:129`, Rule, `i > zero && before !== undefined && l !== before && !ways[before].includes(l)`
 
 - Decided by: ghalaax
 - Rejected: Any pose after any other, standing, lying, standing, kneeling: a body cannot go that way, and the mannequin would pass through the floor; From lying on the front straight back onto the heels, the engine swings the thighs under the floor (20 cm deep) on the way to the child's pose; From the forward bend straight back into a dog, and back, both feet step back at once: the body would jump, held on its hands

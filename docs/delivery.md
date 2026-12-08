@@ -26,10 +26,10 @@ Section: Delivered page
 | `[], ["body { margin: 0; }"]` | `"body { margin: 0; }"` | held, read as CSS style sheets |
 
 - Owner: trame
-- Parameters: `standard` ← [CSS](../std/releases/0.44.0/docs/html.md#Css) · `rule` ← [Rule](../libs/documents/releases/0.7.0/docs/html.md#CssRule) · `property` ← [Custom property](../libs/documents/releases/0.7.0/docs/html.md#CustomProperty) · `file` ← [Text file](../std/releases/0.44.0/docs/text.md#TextFile) · `counts` ← [Counts](../std/releases/0.44.0/docs/algebra.md#Counts)
+- Parameters: `standard` ← [CSS](../std/releases/0.45.0/docs/html.md#Css) · `rule` ← [Rule](../libs/documents/releases/0.7.0/docs/html.md#CssRule) · `property` ← [Custom property](../libs/documents/releases/0.7.0/docs/html.md#CustomProperty) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
 - Body: inline, in the declaration
-- Defined by: [CSS](../std/releases/0.44.0/docs/html.md#Css)
-- Read in: [CSS style sheets](../std/releases/0.44.0/docs/languages.md#CssStyleSheets)
+- Defined by: [CSS](../std/releases/0.45.0/docs/html.md#Css)
+- Read in: [CSS style sheets](../std/releases/0.45.0/docs/languages.md#CssStyleSheets)
 - Used by: [Deliver](commands.md#Deliver)
 - Applies: [A product is delivered by a node of the graph](principles.md#DeliveredByTheGraph)
 
@@ -61,6 +61,10 @@ The name of the plugin that leads esbuild, and the names it is asked about: thos
 `NamesLed` · `src/delivery.ts:66` · status: **held**
 
 What a bundler is given so that it leads the names of packages as the engine leads Node.js when it runs the graph (since g95): the language to the engine's, a library's name, in the files of the project and of its libraries, to the library the project reads. A library published once is then bundled with the language and the libraries of the project that delivers it, as it runs with them, and a page holds one version of each. It touches nothing: it asks the module loader where a name leads.
+
+1 branch:
+
+- Data: 1
 
 - Owner: trame
 - Parameters: `loader` ← [Module loader](architecture.md#ModuleLoader) · `leading` ← [How a bundle is led](#BundlerLeading)

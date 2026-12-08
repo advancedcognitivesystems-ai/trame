@@ -745,7 +745,7 @@ fetch(url); Date.now(); new Date(); new Date(t), globals: fetch, Date.now, new D
   on: T;
   in: Node<"c">
 }, literals:  }
-- How its driver answers each check every body owes: { grammar: query, literals: query, imports: query, platform: query, effects: analysis, parameters: analysis, gives: query, types: analysis, text-as-code: analysis, read-back: query }
+- How its driver answers each check every body owes: { grammar: query, literals: query, imports: query, platform: query, effects: analysis, parameters: analysis, gives: query, types: analysis, text-as-code: analysis, read-back: query, branches: analysis }
 - Defined by: ECMAScript
 - Queries written in: tree-sitter queries
 - Read by: Reading a language
@@ -899,10 +899,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 154
+- Version: 155
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g154
+- Its path: ../generations/g155
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -1777,6 +1777,18 @@ Release · `R0_44_0`
 - Released on: 2026-12-08
 - What changes: The way a pull request merges is a strategy: the port Merging and its three ways, which pull-request asks (the primary rule)
 - Fingerprint: 528effe854138eaa
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.45.0
+
+Release · `R0_45_0`
+
+- Released by: trame
+- Version: 0.45.0
+- Released on: 2026-12-08
+- What changes: TypeScript answers the check of branches by the engine's analysis (g155): what decides each branch of a body is read; std's own commands choose how pull requests are merged by a binding
+- Fingerprint: 7ebf3adff84b1adb
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
@@ -2724,7 +2736,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The standard library
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -2732,7 +2744,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

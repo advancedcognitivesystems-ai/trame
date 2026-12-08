@@ -7,11 +7,12 @@ import { homedir } from "node:os"
 import type { BodyOf } from "../../../trame/kernel"
 import type { LocalRegistry } from "../../platform"
 
-const body: BodyOf<typeof LocalRegistry> = ({ trees, writing, reading, paths, place, npm, layout }) => {
+const body: BodyOf<typeof LocalRegistry> = ({ trees, writing, reading, paths, place, npm, layout, origins: [, origin] }) => {
   const { join, relative, dirname } = paths
   const registry = join(homedir(), place.directory)
   const versionOf = (name: string, version?: string) => join(registry, name, ...(version === undefined ? [] : [version]))
   return {
+    origin,
     place: ({ project, under, name, version }) => {
       const link = join(project, under, name)
       trees.remove(link)

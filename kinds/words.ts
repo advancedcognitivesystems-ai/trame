@@ -108,6 +108,7 @@ const body = () => ({
   bindingImplementsNoPortThereIsNothing: (p0: unknown) => `"${p0}" implements no port: there is nothing to choose it for`,
   bindingChoosesAndForTheSamePort: (p0: unknown, p1: unknown, p2: unknown) => `Chooses "${p0}" and "${p1}" for the same port "${p2}"`,
   bindingIsReachedDirectlyByNotThrough: (p0: unknown, p1: unknown) => `"${p0}" is reached directly by "${p1}", not through its port`,
+  realizationReachedDirectly: (user: unknown, ports: unknown) => `"${user}" depends on it directly, not on what it realizes (${ports}): a choice no binding sees. Depend on the port, and choose the realization by a binding`,
   bindingFollowsWhichRequires: (p0: unknown, p1: unknown) => `Follows "${p0}", which requires ${p1}`,
   bindingAFunction: () => "a function",
   bindingACommand: () => "a command of a library",
@@ -781,6 +782,29 @@ const body = () => ({
   shipmentNotPreceded: (what: string, before: string) => `To ship: ${what}, shipped first by ${before} as it is now`,
   shipmentLast: (at: Inline, by: string, dossier: Inline | undefined): Inline[] => ["Shipped ", at, " by ", by, ...(dossier ? ["; its dossier: ", dossier] : []), "."],
   shipmentNever: () => "Not shipped yet.",
+
+  // branches (since g155) --------------------------------------------------------------------------------------
+
+  branchWord: () => "Word of a decision",
+  branchWordMeaning: () => "A decided value compared with a word: a way of doing chosen inside the body, refused",
+  branchRule: () => "Rule",
+  branchRuleMeaning: () => "A decided value against what the body receives or is answered: a rule of the product",
+  branchBusiness: () => "Data",
+  branchBusinessMeaning: () => "What the body receives, or what a port answers with it: the product's data",
+  branchDecided: () => "Decided",
+  branchDecidedMeaning: () => "A decided value alone: a flag, a threshold",
+  branchAnswer: () => "Answer",
+  branchAnswerMeaning: () => "What a port answers alone, or a failure caught",
+  branchInternal: () => "Own workings",
+  branchInternalMeaning: () => "Nothing the graph passes: the body's constants and its own values",
+  branchTestWord: () => "a word",
+  branchTestEquality: () => "an equality",
+  branchTestPresence: () => "a presence",
+  branchTestThreshold: () => "a threshold",
+  branchTestMembership: () => "a membership",
+  branchTestTruth: () => "a truth",
+  decisionDecidesBranches: (n: number) => `Decides ${plural(n, { one: "branch", other: "branches" })} of the code:`,
+  codeBranches: (n: number) => `${plural(n, { one: "branch", other: "branches" })}:`,
 })
 
 export type Api = ReturnType<typeof body>

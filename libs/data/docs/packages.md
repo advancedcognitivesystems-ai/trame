@@ -57,13 +57,13 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the project is written in, at the generation that started it: its owner moves it by an amendment.
 
 - Name: `trame`
-- Version: `154`
+- Version: `155`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g154`
+- Its path: `../../generations/g155`
 
 - Owner: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)
@@ -98,13 +98,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 A library the project builds on, at the version the language's home uses.
 
 - Name: `std`
-- Version: `0.44.0`
+- Version: `0.45.0`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.44.0`
+- Its path: `../../std/releases/0.45.0`
 
 - Owner: trame
 - Serves: [Data described once](product.md#DataDescribedOnce)

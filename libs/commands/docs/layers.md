@@ -89,9 +89,9 @@ flowchart TB
     n69["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n70["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n71["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n72["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n72["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n73["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n74["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n74["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n75["The commands of every project<br/><small>Artefact</small>"]:::unknown
     n76["How a version is made<br/><small>Policy</small>"]:::neutral
   end

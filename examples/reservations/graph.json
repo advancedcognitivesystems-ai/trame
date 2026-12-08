@@ -1346,7 +1346,7 @@
         }
       },
       "diagnostics": [
-        "warning: Its language, hcl, leaves unanswered what every body owes: gives, text-as-code"
+        "warning: Its language, hcl, leaves unanswered what every body owes: gives, text-as-code, branches"
       ]
     },
     {

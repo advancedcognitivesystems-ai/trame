@@ -77,6 +77,10 @@ The language the app speaks now, and the person's choice of another one, kept on
 
 The catalog of the language the app speaks now: each catalog under the tag of its language.
 
+1 branch:
+
+- Own workings: 1
+
 - Owner: ghalaax
 - Parameters: `fr` ← [Words in French](#WordsFr) · `en` ← [Words in English](#WordsEn) · `language` ← [The app's language](#AppLanguage)
 - Body: inline, in the declaration

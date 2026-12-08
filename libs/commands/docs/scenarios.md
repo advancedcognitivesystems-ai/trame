@@ -175,6 +175,10 @@ The small project, as decided.
 
 In the scenarios of the page's commands, the project at hand is the small project compiled by the engine that plays them, its other dates left aside: its bundle holds the day of the line only, made in this process; its watch follows nothing; an amendment is refused, and so is evidence given; the page's program is a sample.
 
+2 branches:
+
+- Own workings: 2
+
 - Owner: trame
 - Parameters: `chosen` ← [The project of a scenario](../.trame/std/docs/engine.md#ProjectOfTheScenario) · `sample` ← [The small project's page](#PageSample) · `say` ← [What the engine's adapters say](../.trame/std/docs/engine.md#EngineWords)
 - Body: `./code/scenarios/small-project-served.ts` (typescript)

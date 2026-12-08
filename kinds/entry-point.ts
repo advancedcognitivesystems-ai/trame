@@ -2,7 +2,7 @@ import {
   defineKind, field, optional, edge, optionalEdge, doc, hole, keysOf, edgesOf, Status, KindName, EdgeName, TriggerType, EntryField, EntryEdge,
   OwnedField, Identity, isPlain, isNode, GuardEffect, type Caller, type AnyNode, type Node, type Provides, type HasDeps, type Provided, type FileBody, type Signature, type View, type Graph, HoleCode,
 } from "../trame/kernel"
-import { verifiedStatus } from "./scenario"
+import { verifiedStatus, branchesShown } from "./scenario"
 import { carriedBy, bySystem, overEveryOwner } from "./audience"
 import words from "./words"
 
@@ -148,7 +148,7 @@ const kind = defineKind({
 
   render(self, g) {
     const t = self.field(F.trigger) as Trigger | undefined
-    if (!t || !g.lib.values.isObject(t)) return []
+    if (!t || !g.lib.values.isObject(t)) return branchesShown(self, g)
     const blocks = [doc.para(say.entryPointTriggeredBy(), doc.ident(triggerWords(t)))]
     // Its guards, in their order: what each does when its rule applies.
     const guards = guardsOf(self, g).filter((x) => x.rule)
@@ -156,7 +156,7 @@ const kind = defineKind({
       blocks.push(doc.table([say.entryPointGuardEffect(), say.entryPointGuardRule()],
         guards.map((x) => [[x.effect === GuardEffect.permit ? say.entryPointPermits() : say.entryPointDenies()], [doc.ref(x.rule!)]])))
     }
-    if (t.type !== TriggerType.command) return blocks
+    if (t.type !== TriggerType.command) return [...blocks, ...branchesShown(self, g)]
     // What the command reads on its line (since 28 November): its arguments in their order, then its options.
     const args = t.arguments ?? []
     const options = t.options ?? []
@@ -168,7 +168,7 @@ const kind = defineKind({
       blocks.push(doc.table([say.entryPointOption(), say.entryPointMeaning()],
         options.map((o) => [[doc.ident(o.name)], [o.takes ? say.entryPointOptionTakes(o.meaning, o.takes) : o.meaning]])))
     }
-    return blocks
+    return [...blocks, ...branchesShown(self, g)]
   },
 })
 

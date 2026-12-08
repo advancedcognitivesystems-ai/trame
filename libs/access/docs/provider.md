@@ -87,6 +87,12 @@ The public keys a provider signs its tokens with.
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 3 branches of the code:
+
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:31`, Answer, `named(await keys.keys())`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:32`, Answer, `!key`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:40`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
+
 - Owner: trame
 - Effects: asynchronous, network
 - Used by: [Identified by the provider](#ByProvider)
@@ -134,6 +140,14 @@ The settings of identification by a provider: a product answers them with its ow
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 5 branches of the code:
+
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:40`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:42`, Decided, `settings.roles === undefined`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:43`, Rule, `Array.isArray(roles)`
+- [The keys the provider says](#KeysOfTheProvider), `src/code/keys-of-the-provider.ts:14`, Decided, `Array.isArray(keys)`
+- [The keys the provider says](#KeysOfTheProvider), `src/code/keys-of-the-provider.ts:17`, Answer, `kept`
+
 - Owner: trame
 - Used by: [Identified by the provider](#ByProvider), [The keys the provider says](#KeysOfTheProvider)
 - Implemented by: [The provider of the scenarios](scenarios.md#ScenarioProvider)
@@ -147,6 +161,13 @@ The settings of identification by a provider: a product answers them with its ow
 `ByProvider` · `src/provider.ts:93` · status: **held**
 
 A request is a person's when it carries a token the provider signed with one of its keys (RS256), issued by it, for the product, not ended nor yet to come: the person it is about, and the roles its claim gives; nothing otherwise.
+
+14 branches:
+
+- Rule: 2
+- Data: 8
+- Decided: 1
+- Answer: 3
 
 - Owner: trame
 - Parameters: `bearer` ← [The token a request carries](identification.md#BearerToken) · `keys` ← [The provider's keys](#ProviderKeys) · `settings` ← [The provider a product trusts](#ProviderSettings) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `jwt` ← [JSON Web Tokens, as OpenID Connect signs them](#JsonWebTokens) · `time` ← [Time](../.trame/std/docs/measures.md#Time) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
@@ -163,6 +184,11 @@ A request is a person's when it carries a token the provider signed with one of 
 `KeysOfTheProvider` · `src/provider.ts:82`
 
 Fetched once from where the provider says (its configuration's jwks_uri), kept, and fetched again when asked.
+
+2 branches:
+
+- Decided: 1
+- Answer: 1
 
 - Owner: trame
 - Parameters: `settings` ← [The provider a product trusts](#ProviderSettings) · `jwt` ← [JSON Web Tokens, as OpenID Connect signs them](#JsonWebTokens)
