@@ -2314,3 +2314,18 @@ export const G155 = release({
   differences: "differences.diff",
   assembledBy: G154,
 })
+
+/**
+ * Generation 156
+ */
+export const G156 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g156",
+  date: "2026-12-08",
+  what: "What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector",
+  fingerprint: "4d1c27ce176b3bea",
+  language: "shared",
+  archive: "9cd4ba24e3080334",
+  assembledBy: G155,
+})
