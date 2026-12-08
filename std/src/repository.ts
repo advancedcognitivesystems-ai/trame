@@ -10,7 +10,7 @@ import { fn } from "#trame/kinds/function"
 import { adr } from "#trame/kinds/adr"
 import { decision } from "#trame/kinds/decision"
 import { NodeCli, NodeEvents, ExitStatus, NodeEncodings } from "./system"
-import { Texts, ValueTypes } from "./algebra"
+import { Texts, ValueTypes, Counts } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
 import { Sha256 } from "./algorithms"
@@ -33,6 +33,65 @@ export const MergeMethods = vocabulary({
   words: { merge: "A merge commit: each commit of the branch kept", squash: "One commit for the branch", rebase: "Each commit replayed on the main branch" },
 })
 export type MergeMethod = ProvidedBy<typeof MergeMethods>[number]
+
+/** Whether a person merges a pull request, and what a workflow runs to keep GitHub from merging it then. */
+export interface MergingWay {
+  /** Whether a person merges it rather than GitHub once it holds, given the locks of the repository it changes. */
+  byAPerson(decided: readonly string[]): boolean
+  /** Of what a workflow offers to keep GitHub from merging it (always, or when a lock changed), what it runs. */
+  keeping<L>(offered: { readonly always: L; readonly whenDecided: L }): readonly L[]
+}
+
+/**
+ * How a pull request is merged
+ * Once the checks a repository requires hold, by a person, or by GitHub once someone asked it to, or so unless it changes
+ * what people decided (a lock of the repository's projects), which a person then merges. A way of doing: its strategies
+ * are std's, a project chooses one (std 0.44.0; a word of ci's MergeWays until then).
+ */
+export const Merging = port<MergingWay>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Merged by a person
+ * A person merges each pull request; a workflow keeps GitHub from merging it, always.
+ */
+export const MergedByAPerson = fn({
+  owner: "trame", implements: [Merging], serves: [RealizedOnce],
+  body: (): MergingWay => ({ byAPerson: () => true, keeping: (offered) => [offered.always] }),
+})
+
+/**
+ * Merged when it holds
+ * GitHub merges a pull request once it holds, when someone asked it to; nothing keeps it from doing so.
+ */
+export const MergedWhenItHolds = fn({
+  owner: "trame", implements: [Merging], serves: [RealizedOnce],
+  body: (): MergingWay => ({ byAPerson: () => false, keeping: () => [] }),
+})
+
+/**
+ * Merged once it holds, unless people decided
+ * GitHub merges a pull request once it holds, unless it changes what people decided: a person merges it then, and a
+ * workflow keeps GitHub from merging it when a lock changed.
+ */
+export const MergedUnlessDecided = fn({
+  owner: "trame", implements: [Merging], serves: [RealizedOnce],
+  deps: { counts: Counts },
+  body: ({ counts }): MergingWay => ({ byAPerson: (decided) => counts.any(decided), keeping: (offered) => [offered.whenDecided] }),
+})
+
+/**
+ * How a pull request merges is a strategy
+ * Three ways of merging, each a strategy of one port, which a project chooses where its commands and its workflows are
+ * written: the command that opens a pull request and the writer of its workflow ask the way, never a word for it.
+ */
+export const MergingAsStrategies = adr({
+  owner: "trame",
+  context: "A project's way of merging was a word of a decision (ci's MergeWays) that std's command pull-request and ci's writer of workflows each compared to decide what to do: a strategy hidden in two bodies.",
+  consequences: "The port Merging answers whether a person merges a pull request, given the locks it changes, and which of the lines a workflow offers keep GitHub from merging it; a project chooses MergedByAPerson, MergedWhenItHolds or MergedUnlessDecided by a binding. A new way is one more strategy.",
+  rejected: { "The word kept in the settings, the bodies comparing it": "the primary rule: a way of doing chosen by a word is a strategy hidden in each body that reads it" },
+  serves: [RealizedOnce],
+  appliedBy: [Merging, MergedByAPerson, MergedWhenItHolds, MergedUnlessDecided],
+})
 
 /** How a repository merges into its main branch, and publishes its pages: what a project decides for its repository. */
 export interface RepositorySettings {

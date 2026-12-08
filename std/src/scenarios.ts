@@ -22,6 +22,7 @@ import {
   type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
+import { Merging, MergedByAPerson, MergedWhenItHolds, MergedUnlessDecided } from "./repository"
 import { Strategy, Adapter, Plugin } from "./patterns"
 import { ReadByTheEngine, LanguageReading, EvidenceInMemory, EvidenceKept } from "./engine"
 import type { BroughtAnswer } from "#trame/kernel"
@@ -54,7 +55,7 @@ export const InMemory = binding({
   owner: "trame",
   chooses: [
     MemoryPreferences, WrittenSpeech, AwakeInMemory, FramesByHand, FilesInMemory, BrowserInMemory, RepositoryInMemory, BranchesInMemory, PullRequestsInMemory,
-    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory,
+    ProgramRunsInMemory, ClockStopped, ServerInMemory, LinesInMemory, RunsInMemory, EvidenceInMemory, CallerInMemory, MergedUnlessDecided,
   ],
   environments: [Test],
   follows: [Strategy],
@@ -207,7 +208,7 @@ export const ScenarioData = decision<{
     },
     pullRequest: {
       way: {
-        repository: "owner/project", base: "main", method: "merge", merge: "onceItHoldsUnlessDecided", lock: "trame.lock",
+        repository: "owner/project", base: "main", method: "merge", lock: "trame.lock",
         projects: [{ name: "project", dir: "." }, { name: "app", dir: "apps/app" }],
       },
       branch: "work", title: "A change",
@@ -857,4 +858,111 @@ export const HowTheScenariosRun = adr({
   },
   serves: [RealizedOnce],
   appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, LanguageJudgment, ReadInTheEngine, FormatsOfTheScenarios],
+})
+
+/**
+ * Ways of merging, played
+ * Locks a pull request changes (none, then one), and the lines a workflow offers to keep GitHub from merging it: what each
+ * way of merging answers of them, in that order.
+ */
+export const MergingSamples = decision<{
+  decided: string[][]; offered: { always: string; whenDecided: string }
+  answers: Record<"byAPerson" | "onceItHolds" | "unlessDecided", { byAPerson: boolean[]; keeping: string[] }>
+}>({
+  owner: "trame",
+  value: {
+    decided: [[], ["apps/app/trame.lock"]],
+    offered: { always: "keep it", whenDecided: "keep it when a lock changed" },
+    answers: {
+      byAPerson: { byAPerson: [true, true], keeping: ["keep it"] },
+      onceItHolds: { byAPerson: [false, false], keeping: [] },
+      unlessDecided: { byAPerson: [false, true], keeping: ["keep it when a lock changed"] },
+    },
+  },
+})
+
+/**
+ * What the scenarios of merging check
+ */
+export const MergingChecks = catalog({
+  owner: "trame",
+  language: ScenarioLanguage,
+  messages: () => ({
+    byAPerson: () => "Merged by a person: a person merges each pull request, and the workflow always keeps GitHub from merging it",
+    onceItHolds: () => "Merged once it holds: GitHub merges each one, and nothing keeps it from doing so",
+    unlessDecided: () => "Merged unless people decided: a person merges one that changes a lock, and the workflow keeps GitHub from merging it then",
+  }),
+})
+
+/**
+ * Merged by a person
+ * Where the scenarios play the way of merging by a person.
+ */
+export const MergingByAPerson = environment({ owner: "trame" })
+
+/**
+ * Merged when it holds
+ * Where the scenarios play the way of merging once it holds.
+ */
+export const WhenItHolds = environment({ owner: "trame" })
+
+/**
+ * Each way of merging where it is played
+ * The ways of merging by a person and once it holds, each chosen in an environment of its own; the way unless people
+ * decided is chosen where the other scenarios run.
+ */
+export const ByAPersonPlayed = binding({ owner: "trame", chooses: [MergedByAPerson], environments: [MergingByAPerson], follows: [Strategy], serves: [RealizedOnce] })
+/** Merged when it holds, where it is played */
+export const WhenItHoldsPlayed = binding({ owner: "trame", chooses: [MergedWhenItHolds], environments: [WhenItHolds], follows: [Strategy], serves: [RealizedOnce] })
+
+/**
+ * Merged by a person, played
+ */
+export const MergedByAPersonPlayed = scenario({
+  owner: "trame", verifies: [MergedByAPerson], env: MergingByAPerson,
+  deps: { merging: Merging, samples: MergingSamples, checks: MergingChecks },
+  body: ({ merging, samples, checks }) => async (check) => {
+    const { byAPerson, keeping } = samples.answers.byAPerson
+    check(checks.byAPerson(), JSON.stringify(samples.decided.map((d) => merging.byAPerson(d))) === JSON.stringify(byAPerson) &&
+      JSON.stringify(merging.keeping(samples.offered)) === JSON.stringify(keeping))
+  },
+})
+
+/**
+ * Merged when it holds, played
+ */
+export const MergedWhenItHoldsPlayed = scenario({
+  owner: "trame", verifies: [MergedWhenItHolds], env: WhenItHolds,
+  deps: { merging: Merging, samples: MergingSamples, checks: MergingChecks },
+  body: ({ merging, samples, checks }) => async (check) => {
+    const { byAPerson, keeping } = samples.answers.onceItHolds
+    check(checks.onceItHolds(), JSON.stringify(samples.decided.map((d) => merging.byAPerson(d))) === JSON.stringify(byAPerson) &&
+      JSON.stringify(merging.keeping(samples.offered)) === JSON.stringify(keeping))
+  },
+})
+
+/**
+ * Merged unless people decided, played
+ */
+export const MergedUnlessDecidedPlayed = scenario({
+  owner: "trame", verifies: [MergedUnlessDecided], env: Test,
+  deps: { merging: Merging, samples: MergingSamples, checks: MergingChecks },
+  body: ({ merging, samples, checks }) => async (check) => {
+    const { byAPerson, keeping } = samples.answers.unlessDecided
+    check(checks.unlessDecided(), JSON.stringify(samples.decided.map((d) => merging.byAPerson(d))) === JSON.stringify(byAPerson) &&
+      JSON.stringify(merging.keeping(samples.offered)) === JSON.stringify(keeping))
+  },
+})
+
+/**
+ * Every way of merging is played
+ * One environment chooses one way: the others are played in environments of the library's own.
+ */
+export const EachWayOfMergingPlayed = adr({
+  owner: "trame",
+  context: "One environment chooses one realization of a port: three ways of merging cannot all be chosen where the other scenarios run.",
+  consequences: "An environment of the library's own for the ways by a person and once it holds, with the binding that chooses each and its scenario; the way unless people decided is chosen where the others run.",
+  rejected: { "The ways wired directly by the scenarios": "a project that chooses one by a binding would find it reached directly, not through its port" },
+  serves: [RealizedOnce],
+  appliedBy: [ByAPersonPlayed, WhenItHoldsPlayed],
 })

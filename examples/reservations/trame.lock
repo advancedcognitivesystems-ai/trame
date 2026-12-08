@@ -401,6 +401,12 @@
       "range": "6a09e667",
       "rejected": "1c19d0a8"
     },
+    "sdlc.MergedByPeopleWhenTheyDecided": {
+      "statement": "a4ca42de",
+      "context": "abc042af",
+      "consequences": "7100bb90",
+      "rejected": "b7f95ecd"
+    },
     "sdlc.Operators": {
       "people": "6be38b0d",
       "notAuthor": "6a09e667",

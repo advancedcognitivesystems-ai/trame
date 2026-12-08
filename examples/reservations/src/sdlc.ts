@@ -15,8 +15,8 @@ import { Migrated } from "#data/obligations"
 import { Records, PostgresTables, StartEmpty } from "#data/records"
 import { ProgramCommands, CommandsInTheEngine } from "#std/tooling"
 import { OpenPullRequest, PullRequestSettings } from "#std/commands"
-import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, type MergeMethod } from "#std/repository"
-import { Command } from "#std/patterns"
+import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, type MergeMethod, MergedUnlessDecided } from "#std/repository"
+import { Command, Strategy } from "#std/patterns"
 import { fn } from "#trame/kinds/function"
 import { ExitStatus } from "#std/system"
 import { TheOperators } from "#std/access"
@@ -29,9 +29,10 @@ import { Account, Session, Holder, Accounts } from "#access/accounts"
 import { Relationship, Relations } from "#access/relations"
 import { ApiMessages, AccessMessages, RuleMessages } from "./messages"
 import { Production, Local, PostgresDatabase, HttpPayment, SystemClock, NodeServer, FileDatabase } from "./infra"
-import { GitHubWorkflow, MergeWays, type WorkflowSettings, type MergeWay } from "#ci/github"
+import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
 import { amend } from "#trame/kinds/amendment"
+import { adr } from "#trame/kinds/adr"
 
 // How a version of the reservations service reaches people. The scenarios run it in memory; what only a machine shows
 // (the database of production, the provider's real API, the server, the clock, the database in a file) a person of
@@ -312,6 +313,30 @@ export const PullRequestsOnGitHub = decision<WorkflowSettings>({
 })
 
 /**
+ * Merged once it holds, unless people decided
+ * GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's
+ * projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows
+ * are written (std 0.44.0, ci 0.13.0).
+ */
+export const OurWayOfMerging = binding({ owner: "karim", chooses: [MergedUnlessDecided], environments: [Local], follows: [Strategy] })
+
+/**
+ * What people decided is merged by a person
+ * A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+ */
+export const MergedByPeopleWhenTheyDecided = adr({
+  owner: "karim",
+  context: "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+  consequences: "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+  rejected: {
+    "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+    "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided",
+  },
+  serves: [CancelWithoutStress],
+  appliedBy: [OurWayOfMerging],
+})
+
+/**
  * The pull requests' workflow
  * The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the
  * machine as the plan says, writes the review of the branch in the pull request, keeps GitHub from merging what people decided, then
@@ -363,16 +388,13 @@ export const HowWeMerge = decision<PullRequestDecision>({
 
 /**
  * Our pull requests
- * As decided, and merged by GitHub once they hold as the pull requests' workflow says: unless they change what people
- * decided; a person merges them when it says nothing.
+ * As decided; whether a person merges one is the service's way of merging (OurWayOfMerging): once it changes what
+ * people decided.
  */
 export const OurPullRequests = fn({
   owner: "karim", implements: [PullRequestSettings], serves: [CancelWithoutStress],
-  deps: { merging: HowWeMerge, workflow: PullRequestsOnGitHub, ways: MergeWays },
-  body: ({ merging: { project, ...merging }, workflow, ways }) => {
-    const [byHand] = ways as readonly [MergeWay]
-    return { ...merging, merge: workflow.pullRequest?.merge ?? byHand, projects: [project] }
-  },
+  deps: { merging: HowWeMerge },
+  body: ({ merging: { project, ...merging } }) => ({ ...merging, projects: [project] }),
 })
 
 /**

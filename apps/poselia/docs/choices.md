@@ -1,8 +1,8 @@
 # Technical choices
 
-*What answers each port in each environment on 7 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 8 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **10 technical choices for 50 ports, in 3 environments**
+> **11 technical choices for 51 ports, in 3 environments**
 
 | Port | Browser | Test | A machine |
 |---|---|---|---|
@@ -42,6 +42,7 @@
 | [Whether the screen is kept awake](../.trame/std/docs/platform.md#ScreenKeptAwake) | — | [The screen kept awake, in memory](../.trame/std/docs/platform.md#AwakeInMemory) | — |
 | [Animation frames](../.trame/std/docs/platform.md#AnimationFrames) | [The browser's frames](../.trame/std/docs/platform.md#BrowserFrames) | [Frames turned by hand](../.trame/std/docs/platform.md#FramesByHand) | — |
 | [Time turned by hand](../.trame/std/docs/platform.md#TimeTurned) | — | [Frames turned by hand](../.trame/std/docs/platform.md#FramesByHand) | — |
+| [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) |
 | [A repository on GitHub](../.trame/std/docs/repository.md#RepositoryApi) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | [GitHub's command line](../.trame/std/docs/repository.md#GitHubCliRepository) |
 | [The repositories a scenario keeps](../.trame/std/docs/repository.md#RepositoryKept) | — | [A repository kept in memory](../.trame/std/docs/repository.md#RepositoryInMemory) | — |
 | [The runs of a repository](../.trame/std/docs/repository.md#Runs) | — | — | [GitHub's command line, for runs](../.trame/std/docs/repository.md#GitHubCliRuns) |
@@ -59,7 +60,7 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Content carried by the app](app.md#ContentCarried), [The app in memory](scenarios.md#InMemory), [The SDLC in memory](sdlc.md#SdlcInMemory), [Kept in the preferences of the device](settings.md#KeptOnTheDevice), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Content carried by the app](app.md#ContentCarried), [The app in memory](scenarios.md#InMemory), [The SDLC in memory](sdlc.md#SdlcInMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Kept in the preferences of the device](settings.md#KeptOnTheDevice), [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../.trame/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../.trame/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../.trame/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed) |
 | [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [The browser's realizations](app.md#InTheBrowser), [On the machine](sdlc.md#OnTheMachine), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../.trame/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../.trame/std/docs/patterns.md#AbstractFactory) | **held** | [The app in memory](scenarios.md#InMemory) |
 | [Command](../.trame/std/docs/patterns.md#Command) | **held** | [What a run on GitHub recorded, brought back](sdlc.md#BringingBackOnTheMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) |
@@ -232,11 +233,33 @@ Context: The check of the page opens it in Chromium, which Playwright must find 
 - Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
 - Applies: [The machine is asked first](sdlc.md#MachineAskedFirst)
 
+<a id="OurWayOfMerging"></a>
+
+### Merged once it holds, unless people decided
+
+`OurWayOfMerging` · `src/sdlc.ts:714` · status: **held**
+
+GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
+
+In [A machine](sdlc.md#Machine):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | a function |
+
+Context: 
+
+- Decided by: ghalaax
+- Chooses: [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided)
+- In: [A machine](sdlc.md#Machine)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Applies: [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided)
+
 <a id="BringingBackOnTheMachine"></a>
 
 ### What a run on GitHub recorded, brought back
 
-`BringingBackOnTheMachine` · `src/sdlc.ts:775` · status: **unknown**
+`BringingBackOnTheMachine` · `src/sdlc.ts:799` · status: **unknown**
 
 std's bring-back, on the machine: the evidence a run of Poselia's workflow kept, each file attested by GitHub, recorded by the engine in Poselia's evidence; a pull request brings it into main.
 

@@ -161,3 +161,16 @@ export const R0_12_0 = release({
   language: "shared",
   serves: [OneWriterPerPlace, RunsElsewhere],
 })
+
+/**
+ * Version 0.13.0
+ */
+export const R0_13_0 = release({
+  owner: "trame",
+  version: "0.13.0",
+  date: "2026-12-08",
+  what: "The writer asks the project's way of merging (std's Merging) what keeps GitHub from merging a pull request; MergeWays is gone",
+  fingerprint: "44cc2ad23ae3dd1e",
+  language: "shared",
+  serves: [OneWriterPerPlace, RunsElsewhere],
+})

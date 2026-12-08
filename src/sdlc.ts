@@ -25,7 +25,7 @@ import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, Prop
 import { ProjectInTheEngine } from "#std/engine"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
-import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession } from "#std/repository"
+import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart } from "./conventions"
 import { TypeScript } from "#std/languages"
 import { Posix, NodeEvents } from "#std/system"
@@ -49,7 +49,7 @@ import { DiskReading, DiskWriting, DiskTrees, NodeProcess, NodePrograms, NodeTer
 import { NodeHttpServing } from "#std/running"
 import { ExecutableSpecification } from "./product"
 import { TheOperators } from "#std/access"
-import { GitHubWorkflow, MergeWays, type WorkflowSettings, type MergeWay } from "#ci/github"
+import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { RepositoryApi, RepositoryKept, RepositoryCompared, GitHubCliRepository, RepositoryInMemory } from "#std/repository"
 import type { RepositorySettings, RepositoryState } from "#std/repository"
 import { amend } from "../kinds/amendment"
@@ -430,13 +430,37 @@ export const PullRequestsOnGitHub = decision<WorkflowSettings>({
   owner: "trame",
   value: {
     on: { pullRequests: ["main"] }, job: "trame", alsoInstalls: ["apps/poselia"], runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 }, runner: "github-actions",
-    pullRequest: { review: false, merge: "onceItHoldsUnlessDecided" },
+    pullRequest: { review: false },
   },
   rejected: {
     "Only when a pull request touches the project": "GitHub keeps a pull request waiting for a check it requires and that never ran",
     "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
     "The review of the branch": "Trame publishes nothing yet: its graph is published once the plan is done",
   },
+})
+
+/**
+ * Merged once it holds, unless people decided
+ * GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's
+ * projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows
+ * are written (std 0.44.0, ci 0.13.0).
+ */
+export const OurWayOfMerging = binding({ owner: "trame", chooses: [MergedUnlessDecided], environments: [Local, Session], follows: [Strategy] })
+
+/**
+ * What people decided is merged by a person
+ * A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+ */
+export const MergedByPeopleWhenTheyDecided = adr({
+  owner: "trame",
+  context: "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+  consequences: "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+  rejected: {
+    "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+    "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided",
+  },
+  serves: [ExecutableSpecification],
+  appliedBy: [OurWayOfMerging],
 })
 
 /**
@@ -758,20 +782,15 @@ export const RunnersWritten = shipment({
 
 /**
  * How Trame's pull requests are opened
- * Into main, merged as the repository merges them, by GitHub once they hold unless they change what people decided (as
- * the pull requests' workflow says): a lock of one of the repository's projects.
+ * Into main, merged by the method the repository merges them by; whether a person merges one is Trame's way of merging
+ * (OurWayOfMerging): a lock of one of the repository's projects changed.
  */
 export const OurPullRequests = fn({
   owner: "trame", implements: [PullRequestSettings], serves: [ExecutableSpecification],
-  deps: { repository: TheRepository, main: MainBranch, workflow: PullRequestsOnGitHub, layout: Layout, projects: RepositoryProjects, ways: MergeWays },
-  body: ({ repository, main, workflow, layout, projects, ways }) => {
-    // Without a way said for pull requests, a person merges them.
-    const [byHand] = ways as readonly [MergeWay]
-    return {
-      repository: repository.name, base: main.branch, method: main.method, merge: workflow.pullRequest?.merge ?? byHand,
-      lock: layout.lock, projects: projects.map(({ name, dir }) => ({ name, dir })),
-    }
-  },
+  deps: { repository: TheRepository, main: MainBranch, layout: Layout, projects: RepositoryProjects },
+  body: ({ repository, main, layout, projects }) => ({
+    repository: repository.name, base: main.branch, method: main.method, lock: layout.lock, projects: projects.map(({ name, dir }) => ({ name, dir })),
+  }),
 })
 
 /**
@@ -889,11 +908,11 @@ export const OurCommandsSettled = scenario({
   env: Test,
   deps: {
     pulls: PullRequestSettings, carried: PropagationSettings, site: SiteSettings, files: SiteFiles, parts: SiteParts, repository: TheRepository, main: MainBranch,
-    projects: RepositoryProjects, layout: Layout, line: TrameCommands, day: TestDay, workflow: PullRequestsOnGitHub, texts: Texts, messages: ScenarioMessages,
+    projects: RepositoryProjects, layout: Layout, line: TrameCommands, day: TestDay, texts: Texts, messages: ScenarioMessages,
   },
-  body: ({ pulls, carried, site, files, parts, repository, main, projects, layout, line, day, workflow, texts, messages }) => async (check) => {
+  body: ({ pulls, carried, site, files, parts, repository, main, projects, layout, line, day, texts, messages }) => async (check) => {
     check(messages.ourPullRequestsSettled(), pulls.repository === repository.name && pulls.base === main.branch && pulls.method === main.method &&
-      pulls.merge === workflow.pullRequest?.merge && pulls.lock === layout.lock && pulls.projects.length === projects.length)
+      pulls.lock === layout.lock && pulls.projects.length === projects.length)
     const dated = carried.projects.filter((p) => p.day !== undefined)
     const [scenarios] = projects.filter((p) => p.scenarios)
     check(messages.ourPropagationSettled(), carried.engine.launcher === layout.launcher && carried.engine.upgrade === line.upgrade &&

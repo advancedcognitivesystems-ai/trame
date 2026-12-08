@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| karim | 1 | 0 | 20 | 155 |
+| karim | 1 | 0 | 20 | 157 |
 | lea | 0 | 0 | 1 | 15 |
 | trame | 0 | 0 | 3 | 0 |
 
@@ -200,12 +200,14 @@ Nothing to decide or watch.
 | [What the service keeps, migrated](sdlc.md#KeptMigrates) | Obligation |  |
 | [The program for a laptop](sdlc.md#LocalProgram) | Artefact | **unknown** |
 | [The way of this machine](sdlc.md#MachineMode) | Policy |  |
+| [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
 | [How a change merges](sdlc.md#MergeMode) | Policy |  |
 | [On a laptop](sdlc.md#OnALaptop) | Check | **unknown** |
 | [On staging](sdlc.md#OnStaging) | Check | **unknown** |
 | [On this machine](sdlc.md#OnThisMachine) | Shipment | **unknown** |
 | [The operators](sdlc.md#Operators) | Role |  |
 | [Our pull requests](sdlc.md#OurPullRequests) | Function | **unknown** |
+| [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [The packages are safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [Prepare the storage](sdlc.md#PrepareStorage) | Entry point | **held** |
 | [The program for production](sdlc.md#ProductionProgram) | Artefact | **unknown** |

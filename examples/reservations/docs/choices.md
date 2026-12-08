@@ -2,7 +2,7 @@
 
 *What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **23 technical choices for 50 ports, in 4 environments**
+> **24 technical choices for 51 ports, in 4 environments**
 
 | Port | Test | Local | Production | Browser |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@
 | [The project at hand](../../../std/docs/engine.md#TheProject) | — | [The project the engine prepared](../../../std/docs/engine.md#ProjectInTheEngine) | — | — |
 | [Reading a language](../../../std/docs/engine.md#LanguageReading) | — | [Read by the engine](../../../std/docs/engine.md#ReadByTheEngine) | — | — |
 | [Loading of a page](../../../std/docs/platform.md#PageLoading) | — | — | — | [The browser loads the page](../../../std/docs/platform.md#BrowserLoading) |
+| [How a pull request is merged](../../../std/docs/repository.md#Merging) | — | [Merged once it holds, unless people decided](../../../std/docs/repository.md#MergedUnlessDecided) | — | — |
 | [The branches](../../../std/docs/repository.md#Branches) | — | [Git's branches](../../../std/docs/repository.md#GitCliBranches) | — | — |
 | [Pull requests](../../../std/docs/repository.md#PullRequests) | — | [GitHub's pull requests, by its command line](../../../std/docs/repository.md#GitHubCliPullRequests) | — | — |
 | [The automatic merge](../../../std/docs/repository.md#AutoMerge) | — | [The automatic merge, by GitHub's command line](../../../std/docs/repository.md#AutoMergeByGitHubCli) | — | — |
@@ -59,7 +60,7 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService), [How the service is judged](judgment.md#JudgedOurWay), [Judged as the language says](../../../libs/access/docs/scenarios.md#LanguageJudgment), [Accounts on a database in memory](../../../libs/access/docs/scenarios.md#AccountsInMemory), [A provider in memory](../../../libs/access/docs/scenarios.md#ProviderInMemory), [The scenarios' settings](../../../libs/access/docs/scenarios.md#ScenarioSettings), [Each algorithm where it is played](../../../libs/access/docs/scenarios.md#PermitOverridesPlayed), [First applicable, where it is played](../../../libs/access/docs/scenarios.md#FirstApplicablePlayed), [Deny unless permit, where it is played](../../../libs/access/docs/scenarios.md#DenyUnlessPermitPlayed), [Permit unless deny, where it is played](../../../libs/access/docs/scenarios.md#PermitUnlessDenyPlayed), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [Judged as the language says](../../../libs/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../libs/judgment/docs/scenarios.md#StrictJudgment), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings) |
+| [Strategy](../../../std/docs/patterns.md#Strategy) | **held** | [What the service keeps, as tables](infra.md#KeptAsTables), [The first reservations outside production](infra.md#FirstReservationsOutsideProduction), [Nothing to start with in production](infra.md#EmptyInProduction), [A simulated payment provider outside production](infra.md#SimulatedProvider), [A stopped clock in the scenarios](infra.md#ScenarioClock), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService), [How the service is judged](judgment.md#JudgedOurWay), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Judged as the language says](../../../libs/access/docs/scenarios.md#LanguageJudgment), [Accounts on a database in memory](../../../libs/access/docs/scenarios.md#AccountsInMemory), [A provider in memory](../../../libs/access/docs/scenarios.md#ProviderInMemory), [The scenarios' settings](../../../libs/access/docs/scenarios.md#ScenarioSettings), [Each algorithm where it is played](../../../libs/access/docs/scenarios.md#PermitOverridesPlayed), [First applicable, where it is played](../../../libs/access/docs/scenarios.md#FirstApplicablePlayed), [Deny unless permit, where it is played](../../../libs/access/docs/scenarios.md#DenyUnlessPermitPlayed), [Permit unless deny, where it is played](../../../libs/access/docs/scenarios.md#PermitUnlessDenyPlayed), [Merged once it holds, unless people decided](../../../libs/access/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../../../ci/releases/0.13.0/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../../../libs/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../../../libs/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../../../libs/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../../../libs/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../../../libs/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Merged once it holds, unless people decided](../../../libs/commands/docs/sdlc.md#OurWayOfMerging), [Documents, in memory](../../../libs/data/docs/scenarios.md#InMemory), [Tables seeded, in memory](../../../libs/data/docs/scenarios.md#SeededForScenarios), [PostgreSQL's dialect, read](../../../libs/data/docs/scenarios.md#PostgresForScenarios), [Merged once it holds, unless people decided](../../../libs/data/docs/sdlc.md#OurWayOfMerging), [In the language decided](../../../libs/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../../../libs/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../../../libs/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../../../libs/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../../../libs/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../../../libs/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../../../libs/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../../../libs/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../../../libs/documents/docs/scenarios.md#PageFiguresDrawn), [Merged once it holds, unless people decided](../../../libs/documents/docs/sdlc.md#OurWayOfMerging), [Judged as the language says](../../../libs/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../../../libs/judgment/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../../../libs/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](../../../std/docs/scenarios.md#InMemory), [Judged as the language says](../../../std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../../../std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../../../std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../../../std/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../../../std/docs/sdlc.md#OurWayOfMerging) |
 | [Adapter](../../../std/docs/patterns.md#Adapter) | **held** | [The provider's API in production](infra.md#ProviderApi), [Node's HTTP server](infra.md#HttpServerChoice), [The system clock elsewhere](infra.md#RealClock), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Hashed and drawn for real](../../../libs/access/docs/scenarios.md#HashedForReal), [Signatures checked for real](../../../libs/access/docs/scenarios.md#SignaturesForReal), [Compiled by the engine that plays them](../../../libs/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../../../libs/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../../../libs/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../../../libs/commands/docs/scenarios.md#ServedFromTheSmallProject), [SQLite, in memory](../../../libs/data/docs/scenarios.md#SqliteForScenarios), [The page made on a machine](../../../libs/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../../../libs/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../../../libs/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../../../libs/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../../../libs/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../../../std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../../../std/docs/scenarios.md#ReadInTheEngine) |
 | [Abstract Factory](../../../std/docs/patterns.md#AbstractFactory) | **held** | [A SQLite database in memory for the scenarios](infra.md#ScenarioDatabase), [A SQLite file on the developer's machine](infra.md#LocalDatabase), [Postgres in production](infra.md#ProductionDatabase) |
 | [Repository](../../../std/docs/patterns.md#Repository) | **held** | [Reservations and cancellations as repositories over the records](infra.md#RecordRepositories) |
@@ -531,7 +532,7 @@ Context: The build of the service evaluates in Test: its way of judging applies 
 
 ### Commands on this machine
 
-`CommandsOnThisMachine` · `src/sdlc.ts:79` · status: **unknown**
+`CommandsOnThisMachine` · `src/sdlc.ts:80` · status: **unknown**
 
 The programs of the SDLC offer their commands to the engine that runs them, in its own process, as the standard library realizes it: trame ship runs the ones that deploy, a person types one through trame.
 
@@ -549,11 +550,33 @@ Context: trame ship runs the programs that deploy, and a person their commands, 
 - Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
 - Applies: [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd)
 
+<a id="OurWayOfMerging"></a>
+
+### Merged once it holds, unless people decided
+
+`OurWayOfMerging` · `src/sdlc.ts:321` · status: **held**
+
+GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
+
+In [Local](infra.md#Local):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How a pull request is merged](../../../std/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../../../std/docs/repository.md#MergedUnlessDecided) | a function |
+
+Context: 
+
+- Decided by: karim
+- Chooses: [Merged once it holds, unless people decided](../../../std/docs/repository.md#MergedUnlessDecided)
+- In: [Local](infra.md#Local)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided)
+
 <a id="PullRequestsOpened"></a>
 
 ### Pull requests opened by the library
 
-`PullRequestsOpened` · `src/sdlc.ts:383` · status: **unknown**
+`PullRequestsOpened` · `src/sdlc.ts:405` · status: **unknown**
 
 The service takes std's pull-request, on the machine, with its own settings; Git's and GitHub's command lines answer it there.
 

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07",
+  "at": "2026-12-08",
   "nodes": [
     {
       "id": "github.GitHubActions",
@@ -341,7 +341,7 @@
           "yaml": "yaml.YamlDocument",
           "npm": "npm.Npm",
           "actions": "github.PinnedActions",
-          "ways": "github.MergeWays",
+          "merging": "std/repository.Merging",
           "kept": "std/repository.EvidenceArtefacts",
           "site": "github.PagesActions"
         },
@@ -678,8 +678,7 @@
                   "days": 30
                 },
                 "pullRequest": {
-                  "review": true,
-                  "merge": "onceItHoldsUnlessDecided"
+                  "review": true
                 }
               }
             ],
@@ -759,19 +758,6 @@
             "output": "# Written by trame ship from the graph, for the shipment \"The site\" of .\n# From the artefact sdlc.TheSite and its settings sdlc.SiteOnGitHub declared in src/sdlc.ts\n# Do not edit: change those nodes, then ship.\nname: The site\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\npermissions:\n  contents: read\n  pages: write\n  id-token: write\njobs:\n  ship:\n    environment: github-pages\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n        working-directory: \".\"\n      - run: npm ci\n        working-directory: std\n      - run: npm ci\n        working-directory: apps/poselia\n      - run: \"./trame.sh ship SiteOnPages --by github-actions --for \\\"${{ github.actor }}\\\"\"\n        working-directory: \".\"\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: site\n          retention-days: 1\n      - id: deployment\n        uses: actions/deploy-pages@v4\n      - run: \"./trame.sh evidence TheSite passed --by github-actions --for \\\"${{ github.actor }}\\\" --url \\\"${{ steps.deployment.outputs.page_url }}\\\"\"\n        working-directory: \".\"\n"
           }
         ]
-      }
-    },
-    {
-      "id": "github.MergeWays",
-      "kind": "vocabulary",
-      "title": "How a pull request is merged",
-      "fields": {
-        "owner": "trame",
-        "words": {
-          "byHand": "A person merges it",
-          "onceItHolds": "GitHub merges it once it holds, when someone asked it to",
-          "onceItHoldsUnlessDecided": "GitHub merges it once it holds, unless it changes what people decided: a person merges it then"
-        }
       }
     },
     {
@@ -1037,6 +1023,21 @@
       }
     },
     {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
+      }
+    },
+    {
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
@@ -1044,6 +1045,15 @@
       "fields": {
         "owner": "trame",
         "target": "version"
+      }
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -1066,8 +1076,7 @@
           },
           "runner": "github-actions",
           "pullRequest": {
-            "review": false,
-            "merge": "onceItHoldsUnlessDecided"
+            "review": false
           }
         },
         "rejected": {
@@ -1080,7 +1089,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../.github/workflows/ci-pull-request.yml",
@@ -1091,7 +1100,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1287,9 +1296,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.43.0",
+        "version": "0.44.0",
         "joins": "library",
-        "at": "../std/releases/0.43.0"
+        "at": "../std/releases/0.44.0"
       }
     },
     {
@@ -1502,18 +1511,8 @@
     },
     {
       "from": "github.GitHubWorkflow",
-      "to": "github.MergeWays",
-      "kind": "deps"
-    },
-    {
-      "from": "github.GitHubWorkflow",
       "to": "github.PagesActions",
       "kind": "deps"
-    },
-    {
-      "from": "github.MergeWays",
-      "to": "product.OneWriterPerPlace",
-      "kind": "serves"
     },
     {
       "from": "npm.Npm",
@@ -1656,6 +1655,16 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.RunsElsewhere",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.NextVersion",
       "to": "sdlc.TheLibrary",
       "kind": "ships"
@@ -1674,6 +1683,11 @@
       "from": "sdlc.NextVersion",
       "to": "github.GitHubWorkflow",
       "kind": "requires"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "taken.Local",
+      "kind": "environments"
     },
     {
       "from": "sdlc.PullRequestWorkflow",

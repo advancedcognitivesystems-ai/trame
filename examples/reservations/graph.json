@@ -2500,7 +2500,7 @@
       "id": "sdlc.CallersIdentified",
       "kind": "obligation",
       "title": "Who calls, identified",
-      "source": "src/sdlc.ts:234",
+      "source": "src/sdlc.ts:235",
       "fields": {
         "owner": "karim",
         "gaps": "warning"
@@ -2511,7 +2511,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "The code is verified",
-      "source": "src/sdlc.ts:192",
+      "source": "src/sdlc.ts:193",
       "fields": {
         "owner": "karim",
         "params": {
@@ -2528,7 +2528,7 @@
       "id": "sdlc.CommandsOnThisMachine",
       "kind": "binding",
       "title": "Commands on this machine",
-      "source": "src/sdlc.ts:79",
+      "source": "src/sdlc.ts:80",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2540,7 +2540,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "The decisions hold",
-      "source": "src/sdlc.ts:204",
+      "source": "src/sdlc.ts:205",
       "fields": {
         "owner": "karim"
       },
@@ -2550,7 +2550,7 @@
       "id": "sdlc.EveryCheck",
       "kind": "obligation",
       "title": "Every check is signed",
-      "source": "src/sdlc.ts:209",
+      "source": "src/sdlc.ts:210",
       "fields": {
         "owner": "karim",
         "params": {
@@ -2563,7 +2563,7 @@
       "id": "sdlc.GoalServed",
       "kind": "obligation",
       "title": "The requirements of the goal hold",
-      "source": "src/sdlc.ts:199",
+      "source": "src/sdlc.ts:200",
       "fields": {
         "owner": "karim"
       },
@@ -2573,7 +2573,7 @@
       "id": "sdlc.GrantRole",
       "kind": "entry",
       "title": "Grant a role",
-      "source": "src/sdlc.ts:114",
+      "source": "src/sdlc.ts:115",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2606,7 +2606,7 @@
       "id": "sdlc.HowWeMerge",
       "kind": "decision",
       "title": "How we merge",
-      "source": "src/sdlc.ts:358",
+      "source": "src/sdlc.ts:383",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2629,7 +2629,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "source": "src/sdlc.ts:294",
+      "source": "src/sdlc.ts:295",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2784,12 +2784,14 @@
           "sdlc.KeptMigrates",
           "sdlc.LocalProgram",
           "sdlc.MachineMode",
+          "sdlc.MergedByPeopleWhenTheyDecided",
           "sdlc.MergeMode",
           "sdlc.OnALaptop",
           "sdlc.OnStaging",
           "sdlc.OnThisMachine",
           "sdlc.Operators",
           "sdlc.OurPullRequests",
+          "sdlc.OurWayOfMerging",
           "sdlc.PackagesSafe",
           "sdlc.PrepareStorage",
           "sdlc.ProductionProgram",
@@ -2821,7 +2823,7 @@
       "id": "sdlc.KeptMigrates",
       "kind": "obligation",
       "title": "What the service keeps, migrated",
-      "source": "src/sdlc.ts:226",
+      "source": "src/sdlc.ts:227",
       "fields": {
         "owner": "karim",
         "gaps": "error"
@@ -2832,7 +2834,7 @@
       "id": "sdlc.LocalProgram",
       "kind": "artifact",
       "title": "The program for a laptop",
-      "source": "src/sdlc.ts:61",
+      "source": "src/sdlc.ts:62",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2850,9 +2852,26 @@
       "id": "sdlc.MachineMode",
       "kind": "policy",
       "title": "The way of this machine",
-      "source": "src/sdlc.ts:248",
+      "source": "src/sdlc.ts:249",
       "fields": {
         "owner": "karim"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "source": "src/sdlc.ts:327",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
       },
       "diagnostics": []
     },
@@ -2860,7 +2879,7 @@
       "id": "sdlc.MergeMode",
       "kind": "policy",
       "title": "How a change merges",
-      "source": "src/sdlc.ts:288",
+      "source": "src/sdlc.ts:289",
       "fields": {
         "owner": "karim"
       },
@@ -2870,7 +2889,7 @@
       "id": "sdlc.OnALaptop",
       "kind": "check",
       "title": "On a laptop",
-      "source": "src/sdlc.ts:180",
+      "source": "src/sdlc.ts:181",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2886,7 +2905,7 @@
       "id": "sdlc.OnStaging",
       "kind": "check",
       "title": "On staging",
-      "source": "src/sdlc.ts:164",
+      "source": "src/sdlc.ts:165",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2904,7 +2923,7 @@
       "id": "sdlc.OnThisMachine",
       "kind": "shipment",
       "title": "On this machine",
-      "source": "src/sdlc.ts:261",
+      "source": "src/sdlc.ts:262",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3267,7 +3286,7 @@
       "id": "sdlc.Operators",
       "kind": "role",
       "title": "The operators",
-      "source": "src/sdlc.ts:49",
+      "source": "src/sdlc.ts:50",
       "fields": {
         "owner": "karim",
         "people": [
@@ -3287,16 +3306,25 @@
       "id": "sdlc.OurPullRequests",
       "kind": "function",
       "title": "Our pull requests",
-      "source": "src/sdlc.ts:369",
+      "source": "src/sdlc.ts:394",
       "status": "unknown",
       "fields": {
         "owner": "karim",
         "deps": {
-          "merging": "sdlc.HowWeMerge",
-          "workflow": "sdlc.PullRequestsOnGitHub",
-          "ways": "ci/github.MergeWays"
+          "merging": "sdlc.HowWeMerge"
         },
         "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "source": "src/sdlc.ts:321",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
       },
       "diagnostics": []
     },
@@ -3304,7 +3332,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "The packages are safe",
-      "source": "src/sdlc.ts:219",
+      "source": "src/sdlc.ts:220",
       "fields": {
         "owner": "karim"
       },
@@ -3314,7 +3342,7 @@
       "id": "sdlc.PrepareStorage",
       "kind": "entry",
       "title": "Prepare the storage",
-      "source": "src/sdlc.ts:92",
+      "source": "src/sdlc.ts:93",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -3341,7 +3369,7 @@
       "id": "sdlc.ProductionProgram",
       "kind": "artifact",
       "title": "The program for production",
-      "source": "src/sdlc.ts:55",
+      "source": "src/sdlc.ts:56",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3359,7 +3387,7 @@
       "id": "sdlc.PublishedBeforeMerging",
       "kind": "obligation",
       "title": "What people decided, published",
-      "source": "src/sdlc.ts:281",
+      "source": "src/sdlc.ts:282",
       "fields": {
         "owner": "karim",
         "gaps": "error"
@@ -3370,7 +3398,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:302",
+      "source": "src/sdlc.ts:303",
       "fields": {
         "owner": "karim",
         "value": {
@@ -3401,7 +3429,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:394",
+      "source": "src/sdlc.ts:416",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -3421,7 +3449,7 @@
       "id": "sdlc.PullRequestsOpened",
       "kind": "binding",
       "title": "Pull requests opened by the library",
-      "source": "src/sdlc.ts:383",
+      "source": "src/sdlc.ts:405",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3433,7 +3461,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:320",
+      "source": "src/sdlc.ts:345",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3442,7 +3470,7 @@
       },
       "result": {
         "path": "../../.github/workflows/reservations-pull-request.yml",
-        "code": "7a488e45"
+        "code": "3bba0d01"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -3452,7 +3480,7 @@
       "id": "sdlc.Relate",
       "kind": "entry",
       "title": "Relate",
-      "source": "src/sdlc.ts:137",
+      "source": "src/sdlc.ts:138",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -3488,7 +3516,7 @@
       "id": "sdlc.Release",
       "kind": "shipment",
       "title": "A release",
-      "source": "src/sdlc.ts:254",
+      "source": "src/sdlc.ts:255",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3788,7 +3816,7 @@
       "id": "sdlc.ReleaseMode",
       "kind": "policy",
       "title": "The way of a release",
-      "source": "src/sdlc.ts:239",
+      "source": "src/sdlc.ts:240",
       "fields": {
         "owner": "karim"
       },
@@ -3798,7 +3826,7 @@
       "id": "sdlc.ReservationsSdlc",
       "kind": "component",
       "title": "The service's SDLC",
-      "source": "src/sdlc.ts:67",
+      "source": "src/sdlc.ts:68",
       "fields": {
         "owner": "karim",
         "language": "typescript",
@@ -3812,7 +3840,7 @@
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "The rules hold",
-      "source": "src/sdlc.ts:214",
+      "source": "src/sdlc.ts:215",
       "fields": {
         "owner": "karim"
       },
@@ -3822,7 +3850,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:334",
+      "source": "src/sdlc.ts:359",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3844,7 +3872,7 @@
       "id": "sdlc.TheService",
       "kind": "artifact",
       "title": "The service",
-      "source": "src/sdlc.ts:274",
+      "source": "src/sdlc.ts:275",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3853,7 +3881,7 @@
       },
       "result": {
         "path": "src",
-        "code": "bf9d5d66"
+        "code": "62e7af0d"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -6153,6 +6181,16 @@
       "kind": "obligations"
     },
     {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
       "from": "sdlc.MergeMode",
       "to": "sdlc.PublishedBeforeMerging",
       "kind": "obligations"
@@ -6248,14 +6286,19 @@
       "kind": "deps"
     },
     {
-      "from": "sdlc.OurPullRequests",
-      "to": "sdlc.PullRequestsOnGitHub",
-      "kind": "deps"
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/repository.MergedUnlessDecided",
+      "kind": "chooses"
     },
     {
-      "from": "sdlc.OurPullRequests",
-      "to": "ci/github.MergeWays",
-      "kind": "deps"
+      "from": "sdlc.OurWayOfMerging",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
     },
     {
       "from": "sdlc.PackagesSafe",

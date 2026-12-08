@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "15
  * The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the
  * standards its seal cites.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.43.0", joins: "library", at: "../../std/releases/0.43.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.44.0", joins: "library", at: "../../std/releases/0.44.0", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration
@@ -24,7 +24,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * in Trame's repository: the workflow that checks each pull request is written from the graph.
  */
 export const ContinuousIntegration = pkg({
-  owner: "trame", packageName: "ci", version: "0.12.0", joins: "library", from: "path", at: "../../ci/releases/0.12.0",
+  owner: "trame", packageName: "ci", version: "0.13.0", joins: "library", from: "path", at: "../../ci/releases/0.13.0",
   serves: [VersionsThatHold],
 })
 

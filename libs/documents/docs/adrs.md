@@ -1,8 +1,8 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 7 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 8 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **7 architecture decisions, 6 held by the nodes that apply them**
+> **8 architecture decisions, 7 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -12,6 +12,7 @@
 | [A style sheet writes no value](page.md#StyleThroughVariables) | **held** | [Rules of a narrow screen](page.md#NarrowScreenRule), [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Page](page.md#Page), [Style sheet of the page](page.md#PageStyle), [Theme](page.md#Theme) |
 | [One renderer, its syntax a choice](rendering.md#OneRendererManySyntaxes) | **held** | [Rendering of the files](rendering.md#FileRendering), [HTML writer](rendering.md#HtmlSyntax), [Markdown writer](rendering.md#MarkdownSyntax), [Mermaid diagrams](rendering.md#MermaidDiagrams), [Rendering in the page](rendering.md#PageRendering), [Plain text writer](rendering.md#PlainTextSyntax), [The renderer](rendering.md#Rendering), [Figures in SVG](rendering.md#SvgFigures), [Rendering in the terminal](rendering.md#TerminalRendering), [Figures as text](rendering.md#TextFigures) |
 | [The scenarios render as a project does](scenarios.md#HowTheScenariosRender) | **held** | [Figures in Mermaid](scenarios.md#FiguresInMermaid), [Files in Markdown](scenarios.md#FilesInMarkdown), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Read by the engine](scenarios.md#LanguagesRead), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [The page in HTML](scenarios.md#PageInHtml), [Style sheets read beside the library](scenarios.md#SheetsRead), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [The terminal in text](scenarios.md#TerminalInText) |
+| [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Documents · The page in a browser
@@ -153,6 +154,29 @@ Consequences: A change of the renderers shows in the expected documents, line by
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
 - Applied by: [The scenarios' language](scenarios.md#InTheScenariosLanguage), [Files in Markdown](scenarios.md#FilesInMarkdown), [Figures in Mermaid](scenarios.md#FiguresInMermaid), [The terminal in text](scenarios.md#TerminalInText), [Figures at a terminal, as text](scenarios.md#TerminalFiguresAsText), [Read by the engine](scenarios.md#LanguagesRead), [The formats of the answers](scenarios.md#FormatsOfTheAnswers), [The page in HTML](scenarios.md#PageInHtml), [The page's figures in SVG](scenarios.md#PageFiguresDrawn), [Style sheets read beside the library](scenarios.md#SheetsRead)
 - Adopts: [The engine is a provider](../.trame/std/docs/engine.md#EngineAsAProvider)
+
+## Documents · SDLC
+
+<a id="MergedByPeopleWhenTheyDecided"></a>
+
+### What people decided is merged by a person
+
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:98` · status: **held**
+
+A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+
+Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+
+Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+
+| Rejected | Why |
+|---|---|
+| Merged by GitHub whatever it changes | what people decided would reach main without a person |
+| Merged by a person, always | each pull request would wait for a person, even one that changes nothing people decided |
+
+- Decided by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
+- Applied by: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 
 ## Documents · What it takes
 

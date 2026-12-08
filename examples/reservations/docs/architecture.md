@@ -93,8 +93,8 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
-| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
-| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
+| [Browser](../../../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -114,7 +114,9 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 | [Test](../../../libs/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -142,8 +144,8 @@ The current time.
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
-| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
-| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
+| [Browser](../../../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -163,7 +165,9 @@ The current time.
 | [Test](../../../libs/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -191,8 +195,8 @@ Serves entry points on a port.
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
-| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
-| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
+| [Browser](../../../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -212,7 +216,9 @@ Serves entry points on a port.
 | [Test](../../../libs/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -240,8 +246,8 @@ Refunds a driver. One call per idempotency key.
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
-| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
-| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
+| [Browser](../../../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -261,7 +267,9 @@ Refunds a driver. One call per idempotency key.
 | [Test](../../../libs/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -289,8 +297,8 @@ The calls made to the provider. It exists only where the provider is simulated.
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
-| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
-| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
+| [Browser](../../../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -310,7 +318,9 @@ The calls made to the provider. It exists only where the provider is simulated.
 | [Test](../../../libs/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |
@@ -337,8 +347,8 @@ Finds a reservation by its identifier.
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
-| [Browser](../../../ci/releases/0.10.0/docs/taken.md#Browser) | none | — |
-| [Local](../../../ci/releases/0.10.0/docs/taken.md#Local) | none | — |
+| [Browser](../../../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
+| [Local](../../../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
 | [Served](../../../libs/commands/docs/scenarios.md#Served) | none | — |
 | [Test](../../../libs/commands/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/commands/docs/taken.md#Browser) | none | — |
@@ -358,7 +368,9 @@ Finds a reservation by its identifier.
 | [Test](../../../libs/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/judgment/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](../../../std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../../../std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../../../std/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../../../std/docs/taken.md#Browser) | none | — |
 | [Local](../../../std/docs/taken.md#Local) | none | — |
 | [Browser](taken.md#Browser) | none | — |

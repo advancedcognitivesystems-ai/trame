@@ -9,6 +9,11 @@ import { Verified, Served, Applied, Ruled, Safe, Identified, Reviewed } from "#j
 import { VersionsThatHold } from "./product"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
+import { binding } from "#trame/kinds/binding"
+import { adr } from "#trame/kinds/adr"
+import { Strategy } from "#std/patterns"
+import { MergedUnlessDecided } from "#std/repository"
+import { Local } from "./taken"
 
 // How a version of the standard library becomes available (C1): as Trame ships its generations, the library ships its
 // versions through its own graph. A version is the library as its people write it, which trame release freezes under
@@ -96,12 +101,36 @@ export const PullRequestsOnGitHub = decision<WorkflowSettings>({
   owner: "trame",
   value: {
     on: { pullRequests: ["main"] }, job: "std", runsOn: "ubuntu-24.04", node: 22, artefacts: { days: 30 }, runner: "github-actions",
-    pullRequest: { review: false, merge: "onceItHoldsUnlessDecided" },
+    pullRequest: { review: false },
   },
   rejected: {
     "Only when a pull request touches the project": "GitHub keeps a pull request waiting for a check it requires and that never ran",
     "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
   },
+})
+
+/**
+ * Merged once it holds, unless people decided
+ * GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's
+ * projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows
+ * are written (std 0.44.0, ci 0.13.0).
+ */
+export const OurWayOfMerging = binding({ owner: "trame", chooses: [MergedUnlessDecided], environments: [Local], follows: [Strategy] })
+
+/**
+ * What people decided is merged by a person
+ * A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+ */
+export const MergedByPeopleWhenTheyDecided = adr({
+  owner: "trame",
+  context: "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+  consequences: "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+  rejected: {
+    "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+    "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided",
+  },
+  serves: [VersionsThatHold],
+  appliedBy: [OurWayOfMerging],
 })
 
 /**

@@ -32,7 +32,7 @@
 
 ### How we merge
 
-`HowWeMerge` · `src/sdlc.ts:358` · published
+`HowWeMerge` · `src/sdlc.ts:383` · published
 
 The service's repository, its main branch, merged by a merge commit; what people decide frozen in trame.lock, as Trame publishes it.
 
@@ -52,7 +52,7 @@ The service's repository, its main branch, merged by a merge commit; what people
 
 ### How a pull request is checked on GitHub
 
-`PullRequestsOnGitHub` · `src/sdlc.ts:302` · published
+`PullRequestsOnGitHub` · `src/sdlc.ts:303` · published
 
 At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22: its job, named reservations, is a check the repository requires; it writes in it the review of the branch (what its declarations not yet published add to those published), and keeps GitHub from merging a pull request that changes what people decided (a trame.lock of the repository), which a person then merges (D1).
 
@@ -67,9 +67,31 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 - Decided by: karim
 - Rejected: Only when a pull request touches the project, GitHub keeps a pull request waiting for a check it requires and that never ran; Merged by GitHub whatever it changes, what people decided would reach main without a person
-- Used by: [Our pull requests](#OurPullRequests)
 - Amended by (not in force): [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](#PullRequestsOnGitHubAmendment)
 - Sets the writer of: [The pull requests' workflow](#PullRequestWorkflow)
+
+## Architecture decision
+
+<a id="MergedByPeopleWhenTheyDecided"></a>
+
+### What people decided is merged by a person
+
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:327` · status: **held** · published
+
+A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
+
+Context: Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.
+
+Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.
+
+| Rejected | Why |
+|---|---|
+| Merged by GitHub whatever it changes | what people decided would reach main without a person |
+| Merged by a person, always | each pull request would wait for a person, even one that changes nothing people decided |
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [Merged once it holds, unless people decided](#OurWayOfMerging)
 
 ## Amendment
 
@@ -77,7 +99,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name
 
-`PullRequestsOnGitHubAmendment` · `src/sdlc.ts:394` · published
+`PullRequestsOnGitHubAmendment` · `src/sdlc.ts:416` · published
 
 **Not yet in force**: from 5 December 2026
 
@@ -104,7 +126,7 @@ At each pull request into main, on GitHub's Ubuntu 24.04 machine with Node.js 22
 
 ### The service's SDLC
 
-`ReservationsSdlc` · `src/sdlc.ts:67`
+`ReservationsSdlc` · `src/sdlc.ts:68`
 
 The programs that deploy the service, run by trame ship (or by a person): the first word names the command.
 
@@ -123,12 +145,12 @@ The programs that deploy the service, run by trame ship (or by a person): the fi
 
 ### Our pull requests
 
-`OurPullRequests` · `src/sdlc.ts:369` · status: **unknown** · published
+`OurPullRequests` · `src/sdlc.ts:394` · status: **unknown** · published
 
-As decided, and merged by GitHub once they hold as the pull requests' workflow says: unless they change what people decided; a person merges them when it says nothing.
+As decided; whether a person merges one is the service's way of merging (OurWayOfMerging): once it changes what people decided.
 
 - Owner: karim
-- Parameters: `merging` ← [How we merge](#HowWeMerge) · `workflow` ← [How a pull request is checked on GitHub](#PullRequestsOnGitHub) · `ways` ← [How a pull request is merged](../../../ci/releases/0.10.0/docs/github.md#MergeWays)
+- Parameters: `merging` ← [How we merge](#HowWeMerge)
 - Body: inline, in the declaration
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Implements: [How pull requests are opened](../../../std/docs/commands.md#PullRequestSettings)
@@ -140,7 +162,7 @@ As decided, and merged by GitHub once they hold as the pull requests' workflow s
 
 ### Grant a role
 
-`GrantRole` · `src/sdlc.ts:114` · status: **held**
+`GrantRole` · `src/sdlc.ts:115` · status: **held**
 
 An operator grants a person a role of the service (support): from their next request, they are admitted where the role is.
 
@@ -165,7 +187,7 @@ Triggered by `command grant`
 
 ### Prepare the storage
 
-`PrepareStorage` · `src/sdlc.ts:92` · status: **held**
+`PrepareStorage` · `src/sdlc.ts:93` · status: **held**
 
 Makes the table of each entity the service keeps ready, before the service starts: created with what it starts with, or migrated from the version the previous deployment kept.
 
@@ -186,7 +208,7 @@ Triggered by `command prepare-storage`
 
 ### Relate
 
-`Relate` · `src/sdlc.ts:137` · status: **held**
+`Relate` · `src/sdlc.ts:138` · status: **held**
 
 An operator relates a user to an object, as the service's model of relations names them: a person who manages a station, a reservation at a station.
 
@@ -214,7 +236,7 @@ Triggered by `command relate`
 
 ### Commands on this machine
 
-`CommandsOnThisMachine` · `src/sdlc.ts:79` · status: **unknown**
+`CommandsOnThisMachine` · `src/sdlc.ts:80` · status: **unknown**
 
 The programs of the SDLC offer their commands to the engine that runs them, in its own process, as the standard library realizes it: trame ship runs the ones that deploy, a person types one through trame.
 
@@ -232,11 +254,33 @@ Context: trame ship runs the programs that deploy, and a person their commands, 
 - Follows: [Adapter](../../../std/docs/patterns.md#Adapter)
 - Applies: [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd)
 
+<a id="OurWayOfMerging"></a>
+
+### Merged once it holds, unless people decided
+
+`OurWayOfMerging` · `src/sdlc.ts:321` · status: **held**
+
+GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
+
+In [Local](infra.md#Local):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [How a pull request is merged](../../../std/docs/repository.md#Merging) | [Merged once it holds, unless people decided](../../../std/docs/repository.md#MergedUnlessDecided) | a function |
+
+Context: 
+
+- Decided by: karim
+- Chooses: [Merged once it holds, unless people decided](../../../std/docs/repository.md#MergedUnlessDecided)
+- In: [Local](infra.md#Local)
+- Follows: [Strategy](../../../std/docs/patterns.md#Strategy)
+- Applies: [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided)
+
 <a id="PullRequestsOpened"></a>
 
 ### Pull requests opened by the library
 
-`PullRequestsOpened` · `src/sdlc.ts:383` · status: **unknown**
+`PullRequestsOpened` · `src/sdlc.ts:405` · status: **unknown**
 
 The service takes std's pull-request, on the machine, with its own settings; Git's and GitHub's command lines answer it there.
 
@@ -264,7 +308,7 @@ Context: Opening a pull request is the same for every project of a repository on
 
 ### The operators
 
-`Operators` · `src/sdlc.ts:49` · published
+`Operators` · `src/sdlc.ts:50` · published
 
 Who runs the service, and checks by hand what only a machine shows. While Karim is away in December, Léa signs his checks for him (C4): the evidence is his, she is named with it.
 
@@ -283,7 +327,7 @@ Who runs the service, and checks by hand what only a machine shows. While Karim 
 
 ### The program for a laptop
 
-`LocalProgram` · `src/sdlc.ts:61` · status: **unknown**
+`LocalProgram` · `src/sdlc.ts:62` · status: **unknown**
 
 The service assembled for a developer's machine, its database in a file.
 
@@ -299,7 +343,7 @@ The service assembled for a developer's machine, its database in a file.
 
 ### The program for production
 
-`ProductionProgram` · `src/sdlc.ts:55` · status: **unknown**
+`ProductionProgram` · `src/sdlc.ts:56` · status: **unknown**
 
 The service assembled for production: what a release ships.
 
@@ -314,7 +358,7 @@ The service assembled for production: what a release ships.
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:320` · status: **unknown**
+`PullRequestWorkflow` · `src/sdlc.ts:345` · status: **unknown**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, writes the review of the branch in the pull request, keeps GitHub from merging what people decided, then runs trame ship.
 
@@ -322,7 +366,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 - Media type: `application/yaml`
 
 - Owner: karim
-- Produced by: [A workflow of GitHub Actions](../../../ci/releases/0.10.0/docs/github.md#GitHubWorkflow)
+- Produced by: [A workflow of GitHub Actions](../../../ci/releases/0.13.0/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [Into the main branch](#IntoMain)
 - Its writer's settings: [How a pull request is checked on GitHub](#PullRequestsOnGitHub)
 - Shipped by: [The files that run it elsewhere](#RunnersWritten)
@@ -331,7 +375,7 @@ The workflow that checks a pull request on GitHub, written from the pipeline of 
 
 ### The service
 
-`TheService` · `src/sdlc.ts:274` · status: **unknown**
+`TheService` · `src/sdlc.ts:275` · status: **unknown**
 
 The service as its people write it: what a pull request brings into the main branch, all its code.
 
@@ -347,7 +391,7 @@ The service as its people write it: what a pull request brings into the main bra
 
 ### On a laptop
 
-`OnALaptop` · `src/sdlc.ts:180` · status: **unknown**
+`OnALaptop` · `src/sdlc.ts:181` · status: **unknown**
 
 The program for a laptop, run with its database in a file.
 
@@ -362,7 +406,7 @@ The program for a laptop, run with its database in a file.
 
 ### On staging
 
-`OnStaging` · `src/sdlc.ts:164` · status: **unknown**
+`OnStaging` · `src/sdlc.ts:165` · status: **unknown**
 
 The program for production, run on the staging machine with its database and the provider's sandbox: what no scenario in memory can show.
 
@@ -381,7 +425,7 @@ The program for production, run on the staging machine with its database and the
 
 ### Into the main branch
 
-`IntoMain` · `src/sdlc.ts:294` · status: **unknown**
+`IntoMain` · `src/sdlc.ts:295` · status: **unknown**
 
 A pull request into main: it merges once it holds, as the repository's settings say (D1).
 
@@ -402,7 +446,7 @@ Not shipped yet.
 
 ### On this machine
 
-`OnThisMachine` · `src/sdlc.ts:261` · status: **unknown**
+`OnThisMachine` · `src/sdlc.ts:262` · status: **unknown**
 
 The service on a developer's machine, the way of this machine: the program for a laptop built, and its database made ready, migrated from what the previous deployment kept.
 
@@ -454,7 +498,7 @@ Not shipped yet.
 
 ### A release
 
-`Release` · `src/sdlc.ts:254` · status: **unknown**
+`Release` · `src/sdlc.ts:255` · status: **unknown**
 
 The service for its users, the way of a release: the program for production, and the one developers run.
 
@@ -512,7 +556,7 @@ Not shipped yet.
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:334` · status: **unknown**
+`RunnersWritten` · `src/sdlc.ts:359` · status: **unknown**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -533,7 +577,7 @@ Not shipped yet.
 
 ### Who calls, identified
 
-`CallersIdentified` · `src/sdlc.ts:234`
+`CallersIdentified` · `src/sdlc.ts:235`
 
 Each audience the service's entry points are for that carries an identity (drivers) is identified where a release runs it: otherwise whoever reaches the service would call as any driver. A gap is said, not yet refused: nothing can identify anyone before C7.
 
@@ -548,7 +592,7 @@ A gap it finds is a warning.
 
 ### The code is verified
 
-`CodeVerified` · `src/sdlc.ts:192`
+`CodeVerified` · `src/sdlc.ts:193`
 
 Every scenario that verifies code the program reaches; an entry point or a function nothing verifies is said.
 
@@ -571,7 +615,7 @@ A gap it finds is a warning.
 
 ### The decisions hold
 
-`DecisionsApplied` · `src/sdlc.ts:204`
+`DecisionsApplied` · `src/sdlc.ts:205`
 
 - Owner: karim
 - Applies the family: [The decisions a shipment applies hold](../../../libs/judgment/docs/obligations.md#Applied)
@@ -582,7 +626,7 @@ A gap it finds is a warning.
 
 ### Every check is signed
 
-`EveryCheck` · `src/sdlc.ts:209`
+`EveryCheck` · `src/sdlc.ts:210`
 
 <details><summary>Its parameters</summary>
 
@@ -601,7 +645,7 @@ A gap it finds is a warning.
 
 ### The requirements of the goal hold
 
-`GoalServed` · `src/sdlc.ts:199`
+`GoalServed` · `src/sdlc.ts:200`
 
 - Owner: karim
 - Applies the family: [The product a shipment serves holds](../../../libs/judgment/docs/obligations.md#Served)
@@ -612,7 +656,7 @@ A gap it finds is a warning.
 
 ### What the service keeps, migrated
 
-`KeptMigrates` · `src/sdlc.ts:226`
+`KeptMigrates` · `src/sdlc.ts:227`
 
 The reservations and the refunds migrate from every version a deployment kept: a step their owner has not decided keeps the shipment, since what drivers reserved and were refunded would be lost.
 
@@ -627,7 +671,7 @@ A gap it finds is an error of the graph.
 
 ### The packages are safe
 
-`PackagesSafe` · `src/sdlc.ts:219`
+`PackagesSafe` · `src/sdlc.ts:220`
 
 - Owner: karim
 - Applies the family: [The packages a shipment uses are safe](../../../libs/judgment/docs/obligations.md#Safe)
@@ -638,7 +682,7 @@ A gap it finds is an error of the graph.
 
 ### What people decided, published
 
-`PublishedBeforeMerging` · `src/sdlc.ts:281`
+`PublishedBeforeMerging` · `src/sdlc.ts:282`
 
 Each part of a declaration people decide (a value, a statement) is published in trame.lock before it merges: what the pull request changes of it is then its review.
 
@@ -653,7 +697,7 @@ A gap it finds is an error of the graph.
 
 ### The rules hold
 
-`RulesHeld` · `src/sdlc.ts:214`
+`RulesHeld` · `src/sdlc.ts:215`
 
 - Owner: karim
 - Applies the family: [The project's rules hold](../../../libs/judgment/docs/obligations.md#Ruled)
@@ -666,7 +710,7 @@ A gap it finds is an error of the graph.
 
 ### The way of this machine
 
-`MachineMode` · `src/sdlc.ts:248`
+`MachineMode` · `src/sdlc.ts:249`
 
 For a developer: the code verified (a gap said), the rules held, what the service keeps migrated.
 
@@ -680,7 +724,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### How a change merges
 
-`MergeMode` · `src/sdlc.ts:288`
+`MergeMode` · `src/sdlc.ts:289`
 
 The way the service takes a change into its main branch: what people decided is published; and the foundations, as always.
 
@@ -694,7 +738,7 @@ And, as every policy, the foundations: no literal in a body, and a sound graph (
 
 ### The way of a release
 
-`ReleaseMode` · `src/sdlc.ts:239`
+`ReleaseMode` · `src/sdlc.ts:240`
 
 And, as every policy, the foundations: no literal in a body, and a sound graph (nothing undecided, no error of the graph).
 

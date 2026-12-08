@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 7 December 2026, ordered by distance to the goals.*
+*The graph in force on 8 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -112,27 +112,29 @@ flowchart TB
   subgraph sdlc["Access · SDLC"]
     n85["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n86["Its functions verified<br/><small>Obligation</small>"]:::neutral
-    n87["The next version<br/><small>Shipment</small>"]:::unknown
-    n88["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n89["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n90["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n91["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n92["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n93["The library of access<br/><small>Artefact</small>"]:::unknown
-    n94["How a version is made<br/><small>Policy</small>"]:::neutral
+    n87["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n88["The next version<br/><small>Shipment</small>"]:::unknown
+    n89["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n90["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n91["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n92["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n93["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n94["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n95["The library of access<br/><small>Artefact</small>"]:::unknown
+    n96["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Access · What it takes"]
-    n95["Browser<br/><small>Environment</small>"]:::neutral
-    n96["commands<br/><small>Package</small>"]:::neutral
-    n97["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n98["documents<br/><small>Package</small>"]:::neutral
-    n99["Local<br/><small>Environment</small>"]:::neutral
-    n100["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n101["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n97["Browser<br/><small>Environment</small>"]:::neutral
+    n98["commands<br/><small>Package</small>"]:::neutral
+    n99["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n100["documents<br/><small>Package</small>"]:::neutral
+    n101["Local<br/><small>Environment</small>"]:::neutral
+    n102["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n103["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph words["Access · Words"]
-    n102["What the admission says<br/><small>Message catalog</small>"]:::neutral
-    n103["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n104["What the admission says<br/><small>Message catalog</small>"]:::neutral
+    n105["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n0 -->|Serves| n33
   n2 -->|Serves| n33
@@ -162,7 +164,7 @@ flowchart TB
   n13 -->|Depends on| n26
   n13 -->|Depends on| n17
   n13 -->|Depends on| n24
-  n13 -->|Depends on| n102
+  n13 -->|Depends on| n104
   n15 -->|Serves| n33
   n15 -->|Applied by| n14
   n15 -->|Applied by| n13
@@ -221,7 +223,7 @@ flowchart TB
   n45 -->|Serves| n33
   n46 -->|Serves| n33
   n47 -->|Serves| n33
-  n48 -->|Written in| n103
+  n48 -->|Written in| n105
   n50 -->|Verifies| n2
   n50 -->|Verifies| n3
   n50 -->|Verifies| n25
@@ -345,25 +347,28 @@ flowchart TB
   n83 -->|Serves| n33
   n85 -->|Serves| n33
   n86 -->|Serves| n33
-  n87 -->|Ships| n93
-  n87 -->|Follows the policy| n94
-  n88 -->|Serves| n33
-  n90 -->|Runs elsewhere| n87
-  n90 -->|Its writer's settings| n89
-  n91 -->|Serves| n33
-  n92 -->|Ships| n90
-  n94 -->|Its obligations| n86
-  n94 -->|Its obligations| n91
-  n94 -->|Its obligations| n85
-  n94 -->|Its obligations| n88
-  n96 -->|Serves| n33
-  n97 -->|In| n99
+  n87 -->|Serves| n33
+  n87 -->|Applied by| n89
+  n88 -->|Ships| n95
+  n88 -->|Follows the policy| n96
+  n89 -->|In| n101
+  n90 -->|Serves| n33
+  n92 -->|Runs elsewhere| n88
+  n92 -->|Its writer's settings| n91
+  n93 -->|Serves| n33
+  n94 -->|Ships| n92
+  n96 -->|Its obligations| n86
+  n96 -->|Its obligations| n93
+  n96 -->|Its obligations| n85
+  n96 -->|Its obligations| n90
   n98 -->|Serves| n33
-  n100 -->|In| n95
-  n101 -->|Serves| n33
-  n101 -->|Applied by| n97
-  n101 -->|Applied by| n100
-  n102 -->|Written in| n103
+  n99 -->|In| n101
+  n100 -->|Serves| n33
+  n102 -->|In| n97
+  n103 -->|Serves| n33
+  n103 -->|Applied by| n99
+  n103 -->|Applied by| n102
+  n104 -->|Written in| n105
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
