@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 8 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 9 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **13 technical choices for 30 ports, in 4 environments**
 
@@ -52,7 +52,7 @@
 
 `CommandsOnAMachine` · `src/compositions.ts:24`
 
-The commands every project runs (plan, build, snapshot, view, payload, export, dev), in the engine's process, on the project the engine prepared: the machine's files, its clock and its timers, a server of Node.js, the standard output, what the page writes read back by the engine; the documents in their syntaxes and in every format of an answer, the page made on the machine (libs/documents' compositions, taken).
+The commands every project runs (plan, build, snapshot, view, payload, export, dev, coverage), in the engine's process, on the project the engine prepared: the machine's files, its clock and its timers, a server of Node.js, the standard output, what the page writes read back by the engine; the documents in their syntaxes and in every format of an answer, the page made on the machine (libs/documents' compositions, taken).
 
 A composition offered: it names no environment, and holds where a choice takes it.
 
@@ -61,6 +61,7 @@ Takes [Answers in every format](../.trame/documents/docs/compositions.md#Answers
 | Port | Answered by | Which is |
 |---|---|---|
 | the command build | [Build](commands.md#Build) | a command of a library |
+| the command coverage | [Coverage](commands.md#Coverage) | a command of a library |
 | the command dev | [Dev](commands.md#Dev) | a command of a library |
 | the command export | [Export](commands.md#Export) | a command of a library |
 | the command payload | [Payload](commands.md#Payload) | a command of a library |
@@ -97,7 +98,7 @@ Consequences: The commands run in the engine's process, which imports their prog
 | The engine's own commands, kept | they would stay out of reach of every project's choice, and the engine the only one to reach its modules |
 
 - Decided by: trame
-- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Plan](commands.md#Plan), [Build](commands.md#Build), [Snapshot](commands.md#Snapshot), [View](commands.md#View), [Payload](commands.md#Payload), [Export](commands.md#Export), [Dev](commands.md#Dev), [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [The machine's clock](../.trame/std/docs/running.md#MachineClock), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing), [The standard output](../.trame/std/docs/running.md#StandardOutput), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
+- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Plan](commands.md#Plan), [Build](commands.md#Build), [Snapshot](commands.md#Snapshot), [View](commands.md#View), [Payload](commands.md#Payload), [Export](commands.md#Export), [Dev](commands.md#Dev), [Coverage](commands.md#Coverage), [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [The machine's clock](../.trame/std/docs/running.md#MachineClock), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing), [The standard output](../.trame/std/docs/running.md#StandardOutput), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
 - Takes: [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine)
 - Follows: [Command](../.trame/std/docs/patterns.md#Command)
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
@@ -110,7 +111,7 @@ Consequences: The commands run in the engine's process, which imports their prog
 
 ### Compiled by the engine that plays them
 
-`CompiledByTheEngine` · `src/scenarios.ts:70` · status: **held**
+`CompiledByTheEngine` · `src/scenarios.ts:76` · status: **held**
 
 In the library's scenarios, the project at hand is compiled by the engine that plays them, as on a machine it is compiled by the engine that runs the command.
 
@@ -137,7 +138,7 @@ Context: A command computes from a graph the engine compiled: a graph a scenario
 
 ### Played on a small project
 
-`PlayedOnASmallProject` · `src/scenarios.ts:84` · status: **held**
+`PlayedOnASmallProject` · `src/scenarios.ts:90` · status: **held**
 
 In the library's scenarios, the project at hand is the small project, and the project's files are kept in memory.
 
@@ -161,7 +162,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### Files in Markdown, the terminal in text
 
-`DocumentsAsFiles` · `src/scenarios.ts:215` · status: **held**
+`DocumentsAsFiles` · `src/scenarios.ts:223` · status: **held**
 
 In the library's scenarios, the documents a command writes as files are in Markdown with Mermaid figures, and what it prints is plain text with figures as text, as libs/documents plays them.
 
@@ -185,7 +186,7 @@ Context: A command writes its documents with the renderers of libs/documents, in
 
 ### Figures in Mermaid and in text
 
-`FiguresOfTheDocuments` · `src/scenarios.ts:228` · status: **held**
+`FiguresOfTheDocuments` · `src/scenarios.ts:236` · status: **held**
 
 In the library's scenarios, the figures of the files are Mermaid diagrams, those of the terminal lines of text.
 
@@ -209,7 +210,7 @@ Context: Each syntax reaches its figures through a port of its own, chosen apart
 
 ### In the language libs/documents decided
 
-`DocumentsLanguage` · `src/scenarios.ts:241` · status: **held**
+`DocumentsLanguage` · `src/scenarios.ts:249` · status: **held**
 
 In the library's scenarios, the documents are written in the language libs/documents decides, as in every project.
 
@@ -232,7 +233,7 @@ Context: The documents speak the views' language, which libs/documents decides (
 
 ### The page, as a project makes it
 
-`PageAsAProjectMakesIt` · `src/scenarios.ts:259` · status: **held**
+`PageAsAProjectMakesIt` · `src/scenarios.ts:267` · status: **held**
 
 In the library's scenarios, a document in the page is written in HTML with its figures in SVG; the page's style sheets are read beside libs/documents, the graph it carries packed with gzip, what it writes read back by the engine that plays the scenarios; the server, the clock and the lines a command prints as it goes are kept in memory, a wait is the machine's.
 
@@ -259,7 +260,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### The page's files and its reading, as on a machine
 
-`PageFilesAsOnAMachine` · `src/scenarios.ts:273` · status: **held**
+`PageFilesAsOnAMachine` · `src/scenarios.ts:281` · status: **held**
 
 In the library's scenarios, the page's style sheets are read beside libs/documents, the graph it carries is packed with gzip, and what it writes is read back by the engine that plays the scenarios.
 
@@ -284,7 +285,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### Waiting as a person would
 
-`WaitingOnTheMachine` · `src/scenarios.ts:286` · status: **held**
+`WaitingOnTheMachine` · `src/scenarios.ts:294` · status: **held**
 
 In the library's scenarios, a wait is the machine's: trame dev waits before it compiles again.
 
@@ -307,7 +308,7 @@ Context: A wait kept in memory would call at once what trame dev waits for.
 
 ### The small project, served
 
-`ServedFromTheSmallProject` · `src/scenarios.ts:324` · status: **held**
+`ServedFromTheSmallProject` · `src/scenarios.ts:332` · status: **held**
 
 In the scenarios of the page's commands, the project at hand is the small project made for a page.
 
@@ -367,6 +368,7 @@ Takes [The commands on a machine](compositions.md#CommandsOnAMachine), and what 
 | Port | Answered by | Which is |
 |---|---|---|
 | the command build | [Build](commands.md#Build) | a command of a library |
+| the command coverage | [Coverage](commands.md#Coverage) | a command of a library |
 | the command dev | [Dev](commands.md#Dev) | a command of a library |
 | the command export | [Export](commands.md#Export) | a command of a library |
 | the command payload | [Payload](commands.md#Payload) | a command of a library |
@@ -397,7 +399,7 @@ Takes [The commands on a machine](compositions.md#CommandsOnAMachine), and what 
 Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 
 - Decided by: trame
-- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Plan](commands.md#Plan), [Build](commands.md#Build), [Snapshot](commands.md#Snapshot), [View](commands.md#View), [Payload](commands.md#Payload), [Export](commands.md#Export), [Dev](commands.md#Dev), [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [The machine's clock](../.trame/std/docs/running.md#MachineClock), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing), [The standard output](../.trame/std/docs/running.md#StandardOutput), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
+- Chooses: [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [Documents at a terminal](../.trame/documents/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../.trame/documents/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../.trame/std/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Plan](commands.md#Plan), [Build](commands.md#Build), [Snapshot](commands.md#Snapshot), [View](commands.md#View), [Payload](commands.md#Payload), [Export](commands.md#Export), [Dev](commands.md#Dev), [Coverage](commands.md#Coverage), [Commands run in the engine](../.trame/std/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine), [The machine's files](../.trame/std/docs/tooling.md#MachineFiles), [The machine's clock](../.trame/std/docs/running.md#MachineClock), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A server of Node.js](../.trame/std/docs/running.md#NodeHttpServing), [The standard output](../.trame/std/docs/running.md#StandardOutput), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
 - Takes: [The commands on a machine](compositions.md#CommandsOnAMachine)
 - In: [Local](taken.md#Local)
 - Applies: [Taken from the libraries](taken.md#TakenFromTheLibraries)

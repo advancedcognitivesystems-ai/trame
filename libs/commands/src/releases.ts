@@ -148,3 +148,16 @@ export const R0_7_0 = release({
   language: "shared",
   serves: [WrittenOnce],
 })
+
+/**
+ * Version 0.8.0
+ */
+export const R0_8_0 = release({
+  owner: "trame",
+  version: "0.8.0",
+  date: "2026-12-09",
+  what: "trame coverage: what the scenarios run, measured by the engine in a process of its own and recorded as evidence every build reads (on g158)",
+  fingerprint: "35b17b6fa85cf347",
+  language: "shared",
+  serves: [WrittenOnce],
+})

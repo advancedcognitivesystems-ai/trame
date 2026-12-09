@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08",
+  "at": "2026-12-09",
   "nodes": [
     {
       "id": "commands.Build",
@@ -64,6 +64,39 @@
           "language": "commands.WordsLanguage"
         },
         "messages": "(function)"
+      }
+    },
+    {
+      "id": "commands.Coverage",
+      "kind": "entry",
+      "title": "Coverage",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "coverage",
+          "help": "What the scenarios run, measured in a process of its own and recorded as evidence",
+          "options": [
+            {
+              "name": "by",
+              "meaning": "who asks the measure: it is recorded as their evidence",
+              "takes": "a handle"
+            }
+          ]
+        },
+        "deps": {
+          "project": "std/engine.TheProject",
+          "lines": "documents/text.TerminalText",
+          "say": "commands.CommandWords",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/coverage.ts",
+          "language": "typescript"
+        }
       }
     },
     {
@@ -433,9 +466,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "157",
+        "version": "158",
         "joins": "language",
-        "at": "../../generations/g157"
+        "at": "../../generations/g158"
       }
     },
     {
@@ -645,6 +678,24 @@
         "rejected": {
           "A graph written by the scenario": "it proves nothing of what the engine gives, which is what the command reads on a machine"
         }
+      }
+    },
+    {
+      "id": "scenarios.CoverageOfTheSmallProject",
+      "kind": "scenario",
+      "title": "What the scenarios run, measured",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "coverage": "commands.Coverage",
+          "owner": "scenarios.SmallOwner",
+          "say": "commands.CommandWords",
+          "exit": "std/system.ExitStatus",
+          "checks": "scenarios.ScenarioWords",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -897,6 +948,15 @@
       }
     },
     {
+      "id": "scenarios.SmallOwner",
+      "kind": "decision",
+      "title": "Who owns the small project",
+      "fields": {
+        "owner": "trame",
+        "value": "ada"
+      }
+    },
+    {
       "id": "scenarios.SmallProject",
       "kind": "decision",
       "title": "The small project",
@@ -1116,7 +1176,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/commands-pull-request.yml",
@@ -1135,7 +1195,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1242,6 +1302,21 @@
     {
       "from": "commands.CommandWords",
       "to": "commands.WordsLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Coverage",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Coverage",
+      "to": "commands.Commands",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Coverage",
+      "to": "commands.CommandWords",
       "kind": "deps"
     },
     {
@@ -1416,6 +1491,11 @@
     },
     {
       "from": "compositions.CommandsOnAMachine",
+      "to": "commands.Coverage",
+      "kind": "chooses"
+    },
+    {
+      "from": "compositions.CommandsOnAMachine",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
@@ -1553,6 +1633,41 @@
       "from": "scenarios.CompiledByTheEngine",
       "to": "product.WrittenOnce",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "commands.Coverage",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.TheSmallProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "commands.Coverage",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.SmallOwner",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "commands.CommandWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.ScenarioWords",
+      "kind": "deps"
     },
     {
       "from": "scenarios.DevServesThePage",
@@ -2152,6 +2267,11 @@
     {
       "from": "taken.CommandsTaken",
       "to": "commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands.Coverage",
       "kind": "chooses"
     },
     {

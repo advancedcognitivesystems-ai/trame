@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Commands · Commands
 
@@ -76,6 +76,17 @@ Entry point · `Build` · **held**
 - Owner: trame
 - Trigger: { type: command, name: build }
 - Parameters: { project: std/engine.TheProject, files: std/tooling.Files, written: documents/rendering.FileRendering, printed: documents/rendering.TerminalRendering, say: commands.CommandWords, exit: std/system.ExitStatus }
+- Serves: Commands every project runs, written once
+- Part of: The library's commands
+- Depends on: What the commands say
+
+### Coverage
+
+Entry point · `Coverage` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: coverage, help: What the scenarios run, measured in a process of its own and recorded as evidence, options: { name: by, meaning: who asks the measure: it is recorded as their evidence, takes: a handle } }
+- Parameters: { project: std/engine.TheProject, lines: documents/text.TerminalText, say: commands.CommandWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, values: std/algebra.ValueTypes }
 - Serves: Commands every project runs, written once
 - Part of: The library's commands
 - Depends on: What the commands say
@@ -176,7 +187,7 @@ Technical choice · `CommandsOnAMachine`
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
 - Consequences: The commands run in the engine's process, which imports their program once; the dispatch asks for no environment when a project takes them in one. trame dev prints as it goes on the standard output and reads the machine's clock.
 - Rejected: The engine's own commands, kept, they would stay out of reach of every project's choice, and the engine the only one to reach its modules
-- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev
+- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev, Coverage
 - Serves: Commands every project runs, written once
 
 ## Commands · Packages
@@ -223,9 +234,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 157
+- Version: 158
 - How it joins the graph: language
-- Its path: ../../generations/g157
+- Its path: ../../generations/g158
 - Serves: Commands every project runs, written once
 
 ### The people of the repository
@@ -409,6 +420,13 @@ Decision · `ScenarioViews`
 - Decided by: trame
 - Value: { unknown: nothing }
 
+### Who owns the small project
+
+Decision · `SmallOwner`
+
+- Decided by: trame
+- Value: ada
+
 ### The small project
 
 Decision · `SmallProject`
@@ -568,6 +586,16 @@ Scenario · `BuildWritesTheDocuments` · **held**
 - In: Test
 - Depends on: Build, What the commands say, What the scenarios check
 
+### What the scenarios run, measured
+
+Scenario · `CoverageOfTheSmallProject` · **held**
+
+- Owner: trame
+- Parameters: { coverage: commands.Coverage, owner: scenarios.SmallOwner, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords, counts: std/algebra.Counts }
+- Verifies: Coverage, Which project the scenarios compile
+- In: Test
+- Depends on: Coverage, Who owns the small project, What the commands say, What the scenarios check
+
 ### trame dev serves the page
 
 Scenario · `DevServesThePage` · **held**
@@ -678,7 +706,7 @@ Technical choice · `OurWayOfMerging` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: ../../.github/workflows/commands-pull-request.yml
@@ -705,7 +733,7 @@ Shipment · `NextVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -773,7 +801,7 @@ Technical choice · `CommandsTaken` · **held**
 
 - Decided by: trame
 - Context: Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice.
-- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev
+- Chooses: Plan, Build, Snapshot, View, Payload, Export, Dev, Coverage
 - Takes: The commands on a machine
 - In: Local
 

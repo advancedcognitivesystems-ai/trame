@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 8 December 2026, and what they own.*
+*What each person must decide, settle or watch on 9 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 82 |
+| trame | 0 | 0 | 5 | 85 |
 
 <a id="trame"></a>
 
@@ -14,6 +14,8 @@
 |---|---|---|---|---|---|
 | warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.PlayedOnARealGraph adopted --by trame), or to decide otherwise | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | trame |  |
 | warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
+| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
@@ -24,6 +26,7 @@
 | [Two builds compared](commands.md#BuildComparison) | Function | **held** |
 | [The library's commands](commands.md#Commands) | Component |  |
 | [What the commands say](commands.md#CommandWords) | Message catalog |  |
+| [Coverage](commands.md#Coverage) | Entry point | **held** |
 | [Dev](commands.md#Dev) | Entry point | **held** |
 | [Debouncing of saves](commands.md#DevDebounce) | Decision |  |
 | [The port of trame dev](commands.md#DevPort) | Decision |  |
@@ -58,6 +61,7 @@
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | Scenario | **held** |
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
+| [What the scenarios run, measured](scenarios.md#CoverageOfTheSmallProject) | Scenario | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |
 | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) | Technical choice | **held** |
 | [In the language libs/documents decided](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
@@ -76,6 +80,7 @@
 | [What the scenarios check](scenarios.md#ScenarioWords) | Message catalog |  |
 | [Served](scenarios.md#Served) | Environment |  |
 | [The small project, served](scenarios.md#ServedFromTheSmallProject) | Technical choice | **held** |
+| [Who owns the small project](scenarios.md#SmallOwner) | Decision |  |
 | [The small project](scenarios.md#SmallProject) | Decision |  |
 | [A snapshot writes the graph in force](scenarios.md#SnapshotTaken) | Scenario | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
@@ -92,9 +97,9 @@
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
 | [The commands of every project](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
@@ -108,6 +113,7 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 12 branches the scenarios do not run each way: play the case that takes the way left: (n.result as { derived?: { node: string }[] } \| undefined)?.derived (src/code/comparison.ts:53, never run), e.from === n.id (src/code/comparison.ts:54, never run), n.diagnostics (src/code/comparison.ts:60, never the way at line 60), b.diagnostics (src/code/comparison.ts:61, never the way at line 61), x.fields \|\| x.result (src/code/comparison.ts:80, never the way not written), !hasIssue.has(key(i)) (src/code/comparison.ts:86, never the way at line 86), i.node === undefined (src/code/comparison.ts:89, never run), touched.has(s) (src/code/comparison.ts:93, never run), o.get(s) (src/code/comparison.ts:93, never run), nodes.get(id)?.title (src/code/comparison.ts:101, never the way at line 101), i.node === undefined (src/code/comparison.ts:103, never run), nodes.get(id)?.title (src/code/comparison.ts:117, never run) | [Two builds compared](commands.md#BuildComparison) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: answer?.refused !== undefined (src/code/coverage.ts:20, never the way at line 20), b.asked (src/code/coverage.ts:21, never run) | [Coverage](commands.md#Coverage) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/dev.ts:20, never the way at line 20), asked === undefined \|\| asked === true (src/code/dev.ts:22, never the way at line 22), url === service.events (src/code/dev.ts:113, never the way not written) | [Dev](commands.md#Dev) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:11, never the way at line 11), given?.file (src/code/export.ts:15, never the way not written) | [Export](commands.md#Export) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:26, never run), historyOnly (src/code/payload.ts:27, never the way at line 27) | [Payload](commands.md#Payload) | to be assigned |  |

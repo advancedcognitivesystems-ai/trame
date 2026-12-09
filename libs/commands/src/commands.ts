@@ -18,7 +18,7 @@ import { ProgramCommands, Files } from "#std/tooling"
 import { TheProject } from "#std/engine"
 import { Anyone } from "#std/access"
 import { ExitStatus } from "#std/system"
-import { Counts, Sequences, Texts } from "#std/algebra"
+import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { WrittenOnce } from "./product"
 
 // The commands every project runs (E3): each reaches the engine through std's ports (the project at hand, compiled at
@@ -91,6 +91,19 @@ export const CommandWords = catalog({
       unknownNode: (node: string | undefined) => `Unknown node: ${node ?? "(none)"}`,
       viewDoesNotApply: (view: string, node: string) => `The view "${view}" does not apply to ${node}.`,
       unknownModule: (module: string | undefined, modules: readonly string[]) => `Unknown module: ${module ?? "(none)"}. Modules: ${modules.join(", ")}`,
+      /** What trame coverage says (0.8.0): who asks it, then how many nodes it measured, what is left, where it went. */
+      coverageNeedsBy: () => "trame coverage --by <actor>: a measure is recorded as the evidence of whoever asks it",
+      coverageUnmeasured: () => "the engine that runs this command measures nothing: it takes a generation since g158",
+      coverageHeading: (nodes: number, left: number, by: string, file: string | undefined) =>
+        [
+          "coverage",
+          plural(nodes, { one: "node measured", other: "nodes measured" }),
+          plural(left, { one: "branch the scenarios do not run each way", other: "branches the scenarios do not run each way" }),
+          file === undefined ? "recorded nowhere" : `recorded as ${by}'s in ${file}`,
+        ].join(" · "),
+      coverageNode: (title: string, owner: string | undefined) => (owner === undefined ? title : `${title} (${owner})`),
+      coverageBranch: (condition: string, file: string, line: number, never: boolean, left: readonly number[], unwritten: boolean) =>
+        `${condition} (${file}:${line}): ${never ? "never run" : [...(left.length ? [`never the way at line ${left.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", ")}`,
       /** What a snapshot wrote, and the day of the graph it took. */
       snapshotTaken: (date: string, files: readonly string[]) => `snapshot of ${date} · written: ${files.join(", ")}`,
       /** What an export wrote: how many dates its page offers, and where it went (0.5.0). */
@@ -216,6 +229,26 @@ export const View = entryPoint({
   }),
   deps: { project: TheProject, refused: ViewRefused, exit: ExitStatus },
   body: code.file("./code/view.ts"),
+})
+
+/**
+ * Coverage
+ * trame coverage --by <actor> [--at <date>]: what the scenarios of the project at hand run, measured by the engine in a
+ * process of its own (V8 counts it from its start; a build counts nothing), then recorded as the evidence of the actor
+ * who asks, which every build reads while the code is as it was measured (0.8.0, on g158). It says how many nodes it
+ * measured and where it recorded them, then, node by node, the branches the project asks to be run each way that the
+ * scenarios do not.
+ */
+export const Coverage = entryPoint({
+  owner: "trame",
+  in: Commands, for: Anyone,
+  serves: [WrittenOnce],
+  trigger: command("coverage", {
+    help: "What the scenarios run, measured in a process of its own and recorded as evidence",
+    options: [{ name: "by", meaning: "who asks the measure: it is recorded as their evidence", takes: "a handle" }],
+  }),
+  deps: { project: TheProject, lines: TerminalText, say: CommandWords, exit: ExitStatus, counts: Counts, values: ValueTypes },
+  body: code.file("./code/coverage.ts"),
 })
 
 // The page's commands (0.5.0) ---------------------------------------------------------------------------------------
