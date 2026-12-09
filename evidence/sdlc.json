@@ -12741,6 +12741,17 @@
   {
     "node": "sdlc.EngineCandidate",
     "at": "2026-12-08",
+    "source": "shipped",
+    "value": 1,
+    "fingerprint": "c8baf2b6a4fa3ccc2e7cc39ebb1b5c5a7ae8efc05de3151799293d7f3e559af5",
+    "subject": "sdlc.NextGeneration",
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "d5adcbf859b1451d171455578d1f20a6ba1c6b5ad297698ea75d411f32f206b1"
+  },
+  {
+    "node": "sdlc.EngineCandidate",
+    "at": "2026-12-08",
     "source": "built",
     "value": 1,
     "fingerprint": "c8baf2b6a4fa3ccc2e7cc39ebb1b5c5a7ae8efc05de3151799293d7f3e559af5",
@@ -12749,17 +12760,6 @@
     "signature": "attribution",
     "engine": "da367cc012199e59",
     "seal": "9b424b8c83ce70b813b6351120fcf27f2d1fb862fe9e929febb1a98355119d54"
-  },
-  {
-    "node": "sdlc.EngineCandidate",
-    "at": "2026-12-08",
-    "source": "shipped",
-    "value": 1,
-    "fingerprint": "c8baf2b6a4fa3ccc2e7cc39ebb1b5c5a7ae8efc05de3151799293d7f3e559af5",
-    "subject": "sdlc.NextGeneration",
-    "by": "claude",
-    "signature": "attribution",
-    "seal": "d5adcbf859b1451d171455578d1f20a6ba1c6b5ad297698ea75d411f32f206b1"
   },
   {
     "node": "sdlc.GraphPage",
@@ -12956,10 +12956,10 @@
     "value": 1,
     "fingerprint": "7167cad1",
     "code": "1b5a8d9f",
-    "engine": "7d978215a548ca62",
+    "engine": "da367cc012199e59",
     "by": "claude",
     "signature": "attribution",
-    "seal": "67282d7e9882f7845afda2ae9cd292160f00fc084ca815d7cd718a7fc8943213"
+    "seal": "b4068883e5f774b0893a25fdaee2487ba92e919eac4ede608d3334f7184a34e2"
   },
   {
     "node": "sdlc.NextGeneration",
@@ -13012,10 +13012,10 @@
     "value": 1,
     "fingerprint": "7167cad1",
     "code": "3abb6a65",
-    "engine": "7d978215a548ca62",
+    "engine": "da367cc012199e59",
     "by": "claude",
     "signature": "attribution",
-    "seal": "b57255eeb4a9a9eae353caa8591a069ad6d4e02131d9ab8e1f7ea8a0a09f5b22"
+    "seal": "c1faba406c3017962c9d769c698b6653ea40963292c6e65a48d214d8d53653e4"
   },
   {
     "node": "sdlc.PullRequestWorkflow",
@@ -13107,5 +13107,17 @@
     "signature": "attribution",
     "engine": "7d978215a548ca62",
     "seal": "65aaaa37e42bb7eb5225acb908468e84c99e6e8a88675be5f981901c249d49af"
+  },
+  {
+    "node": "sdlc.TheEngine",
+    "at": "2026-12-08",
+    "source": "built",
+    "value": 1,
+    "fingerprint": "81babcf946df8fd135ab5f143b90bc4444f840fcf664b8e2bdbf78ded4148cda",
+    "code": "44b9ff07",
+    "by": "claude",
+    "signature": "attribution",
+    "engine": "da367cc012199e59",
+    "seal": "bf4efab032fcd8ab56a47e6aa0c2ac330bd1f788bbd1d5e07acf59ee7abfd500"
   }
 ]
