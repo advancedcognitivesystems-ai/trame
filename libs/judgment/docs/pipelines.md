@@ -53,9 +53,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 7 December 2026 by claude  |
+| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 8 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 7 December 2026 by claude  |
+| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 8 December 2026 by claude  |
 | 4 | prove | [Commands are made for each effect](scenarios.md#CommandsMade) | — | [Its code verified](sdlc.md#CodeVerified) via [Commands](effects.md#Commands) | **held** |  |
 | 5 | prove | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | — | [Its code verified](sdlc.md#CodeVerified) via [As the language says](hardening.md#AsTheLanguageSays) | **held** |  |
 | 6 | prove | [Judged strictly](scenarios.md#JudgedStrictly) | — | [Its code verified](sdlc.md#CodeVerified) via [Every warning an error](hardening.md#EveryWarning) | **held** |  |
@@ -81,7 +81,7 @@ flowchart TB
 | 26 | prove | [A node reaches what it must](rules.md#Reaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 27 | prove | [Effects a node may not have](rules.md#WithoutEffects) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 28 | prove | [Words of a vocabulary](rules.md#WordsOf) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 29 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-721de607.json` |
+| 29 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 8 December 2026 by claude `evidence/shipments/NextVersion-2026-12-08-756481d6.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -114,6 +114,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/judgment-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 8 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 8 December 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 8 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-08-7886ac18.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 8 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-08-b255f2e1.json` |
 
 `trame ship RunnersWritten --by <name>`

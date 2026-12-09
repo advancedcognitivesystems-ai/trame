@@ -35,6 +35,13 @@ Port · `Clock`
 - Owner: trame
 - Declared effects: time, read
 
+### What the code ran
+
+Port · `CodeCoverage`
+
+- Owner: trame
+- Declared effects: { measured: execution, asynchronous }
+
 ### Command line
 
 Port · `CommandLine`
@@ -244,6 +251,28 @@ Decision · `BranchesRefused`
 - Value: { classes: word, severity: error }
 - Rejected: Every branch on a decided value, a flag or a threshold people decide is a value, not a way of doing; A warning, a strategy hidden in a body would stay where no choice sees it
 
+### Which branches the scenarios run both ways
+
+Decision · `BranchesTested`
+
+- Decided by: trame
+- Value: { classes: rule, business, decided, severity: warning }
+- Rejected: The rules and the data only, a flag people decide switches code too: the way it is not set to is code nobody ran; A rule run one way, an error, a product would stop while its scenarios catch up, where a warning says what is left; Every branch, an answer of the world (a failure caught) and the body's own workings are not what a scenario chooses
+
+### The limit of the sample of two ways
+
+Decision · `TwoWaysLimit`
+
+- Decided by: trame
+- Value: 10
+
+### Where the sample's branch is
+
+Decision · `TwoWaysPlaces`
+
+- Decided by: trame
+- Value: { file: src/code/samples/two-ways.ts, reached: { line: 7, column: 58 }, ways: { line: 7, column: 70 }, { line: 7, column: 78 }, below: 3, above: 30, expected: 2, 1, 1 }
+
 ### What a dependency brings a branch
 
 Decision · `WhatADependencyGives`
@@ -251,6 +280,17 @@ Decision · `WhatADependencyGives`
 - Decided by: trame
 - Value: { kinds: { decision: decided, dataset: decided, port: answer, implementation: answer, function: computed, requirement: computed }, settings: decided, otherwise: constant }
 - Rejected: The names of the parameters, a name says nothing of what the graph passes under it; Every port's answer decided, a port that reads or writes answers what the world holds, not what people decided
+
+### The scenarios run each branch both ways
+
+Architecture decision · `BranchesRunBothWays` · **held**
+
+- Decided by: trame
+- Context: Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.
+- Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).
+- Rejected: Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8), two packages more, every scenario played again at each measure, nothing kept with a run; Count by line, a line holds both ways of a conditional expression, and a logical operator's short way
+- Serves: Every choice is a strategy of its domain
+- Applied by: Which branches the scenarios run both ways, How a branch is classed
 
 ### Every branch is classed by what decides it
 
@@ -268,9 +308,18 @@ Architecture decision · `EveryBranchClassed` · **held**
 Function · `BranchClassing` · **held**
 
 - Owner: trame
-- Parameters: { gives: branches.WhatADependencyGives, refused: branches.BranchesRefused, counts: std/algebra.Counts }
+- Parameters: { gives: branches.WhatADependencyGives, refused: branches.BranchesRefused, tested: branches.BranchesTested, counts: std/algebra.Counts }
 - Serves: Every choice is a strategy of its domain
-- Depends on: What a dependency brings a branch, Which branches are refused
+- Depends on: What a dependency brings a branch, Which branches are refused, Which branches the scenarios run both ways
+
+### A sample of two ways
+
+Function · `TwoWays` · **held**
+
+- Owner: trame
+- Parameters: { limit: branches.TwoWaysLimit }
+- Serves: A specification that runs
+- Depends on: The limit of the sample of two ways
 
 ## Trame · The page in a browser
 
@@ -1434,9 +1483,9 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
 - Serves: A specification that runs
-- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code
+- Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
 
 ### Cycles
 
@@ -2123,10 +2172,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.3.0
+- Its path: libs/judgment/releases/0.4.0
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -2323,6 +2372,17 @@ Decision · `TypeScriptRunner`
 
 - Decided by: trame
 - Value: tsx
+
+### What the scenarios run is measured by V8
+
+Architecture decision · `MeasuredByV8OnTheMachine` · **held**
+
+- Decided by: trame
+- Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.
+- Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
+- Rejected: A process apart with NODE_V8_COVERAGE, converted by c8, two packages more, every scenario played again at each measure, nothing kept with a run; Counters written into the code as it is read (as Istanbul does), the code that runs would no longer be the code written, and every loader would have to do it
+- Serves: A technology is changed in one node
+- Applied by: V8's coverage, What the scenarios run is measured by V8
 
 ### The sources of the origins are chosen
 
@@ -2585,6 +2645,15 @@ Implementation · `TsxLoader` · **held**
 - Uses: tsx
 - Depends on: Prelude, The language's names
 
+### V8's coverage
+
+Implementation · `V8Coverage` · **held**
+
+- Owner: trame
+- Parameters: { protocol: standards.InspectorProtocol, maps: standards.SourceMaps, text: std/text.TextFile, counts: std/algebra.Counts, sequences: std/algebra.Sequences }
+- Implements: What the code ran
+- Depends on: The inspector protocol, Source maps
+
 ### tree-sitter in WebAssembly
 
 Implementation · `WebTreeSitter` · **held**
@@ -2671,6 +2740,14 @@ Technical choice · `InMemoryScenarios` · **held**
 - Chooses: Terminal in memory, Stopped clock, No registry in test, Example process
 - In: Test
 - Serves: A technology is changed in one node
+
+### What the scenarios run is measured by V8
+
+Technical choice · `MeasuredByV8` · **held**
+
+- Decided by: trame
+- Chooses: V8's coverage
+- In: Local, Test
 
 ### On a machine, Node.js reads, writes and runs
 
@@ -2965,7 +3042,7 @@ Architecture decision · `LibrariesByName` · **held**
 
 ### Every question of the machine is an add-on
 
-Architecture decision · `MachineQuestionsAsAddOns` · **held**
+Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.
@@ -4130,6 +4207,35 @@ Release · `G155`
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
 - Assembled by: Generation 154
+
+### Generation 156
+
+Release · `G156`
+
+- Released by: trame
+- Version: g156
+- Released on: 2026-12-08
+- What changes: What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector
+- Fingerprint: 4d1c27ce176b3bea
+- Language: shared
+- Language archived: 9cd4ba24e3080334
+- Releases: Trame on the command line
+- Assembled by: Generation 155
+
+### Generation 157
+
+Release · `G157`
+
+- Released by: trame
+- Version: g157
+- Released on: 2026-12-08
+- What changes: V8 measures what the scenarios run: Node.js's inspector counts each block of code, each place found through tsx's source map, measures nesting whole; a rule, a data branch or a decided flag that the scenarios run one way only is warned
+- Fingerprint: b5f60386c6ed6b94
+- Language: shared
+- Language archived: 9cd4ba24e3080334
+- Accepted differences: differences.diff
+- Releases: Trame on the command line
+- Assembled by: Generation 156
 
 ### Generation 16
 
@@ -5524,7 +5630,7 @@ Decision · `AmendedDay`
 Decision · `BranchSamples`
 
 - Decided by: trame
-- Value: { hidden: { form: if, file: sample.ts, line: 1, condition: settings.mode === Modes.fast, reads: { reads: { parameter: settings, by: member }, input: false, fixed: false }, comparisons: { test: equality, sides: { reads: { parameter: settings, by: member }, input: false, fixed: false }, { reads: , input: false, fixed: true } } }, rule: { form: conditional, file: sample.ts, line: 2, condition: fee > limit.value, reads: { reads: { parameter: limit, by: member }, input: true, fixed: false }, comparisons: { test: threshold, sides: { reads: , input: true, fixed: false }, { reads: { parameter: limit, by: member }, input: false, fixed: false } } }, brings: { settings: decided, limit: decided }, data: rules.NotStartedYet }
+- Value: { hidden: { form: if, file: sample.ts, line: 1, condition: settings.mode === Modes.fast, reads: { reads: { parameter: settings, by: member }, input: false, fixed: false }, comparisons: { test: equality, sides: { reads: { parameter: settings, by: member }, input: false, fixed: false }, { reads: , input: false, fixed: true } } }, rule: { form: conditional, file: sample.ts, line: 2, condition: fee > limit.value, reads: { reads: { parameter: limit, by: member }, input: true, fixed: false }, comparisons: { test: threshold, sides: { reads: , input: true, fixed: false }, { reads: { parameter: limit, by: member }, input: false, fixed: false } }, reached: { line: 1, column: 2 }, ways: { line: 1, column: 10 }, { line: 1, column: 20 }, unwritten: false }, brings: { settings: decided, limit: decided }, data: rules.NotStartedYet, counted: { [1,2]: 3, [1,10]: 3 } }
 
 ### How the documents write what they show, checked
 
@@ -5659,6 +5765,16 @@ Scenario · `CompileExample` · **held**
 - Verifies: Compiler, Project, Static reading, Wiring, Graph, TypeScript compiler, tsx loader, Trame's prelude, Files in memory, over the disk, Node paths, Example process, Results kept in the process
 - In: Test
 - Depends on: Compiler, Process, Clock, Shape of the example, Messages of the scenarios
+
+### V8 counts each way
+
+Scenario · `CountedEachWay` · **held**
+
+- Owner: trame
+- Parameters: { coverage: architecture.CodeCoverage, twoWays: branches.TwoWays, given: branches.TwoWaysPlaces, messages: messages.ScenarioMessages }
+- Verifies: V8's coverage, A sample of two ways
+- In: Test
+- Depends on: What the code ran, A sample of two ways, Where the sample's branch is, Messages of the scenarios
 
 ### The documents write in the decided language
 
@@ -5854,7 +5970,7 @@ Function · `GraphPageSelectors` · **held**
 
 ### What the machine runs, for Trame
 
-Function · `OurMachineSettings` · **held**
+Function · `OurMachineSettings` · **unknown**
 
 - Owner: trame
 - Parameters: { machines: sdlc.OurMachines }
@@ -6028,7 +6144,7 @@ Technical choice · `SiteOfStd` · **held**
 
 ### What the machine must also have
 
-Technical choice · `WhatTheMachineMustHave` · **held**
+Technical choice · `WhatTheMachineMustHave` · **unknown**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
@@ -6101,7 +6217,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6118,7 +6234,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6129,7 +6245,7 @@ Artefact · `SiteWorkflow` · **held**
 
 ### The engine
 
-Artefact · `TheEngine` · **held**
+Artefact · `TheEngine` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -6165,7 +6281,7 @@ Check · `GraphPageOpens` · **held**
 
 ### The machine has what Trame needs
 
-Check · `MachineAsked` · **held**
+Check · `MachineAsked` · **unknown**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -6174,7 +6290,7 @@ Check · `MachineAsked` · **held**
 
 ### trame plan runs in the engine
 
-Check · `PlanRunsInTheEngine` · **held**
+Check · `PlanRunsInTheEngine` · **unknown**
 
 - Owner: trame
 - Signed by: Trame's maintainers
@@ -6189,7 +6305,7 @@ Check · `RepositoryRead` · **unknown**
 
 ### Into the main branch
 
-Shipment · `IntoMain` · **held**
+Shipment · `IntoMain` · **unknown**
 
 - Owner: trame
 - Target: main
@@ -6222,7 +6338,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository
@@ -6389,6 +6505,24 @@ Technical choice · `SealedByAttribution` · **held**
 - Serves: A specification that runs
 
 ## Trame · Standards
+
+### The inspector protocol
+
+Standard · `InspectorProtocol`
+
+- Maintained by: trame
+- Source: Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage) and Debugger (enable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers
+- Address: https://chromedevtools.github.io/devtools-protocol/v8/Profiler/
+- Constants: { profilerEnable: { value: Profiler.enable, meaning: Enables the profiler }, startPreciseCoverage: { value: Profiler.startPreciseCoverage, meaning: Counts each block of code as it runs, with callCount and detailed }, takePreciseCoverage: { value: Profiler.takePreciseCoverage, meaning: Gives the counts of each script, and starts them again from none }, debuggerEnable: { value: Debugger.enable, meaning: Enables the debugger, which keeps the text of each script }, skipAllPauses: { value: Debugger.setSkipAllPauses, meaning: Never pauses, whatever the code says }, getScriptSource: { value: Debugger.getScriptSource, meaning: The text of a script, as it runs } }
+
+### Source maps
+
+Standard · `SourceMaps`
+
+- Maintained by: trame
+- Source: Source Map Revision 3 Proposal (2011), standardized as ECMA-426 (2024): the mappings, Base64 VLQ
+- Address: https://tc39.es/ecma426/
+- Constants: { alphabet: { value: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/, meaning: The Base64 digits, each worth its position }, lines: { value: ;, meaning: Separates the lines of the code that runs }, segments: { value: ,, meaning: Separates the segments of a line }, digit: { value: 31, meaning: The bits of a digit that hold value: five }, continuation: { value: 32, meaning: The bit of a digit that says another follows }, shift: { value: 5, meaning: How many bits each digit adds }, sign: { value: 1, meaning: The lowest bit of a value: set, the value is negative; shifted away, what is left is its size } }
 
 ### tree-sitter API
 

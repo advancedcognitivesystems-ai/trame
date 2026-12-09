@@ -174,6 +174,11 @@ export const HoleCode = {
    * is a strategy of its own, chosen by a binding (the primary rule).
    */
   strategyHidden: "strategy-hidden",
+  /**
+   * A branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only, or
+   * never (since g156): what the way left does is code nobody ran.
+   */
+  branchUntested: "branch-untested",
   // What verifies code.
   scenarioFailed: "scenario-failed",
   verifiesUnrun: "verifies-unrun",
@@ -291,6 +296,10 @@ export type BranchForm = ValueOf<typeof BranchForm>
  */
 export const BranchTest = { word: "word", equality: "equality", presence: "presence", threshold: "threshold", membership: "membership", truth: "truth" } as const
 export type BranchTest = ValueOf<typeof BranchTest>
+
+/** How the scenarios ran a branch (since g156): each of its ways, one way only (or some of them), never. */
+export const BranchRun = { both: "both", oneWay: "one-way", never: "never" } as const
+export type BranchRun = ValueOf<typeof BranchRun>
 
 /** How a body reads one of its parameters in a condition (since g155): a value it holds, or what one of its methods gives. */
 export const ParameterRead = { member: "member", call: "call" } as const

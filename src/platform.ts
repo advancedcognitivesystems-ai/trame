@@ -8,7 +8,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { adr } from "../kinds/adr"
-import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace } from "./architecture"
+import { Prelude, FileReading, FileWriting, Paths, ModuleLoader, TypeScriptCompiler, SyntaxTrees, Hashing, KeptResults, Process, Terminal, Clock, Bundler, CommandLine, WriteLog, TerminalLog, ProcessLog, Programs, FileTrees, PackageReports, PackageInstalls, Local, Test, Browser, RunStore, AmendmentPlace, CodeCoverage } from "./architecture"
 import { TypeScriptSyntax, DocBlock, ExportDeclaration, ConstDeclaration, Call, ObjectLiteral, Property, StringLiteral, InlineArray, NamedImport } from "#std/typescript"
 import { EngineFingerprint, KeptRunsScope, ProjectRuns } from "./engine"
 import { PageLoading } from "#std/platform"
@@ -18,6 +18,7 @@ import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, TypeScr
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
 import { Iso8601 } from "#std/measures"
 import { UnifiedDiff, TextFile } from "#std/text"
+import { InspectorProtocol, SourceMaps } from "./standards"
 import { Punctuation } from "#documents/language"
 import { PlatformMessages } from "./messages"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
@@ -687,4 +688,39 @@ export const AmendmentsInPlace = binding({
   context: "Every value the graph holds can be amended from the page or by trame amend (A4); where the amendment then goes is a choice that will change once the repository is the place work is published.",
   consequences: "The amendment is a declaration in the module of the node it amends, read and built like any other; a pull request will be another realization of the same port.",
   rejected: { "A file of amendments apart": "the amendment would sit far from the value it changes, where nobody reading the module sees it" },
+})
+
+/**
+ * V8's coverage
+ * What a scenario runs, counted block by block by V8 through Node.js's inspector (precise coverage, started when the
+ * engine starts), each place of the TypeScript as written found through the source map tsx gives (since g157).
+ */
+export const V8Coverage = implementation({
+  owner: "trame",
+  implements: [CodeCoverage],
+  deps: { protocol: InspectorProtocol, maps: SourceMaps, text: TextFile, counts: Counts, sequences: Sequences },
+  body: code.file("./code/platform/v8-coverage.ts"),
+})
+
+/**
+ * What the scenarios run is measured by V8
+ * Where the engine compiles a project and plays its scenarios, on the machine and in the engine's own scenarios, which
+ * compile projects whose scenarios are measured inside them: V8's coverage (since g157).
+ */
+export const MeasuredByV8 = binding({ owner: "trame", chooses: [V8Coverage], environments: [Local, Test], follows: [Adapter] })
+
+/**
+ * What the scenarios run is measured by V8
+ * Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
+ */
+export const MeasuredByV8OnTheMachine = adr({
+  owner: "trame",
+  context: "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
+  consequences: "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
+  rejected: {
+    "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
+    "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it",
+  },
+  serves: [ReplaceableTechnology],
+  appliedBy: [V8Coverage, MeasuredByV8],
 })

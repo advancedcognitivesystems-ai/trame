@@ -3543,10 +3543,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.3.0"
+        "at": "../judgment/releases/0.4.0"
       }
     },
     {
@@ -3556,9 +3556,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "155",
+        "version": "157",
         "joins": "language",
-        "at": "../../generations/g155"
+        "at": "../../generations/g157"
       }
     },
     {

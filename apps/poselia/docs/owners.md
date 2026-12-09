@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| ghalaax | 0 | 0 | 32 | 258 |
+| ghalaax | 0 | 0 | 26 | 258 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -90,8 +90,6 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The page opens is unknown | [A preview](sdlc.md#Preview) | ghalaax |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “When the preview runs on GitHub, and what it keeps there” | [D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia](sdlc.md#PreviewOnGitHubAmendment) | ghalaax |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's script](sdlc.md#PreviewScript) | ghalaax |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The preview's workflow](sdlc.md#PreviewWorkflow) | ghalaax |  |
 | warning | `check-awaited` | To run: trame ship runs it on the artefacts it checks | [The public environment, read](sdlc.md#PublicEnvironmentRead) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia's page is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The machine has what Poselia needs is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
@@ -103,10 +101,6 @@ Nothing to decide or watch.
 | warning | `shipment-awaits` | To ship: The content is data, behind a port is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Said aloud, the screen awake is unknown | [A public version](sdlc.md#PublicVersion) | ghalaax |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of ghalaax, who answers for “How a pull request is checked on GitHub” | [D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name](sdlc.md#PullRequestsOnGitHubAmendment) | ghalaax |  |
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | ghalaax |  |
-| warning | `shipment-awaits` | To ship: The preview's script is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
-| warning | `shipment-awaits` | To ship: The preview's workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | ghalaax |  |
 | warning | `role-empty` | Nobody holds this role yet | [A teacher who practises](sdlc.md#Teachers) | ghalaax |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [Poselia](sdlc.md#ThePoseliaApp) | ghalaax |  |
 | warning | `adoption-awaited` | Adopts The commands, taken whole and The documents' choices, taken whole: its owner has not adopted it yet (trame evidence taken.TakenFromTheLibraries adopted --by ghalaax) | [Taken from the libraries](taken.md#TakenFromTheLibraries) | ghalaax |  |
@@ -312,8 +306,8 @@ Nothing to decide or watch.
 | [A preview](sdlc.md#Preview) | Shipment | **unknown** |
 | [The way of a preview](sdlc.md#PreviewMode) | Policy |  |
 | [When the preview runs on GitHub, and what it keeps there](sdlc.md#PreviewOnGitHub) | Decision |  |
-| [The preview's script](sdlc.md#PreviewScript) | Artefact | **unknown** |
-| [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **unknown** |
+| [The preview's script](sdlc.md#PreviewScript) | Artefact | **held** |
+| [The preview's workflow](sdlc.md#PreviewWorkflow) | Artefact | **held** |
 | [The product holds](sdlc.md#ProductServed) | Obligation |  |
 | [The page is checked by programs](sdlc.md#ProgramChecks) | Obligation |  |
 | [Where the public version is shipped from on GitHub](sdlc.md#PublicEnvironment) | Decision |  |
@@ -323,10 +317,10 @@ Nothing to decide or watch.
 | [What people decided, published](sdlc.md#PublishedBeforeMerging) | Obligation |  |
 | [Who publishes Poselia](sdlc.md#Publishers) | Role |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
-| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
+| [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **held** |
 | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | Entry point | **held** |
 | [The rules of the app hold](sdlc.md#RulesHeld) | Obligation |  |
-| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The evidence of a run on GitHub comes back](sdlc.md#RunsComeBack) | Architecture decision | **unknown** |
 | [What the scenarios of the SDLC check](sdlc.md#SdlcChecks) | Message catalog |  |
 | [The SDLC in memory](sdlc.md#SdlcInMemory) | Technical choice | **held** |
@@ -387,3 +381,32 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [The judgment](packages.md#Judgment) | Package |  |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/home-view.ts:31, never the way at line 31), catalogs[l] (src/code/home-view.ts:38, never the way at line 38), pose?.name (src/code/home-view.ts:54, never the way at line 54), leading === undefined (src/code/home-view.ts:56, never the way at line 56), pose (src/code/home-view.ts:57, never the way not written) | [The home view](app.md#HomeViewOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: g.planar(w) < mv.folded (src/body.ts:673, never the way at line 673) | [The body between two poses](body.md#BodyAt) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: len(sub(from, to)) < mv.still (src/body.ts:568, never the way at line 568), a > angles.wrapAbove (src/body.ts:572, never the way at line 572) | [A foot on its way](body.md#FootOnItsWay) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: at (src/body.ts:394, never the way at line 394), right.rests (src/body.ts:399, never the way at line 399), left.rests (src/body.ts:399, never the way at line 399) | [A pose ready to move](body.md#KeyOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: v.length(across) < v.tolerance.length (src/code/mat-space.ts:67, never the way at line 67) | [The space of the mat](body.md#MatSpace) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: g.len(pole) < g.tolerance (src/body.ts:530, never the way at line 530) | [A leg on its foot](body.md#PlantedLeg) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: g.len(normal) < g.tolerance (src/body.ts:613, never the way at line 613) | [A leg that steps](body.md#SteppingLeg) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: distance > g.tolerance (src/body.ts:323, never the way at line 323), len(side) < g.tolerance (src/body.ts:328, never the way at line 328) | [A limb reaches its end](body.md#TwoBones) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/composer-view.ts:27, never the way at line 27), counts.isEmpty(chosen) (src/code/composer-view.ts:31, never the way at line 32), judged.begins (src/code/composer-view.ts:34, never the way at line 34) | [The composer](composing.md#ComposerViewOf) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: ways[l] (src/code/drawn-sequence.ts:35, never the way at line 35), distance.get(l) (src/code/drawn-sequence.ts:37, never the way at line 37), pick === undefined (src/code/drawn-sequence.ts:56, never the way at line 56) | [A sequence drawn by lot](composing.md#DrawnSequence) | to be assigned |  |
+| warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: ids === undefined (src/code/show-composer.ts:29, never the way not written), ids (src/code/show-composer.ts:30, never the way at line 30), ids (src/code/show-composer.ts:57, never the way at line 57), ids (src/code/show-composer.ts:61, never the way at line 61), view(state()).practisable (src/code/show-composer.ts:69, never the way not written) | [Show the composer](composing.md#ShowComposer) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: shape.dashed (src/marks.ts:79, never the way at line 79) | [A landmark on the body](marks.md#MarkOnBody) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/marks-on.ts:24, never the way at line 24) | [The landmarks of a pose](marks.md#MarksOn) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](practice.md#HoldPhases) | to be assigned |  |
+| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/moment-of.ts:56, never the way at line 56), practice.total > counts.zero (src/code/moment-of.ts:89, never the way at line 89), when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving \|\| !playing (src/code/moment-of.ts:95, never the way at line 95) | [The moment of a practice](practice.md#MomentOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/play-practice.ts:39, never the way at line 39) | [Play a practice](practice.md#PlayPractice) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !pose (src/code/practice-of.ts:25, never the way at line 25) | [A practice](practice.md#PracticeOf) | to be assigned |  |
+| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: await none(selectors.poses) (src/code/open-the-page.ts:15, never the way at line 15), await none(selectors.sequences) (src/code/open-the-page.ts:16, never the way at line 16), !(await none(selectors.play)) (src/code/open-the-page.ts:17, never the way not written), await none(selectors.player) (src/code/open-the-page.ts:21, never the way at line 21) | [Open the page](sdlc.md#OpenThePage) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: differs.length (src/sdlc.ts:333, never the way at line 333) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: failed !== undefined (src/sdlc.ts:354, never the way at line 354), differs.length (src/sdlc.ts:356, never the way at line 357) | [Set the public environment](sdlc.md#SetThePublicEnvironment) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: phase === BreathPhase.inhale \|\| phase === BreathPhase.exhale (src/settings.ts:95, never the way at line 95) | [A phase set by the person](settings.md#AdjustedBreath) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: second === undefined (src/settings.ts:141, never the way at line 141) | [A breath measured by tapping](settings.md#MeasuredBreath) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: speaks (src/code/settings-view.ts:37, never the way at line 37) | [The settings view](settings.md#SettingsViewOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !found (src/settings.ts:207, never the way at line 207) | [The voice the person chose](settings.md#VoiceChoice) | to be assigned |  |

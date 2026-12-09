@@ -127,13 +127,15 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 7 December 2026 by claude, fingerprint `f68a4ccf3c60c67bcca461fd4ae53ca9eeacef27d36fd219b9b9da40b7529f2d`.
+Built 8 December 2026 by claude, fingerprint `332a11fe567bdcb005e6e586d08a92a21287d909d9efb12e2ab9ad58b949a62c`.
 
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `9994d5196dae8b8eb5945afc6dc99a874732871471e5414196e44abf6f15435f`.
 
 Shipped by [The next version](#NextVersion) 6 December 2026, fingerprint `e169636f978184277fdcf83cbe5a3a502203bf60edcc8e21def1b00ac18d9100`.
 
 Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `f68a4ccf3c60c67bcca461fd4ae53ca9eeacef27d36fd219b9b9da40b7529f2d`.
+
+Shipped by [The next version](#NextVersion) 8 December 2026, fingerprint `332a11fe567bdcb005e6e586d08a92a21287d909d9efb12e2ab9ad58b949a62c`.
 
 - Owner: trame
 - A version of the project: true
@@ -180,7 +182,7 @@ A version of the judgment, for the projects that import it: shipped by trame rel
 | [Effects a node may not have](rules.md#WithoutEffects) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [Words of a vocabulary](rules.md#WordsOf) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 
-Shipped 7 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-07-721de607.json`.
+Shipped 8 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-08-756481d6.json`.
 
 - Owner: trame
 - Ships: [The judgment](#TheLibrary)
@@ -201,7 +203,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 8 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-08-7886ac18.json`.
+Shipped 8 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-08-b255f2e1.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

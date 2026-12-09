@@ -44,3 +44,16 @@ export const R0_3_0 = release({
   language: "shared",
   serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.4.0
+ */
+export const R0_4_0 = release({
+  owner: "trame",
+  version: "0.4.0",
+  date: "2026-12-08",
+  what: "The platform's table describes Node.js's inspector (node:inspector/promises), its source maps (node:module's findSourceMap, process.setSourceMapsEnabled): what measures the code scenarios run",
+  fingerprint: "85a909ba6095bc91",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

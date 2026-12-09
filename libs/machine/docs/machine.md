@@ -87,11 +87,6 @@ The settings of the questions: what the project requires of its machine, which a
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 2 branches of the code:
-
-- [Node, recent enough](#NodeRecentEnough), `src/code/node-recent-enough.ts:12`, Answer, `holds`
-- [The system, one the project runs on](#SystemSupported), `src/code/system-supported.ts:12`, Answer, `holds`
-
 - Owner: trame
 - Used by: [Node, recent enough](#NodeRecentEnough), [The system, one the project runs on](#SystemSupported)
 

@@ -1,8 +1,9 @@
 /** Trame · Scenarios */
 
-import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
+import { EntryField, HoleCode, Identity, KindName, Severity, Status, BranchClass, BranchForm, BranchRun, BranchTest, DependencyGives, ParameterRead, type Admitted } from "../trame/kernel"
 import type { BranchFound } from "./code/engine/static-analysis"
-import { BranchClassing } from "./branches"
+import { BranchClassing, TwoWays, TwoWaysPlaces } from "./branches"
+import { V8Coverage } from "./platform"
 import { UnitSymbols } from "#std/measures"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
@@ -10,7 +11,7 @@ import { fn } from "../kinds/function"
 import { binding } from "../kinds/binding"
 import { extensionPoint } from "../kinds/port"
 import { Plugin } from "#std/patterns"
-import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test } from "./architecture"
+import { Process, Clock, FileReading, Paths, WriteLog, TerminalLog, Test, CodeCoverage } from "./architecture"
 import {
   Compiler, Laws, Project, StaticAnalysis, Wiring, GraphApi, CompilationApi, Views, MachineOutputs, Lock, Cycles, Generator, Fingerprints,
   References, Positions, JudgedHarder,
@@ -191,7 +192,7 @@ export const AmendedBodiesRun = scenario({
  * (`settings.mode === Modes.fast`), a decided limit against what the body receives (`fee > limit.value`); and a node of
  * the example whose branch reads what a port answers for the request it receives (its guard rule NotStartedYet).
  */
-export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; brings: Record<string, DependencyGives>; data: string }>({
+export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; brings: Record<string, DependencyGives>; data: string; counted: Record<string, number> }>({
   owner: "trame",
   value: {
     hidden: {
@@ -209,9 +210,11 @@ export const BranchSamples = decision<{ hidden: BranchFound; rule: BranchFound; 
         { reads: [], input: true, fixed: false },
         { reads: [{ parameter: "limit", by: ParameterRead.member }], input: false, fixed: false },
       ] }],
+      reached: { line: 1, column: 2 }, ways: [{ line: 1, column: 10 }, { line: 1, column: 20 }], unwritten: false,
     },
     brings: { settings: DependencyGives.decided, limit: DependencyGives.decided },
     data: "rules.NotStartedYet",
+    counted: { "[1,2]": 3, "[1,10]": 3 },
   },
 })
 
@@ -234,11 +237,33 @@ export const BranchesClassed = scenario({
       classing.refusal(hidden.class) === Severity.error)
     const rule = classing.classed(given.rule, brings)
     check(messages.decidedLimitIsARule(given.rule.condition), rule.class === BranchClass.rule && rule.test === BranchTest.threshold && classing.refusal(rule.class) === undefined)
+    const [, otherWay] = given.rule.ways ?? []
+    const ran = classing.ran(given.rule, (s) => given.counted[JSON.stringify([s.line, s.column])] ?? counts.zero)
+    check(messages.ruleRunOneWay(given.rule.condition), ran?.run === BranchRun.oneWay && JSON.stringify(ran.left) === JSON.stringify([otherWay]) &&
+      classing.untested(rule.class) === Severity.warning)
     const c = await compiler.compileAt(await compiler.load(currentProcess.cwd()), clock.today())
     const data = c.nodes.map((n) => c.graph.view(n)).find((v) => v.ref === given.data)
     const found = data ? c.graph.branches?.(data) ?? [] : []
     check(messages.exampleBranchesOnData(given.data), counts.any(found) && found.every((b) => b.class === BranchClass.business))
     check(messages.noStrategyHiddenInTheExample(), c.diags.every((d) => d.code !== HoleCode.strategyHidden))
+  },
+})
+
+/**
+ * V8 counts each way
+ * The sample of two ways played on each side of its limit inside V8's measure: its condition reached twice, each way
+ * once, found through the source map tsx gives (since g157). Its file is said from where its project is; the
+ * engine's own measure of the scenario stays whole around it.
+ */
+export const CountedEachWay = scenario({
+  owner: "trame",
+  verifies: [V8Coverage, TwoWays],
+  env: Test,
+  deps: { coverage: CodeCoverage, twoWays: TwoWays, given: TwoWaysPlaces, messages: ScenarioMessages },
+  body: ({ coverage, twoWays, given, messages }) => async (check) => {
+    const places = [given.reached, ...given.ways].map((s) => ({ file: given.file, ...s }))
+    const measured = await coverage.measured(async () => [twoWays(given.below), twoWays(given.above)], places)
+    check(messages.v8CountsEachWay(given.file), JSON.stringify(measured.counts) === JSON.stringify(given.expected))
   },
 })
 

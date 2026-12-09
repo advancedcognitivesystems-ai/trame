@@ -803,6 +803,11 @@ const body = () => ({
   branchTestThreshold: () => "a threshold",
   branchTestMembership: () => "a membership",
   branchTestTruth: () => "a truth",
+  branchRunBoth: () => "both ways",
+  branchRunOneWay: () => "one way",
+  branchRunNever: () => "never",
+  branchRunUnmeasured: () => "not measured",
+  codeBranchesRunBothWays: (both: number, measured: number) => `The scenarios run ${both} of the ${plural(measured, { one: "branch", other: "branches" })} they measure each way.`,
   decisionDecidesBranches: (n: number) => `Decides ${plural(n, { one: "branch", other: "branches" })} of the code:`,
   codeBranches: (n: number) => `${plural(n, { one: "branch", other: "branches" })}:`,
 })

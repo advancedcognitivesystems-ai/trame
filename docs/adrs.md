@@ -2,11 +2,12 @@
 
 *The choices that shape the product without being values, in force on 8 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **51 architecture decisions, 46 held by the nodes that apply them**
+> **53 architecture decisions, 47 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | **held** | [How a branch is classed](branches.md#BranchClassing), [The branches of code](branches.md#BranchesOfCode), [Which branches are refused](branches.md#BranchesRefused), [What a dependency brings a branch](branches.md#WhatADependencyGives) |
+| [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [How a branch is classed](branches.md#BranchClassing), [Which branches the scenarios run both ways](branches.md#BranchesTested) |
 | [Trame's page, assembled](browser.md#OurPageAssembled) | **held** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
 | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | **held** | [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language) |
 | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | **held** | [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
@@ -15,6 +16,7 @@
 | [A catalog counts in its language](messages.md#CountsInTheLanguage) | **held** | [Lists](../libs/documents/releases/0.7.0/docs/language.md#Lists), [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages) |
 | [The page is the library's](page.md#ThePageIsTheLibrarys) | **held** | [How the engine makes a page](page.md#PageMadeOnTheMachine) |
 | [The sources of the origins are chosen](platform.md#OriginsChosen) | **held** | [Each origin its source](platform.md#EachOriginItsSource), [The sources of each origin](platform.md#OriginSources), [Packages by their origin](platform.md#PackagesByOrigin) |
+| [What the scenarios run is measured by V8](platform.md#MeasuredByV8OnTheMachine) | **held** | [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [V8's coverage](platform.md#V8Coverage) |
 | [Every choice is a strategy of its domain](principles.md#EveryChoiceAStrategy) | **held** | [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory), [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Bridge](../std/releases/0.45.0/docs/patterns.md#Bridge), [Repository](../std/releases/0.45.0/docs/patterns.md#Repository), [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy) |
 | [The graph is written in TypeScript](principles.md#GraphInTypeScript) | **held** | [TypeScript compiler](architecture.md#TypeScriptCompiler), [Documentation comment](conventions.md#DocComment), [Static reading](engine.md#StaticAnalysis), [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) |
 | [The prelude and the compiler know no kind of node](principles.md#NoKindInTheCore) | **held** | [Compiler](engine.md#Compiler), [Laws](engine.md#Laws), [Project](engine.md#Project) |
@@ -47,7 +49,7 @@
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | **held** | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
 | [Evidence is sealed](principles.md#EvidenceSealed) | **held** | [Evidence sealed by attribution](shipping.md#SealedByAttribution) |
 | [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue) | **held** | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
-| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [What the machine must also have](sdlc.md#WhatTheMachineMustHave) |
+| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | **unknown** | [What the engine asks the machine](doctor.md#EngineQuestions), [What the machine must also have](sdlc.md#WhatTheMachineMustHave) |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | **unknown** | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) |
 | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | **unknown** | [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) |
 | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | **unknown** | [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead) |
@@ -64,7 +66,7 @@
 
 ### Every branch is classed by what decides it
 
-`EveryBranchClassed` · `src/branches.ts:85` · status: **held**
+`EveryBranchClassed` · `src/branches.ts:100` · status: **held**
 
 The engine reads what decides each branch of the product's code, refuses a strategy hidden in a body, and catalogues the rest.
 
@@ -81,6 +83,27 @@ Consequences: Every body owes the check of branches: TypeScript's analysis reads
 - Decided by: trame
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
 - Applied by: [The branches of code](branches.md#BranchesOfCode), [What a dependency brings a branch](branches.md#WhatADependencyGives), [Which branches are refused](branches.md#BranchesRefused), [How a branch is classed](branches.md#BranchClassing)
+
+<a id="BranchesRunBothWays"></a>
+
+### The scenarios run each branch both ways
+
+`BranchesRunBothWays` · `src/branches.ts:145` · status: **held**
+
+What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
+
+Context: Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.
+
+Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).
+
+| Rejected | Why |
+|---|---|
+| Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8) | two packages more, every scenario played again at each measure, nothing kept with a run |
+| Count by line | a line holds both ways of a conditional expression, and a logical operator's short way |
+
+- Decided by: trame
+- Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
+- Applied by: [Which branches the scenarios run both ways](branches.md#BranchesTested), [How a branch is classed](branches.md#BranchClassing)
 
 ## Trame · The page in a browser
 
@@ -201,7 +224,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:930` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:938` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -247,7 +270,7 @@ Consequences: Page and the page's program are libs/documents'; the engine assemb
 
 ### The sources of the origins are chosen
 
-`OriginsChosen` · `src/platform.ts:665` · status: **held**
+`OriginsChosen` · `src/platform.ts:666` · status: **held**
 
 Where a package comes from is a strategy per origin, chosen with the others: never named by what dispatches to it.
 
@@ -263,6 +286,27 @@ Consequences: Each strategy answers for its origin (a word of std's PackageOrigi
 - Decided by: trame
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applied by: [The sources of each origin](platform.md#OriginSources), [Each origin its source](platform.md#EachOriginItsSource), [Packages by their origin](platform.md#PackagesByOrigin)
+
+<a id="MeasuredByV8OnTheMachine"></a>
+
+### What the scenarios run is measured by V8
+
+`MeasuredByV8OnTheMachine` · `src/platform.ts:716` · status: **held**
+
+Node.js's inspector counts each block of the code as it runs; a measure inside another leaves it whole.
+
+Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.
+
+Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
+
+| Rejected | Why |
+|---|---|
+| A process apart with NODE_V8_COVERAGE, converted by c8 | two packages more, every scenario played again at each measure, nothing kept with a run |
+| Counters written into the code as it is read (as Istanbul does) | the code that runs would no longer be the code written, and every loader would have to do it |
+
+- Decided by: trame
+- Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
+- Applied by: [V8's coverage](platform.md#V8Coverage), [What the scenarios run is measured by V8](platform.md#MeasuredByV8)
 
 ## Trame · Principles
 
@@ -887,7 +931,7 @@ Consequences: A record that no longer matches its seal is an error naming it. Ho
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Evidence sealed by attribution](shipping.md#SealedByAttribution)
-- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.3.0/docs/seals.md#SealedWithWhatItSays)
+- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.4.0/docs/seals.md#SealedWithWhatItSays)
 
 <a id="AmendmentsBesideTheirValue"></a>
 
@@ -913,7 +957,7 @@ Consequences: Where amendments go is the port Amendments: in the sources now; on
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **held**
+`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **unknown**
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 

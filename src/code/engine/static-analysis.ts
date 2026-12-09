@@ -64,6 +64,12 @@ export interface Operand {
   fixed: boolean
 }
 
+/** A place in a file, its line and its column from zero, as TypeScript counts them (since g156). */
+export interface Spot {
+  line: number
+  column: number
+}
+
 /** A branch of a body as TypeScript reads it (since g155): its form, its place, its condition and its comparisons. */
 export interface BranchFound {
   form: BranchForm
@@ -72,6 +78,14 @@ export interface BranchFound {
   condition: string
   reads: Operand
   comparisons: { test: BranchTest; sides: Operand[] }[]
+  /**
+   * Where the code reaches it, and where each way it may take starts (since g156): what a measure of the code the
+   * scenarios run counts. A way written nowhere (an if without an else, the short way of a logical operator, a switch
+   * without a default, a try that throws nothing) runs as often as the branch is reached and no written way runs.
+   */
+  reached?: Spot
+  ways?: Spot[]
+  unwritten?: boolean
 }
 
 /**
@@ -609,8 +623,16 @@ const body = (deps: Deps) => {
     const found: BranchFound[] = []
     const file = relative(root, sf.fileName)
     const lineOf = (n: ts.Node) => lineNumber(sf.getLineAndCharacterOfPosition(n.getStart(sf)).line)
-    const record = (n: ts.Node, cond: ts.Expression, form: BranchForm, more: BranchFound["comparisons"] = []) => {
-      found.push({ form, file, line: lineOf(n), condition: squeeze(cond.getText(sf)), reads: operand(cond), comparisons: [...comparisonsIn(cond), ...more] })
+    const spot = (n: ts.Node): Spot => {
+      const { line, character } = sf.getLineAndCharacterOfPosition(n.getStart(sf))
+      return { line, column: character }
+    }
+    /** Where a way starts: the first statement of a block (a block's brace may stand before the code that counts it). */
+    const begins = (n: ts.Node): Spot => spot(ts.isBlock(n) ? head(n.statements) ?? n : n)
+    /** Where the code reaches a branch, and where each of its ways starts. */
+    interface Ways { reached: Spot; ways: Spot[]; unwritten: boolean }
+    const record = (n: ts.Node, cond: ts.Expression, form: BranchForm, ways: Ways, more: BranchFound["comparisons"] = []) => {
+      found.push({ form, file, line: lineOf(n), condition: squeeze(cond.getText(sf)), reads: operand(cond), comparisons: [...comparisonsIn(cond), ...more], ...ways })
     }
     /** A logical operator inside a condition already counted, or inside another, is part of it. */
     const partOfCondition = (n: ts.Node): boolean => {
@@ -625,15 +647,24 @@ const body = (deps: Deps) => {
         (ts.isWhileStatement(up) && up.expression === at) || (ts.isDoStatement(up) && up.expression === at) || (ts.isForStatement(up) && up.condition === at))
     }
     const visit = (n: ts.Node): void => {
-      if (ts.isIfStatement(n)) record(n, n.expression, BranchForm.if)
-      else if (ts.isConditionalExpression(n)) record(n, n.condition, BranchForm.conditional)
-      else if (ts.isSwitchStatement(n)) {
+      if (ts.isIfStatement(n)) {
+        const ways = [begins(n.thenStatement), ...(n.elseStatement ? [begins(n.elseStatement)] : [])]
+        record(n, n.expression, BranchForm.if, { reached: spot(n.expression), ways, unwritten: !n.elseStatement })
+      } else if (ts.isConditionalExpression(n)) {
+        record(n, n.condition, BranchForm.conditional, { reached: spot(n.condition), ways: [spot(n.whenTrue), spot(n.whenFalse)], unwritten: false })
+      } else if (ts.isSwitchStatement(n)) {
         const cases = n.caseBlock.clauses.flatMap((c) => (ts.isCaseClause(c) ? [{ test: BranchTest.equality, sides: [operand(n.expression), operand(c.expression)] }] : []))
-        record(n, n.expression, BranchForm.switch, cases)
+        const ways = n.caseBlock.clauses.map((c) => spot(head(c.statements) ?? c))
+        record(n, n.expression, BranchForm.switch, { reached: spot(n.expression), ways, unwritten: !n.caseBlock.clauses.some(ts.isDefaultClause) }, cases)
       } else if (ts.isBinaryExpression(n) && logical.has(n.operatorToken.kind) && !partOfCondition(n)) {
-        record(n, n.left, BranchForm.logical, presences.has(n.operatorToken.kind) ? [{ test: BranchTest.presence, sides: [operand(n.left)] }] : [])
+        const ways = { reached: spot(n.left), ways: [spot(n.right)], unwritten: true }
+        record(n, n.left, BranchForm.logical, ways, presences.has(n.operatorToken.kind) ? [{ test: BranchTest.presence, sides: [operand(n.left)] }] : [])
       } else if (ts.isCatchClause(n)) {
-        found.push({ form: BranchForm.catch, file, line: lineOf(n), condition: squeeze(sf.text.slice(n.getStart(sf), n.block.getStart(sf))), reads: { reads: [], input: false, fixed: false }, comparisons: [] })
+        const attempt = ts.isTryStatement(n.parent) ? n.parent.tryBlock : n.block
+        found.push({
+          form: BranchForm.catch, file, line: lineOf(n), condition: squeeze(sf.text.slice(n.getStart(sf), n.block.getStart(sf))), reads: { reads: [], input: false, fixed: false },
+          comparisons: [], reached: begins(attempt), ways: [begins(n.block)], unwritten: true,
+        })
       }
       ts.forEachChild(n, visit)
     }

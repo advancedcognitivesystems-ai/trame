@@ -4,7 +4,7 @@ import { code, BranchClass, DependencyGives, KindName, Severity } from "../trame
 import { decision } from "../kinds/decision"
 import { fn } from "../kinds/function"
 import { adr } from "../kinds/adr"
-import { StrategiesOfTheirDomain } from "./product"
+import { StrategiesOfTheirDomain, ExecutableSpecification } from "./product"
 import { Counts } from "#std/algebra"
 
 // What decides each branch of a body (since g155). TypeScript's analysis reads each if, conditional expression, switch,
@@ -66,14 +66,29 @@ export const BranchesRefused = decision<{ classes: BranchClass[]; severity: Seve
 })
 
 /**
+ * Which branches the scenarios run both ways
+ * A rule of the product, its data, a flag or a threshold people decide: each branch of these, in code a scenario
+ * verifies, is run each way by the scenarios, or its owner is warned (since g156: what one way does is code nobody ran).
+ */
+export const BranchesTested = decision<{ classes: BranchClass[]; severity: Severity }>({
+  owner: "trame",
+  value: { classes: [BranchClass.rule, BranchClass.business, BranchClass.decided], severity: Severity.warning },
+  rejected: {
+    "The rules and the data only": "a flag people decide switches code too: the way it is not set to is code nobody ran",
+    "A rule run one way, an error": "a product would stop while its scenarios catch up, where a warning says what is left",
+    "Every branch": "an answer of the world (a failure caught) and the body's own workings are not what a scenario chooses",
+  },
+})
+
+/**
  * How a branch is classed
  * From what its condition reads and what each parameter brings: its class, its test, and the parameters whose values
- * decide it.
+ * decide it; once measured, whether the scenarios ran it each way, and whether that is asked of its class.
  */
 export const BranchClassing = fn({
   owner: "trame",
   serves: [StrategiesOfTheirDomain],
-  deps: { gives: WhatADependencyGives, refused: BranchesRefused, counts: Counts },
+  deps: { gives: WhatADependencyGives, refused: BranchesRefused, tested: BranchesTested, counts: Counts },
   body: code.file<typeof import("./code/engine/branch-classes").default>("./code/engine/branch-classes.ts"),
 })
 
@@ -93,4 +108,48 @@ export const EveryBranchClassed = adr({
   },
   serves: [StrategiesOfTheirDomain],
   appliedBy: [BranchesOfCode, WhatADependencyGives, BranchesRefused, BranchClassing],
+})
+
+/**
+ * The limit of the sample of two ways
+ * Past it, the sample gives it.
+ */
+export const TwoWaysLimit = decision<number>({ owner: "trame", value: 10 })
+
+/**
+ * A sample of two ways
+ * A number past the limit gives the limit, any other gives itself: what a scenario runs each way, for V8's measure.
+ */
+export const TwoWays = fn({
+  owner: "trame", serves: [ExecutableSpecification],
+  deps: { limit: TwoWaysLimit },
+  body: code.file<typeof import("./code/samples/two-ways").default>("./code/samples/two-ways.ts"),
+})
+
+/**
+ * Where the sample's branch is
+ * Its file from Trame's root, where its condition is reached and where each of its ways starts (lines and columns from
+ * zero, as TypeScript counts them), the numbers played on each side of the limit, and the counts expected: reached
+ * twice, each way once.
+ */
+export const TwoWaysPlaces = decision<{ file: string; reached: { line: number; column: number }; ways: { line: number; column: number }[]; below: number; above: number; expected: number[] }>({
+  owner: "trame",
+  value: { file: "src/code/samples/two-ways.ts", reached: { line: 7, column: 58 }, ways: [{ line: 7, column: 70 }, { line: 7, column: 78 }], below: 3, above: 30, expected: [2, 1, 1] },
+})
+
+/**
+ * The scenarios run each branch both ways
+ * What each scenario runs is measured while it plays, alone, and kept with its run; a branch of a class the project
+ * asks it of, in code a scenario verifies, that the scenarios run one way only warns its owner.
+ */
+export const BranchesRunBothWays = adr({
+  owner: "trame",
+  context: "Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.",
+  consequences: "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).",
+  rejected: {
+    "Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8)": "two packages more, every scenario played again at each measure, nothing kept with a run",
+    "Count by line": "a line holds both ways of a conditional expression, and a logical operator's short way",
+  },
+  serves: [StrategiesOfTheirDomain],
+  appliedBy: [BranchesTested, BranchClassing],
 })

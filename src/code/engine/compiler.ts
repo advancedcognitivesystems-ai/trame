@@ -16,12 +16,13 @@ import type { Edge, GraphImpl } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import { BranchRun, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
 import type { AnyNode, AnyKind, Constant, Evidence, HoleSpec, LanguageDescription, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
 import type { PackageSource } from "#std/tooling"
-import type { Reached, BranchFound } from "./static-analysis"
+import type { Reached, BranchFound, Spot } from "./static-analysis"
+import type { CodeCoverage, CodePlace } from "../../architecture"
 import type { Api as ClassingApi } from "./branch-classes"
 import type { Branch } from "./graph"
 import type { PlatformEffects, MayDo } from "#judgment/effects"
@@ -250,6 +251,8 @@ export interface Deps {
   classing: ClassingApi
   /** The kinds whose bodies are the product's code: their branches are classed (since g155). */
   code: { kinds: readonly string[] }
+  /** What measures the code a scenario runs (since g156). */
+  coverage: CodeCoverage
 }
 
 const body = (deps: Deps) => {
@@ -983,8 +986,28 @@ const body = (deps: Deps) => {
     // What each node's bodies reach: what the analysis of TypeScript found, and what a module asks a platform for when
     // its language says it by a query (Terraform's resources, since g144), added as its bodies are checked below.
     const reaches = reachesOf(l, nodes)
-    // The branches of the product's code, classed as its bodies are checked below (since g155).
+    // The branches of the product's code, classed as its bodies are checked below (since g155), each with what the
+    // analysis found of it.
     const classedBranches = new Map<AnyNode, Branch[]>()
+    const foundOf = new Map<Branch, BranchFound>()
+    // Where the scenarios' measure counts (since g156): where each branch of the project's own code is reached and where
+    // each of its ways starts, each place once, by its key.
+    const ownCode = (n: AnyNode) => references.library(optional(meta(n).module)) === undefined && deps.code.kinds.includes(meta(n).def.name)
+    const spotKey = (file: string, s: Spot) => JSON.stringify([file, s.line, s.column])
+    const coverage = { measure: deps.coverage, places: [] as CodePlace[], keys: [] as string[], counted: new Map<string, number>(), measured: false }
+    const spotted = new Set<string>()
+    for (const [n, byField] of l.branches ?? []) {
+      if (!ownCode(n)) continue
+      for (const b of Object.values(byField).flat()) {
+        for (const s of [...(b.reached ? [b.reached] : []), ...(b.ways ?? [])]) {
+          const key = spotKey(b.file, s)
+          if (spotted.has(key)) continue
+          spotted.add(key)
+          coverage.keys.push(key)
+          coverage.places.push({ file: resolve(l.root, b.file), line: s.line, column: s.column })
+        }
+      }
+    }
     const g: GraphImpl = makeGraph({
       moment: Moment.consolidated, today, nodes, edges, infos, inactive, results, effects, kept, asGiven: opts.asGiven, quantities, reaches,
       capabilities,
@@ -995,6 +1018,7 @@ const body = (deps: Deps) => {
       languageCode: l.languageCode,
       engine: l.engine,
       branches: classedBranches,
+      coverage,
       onBlocked: (hole, what, of) => {
         const byKey = blocked.get(hole.key) ?? new Map()
         const k = JSON.stringify([what, of.ref])
@@ -1162,7 +1186,9 @@ const body = (deps: Deps) => {
       }
       const classed = found.map((b): Branch => {
         const { class: cls, test, decidedBy } = deps.classing.classed(b, brings)
-        return { file: b.file, line: b.line, form: b.form, test, class: cls, condition: b.condition, reads: decidedBy.flatMap((p) => passed.get(p) ?? []) }
+        const branch: Branch = { file: b.file, line: b.line, form: b.form, test, class: cls, condition: b.condition, reads: decidedBy.flatMap((p) => passed.get(p) ?? []) }
+        foundOf.set(branch, b)
+        return branch
       })
       classedBranches.set(n, [...(classedBranches.get(n) ?? []), ...classed])
     }
@@ -1305,6 +1331,31 @@ const body = (deps: Deps) => {
       }
     }
     for (const n of nodes) g.status(n)
+
+    // What the scenarios ran of each branch of the project's own code that a scenario verifies (since g156), once
+    // something measured it: a way no scenario took, of a branch of a class the project asks it of, warns its owner.
+    if (coverage.measured) {
+      for (const [n, found] of classedBranches) {
+        if (!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()) continue
+        const left: { condition: string; where: string; left: string }[] = []
+        let severity: Severity | undefined
+        for (const b of found) {
+          const f = foundOf.get(b)
+          const r = f && deps.classing.ran(f, (s) => coverage.counted.get(spotKey(f.file, s)) ?? zero)
+          if (!r) continue
+          b.run = r.run
+          const asked = deps.classing.untested(b.class)
+          if (r.run === BranchRun.both || asked === undefined) continue
+          severity = asked
+          const lines = r.left.map((s) => deps.counts.next(s.line))
+          left.push({
+            condition: b.condition, where: positions.reference(b.file, b.line),
+            left: r.run === BranchRun.never ? messages.branchNeverRun() : messages.branchWaysLeft(lines, r.unwrittenLeft),
+          })
+        }
+        if (severity !== undefined && any(left)) diags.push({ severity, code: HoleCode.branchUntested, origin: Origin.code, node: n, what: messages.branchUntested(left) })
+      }
+    }
 
     // Holes: values to decide, contested claims, then those of each kind. ---------------------
     const effectOf = (n: AnyNode, paths: string[]): string | undefined => {

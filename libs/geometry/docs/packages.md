@@ -35,7 +35,7 @@ What the standard library writes its own workflow with, which a library it impor
 The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment library, which left std at 0.35.0 (P4), at the version the project uses.
 
 - Name: `judgment`
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
@@ -55,7 +55,7 @@ The families of obligations the project's versions are judged by, its rules and 
 The language the library is written in, at the generation it pins: from the registry of this machine.
 
 - Name: `trame`
-- Version: `155`
+- Version: `157`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry

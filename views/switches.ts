@@ -1,8 +1,10 @@
-import { defineView, doc, BranchClass, ViewGroup, ViewName, type BranchInfo, type Inline, type View } from "../trame/kernel"
-import { branchClassWords as classWords, branchTestWords as testWords } from "../kinds/scenario"
+import { defineView, doc, BranchClass, BranchRun, ViewGroup, ViewName, type BranchInfo, type Inline, type View } from "../trame/kernel"
+import { branchClassWords as classWords, branchTestWords as testWords, branchRunWords as runWords } from "../kinds/scenario"
+import kindWords from "../kinds/words"
 import words from "./words"
 
 const say = words()
+const kinds = kindWords()
 
 /**
  * The classes whose every branch is listed, with its place: those a decided value decides; the others (the product's
@@ -30,18 +32,24 @@ export default defineView({
     const place = (b: BranchInfo) => doc.ident(positions.reference(b.file, b.line))
     const by = (b: BranchInfo): Inline[] =>
       counts.any(b.reads) ? b.reads.flatMap((v, i) => [...(i ? [punctuation.items] : []), doc.ref(v)]) : [punctuation.absent]
+    const run = (b: BranchInfo) => (b.run === undefined ? kinds.branchRunUnmeasured() : runWords[b.run]())
     const listedRows = (bs: BranchInfo[]): Inline[][][] =>
-      bs.map((b) => [[doc.ref(b.node)], [place(b)], [testWords[b.test]()], [doc.ident(b.condition)], by(b)])
+      bs.map((b) => [[doc.ref(b.node)], [place(b)], [testWords[b.test]()], [doc.ident(b.condition)], by(b), [run(b)]])
     const countedRows = (bs: BranchInfo[]): Inline[][][] => {
-      const byNode = new Map<string, { node: View; n: number }>()
-      for (const b of bs) byNode.set(b.node.ref, { node: b.node, n: (byNode.get(b.node.ref)?.n ?? counts.zero) + counts.one })
-      return [...byNode.values()].map(({ node, n }) => [[doc.ref(node)], [String(n)]])
+      const byNode = new Map<string, { node: View; n: number; both: number }>()
+      for (const b of bs) {
+        const seen = byNode.get(b.node.ref)
+        byNode.set(b.node.ref, {
+          node: b.node, n: (seen?.n ?? counts.zero) + counts.one, both: (seen?.both ?? counts.zero) + (b.run === BranchRun.both ? counts.one : counts.zero),
+        })
+      }
+      return [...byNode.values()].map(({ node, n, both }) => [[doc.ref(node)], [String(n)], [String(both)]])
     }
     const sections = order.filter((cls) => counts.any(of(cls))).map((cls) => doc.section(classWords[cls].name(), [
       doc.para(classWords[cls].meaning()),
       listed.has(cls)
-        ? doc.table([say.switchesNode(), say.switchesPlace(), say.switchesTest(), say.switchesCondition(), say.switchesDecidedBy()], listedRows(of(cls)))
-        : doc.table([say.switchesNode(), say.switchesCount()], countedRows(of(cls))),
+        ? doc.table([say.switchesNode(), say.switchesPlace(), say.switchesTest(), say.switchesCondition(), say.switchesDecidedBy(), say.switchesRun()], listedRows(of(cls)))
+        : doc.table([say.switchesNode(), say.switchesCount(), say.switchesRunBothWays()], countedRows(of(cls))),
     ], cls))
     const nodes = new Set(all.map((b) => b.node.ref))
     return {

@@ -5,7 +5,7 @@
       "id": "effects.Commands",
       "kind": "function",
       "title": "Commands",
-      "source": "src/effects.ts:178",
+      "source": "src/effects.ts:179",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -174,8 +174,15 @@
               ],
               "registerHooks": [
                 "execution"
+              ],
+              "findSourceMap": [
+                "execution"
               ]
             },
+            "node:inspector/promises": [
+              "execution",
+              "asynchronous"
+            ],
             "node:readline": [
               "terminal",
               "asynchronous"
@@ -239,6 +246,9 @@
               ],
               "hrtime": [
                 "time"
+              ],
+              "setSourceMapsEnabled": [
+                "execution"
               ]
             },
             "Buffer": [],
@@ -981,9 +991,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "155",
+        "version": "157",
         "joins": "language",
-        "at": "../../generations/g155"
+        "at": "../../generations/g157"
       },
       "diagnostics": []
     },
@@ -1107,6 +1117,21 @@
         "date": "2026-12-07",
         "what": "Identified counts an audience identified when the component of its entry points asks an admission before the body (C7)",
         "fingerprint": "87c56a9afca5f984",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_4_0",
+      "kind": "release",
+      "title": "Version 0.4.0",
+      "source": "src/releases.ts:51",
+      "fields": {
+        "owner": "trame",
+        "version": "0.4.0",
+        "date": "2026-12-08",
+        "what": "The platform's table describes Node.js's inspector (node:inspector/promises), its source maps (node:module's findSourceMap, process.setSourceMapsEnabled): what measures the code scenarios run",
+        "fingerprint": "85a909ba6095bc91",
         "language": "shared"
       },
       "diagnostics": []
@@ -1924,7 +1949,7 @@
       },
       "result": {
         "path": "src",
-        "code": "99e53865"
+        "code": "73204eb8"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1958,7 +1983,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/seals/attribution.ts:10, never the way at line 10)"
+      ]
     },
     {
       "id": "seals.SealedWithWhatItSays",
@@ -2347,6 +2374,31 @@
     },
     {
       "from": "releases.R0_3_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_4_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

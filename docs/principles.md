@@ -231,7 +231,7 @@ Consequences: A record that no longer matches its seal is an error naming it. Ho
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Evidence sealed by attribution](shipping.md#SealedByAttribution)
-- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.3.0/docs/seals.md#SealedWithWhatItSays)
+- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.4.0/docs/seals.md#SealedWithWhatItSays)
 
 <a id="GenerationLayer"></a>
 
@@ -377,7 +377,7 @@ Consequences: trame.json names each library by a path, or by a path and a versio
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **held**
+`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **unknown**
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 

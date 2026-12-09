@@ -47,6 +47,20 @@
       }
     },
     {
+      "id": "architecture.CodeCoverage",
+      "kind": "port",
+      "title": "What the code ran",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "measured": [
+            "execution",
+            "asynchronous"
+          ]
+        }
+      }
+    },
+    {
       "id": "architecture.CommandLine",
       "kind": "port",
       "title": "Command line",
@@ -460,6 +474,7 @@
         "deps": {
           "gives": "branches.WhatADependencyGives",
           "refused": "branches.BranchesRefused",
+          "tested": "branches.BranchesTested",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -506,6 +521,42 @@
       }
     },
     {
+      "id": "branches.BranchesRunBothWays",
+      "kind": "adr",
+      "title": "The scenarios run each branch both ways",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.",
+        "consequences": "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).",
+        "rejected": {
+          "Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8)": "two packages more, every scenario played again at each measure, nothing kept with a run",
+          "Count by line": "a line holds both ways of a conditional expression, and a logical operator's short way"
+        }
+      }
+    },
+    {
+      "id": "branches.BranchesTested",
+      "kind": "decision",
+      "title": "Which branches the scenarios run both ways",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "classes": [
+            "rule",
+            "business",
+            "decided"
+          ],
+          "severity": "warning"
+        },
+        "rejected": {
+          "The rules and the data only": "a flag people decide switches code too: the way it is not set to is code nobody ran",
+          "A rule run one way, an error": "a product would stop while its scenarios catch up, where a warning says what is left",
+          "Every branch": "an answer of the world (a failure caught) and the body's own workings are not what a scenario chooses"
+        }
+      }
+    },
+    {
       "id": "branches.EveryBranchClassed",
       "kind": "adr",
       "title": "Every branch is classed by what decides it",
@@ -518,6 +569,63 @@
           "Detect only a switch on a word": "the other branches would stay unseen, and nothing would say which ones the scenarios run",
           "Class by the syntax alone": "a parameter's name says nothing of what the graph passes under it: a decision, a port, a constant",
           "Refuse every branch on a decided value": "a flag or a threshold is a value people decide; refusing it would turn every setting into a strategy"
+        }
+      }
+    },
+    {
+      "id": "branches.TwoWays",
+      "kind": "function",
+      "title": "A sample of two ways",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "limit": "branches.TwoWaysLimit"
+        },
+        "body": {
+          "file": "./code/samples/two-ways.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "branches.TwoWaysLimit",
+      "kind": "decision",
+      "title": "The limit of the sample of two ways",
+      "fields": {
+        "owner": "trame",
+        "value": 10
+      }
+    },
+    {
+      "id": "branches.TwoWaysPlaces",
+      "kind": "decision",
+      "title": "Where the sample's branch is",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "file": "src/code/samples/two-ways.ts",
+          "reached": {
+            "line": 7,
+            "column": 58
+          },
+          "ways": [
+            {
+              "line": 7,
+              "column": 70
+            },
+            {
+              "line": 7,
+              "column": 78
+            }
+          ],
+          "below": 3,
+          "above": 30,
+          "expected": [
+            2,
+            1,
+            1
+          ]
         }
       }
     },
@@ -3668,7 +3776,8 @@
           "analyses": "syntax.AnalysesOfTheEngine",
           "captures": "syntax.Captures",
           "classing": "branches.BranchClassing",
-          "code": "branches.BranchesOfCode"
+          "code": "branches.BranchesOfCode",
+          "coverage": "architecture.CodeCoverage"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -5011,10 +5120,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.3.0"
+        "at": "libs/judgment/releases/0.4.0"
       }
     },
     {
@@ -5544,6 +5653,30 @@
         "rejected": {
           "A directory of the repository, kept in git": "each version would be there twice, in its library's releases and in the registry",
           "npm's own cache": "npm owns it and empties it; a version published here must stay"
+        }
+      }
+    },
+    {
+      "id": "platform.MeasuredByV8",
+      "kind": "binding",
+      "title": "What the scenarios run is measured by V8",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "platform.MeasuredByV8OnTheMachine",
+      "kind": "adr",
+      "title": "What the scenarios run is measured by V8",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
+        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
+        "rejected": {
+          "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
+          "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it"
         }
       }
     },
@@ -6100,6 +6233,26 @@
       }
     },
     {
+      "id": "platform.V8Coverage",
+      "kind": "implementation",
+      "title": "V8's coverage",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "protocol": "standards.InspectorProtocol",
+          "maps": "standards.SourceMaps",
+          "text": "std/text.TextFile",
+          "counts": "std/algebra.Counts",
+          "sequences": "std/algebra.Sequences"
+        },
+        "body": {
+          "file": "./code/platform/v8-coverage.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
@@ -6378,7 +6531,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -7710,6 +7863,35 @@
         "fingerprint": "1362f55ab2e3364e",
         "language": "shared",
         "archive": "eecd797856b2bdf2",
+        "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G156",
+      "kind": "release",
+      "title": "Generation 156",
+      "fields": {
+        "owner": "trame",
+        "version": "g156",
+        "date": "2026-12-08",
+        "what": "What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector",
+        "fingerprint": "4d1c27ce176b3bea",
+        "language": "shared",
+        "archive": "9cd4ba24e3080334"
+      }
+    },
+    {
+      "id": "releases.G157",
+      "kind": "release",
+      "title": "Generation 157",
+      "fields": {
+        "owner": "trame",
+        "version": "g157",
+        "date": "2026-12-08",
+        "what": "V8 measures what the scenarios run: Node.js's inspector counts each block of code, each place found through tsx's source map, measures nesting whole; a rule, a data branch or a decided flag that the scenarios run one way only is warned",
+        "fingerprint": "b5f60386c6ed6b94",
+        "language": "shared",
+        "archive": "9cd4ba24e3080334",
         "differences": "differences.diff"
       }
     },
@@ -9302,13 +9484,32 @@
                   }
                 ]
               }
-            ]
+            ],
+            "reached": {
+              "line": 1,
+              "column": 2
+            },
+            "ways": [
+              {
+                "line": 1,
+                "column": 10
+              },
+              {
+                "line": 1,
+                "column": 20
+              }
+            ],
+            "unwritten": false
           },
           "brings": {
             "settings": "decided",
             "limit": "decided"
           },
-          "data": "rules.NotStartedYet"
+          "data": "rules.NotStartedYet",
+          "counted": {
+            "[1,2]": 3,
+            "[1,10]": 3
+          }
         }
       }
     },
@@ -9325,6 +9526,22 @@
           "clock": "architecture.Clock",
           "shape": "scenarios.ExampleShape",
           "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.CountedEachWay",
+      "kind": "scenario",
+      "title": "V8 counts each way",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "coverage": "architecture.CodeCoverage",
+          "twoWays": "branches.TwoWays",
+          "given": "branches.TwoWaysPlaces",
           "messages": "messages.ScenarioMessages"
         },
         "body": "(function)"
@@ -10081,7 +10298,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -10099,7 +10316,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -10311,7 +10528,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10399,7 +10616,7 @@
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10441,7 +10658,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -10613,7 +10830,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -10788,7 +11005,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -10799,7 +11016,7 @@
       "id": "sdlc.TheEngine",
       "kind": "artifact",
       "title": "The engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -10833,7 +11050,7 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
@@ -10978,6 +11195,82 @@
         },
         "rejected": {
           "A file per shipment": "a check or a review serves several shipments: its evidence is read by all of them"
+        }
+      }
+    },
+    {
+      "id": "standards.InspectorProtocol",
+      "kind": "standard",
+      "title": "The inspector protocol",
+      "fields": {
+        "owner": "trame",
+        "source": "Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage) and Debugger (enable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers",
+        "url": "https://chromedevtools.github.io/devtools-protocol/v8/Profiler/",
+        "constants": {
+          "profilerEnable": {
+            "value": "Profiler.enable",
+            "meaning": "Enables the profiler"
+          },
+          "startPreciseCoverage": {
+            "value": "Profiler.startPreciseCoverage",
+            "meaning": "Counts each block of code as it runs, with callCount and detailed"
+          },
+          "takePreciseCoverage": {
+            "value": "Profiler.takePreciseCoverage",
+            "meaning": "Gives the counts of each script, and starts them again from none"
+          },
+          "debuggerEnable": {
+            "value": "Debugger.enable",
+            "meaning": "Enables the debugger, which keeps the text of each script"
+          },
+          "skipAllPauses": {
+            "value": "Debugger.setSkipAllPauses",
+            "meaning": "Never pauses, whatever the code says"
+          },
+          "getScriptSource": {
+            "value": "Debugger.getScriptSource",
+            "meaning": "The text of a script, as it runs"
+          }
+        }
+      }
+    },
+    {
+      "id": "standards.SourceMaps",
+      "kind": "standard",
+      "title": "Source maps",
+      "fields": {
+        "owner": "trame",
+        "source": "Source Map Revision 3 Proposal (2011), standardized as ECMA-426 (2024): the mappings, Base64 VLQ",
+        "url": "https://tc39.es/ecma426/",
+        "constants": {
+          "alphabet": {
+            "value": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+            "meaning": "The Base64 digits, each worth its position"
+          },
+          "lines": {
+            "value": ";",
+            "meaning": "Separates the lines of the code that runs"
+          },
+          "segments": {
+            "value": ",",
+            "meaning": "Separates the segments of a line"
+          },
+          "digit": {
+            "value": 31,
+            "meaning": "The bits of a digit that hold value: five"
+          },
+          "continuation": {
+            "value": 32,
+            "meaning": "The bit of a digit that says another follows"
+          },
+          "shift": {
+            "value": 5,
+            "meaning": "How many bits each digit adds"
+          },
+          "sign": {
+            "value": 1,
+            "meaning": "The lowest bit of a value: set, the value is negative; shifted away, what is left is its size"
+          }
         }
       }
     },
@@ -12170,6 +12463,26 @@
       "kind": "deps"
     },
     {
+      "from": "branches.BranchClassing",
+      "to": "branches.BranchesTested",
+      "kind": "deps"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "branches.BranchesTested",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "branches.BranchesRunBothWays",
+      "to": "branches.BranchClassing",
+      "kind": "appliedBy"
+    },
+    {
       "from": "branches.EveryBranchClassed",
       "to": "product.StrategiesOfTheirDomain",
       "kind": "serves"
@@ -12193,6 +12506,16 @@
       "from": "branches.EveryBranchClassed",
       "to": "branches.BranchClassing",
       "kind": "appliedBy"
+    },
+    {
+      "from": "branches.TwoWays",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "branches.TwoWays",
+      "to": "branches.TwoWaysLimit",
+      "kind": "deps"
     },
     {
       "from": "browser.OurPageAssembled",
@@ -16480,6 +16803,11 @@
       "kind": "deps"
     },
     {
+      "from": "engine.Compiler",
+      "to": "architecture.CodeCoverage",
+      "kind": "deps"
+    },
+    {
       "from": "engine.Cycles",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -17885,6 +18213,36 @@
       "kind": "deps"
     },
     {
+      "from": "platform.MeasuredByV8",
+      "to": "platform.V8Coverage",
+      "kind": "chooses"
+    },
+    {
+      "from": "platform.MeasuredByV8",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "platform.MeasuredByV8",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "platform.MeasuredByV8OnTheMachine",
+      "to": "product.ReplaceableTechnology",
+      "kind": "serves"
+    },
+    {
+      "from": "platform.MeasuredByV8OnTheMachine",
+      "to": "platform.V8Coverage",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "platform.MeasuredByV8OnTheMachine",
+      "to": "platform.MeasuredByV8",
+      "kind": "appliedBy"
+    },
+    {
       "from": "platform.MemoryFiles",
       "to": "architecture.FileReading",
       "kind": "implements"
@@ -18378,6 +18736,21 @@
       "from": "platform.TsxRuns",
       "to": "product.ReplaceableTechnology",
       "kind": "serves"
+    },
+    {
+      "from": "platform.V8Coverage",
+      "to": "architecture.CodeCoverage",
+      "kind": "implements"
+    },
+    {
+      "from": "platform.V8Coverage",
+      "to": "standards.InspectorProtocol",
+      "kind": "deps"
+    },
+    {
+      "from": "platform.V8Coverage",
+      "to": "standards.SourceMaps",
+      "kind": "deps"
     },
     {
       "from": "platform.WebTreeSitter",
@@ -19895,6 +20268,26 @@
       "kind": "assembledBy"
     },
     {
+      "from": "releases.G156",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G156",
+      "to": "releases.G155",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G157",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G157",
+      "to": "releases.G156",
+      "kind": "assembledBy"
+    },
+    {
       "from": "releases.G16",
       "to": "architecture.TrameCli",
       "kind": "component"
@@ -21231,6 +21624,41 @@
     },
     {
       "from": "scenarios.CompileExample",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
+      "to": "platform.V8Coverage",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
+      "to": "branches.TwoWays",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
+      "to": "architecture.CodeCoverage",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
+      "to": "branches.TwoWays",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
+      "to": "branches.TwoWaysPlaces",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CountedEachWay",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },

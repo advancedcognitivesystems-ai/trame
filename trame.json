@@ -17,8 +17,8 @@
       "version": "0.7.0"
     },
     "judgment": {
-      "at": "libs/judgment/releases/0.3.0",
-      "version": "0.3.0"
+      "at": "libs/judgment/releases/0.4.0",
+      "version": "0.4.0"
     },
     "machine": {
       "at": "libs/machine/releases/0.1.1",
@@ -33,5 +33,5 @@
       "version": "0.45.0"
     }
   },
-  "engine": "generations/g155"
+  "engine": "generations/g157"
 }

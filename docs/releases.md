@@ -1326,6 +1326,49 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 154](#G154)
+- Assembled: [Generation 156](#G156)
+
+<a id="G156"></a>
+
+### Generation 156
+
+`G156` · `src/releases.ts:2321`
+
+What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 155](#G155).
+
+- Version: `g156`
+- Released on: 8 December 2026
+- Fingerprint: `4d1c27ce176b3bea`
+- Language: the repository's, shared
+- Language archived: `9cd4ba24e3080334`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 155](#G155)
+- Assembled: [Generation 157](#G157)
+
+<a id="G157"></a>
+
+### Generation 157
+
+`G157` · `src/releases.ts:2336`
+
+V8 measures what the scenarios run: Node.js's inspector counts each block of code, each place found through tsx's source map, measures nesting whole; a rule, a data branch or a decided flag that the scenarios run one way only is warned
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 156](#G156).
+
+- Version: `g157`
+- Released on: 8 December 2026
+- Fingerprint: `b5f60386c6ed6b94`
+- Language: the repository's, shared
+- Language archived: `9cd4ba24e3080334`
+- Accepted differences: `differences.diff`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 156](#G156)
 
 <a id="G16"></a>
 

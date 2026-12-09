@@ -310,10 +310,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.3.0
+- Version: 0.4.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.3.0
+- Its path: ../libs/judgment/releases/0.4.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### Trame
@@ -322,10 +322,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 155
+- Version: 157
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g155
+- Its path: ../generations/g157
 - Serves: A shipment runs elsewhere as it runs here
 
 ### The people of the repository
