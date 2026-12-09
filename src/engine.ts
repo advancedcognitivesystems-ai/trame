@@ -466,14 +466,38 @@ export const PayloadBuilder = fn({
 })
 
 /**
+ * The engine started again
+ * The engine in a fresh process, in a project's directory: its modules read afresh, a failure taking nothing down; what
+ * it prints, once it closes (since g158, the date bundle's until then).
+ */
+export const Relaunched = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { encodings: NodeEncodings, events: NodeEvents, currentProcess: Process, texts: Texts },
+  body: code.file<typeof import("./code/engine/relaunched").default>("./code/engine/relaunched.ts"),
+})
+
+/**
  * Date bundle
  * Compiles the graph at each date where it can change, in a fresh process: the engine relaunches itself.
  */
 export const DateBundle = fn({
   owner: "trame",
   serves: [ExecutableSpecification],
-  deps: { line: TrameCommands, encodings: NodeEncodings, events: NodeEvents, clock: Clock, currentProcess: Process, exitStatus: ExitStatus, texts: Texts, messages: OutputMessages },
+  deps: { line: TrameCommands, relaunch: Relaunched, clock: Clock, exitStatus: ExitStatus, messages: OutputMessages },
   body: code.file<typeof import("./code/engine/date-bundle").default>("./code/engine/date-bundle.ts"),
+})
+
+/**
+ * A measure in a fresh process
+ * What a project's scenarios run, measured by the engine started again with its command measure (since g158): V8 counts
+ * that process from its start, and no other; a build counts nothing and runs as fast as before.
+ */
+export const FreshMeasure = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { line: TrameCommands, relaunch: Relaunched, exitStatus: ExitStatus, messages: OutputMessages },
+  body: code.file<typeof import("./code/engine/fresh-measure").default>("./code/engine/fresh-measure.ts"),
 })
 
 /**

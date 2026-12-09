@@ -692,8 +692,9 @@ export const AmendmentsInPlace = binding({
 
 /**
  * V8's coverage
- * What a scenario runs, counted block by block by V8 through Node.js's inspector (precise coverage, started when the
- * engine starts), each place of the TypeScript as written found through the source map tsx gives (since g157).
+ * What a scenario runs, counted block by block by V8 through Node.js's inspector (precise coverage), each place of the
+ * TypeScript as written found through the source map tsx gives (since g157). Since g158 V8 counts from the start of a
+ * process started to measure (the engine's measure), and elsewhere only while a measure is open.
  */
 export const V8Coverage = implementation({
   owner: "trame",
@@ -704,8 +705,7 @@ export const V8Coverage = implementation({
 
 /**
  * What the scenarios run is measured by V8
- * Where the engine compiles a project and plays its scenarios, on the machine and in the engine's own scenarios, which
- * compile projects whose scenarios are measured inside them: V8's coverage (since g157).
+ * Where the engine measures a project, on the machine, and in the engine's own scenarios: V8's coverage (since g157).
  */
 export const MeasuredByV8 = binding({ owner: "trame", chooses: [V8Coverage], environments: [Local, Test], follows: [Adapter] })
 
@@ -716,7 +716,7 @@ export const MeasuredByV8 = binding({ owner: "trame", chooses: [V8Coverage], env
 export const MeasuredByV8OnTheMachine = adr({
   owner: "trame",
   context: "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
-  consequences: "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
+  consequences: "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
   rejected: {
     "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
     "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it",

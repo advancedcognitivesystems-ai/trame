@@ -321,8 +321,16 @@ export interface Measured<T> {
   counts?: readonly number[]
 }
 export interface CodeCoverage {
-  /** Runs the work, alone, measuring the code it runs: how many times the code at each place ran (since g156). */
+  /**
+   * Runs the work, alone, measuring the code it runs: how many times the code at each place ran (since g156). Outside a
+   * process that measures from its start, only code first run during the work is counted (since g158).
+   */
   measured<T>(work: () => Promise<T>, places: readonly CodePlace[]): Promise<Measured<T>>
+  /**
+   * Counts while the work runs (since g158): the code first compiled meanwhile is counted, which a measure inside it
+   * gives; nothing runs as fast. The engine's measure reads a project inside it, in a process of its own.
+   */
+  throughout<T>(work: () => Promise<T>): Promise<T>
 }
 export interface RunStore {
   /** The runs kept for a project, by the key that already tells them apart (what each ran, the files as they were). */
@@ -349,9 +357,10 @@ export const KeptRuns = port<KeptRuns>({ owner: "trame", declaredEffects: effect
 /**
  * What the code ran
  * A piece of work (a scenario played) run alone and measured: how many times the code at each place asked ran, which
- * says the ways each branch took (since g156). Measuring is a strategy: V8's coverage of the process, or nothing.
+ * says the ways each branch took (since g156). Measuring is a strategy: V8's coverage of the process, or nothing. A
+ * process measures from its start when it is started to (since g158: the engine's measure, which trame coverage asks).
  */
-export const CodeCoverage = port<CodeCoverage>({ owner: "trame", declaredEffects: { measured: effects("execution", "asynchronous") } })
+export const CodeCoverage = port<CodeCoverage>({ owner: "trame", declaredEffects: { measured: effects("execution", "asynchronous"), throughout: effects("execution", "asynchronous") } })
 
 /**
  * Where runs are kept

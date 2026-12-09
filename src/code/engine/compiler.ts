@@ -12,12 +12,12 @@ import type { Api as EnginesApi } from "./engine-fingerprint"
 import type { Api as AnalysisApi } from "./static-analysis"
 import type { Api as ProjectApi } from "./project"
 import type { Api as GraphApi } from "./graph"
-import type { Edge, GraphImpl } from "./graph"
+import type { Edge, GraphImpl, GraphState } from "./graph"
 import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
-import { BranchRun, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
-import type { AnyNode, AnyKind, Constant, Evidence, HoleSpec, LanguageDescription, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
+import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
+import type { AnyNode, AnyKind, BranchRan, Constant, Evidence, HoleSpec, LanguageDescription, MeasuredBranch, MeasuredNode, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
 import type { PackageSource } from "#std/tooling"
@@ -113,6 +113,8 @@ export interface Compiled {
    * but not among the project's nodes, edges and issues; each library keeps its own.
    */
   libraries: CompiledLibrary[]
+  /** What the scenarios ran of each node of the project's code a scenario verifies, where the project is measured (since g158). */
+  measured?: MeasuredNode[]
 }
 
 /** A part of a declaration a publication freezes (since g108): a field, or its statement; how it changes; its fingerprint. */
@@ -182,6 +184,11 @@ export interface Loaded {
   evidence: Map<string, Evidence[]>
   /** The records of evidence whose seal no longer matches what they say: not counted, each an error. */
   broken?: (Evidence & { node: string })[]
+  /**
+   * The measures of what the scenarios ran of each node's code (since g158), kept apart from the evidence a node's kind
+   * reads: the engine says how each branch ran from the one that speaks of the code as it is.
+   */
+  measures?: (Evidence & { node: string })[]
   /** The fingerprint of the engine the project pins, when its generation records it. */
   engine?: string
   /** The versions of the packages installed in the project, by name, as its lockfile says. */
@@ -314,11 +321,12 @@ const body = (deps: Deps) => {
    * The evidence of a project, by node; and the records whose seal no longer matches what they say (changed after they
    * were recorded), which are not counted. A record without a seal was written before evidence was sealed (g72).
    */
-  function readEvidence(root: string): { evidence: Map<string, Evidence[]>; broken: (Evidence & { node: string })[] } {
+  function readEvidence(root: string): { evidence: Map<string, Evidence[]>; broken: (Evidence & { node: string })[]; measures: (Evidence & { node: string })[] } {
     const out = new Map<string, Evidence[]>()
     const broken: (Evidence & { node: string })[] = []
+    const measures: (Evidence & { node: string })[] = []
     const dir = join(root, deps.layout.evidence)
-    if (!existsSync(dir)) return { evidence: out, broken }
+    if (!existsSync(dir)) return { evidence: out, broken, measures }
     for (const f of readdirSync(dir)) {
       if (!f.endsWith(deps.layout.evidenceExtension)) continue
       const list = JSON.parse(readFileSync(join(dir, f), encodings.utf8)) as (Evidence & { node: string })[]
@@ -327,10 +335,14 @@ const body = (deps: Deps) => {
           broken.push(e)
           continue
         }
+        if (e.source === EvidenceSource.measured) {
+          measures.push(e)
+          continue
+        }
         out.set(e.node, [...(out.get(e.node) ?? []), e].sort((a, b) => a.at.localeCompare(b.at)))
       }
     }
-    return { evidence: out, broken }
+    return { evidence: out, broken, measures }
   }
   const loadEvidence = (root: string): Map<string, Evidence[]> => readEvidence(root).evidence
 
@@ -664,7 +676,7 @@ const body = (deps: Deps) => {
    * its scenarios find is kept for this compilation only, nothing written beside the project (a project a library's
    * scenario compiles through the engine's API, which may sit in a frozen version, since g125).
    */
-  async function compileAt(l: Loaded, today: string, opts: { evaluate?: boolean; asGiven?: boolean; keep?: boolean } = {}): Promise<Compiled> {
+  async function compileAt(l: Loaded, today: string, opts: { evaluate?: boolean; asGiven?: boolean; keep?: boolean; measure?: boolean } = {}): Promise<Compiled> {
     const { modules, moduleTitle, nodes, infos, typeErrors, quantityErrors } = l
     for (const n of nodes) {
       const m = meta(n)
@@ -990,25 +1002,30 @@ const body = (deps: Deps) => {
     // analysis found of it.
     const classedBranches = new Map<AnyNode, Branch[]>()
     const foundOf = new Map<Branch, BranchFound>()
-    // Where the scenarios' measure counts (since g156): where each branch of the project's own code is reached and where
-    // each of its ways starts, each place once, by its key.
+    // Where the scenarios' measure counts, where the project is measured (since g156; since g158 the engine's measure
+    // only): where each branch of the project's own code is reached and where each of its ways starts, each place once,
+    // by its key.
     const ownCode = (n: AnyNode) => references.library(optional(meta(n).module)) === undefined && deps.code.kinds.includes(meta(n).def.name)
     const spotKey = (file: string, s: Spot) => JSON.stringify([file, s.line, s.column])
-    const coverage = { measure: deps.coverage, places: [] as CodePlace[], keys: [] as string[], counted: new Map<string, number>(), measured: false }
+    const coverage = opts.measure
+      ? { measure: deps.coverage, places: [] as CodePlace[], keys: [] as string[], counted: new Map<string, number>(), measured: false, byScenario: new Map<AnyNode, ReadonlySet<string>>() }
+      : undefined
     const spotted = new Set<string>()
-    for (const [n, byField] of l.branches ?? []) {
+    for (const [n, byField] of coverage ? l.branches ?? [] : []) {
       if (!ownCode(n)) continue
       for (const b of Object.values(byField).flat()) {
         for (const s of [...(b.reached ? [b.reached] : []), ...(b.ways ?? [])]) {
           const key = spotKey(b.file, s)
           if (spotted.has(key)) continue
           spotted.add(key)
-          coverage.keys.push(key)
-          coverage.places.push({ file: resolve(l.root, b.file), line: s.line, column: s.column })
+          coverage?.keys.push(key)
+          coverage?.places.push({ file: resolve(l.root, b.file), line: s.line, column: s.column })
         }
       }
     }
-    const g: GraphImpl = makeGraph({
+    // The fingerprint each scenario's run is kept under, as it plays (since g158): what a measure holds for.
+    const runKeys = new Map<AnyNode, string>()
+    const state: GraphState = {
       moment: Moment.consolidated, today, nodes, edges, infos, inactive, results, effects, kept, asGiven: opts.asGiven, quantities, reaches,
       capabilities,
       wire: (deps, env) => wireDeps({ graph: g, root: l.root, today, refused }, deps, env),
@@ -1019,6 +1036,7 @@ const body = (deps: Deps) => {
       engine: l.engine,
       branches: classedBranches,
       coverage,
+      runKeys,
       onBlocked: (hole, what, of) => {
         const byKey = blocked.get(hole.key) ?? new Map()
         const k = JSON.stringify([what, of.ref])
@@ -1028,7 +1046,8 @@ const body = (deps: Deps) => {
         blocked.set(hole.key, byKey)
       },
       onStatusError: (n, e) => error(n, HoleCode.kindHookFailed, messages.hookFailed(KindHook.status, e.message)),
-    })
+    }
+    const g: GraphImpl = makeGraph(state)
     // Effects: those of the node, plus those of everything it depends on at run time; of a dependency, what the node
     // uses of it when the engine can tell (the methods of a port its bodies call, since g82), all of it otherwise.
     const own = new Map<AnyNode, readonly string[]>()
@@ -1324,37 +1343,89 @@ const body = (deps: Deps) => {
     for (const n of nodes) {
       const def = meta(n).def
       if (!def.evaluate || repealed(n) || opts.evaluate === false) continue
+      state.evaluating = n
       try {
         results.set(n, await def.evaluate(g.self(n) as never, g))
       } catch (e) {
         if (!(e instanceof Hole)) error(n, HoleCode.kindHookFailed, messages.hookFailed(KindHook.evaluate, message(e)))
       }
+      state.evaluating = undefined
     }
     for (const n of nodes) g.status(n)
 
-    // What the scenarios ran of each branch of the project's own code that a scenario verifies (since g156), once
-    // something measured it: a way no scenario took, of a branch of a class the project asks it of, warns its owner.
-    if (coverage.measured) {
-      for (const [n, found] of classedBranches) {
-        if (!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()) continue
-        const left: { condition: string; where: string; left: string }[] = []
-        let severity: Severity | undefined
+    // How the scenarios ran each branch of the project's own code that a scenario verifies (since g156): as this
+    // compilation counted it, where the project is measured; elsewhere as the measure recorded of the code as it is says
+    // it (since g158). A way no scenario took, of a branch of a class the project asks it of, warns its owner; code of
+    // such branches that no measure speaks of as it is waits for one, one warning to each owner.
+    const measured: MeasuredNode[] = []
+    const awaiting = new Map<string | undefined, AnyNode[]>()
+    const nodeOf = new Map(nodes.map((n) => [refOf(n), n]))
+    /** The fingerprint a measure of a node holds for: its code, and the run of each scenario that ran it, as it is kept. */
+    const measuredCode = (n: AnyNode, scenarios: readonly string[]) => {
+      const run = (ref: string) => {
+        const s = nodeOf.get(ref)
+        return s === undefined ? undefined : runKeys.get(s)
+      }
+      return deps.fingerprints.of([l.code.get(n), scenarios.map((ref) => [ref, run(ref)])])
+    }
+    /** The latest measure recorded of a node at the day compiled, when it speaks of its code as it is. */
+    const recorded = (n: AnyNode) => {
+      const ref = refOf(n)
+      const last = deps.sequences.last((l.measures ?? []).filter((e) => e.node === ref && e.at <= today).sort((a, b) => a.at.localeCompare(b.at)))
+      if (last === undefined) return undefined
+      return opts.asGiven || last.fingerprint === measuredCode(n, last.scenarios ?? []) ? last.ran ?? [] : undefined
+    }
+    const placeOf = (r: { line: number; column: number }) => JSON.stringify([r.line, r.column])
+    for (const [n, found] of classedBranches) {
+      if (!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()) continue
+      // As this compilation counted it: each branch whose places are known, and the scenarios that counted one of them.
+      let ran: readonly BranchRan[] | undefined
+      if (coverage?.measured) {
+        const fresh: MeasuredBranch[] = []
+        const keys = new Set<string>()
         for (const b of found) {
           const f = foundOf.get(b)
-          const r = f && deps.classing.ran(f, (s) => coverage.counted.get(spotKey(f.file, s)) ?? zero)
+          if (!f?.reached) continue
+          const r = deps.classing.ran(f, (s) => coverage.counted.get(spotKey(f.file, s)) ?? zero)
+          for (const s of [f.reached, ...(f.ways ?? [])]) keys.add(spotKey(f.file, s))
           if (!r) continue
-          b.run = r.run
-          const asked = deps.classing.untested(b.class)
-          if (r.run === BranchRun.both || asked === undefined) continue
-          severity = asked
-          const lines = r.left.map((s) => deps.counts.next(s.line))
-          left.push({
-            condition: b.condition, where: positions.reference(b.file, b.line),
-            left: r.run === BranchRun.never ? messages.branchNeverRun() : messages.branchWaysLeft(lines, r.unwrittenLeft),
+          fresh.push({
+            line: f.reached.line, column: f.reached.column, run: r.run, left: r.left.map((s) => deps.counts.next(s.line)), ...(r.unwrittenLeft ? { unwrittenLeft: r.unwrittenLeft } : {}),
+            condition: b.condition, file: b.file, at: b.line, class: b.class, asked: deps.classing.untested(b.class) !== undefined,
           })
         }
-        if (severity !== undefined && any(left)) diags.push({ severity, code: HoleCode.branchUntested, origin: Origin.code, node: n, what: messages.branchUntested(left) })
+        const scenarios = [...coverage.byScenario].filter(([, counted]) => [...keys].some((k) => counted.has(k))).map(([s]) => refOf(s)).sort()
+        measured.push({ node: refOf(n), title: title(n), ...(values.isText(ownerOf(n)) ? { owner: ownerOf(n) } : {}), fingerprint: measuredCode(n, scenarios), scenarios, branches: fresh })
+        ran = fresh
+      } else ran = recorded(n)
+      const asked = found.filter((b) => deps.classing.untested(b.class) !== undefined)
+      if (ran === undefined) {
+        if (any(asked)) awaiting.set(ownerOf(n), [...(awaiting.get(ownerOf(n)) ?? []), n])
+        continue
       }
+      const byPlace = new Map(ran.map((r) => [placeOf(r), r]))
+      const left: { condition: string; where: string; left: string }[] = []
+      let severity: Severity | undefined
+      for (const b of found) {
+        const reached = foundOf.get(b)?.reached
+        const r = reached && byPlace.get(placeOf(reached))
+        if (!r) continue
+        b.run = r.run
+        const severityAsked = deps.classing.untested(b.class)
+        if (r.run === BranchRun.both || severityAsked === undefined) continue
+        severity = severityAsked
+        left.push({
+          condition: b.condition, where: positions.reference(b.file, b.line),
+          left: r.run === BranchRun.never ? messages.branchNeverRun() : messages.branchWaysLeft([...r.left], r.unwrittenLeft === true),
+        })
+      }
+      if (severity !== undefined && any(left)) diags.push({ severity, code: HoleCode.branchUntested, origin: Origin.code, node: n, what: messages.branchUntested(left) })
+    }
+    for (const [owner, waiting] of awaiting) {
+      const [first] = waiting
+      const severity = deps.classing.untested(head(classedBranches.get(first!) ?? [])?.class ?? BranchClass.rule)
+      if (severity === undefined) continue
+      diags.push({ severity, code: HoleCode.coverageAwaited, origin: Origin.code, where: deps.layout.evidence, what: messages.coverageAwaited(waiting.length), ...(owner === undefined ? {} : { owner }) })
     }
 
     // Holes: values to decide, contested claims, then those of each kind. ---------------------
@@ -1472,6 +1543,7 @@ const body = (deps: Deps) => {
     const isOwn = (n: AnyNode) => libraryOf(n) === undefined
     return {
       today, modules, moduleTitle, graph: g, typeErrors, quantityErrors, quantities, language: l.language, parts: l.parts, publication,
+      ...(coverage ? { measured } : {}),
       nodes: nodes.filter(isOwn),
       edges: edges.filter((e) => isOwn(e.from)),
       diags: diags.filter((d) => ofDiag(d) === undefined),

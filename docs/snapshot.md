@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -40,7 +40,7 @@ Port · `Clock`
 Port · `CodeCoverage`
 
 - Owner: trame
-- Declared effects: { measured: execution, asynchronous }
+- Declared effects: { measured: execution, asynchronous, throughout: execution, asynchronous }
 
 ### Command line
 
@@ -287,7 +287,7 @@ Architecture decision · `BranchesRunBothWays` · **held**
 
 - Decided by: trame
 - Context: Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.
-- Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).
+- Consequences: Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine), made on demand and kept as evidence since g158 (ADR MeasureAsEvidence).
 - Rejected: Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8), two packages more, every scenario played again at each measure, nothing kept with a run; Count by line, a line holds both ways of a conditional expression, and a logical operator's short way
 - Serves: Every choice is a strategy of its domain
 - Applied by: Which branches the scenarios run both ways, How a branch is classed
@@ -380,6 +380,13 @@ Decision · `BodySamples`
 - Decided by: trame
 - Value: { literal: { code: export default (o: O) => ({ owner: "trame", at: o.list[2] }), literals: "trame", 2, roles: property value, index }, hidden: { code: import { limit } from "./limits"
 export default () => limit, module: ./limits }, global: { code: export default (url: string) => fetch(url), name: fetch }, silent: const body = () => undefined, broken: export default ( => }
+
+### Who a measure is recorded for
+
+Decision · `MeasureSamples`
+
+- Decided by: trame
+- Value: { by: karim, undeclared: mallory }
 
 ### Who a program is given, in the scenarios
 
@@ -651,6 +658,16 @@ Scenario · `ManifestWritten` · **held**
 - In: Test
 - Depends on: Write the manifest, Process log, Write log, File reading, Process, Paths, Project layout, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios, The language's names
 
+### Measured on demand
+
+Scenario · `MeasuredOnDemand` · **held**
+
+- Owner: trame
+- Parameters: { measure: commands.Measure, preparation: commands.Preparation, recording: shipping.MeasureRecording, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, paths: architecture.Paths, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Measure what the scenarios run, Preparation, A measure in a fresh process, The engine started again, A measure recorded, Compiler
+- In: Test
+- Depends on: Measure what the scenarios run, Preparation, A measure recorded, Terminal log, Process log, File writing, Paths, Trame's commands, Who a measure is recorded for, Messages of the scenarios
+
 ### The packages audited
 
 Scenario · `PackagesAudited` · **held**
@@ -793,6 +810,17 @@ Scenario · `ValueAmended` · **held**
 
 ## Trame · Commands
 
+### What the scenarios run is measured on demand, and kept as evidence
+
+Architecture decision · `MeasureAsEvidence` · **held**
+
+- Decided by: trame
+- Context: Measured at every build (g157), what the scenarios run cost every build of every project twice its time: while V8 counts, no code of the process runs optimized, the check of TypeScript included, and a function compiled before V8 counts has no counter for its blocks, so the counting cannot be turned on for the scenarios alone in a process that has already read the project.
+- Consequences: A build counts nothing, as before g156. The engine's API measures a project on demand (measure): the engine starts again with its command measure, kept by the engine, which counts throughout from before the project's code is read, plays each scenario inside a measure (a run kept with its counts is given back) and prints what the scenarios ran of each node of the code a scenario verifies. A command records it (libs/commands' coverage, which every project takes): sealed evidence of the actor who asked it, each node's in place of the one before (MeasureRecords). Every build reads the measure that speaks of a node's code and of the runs of the scenarios that ran it as they are: how each branch ran, and branch-untested; code no measure speaks of awaits one, one warning to each owner (coverage-awaited). A project that wants it at each shipment requires a check that runs the command.
+- Rejected: Measure at every build, every build twice as long, for warnings most builds do not need; Measure in the build's process when asked, the project's code is read before a command runs, and what was compiled then has no counter for its blocks; A report only, nothing would judge with it, and a shipment could not require it; Kept with the runs, the runs are a cache of a machine, never committed: the documents would differ from one machine to the next
+- Serves: Every choice is a strategy of its domain
+- Applied by: Measure what the scenarios run, A measure in a fresh process, A measure recorded, Where measures are kept
+
 ### The add-ons of a command the engine keeps
 
 Function · `AddOns` · **held**
@@ -852,9 +880,9 @@ Function · `ExampleRewriting` · **held**
 Function · `Preparation` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, compiler: engine.Compiler, compilationApi: engine.CompilationApi, laws: engine.Laws, views: engine.Views, lock: engine.Lock, common: documents/rendering.Common, terminal: architecture.Terminal, currentProcess: architecture.Process, clock: architecture.Clock, severityOrder: (rule), devPort: commands/commands.DevPort, exitStatus: std/system.ExitStatus, layout: documents/text.TerminalText, columns: documents/text.TerminalColumns, cell: documents/text.PaddedCell, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CommandMessages, projectLayout: conventions.Layout, uri: std/web.Uri, references: engine.References, projectCommands: commands.ProjectCommands, kept: conventions.KeptCommands, machine: engine.MachineOutputs, paths: architecture.Paths, reading: architecture.FileReading, specifiers: std/system.NodeModuleSpecifiers, reader: syntax.SyntaxReader, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions, payload: engine.PayloadBuilder, dateBundle: engine.DateBundle, watching: engine.Watching, project: engine.Project }
+- Parameters: { line: conventions.TrameCommands, compiler: engine.Compiler, compilationApi: engine.CompilationApi, laws: engine.Laws, views: engine.Views, lock: engine.Lock, common: documents/rendering.Common, terminal: architecture.Terminal, currentProcess: architecture.Process, clock: architecture.Clock, severityOrder: (rule), devPort: commands/commands.DevPort, exitStatus: std/system.ExitStatus, layout: documents/text.TerminalText, columns: documents/text.TerminalColumns, cell: documents/text.PaddedCell, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CommandMessages, projectLayout: conventions.Layout, uri: std/web.Uri, references: engine.References, projectCommands: commands.ProjectCommands, kept: conventions.KeptCommands, machine: engine.MachineOutputs, paths: architecture.Paths, reading: architecture.FileReading, specifiers: std/system.NodeModuleSpecifiers, reader: syntax.SyntaxReader, long: std/tooling.LongOptions, standard: std/tooling.StandardOptions, payload: engine.PayloadBuilder, dateBundle: engine.DateBundle, freshMeasure: engine.FreshMeasure, watching: engine.Watching, project: engine.Project }
 - Serves: A specification that runs
-- Depends on: Trame's commands, Compiler, Compilation API, Laws, Views, Lock, Terminal, Process, Clock, Sort problems by severity, Messages of the commands, Project layout, References, The project's commands, The commands the engine keeps, Machine outputs, Paths, File reading, Syntax reader, Payload, Date bundle, Watching a project, Project
+- Depends on: Trame's commands, Compiler, Compilation API, Laws, Views, Lock, Terminal, Process, Clock, Sort problems by severity, Messages of the commands, Project layout, References, The project's commands, The commands the engine keeps, Machine outputs, Paths, File reading, Syntax reader, Payload, Date bundle, A measure in a fresh process, Watching a project, Project
 
 ### The project's commands
 
@@ -950,10 +978,10 @@ Entry point · `CommandOrView` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
-- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, file: std/text.TextFile }
+- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, values: std/algebra.ValueTypes, file: std/text.TextFile }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page, Evidence given, Evidence brought back, Evidence of the SDLC
+- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded
 
 ### Deliver
 
@@ -1009,6 +1037,17 @@ Entry point · `Init` · **held**
 - Serves: A single source of truth
 - Part of: Trame on the command line
 - Depends on: Preparation, Project layout, Project, Prelude, How a project starts, The engine a project runs, File reading, File writing, Paths, Terminal, Messages of the commands, Process, Trame's commands, A module of references, The language's names, The add-ons of a command the engine keeps, The project's commands, What a project takes, written, The fingerprint of an engine
+
+### Measure what the scenarios run
+
+Entry point · `Measure` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: measure }
+- Parameters: { exitStatus: std/system.ExitStatus, preparation: commands.Preparation, coverage: architecture.CodeCoverage, terminal: architecture.Terminal }
+- Serves: A specification that runs
+- Part of: Trame on the command line
+- Depends on: Preparation, What the code ran, Terminal
 
 ### Publish
 
@@ -1125,7 +1164,7 @@ Standard · `TrameCommands`
 
 - Maintained by: trame
 - Source: Trame, its command line (the entry points of commands, in the module commands)
-- Constants: { program: { value: trame, meaning: The name a person types }, assemble: { value: assemble, meaning: Assembles a component for an environment }, build: { value: build, meaning: Builds the documents of the graph }, dev: { value: dev, meaning: Follows the graph live in the page }, payload: { value: payload, meaning: Writes the graph compiled at a date, for the page }, export: { value: export, meaning: Writes the page, standalone }, publish: { value: publish, meaning: Freezes the published declarations in the lock }, run: { value: run, meaning: Assembles a component, then runs it }, view: { value: view, meaning: Shows a view }, snapshot: { value: snapshot, meaning: Takes the snapshot of the graph }, testKinds: { value: test-kinds, meaning: Tests the laws of the kinds and of the views }, examples: { value: examples, meaning: The examples of the syntax elements not met, with what they write; written again with --accept (since g118) }, promotion: { value: promote, meaning: The step the next generation's shipment deploys: the candidate builds, compares, and with --promote becomes the next generation (since g118; trame advance, Trame's own command, runs the whole) }, audit: { value: audit, meaning: Asks the registry about the packages of the graph, and keeps its answers as evidence }, manifest: { value: manifest, meaning: Writes the packages of the graph, at their versions, and where each library's name leads, into the project's manifest }, release: { value: release, meaning: Freezes a version of the project, a library: its graph, its code and its documents }, deliver: { value: deliver, meaning: Writes the deliveries of the project: a page a browser opens as it is }, ship: { value: ship, meaning: Builds a shipment's artefacts, runs its checks, refuses while an obligation does not hold, deploys it }, evidence: { value: evidence, meaning: Records a piece of evidence a person gives: a check made by hand, a review, a deployment }, doctor: { value: doctor, meaning: Asks the machine whether it runs Trame: files, trees, programs, a server, the time, the registry }, plan: { value: plan, meaning: Says what a build would change against the last one, and writes nothing }, amend: { value: amend, meaning: Changes a chosen value by an amendment, said first, then recorded where the project's amendments go }, registry: { value: registry, meaning: Publishes to the registry of this machine the generations and the releases frozen in the language's home }, upgrade: { value: upgrade, meaning: Moves each package of Trame the project references to the newest version its origin holds, then writes its manifest }, init: { value: init, meaning: Starts a project in the current directory: its configuration, its first module, the guide for agents, its manifest }, help: { value: help, meaning: Says what may be typed: the commands of the engine, those of the project, the views }, fallback: { value: *, meaning: The command that receives a word naming no other one: a view, or a command of the project }, optionPrefix: { value: -, meaning: Opens an option, not a command }, at: { value: --at, meaning: The date at which the graph is compiled }, port: { value: --port, meaning: The port trame dev listens on }, fragment: { value: --fragment, meaning: Writes the page as a fragment, without its document }, env: { value: --env, meaning: The environment a component is assembled for }, all: { value: --all, meaning: Every date, not only the one asked }, history: { value: --history, meaning: With --all, the last days of the project's history too: a version released, evidence given }, accept: { value: --accept, meaning: The differences an advance shows are wanted }, promote: { value: --promote, meaning: The candidate becomes the next generation, with what changes }, migrate: { value: --migrate, meaning: With publish: the published declarations that changed form, not meaning, as the language moved, are published again, with why }, by: { value: --by, meaning: Who gives the evidence, or writes the amendment: the person it is attributed to }, for: { value: --for, meaning: For whom: the person of the role the evidence is theirs, given by an agent (--by) a delegation of the role lets act for them (C4) }, why: { value: --why, meaning: Why an amendment changes the value }, from: { value: --from, meaning: The day an amendment comes into force }, until: { value: --until, meaning: The last day an amendment is in force }, source: { value: --source, meaning: The source that changed a cited value, which the amendment names }, subject: { value: --subject, meaning: What was reviewed: the key of a row of data }, language: { value: --language, meaning: The language a row was reviewed in }, note: { value: --note, meaning: What the evidence says, in words }, url: { value: --url, meaning: Where to read more, or where an artefact was deployed }, dryRun: { value: --dry-run, meaning: Builds and checks, records the evidence, but does not deploy }, restore: { value: --restore, meaning: Given to the launcher: installs, in the pinned generation's folder, the packages it was frozen with }, passed: { value: passed, meaning: The evidence says yes: the check passed, the review approves, the deployment is done }, failed: { value: failed, meaning: The evidence says no: the check failed, the review asks for changes }, adopted: { value: adopted, meaning: The evidence says a library's decisions are adopted as they say now: the owner of the decision that adopts them takes their reasons (since g141) }, separator: { value:  , meaning: Separates the words of a command, and the names of a list given as one parameter } }
+- Constants: { program: { value: trame, meaning: The name a person types }, assemble: { value: assemble, meaning: Assembles a component for an environment }, build: { value: build, meaning: Builds the documents of the graph }, dev: { value: dev, meaning: Follows the graph live in the page }, payload: { value: payload, meaning: Writes the graph compiled at a date, for the page }, export: { value: export, meaning: Writes the page, standalone }, publish: { value: publish, meaning: Freezes the published declarations in the lock }, run: { value: run, meaning: Assembles a component, then runs it }, view: { value: view, meaning: Shows a view }, snapshot: { value: snapshot, meaning: Takes the snapshot of the graph }, testKinds: { value: test-kinds, meaning: Tests the laws of the kinds and of the views }, examples: { value: examples, meaning: The examples of the syntax elements not met, with what they write; written again with --accept (since g118) }, promotion: { value: promote, meaning: The step the next generation's shipment deploys: the candidate builds, compares, and with --promote becomes the next generation (since g118; trame advance, Trame's own command, runs the whole) }, audit: { value: audit, meaning: Asks the registry about the packages of the graph, and keeps its answers as evidence }, manifest: { value: manifest, meaning: Writes the packages of the graph, at their versions, and where each library's name leads, into the project's manifest }, release: { value: release, meaning: Freezes a version of the project, a library: its graph, its code and its documents }, deliver: { value: deliver, meaning: Writes the deliveries of the project: a page a browser opens as it is }, ship: { value: ship, meaning: Builds a shipment's artefacts, runs its checks, refuses while an obligation does not hold, deploys it }, evidence: { value: evidence, meaning: Records a piece of evidence a person gives: a check made by hand, a review, a deployment }, doctor: { value: doctor, meaning: Asks the machine whether it runs Trame: files, trees, programs, a server, the time, the registry }, plan: { value: plan, meaning: Says what a build would change against the last one, and writes nothing }, amend: { value: amend, meaning: Changes a chosen value by an amendment, said first, then recorded where the project's amendments go }, registry: { value: registry, meaning: Publishes to the registry of this machine the generations and the releases frozen in the language's home }, upgrade: { value: upgrade, meaning: Moves each package of Trame the project references to the newest version its origin holds, then writes its manifest }, init: { value: init, meaning: Starts a project in the current directory: its configuration, its first module, the guide for agents, its manifest }, help: { value: help, meaning: Says what may be typed: the commands of the engine, those of the project, the views }, measure: { value: measure, meaning: Compiles the project in a process V8 counts from its start, each scenario inside a measure, and prints what the scenarios ran, as JSON: the engine's API starts it for trame coverage (since g158) }, fallback: { value: *, meaning: The command that receives a word naming no other one: a view, or a command of the project }, optionPrefix: { value: -, meaning: Opens an option, not a command }, at: { value: --at, meaning: The date at which the graph is compiled }, port: { value: --port, meaning: The port trame dev listens on }, fragment: { value: --fragment, meaning: Writes the page as a fragment, without its document }, env: { value: --env, meaning: The environment a component is assembled for }, all: { value: --all, meaning: Every date, not only the one asked }, history: { value: --history, meaning: With --all, the last days of the project's history too: a version released, evidence given }, accept: { value: --accept, meaning: The differences an advance shows are wanted }, promote: { value: --promote, meaning: The candidate becomes the next generation, with what changes }, migrate: { value: --migrate, meaning: With publish: the published declarations that changed form, not meaning, as the language moved, are published again, with why }, by: { value: --by, meaning: Who gives the evidence, or writes the amendment: the person it is attributed to }, for: { value: --for, meaning: For whom: the person of the role the evidence is theirs, given by an agent (--by) a delegation of the role lets act for them (C4) }, why: { value: --why, meaning: Why an amendment changes the value }, from: { value: --from, meaning: The day an amendment comes into force }, until: { value: --until, meaning: The last day an amendment is in force }, source: { value: --source, meaning: The source that changed a cited value, which the amendment names }, subject: { value: --subject, meaning: What was reviewed: the key of a row of data }, language: { value: --language, meaning: The language a row was reviewed in }, note: { value: --note, meaning: What the evidence says, in words }, url: { value: --url, meaning: Where to read more, or where an artefact was deployed }, dryRun: { value: --dry-run, meaning: Builds and checks, records the evidence, but does not deploy }, restore: { value: --restore, meaning: Given to the launcher: installs, in the pinned generation's folder, the packages it was frozen with }, passed: { value: passed, meaning: The evidence says yes: the check passed, the review approves, the deployment is done }, failed: { value: failed, meaning: The evidence says no: the check failed, the review asks for changes }, adopted: { value: adopted, meaning: The evidence says a library's decisions are adopted as they say now: the owner of the decision that adopts them takes their reasons (since g141) }, separator: { value:  , meaning: Separates the words of a command, and the names of a list given as one parameter } }
 
 ### Trame's environment
 
@@ -1161,7 +1200,7 @@ Decision · `DocComment`
 Decision · `KeptCommands`
 
 - Decided by: trame
-- Value: init, doctor, help, manifest
+- Value: init, doctor, help, manifest, measure
 - Rejected: Check, a command that compiles and judges, writing nothing, plan does it, a command like the others; Every command kept until a library offers it, a project could not replace a command of the engine, and the passage to commands the projects compose would need a second form of the rule; No command kept, a project whose graph does not load, or that does not exist yet, could not be repaired, asked about or started
 
 ### The language's names
@@ -1500,9 +1539,9 @@ Function · `Cycles` · **held**
 Function · `DateBundle` · **held**
 
 - Owner: trame
-- Parameters: { line: conventions.TrameCommands, encodings: std/system.NodeEncodings, events: std/system.NodeEvents, clock: architecture.Clock, currentProcess: architecture.Process, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, messages: messages.OutputMessages }
+- Parameters: { line: conventions.TrameCommands, relaunch: engine.Relaunched, clock: architecture.Clock, exitStatus: std/system.ExitStatus, messages: messages.OutputMessages }
 - Serves: A specification that runs
-- Depends on: Trame's commands, Clock, Process, Messages of the outputs
+- Depends on: Trame's commands, The engine started again, Clock, Messages of the outputs
 
 ### The fingerprint of an engine
 
@@ -1521,6 +1560,15 @@ Function · `Fingerprints` · **held**
 - Parameters: { hash: std/algorithms.MultiplicativeHash, ecma: std/ecmascript.EcmaScript, values: std/algebra.ValueTypes, texts: std/algebra.Texts }
 - Constants: { radix: { value: 16, meaning: Hexadecimal: how a fingerprint is written }, digits: { value: 8, meaning: Eight digits: the 32 bits of the hash, padded on the left }, pad: { value: 0, meaning: What pads them on the left } }
 - Serves: A specification that runs
+
+### A measure in a fresh process
+
+Function · `FreshMeasure` · **held**
+
+- Owner: trame
+- Parameters: { line: conventions.TrameCommands, relaunch: engine.Relaunched, exitStatus: std/system.ExitStatus, messages: messages.OutputMessages }
+- Serves: A specification that runs
+- Depends on: Trame's commands, The engine started again, Messages of the outputs
 
 ### Pseudo-random generator
 
@@ -1620,6 +1668,15 @@ Function · `References` · **held**
 - Parameters: { syntax: std/engine.ReferenceSyntax, libraryOf: (rule), values: std/algebra.ValueTypes }
 - Serves: A specification that runs
 - Depends on: What belongs to a library
+
+### The engine started again
+
+Function · `Relaunched` · **held**
+
+- Owner: trame
+- Parameters: { encodings: std/system.NodeEncodings, events: std/system.NodeEvents, currentProcess: architecture.Process, texts: std/algebra.Texts }
+- Serves: A specification that runs
+- Depends on: Process
 
 ### A shipment's pipeline
 
@@ -2379,7 +2436,7 @@ Architecture decision · `MeasuredByV8OnTheMachine` · **held**
 
 - Decided by: trame
 - Context: The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.
-- Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
+- Consequences: The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).
 - Rejected: A process apart with NODE_V8_COVERAGE, converted by c8, two packages more, every scenario played again at each measure, nothing kept with a run; Counters written into the code as it is read (as Istanbul does), the code that runs would no longer be the code written, and every loader would have to do it
 - Serves: A technology is changed in one node
 - Applied by: V8's coverage, What the scenarios run is measured by V8
@@ -2439,14 +2496,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2454,7 +2511,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2528,7 +2585,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2537,7 +2594,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2546,7 +2603,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2564,7 +2621,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2572,7 +2629,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2610,7 +2667,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2619,7 +2676,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2751,7 +2808,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2811,7 +2868,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3042,7 +3099,7 @@ Architecture decision · `LibrariesByName` · **held**
 
 ### Every question of the machine is an add-on
 
-Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
+Architecture decision · `MachineQuestionsAsAddOns` · **held**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.
@@ -3140,7 +3197,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3162,7 +3219,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -5651,7 +5708,7 @@ Decision · `ExampleShape`
 Decision · `ExpectedDifferences`
 
 - Decided by: trame
-- Value: {  }
+- Value: { graph.json: g158: a build measures nothing; the example's code awaits a measure (coverage-awaited) where g157 measured it at each build, snapshot.json: g158: the same, in the snapshot }
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
@@ -5970,7 +6027,7 @@ Function · `GraphPageSelectors` · **held**
 
 ### What the machine runs, for Trame
 
-Function · `OurMachineSettings` · **unknown**
+Function · `OurMachineSettings` · **held**
 
 - Owner: trame
 - Parameters: { machines: sdlc.OurMachines }
@@ -6144,7 +6201,7 @@ Technical choice · `SiteOfStd` · **held**
 
 ### What the machine must also have
 
-Technical choice · `WhatTheMachineMustHave` · **unknown**
+Technical choice · `WhatTheMachineMustHave` · **held**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
@@ -6201,7 +6258,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6217,7 +6274,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6234,7 +6291,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **unknown**
+Artefact · `SiteWorkflow` · **held**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6253,7 +6310,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6262,7 +6319,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6281,7 +6338,7 @@ Check · `GraphPageOpens` · **held**
 
 ### The machine has what Trame needs
 
-Check · `MachineAsked` · **unknown**
+Check · `MachineAsked` · **held**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -6290,7 +6347,7 @@ Check · `MachineAsked` · **unknown**
 
 ### trame plan runs in the engine
 
-Check · `PlanRunsInTheEngine` · **unknown**
+Check · `PlanRunsInTheEngine` · **held**
 
 - Owner: trame
 - Signed by: Trame's maintainers
@@ -6316,7 +6373,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
@@ -6338,7 +6395,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: trame
 - Target: repository
@@ -6443,6 +6500,14 @@ Requirement · `ShipOnlyWhatHolds` · **held**
 - Parameters: { counts: std/algebra.Counts }
 - Refines: A specification that runs
 
+### Where measures are kept
+
+Decision · `MeasureRecords`
+
+- Decided by: trame
+- Value: { file: coverage }
+- Rejected: In the SDLC's file, a measure of each node at each run would outweigh the rest, and the page carries that file's history
+
 ### The fingerprint of a program
 
 Decision · `ProgramBundle`
@@ -6465,6 +6530,15 @@ Acceptance criteria · `ShipOnlyWhatHoldsCriteria` · **held**
 
 - Owner: trame
 - Accepts: Ship only what holds
+
+### A measure recorded
+
+Function · `MeasureRecording` · **held**
+
+- Owner: trame
+- Parameters: { layout: conventions.Layout, records: shipping.MeasureRecords, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.CommandMessages }
+- Serves: A specification that runs
+- Depends on: Project layout, Where measures are kept, File reading, Paths, Messages of the commands
 
 ### Who a program is given
 
@@ -6511,9 +6585,9 @@ Technical choice · `SealedByAttribution` · **held**
 Standard · `InspectorProtocol`
 
 - Maintained by: trame
-- Source: Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage) and Debugger (enable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers
+- Source: Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage, stopPreciseCoverage) and Debugger (enable, disable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers
 - Address: https://chromedevtools.github.io/devtools-protocol/v8/Profiler/
-- Constants: { profilerEnable: { value: Profiler.enable, meaning: Enables the profiler }, startPreciseCoverage: { value: Profiler.startPreciseCoverage, meaning: Counts each block of code as it runs, with callCount and detailed }, takePreciseCoverage: { value: Profiler.takePreciseCoverage, meaning: Gives the counts of each script, and starts them again from none }, debuggerEnable: { value: Debugger.enable, meaning: Enables the debugger, which keeps the text of each script }, skipAllPauses: { value: Debugger.setSkipAllPauses, meaning: Never pauses, whatever the code says }, getScriptSource: { value: Debugger.getScriptSource, meaning: The text of a script, as it runs } }
+- Constants: { profilerEnable: { value: Profiler.enable, meaning: Enables the profiler }, startPreciseCoverage: { value: Profiler.startPreciseCoverage, meaning: Counts each block of code as it runs, with callCount and detailed }, takePreciseCoverage: { value: Profiler.takePreciseCoverage, meaning: Gives the counts of each script, and starts them again from none }, stopPreciseCoverage: { value: Profiler.stopPreciseCoverage, meaning: Counts nothing more: the code runs optimized again, and what it counted is dropped }, debuggerEnable: { value: Debugger.enable, meaning: Enables the debugger, which keeps the text of each script }, debuggerDisable: { value: Debugger.disable, meaning: Disables the debugger }, skipAllPauses: { value: Debugger.setSkipAllPauses, meaning: Never pauses, whatever the code says }, getScriptSource: { value: Debugger.getScriptSource, meaning: The text of a script, as it runs } }
 
 ### Source maps
 

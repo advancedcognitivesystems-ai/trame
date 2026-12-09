@@ -4,11 +4,12 @@ import { ReferenceSyntax } from "#std/engine"
 import { code } from "../trame/kernel"
 import { fn } from "../kinds/function"
 import { entryPoint, command } from "../kinds/entry-point"
-import { ExecutableSpecification, SingleSource, SeverityOrder } from "./product"
+import { ExecutableSpecification, SingleSource, SeverityOrder, StrategiesOfTheirDomain } from "./product"
 import { decision } from "../kinds/decision"
-import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler } from "./architecture"
+import { adr } from "../kinds/adr"
+import { TrameCli, Terminal, Process, Clock, FileReading, FileWriting, Paths, Hashing, Programs, FileTrees, PackageReports, PackageInstalls, Bundler, KeptRuns, AmendmentPlace, Prelude, TypeScriptCompiler, CodeCoverage } from "./architecture"
 import { Signatures } from "#judgment/seals"
-import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
+import { Compiler, CompilationApi, Laws, Views, Lock, MachineOutputs, PayloadBuilder, DateBundle, FreshMeasure, Watching, Assembly, Fingerprint, References, Project, EngineFingerprint, Wiring, ShipmentPipeline, JudgedHarder, Fingerprints } from "./engine"
 import { SyntaxReader } from "./syntax"
 import { BuildComparison, ViewRefused, SameAsToday, DevPort } from "#commands/commands"
 import { PageBundle, PageProgram } from "./page"
@@ -36,7 +37,7 @@ import { StringLiteral, TypeScriptSyntax, ModuleTitle, DocBlock, ExportDeclarati
 import { Drivers } from "./languages"
 import { Advancement, AcceptCandidate, EnginePin, LanguageSharing, Releases, ReleaseRecords } from "./generations"
 import { Punctuation } from "#documents/language"
-import { ShipOnlyWhatHolds, SdlcEvidence, ShipmentRunPlan, ProgramBundle, ProgramPerson } from "./shipping"
+import { ShipOnlyWhatHolds, SdlcEvidence, ShipmentRunPlan, ProgramBundle, ProgramPerson, MeasureRecording, MeasureRecords } from "./shipping"
 import { EngineNeeds } from "./doctor"
 import { Anyone } from "#std/access"
 
@@ -82,7 +83,7 @@ export const Preparation = fn({
     layout: TerminalText, columns: TerminalColumns, cell: PaddedCell,
     counts: Counts, sequences: Sequences, texts: Texts, messages: CommandMessages, projectLayout: Layout, uri: Uri, references: References,
     projectCommands: ProjectCommands, kept: KeptCommands, machine: MachineOutputs, paths: Paths, reading: FileReading, specifiers: NodeModuleSpecifiers, reader: SyntaxReader,
-    long: LongOptions, standard: StandardOptions, payload: PayloadBuilder, dateBundle: DateBundle, watching: Watching, project: Project,
+    long: LongOptions, standard: StandardOptions, payload: PayloadBuilder, dateBundle: DateBundle, freshMeasure: FreshMeasure, watching: Watching, project: Project,
   },
   body: code.file<typeof import("./code/commands/preparation").default>("./code/commands/preparation.ts"),
 })
@@ -332,6 +333,38 @@ export const Doctor = entryPoint({
 })
 
 /**
+ * Measure what the scenarios run
+ * The project compiled in a process V8 counts from before its code is read, each scenario inside a measure of the code
+ * it runs; what the scenarios ran of each node of its code that a scenario verifies, printed as JSON (since g158). The
+ * engine's API starts it in a fresh process for trame coverage: a build counts nothing.
+ */
+export const Measure = entryPoint({
+  owner: "trame", in: TrameCli, for: Anyone, serves: [ExecutableSpecification],
+  trigger: command(commandNames.measure),
+  deps: { exitStatus: ExitStatus, preparation: Preparation, coverage: CodeCoverage, terminal: Terminal },
+  body: code.file<typeof import("./code/commands/measure").default>("./code/commands/measure.ts"),
+})
+
+/**
+ * What the scenarios run is measured on demand, and kept as evidence
+ * A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that
+ * every build reads while it speaks of the code as it is.
+ */
+export const MeasureAsEvidence = adr({
+  owner: "trame",
+  context: "Measured at every build (g157), what the scenarios run cost every build of every project twice its time: while V8 counts, no code of the process runs optimized, the check of TypeScript included, and a function compiled before V8 counts has no counter for its blocks, so the counting cannot be turned on for the scenarios alone in a process that has already read the project.",
+  consequences: "A build counts nothing, as before g156. The engine's API measures a project on demand (measure): the engine starts again with its command measure, kept by the engine, which counts throughout from before the project's code is read, plays each scenario inside a measure (a run kept with its counts is given back) and prints what the scenarios ran of each node of the code a scenario verifies. A command records it (libs/commands' coverage, which every project takes): sealed evidence of the actor who asked it, each node's in place of the one before (MeasureRecords). Every build reads the measure that speaks of a node's code and of the runs of the scenarios that ran it as they are: how each branch ran, and branch-untested; code no measure speaks of awaits one, one warning to each owner (coverage-awaited). A project that wants it at each shipment requires a check that runs the command.",
+  rejected: {
+    "Measure at every build": "every build twice as long, for warnings most builds do not need",
+    "Measure in the build's process when asked": "the project's code is read before a command runs, and what was compiled then has no counter for its blocks",
+    "A report only": "nothing would judge with it, and a shipment could not require it",
+    "Kept with the runs": "the runs are a cache of a machine, never committed: the documents would differ from one machine to the next",
+  },
+  serves: [StrategiesOfTheirDomain],
+  appliedBy: [Measure, FreshMeasure, MeasureRecording, MeasureRecords],
+})
+
+/**
  * An amendment prepared
  * A chosen value of a node changed by an amendment, compiled first with the graph in memory, the day it comes into
  * force: what it would change, or why it is refused (a value code is built on, a cited one without its source, a value
@@ -484,7 +517,7 @@ export const CommandOrView = entryPoint({
     line: TrameCommands, exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView, compiler: Compiler, views: Views,
     assembler: Assembler, projectCommands: ProjectCommands, writing: FileWriting, paths: Paths, currentProcess: Process, posix: Posix, events: NodeEvents,
     terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace, page: ProjectPage,
-    giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, file: TextFile,
+    giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, measures: MeasureRecording, values: ValueTypes, file: TextFile,
   },
   body: code.file<typeof import("./code/commands/command-or-view").default>("./code/commands/command-or-view.ts"),
 })

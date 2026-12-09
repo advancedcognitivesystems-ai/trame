@@ -290,7 +290,10 @@ export const KindLaws = scenario({
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
-  value: {},
+  value: {
+    "graph.json": "g158: a build measures nothing; the example's code awaits a measure (coverage-awaited) where g157 measured it at each build",
+    "snapshot.json": "g158: the same, in the snapshot",
+  },
 })
 
 /**

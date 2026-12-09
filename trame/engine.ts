@@ -9,7 +9,7 @@
 // scenarios it plays then reach it too); a program run alone finds none. The API grows as the engine's commands move
 // into libraries, each time with a generation.
 
-import type { Bundle, BundleMode, Compilation, Document, Payload } from "./kernel"
+import type { BranchClass, BranchRan, Bundle, BundleMode, Compilation, Document, Payload } from "./kernel"
 
 /** Where a project's files are, from its root, as the engine reads and writes them. */
 export interface ProjectLayout {
@@ -234,6 +234,49 @@ export interface AmendmentAnswer {
   readonly awaits?: string
 }
 
+/** How the scenarios ran a branch of a node's code, with what a document says of it (since g158). */
+export interface MeasuredBranch extends BranchRan {
+  /** Its condition, as written. */
+  readonly condition: string
+  /** Where it is: its file from the project's root, and its line. */
+  readonly file: string
+  readonly at: number
+  readonly class: BranchClass
+  /** Whether the project asks its class to be run each way (BranchesTested). */
+  readonly asked: boolean
+}
+
+/**
+ * What the scenarios ran of a node of the project's code that a scenario verifies (since g158): the node, its owner, the
+ * fingerprint the measure holds for (its code and what each scenario that ran it wires), those scenarios, its branches.
+ */
+export interface MeasuredNode {
+  readonly node: string
+  readonly title: string
+  readonly owner?: string
+  readonly fingerprint: string
+  readonly scenarios: readonly string[]
+  readonly branches: readonly MeasuredBranch[]
+}
+
+/** A measure of what the scenarios run (since g158): each node of the project's code a scenario verifies, or why there is none. */
+export interface Measure {
+  readonly nodes: readonly MeasuredNode[]
+  readonly error?: string
+}
+
+/** Who a measure is recorded for (since g158): the actor who asked it. */
+export interface MeasureAsked {
+  readonly by: string
+}
+
+/** What recording a measure does: why it is refused, or how many nodes it recorded and in which file. */
+export interface MeasureAnswer {
+  readonly refused?: string
+  readonly recorded?: number
+  readonly file?: string
+}
+
 /** A project compiled at a date. */
 export interface CompiledProject {
   /** Its root, as the engine found it. */
@@ -289,6 +332,17 @@ export interface CompiledProject {
    * not match (since g149, D2): given on the project a command runs for.
    */
   bringBack?(brought: BroughtBack): Promise<BroughtAnswer>
+  /**
+   * What its scenarios run, measured (since g158): the project compiled again at its date in a fresh process whose code
+   * V8 counts from its start, each scenario played inside a measure of the code it runs (a run kept with what it
+   * counted is given back); written nowhere.
+   */
+  measure?(): Promise<Measure>
+  /**
+   * Records a measure as evidence of the actor who asked it, sealed, each node's in place of the one before (since g158):
+   * given on the project a command runs for.
+   */
+  recordMeasure?(measure: Measure, asked: MeasureAsked): Promise<MeasureAnswer>
 }
 
 /** What a command reaches of the engine that runs it (since g124). */

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08",
+  "at": "2026-12-09",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -54,6 +54,10 @@
         "owner": "trame",
         "declaredEffects": {
           "measured": [
+            "execution",
+            "asynchronous"
+          ],
+          "throughout": [
             "execution",
             "asynchronous"
           ]
@@ -528,7 +532,7 @@
       "fields": {
         "owner": "trame",
         "context": "Classing a branch says what decides it, not whether anything ran it: a rule of the product whose scenarios take one way only holds a way nobody ever ran, and a code node's status (its scenarios hold) does not show it.",
-        "consequences": "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine).",
+        "consequences": "Every branch records where the code reaches it and where each of its ways starts. A scenario is played inside a measure of the code (CodeCoverage), alone, and what it counted is kept with its run, played again only when what it wires changes. The counts of every scenario are added; a branch of a class BranchesTested names, in code a scenario verifies, that a way of which no scenario ran is a warning (branch-untested), with the way left. The view switches and the cards say what ran. Measuring is a strategy (ADR MeasuredByV8OnTheMachine), made on demand and kept as evidence since g158 (ADR MeasureAsEvidence).",
         "rejected": {
           "Coverage of a whole build, in a process apart (NODE_V8_COVERAGE, c8)": "two packages more, every scenario played again at each measure, nothing kept with a run",
           "Count by line": "a line holds both ways of a conditional expression, and a logical operator's short way"
@@ -1182,6 +1186,45 @@
           "texts": "std/algebra.Texts"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.MeasuredOnDemand",
+      "kind": "scenario",
+      "title": "Measured on demand",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "measure": "commands.Measure",
+          "preparation": "commands.Preparation",
+          "recording": "shipping.MeasureRecording",
+          "terminalLog": "architecture.TerminalLog",
+          "processLog": "architecture.ProcessLog",
+          "writing": "architecture.FileWriting",
+          "paths": "architecture.Paths",
+          "line": "conventions.TrameCommands",
+          "exitStatus": "std/system.ExitStatus",
+          "samples": "command-scenarios.MeasureSamples",
+          "signatures": "judgment/seals.Signatures",
+          "texts": "std/algebra.Texts",
+          "values": "std/algebra.ValueTypes",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "command-scenarios.MeasureSamples",
+      "kind": "decision",
+      "title": "Who a measure is recorded for",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "by": "karim",
+          "undeclared": "mallory"
+        }
       }
     },
     {
@@ -1983,6 +2026,8 @@
           "giving": "commands.EvidenceGiving",
           "bringing": "commands.EvidenceBringing",
           "sdlc": "shipping.SdlcEvidence",
+          "measures": "shipping.MeasureRecording",
+          "values": "std/algebra.ValueTypes",
           "file": "std/text.TextFile"
         },
         "body": {
@@ -2239,6 +2284,46 @@
       }
     },
     {
+      "id": "commands.Measure",
+      "kind": "entry",
+      "title": "Measure what the scenarios run",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "measure"
+        },
+        "deps": {
+          "exitStatus": "std/system.ExitStatus",
+          "preparation": "commands.Preparation",
+          "coverage": "architecture.CodeCoverage",
+          "terminal": "architecture.Terminal"
+        },
+        "body": {
+          "file": "./code/commands/measure.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.MeasureAsEvidence",
+      "kind": "adr",
+      "title": "What the scenarios run is measured on demand, and kept as evidence",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Measured at every build (g157), what the scenarios run cost every build of every project twice its time: while V8 counts, no code of the process runs optimized, the check of TypeScript included, and a function compiled before V8 counts has no counter for its blocks, so the counting cannot be turned on for the scenarios alone in a process that has already read the project.",
+        "consequences": "A build counts nothing, as before g156. The engine's API measures a project on demand (measure): the engine starts again with its command measure, kept by the engine, which counts throughout from before the project's code is read, plays each scenario inside a measure (a run kept with its counts is given back) and prints what the scenarios ran of each node of the code a scenario verifies. A command records it (libs/commands' coverage, which every project takes): sealed evidence of the actor who asked it, each node's in place of the one before (MeasureRecords). Every build reads the measure that speaks of a node's code and of the runs of the scenarios that ran it as they are: how each branch ran, and branch-untested; code no measure speaks of awaits one, one warning to each owner (coverage-awaited). A project that wants it at each shipment requires a check that runs the command.",
+        "rejected": {
+          "Measure at every build": "every build twice as long, for warnings most builds do not need",
+          "Measure in the build's process when asked": "the project's code is read before a command runs, and what was compiled then has no counter for its blocks",
+          "A report only": "nothing would judge with it, and a shipment could not require it",
+          "Kept with the runs": "the runs are a cache of a machine, never committed: the documents would differ from one machine to the next"
+        }
+      }
+    },
+    {
       "id": "commands.Preparation",
       "kind": "function",
       "title": "Preparation",
@@ -2280,6 +2365,7 @@
           "standard": "std/tooling.StandardOptions",
           "payload": "engine.PayloadBuilder",
           "dateBundle": "engine.DateBundle",
+          "freshMeasure": "engine.FreshMeasure",
           "watching": "engine.Watching",
           "project": "engine.Project"
         },
@@ -2868,7 +2954,8 @@
           "init",
           "doctor",
           "help",
-          "manifest"
+          "manifest",
+          "measure"
         ],
         "rejected": {
           "Check, a command that compiles and judges, writing nothing": "plan does it, a command like the others",
@@ -3103,6 +3190,10 @@
           "help": {
             "value": "help",
             "meaning": "Says what may be typed: the commands of the engine, those of the project, the views"
+          },
+          "measure": {
+            "value": "measure",
+            "meaning": "Compiles the project in a process V8 counts from its start, each scenario inside a measure, and prints what the scenarios ran, as JSON: the engine's API starts it for trame coverage (since g158)"
           },
           "fallback": {
             "value": "*",
@@ -3810,12 +3901,9 @@
         "owner": "trame",
         "deps": {
           "line": "conventions.TrameCommands",
-          "encodings": "std/system.NodeEncodings",
-          "events": "std/system.NodeEvents",
+          "relaunch": "engine.Relaunched",
           "clock": "architecture.Clock",
-          "currentProcess": "architecture.Process",
           "exitStatus": "std/system.ExitStatus",
-          "texts": "std/algebra.Texts",
           "messages": "messages.OutputMessages"
         },
         "body": {
@@ -3906,6 +3994,25 @@
         },
         "body": {
           "file": "./code/engine/fingerprints.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "engine.FreshMeasure",
+      "kind": "function",
+      "title": "A measure in a fresh process",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "line": "conventions.TrameCommands",
+          "relaunch": "engine.Relaunched",
+          "exitStatus": "std/system.ExitStatus",
+          "messages": "messages.OutputMessages"
+        },
+        "body": {
+          "file": "./code/engine/fresh-measure.ts",
           "language": "typescript"
         }
       }
@@ -4228,6 +4335,25 @@
           "values": "std/algebra.ValueTypes"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "engine.Relaunched",
+      "kind": "function",
+      "title": "The engine started again",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "encodings": "std/system.NodeEncodings",
+          "events": "std/system.NodeEvents",
+          "currentProcess": "architecture.Process",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/engine/relaunched.ts",
+          "language": "typescript"
+        }
       }
     },
     {
@@ -5395,7 +5521,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5408,7 +5534,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5426,7 +5552,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5673,7 +5799,7 @@
       "fields": {
         "owner": "trame",
         "context": "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
-        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios: precise coverage started when the engine starts; each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
+        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
         "rejected": {
           "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
           "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it"
@@ -5772,7 +5898,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -5813,7 +5939,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5834,7 +5960,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5852,7 +5978,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5899,7 +6025,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5918,7 +6044,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6074,7 +6200,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6088,7 +6214,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6126,7 +6252,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6531,7 +6657,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -6659,7 +6785,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -6688,7 +6814,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -9694,7 +9820,10 @@
       "title": "Expected differences on the example",
       "fields": {
         "owner": "trame",
-        "value": {}
+        "value": {
+          "graph.json": "g158: a build measures nothing; the example's code awaits a measure (coverage-awaited) where g157 measured it at each build",
+          "snapshot.json": "g158: the same, in the snapshot"
+        }
       }
     },
     {
@@ -10126,7 +10255,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10135,7 +10264,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10177,7 +10306,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -10316,7 +10445,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -10411,7 +10540,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -10528,7 +10657,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10616,7 +10745,7 @@
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10658,7 +10787,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -10830,7 +10959,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11005,7 +11134,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -11050,10 +11179,48 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
+      }
+    },
+    {
+      "id": "shipping.MeasureRecording",
+      "kind": "function",
+      "title": "A measure recorded",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "layout": "conventions.Layout",
+          "records": "shipping.MeasureRecords",
+          "reading": "architecture.FileReading",
+          "paths": "architecture.Paths",
+          "encodings": "std/system.NodeEncodings",
+          "json": "std/text.JsonFormatting",
+          "signatures": "judgment/seals.Signatures",
+          "counts": "std/algebra.Counts",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/measure-records.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "shipping.MeasureRecords",
+      "kind": "decision",
+      "title": "Where measures are kept",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "file": "coverage"
+        },
+        "rejected": {
+          "In the SDLC's file": "a measure of each node at each run would outweigh the rest, and the page carries that file's history"
+        }
       }
     },
     {
@@ -11204,7 +11371,7 @@
       "title": "The inspector protocol",
       "fields": {
         "owner": "trame",
-        "source": "Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage) and Debugger (enable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers",
+        "source": "Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage, stopPreciseCoverage) and Debugger (enable, disable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers",
         "url": "https://chromedevtools.github.io/devtools-protocol/v8/Profiler/",
         "constants": {
           "profilerEnable": {
@@ -11219,9 +11386,17 @@
             "value": "Profiler.takePreciseCoverage",
             "meaning": "Gives the counts of each script, and starts them again from none"
           },
+          "stopPreciseCoverage": {
+            "value": "Profiler.stopPreciseCoverage",
+            "meaning": "Counts nothing more: the code runs optimized again, and what it counted is dropped"
+          },
           "debuggerEnable": {
             "value": "Debugger.enable",
             "meaning": "Enables the debugger, which keeps the text of each script"
+          },
+          "debuggerDisable": {
+            "value": "Debugger.disable",
+            "meaning": "Disables the debugger"
           },
           "skipAllPauses": {
             "value": "Debugger.setSkipAllPauses",
@@ -13613,6 +13788,91 @@
       "kind": "deps"
     },
     {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "commands.Measure",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "commands.Preparation",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "engine.FreshMeasure",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "engine.Relaunched",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "shipping.MeasureRecording",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "commands.Measure",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "shipping.MeasureRecording",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.TerminalLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.ProcessLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.FileWriting",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "command-scenarios.MeasureSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
       "from": "command-scenarios.PackagesAudited",
       "to": "commands.Audit",
       "kind": "verifies"
@@ -14993,6 +15253,11 @@
       "kind": "deps"
     },
     {
+      "from": "commands.CommandOrView",
+      "to": "shipping.MeasureRecording",
+      "kind": "deps"
+    },
+    {
       "from": "commands.Deliver",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -15343,6 +15608,56 @@
       "kind": "deps"
     },
     {
+      "from": "commands.Measure",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.Measure",
+      "to": "architecture.TrameCli",
+      "kind": "in"
+    },
+    {
+      "from": "commands.Measure",
+      "to": "commands.Preparation",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Measure",
+      "to": "architecture.CodeCoverage",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Measure",
+      "to": "architecture.Terminal",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.MeasureAsEvidence",
+      "to": "product.StrategiesOfTheirDomain",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.MeasureAsEvidence",
+      "to": "commands.Measure",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.MeasureAsEvidence",
+      "to": "engine.FreshMeasure",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.MeasureAsEvidence",
+      "to": "shipping.MeasureRecording",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.MeasureAsEvidence",
+      "to": "shipping.MeasureRecords",
+      "kind": "appliedBy"
+    },
+    {
       "from": "commands.Preparation",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -15450,6 +15765,11 @@
     {
       "from": "commands.Preparation",
       "to": "engine.DateBundle",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Preparation",
+      "to": "engine.FreshMeasure",
       "kind": "deps"
     },
     {
@@ -16824,12 +17144,12 @@
     },
     {
       "from": "engine.DateBundle",
-      "to": "architecture.Clock",
+      "to": "engine.Relaunched",
       "kind": "deps"
     },
     {
       "from": "engine.DateBundle",
-      "to": "architecture.Process",
+      "to": "architecture.Clock",
       "kind": "deps"
     },
     {
@@ -16881,6 +17201,26 @@
       "from": "engine.Fingerprints",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
+    },
+    {
+      "from": "engine.FreshMeasure",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "engine.FreshMeasure",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.FreshMeasure",
+      "to": "engine.Relaunched",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.FreshMeasure",
+      "to": "messages.OutputMessages",
+      "kind": "deps"
     },
     {
       "from": "engine.Generator",
@@ -17290,6 +17630,16 @@
     {
       "from": "engine.References",
       "to": "libraries.LibraryOfAModule",
+      "kind": "deps"
+    },
+    {
+      "from": "engine.Relaunched",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "engine.Relaunched",
+      "to": "architecture.Process",
       "kind": "deps"
     },
     {
@@ -22936,6 +23286,36 @@
       "from": "sdlc.WhatTheMachineMustHave",
       "to": "architecture.Session",
       "kind": "environments"
+    },
+    {
+      "from": "shipping.MeasureRecording",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.MeasureRecording",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.MeasureRecording",
+      "to": "shipping.MeasureRecords",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.MeasureRecording",
+      "to": "architecture.FileReading",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.MeasureRecording",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "shipping.MeasureRecording",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
     },
     {
       "from": "shipping.ProgramPerson",

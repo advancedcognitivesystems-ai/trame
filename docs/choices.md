@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 8 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 9 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **41 technical choices for 72 ports, in 4 environments**
 
@@ -245,7 +245,7 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:379` · status: **held**
+`NodeMachine` · `src/platform.ts:379` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -377,7 +377,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:446` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:446` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -648,7 +648,7 @@ Consequences: The amendment is a declaration in the module of the node it amends
 
 `MeasuredByV8` · `src/platform.ts:710` · status: **held**
 
-Where the engine compiles a project and plays its scenarios, on the machine and in the engine's own scenarios, which compile projects whose scenarios are measured inside them: V8's coverage (since g157).
+Where the engine measures a project, on the machine, and in the engine's own scenarios: V8's coverage (since g157).
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -878,7 +878,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:545` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:548` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 
@@ -927,7 +927,7 @@ Context: The graph page must be opened as a person opens it: the file exported, 
 
 ### What the machine must also have
 
-`WhatTheMachineMustHave` · `src/sdlc.ts:217` · status: **unknown**
+`WhatTheMachineMustHave` · `src/sdlc.ts:217` · status: **held**
 
 trame doctor asks, besides what the engine asks, what Trame needs of its machine (since g120): the browser the version of Playwright Trame uses drives, installed (std's add-on, with its adapter); a system Trame runs on, Node recent enough and Git installed (libs/machine), as Trame's decision about its machines says.
 
@@ -1207,7 +1207,7 @@ Context: What the settings give is played before a command of std reads them on 
 
 ### Evidence sealed by attribution
 
-`SealedByAttribution` · `src/shipping.ts:86` · status: **held**
+`SealedByAttribution` · `src/shipping.ts:113` · status: **held**
 
 Who gives evidence is attributed, and each record sealed with what it says, by the engine that writes it.
 

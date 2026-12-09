@@ -179,6 +179,11 @@ export const HoleCode = {
    * never (since g156): what the way left does is code nobody ran.
    */
   branchUntested: "branch-untested",
+  /**
+   * Code a scenario verifies that no measure of what the scenarios run speaks of as it is (since g158): a measure is made
+   * on demand (trame coverage), and holds while the code it measured and the scenarios that ran it are as they were.
+   */
+  coverageAwaited: "coverage-awaited",
   // What verifies code.
   scenarioFailed: "scenario-failed",
   verifiesUnrun: "verifies-unrun",
@@ -300,6 +305,19 @@ export type BranchTest = ValueOf<typeof BranchTest>
 /** How the scenarios ran a branch (since g156): each of its ways, one way only (or some of them), never. */
 export const BranchRun = { both: "both", oneWay: "one-way", never: "never" } as const
 export type BranchRun = ValueOf<typeof BranchRun>
+
+/**
+ * How the scenarios ran one branch of a node's code, as a measure records it (since g158): where its condition is
+ * reached (its line and column from zero, which tell it apart from the others), how it ran, the lines (from one) of the
+ * written ways none took, whether the way written nowhere was left too.
+ */
+export interface BranchRan {
+  readonly line: number
+  readonly column: number
+  readonly run: BranchRun
+  readonly left: readonly number[]
+  readonly unwrittenLeft?: boolean
+}
 
 /** How a body reads one of its parameters in a condition (since g155): a value it holds, or what one of its methods gives. */
 export const ParameterRead = { member: "member", call: "call" } as const
@@ -643,9 +661,10 @@ export type ActorSort = (typeof ActorSort)[keyof typeof ActorSort]
 
 /**
  * Where a piece of evidence of the SDLC comes from: an artefact built, a check run or signed, a review given, a
- * deployment made, a shipment finished.
+ * deployment made, a shipment finished, a library's decision adopted, what the scenarios ran of a node's code measured
+ * (since g158).
  */
-export const EvidenceSource = { built: "built", check: "check", review: "review", deployed: "deployed", shipped: "shipped", adopted: "adopted" } as const
+export const EvidenceSource = { built: "built", check: "check", review: "review", deployed: "deployed", shipped: "shipped", adopted: "adopted", measured: "measured" } as const
 export type EvidenceSource = ValueOf<typeof EvidenceSource>
 
 /**

@@ -13,7 +13,7 @@ import type {
 import {
   OPEN_KEY, DateRole, FieldType, JsonMark, Openness, RuleState, Severity, Stage, Status, Outcome, Validity, ViewGroup,
   Moment, Origin, ClaimOutcome, ClaimSide, ResolutionOutcome, WireMode, LiteralKind, PipelineStage, ChangeWay,
-  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun,
+  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun, type BranchRan,
 } from "./ir"
 
 export { Hole, patchLeaves, getPath, isFileBody, isNode, isPlain }
@@ -405,6 +405,13 @@ export interface Evidence {
    * entity's description, which the next deployment migrates from (since g104). Its fingerprint is that of this value.
    */
   kept?: unknown
+  /**
+   * For a measure of what the scenarios ran of a node's code (since g158): the scenarios that ran it, by their references,
+   * and how they ran each branch of its bodies, in their order. Its fingerprint is that of the node's code and of what
+   * each of those scenarios wires: it speaks of the code as it is while both are as they were.
+   */
+  scenarios?: readonly string[]
+  ran?: readonly BranchRan[]
 }
 
 /**

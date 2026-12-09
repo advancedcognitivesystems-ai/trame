@@ -19,6 +19,7 @@ import { Sha256 } from "#std/algorithms"
 import { NodeEncodings, Posix } from "#std/system"
 import { Counts, Sequences, ValueTypes } from "#std/algebra"
 import { Adapter } from "#std/patterns"
+import { CommandMessages } from "./messages"
 
 // The SDLC of a project is in its graph: the artefacts it produces (kind artifact), the checks a scenario in memory
 // cannot make (kind check), the reviews (kind review), the roles that sign them (kind role), and the shipments that make
@@ -61,6 +62,32 @@ export const ShippingRecords = decision<{ evidence: string; dossiers: string }>(
   owner: "trame",
   value: { evidence: "sdlc", dossiers: "shipments" },
   rejected: { "A file per shipment": "a check or a review serves several shipments: its evidence is read by all of them" },
+})
+
+/**
+ * Where measures are kept
+ * The file of the evidence directory that holds the measures of what the scenarios run (since g158), apart from the
+ * SDLC's: a node's measure replaces the one before, and a node's kind never reads it (the engine does).
+ */
+export const MeasureRecords = decision<{ file: string }>({
+  owner: "trame",
+  value: { file: "coverage" },
+  rejected: { "In the SDLC's file": "a measure of each node at each run would outweigh the rest, and the page carries that file's history" },
+})
+
+/**
+ * A measure recorded
+ * What the scenarios ran of each node measured, as evidence of the actor who asked it, sealed, each node's in place of
+ * its measure before (since g158).
+ */
+export const MeasureRecording = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: {
+    layout: Layout, records: MeasureRecords, reading: FileReading, paths: Paths, encodings: NodeEncodings, json: JsonFormatting,
+    signatures: Signatures, counts: Counts, messages: CommandMessages,
+  },
+  body: code.file<typeof import("./code/commands/measure-records").default>("./code/commands/measure-records.ts"),
 })
 
 /**
