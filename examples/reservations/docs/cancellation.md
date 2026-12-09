@@ -50,8 +50,6 @@ The amount returned to the driver when they cancel their reservation.
 
 - Rule: 1
 
-The scenarios run 1 of the 1 branch they measure each way.
-
 - Owner: lea
 - Parameters: `period` ← [Free cancellation period](#FreeCancellationPeriod) · `fee` ← [Late cancellation fee](#LateFee)
 - Refines: [Cancel without stress](#CancelWithoutStress)
