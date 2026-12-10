@@ -5,24 +5,18 @@
 // CommandsInTheEngine runs in the engine's process, with the engine's modules; another is started as its own program.
 
 import type { Api as ProjectPageApi } from "../page/project-page"
-import { ActorField, KindName } from "../../../trame/kernel"
-import type { BroughtAnswer, BroughtBack, EvidenceAnswer, EvidenceAsked, Measure, MeasureAnswer, MeasureAsked, ProvidedBy } from "../../../trame/kernel"
+import type { ProvidedBy } from "../../../trame/kernel"
 import type { Handler } from "../../../kinds/entry-point"
 import type { AmendmentPlace, FileWriting, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
-import type { Api as PreparationApi, Ctx, Options } from "./preparation"
-import type { Api as AmendingApi } from "./amending"
-import type { Api as GivingApi } from "./giving"
-import type { Api as BringingApi } from "./bringing"
-import type { Api as SdlcApi } from "./sdlc-evidence"
-import type { Api as MeasureRecordsApi } from "./measure-records"
-import type { TextFile } from "#std/text"
+import type { Api as PreparationApi } from "./preparation"
+import type { Api as ActsApi } from "./acts"
 import type { Api as RenderViewApi } from "./render-view"
 import type { Api as AssemblerApi } from "./assembler"
 import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as CompilerApi } from "../engine/compiler"
 import type { Api as ViewsApi } from "../engine/views"
-import type { Counts, Sequences, ValueTypes } from "#std/algebra"
+import type { Counts, Sequences } from "#std/algebra"
 import type { NodeEvents, Posix } from "#std/system"
 import type { TrameCommands } from "../../conventions"
 
@@ -45,65 +39,15 @@ export interface Deps {
   counts: ProvidedBy<typeof Counts>
   sequences: ProvidedBy<typeof Sequences>
   messages: ProvidedBy<typeof CommandMessages>
-  /** What amends the project a command runs for, which the engine's API gives it (since g136). */
-  amending: AmendingApi
+  /**
+   * What a person may do to the project a command runs for, which the engine's API gives it: amend a value (since
+   * g136), give evidence (g146), bring back what a run elsewhere recorded (g149), record a measure (g158).
+   */
+  acts: ActsApi
+  /** Where an amendment goes, which only a command writes. */
   place: AmendmentPlace
-  /** What records evidence a person gives on that project, which the engine's API gives it too (since g146). */
-  giving: GivingApi
-  /** What adds what a run elsewhere recorded to that project, which the engine's API gives it too (since g149, D2). */
-  bringing: BringingApi
-  sdlc: SdlcApi
-  /** What records a measure of what the scenarios run on that project, which the engine's API gives it too (since g158). */
-  measures: MeasureRecordsApi
-  values: ProvidedBy<typeof ValueTypes>
-  file: ProvidedBy<typeof TextFile>
   /** The page's program as the project assembles it, which the engine's API gives (since g139). */
   page: ProjectPageApi
-}
-
-/**
- * Evidence a person gives from the page, recorded as trame evidence records it, the day the project was prepared at:
- * refused with what refuses it, or how many records it added to which file.
- */
-const recording = (deps: Deps, o: Options, ctx: Ctx) => async (asked: EvidenceAsked): Promise<EvidenceAnswer> => {
-  const gives = deps.giving.give(ctx, { ...asked, today: o.today })
-  if (gives.refused !== undefined) return { refused: gives.refused.join(deps.file.endOfLine) }
-  const { file, text } = deps.sdlc.added(o.root, gives.entries)
-  deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
-  deps.writing.writeFileSync(file, text)
-  return { recorded: gives.entries.length, file: deps.paths.relative(o.root, file) }
-}
-
-/**
- * What a run elsewhere recorded, added to the project as trame ship would have recorded it: refused with what refuses it,
- * or how many records and dossiers it added (D2).
- */
-const bringingBack = (deps: Deps, o: Options) => async (brought: BroughtBack): Promise<BroughtAnswer> => {
-  const brings = deps.bringing.bring(o.root, brought)
-  if (brings.refused !== undefined) return { refused: brings.refused.join(deps.file.endOfLine) }
-  if (brings.entries.length) {
-    const { file, text } = deps.sdlc.added(o.root, brings.entries)
-    deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
-    deps.writing.writeFileSync(file, text)
-  }
-  for (const d of brings.dossiers) {
-    deps.writing.mkdirSync(deps.paths.dirname(d.file), { recursive: true })
-    deps.writing.writeFileSync(d.file, d.text)
-  }
-  return { records: brings.entries.length, dossiers: brings.dossiers.length }
-}
-
-/**
- * A measure of what the scenarios run, recorded as the evidence of the actor who asked it, the day the project was
- * prepared at (since g158): refused with what refuses it, or how many nodes it recorded in which file.
- */
-const recordingMeasure = (deps: Deps, o: Options, ctx: Ctx) => async (measure: Measure, asked: MeasureAsked): Promise<MeasureAnswer> => {
-  const actors = ctx.c.graph.all(KindName.actor).nodes().map((v) => v.field(ActorField.handle)).filter(deps.values.isText)
-  const r = deps.measures.recorded(o.root, o.today, measure, asked.by, actors)
-  if (r.refused !== undefined) return { refused: r.refused }
-  deps.writing.mkdirSync(deps.paths.dirname(r.file), { recursive: true })
-  deps.writing.writeFileSync(r.file, r.text)
-  return { recorded: r.recorded, file: deps.paths.relative(o.root, r.file) }
 }
 
 const body = (deps: Deps): Handler => async (req) => {
@@ -172,10 +116,10 @@ const body = (deps: Deps): Handler => async (req) => {
   if (deps.projectCommands.inTheEngine(ctx.c, assembly)) {
     const program = (files.find((f) => !f.launches) ?? first).path
     return { status: await deps.currentProcess.runHere(program, [name, ...forwarded], preparation.api({
-      o, ctx, acts: {
-        amend: (asked) => deps.amending.amend(o, asked, deps.place), evidence: recording(deps, o, ctx), bringBack: bringingBack(deps, o),
-        recordMeasure: recordingMeasure(deps, o, ctx),
-      },
+      o, ctx, acts: deps.acts.actsFor(o, ctx, deps.place, (file, text) => {
+        deps.writing.mkdirSync(deps.paths.dirname(file), { recursive: true })
+        deps.writing.writeFileSync(file, text)
+      }),
       page: () => deps.page.script(o, ctx),
     })), body: undefined }
   }

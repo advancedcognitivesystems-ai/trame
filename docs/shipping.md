@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: measure.error !== undefined (src/code/commands/measure-records.ts:38, never the way not written), counts.any(actors) && !actors.includes(by) (src/code/commands/measure-records.ts:39, never the way not written), b.asked (src/code/commands/measure-records.ts:45, never run), unwrittenLeft (src/code/commands/measure-records.ts:46, never run) | [A measure recorded](#MeasureRecording) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: trigger.options (src/code/commands/program-person.ts:18, never the way not written) | [Who a program is given](#ProgramPerson) | to be assigned |  |
-| warning | `branch-untested` | 6 branches the scenarios do not run each way: play the case that takes the way left: read(join(root, layout.configuration)) (src/code/commands/run-plan.ts:48, never the way not written), relative(base, to) (src/code/commands/run-plan.ts:56, never the way not written), component (src/code/commands/run-plan.ts:67, never the way not written), s.stage === PipelineStage.check (src/code/commands/run-plan.ts:75, never run), values.isText(run) (src/code/commands/run-plan.ts:86, never run), s.stage === PipelineStage.produce && s.path !== undefined (src/code/commands/run-plan.ts:95, never run) | [The plan of a run elsewhere](#ShipmentRunPlan) | to be assigned |  |
+| warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: read(join(root, layout.configuration)) (src/code/commands/run-plan.ts:48, never the way not written), reading.existsSync(dir) (src/code/commands/run-plan.ts:52, never run), relative(base, to) (src/code/commands/run-plan.ts:56, never run), component (src/code/commands/run-plan.ts:67, never the way not written), s.stage === PipelineStage.check (src/code/commands/run-plan.ts:75, never run), lib !== undefined && locked(lib.home) (src/code/commands/run-plan.ts:82, never run), values.isText(run) (src/code/commands/run-plan.ts:86, never run), s.stage === PipelineStage.produce && s.path !== undefined (src/code/commands/run-plan.ts:95, never run) | [The plan of a run elsewhere](#ShipmentRunPlan) | to be assigned |  |
 
 ## Requirement
 
@@ -92,7 +92,7 @@ How trame ship fingerprints a program it assembles: the program bundled with eve
 
 Decides 1 branch of the code:
 
-- [Ship](commands.md#Ship), `src/code/commands/ship.ts:238`, Rule, `fingerprint === undefined`
+- [Ship](commands.md#Ship), `src/code/commands/ship.ts:251`, Rule, `fingerprint === undefined`
 
 - Decided by: trame
 - Rejected: The program's file alone, its bodies are imported, not written in it: g65 and g66 differed in a body, and their candidates had the same fingerprint; Each file it imports, listed, a fingerprint per file says more, but the bundle already holds them all, in the order Node.js reads them
@@ -139,8 +139,8 @@ The scenarios run 1 of the 5 branches they measure each way.
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [Measured on demand](command-scenarios.md#MeasuredOnDemand)
-- Used by: [Measured on demand](command-scenarios.md#MeasuredOnDemand), [A command of the project, or a view](commands.md#CommandOrView)
 - Applies: [What the scenarios run is measured on demand, and kept as evidence](commands.md#MeasureAsEvidence)
+- Used by: [What a person may do to a project, through the API](commands.md#ProjectActs)
 
 <a id="ProgramPerson"></a>
 
@@ -183,7 +183,7 @@ The scenarios run 6 of the 6 branches they measure each way.
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun)
-- Used by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [A library carries kinds](command-scenarios.md#KindsCarried), [A command of the project, or a view](commands.md#CommandOrView), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
+- Used by: [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [A library carries kinds](command-scenarios.md#KindsCarried), [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [What a person may do to a project, through the API](commands.md#ProjectActs), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Applies: [A version ships through the graph](principles.md#ShippedThroughTheGraph)
 
 <a id="ShipmentRunPlan"></a>
@@ -200,7 +200,7 @@ What a runner elsewhere (a service of continuous integration, a script) needs to
 - Data: 12
 - Answer: 1
 
-The scenarios run 11 of the 17 branches they measure each way.
+The scenarios run 9 of the 17 branches they measure each way.
 
 - Owner: trame
 - Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `layout` ← [Project layout](conventions.md#Layout) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.45.0/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.45.0/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.45.0/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.45.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.45.0/docs/tooling.md#StandardOptions)

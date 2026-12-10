@@ -10,7 +10,7 @@
 
 ### Trame's page, assembled
 
-`OurPageAssembled` · `src/browser.ts:30` · status: **unknown**
+`OurPageAssembled` · `src/browser.ts:30` · status: **held**
 
 Trame assembles the library's page for its environment Browser, as the command line for a machine.
 
@@ -33,7 +33,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 

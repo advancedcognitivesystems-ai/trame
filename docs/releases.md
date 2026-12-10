@@ -1391,6 +1391,28 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 157](#G157)
+- Assembled: [Generation 159](#G159)
+
+<a id="G159"></a>
+
+### Generation 159
+
+`G159` · `src/releases.ts:2368`
+
+A generation ships with what its scenarios run measured: NextGeneration requires CoverageMeasured, and trame ship gives a check's program in the engine the acts a command of the project has, so the measure is recorded
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 158](#G158).
+
+- Version: `g159`
+- Released on: 10 December 2026
+- Fingerprint: `e93aa520e95b30cf`
+- Language: the repository's, shared
+- Language archived: `81bee72845596f1c`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 158](#G158)
+- Assembled: [Generation 160](#G160)
 
 <a id="G16"></a>
 
@@ -1411,6 +1433,26 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 15](#G15)
 - Assembled: [Generation 17](#G17)
+
+<a id="G160"></a>
+
+### Generation 160
+
+`G160` · `src/releases.ts:2383`
+
+A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 159](#G159).
+
+- Version: `g160`
+- Released on: 10 December 2026
+- Fingerprint: `5facbee554138ff9`
+- Language: the repository's, shared
+- Language archived: `81bee72845596f1c`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 159](#G159)
 
 <a id="G17"></a>
 

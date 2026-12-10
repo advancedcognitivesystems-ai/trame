@@ -4,7 +4,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "04a5b826",
+    "fingerprint": "c1fca0b9",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -229,7 +229,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d42f77e864cb4b99d833e1d6a4b73d6354389e7c19dd1e4dc1d26f73851b6918"
+    "seal": "e64eb4d4161302fa40517e565f563f5cee82bae1abf5c999dd864cf581a68485"
   },
   {
     "node": "branches.TwoWays",
@@ -258,7 +258,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "4d637f0e",
+    "fingerprint": "b6ca025e",
     "scenarios": [
       "command-scenarios.DoctorAsks",
       "command-scenarios.ProjectRepaired",
@@ -351,14 +351,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b1cba75ecf3de8d49dc1c6ecf08471b1767ab897a7131da93c3db5134b0b958c"
+    "seal": "aa21e8ded8f981cd3e167cb9b603c3e14848a26abe5b0047241598bb1b3159f7"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "91f68e8a",
+    "fingerprint": "bf01ffe7",
     "scenarios": [
       "command-scenarios.AdvanceInMemory"
     ],
@@ -793,14 +793,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a944240ede22cf4470e7c9f5be24485007d6e3ce2a41017bf19bba67be3c4734"
+    "seal": "b73311fced37f8df1046571aacecca586baab78217228cb2f06988453e1e4804"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d3c6443b",
+    "fingerprint": "f876e3f6",
     "scenarios": [
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
@@ -824,8 +824,7 @@
       "judgment/scenarios.JudgedStrictly",
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 7,
     "ran": [
@@ -880,14 +879,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c07576e0754e703a1c362f7d1b32123ee521096adc75e3cc78b33a586055a75e"
+    "seal": "6ff05291ebd2c5dc942110fdd5d95a85811e3aa3dffe1ffab72c3b86bf5d5ee1"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b4cdf8a7",
+    "fingerprint": "27abb72a",
     "scenarios": [
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
@@ -911,8 +910,7 @@
       "judgment/scenarios.JudgedStrictly",
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 16,
     "ran": [
@@ -1080,14 +1078,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f1bae76bd4298def0921f22db5944b470e92fe9454b5d35cb1a9bd09304e897c"
+    "seal": "e6a21de0b090cdd99de20b5c7ce57108b9a23e16d9e070ad212a39909f5a3b5e"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "08622eda",
+    "fingerprint": "904a030c",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -1097,12 +1095,34 @@
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
-    "value": 4,
+    "value": 5,
     "ran": [
       {
         "line": 38,
@@ -1156,8 +1176,10 @@
       {
         "line": 73,
         "column": 10,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          75
+        ]
       },
       {
         "line": 74,
@@ -1218,18 +1240,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a4e268cd11dec874ccd279c438e43a705464a422321ed8c180b96ee3a29527a4"
+    "seal": "6ee90a9f5ff87c3f2053d63189b126c6e480520af7d5364a461e563448ece6c4"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b82648f2",
+    "fingerprint": "96f8d22a",
     "scenarios": [
       "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt"
+      "command-scenarios.PackagesUpgraded"
     ],
     "value": 3,
     "ran": [
@@ -1318,144 +1339,166 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ba516e5f9d384638a5203e72d69376259369b94d59afafb0c36660714dd9c2f3"
+    "seal": "c9005b0bce6d822b90765b4a009f59189945096c9403a44f33306c4096e63af6"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5bcc04df",
+    "fingerprint": "f6ca2172",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun",
-      "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectRepaired"
     ],
     "value": 6,
     "ran": [
       {
-        "line": 122,
+        "line": 66,
         "column": 14,
         "run": "both",
         "left": []
       },
       {
-        "line": 123,
+        "line": 67,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 126,
+        "line": 70,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 131,
+        "line": 75,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 135,
+        "line": 79,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 141,
+        "line": 85,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 142,
+        "line": 86,
         "column": 16,
         "run": "both",
         "left": []
       },
       {
-        "line": 142,
+        "line": 86,
         "column": 79,
         "run": "never",
         "left": [
-          143
+          87
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 143,
+        "line": 87,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 146,
+        "line": 90,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 149,
+        "line": 93,
         "column": 14,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 164,
+        "line": 108,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 171,
+        "line": 115,
         "column": 6,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 172,
+        "line": 116,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 182,
+        "line": 126,
         "column": 19,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 185,
+        "line": 129,
         "column": 103,
         "run": "never",
         "left": [
-          186
+          130
         ],
         "unwrittenLeft": true
       }
     ],
     "signature": "attribution",
-    "seal": "ee410f2845bf79e71381a76687e52aed7d26cf402ae5c67a6855bd8f9343b54a"
+    "seal": "20944c88e13872ef7c5d1b37d843cf1de1256fb890d8c3d1f6fe20cb5c7aa6f4"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a318a506",
+    "fingerprint": "17477132",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 8,
     "ran": [
@@ -1544,14 +1587,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "424e8d1f70fb8c01430783e485d7584afe6b09d40208a5473c335e056c0f17a8"
+    "seal": "ec5ee4718eae19a5d129e06d9965dc57f1346a6144c628675ab95981ed38bb67"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "dc6d01b9",
+    "fingerprint": "950a94bf",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -1594,7 +1637,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "afdc74d4e2831afdd0fdf5566375ed5546ae038a323069bfe33368a4ea19ef09"
+    "seal": "58c379228b791e4279ae452a09999b2b2eef9449d7b54f8f9ccfeaf95f3277f1"
   },
   {
     "node": "commands.EvidenceBringing",
@@ -1663,13 +1706,36 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ddee3fcc",
+    "fingerprint": "b2952a6d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 14,
     "ran": [
@@ -1909,7 +1975,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3cfd0ad5e80fe4013ba12093b1fc211e9ed1edb2b2bc80bdd0244d9a12097a25"
+    "seal": "becea2cb8b19531c13fa5fcef0214b14b9263a848ec651a7dafa4f5a12e3e216"
   },
   {
     "node": "commands.ExampleRewriting",
@@ -1994,7 +2060,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "21807a77",
+    "fingerprint": "37c6ad27",
     "scenarios": [
       "command-scenarios.ExamplesMet"
     ],
@@ -2072,19 +2138,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "870e98916f1ba57a080ec8b5a2ff599667634c72f3ffd696b2133e56f07f5a10"
+    "seal": "37725d8f71b2f2a41ef94a680a91187fa3676f922c1f670666a704884356e30a"
   },
   {
     "node": "commands.Help",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d0aec612",
+    "fingerprint": "f2754b74",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun",
-      "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectRepaired"
     ],
     "value": 6,
     "ran": [
@@ -2138,14 +2203,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "734640021e070609f41a55a09005bd6aca7aeb423bac98326f4e9bc37e7eea74"
+    "seal": "131252a203e509fdf9c921b28c3332119ff0464fe0b7c6f76d94d95d607492b1"
   },
   {
     "node": "commands.Init",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "667d45e5",
+    "fingerprint": "979b25b3",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -2308,16 +2373,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "799d4afeeb55fa9e8b66ad0074dfb8a195a4f8f15d03a1aeea7aad7d6ad8804d"
+    "seal": "60cda34164ed567febc2eb4eccc1e0ef8386703072232b5d7fa38555b4d97911"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5fd0f3a4",
+    "fingerprint": "532083d4",
     "scenarios": [
-      "command-scenarios.MeasuredOnDemand"
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded"
     ],
     "value": 0,
     "ran": [
@@ -2329,14 +2396,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "458ccea206058ec3a4d040556c9271575b3cb0af20be57a1eb020780d84c9489"
+    "seal": "ef198732cbfcea884c1b4c2dd55160789fa28134291c4a127f4524d4237235b7"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ec9834d9",
+    "fingerprint": "6b794308",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -2388,7 +2455,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -2762,14 +2828,65 @@
       }
     ],
     "signature": "attribution",
-    "seal": "672adf666298c64d950148d86031e5a326a399af63d52fdfd8aa596323e653c3"
+    "seal": "d694fae734ebf296bb9e9faa73275d7fb98287e2b7ff3be1bbf53c0d4bfbc4bf"
+  },
+  {
+    "node": "commands.ProjectActs",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "2c1400a7",
+    "scenarios": [
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded"
+    ],
+    "value": 4,
+    "ran": [
+      {
+        "line": 43,
+        "column": 12,
+        "run": "never",
+        "left": [
+          44
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 51,
+        "column": 12,
+        "run": "never",
+        "left": [
+          52
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 52,
+        "column": 12,
+        "run": "never",
+        "left": [
+          54
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 63,
+        "column": 12,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      }
+    ],
+    "signature": "attribution",
+    "seal": "828a6099217ba2ddc5529ad5bed021d880e1e2ce22a13fd05bc224c533dbc456"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6c29ce24",
+    "fingerprint": "17c8d311",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -2790,6 +2907,7 @@
       "command-scenarios.ProjectRepaired",
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.ShipmentsRun",
+      "command-scenarios.StagesShipped",
       "scenarios.GraphLikeBefore"
     ],
     "value": 1,
@@ -2869,22 +2987,44 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f208da2aeef235c72609d82cd53c13f50907667a4f1f560611e075aab616b3f3"
+    "seal": "22ebf129c3ded302f159dfcd4a77a7632462e290e469011a446f252c2c834095"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "839260a2",
+    "fingerprint": "3ab00ce4",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 7,
     "ran": [
@@ -2953,14 +3093,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "07b95e85ba0c88f9d2d581e682acf60ed65c0859ed08ba73627090388e481be8"
+    "seal": "cbc36db0ad8124cf9acedaa9bf968f5915b6d272773f66746c5835ee6fd1575d"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5fe156c0",
+    "fingerprint": "1d078d3e",
     "scenarios": [
       "command-scenarios.DeclarationsPublished",
       "command-scenarios.PublishedValueChanged"
@@ -3000,20 +3140,43 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b82f3b3b8ee2c6ed34d327c357b0259a083090238a90be9fd85515145fb4cc7e"
+    "seal": "30458308d8fb160942cc26003d4b798717585fda5cc11ca4bcb584df2bc0b613"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "07005459",
+    "fingerprint": "719b1ca8",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 0,
     "ran": [
@@ -3067,14 +3230,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "62a6b9d8471e4ee6e03aed58733b82ef10580a3cb066e316e79a5628092cca46"
+    "seal": "ed9f195d450763b0a0abb1ce241536f2d5f091536b571929771f1d2dba677bf8"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "c9c61303",
+    "fingerprint": "e2270ee6",
     "scenarios": [
       "command-scenarios.ProjectStarted"
     ],
@@ -3115,19 +3278,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "87015426b1a0b0dc89a3f0c3c09be1b0e83ee0d447b75047e536bc47c0ee7ba7"
+    "seal": "e17976b7ae92bfdeae1a1c1b36f223d33bd9a60b9ebb928648d07794ff0cc497"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a2ac60e2",
+    "fingerprint": "e5493d59",
     "scenarios": [
-      "command-scenarios.RegistryFilled",
-      "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.RegistryFilled"
     ],
     "value": 4,
     "ran": [
@@ -3167,14 +3327,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c7387f985d7c9c41178caac8bfa549dff600f1f397a93d13ae5a6a43b5bd5d62"
+    "seal": "88e83ecd0a93891750746e337fd5d2b20741860047243684bfeb38543ce78ead"
   },
   {
     "node": "commands.Release",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5bfb412f",
+    "fingerprint": "1f3ff237",
     "scenarios": [
       "command-scenarios.LibraryReleased"
     ],
@@ -3290,18 +3450,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d6463a6a208882cf34a87332aff9d49175152a0e6458b082b14aba0582b5cb23"
+    "seal": "d03b6e0360ccbcc3f41af9b41a7cd1df367a963a72016984bbf13bee9ddd4e4d"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "364d13ba",
+    "fingerprint": "c6d5aeac",
     "scenarios": [
       "command-scenarios.ProjectCommandRun",
-      "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectRepaired"
     ],
     "value": 3,
     "ran": [
@@ -3340,14 +3499,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e3ebc5388322511acc53b04812d0e8d68bf123cec211419f16abbb8c809246f4"
+    "seal": "c4fb4a8bbaecbff549e30a41b11df132672af168dd8a36256e55b65e4948f40d"
   },
   {
     "node": "commands.Run",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1f5c1504",
+    "fingerprint": "88a7dc6b",
     "scenarios": [
       "command-scenarios.ComponentRun"
     ],
@@ -3363,51 +3522,66 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ba9a24386a0dbe2ff40523c783fe7b8423a726fb8b4c4e1339112ef71ce34afe"
+    "seal": "6395b9f547b0f5a7cb6ce89d3bc2d7fedd9a844782d6e7c387e7bc21e89c634f"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "f0d557aa",
+    "fingerprint": "66cfad3d",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
-    "value": 28,
+    "value": 27,
     "ran": [
       {
-        "line": 85,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 88,
-        "column": 46,
-        "run": "one-way",
-        "left": [
-          89
-        ]
-      },
-      {
-        "line": 89,
+        "line": 90,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
         "line": 93,
-        "column": 17,
+        "column": 46,
         "run": "both",
         "left": []
       },
       {
-        "line": 108,
+        "line": 94,
         "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 98,
+        "column": 17,
         "run": "both",
         "left": []
       },
@@ -3418,68 +3592,67 @@
         "left": []
       },
       {
-        "line": 116,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
         "line": 118,
-        "column": 21,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 119,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 121,
-        "column": 27,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 122,
-        "column": 48,
-        "run": "never",
-        "left": [
-          123
-        ],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 123,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 129,
-        "column": 39,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 130,
         "column": 6,
         "run": "both",
         "left": []
       },
       {
-        "line": 139,
-        "column": 8,
+        "line": 121,
+        "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 140,
+        "line": 123,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 124,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 126,
+        "column": 27,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 127,
+        "column": 48,
+        "run": "never",
+        "left": [
+          128
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 128,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 134,
+        "column": 39,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 135,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 144,
         "column": 8,
         "run": "one-way",
         "left": [],
@@ -3493,38 +3666,32 @@
         "unwrittenLeft": true
       },
       {
-        "line": 147,
+        "line": 150,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 153,
+        "line": 152,
+        "column": 8,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 158,
         "column": 17,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 154,
+        "line": 159,
         "column": 16,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
-      },
-      {
-        "line": 171,
-        "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 173,
-        "column": 22,
-        "run": "both",
-        "left": []
       },
       {
         "line": 176,
@@ -3535,50 +3702,31 @@
       },
       {
         "line": 178,
+        "column": 22,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 182,
+        "column": 8,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 191,
         "column": 96,
         "run": "never",
         "left": [
-          179
+          192
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 184,
+        "line": 197,
         "column": 11,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 192,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 197,
-        "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
-      },
-      {
-        "line": 203,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 204,
-        "column": 8,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 204,
-        "column": 71,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
       },
       {
         "line": 205,
@@ -3587,147 +3735,158 @@
         "left": []
       },
       {
-        "line": 207,
+        "line": 210,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 209,
+        "line": 216,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 212,
+        "line": 217,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 217,
+        "column": 71,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 218,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 220,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 214,
+        "line": 222,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 225,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 227,
         "column": 81,
         "run": "both",
         "left": []
       },
       {
-        "line": 220,
+        "line": 233,
         "column": 46,
         "run": "both",
         "left": []
       },
       {
-        "line": 220,
+        "line": 233,
         "column": 78,
         "run": "both",
         "left": []
       },
       {
-        "line": 224,
+        "line": 237,
         "column": 10,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 228,
+        "line": 241,
         "column": 12,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 234,
+        "line": 247,
         "column": 24,
         "run": "both",
         "left": []
       },
       {
-        "line": 237,
+        "line": 250,
         "column": 8,
         "run": "both",
         "left": []
       },
       {
-        "line": 244,
+        "line": 257,
         "column": 17,
         "run": "both",
         "left": []
       },
       {
-        "line": 252,
+        "line": 265,
         "column": 31,
         "run": "both",
         "left": []
       },
       {
-        "line": 252,
+        "line": 265,
         "column": 104,
         "run": "both",
         "left": []
       },
       {
-        "line": 256,
+        "line": 269,
         "column": 96,
         "run": "never",
         "left": [
-          257
+          270
         ],
         "unwrittenLeft": true
       },
       {
-        "line": 261,
+        "line": 274,
         "column": 38,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 262,
+        "line": 275,
         "column": 20,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 263,
-        "column": 91,
         "run": "both",
         "left": []
       },
       {
         "line": 276,
+        "column": 91,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 289,
         "column": 61,
         "run": "both",
         "left": []
       },
       {
-        "line": 278,
+        "line": 291,
         "column": 20,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 280,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 281,
-        "column": 6,
-        "run": "both",
-        "left": []
-      },
-      {
-        "line": 283,
-        "column": 35,
-        "run": "never",
-        "left": [
-          284
-        ],
-        "unwrittenLeft": true
       },
       {
         "line": 293,
@@ -3736,78 +3895,99 @@
         "left": []
       },
       {
-        "line": 301,
+        "line": 294,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 296,
+        "column": 35,
+        "run": "never",
+        "left": [
+          297
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 306,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 314,
         "column": 25,
         "run": "both",
         "left": []
       },
       {
-        "line": 301,
+        "line": 314,
         "column": 88,
         "run": "both",
         "left": []
       },
       {
-        "line": 306,
+        "line": 319,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 316,
+        "line": 329,
         "column": 4,
         "run": "both",
         "left": []
       },
       {
-        "line": 323,
+        "line": 336,
         "column": 10,
         "run": "one-way",
         "left": [
-          324
+          337
         ]
       },
       {
-        "line": 325,
+        "line": 338,
         "column": 10,
         "run": "one-way",
         "left": [
-          326
+          339
         ]
       },
       {
-        "line": 339,
+        "line": 352,
         "column": 18,
         "run": "both",
         "left": []
       },
       {
-        "line": 339,
+        "line": 352,
         "column": 46,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 342,
+        "line": 355,
         "column": 11,
         "run": "never",
         "left": [
-          343,
-          343
+          356,
+          356
         ]
       }
     ],
     "signature": "attribution",
-    "seal": "d6529ad83de011fa23e591b14cedf6ac30d96369340ed070f865d4ef4f3c55a8"
+    "seal": "123971f8235ff41df1a44e8f7db20f2779c7995a6fb0d5138b86b0d07895175b"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "0c5ddab1",
+    "fingerprint": "380db047",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -4015,14 +4195,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8953bb36a301431311befa76067f321f86946c78be3b515ce7cf0a565c2e4cc2"
+    "seal": "45874debfc379bd93b822b9e5817d3dd84fa7b2e6683e950ccca30a248e5cf6b"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "068ebe3e",
+    "fingerprint": "2486f974",
     "scenarios": [
       "command-scenarios.LawsTested"
     ],
@@ -4054,17 +4234,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1de842620f99c5c5462b209517f207be404dd6bfdb225df4db97d2acc75afe43"
+    "seal": "38c5f733617f6cd0608f745500443818a51779a6d052e26e39946ab8c5a3c40e"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "58692dc4",
+    "fingerprint": "786175ff",
     "scenarios": [
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt"
+      "command-scenarios.PackagesUpgraded"
     ],
     "value": 9,
     "ran": [
@@ -4156,14 +4335,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "afe5c91b36f3de91058e4d7e4039c4e47b8bcc5439d7304e9d1ecfc0ae79b0ce"
+    "seal": "c39a83f2fbfdf474b13f58730b67eeb4c97d1f0347a61e37ca7d83ed9185c6f3"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2ca66e42",
+    "fingerprint": "bc99b2fc",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
@@ -4326,21 +4505,43 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a24a2e37e49437ec32d68e7e11e9868c1a45ba458bc45df6a2bea2df73fe697a"
+    "seal": "4fb4738f965e2a7a65aab3a87fc36b46a341619ba246cdeeb08d04cf1e8a440d"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d9b6122a",
+    "fingerprint": "2169f908",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.PageDelivered",
       "command-scenarios.ProgramsGivenThePerson",
-      "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 0,
     "ran": [
@@ -4352,14 +4553,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ba6f63153919bc240e3b464f2dcdaef014cbdf4c4d2bb1ad77401e8d7c88b614"
+    "seal": "36002c00722e0d81ebb10a7186102986951c873c6f81323e4db2da9aa67e2abc"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ce31b5b3",
+    "fingerprint": "9d8ffab5",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4375,14 +4576,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "aa189eb5cfb0b99eadb84f41188bfede0bf4b38e88769ffed2a03899cbff5785"
+    "seal": "1ccdbb51e9c46f5da38af6d2c260a9dd69a53a8111e0d26b9016860a7cfb7443"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5964afb7",
+    "fingerprint": "ad1195b1",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4397,14 +4598,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8432f8a4fa36c81046493bbd866a1f24868564b53bcae8f03814cc9c2c6a607b"
+    "seal": "f34bed02269294ad293f82c2f701fcc17ce55b7364d17abadf38cbbe78f75562"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "435de45f",
+    "fingerprint": "411996d9",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4418,14 +4619,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7be574ead6904d3f145b22de3dd1cfe92295d6f684045bd95c314f2dda7a74bd"
+    "seal": "49f1758f84f7aa2782a48b203d494f1ba216fde085cc5c268fa243973ea05290"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "03d12ce5",
+    "fingerprint": "67868b03",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4440,14 +4641,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f7d496939be0b0432462139b5eb7d5ae24a0a8d5ba69ef9d74104df5974dc20d"
+    "seal": "5959f8e123f99460428a60cf0c8fbdb6772adea167629970350389a94d1be1b2"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "cfbb3303",
+    "fingerprint": "34705d25",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4462,14 +4663,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1365830f0ca2ae870e6e61440f9e7c8a74d847261237a80ae3c02562f4d531f8"
+    "seal": "9b2985240508af5cfe88aa14bc9e42df8633bc473efea3f88eba76917b806549"
   },
   {
     "node": "documents.VisibleText",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "efcd942c",
+    "fingerprint": "2970f2d3",
     "scenarios": [
       "scenarios.DocumentWords",
       "scenarios.EngineReckons",
@@ -4515,14 +4716,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ebf62365735e60603c45ebd865fac7aa1abb866c80edb6c0654b457cf9bbfdae"
+    "seal": "c79a2b1598dbf680dd62674b0ee6fc24cac8dde67d8446da9b537f2a96885812"
   },
   {
     "node": "engine.Assembly",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b81db2dd",
+    "fingerprint": "f685af8a",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -4532,12 +4733,35 @@
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
+      "scenarios.BranchesClassed",
+      "scenarios.CompileExample",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
       "scenarios.KindLaws",
@@ -4903,14 +5127,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3250247c8f21b89aa4fbf774e0e70e718cc8681f12b9b6cdc6ef2a33dae9dea2"
+    "seal": "3f51638d11cad25e8cba851b3146a06c61bb43e5ad71235a552e2c7be74dc2b0"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5e556ed1",
+    "fingerprint": "70bb905d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -4961,7 +5185,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -5733,14 +5956,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "46e0d2ca19985eb69749e67cd778d9ef7bc8cbb0c3bd990c3b458245ed06a94f"
+    "seal": "3d9be613948910aadf3e8d371ca5ce28a4b1ae081eb348baf44e861546dcbeaa"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "eb3adc01",
+    "fingerprint": "d9113dfe",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -5821,7 +6044,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 56,
+    "value": 54,
     "ran": [
       {
         "line": 280,
@@ -6039,10 +6262,8 @@
       {
         "line": 514,
         "column": 21,
-        "run": "one-way",
-        "left": [
-          515
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 515,
@@ -6053,10 +6274,8 @@
       {
         "line": 516,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          517
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 518,
@@ -7859,14 +8078,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "168ab03d448bd2eb7c597248ac79f4ea1a7ab0759c79e6e472548dc3d39a4440"
+    "seal": "4b80590e59a3f9424cd7fc541af15e43eeb9490e7801c7b847c8fb0daf7fca29"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9cd1cdb9",
+    "fingerprint": "63c43d85",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -7905,7 +8124,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "59b410018fe38c8e69fd4cbcf5dd6f4f236fdbeef6b07651799065dab27d633f"
+    "seal": "d466668116575a2a09cb4c088c14ad00516427971e516b8c2c4d1f72e81e10de"
   },
   {
     "node": "engine.DateBundle",
@@ -7970,7 +8189,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6832bd71",
+    "fingerprint": "580bbde3",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -8115,14 +8334,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b4f8c17100539217a7cf2bd6fd30eb3d246c56c7bee94eca5658ce7d82a0fb06"
+    "seal": "3511bc0530a0687af75ba5e091888ed8796beac1f48eac40e4f52fbdbd4f3339"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ffe0b306",
+    "fingerprint": "fa0659c5",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8186,14 +8405,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0240004c158163a5e9f8b39bbe4e7bc2c0d5c3178a4c0f95ec50ee0b40f13695"
+    "seal": "28c5b380372bdfb2944a5083659101814210d65c65d16767ce9cbe901dac6321"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "e8d8e742",
+    "fingerprint": "0b01f53b",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
@@ -8232,7 +8451,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -8262,28 +8480,28 @@
     "value": 3,
     "ran": [
       {
-        "line": 22,
+        "line": 25,
         "column": 8,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 22,
+        "line": 25,
         "column": 71,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 22,
+        "line": 25,
         "column": 72,
         "run": "one-way",
         "left": [],
         "unwrittenLeft": true
       },
       {
-        "line": 24,
+        "line": 27,
         "column": 6,
         "run": "one-way",
         "left": [],
@@ -8291,14 +8509,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8b8a9468825952d5dcd8c69195b4bbb222fe0a4e39950bfbe91dbb9e00f5a15e"
+    "seal": "3cf4d13d3dc67d495cf3abd3b1d962493d36dd9ea9239252a779aca793998478"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a2dec060",
+    "fingerprint": "78fc277f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8379,7 +8597,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 24,
+    "value": 22,
     "ran": [
       {
         "line": 159,
@@ -8440,10 +8658,8 @@
       {
         "line": 220,
         "column": 54,
-        "run": "one-way",
-        "left": [
-          221
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 227,
@@ -8638,10 +8854,8 @@
       {
         "line": 386,
         "column": 45,
-        "run": "one-way",
-        "left": [
-          387
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 387,
@@ -8798,8 +9012,10 @@
       {
         "line": 500,
         "column": 14,
-        "run": "one-way",
-        "left": [],
+        "run": "never",
+        "left": [
+          501
+        ],
         "unwrittenLeft": true
       },
       {
@@ -8814,8 +9030,10 @@
       {
         "line": 509,
         "column": 69,
-        "run": "one-way",
-        "left": [],
+        "run": "never",
+        "left": [
+          510
+        ],
         "unwrittenLeft": true
       },
       {
@@ -8879,14 +9097,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d18a97bb20aa8a7de68d36051d278053e3060215e74d39322f40ddfae8af783c"
+    "seal": "e012051be8e74d708048bac56783b288a22c7eebd56f362f8025d4b371792e40"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "891e2057",
+    "fingerprint": "dadcfed6",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9005,14 +9223,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d2a21bd388e0b2512c83ca192602760dbf976b40a2adb44df2cf2ce419dde84e"
+    "seal": "eecfacdea6c0dc8783f01d149363d9033d8085c45762ee8e0b98106a51c3b65b"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b488cbf6",
+    "fingerprint": "458a6a1a",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9063,7 +9281,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -9609,14 +9826,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "323d56acf874843389d41bd40e5fffaaf27fcd08831066cd8a47a60d3469e458"
+    "seal": "b975004e2bf647096c41e7fcca11591c9ea4585df85ef610816aa271400aa365"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9c78c9ed",
+    "fingerprint": "432eb001",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9667,7 +9884,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -9848,14 +10064,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ee2331dc365c3a5b9c9ee54257b8231f76d45c41d094a3f016540ce025621866"
+    "seal": "c7fa4ccac46e592a41e8b2a091bcd1dc8771f51543afcc21f9a3a55ff61b68fb"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "17870119",
+    "fingerprint": "4a247561",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -9891,7 +10107,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -10030,14 +10245,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e6e62cacbf70a836b8006e4bf1ca9ef11d49be40a6c21e55413834475e042154"
+    "seal": "093c65d7cbb18116d58f4c56d2c2e4edcea8b3358fb8b41325c3ea66fcc08621"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a17f54c6",
+    "fingerprint": "38a9a281",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10072,8 +10287,7 @@
       "judgment/scenarios.JudgedStrictly",
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 4,
     "ran": [
@@ -10130,14 +10344,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e66304e0ab3b5a6bb1889398f5ba19a701ad26a699d558eead55fc0f01276595"
+    "seal": "41d1188b6a6d1b600426e3fb150da9eea48e4362ac1b4570ac5672a78057562d"
   },
   {
     "node": "engine.Project",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "4077ddbc",
+    "fingerprint": "049fed6e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -10296,14 +10510,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "260ec7125d0b34f5c44b9cc6e5910101c4d6d4535dfd16028c6cb718eb858186"
+    "seal": "a1829a79c6fd1f3050391133844d41dc49bf03b3c7cdc2b48f95203075371cee"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "408907c7",
+    "fingerprint": "41b61b1e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10318,15 +10532,12 @@
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.LibraryReleased",
       "command-scenarios.ManifestWritten",
-      "command-scenarios.PageAsTheProjectAssemblesIt",
+      "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.PublishedValueChanged",
-      "command-scenarios.RegistryFilled",
-      "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.CoverageOfTheSmallProject",
@@ -10350,7 +10561,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.BranchesClassed",
       "scenarios.CompileExample",
       "scenarios.GraphLikeBefore",
@@ -10419,14 +10629,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "83906a57be447f71baaa2afd575cc3ee68d23818ce595af289ea1527acb3442a"
+    "seal": "61f9919878f35d91e375d8baa48733688c92564072fcc34839aba57ecc5d3192"
   },
   {
     "node": "engine.References",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "37d751ae",
+    "fingerprint": "02986b11",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10562,14 +10772,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fc2b5cdd0ccae2250fe2c7271c265322dedf33b007c671c140e664fbe2ef3b66"
+    "seal": "9ca18f20fbb1b17ea09652d80f287aa636af8fd9a833d47e7b93e858f1c6e5e4"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a49b13bd",
+    "fingerprint": "35e41ee1",
     "scenarios": [
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
@@ -10599,8 +10809,7 @@
       "judgment/scenarios.JudgedStrictly",
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 0,
     "ran": [
@@ -10708,14 +10917,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "803255b7bdc403ea4daa526c64462c4444d2bf2899b54a0a0971e8b1fa826448"
+    "seal": "36c16bdfe52703eb82de6b2fd7a6f90353e8714afd11822407c527d05b729064"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "36b7dc24",
+    "fingerprint": "94ebfc3b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -12197,14 +12406,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "40b956d66504755dc4ca9b8d39c8035b5b9c7a4d84b9089298104bda3f39d55d"
+    "seal": "113e13f69a9ab35ff491cfce9fdf37e53941e8380f26ba59af51eb70d208f3c6"
   },
   {
     "node": "engine.Views",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "1d8ea7f7",
+    "fingerprint": "1eeb0b7b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -12255,7 +12464,6 @@
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -12487,14 +12695,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1201fa9c565ac865cfa15e2fec71ad424bc4ba7f4e8462e15619f01e921d3d13"
+    "seal": "b40560c197afe3a9f7afefc499ca1d77ac5764f271e217f8b5f2b6e16c6875e9"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2ac4dc79",
+    "fingerprint": "c630599b",
     "scenarios": [
       "command-scenarios.EngineApiGiven"
     ],
@@ -12526,14 +12734,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5cf0624bad9da6947d3d5fbf0b946a6eccb72fdd8f3d16d5ebb6921f051aa521"
+    "seal": "25294f300cdce0fe1def417552885e1e590d01e20db4c766815a6ea85aa36f41"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "df626023",
+    "fingerprint": "9115d791",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -12882,14 +13090,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cf9ff5c3ac93a84c418b59732305ee7aa5909eaa7aee4642776bedbbbb956acf"
+    "seal": "4554fef2c3f07fd92b4172a99b39c3e2dd5eddd1ce48a7dab01355c043328965"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "c33fa543",
+    "fingerprint": "0eeb1a06",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased"
@@ -12960,14 +13168,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9390838d563b54d51b516ea5c31284ff2c687673d8f4893071b623406f88c73d"
+    "seal": "760249e2544fa0263808e1ebf63dc1720ec94c3cb8fe2f016a169366106e72b5"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ad1b493f",
+    "fingerprint": "aced4da0",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13182,14 +13390,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "88ca4306fd7a5352f2a71905768ccb58e495b68d964abccab8ff05f0959010ca"
+    "seal": "ba8dd1ed3459d52843085b46f18a1e7e8658fe823277ccd57aa058b85465522f"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "b7f4ad7e",
+    "fingerprint": "6c9159e1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13306,14 +13514,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0619bd6fc770b64041482a9d6f7ad2080f2bf1a74d368bf3f4af2f4e7b214048"
+    "seal": "a3fe9d4bb4b2fc2e78580da274b295b688a7db48827a636c7d1fa282639e03c7"
   },
   {
     "node": "platform.ExampleProcess",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "4d58e78a",
+    "fingerprint": "44d11082",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.ComponentRun",
@@ -13404,14 +13612,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d7886b537a597754a45d6d58c1623b97648511b4d113de8972d09fb5fe86279e"
+    "seal": "211eddc6604f80830d24a184e7425683d6dbb51ba14697720407bb8fc19fa70e"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "fb65be7e",
+    "fingerprint": "bbcf8893",
     "scenarios": [
       "command-scenarios.ValueAmended",
       "commands/scenarios.BuildWritesTheDocuments",
@@ -13435,8 +13643,7 @@
       "judgment/scenarios.JudgedStrictly",
       "judgment/scenarios.RecordsSealed",
       "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 1,
     "ran": [
@@ -13491,14 +13698,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e6240f855b46ceb7e9580fb121994fb0823c8b3c00e4192837b00d7425fb16b9"
+    "seal": "9ddd2132b62b14b19babca2a81fe6224745b0ada6abbf8b65a4abd649c5369fb"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "2ce6d015",
+    "fingerprint": "b6e99287",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13622,14 +13829,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4d50a54bbd7ee58f73912a91a25787039bd2f0c37f658b77a5ee8c4b80f65b37"
+    "seal": "e8be29b9c06d63c991ffd514f33f825d9b959aa55c2e7093d396cbd64d46df3f"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "575296cf",
+    "fingerprint": "6f4640c3",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased",
@@ -13703,14 +13910,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dd6d36f5ca2c742abbc66f9eb20748e5cf21e6e31bef7b35694540dc28aa86ca"
+    "seal": "93890095b9273c295722ff13d9baab89cac66bc2c9d2b656c0787ee81d7b84ea"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "ca97d643",
+    "fingerprint": "8abd40e1",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13987,7 +14194,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "419ce1358e88b2e55dbbaba87548d2e76976ca642b5e4e12dc31e24e6501276e"
+    "seal": "c3cf7d2ce06755ccdd0ed77642ee6bb9701994122c2282b509e9e619da11847b"
   },
   {
     "node": "platform.NodeCommandLine",
@@ -14082,7 +14289,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "0310ab04",
+    "fingerprint": "8c892936",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14186,14 +14393,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a4b34f1f66db22bbdbc59a0f51e8f6e6afb00256d94dfcad4c2c6716cf62a1a8"
+    "seal": "4c979a06e8ed7b9529118ff3b848b529355d1483bdcd0e82916ea441ee63f5ed"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "86cfacc8",
+    "fingerprint": "b716f5f7",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14380,14 +14587,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f2c7ae79fea203f3026bc0a49a6d740d90a3050e8a9079d0732c3f33157d298c"
+    "seal": "401e6bc00d5bc899150dc59e228ce466bb95aa73398ae34981d6f1130d6547dd"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "6104f781",
+    "fingerprint": "a405e9c2",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
@@ -14601,14 +14808,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9ecff1e827c6189c02cd9c825e36d65a218b5a06aaf883418cabfabf78a81bb1"
+    "seal": "c95dbb4a36ea2a02e5411f3f13e021dbcdc25a63f6bed3b0d890ee691d233c81"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "a0fb2166",
+    "fingerprint": "db9006d4",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14744,7 +14951,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0b215317a27d266643e0bcd2ee2cc86c282808df29e02fbf56fd8135c181d6ae"
+    "seal": "eac7ae33cb910daed38522994f6889753539b34912d473c62a8bde6e31b517f6"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
@@ -14939,20 +15146,20 @@
     "value": 0,
     "ran": [
       {
-        "line": 809,
+        "line": 822,
         "column": 21,
         "run": "both",
         "left": []
       },
       {
-        "line": 814,
+        "line": 827,
         "column": 55,
         "run": "both",
         "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "a6121e26f6b471b9f959e9883ef56063629330755de4248d1398656ff1ff99d7"
+    "seal": "144c59e294665b2671e99a56a1237256f0d51e495ceea0cc865615617b05d7f3"
   },
   {
     "node": "sdlc.OurSite",
@@ -14966,13 +15173,13 @@
     "value": 1,
     "ran": [
       {
-        "line": 690,
+        "line": 703,
         "column": 37,
         "run": "both",
         "left": []
       },
       {
-        "line": 691,
+        "line": 704,
         "column": 40,
         "run": "one-way",
         "left": [],
@@ -14980,7 +15187,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d13b6bfd7094a523fd5c6255b14f831c3065af086d2322a3836caa5030be7deb"
+    "seal": "a805223c9a3edef84ab27991dcae9347d69c09e8eed485ee57e90e9f5f2f88ca"
   },
   {
     "node": "sdlc.ReadTheRepositorySettings",
@@ -15029,12 +15236,39 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "f15155cb",
+    "fingerprint": "0e49139d",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
+      "command-scenarios.PackagesAudited",
+      "command-scenarios.PackagesUpgraded",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ShipmentsRun",
+      "command-scenarios.StagesShipped",
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 4,
     "ran": [
@@ -15078,19 +15312,42 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1b13f3fb3c2a68ae1e9bb97b508b1d87063c88846d13efe7fdcd075361b5e1bf"
+    "seal": "4daea3258f7897cdb88cbf4b1f107318c74774193fe7628e584b9c664c0f5b30"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "fee1bc32",
+    "fingerprint": "d31b9c24",
     "scenarios": [
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 1,
     "ran": [
@@ -15121,14 +15378,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ba7d772cad5af82b027669729d1ce4878191be61cc222d0bbaaf6a546008e06d"
+    "seal": "f25e777c7c66f6cd7e4825204e5f4014b51c3c7bf4af214014d94718cf7dea50"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "978da285",
+    "fingerprint": "8ef603ec",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceBroughtBack",
@@ -15137,7 +15394,30 @@
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.CoverageOfTheSmallProject",
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument",
+      "documents/scenarios.AnswersWritten",
+      "documents/scenarios.DocumentsInThePage",
+      "documents/scenarios.DocumentsRendered",
+      "documents/scenarios.LanguageWritten",
+      "documents/scenarios.TheExplorerDraws",
+      "documents/scenarios.ThePageIsMade",
+      "judgment/scenarios.CommandsMade",
+      "judgment/scenarios.JudgedAsTheLanguage",
+      "judgment/scenarios.JudgedStrictly",
+      "judgment/scenarios.RecordsSealed",
+      "scenarios.AddOnsInOrder",
+      "scenarios.AdmissionWrittenBeforeTheBody"
     ],
     "value": 0,
     "ran": [
@@ -15179,14 +15459,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "72b66b358e5bead1f193044b88ddb3763e3dcd342ee0d4b068395536ba85daaa"
+    "seal": "f675649632d7fd52add366e19678ab9885a9c125d533d7b014f5911868cc55d9"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "68c07dbd",
+    "fingerprint": "66d075ea",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15219,7 +15499,7 @@
       "scenarios.BranchesClassed",
       "scenarios.CompileExample"
     ],
-    "value": 6,
+    "value": 8,
     "ran": [
       {
         "line": 41,
@@ -15243,8 +15523,11 @@
       {
         "line": 51,
         "column": 35,
-        "run": "both",
-        "left": []
+        "run": "never",
+        "left": [
+          52,
+          52
+        ]
       },
       {
         "line": 53,
@@ -15255,8 +15538,10 @@
       {
         "line": 55,
         "column": 52,
-        "run": "one-way",
-        "left": [],
+        "run": "never",
+        "left": [
+          56
+        ],
         "unwrittenLeft": true
       },
       {
@@ -15296,8 +15581,11 @@
       {
         "line": 81,
         "column": 13,
-        "run": "both",
-        "left": []
+        "run": "never",
+        "left": [
+          82,
+          82
+        ]
       },
       {
         "line": 85,
@@ -15337,14 +15625,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8fd9fd15fc7dcfa7335c147835bd62014acdf79b720071644c1f57b0d7e761d0"
+    "seal": "2de89d67b3b9400b8e325b8bf55b8178d744fccedc49fe5309df3fc7ee6b5516"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "83e6700f",
+    "fingerprint": "f95e4cd0",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.BodiesReadAndChecked",
@@ -15478,14 +15766,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0c8d50e9acba42cbd5166708cb8e4f0ef4fb302ebff54f91f2cdc10a3a16faa3"
+    "seal": "431c1f577d3a0afcf7beb104ffce5e6a5d834a44aec90c49597a7edce7bd3a45"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "61d515db",
+    "fingerprint": "f9985b89",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15961,14 +16249,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a4e506230c5bc478bf7ac5f89a913e389e39bf2f55b821911ffa98d76fcc2d40"
+    "seal": "b88030f81afbe1b0a16666b3d9cb51d30829f045a5438dd3b5529f2c9d7afeeb"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "40a6c009",
+    "fingerprint": "f1517768",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -16253,14 +16541,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7c5c588382a8fb6b1bb6b9616cf87ddd132fd2ea3239119360aee79a073132c9"
+    "seal": "a587f2d1a81222375bc8e9acf492c909988bb950b236af65bdc0daf6fc3c9b78"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5ab9d088",
+    "fingerprint": "07d3d385",
     "scenarios": [
       "command-scenarios.ComponentAssembled"
     ],
@@ -16292,14 +16580,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "29b22dfd2ec0d1a0ed22727f0bbcf90c4d172acc82fe5cf68c53298f214ca7af"
+    "seal": "5e0fa3b68286ae1304206a91076f765a6dd0d7f2e976ca2982a73829694bc277"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "826bcd36",
+    "fingerprint": "dfdd1005",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -16569,6 +16857,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "35f7f3bfc29ec5efd89b64b612c0390301270d16fa67d6b8f2da685fa611f084"
+    "seal": "2efa9db13eca1ca3bfbc70f17f0cae2bb5cd3991220f8ccafbbf8e94e9b59bd5"
   }
 ]

@@ -497,12 +497,16 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   inspector); each take adds to every measure open, so a measure inside another leaves it whole. While V8 counts, no
   code runs optimized (a build took twice as long in g157) and a function compiled before it counts has no counter: since
   g158 a build counts nothing, and **a measure is made on demand** (ADR `MeasureAsEvidence`): `trame coverage --by
-  <name>` (libs/commands', which every project takes) asks the engine's API, which starts the engine again with its kept
-  command `measure` (V8 counting throughout, from before the project's code is read; a run kept with its counts given
-  back), then records what it found as sealed evidence of whoever asked (`evidence/coverage.json`, `MeasureRecords`),
+  <name>` (libs/commands', which every project takes) asks the engine's API, which starts the engine the project pins
+  again, through the launcher (g160: during an advance the generation in place measures, the candidate's own code being
+  the code measured), with its kept command `measure` (V8 counting throughout, from before the project's code is read; a
+  run kept with its counts given back), then records what it found as sealed evidence of whoever asked (`evidence/coverage.json`, `MeasureRecords`),
   each node's in place of the one before. Every build reads the measure that speaks of a node's code and of the runs of
   the scenarios that ran it as they are; code no measure speaks of awaits one (`coverage-awaited`, one warning to each
-  owner). A project that wants a current measure at each shipment requires a check that runs the command. The view
+  owner). A project that wants a current measure at each shipment requires a check that runs the command (`runs:
+  Coverage`): Trame's `NextGeneration` requires `CoverageMeasured`, so a generation ships measured; since g159 `trame
+  ship` gives a check's program that runs in the engine the acts a command of the project has (`ProjectActs`: amend,
+  evidence, bring back, record a measure), so the measure it makes is recorded. The view
   `switches` says how the scenarios ran each branch; a code node's card, how many of its branches run both ways.
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has

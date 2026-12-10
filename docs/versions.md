@@ -2,7 +2,7 @@
 
 *The releases of the components on 10 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **158 releases of 1 component; 95 releases on a language of their own**
+> **160 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,8 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 160](releases.md#G160) | 10 December 2026 | A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run | [Generation 159](releases.md#G159) | shared |
+| [Generation 159](releases.md#G159) | 10 December 2026 | A generation ships with what its scenarios run measured: NextGeneration requires CoverageMeasured, and trame ship gives a check's program in the engine the acts a command of the project has, so the measure is recorded | [Generation 158](releases.md#G158) | shared |
 | [Generation 158](releases.md#G158) | 9 December 2026 | A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one | [Generation 157](releases.md#G157) | shared |
 | [Generation 157](releases.md#G157) | 8 December 2026 | V8 measures what the scenarios run: Node.js's inspector counts each block of code, each place found through tsx's source map, measures nesting whole; a rule, a data branch or a decided flag that the scenarios run one way only is warned | [Generation 156](releases.md#G156) | shared |
 | [Generation 156](releases.md#G156) | 8 December 2026 | What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector | [Generation 155](releases.md#G155) | shared |

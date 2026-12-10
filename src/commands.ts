@@ -230,28 +230,6 @@ export const Deliver = entryPoint({
 })
 
 /**
- * Ship
- * trame ship <shipment> --by <name>: runs the shipment's pipeline as the engine computes it (the one the view of the
- * pipelines shows): builds its artefacts (and those its checks read), runs the checks a program of the SDLC makes,
- * records what they found as evidence attributed to the person who ships; compiles again, and refuses while an
- * obligation does not hold, saying which and whose (requirement "Ship only what holds"); then runs the programs that
- * deploy it, in order, and writes its dossier. --dry-run stops before deploying. The programs of the SDLC are assembled
- * for the shipment's environment.
- */
-export const Ship = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
-  trigger: command(commandNames.ship),
-  deps: {
-    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, runPlan: ShipmentRunPlan,
-    holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
-    currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
-    sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
-    reader: SyntaxReader, gnu: GnuPositions, person: ProgramPerson,
-  },
-  body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
-})
-
-/**
  * Evidence given
  * What a person gives, attributed to them, on what is there now: a check made by hand (for the artefacts as last built),
  * a review (each row of a dataset in each language, or a node as it is written), where an artefact was deployed, an
@@ -293,26 +271,6 @@ export const RecordEvidence = entryPoint({
     terminal: Terminal, messages: CommandMessages,
   },
   body: code.file<typeof import("./code/commands/evidence").default>("./code/commands/evidence.ts"),
-})
-
-/**
- * Release a version
- * Freezes a version of a library under releases/<version>: its graph, its code, and its documents written at that
- * version; links the language at the same place, so that the copy reaches it as the library does; then writes the
- * release in the library's module of releases. Refused when something is left to decide or in error.
- */
-export const Release = entryPoint({
-  owner: "trame", in: TrameCli, for: Anyone, serves: [SingleSource],
-  trigger: command(commandNames.release),
-  deps: {
-    packages: PackageSources,
-    exitStatus: ExitStatus, preparation: Preparation, layout: Layout, project: Project, machine: MachineOutputs, files: FileRendering, settled: ReleaseIsSettled,
-    names: LibraryReleaseNames, releases: Releases, records: ReleaseRecords, versions: SemanticVersioning, specifiers: NodeModuleSpecifiers,
-    reading: FileReading, writing: FileWriting, trees: FileTrees, paths: Paths, hashing: Hashing, sha256: Sha256, fingerprint: Fingerprint,
-    encodings: NodeEncodings, language: TypeScript, clock: Clock, terminal: Terminal, messages: CommandMessages, advance: AdvanceMessages, sequences: Sequences, counts: Counts,
-    drivers: Drivers, text: StringLiteral, ship: Ship, line: TrameCommands,
-  },
-  body: code.file<typeof import("./code/commands/release").default>("./code/commands/release.ts"),
 })
 
 /**
@@ -504,6 +462,62 @@ export const Run = entryPoint({
 })
 
 /**
+ * What a person may do to a project, through the API
+ * On the project a command runs for: amend a value, give evidence, bring back what a run elsewhere recorded, record a
+ * measure of what the scenarios run; each refused with what refuses it, or recorded with the writer of the command that
+ * gives them (since g159, the dispatch's until then). The dispatch gives them to a command of the project, trame ship
+ * to a check whose program runs in the engine.
+ */
+export const ProjectActs = fn({
+  owner: "trame",
+  serves: [ExecutableSpecification],
+  deps: { amending: Amending, giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, measures: MeasureRecording, paths: Paths, values: ValueTypes, file: TextFile },
+  body: code.file<typeof import("./code/commands/acts").default>("./code/commands/acts.ts"),
+})
+
+/**
+ * Ship
+ * trame ship <shipment> --by <name>: runs the shipment's pipeline as the engine computes it (the one the view of the
+ * pipelines shows): builds its artefacts (and those its checks read), runs the checks a program of the SDLC makes,
+ * records what they found as evidence attributed to the person who ships; compiles again, and refuses while an
+ * obligation does not hold, saying which and whose (requirement "Ship only what holds"); then runs the programs that
+ * deploy it, in order, and writes its dossier. --dry-run stops before deploying. The programs of the SDLC are assembled
+ * for the shipment's environment.
+ */
+export const Ship = entryPoint({
+  owner: "trame", in: TrameCli, for: Anyone, serves: [ShipOnlyWhatHolds],
+  trigger: command(commandNames.ship),
+  deps: {
+    exitStatus: ExitStatus, line: TrameCommands, preparation: Preparation, deliver: Deliver, assembly: Assembly, assembler: Assembler, sdlc: SdlcEvidence, runPlan: ShipmentRunPlan,
+    holds: ShipOnlyWhatHolds, bundler: Bundler, led: NamesLed, programBundle: ProgramBundle,
+    currentProcess: Process, projectCommands: ProjectCommands, events: NodeEvents, reading: FileReading, writing: FileWriting, paths: Paths, encodings: NodeEncodings, terminal: Terminal,
+    sequences: Sequences, counts: Counts, values: ValueTypes, engines: EngineFingerprint, messages: CommandMessages, page: ProjectPage,
+    reader: SyntaxReader, gnu: GnuPositions, person: ProgramPerson, acts: ProjectActs, place: AmendmentPlace,
+  },
+  body: code.file<typeof import("./code/commands/ship").default>("./code/commands/ship.ts"),
+})
+
+/**
+ * Release a version
+ * Freezes a version of a library under releases/<version>: its graph, its code, and its documents written at that
+ * version; links the language at the same place, so that the copy reaches it as the library does; then writes the
+ * release in the library's module of releases. Refused when something is left to decide or in error.
+ */
+export const Release = entryPoint({
+  owner: "trame", in: TrameCli, for: Anyone, serves: [SingleSource],
+  trigger: command(commandNames.release),
+  deps: {
+    packages: PackageSources,
+    exitStatus: ExitStatus, preparation: Preparation, layout: Layout, project: Project, machine: MachineOutputs, files: FileRendering, settled: ReleaseIsSettled,
+    names: LibraryReleaseNames, releases: Releases, records: ReleaseRecords, versions: SemanticVersioning, specifiers: NodeModuleSpecifiers,
+    reading: FileReading, writing: FileWriting, trees: FileTrees, paths: Paths, hashing: Hashing, sha256: Sha256, fingerprint: Fingerprint,
+    encodings: NodeEncodings, language: TypeScript, clock: Clock, terminal: Terminal, messages: CommandMessages, advance: AdvanceMessages, sequences: Sequences, counts: Counts,
+    drivers: Drivers, text: StringLiteral, ship: Ship, line: TrameCommands,
+  },
+  body: code.file<typeof import("./code/commands/release").default>("./code/commands/release.ts"),
+})
+
+/**
  * A command of the project, or a view
  * Any other word: the name of a view, or of a command of the project (E3), whose component is assembled for its
  * environment and run with the rest of the line, as trame run would. A command of the engine it does not keep is asked
@@ -516,8 +530,8 @@ export const CommandOrView = entryPoint({
   deps: {
     line: TrameCommands, exitStatus: ExitStatus, preparation: Preparation, renderView: RenderView, compiler: Compiler, views: Views,
     assembler: Assembler, projectCommands: ProjectCommands, writing: FileWriting, paths: Paths, currentProcess: Process, posix: Posix, events: NodeEvents,
-    terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, amending: Amending, place: AmendmentPlace, page: ProjectPage,
-    giving: EvidenceGiving, bringing: EvidenceBringing, sdlc: SdlcEvidence, measures: MeasureRecording, values: ValueTypes, file: TextFile,
+    terminal: Terminal, counts: Counts, sequences: Sequences, messages: CommandMessages, place: AmendmentPlace, page: ProjectPage,
+    acts: ProjectActs,
   },
   body: code.file<typeof import("./code/commands/command-or-view").default>("./code/commands/command-or-view.ts"),
 })
