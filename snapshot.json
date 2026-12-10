@@ -5293,10 +5293,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.4.0"
+        "at": "libs/judgment/releases/0.5.0"
       }
     },
     {
@@ -5387,10 +5387,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "signatures",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/signatures/releases/0.1.1"
+        "at": "libs/signatures/releases/0.2.0"
       }
     },
     {
@@ -6602,11 +6602,11 @@
       "id": "principles.EvidenceSealed",
       "kind": "adr",
       "title": "Evidence is sealed as its project chooses",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.",
-        "consequences": "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors; an agent and a runner of GitHub seal by attribution.",
+        "consequences": "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors, each their own; an agent and a runner of GitHub seal by attribution. Each merge into main checks the keys declared against those GitHub publishes (KeysAsPublished).",
         "rejected": {
           "Attribution alone, a law": "how evidence is signed is a project's strategy",
           "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing"
@@ -6874,7 +6874,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -10415,7 +10415,7 @@
       "id": "sdlc.CoverageMeasured",
       "kind": "check",
       "title": "What the scenarios run is measured",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10561,6 +10561,15 @@
       }
     },
     {
+      "id": "sdlc.KeysAsPublished",
+      "kind": "check",
+      "title": "The keys our people declare are those GitHub publishes",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "sdlc.LanguageServed",
       "kind": "obligation",
       "title": "The language serves what it says",
@@ -10597,6 +10606,7 @@
             "documents",
             "judgment",
             "access",
+            "signatures",
             "reservations",
             "poselia"
           ],
@@ -10667,7 +10677,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11074,6 +11084,11 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "signatures",
+            "dir": "libs/signatures",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -11278,6 +11293,7 @@
             "libs/commands",
             "libs/documents",
             "libs/access",
+            "libs/signatures",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -11440,6 +11456,16 @@
       "status": "held",
       "fields": {
         "owner": "trame"
+      }
+    },
+    {
+      "id": "shipping.OurKeysOnGitHub",
+      "kind": "binding",
+      "title": "Our keys, read on GitHub",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "context": "The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them."
       }
     },
     {
@@ -19630,6 +19656,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.OurKeysOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
       "from": "principles.GenerationLayer",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -23056,6 +23087,11 @@
     },
     {
       "from": "sdlc.IntoMain",
+      "to": "sdlc.KeysAsPublished",
+      "kind": "requires"
+    },
+    {
+      "from": "sdlc.IntoMain",
       "to": "architecture.Local",
       "kind": "environment"
     },
@@ -23063,6 +23099,11 @@
       "from": "sdlc.IntoMain",
       "to": "sdlc.MergeMode",
       "kind": "policy"
+    },
+    {
+      "from": "sdlc.KeysAsPublished",
+      "to": "sdlc.Maintainers",
+      "kind": "by"
     },
     {
       "from": "sdlc.LanguageServed",
@@ -23831,6 +23872,16 @@
     },
     {
       "from": "shipping.NoKeyInTheScenarios",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.OurKeysOnGitHub",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.OurKeysOnGitHub",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
     },

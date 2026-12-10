@@ -23,10 +23,10 @@ The effects code may have are one vocabulary: a port says what each of its metho
 
 `EvidenceHolds` · `src/product.ts:38`
 
-A record of evidence is sealed with what it says: one changed after it was recorded is told from one the engine wrote, and is not counted.
+A record of evidence is sealed with what it says: one changed after it was recorded is told from one the engine wrote, and is not counted. The versions up to 0.4.0 held the seal; since 0.5.0 it is libs/signatures', a project's choice (C4).
 
 - Owner: trame
-- Served by: [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Sealed by attribution](scenarios.md#SealedInTheScenarios), [A record is sealed with what it says](seals.md#SealedWithWhatItSays)
+- Served by: [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0)
 
 <a id="JudgedAsAProjectWants"></a>
 

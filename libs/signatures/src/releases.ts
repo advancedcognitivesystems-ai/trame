@@ -4,7 +4,7 @@
 // release's own record is written after its sources are copied, so it is not in its own copy.
 
 import { release } from "#trame/kinds/release"
-import { SealedAsChosen, VersionsThatHold } from "./product"
+import { KeysAsPublished, SealedAsChosen, VersionsThatHold } from "./product"
 
 /**
  * Version 0.1.0
@@ -30,4 +30,17 @@ export const R0_1_1 = release({
   fingerprint: "c525ff50a40e637b",
   language: "shared",
   serves: [SealedAsChosen, VersionsThatHold],
+})
+
+/**
+ * Version 0.2.0
+ */
+export const R0_2_0 = release({
+  owner: "trame",
+  version: "0.2.0",
+  date: "2026-12-10",
+  what: "Whether the keys the actors declare are those their people publish: the extension point PublishedKeys, GitHub's signing keys (SigningKeysOnGitHub), the command keys and the composition KeysCheckedOnAMachine; a signature made for another namespace and a record given through an agent played",
+  fingerprint: "5d8d850ac4e2f173",
+  language: "shared",
+  serves: [KeysAsPublished, SealedAsChosen, VersionsThatHold],
 })

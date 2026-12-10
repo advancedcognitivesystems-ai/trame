@@ -11,6 +11,7 @@ import { binding } from "../kinds/binding"
 import { ExecutableSpecification } from "./product"
 import { FileReading, Paths, Hashing, Local, Test } from "./architecture"
 import { Signatures, SealChecks, Attribution, AttributionCheck, SshSignatures, SshSignatureCheck, GitSigningKey, KeyInMemory } from "#signatures/seals"
+import { KeysCheckedOnAMachine, SigningKeysOnGitHub } from "#signatures/published"
 import { JsonFormatting } from "#std/text"
 import { Layout, TrameCommands } from "./conventions"
 import { Fingerprints, Project } from "./engine"
@@ -145,6 +146,21 @@ export const GitsKeyAtHand = binding({ owner: "trame", chooses: [GitSigningKey],
  * In the scenarios, the key at hand is the one a scenario gives: none.
  */
 export const NoKeyInTheScenarios = binding({ owner: "trame", chooses: [KeyInMemory], environments: [Test], follows: [Strategy], serves: [ExecutableSpecification] })
+
+/**
+ * Our keys, read on GitHub
+ * libs/signatures' command keys where Trame's commands run, the keys of the repository's people read on GitHub, where
+ * each one is known (C4, signatures 0.2.0).
+ */
+export const OurKeysOnGitHub = binding({
+  owner: "trame",
+  takes: [KeysCheckedOnAMachine],
+  chooses: [SigningKeysOnGitHub],
+  environments: [Local],
+  follows: [Plugin],
+  serves: [ExecutableSpecification],
+  context: "The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them.",
+})
 
 /**
  * Evidence of the SDLC

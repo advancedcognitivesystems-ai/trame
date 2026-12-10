@@ -473,7 +473,7 @@ Acceptance criteria · `WordsOfCriteria` · **held**
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { command: SELECT 1, record: { node: sdlc.Check, source: check, verdict: passed, by: claude, at: 2026-12-01, detail: { a: 1, b: 2 } }, reordered: { detail: { b: 2, a: 1 }, at: 2026-12-01, by: claude, verdict: passed, source: check, node: sdlc.Check }, changed: { key: verdict, value: failed } }
+- Value: { command: SELECT 1 }
 
 ### The language the library speaks
 
@@ -488,11 +488,11 @@ Decision · `WordsLanguage`
 Architecture decision · `HowTheScenariosRun` · **held**
 
 - Decided by: trame
-- Context: The library offers ways of judging and a seal to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.
+- Context: The library offers ways of judging to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.
 - Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch.
 - Rejected: Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Each project judges as hard as it wants, What code may do, said once
-- Applied by: Judged as the language says, Judged strictly, Sealed by attribution
+- Applied by: Judged as the language says, Judged strictly
 
 ### What the library's scenarios check
 
@@ -510,16 +510,6 @@ Technical choice · `LanguageJudgment` · **held**
 - Chooses: As the language says
 - In: Test
 - Serves: Each project judges as hard as it wants
-
-### Sealed by attribution
-
-Technical choice · `SealedInTheScenarios` · **held**
-
-- Decided by: trame
-- Context: The seal is played through its port, as a project's commands reach it.
-- Chooses: Attribution
-- In: Test
-- Serves: Evidence holds what it says
 
 ### Judged strictly
 
@@ -573,16 +563,6 @@ Scenario · `JudgedStrictly` · **held**
 - Verifies: Every warning an error
 - In: Strict
 - Depends on: Hardening, What the library's scenarios check
-
-### A record holds its seal
-
-Scenario · `RecordsSealed` · **held**
-
-- Owner: trame
-- Parameters: { signatures: seals.Signatures, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
-- Verifies: Attribution
-- In: Test
-- Depends on: Signatures, What the library's scenarios are given, What the library's scenarios check
 
 ## Judgment · SDLC
 
@@ -686,34 +666,6 @@ Policy · `VersionMode`
 
 - Owner: trame
 - Its obligations: Its code verified, Its requirements held, Its decisions applied, Its packages safe
-
-## Judgment · Seals
-
-### A record is sealed with what it says
-
-Architecture decision · `SealedWithWhatItSays` · **held**
-
-- Decided by: trame
-- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and a guide could only ask not to.
-- Consequences: Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port.
-- Rejected: A key now, where keys live is a question still open; the seal changes nothing to how a record is given; No seal, a rule in the guide, a rule nobody checks protects nothing
-- Serves: Evidence holds what it says
-- Applied by: Signatures, Attribution
-
-### Signatures
-
-Port · `Signatures`
-
-- Owner: trame
-- Declared effects: 
-
-### Attribution
-
-Implementation · `Attribution` · **held**
-
-- Owner: trame
-- Parameters: { sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, values: std/algebra.ValueTypes }
-- Implements: Signatures
 
 ## Judgment · What it takes
 

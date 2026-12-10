@@ -2,12 +2,11 @@
 
 *What answers each port in each environment on 10 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **6 technical choices for 28 ports, in 4 environments**
+> **5 technical choices for 27 ports, in 4 environments**
 
 | Port | Test | Strict | Local | Browser |
 |---|---|---|---|---|
 | [Hardening](hardening.md#Hardening) | [As the language says](hardening.md#AsTheLanguageSays) | [Every warning an error](hardening.md#EveryWarning) | — | — |
-| [Signatures](seals.md#Signatures) | [Attribution](seals.md#Attribution) | — | — | — |
 | [Window of the page](../.trame/documents/docs/browser.md#PageWindow) | — | — | — | [The browser's window](../.trame/documents/docs/browser.md#BrowserWindow) |
 | [Memory of the page](../.trame/documents/docs/browser.md#PageMemory) | — | — | — | [Local storage](../.trame/documents/docs/browser.md#BrowserMemory) |
 | [Feed of the graph](../.trame/documents/docs/browser.md#GraphFeed) | — | — | — | [The globals of the page, and trame dev](../.trame/documents/docs/browser.md#BrowserFeed) |
@@ -38,7 +37,6 @@
 | Pattern | Status | Followed by |
 |---|---|---|
 | [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../.trame/std/docs/sdlc.md#OurWayOfMerging) |
-| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [Sealed by attribution](scenarios.md#SealedInTheScenarios), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
 
 ## Judgment · Scenarios
 
@@ -86,29 +84,6 @@ Context: A project that leaves nothing to watch chooses it; the library plays it
 - In: [Strict](scenarios.md#Strict)
 - Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
 - Serves: [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants)
-- Applies: [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
-
-<a id="SealedInTheScenarios"></a>
-
-### Sealed by attribution
-
-`SealedInTheScenarios` · `src/scenarios.ts:61` · status: **held**
-
-Where the library's build evaluates, a record is sealed by attribution, as the projects that keep evidence choose.
-
-In [Test](scenarios.md#Test):
-
-| Port | Answered by | Which is |
-|---|---|---|
-| [Signatures](seals.md#Signatures) | [Attribution](seals.md#Attribution) | an implementation |
-
-Context: The seal is played through its port, as a project's commands reach it.
-
-- Decided by: trame
-- Chooses: [Attribution](seals.md#Attribution)
-- In: [Test](scenarios.md#Test)
-- Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
-- Serves: [Evidence holds what it says](product.md#EvidenceHolds)
 - Applies: [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
 
 ## Judgment · SDLC

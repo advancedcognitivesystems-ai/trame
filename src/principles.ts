@@ -23,12 +23,13 @@ import { EngineQuestions } from "./doctor"
 import { DocumentsInOurLanguage } from "./documents"
 import { StdLanguagesRead } from "./syntax"
 import { SampleAddOnsInOrder } from "./scenarios"
-import { OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios } from "./shipping"
+import { OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios, OurKeysOnGitHub } from "./shipping"
 import {
   SdlcInMemory, OurSettingsInTheScenarios, SdlcOnTheMachine, RepositoryWorkOnAMachine, AutoMergeOnTheMachine, AutoMergeInASession,
   CommandsOfStd, CommandsWrittenOnce, WhatTheMachineMustHave,
 } from "./sdlc"
 import { SealedByTheWaysChosen } from "#signatures/seals"
+import { KeysCheckedWherePublished } from "#signatures/published"
 import { EngineAsAProvider } from "#std/engine"
 import { CommandsOfALibrary } from "#std/commands"
 import { CommandsTakenWhole } from "#commands/compositions"
@@ -551,14 +552,14 @@ export const RunsKept = adr({
 export const EvidenceSealed = adr({
   owner: "trame",
   context: "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.",
-  consequences: "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors; an agent and a runner of GitHub seal by attribution.",
+  consequences: "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors, each their own; an agent and a runner of GitHub seal by attribution. Each merge into main checks the keys declared against those GitHub publishes (KeysAsPublished).",
   rejected: {
     "Attribution alone, a law": "how evidence is signed is a project's strategy",
     "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing",
   },
   serves: [ExecutableSpecification],
-  adopts: [SealedByTheWaysChosen],
-  appliedBy: [OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios],
+  adopts: [SealedByTheWaysChosen, KeysCheckedWherePublished],
+  appliedBy: [OurWaysOfSealing, SealedInTheScenarios, EveryWayChecked, GitsKeyAtHand, NoKeyInTheScenarios, OurKeysOnGitHub],
 })
 
 /**

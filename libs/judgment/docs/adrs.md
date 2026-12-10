@@ -2,14 +2,13 @@
 
 *The choices that shape the product without being values, in force on 10 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **5 architecture decisions, 5 held by the nodes that apply them**
+> **4 architecture decisions, 4 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [A project judges harder than the language, never softer](hardening.md#HarderNeverSofter) | **held** | [As the language says](hardening.md#AsTheLanguageSays), [Every warning an error](hardening.md#EveryWarning), [Hardening](hardening.md#Hardening), [Raising](hardening.md#Raising) |
-| [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [Sealed by attribution](scenarios.md#SealedInTheScenarios), [Judged strictly](scenarios.md#StrictJudgment) |
+| [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
-| [A record is sealed with what it says](seals.md#SealedWithWhatItSays) | **held** | [Attribution](seals.md#Attribution), [Signatures](seals.md#Signatures) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
 ## Judgment · Hardening
@@ -41,11 +40,11 @@ Consequences: A project chooses a realization of Hardening by a binding where it
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:184` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:146` · status: **held**
 
-The library judges itself as the language says, plays the strict way of judging through its port in an environment of its own, and seals by attribution, as a project that keeps evidence does.
+The library judges itself as the language says, plays the strict way of judging through its port in an environment of its own.
 
-Context: The library offers ways of judging and a seal to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.
+Context: The library offers ways of judging to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.
 
 Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch.
 
@@ -55,7 +54,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 - Decided by: trame
 - Serves: [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [What code may do, said once](product.md#EffectsSaidOnce)
-- Applied by: [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment), [Sealed by attribution](scenarios.md#SealedInTheScenarios)
+- Applied by: [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment)
 
 ## Judgment · SDLC
 
@@ -79,29 +78,6 @@ Consequences: The project chooses std's way MergedUnlessDecided: GitHub merges a
 - Decided by: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
 - Applied by: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
-
-## Judgment · Seals
-
-<a id="SealedWithWhatItSays"></a>
-
-### A record is sealed with what it says
-
-`SealedWithWhatItSays` · `src/seals.ts:47` · status: **held**
-
-Each record of evidence carries the seal of what it says, made by a realization of Signatures that a project chooses where its commands run; the engine counts a record only while its seal matches.
-
-Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and a guide could only ask not to.
-
-Consequences: Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port.
-
-| Rejected | Why |
-|---|---|
-| A key now | where keys live is a question still open; the seal changes nothing to how a record is given |
-| No seal, a rule in the guide | a rule nobody checks protects nothing |
-
-- Decided by: trame
-- Serves: [Evidence holds what it says](product.md#EvidenceHolds)
-- Applied by: [Signatures](seals.md#Signatures), [Attribution](seals.md#Attribution)
 
 ## Judgment · What it takes
 

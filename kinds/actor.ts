@@ -47,8 +47,16 @@ const kind = defineKind({
   changes: { [F.handle]: ChangeWay.chosen, [F.sort]: ChangeWay.chosen, [F.identities]: ChangeWay.chosen, [F.keys]: ChangeWay.chosen, [E.members]: ChangeWay.chosen },
 
   holes: (self, g) => {
-    const { values, counts } = g.lib
+    const { values, counts, texts } = g.lib
     const sort = self.field(F.sort)
+    const keys = self.field(F.keys)
+    // A key is matched as OpenSSH's line writes it, its type then the key: one with a comment, or without its type,
+    // would never be the key a signature holds.
+    const malformed = (Array.isArray(keys) ? keys : []).filter((key) => {
+      if (!values.isText(key)) return true
+      const [type, bytes, more] = key.split(texts.space)
+      return !type || !bytes || more !== undefined
+    })
     const name = handleOf(self)
     const known = Object.values(ActorSort).some((s) => s === sort)
     const others = values.isText(name)
@@ -59,6 +67,7 @@ const kind = defineKind({
       sort === ActorSort.team && counts.isEmpty(g.from(self).out(E.members).nodes()) &&
         hole.warning(HoleCode.teamWithoutMembers, say.actorTeamWithoutMembers(), self.owner),
       ...others.map((o) => hole.error(HoleCode.actorDeclaredTwice, say.actorDeclaredTwice(String(name), o.title), self.owner)),
+      ...malformed.map((key) => hole.error(HoleCode.actorKeyForm, say.actorKeyForm(String(key)), self.owner)),
     ]
   },
 

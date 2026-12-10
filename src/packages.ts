@@ -224,7 +224,7 @@ export const DocumentRenderers = pkg({
  * the version Trame uses, by its path in the repository.
  */
 export const Judgment = pkg({
-  owner: "trame", packageName: "judgment", version: "0.4.0", joins: "library", from: "path", at: "libs/judgment/releases/0.4.0",
+  owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "libs/judgment/releases/0.5.0",
   serves: [SingleSource],
 })
 
@@ -234,6 +234,6 @@ export const Judgment = pkg({
  * checks, every one; at the version Trame uses, by its path in the repository.
  */
 export const SignaturesLibrary = pkg({
-  owner: "trame", packageName: "signatures", version: "0.1.1", joins: "library", from: "path", at: "libs/signatures/releases/0.1.1",
+  owner: "trame", packageName: "signatures", version: "0.2.0", joins: "library", from: "path", at: "libs/signatures/releases/0.2.0",
   serves: [SingleSource],
 })

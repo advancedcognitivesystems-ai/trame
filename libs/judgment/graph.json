@@ -1332,7 +1332,7 @@
       "id": "scenarios.CommandsMade",
       "kind": "scenario",
       "title": "Commands are made for each effect",
-      "source": "src/scenarios.ts:151",
+      "source": "src/scenarios.ts:130",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1356,11 +1356,11 @@
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:184",
+      "source": "src/scenarios.ts:146",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "The library offers ways of judging and a seal to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.",
+        "context": "The library offers ways of judging to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.",
         "consequences": "A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch.",
         "rejected": {
           "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)"
@@ -1372,7 +1372,7 @@
       "id": "scenarios.JudgedAsTheLanguage",
       "kind": "scenario",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:119",
+      "source": "src/scenarios.ts:98",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1394,7 +1394,7 @@
       "id": "scenarios.JudgedStrictly",
       "kind": "scenario",
       "title": "Judged strictly",
-      "source": "src/scenarios.ts:134",
+      "source": "src/scenarios.ts:113",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1425,37 +1425,10 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.RecordsSealed",
-      "kind": "scenario",
-      "title": "A record holds its seal",
-      "source": "src/scenarios.ts:167",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "signatures": "seals.Signatures",
-          "data": "scenarios.ScenarioData",
-          "checks": "scenarios.ScenarioChecks"
-        },
-        "body": "(function)"
-      },
-      "result": [
-        {
-          "name": "A record is sealed alike whatever the order of its keys, its own seal left out",
-          "status": "passed"
-        },
-        {
-          "name": "A record changed after it was sealed no longer matches its seal",
-          "status": "passed"
-        }
-      ],
-      "diagnostics": []
-    },
-    {
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:84",
+      "source": "src/scenarios.ts:71",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1466,50 +1439,12 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:100",
+      "source": "src/scenarios.ts:85",
       "fields": {
         "owner": "trame",
         "value": {
-          "command": "SELECT 1",
-          "record": {
-            "node": "sdlc.Check",
-            "source": "check",
-            "verdict": "passed",
-            "by": "claude",
-            "at": "2026-12-01",
-            "detail": {
-              "a": "1",
-              "b": "2"
-            }
-          },
-          "reordered": {
-            "detail": {
-              "b": "2",
-              "a": "1"
-            },
-            "at": "2026-12-01",
-            "by": "claude",
-            "verdict": "passed",
-            "source": "check",
-            "node": "sdlc.Check"
-          },
-          "changed": {
-            "key": "verdict",
-            "value": "failed"
-          }
+          "command": "SELECT 1"
         }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "scenarios.SealedInTheScenarios",
-      "kind": "binding",
-      "title": "Sealed by attribution",
-      "source": "src/scenarios.ts:61",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "The seal is played through its port, as a project's commands reach it."
       },
       "diagnostics": []
     },
@@ -1550,7 +1485,7 @@
       "id": "scenarios.WordsLanguage",
       "kind": "decision",
       "title": "The language the library speaks",
-      "source": "src/scenarios.ts:75",
+      "source": "src/scenarios.ts:62",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1634,11 +1569,6 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
-            "node": "scenarios.RecordsSealed",
-            "via": "seals.Attribution",
-            "obligation": "sdlc.CodeVerified"
-          },
-          {
             "node": "hardening.HarderNeverSofter",
             "via": "hardening.AsTheLanguageSays",
             "obligation": "sdlc.DecisionsApplied"
@@ -1656,11 +1586,6 @@
           {
             "node": "sdlc.MergedByPeopleWhenTheyDecided",
             "via": "sdlc.OurWayOfMerging",
-            "obligation": "sdlc.DecisionsApplied"
-          },
-          {
-            "node": "seals.SealedWithWhatItSays",
-            "via": "seals.Attribution",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -1804,10 +1729,8 @@
           "scenarios.JudgedAsTheLanguage",
           "scenarios.JudgedStrictly",
           "scenarios.LanguageJudgment",
-          "scenarios.RecordsSealed",
           "scenarios.ScenarioChecks",
           "scenarios.ScenarioData",
-          "scenarios.SealedInTheScenarios",
           "scenarios.Strict",
           "scenarios.StrictJudgment",
           "scenarios.Test",
@@ -1823,9 +1746,6 @@
           "sdlc.RequirementsServed",
           "sdlc.RunnersWritten",
           "sdlc.VersionMode",
-          "seals.Attribution",
-          "seals.SealedWithWhatItSays",
-          "seals.Signatures",
           "taken.Browser",
           "taken.CommandsTaken",
           "taken.Local",
@@ -1949,7 +1869,7 @@
       },
       "result": {
         "path": "src",
-        "code": "d0e861ad"
+        "code": "064ea1e3"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1962,56 +1882,6 @@
       "source": "src/sdlc.ts:62",
       "fields": {
         "owner": "trame"
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "seals.Attribution",
-      "kind": "implementation",
-      "title": "Attribution",
-      "source": "src/seals.ts:35",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "deps": {
-          "sha256": "std/algorithms.Sha256",
-          "encodings": "std/system.NodeEncodings",
-          "values": "std/algebra.ValueTypes"
-        },
-        "body": {
-          "file": "./code/seals/attribution.ts",
-          "language": "typescript"
-        }
-      },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/seals/attribution.ts:10, never the way at line 10)"
-      ]
-    },
-    {
-      "id": "seals.SealedWithWhatItSays",
-      "kind": "adr",
-      "title": "A record is sealed with what it says",
-      "source": "src/seals.ts:47",
-      "status": "held",
-      "fields": {
-        "owner": "trame",
-        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and a guide could only ask not to.",
-        "consequences": "Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port.",
-        "rejected": {
-          "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
-          "No seal, a rule in the guide": "a rule nobody checks protects nothing"
-        }
-      },
-      "diagnostics": []
-    },
-    {
-      "id": "seals.Signatures",
-      "kind": "port",
-      "title": "Signatures",
-      "source": "src/seals.ts:27",
-      "fields": {
-        "owner": "trame",
-        "declaredEffects": []
       },
       "diagnostics": []
     },
@@ -2528,11 +2398,6 @@
       "kind": "appliedBy"
     },
     {
-      "from": "scenarios.HowTheScenariosRun",
-      "to": "scenarios.SealedInTheScenarios",
-      "kind": "appliedBy"
-    },
-    {
       "from": "scenarios.JudgedAsTheLanguage",
       "to": "hardening.AsTheLanguageSays",
       "kind": "verifies"
@@ -2593,54 +2458,9 @@
       "kind": "serves"
     },
     {
-      "from": "scenarios.RecordsSealed",
-      "to": "seals.Attribution",
-      "kind": "verifies"
-    },
-    {
-      "from": "scenarios.RecordsSealed",
-      "to": "scenarios.Test",
-      "kind": "env"
-    },
-    {
-      "from": "scenarios.RecordsSealed",
-      "to": "seals.Signatures",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.RecordsSealed",
-      "to": "scenarios.ScenarioData",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.RecordsSealed",
-      "to": "scenarios.ScenarioChecks",
-      "kind": "deps"
-    },
-    {
       "from": "scenarios.ScenarioChecks",
       "to": "scenarios.WordsLanguage",
       "kind": "language"
-    },
-    {
-      "from": "scenarios.SealedInTheScenarios",
-      "to": "seals.Attribution",
-      "kind": "chooses"
-    },
-    {
-      "from": "scenarios.SealedInTheScenarios",
-      "to": "scenarios.Test",
-      "kind": "environments"
-    },
-    {
-      "from": "scenarios.SealedInTheScenarios",
-      "to": "std/patterns.Adapter",
-      "kind": "follows"
-    },
-    {
-      "from": "scenarios.SealedInTheScenarios",
-      "to": "product.EvidenceHolds",
-      "kind": "serves"
     },
     {
       "from": "scenarios.StrictJudgment",
@@ -2776,41 +2596,6 @@
       "from": "sdlc.VersionMode",
       "to": "sdlc.PackagesSafe",
       "kind": "obligations"
-    },
-    {
-      "from": "seals.Attribution",
-      "to": "seals.Signatures",
-      "kind": "implements"
-    },
-    {
-      "from": "seals.Attribution",
-      "to": "std/algorithms.Sha256",
-      "kind": "deps"
-    },
-    {
-      "from": "seals.Attribution",
-      "to": "std/system.NodeEncodings",
-      "kind": "deps"
-    },
-    {
-      "from": "seals.Attribution",
-      "to": "std/algebra.ValueTypes",
-      "kind": "deps"
-    },
-    {
-      "from": "seals.SealedWithWhatItSays",
-      "to": "product.EvidenceHolds",
-      "kind": "serves"
-    },
-    {
-      "from": "seals.SealedWithWhatItSays",
-      "to": "seals.Signatures",
-      "kind": "appliedBy"
-    },
-    {
-      "from": "seals.SealedWithWhatItSays",
-      "to": "seals.Attribution",
-      "kind": "appliedBy"
     },
     {
       "from": "taken.CommandsTaken",

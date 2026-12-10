@@ -57,3 +57,16 @@ export const R0_4_0 = release({
   language: "shared",
   serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.5.0
+ */
+export const R0_5_0 = release({
+  owner: "trame",
+  version: "0.5.0",
+  date: "2026-12-10",
+  what: "The seal of evidence leaves for libs/signatures (C4): a project chooses how its evidence is sealed",
+  fingerprint: "8188754c060b7ca3",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

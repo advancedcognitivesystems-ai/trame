@@ -7,14 +7,14 @@ import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
 import { scenario } from "#trame/kinds/scenario"
 import { adr } from "#trame/kinds/adr"
-import { Strategy, Adapter } from "#std/patterns"
-import { JudgedAsAProjectWants, EffectsSaidOnce, EvidenceHolds } from "./product"
+import { Strategy } from "#std/patterns"
+import { JudgedAsAProjectWants, EffectsSaidOnce } from "./product"
 import { Hardening, AsTheLanguageSays, EveryWarning } from "./hardening"
 import { Commands, Effects } from "./effects"
-import { Signatures, Attribution } from "./seals"
 
 // The library's code played where its build evaluates: its ways of judging through their port, as a project chooses
-// them; the commands made for each effect; the seal of a record. Nothing touches the machine but the hash a seal is.
+// them; the commands made for each effect. Nothing touches the machine. The seal of a record left for libs/signatures
+// (0.5.0, C4).
 
 /**
  * Test
@@ -55,19 +55,6 @@ export const StrictJudgment = binding({
 })
 
 /**
- * Sealed by attribution
- * Where the library's build evaluates, a record is sealed by attribution, as the projects that keep evidence choose.
- */
-export const SealedInTheScenarios = binding({
-  owner: "trame",
-  chooses: [Attribution],
-  environments: [Test],
-  follows: [Adapter],
-  serves: [EvidenceHolds],
-  context: "The seal is played through its port, as a project's commands reach it.",
-})
-
-/**
  * The language the library speaks
  * British English, the language Trame's engine and its documents speak: what the library's scenarios say sits beside
  * what the engine says.
@@ -88,8 +75,6 @@ export const ScenarioChecks = catalog({
     commandsMade: () => "A command is made for each effect, from its text, which it keeps as it is",
     judgedAsTheLanguage: () => "As the language says, a warning stays a warning and an error an error",
     judgedStrictly: () => "Strictly, a warning becomes an error, and an error and a blocking problem stay as they are",
-    sealedAlike: () => "A record is sealed alike whatever the order of its keys, its own seal left out",
-    sealChanged: () => "A record changed after it was sealed no longer matches its seal",
   }),
 })
 
@@ -99,16 +84,10 @@ export const ScenarioChecks = catalog({
  */
 export const ScenarioData = decision<{
   command: string
-  record: Record<string, unknown>
-  reordered: Record<string, unknown>
-  changed: { key: string; value: string }
 }>({
   owner: "trame",
   value: {
     command: "SELECT 1",
-    record: { node: "sdlc.Check", source: "check", verdict: "passed", by: "claude", at: "2026-12-01", detail: { a: "1", b: "2" } },
-    reordered: { detail: { b: "2", a: "1" }, at: "2026-12-01", by: "claude", verdict: "passed", source: "check", node: "sdlc.Check" },
-    changed: { key: "verdict", value: "failed" },
   },
 })
 
@@ -160,32 +139,15 @@ export const CommandsMade = scenario({
 })
 
 /**
- * A record holds its seal
- * Sealed through its port, a record and the same record written in another order have one seal, which a record that
- * carries it gives again; a record changed afterwards has another.
- */
-export const RecordsSealed = scenario({
-  owner: "trame",
-  verifies: [Attribution],
-  env: Test,
-  deps: { signatures: Signatures, data: ScenarioData, checks: ScenarioChecks },
-  body: ({ signatures, data, checks }) => async (check) => {
-    const seal = signatures.seal(data.record)
-    check(checks.sealedAlike(), seal === signatures.seal(data.reordered) && seal === signatures.seal({ ...data.record, seal }))
-    check(checks.sealChanged(), seal !== signatures.seal({ ...data.record, [data.changed.key]: data.changed.value }))
-  },
-})
-
-/**
  * How the library's scenarios run
  * The library judges itself as the language says, plays the strict way of judging through its port in an environment of
- * its own, and seals by attribution, as a project that keeps evidence does.
+ * its own.
  */
 export const HowTheScenariosRun = adr({
   owner: "trame",
-  context: "The library offers ways of judging and a seal to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.",
+  context: "The library offers ways of judging to every project: its own scenarios prove that they keep their ports' promises, before any project relies on them.",
   consequences: "A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch.",
   rejected: { "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)" },
   serves: [JudgedAsAProjectWants, EffectsSaidOnce],
-  appliedBy: [LanguageJudgment, StrictJudgment, SealedInTheScenarios],
+  appliedBy: [LanguageJudgment, StrictJudgment],
 })

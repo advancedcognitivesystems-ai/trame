@@ -13274,6 +13274,16 @@
     "seal": "ffe362c56246f8a6bb36de6d0de89c6867253319d780abbb3a0a5579d82b8111"
   },
   {
+    "node": "principles.EvidenceSealed",
+    "source": "adopted",
+    "fingerprint": "fbda653a",
+    "at": "2026-12-10",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "a50f7c08bf0caa09a217c79cc0e69f5ce90425d937ce1a4e1e8e0a86b220f848"
+  },
+  {
     "node": "sdlc.CandidateKeepsTheLaws",
     "at": "2026-12-10",
     "source": "check",

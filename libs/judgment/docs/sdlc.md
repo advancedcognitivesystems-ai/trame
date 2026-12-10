@@ -163,12 +163,10 @@ A version of the judgment, for the projects that import it: shipped by trame rel
 | [Commands are made for each effect](scenarios.md#CommandsMade) | **held** | [Its code verified](#CodeVerified), for [Commands](effects.md#Commands) |
 | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | **held** | [Its code verified](#CodeVerified), for [As the language says](hardening.md#AsTheLanguageSays) |
 | [Judged strictly](scenarios.md#JudgedStrictly) | **held** | [Its code verified](#CodeVerified), for [Every warning an error](hardening.md#EveryWarning) |
-| [A record holds its seal](scenarios.md#RecordsSealed) | **held** | [Its code verified](#CodeVerified), for [Attribution](seals.md#Attribution) |
 | [A project judges harder than the language, never softer](hardening.md#HarderNeverSofter) | **held** | [Its decisions applied](#DecisionsApplied), for [As the language says](hardening.md#AsTheLanguageSays) |
 | [An entry point says who may call it](../.trame/std/docs/access.md#SaysItsAudience) | **held** | [Its decisions applied](#DecisionsApplied), for [Who calls a shipment's programs is identified](obligations.md#Identified) |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | **held** | [Its decisions applied](#DecisionsApplied), for [Judged as the language says](scenarios.md#LanguageJudgment) |
 | [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged once it holds, unless people decided](#OurWayOfMerging) |
-| [A record is sealed with what it says](seals.md#SealedWithWhatItSays) | **held** | [Its decisions applied](#DecisionsApplied), for [Attribution](seals.md#Attribution) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 | [The decisions a shipment applies hold](obligations.md#Applied) | **held** | [Its requirements held](#RequirementsServed) |
 | [The artefacts a shipment ships are checked](obligations.md#Checked) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |

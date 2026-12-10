@@ -1,5 +1,5 @@
 import {
-  defineKind, field, optional, hole, doc, keysOf, daysBetween, KindName, RoleField, ChangeWay, ActorField, type Delegation, type Node, type SignatureType, type Provides,
+  defineKind, field, optional, hole, doc, keysOf, daysBetween, KindName, RoleField, ChangeWay, ActorField, type Delegation, type Node, type Provides,
   HoleCode,
 } from "../trame/kernel"
 import { declaredHandles } from "./actor"
@@ -11,7 +11,6 @@ const fields = {
   owner: field.owner(),
   [RoleField.people]: field.value<string[]>(say.rolePeople()),
   [RoleField.notAuthor]: optional(field.value<boolean>(say.roleNotAuthor())),
-  [RoleField.signature]: optional(field.value<string>(say.roleSignature())),
   [RoleField.delegations]: optional(field.value<readonly Delegation[]>(say.roleDelegations())),
 }
 const F = keysOf(fields)
@@ -30,13 +29,13 @@ export const peopleOf = (v: { field(path: string): unknown }, isText: (x: unknow
 
 /**
  * A role: the people who may produce or sign a kind of evidence (review a content, sign a check by hand), whether they
- * may do it on their own work, and the signature their evidence carries (an attribution: who, when, on which
- * fingerprint). Checks and reviews name the role; the graph knows who must do what.
+ * may do it on their own work, and who may act for one of them until a day. How their evidence is sealed is the
+ * project's choice (libs/signatures, since g161). Checks and reviews name the role; the graph knows who must do what.
  */
 const kind = defineKind({
   name: KindName.role,
   label: { one: say.roleRole(), many: say.roleRoles() },
-  renderOwns: [F.people, F.notAuthor, F.signature, F.delegations],
+  renderOwns: [F.people, F.notAuthor, F.delegations],
   fields,
   edges: {},
   // Who holds it, and who may act for them in it until when (C4): what people decide, which a publication freezes.
@@ -81,13 +80,11 @@ const kind = defineKind({
 
   render(self, g) {
     const { texts, lists, values, counts, dates } = g.lib
-    const signature = self.field(F.signature)
     const delegations = delegationsOf(self, values.isText)
     return [
       doc.facts([
         { label: say.rolePeople(), value: [texts.concat(lists.conjunction(peopleOf(self, values.isText)).map(String))] },
         ...(self.field(F.notAuthor) === true ? [{ label: say.roleNotAuthor(), value: [say.roleYes()] }] : []),
-        ...(values.isText(signature) ? [{ label: say.roleSignature(), value: [doc.ident(signature)] }] : []),
       ]),
       ...(counts.any(delegations)
         ? [doc.table([say.roleAgent(), say.roleFor(), say.roleUntil()], delegations.map((d) => [
@@ -104,8 +101,6 @@ interface RoleInput {
   people: readonly string[]
   /** True: they never review or sign their own work. */
   notAuthor?: boolean
-  /** How their evidence is signed. */
-  signature?: SignatureType
   /** Who may act for one of its people, until a day: an agent gives the evidence, which is that person's. */
   delegations?: readonly Delegation[]
 }

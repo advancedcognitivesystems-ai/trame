@@ -2247,10 +2247,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.4.0
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.4.0
+- Its path: libs/judgment/releases/0.5.0
 - Serves: A single source of truth
 
 ### The questions of the machine
@@ -2295,10 +2295,10 @@ Package · `SignaturesLibrary`
 
 - Owner: trame
 - Name: signatures
-- Version: 0.1.1
+- Version: 0.2.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/signatures/releases/0.1.1
+- Its path: libs/signatures/releases/0.2.0
 - Serves: A single source of truth
 
 ### The standard library
@@ -3043,14 +3043,14 @@ Architecture decision · `EveryLiteralDeclared` · **held**
 
 ### Evidence is sealed as its project chooses
 
-Architecture decision · `EvidenceSealed` · **held**
+Architecture decision · `EvidenceSealed` · **unknown**
 
 - Decided by: trame
 - Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.
-- Consequences: A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors; an agent and a runner of GitHub seal by attribution.
+- Consequences: A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors, each their own; an agent and a runner of GitHub seal by attribution. Each merge into main checks the keys declared against those GitHub publishes (KeysAsPublished).
 - Rejected: Attribution alone, a law, how evidence is signed is a project's strategy; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
 - Serves: A specification that runs
-- Applied by: Trame's ways of sealing, The ways of sealing, in the scenarios, Every way, checked, The key git signs with, No key, in the scenarios
+- Applied by: Trame's ways of sealing, The ways of sealing, in the scenarios, Every way, checked, The key git signs with, No key, in the scenarios, Our keys, read on GitHub
 
 ### Generations: frozen engines
 
@@ -3249,7 +3249,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -6016,7 +6016,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, signatures, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on
@@ -6040,7 +6040,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6055,7 +6055,7 @@ Decision · `RepositoryScenarioData`
 Decision · `SiteOnGitHub`
 
 - Decided by: trame
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, examples/reservations, apps/poselia }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia }
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
 
 ### What the repository's site holds
@@ -6463,7 +6463,7 @@ Check · `CandidateRunsOnTheMachine` · **held**
 
 ### What the scenarios run is measured
 
-Check · `CoverageMeasured` · **held**
+Check · `CoverageMeasured` · **unknown**
 
 - Owner: trame
 - Signed by: Trame's maintainers
@@ -6475,6 +6475,13 @@ Check · `GraphPageOpens` · **held**
 - Owner: trame
 - Checks: The graph page
 - Run by: Open the graph page
+- Signed by: Trame's maintainers
+
+### The keys our people declare are those GitHub publishes
+
+Check · `KeysAsPublished` · **unknown**
+
+- Owner: trame
 - Signed by: Trame's maintainers
 
 ### The machine has what Trame needs
@@ -6508,13 +6515,13 @@ Shipment · `IntoMain` · **unknown**
 - Owner: trame
 - Target: main
 - Ships: The engine
-- Requires: The machine has what Trame needs, trame plan runs in the engine
+- Requires: The machine has what Trame needs, trame plan runs in the engine, The keys our people declare are those GitHub publishes
 - Programs assembled for: Local
 - Follows the policy: How a change merges
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation
@@ -6731,6 +6738,15 @@ Technical choice · `NoKeyInTheScenarios` · **held**
 
 - Decided by: trame
 - In: Test
+- Serves: A specification that runs
+
+### Our keys, read on GitHub
+
+Technical choice · `OurKeysOnGitHub` · **unknown**
+
+- Decided by: trame
+- Context: The repository's people are known on GitHub, which publishes the SSH keys each one signs with: a key declared on an actor is one of them.
+- In: Local
 - Serves: A specification that runs
 
 ### Trame's ways of sealing

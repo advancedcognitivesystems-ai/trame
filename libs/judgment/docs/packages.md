@@ -114,7 +114,7 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 
 `StandardLibrary` · `src/packages.ts:19`
 
-The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards its seal cites.
+The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the standards it cites.
 
 - Name: `std`
 - Version: `0.46.1`

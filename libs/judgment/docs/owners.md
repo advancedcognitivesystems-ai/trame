@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 88 |
+| trame | 0 | 0 | 4 | 83 |
 
 <a id="trame"></a>
 
@@ -81,10 +81,8 @@
 | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | Scenario | **held** |
 | [Judged strictly](scenarios.md#JudgedStrictly) | Scenario | **held** |
 | [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
-| [A record holds its seal](scenarios.md#RecordsSealed) | Scenario | **held** |
 | [What the library's scenarios check](scenarios.md#ScenarioChecks) | Message catalog |  |
 | [What the library's scenarios are given](scenarios.md#ScenarioData) | Decision |  |
-| [Sealed by attribution](scenarios.md#SealedInTheScenarios) | Technical choice | **held** |
 | [Strict](scenarios.md#Strict) | Environment |  |
 | [Judged strictly](scenarios.md#StrictJudgment) | Technical choice | **held** |
 | [Test](scenarios.md#Test) | Environment |  |
@@ -101,9 +99,6 @@
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **held** |
 | [The judgment](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
-| [Attribution](seals.md#Attribution) | Implementation | **held** |
-| [A record is sealed with what it says](seals.md#SealedWithWhatItSays) | Architecture decision | **held** |
-| [Signatures](seals.md#Signatures) | Port |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
@@ -115,4 +110,3 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [What the platform may do](effects.md#PlatformEffects) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/seals/attribution.ts:10, never the way at line 10) | [Attribution](seals.md#Attribution) | to be assigned |  |
