@@ -41,6 +41,29 @@ The chargers a slot is reserved on, as a reservation keeps them.
 
 ## Entities
 
+<a id="AgentLimit"></a>
+
+### A support agent's limit
+
+`AgentLimit` · `src/data.ts:77` · status: **held**
+
+The most a support agent may cancel for a driver, as a reservation's price: set by the operators, carried as an attribute of the agent when they call (C7, the end).
+
+2 fields, found by `person`.
+
+| Field | Type |
+|---|---|
+| `person` | a text |
+| `most` | a number in [Swiss francs](cancellation.md#SwissFrancs) |
+
+Version `ac215b88`; never deployed.
+
+- Owner: karim
+- Kept as: agent_limits
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Depends on: [Swiss francs](cancellation.md#SwissFrancs)
+- Used by: [An agent's limit, carried](rules.md#LimitOfAnAgent), [Prepare the storage](sdlc.md#PrepareStorage), [Set an agent's limit](sdlc.md#SetLimit)
+
 <a id="KeptRefund"></a>
 
 ### The refund of a cancelled reservation

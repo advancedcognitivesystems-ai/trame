@@ -108,3 +108,40 @@ export const RuleChecks = catalog({
     neverAnUltraCharger: () => "Support never cancels one on an ultra charger: the rule that denies wins (403)",
   }),
 })
+
+/**
+ * Messages of the administration
+ * What the service says to who changes their password, what the deployment says of the root account, and what the
+ * operators' command says when it sets an agent's limit (C7, the end).
+ */
+export const AdministrationMessages = catalog({
+  owner: "karim",
+  language: Language,
+  messages: () => ({
+    passwordNotChanged: () => "the password given is not this account's: nothing changed",
+    rootPrepared: (person: string, state: string) => `root account ${person}: ${state}`,
+    limitSet: (person: string, amount: number) => `${person} cancels up to ${amount}`,
+    limitWanted: () => "a limit takes a person and an amount of francs",
+  }),
+})
+
+/**
+ * Checks of the administration
+ * What the scenario of the root account and of the administrators checks, as its report says it.
+ */
+export const AdministrationChecks = catalog({
+  owner: "lea",
+  language: Language,
+  messages: () => ({
+    rootMissing: () => "Without the secret of its first password, the deployment makes no root account, and goes on",
+    rootMade: () => "Given the secret, the deployment makes the root account, which signs in with it",
+    administratorGrants: () => "The root account grants a person a role through the service's API",
+    driverCannotGrant: () => "A driver cannot grant a role (403)",
+    passwordChanged: () => "The root account changes its password through the API, then signs in with the new one only",
+    rootReady: () => "Deployed again, the root account is found ready",
+    onlyUpToTheirLimit: () => "Support never cancels one that costs more than the agent's limit, an attribute of who calls (403)",
+    noLimitNoCancel: () => "An agent without a limit cancels nothing for a driver (403)",
+    unknownRoleRefused: () => "A role the service does not know is not granted (400)",
+    wrongPasswordChangesNothing: () => "A password changed by giving a wrong one changes nothing (403)",
+  }),
+})

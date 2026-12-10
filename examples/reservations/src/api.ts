@@ -7,9 +7,9 @@ import { entryPoint, http, permit, deny } from "#trame/kinds/entry-point"
 import { FreeCancellationPeriod, Refund, CancelWithoutStress } from "./cancellation"
 import { ReservationsApi, ReservationReading, Cancellations, Payment, Clock, CancellationKey, type StoredReservation } from "./architecture"
 import { Http } from "#std/web"
-import { ApiMessages, AccessMessages } from "./messages"
-import { Drivers, SupportAgents, StationManagers } from "./access"
-import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger } from "./rules"
+import { ApiMessages, AccessMessages, AdministrationMessages } from "./messages"
+import { Drivers, SupportAgents, StationManagers, Administrators, PeopleSignedIn, Roles } from "./access"
+import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, AboveTheirLimit } from "./rules"
 import { Anyone } from "#std/access"
 import { ValueTypes } from "#std/algebra"
 import { Accounts } from "#access/accounts"
@@ -143,13 +143,13 @@ export const ReadStationReservation = entryPoint({
 /**
  * Cancel for a driver
  * Support cancels a driver's reservation that has not started yet, refunded by the rule as the driver's would be; never
- * one on an ultra charger.
+ * one on an ultra charger, nor one that costs more than the agent's limit.
  */
 export const CancelForADriver = entryPoint({
   owner: "karim",
   in: ReservationsApi,
   for: SupportAgents,
-  guards: [permit(NotStartedYet), deny(OnAnUltraCharger)],
+  guards: [permit(NotStartedYet), deny(OnAnUltraCharger), deny(AboveTheirLimit)],
   serves: [Refund],
   trigger: http("POST", "/support/reservations/:id/cancellation"),
   deps: {
@@ -157,4 +157,56 @@ export const CancelForADriver = entryPoint({
     key: CancellationKey, clock: Clock, http: Http, messages: ApiMessages,
   },
   body: code.file("./code/cancel-reservation.ts"),
+})
+
+/** What granting a role posts: the person, and the role. */
+interface Granted {
+  person?: unknown
+  role?: unknown
+}
+
+/**
+ * Grant a role
+ * An administrator grants a person a role of the service: from their next request, they are admitted where the role
+ * is (C7, the end).
+ */
+export const GrantByAnAdministrator = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: Administrators,
+  serves: [CancelWithoutStress],
+  trigger: http("POST", "/roles"),
+  deps: { accounts: Accounts, roles: Roles, values: ValueTypes, http: Http, messages: AccessMessages },
+  body: ({ accounts, roles, values, http, messages }) => async (request) => {
+    const { person, role } = (request.body ?? {}) as Granted
+    if (!values.isText(person) || !values.isText(role) || !roles.some((word) => word === role)) return { status: http.badRequest, body: { error: messages.roleUnknown(roles) } }
+    await accounts.grant(person, role)
+    return { status: http.ok, body: { person, role } }
+  },
+})
+
+/** What changing a password posts: the one it replaces, and the next. */
+interface PasswordChange {
+  password?: unknown
+  next?: unknown
+}
+
+/**
+ * Change one's password
+ * Anyone signed in changes their password by giving the one it replaces: the root account's first, given to the
+ * deployment, first of all.
+ */
+export const ChangePassword = entryPoint({
+  owner: "karim",
+  in: ReservationsApi,
+  for: PeopleSignedIn,
+  serves: [CancelWithoutStress],
+  trigger: http("POST", "/accounts/password"),
+  deps: { accounts: Accounts, values: ValueTypes, http: Http, messages: AdministrationMessages },
+  body: ({ accounts, values, http, messages }) => async (request) => {
+    const { password, next } = (request.body ?? {}) as PasswordChange
+    const person = request.caller?.person
+    const changed = values.isText(person) && values.isText(password) && values.isText(next) && (await accounts.change(person, password, next))
+    return changed ? { status: http.ok, body: { person } } : { status: http.forbidden, body: { error: messages.passwordNotChanged() } }
+  },
 })

@@ -37,3 +37,19 @@ The rules that guard a call: XACML 3.0's combining algorithms as strategies, Zan
 
 - Released by: trame
 - Serves: [Callers known](product.md#CallersKnown)
+
+<a id="R0_3_0"></a>
+
+### Version 0.3.0
+
+`R0_3_0` · `src/releases.ts:38`
+
+What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret
+
+- Version: `0.3.0`
+- Released on: 10 December 2026
+- Fingerprint: `a622cb204fe953cc`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Callers known](product.md#CallersKnown)

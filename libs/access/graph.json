@@ -5,7 +5,7 @@
       "id": "accounts.Account",
       "kind": "entity",
       "title": "An account",
-      "source": "src/accounts.ts:29",
+      "source": "src/accounts.ts:31",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -44,7 +44,7 @@
       "id": "accounts.Accounts",
       "kind": "port",
       "title": "The accounts a product keeps",
-      "source": "src/accounts.ts:179",
+      "source": "src/accounts.ts:187",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -71,6 +71,15 @@
           "revoke": [
             "read",
             "write"
+          ],
+          "holds": [
+            "read"
+          ],
+          "change": [
+            "read",
+            "write",
+            "random",
+            "asynchronous"
           ]
         }
       },
@@ -80,7 +89,7 @@
       "id": "accounts.AccountsAsRecords",
       "kind": "function",
       "title": "Accounts as records",
-      "source": "src/accounts.ts:189",
+      "source": "src/accounts.ts:200",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -101,14 +110,14 @@
         }
       },
       "diagnostics": [
-        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:45, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:49, never the way not written), had (src/code/accounts-as-records.ts:49, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:53, never the way not written)"
+        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:46, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:50, never the way not written), had (src/code/accounts-as-records.ts:50, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:54, never the way not written)"
       ]
     },
     {
       "id": "accounts.BySession",
       "kind": "function",
       "title": "Identified by a session",
-      "source": "src/accounts.ts:203",
+      "source": "src/accounts.ts:214",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -125,10 +134,25 @@
       "diagnostics": []
     },
     {
+      "id": "accounts.DeploymentSecrets",
+      "kind": "port",
+      "title": "The secrets of a deployment",
+      "source": "src/accounts.ts:258",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "read": [
+            "read"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "accounts.Holder",
       "kind": "entity",
       "title": "The roles a person holds",
-      "source": "src/accounts.ts:55",
+      "source": "src/accounts.ts:57",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -173,7 +197,7 @@
       "id": "accounts.Passwords",
       "kind": "port",
       "title": "Passwords",
-      "source": "src/accounts.ts:97",
+      "source": "src/accounts.ts:99",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -192,7 +216,7 @@
       "id": "accounts.RandomTokens",
       "kind": "implementation",
       "title": "Tokens drawn by Node.js",
-      "source": "src/accounts.ts:141",
+      "source": "src/accounts.ts:143",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -209,10 +233,76 @@
       "diagnostics": []
     },
     {
+      "id": "accounts.RootAccount",
+      "kind": "function",
+      "title": "The root account",
+      "source": "src/accounts.ts:320",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "accounts": "accounts.Accounts",
+          "settings": "accounts.RootSettings",
+          "secrets": "accounts.DeploymentSecrets",
+          "states": "accounts.RootStates"
+        },
+        "body": {
+          "file": "./code/root-account.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "accounts.RootMadeAtDeployment",
+      "kind": "adr",
+      "title": "The root account is made at a deployment",
+      "source": "src/accounts.ts:330",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A product administered through its own API needs a first administrator: nobody can grant the role to the first, and a console of its own would be a second way in.",
+        "consequences": "A deployment prepares the root account: the person the product decides, their first password a secret the deployment is given (read where it runs, never in the graph, never printed), holding the role that administers it; nothing when they hold it; an account of that name without the role is left to the operators. The person changes their password through the product.",
+        "rejected": {
+          "A password drawn and printed once": "what a deployment prints is kept where it ran: a CI's log would hold it",
+          "A console of the product": "a second way in, which nothing in the graph would guard",
+          "The first account to sign up": "whoever reaches the product first would administer it"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "accounts.RootSettings",
+      "kind": "port",
+      "title": "The first administrator",
+      "source": "src/accounts.ts:246",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "accounts.RootStates",
+      "kind": "vocabulary",
+      "title": "What preparing the root account did",
+      "source": "src/accounts.ts:274",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "made": "The account made, its person holding the role",
+          "ready": "Its person holds the role already",
+          "missing": "Its secret was not given: nothing made",
+          "taken": "An account of that name holds no such role: left to the operators"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "accounts.ScryptParameters",
       "kind": "standard",
       "title": "Scrypt, as OWASP says",
-      "source": "src/accounts.ts:69",
+      "source": "src/accounts.ts:71",
       "fields": {
         "owner": "trame",
         "source": "RFC 7914 (The scrypt Password-Based Key Derivation Function); OWASP Password Storage Cheat Sheet (scrypt: N=2^17, r=8, p=1)",
@@ -258,7 +348,7 @@
       "id": "accounts.ScryptPasswords",
       "kind": "implementation",
       "title": "Scrypt in Node.js",
-      "source": "src/accounts.ts:103",
+      "source": "src/accounts.ts:105",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -276,10 +366,47 @@
       ]
     },
     {
+      "id": "accounts.SecretsInMemory",
+      "kind": "function",
+      "title": "Secrets in memory",
+      "source": "src/accounts.ts:306",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "accounts.SecretsInTheEnvironment",
+      "kind": "implementation",
+      "title": "Secrets in the environment",
+      "source": "src/accounts.ts:264",
+      "fields": {
+        "owner": "trame",
+        "body": {
+          "file": "./code/secrets-in-the-environment.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "accounts.SecretsKept",
+      "kind": "port",
+      "title": "The secrets a scenario gives",
+      "source": "src/accounts.ts:300",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "accounts.Session",
       "kind": "entity",
       "title": "A session",
-      "source": "src/accounts.ts:42",
+      "source": "src/accounts.ts:44",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -324,7 +451,7 @@
       "id": "accounts.SessionSettings",
       "kind": "port",
       "title": "How a product's sessions are",
-      "source": "src/accounts.ts:157",
+      "source": "src/accounts.ts:159",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -335,7 +462,7 @@
       "id": "accounts.SessionTokens",
       "kind": "port",
       "title": "The tokens of sessions",
-      "source": "src/accounts.ts:119",
+      "source": "src/accounts.ts:121",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -351,7 +478,7 @@
       "id": "accounts.TokenSize",
       "kind": "standard",
       "title": "A session's token",
-      "source": "src/accounts.ts:126",
+      "source": "src/accounts.ts:128",
       "fields": {
         "owner": "trame",
         "source": "OWASP Session Management Cheat Sheet (session ID entropy); RFC 4648, § 5 (base64url)",
@@ -373,12 +500,13 @@
       "id": "admission.AdmittedByRoles",
       "kind": "function",
       "title": "Admitted by identity and roles",
-      "source": "src/admission.ts:46",
+      "source": "src/admission.ts:47",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "identification": "identification.Identification",
+          "attributes": "attributes.SubjectAttributes",
           "scope": "std/access.TheCaller",
           "combining": "combining.Combining",
           "xacml": "combining.Xacml",
@@ -389,14 +517,31 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:56, never the way at line 56), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:63, never the way at line 63)"
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70)"
       ]
+    },
+    {
+      "id": "admission.AttributesOfTheCaller",
+      "kind": "adr",
+      "title": "Who calls carries their attributes",
+      "source": "src/admission.ts:107",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The rules that guard a call (access 0.2.0) read the resource and the moment, but of who calls only their identity and their roles: a support agent's limit, a person's department, could only become roles, one per value.",
+        "consequences": "A caller carries attributes: the claims a provider's settings name, then what each add-on of SubjectAttributes gives from the product's records, in its order; a guard compares them with the resource's. The admission gives them once, before the guards.",
+        "rejected": {
+          "A role per value": "a limit of 25 francs and one of 50 would be two roles, and a rule could not compare a price with them",
+          "Each guard reads the caller's records": "each guard would read them again, and the provider's claims would not be at hand"
+        }
+      },
+      "diagnostics": []
     },
     {
       "id": "admission.CallerAdmission",
       "kind": "port",
       "title": "The admission",
-      "source": "src/admission.ts:28",
+      "source": "src/admission.ts:29",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -414,7 +559,7 @@
       "id": "admission.CheckedBeforeTheBody",
       "kind": "adr",
       "title": "Who calls is checked before the body",
-      "source": "src/admission.ts:83",
+      "source": "src/admission.ts:90",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -431,7 +576,7 @@
       "id": "admission.Guarding",
       "kind": "port",
       "title": "A rule that guards a call",
-      "source": "src/admission.ts:36",
+      "source": "src/admission.ts:37",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -443,6 +588,37 @@
       "diagnostics": [
         "warning: No realization, in any environment"
       ]
+    },
+    {
+      "id": "attributes.Abac",
+      "kind": "standard",
+      "title": "Attribute-based access control",
+      "source": "src/attributes.ts:18",
+      "fields": {
+        "owner": "trame",
+        "source": "NIST Special Publication 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, § 2.1 and § 3 (subject, object and environment attributes; rules over them)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+        "constants": {}
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "attributes.SubjectAttributes",
+      "kind": "port",
+      "title": "The attributes of who calls",
+      "source": "src/attributes.ts:37",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "of": [
+            "read",
+            "network",
+            "asynchronous"
+          ]
+        },
+        "extension": true
+      },
+      "diagnostics": []
     },
     {
       "id": "combining.Combining",
@@ -725,7 +901,7 @@
       "id": "provider.ByProvider",
       "kind": "implementation",
       "title": "Identified by the provider",
-      "source": "src/provider.ts:93",
+      "source": "src/provider.ts:96",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -745,7 +921,7 @@
         }
       },
       "diagnostics": [
-        "warning: 7 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:16, never the way at line 16), !header || !claims || header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:29, never the way at line 29), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:35, never the way at line 35), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:35, never run), (starts !== undefined && starts > now) || !values.isText(person) (src/code/by-provider.ts:41, never the way at line 41), settings.roles === undefined (src/code/by-provider.ts:42, never the way at line 42), Array.isArray(roles) (src/code/by-provider.ts:43, never the way at line 43)"
+        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:17, never the way at line 17), !header || !claims || header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:30, never the way at line 30), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:36, never the way at line 36), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:36, never run), (starts !== undefined && starts > now) || !values.isText(person) (src/code/by-provider.ts:42, never the way at line 42), settings.roles === undefined (src/code/by-provider.ts:43, never the way at line 43), settings.attributes (src/code/by-provider.ts:47, never the way at line 47), Array.isArray(roles) (src/code/by-provider.ts:51, never the way at line 51)"
       ]
     },
     {
@@ -826,7 +1002,7 @@
       "id": "provider.KeysOfTheProvider",
       "kind": "implementation",
       "title": "The keys the provider says",
-      "source": "src/provider.ts:82",
+      "source": "src/provider.ts:84",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -844,7 +1020,7 @@
       "id": "provider.ProviderKeys",
       "kind": "port",
       "title": "The provider's keys",
-      "source": "src/provider.ts:76",
+      "source": "src/provider.ts:78",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -864,7 +1040,7 @@
       "id": "provider.ProviderSettings",
       "kind": "port",
       "title": "The provider a product trusts",
-      "source": "src/provider.ts:63",
+      "source": "src/provider.ts:65",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -1117,10 +1293,25 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "source": "src/releases.ts:38",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-10",
+        "what": "What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret",
+        "fingerprint": "a622cb204fe953cc",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.AccessChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:218",
+      "source": "src/scenarios.ts:258",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1131,7 +1322,7 @@
       "id": "scenarios.AccessData",
       "kind": "decision",
       "title": "What the scenarios give",
-      "source": "src/scenarios.ts:87",
+      "source": "src/scenarios.ts:89",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1140,7 +1331,17 @@
           "wrong": "correct horse",
           "role": "support",
           "other": "operator",
-          "lasts": 28800
+          "lasts": 28800,
+          "attributes": {
+            "limit": 25
+          },
+          "root": {
+            "person": "root",
+            "role": "admin",
+            "secret": "ACCESS_ROOT_PASSWORD",
+            "password": "a first password, given once",
+            "next": "the root's own password"
+          }
         }
       },
       "diagnostics": []
@@ -1149,7 +1350,7 @@
       "id": "scenarios.AccountsIdentifyTheirPeople",
       "kind": "scenario",
       "title": "Accounts identify their people",
-      "source": "src/scenarios.ts:255",
+      "source": "src/scenarios.ts:301",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1181,6 +1382,10 @@
           "status": "passed"
         },
         {
+          "name": "Who calls carries the attributes each add-on gives of them, before the body",
+          "status": "passed"
+        },
+        {
           "name": "A role the caller does not hold, or no longer, is refused before the body (403)",
           "status": "passed"
         },
@@ -1195,7 +1400,7 @@
       "id": "scenarios.AccountsInMemory",
       "kind": "binding",
       "title": "Accounts on a database in memory",
-      "source": "src/scenarios.ts:61",
+      "source": "src/scenarios.ts:63",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1204,10 +1409,22 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.AttributesOfTheScenarios",
+      "kind": "binding",
+      "title": "The attributes the scenarios keep",
+      "source": "src/scenarios.ts:250",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An add-on of the attributes of who calls is a product's: the scenarios play one on the person they sign in."
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.CombinedDenyOverrides",
       "kind": "scenario",
       "title": "Deny overrides, played",
-      "source": "src/scenarios.ts:452",
+      "source": "src/scenarios.ts:528",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1230,7 +1447,7 @@
       "id": "scenarios.CombinedDenyUnlessPermit",
       "kind": "scenario",
       "title": "Deny unless permit, played",
-      "source": "src/scenarios.ts:524",
+      "source": "src/scenarios.ts:600",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1253,7 +1470,7 @@
       "id": "scenarios.CombinedFirstApplicable",
       "kind": "scenario",
       "title": "First applicable, played",
-      "source": "src/scenarios.ts:512",
+      "source": "src/scenarios.ts:588",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1276,7 +1493,7 @@
       "id": "scenarios.CombinedPermitOverrides",
       "kind": "scenario",
       "title": "Permit overrides, played",
-      "source": "src/scenarios.ts:500",
+      "source": "src/scenarios.ts:576",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1299,7 +1516,7 @@
       "id": "scenarios.CombinedPermitUnlessDeny",
       "kind": "scenario",
       "title": "Permit unless deny, played",
-      "source": "src/scenarios.ts:536",
+      "source": "src/scenarios.ts:612",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1322,7 +1539,7 @@
       "id": "scenarios.CombiningSamples",
       "kind": "decision",
       "title": "Decisions to combine",
-      "source": "src/scenarios.ts:435",
+      "source": "src/scenarios.ts:511",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1390,7 +1607,7 @@
       "id": "scenarios.DeniedUnlessPermitted",
       "kind": "environment",
       "title": "Deny unless permit",
-      "source": "src/scenarios.ts:477",
+      "source": "src/scenarios.ts:553",
       "fields": {
         "owner": "trame"
       },
@@ -1400,7 +1617,7 @@
       "id": "scenarios.DenyUnlessPermitPlayed",
       "kind": "binding",
       "title": "Deny unless permit, where it is played",
-      "source": "src/scenarios.ts:493",
+      "source": "src/scenarios.ts:569",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1411,7 +1628,7 @@
       "id": "scenarios.EachAlgorithmPlayed",
       "kind": "adr",
       "title": "Every algorithm is played",
-      "source": "src/scenarios.ts:550",
+      "source": "src/scenarios.ts:626",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1427,7 +1644,7 @@
       "id": "scenarios.FirstApplicablePlayed",
       "kind": "binding",
       "title": "First applicable, where it is played",
-      "source": "src/scenarios.ts:491",
+      "source": "src/scenarios.ts:567",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1438,7 +1655,7 @@
       "id": "scenarios.FirstOne",
       "kind": "environment",
       "title": "First applicable",
-      "source": "src/scenarios.ts:471",
+      "source": "src/scenarios.ts:547",
       "fields": {
         "owner": "trame"
       },
@@ -1448,7 +1665,7 @@
       "id": "scenarios.GuardsDecideTheCall",
       "kind": "scenario",
       "title": "Rules that guard a call",
-      "source": "src/scenarios.ts:335",
+      "source": "src/scenarios.ts:411",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1473,7 +1690,7 @@
       "id": "scenarios.HashedForReal",
       "kind": "binding",
       "title": "Hashed and drawn for real",
-      "source": "src/scenarios.ts:74",
+      "source": "src/scenarios.ts:76",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1485,7 +1702,7 @@
       "id": "scenarios.KeysInMemory",
       "kind": "function",
       "title": "The provider's keys, in memory",
-      "source": "src/scenarios.ts:136",
+      "source": "src/scenarios.ts:167",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1500,7 +1717,7 @@
       "id": "scenarios.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:51",
+      "source": "src/scenarios.ts:53",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1512,7 +1729,7 @@
       "id": "scenarios.PermitFirst",
       "kind": "environment",
       "title": "Permit overrides",
-      "source": "src/scenarios.ts:465",
+      "source": "src/scenarios.ts:541",
       "fields": {
         "owner": "trame"
       },
@@ -1522,7 +1739,7 @@
       "id": "scenarios.PermitOverridesPlayed",
       "kind": "binding",
       "title": "Each algorithm where it is played",
-      "source": "src/scenarios.ts:489",
+      "source": "src/scenarios.ts:565",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1533,7 +1750,7 @@
       "id": "scenarios.PermittedUnlessDenied",
       "kind": "environment",
       "title": "Permit unless deny",
-      "source": "src/scenarios.ts:483",
+      "source": "src/scenarios.ts:559",
       "fields": {
         "owner": "trame"
       },
@@ -1543,7 +1760,7 @@
       "id": "scenarios.PermitUnlessDenyPlayed",
       "kind": "binding",
       "title": "Permit unless deny, where it is played",
-      "source": "src/scenarios.ts:495",
+      "source": "src/scenarios.ts:571",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1554,7 +1771,7 @@
       "id": "scenarios.PlayedAsAProductRuns",
       "kind": "adr",
       "title": "Played on what a product runs",
-      "source": "src/scenarios.ts:322",
+      "source": "src/scenarios.ts:370",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1570,7 +1787,7 @@
       "id": "scenarios.ProviderIdentifiesItsPeople",
       "kind": "scenario",
       "title": "A provider identifies its people",
-      "source": "src/scenarios.ts:299",
+      "source": "src/scenarios.ts:346",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1584,7 +1801,7 @@
       },
       "result": [
         {
-          "name": "A token the provider signed, for the product, not ended, runs the body for its person and the roles its claim gives",
+          "name": "A token the provider signed, for the product, not ended, runs the body for its person, the roles its claim gives and the claims its settings carry as attributes",
           "status": "passed"
         },
         {
@@ -1598,7 +1815,7 @@
       "id": "scenarios.ProviderInMemory",
       "kind": "binding",
       "title": "A provider in memory",
-      "source": "src/scenarios.ts:146",
+      "source": "src/scenarios.ts:177",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1610,31 +1827,40 @@
       "id": "scenarios.ProviderSample",
       "kind": "decision",
       "title": "A provider's sample",
-      "source": "src/scenarios.ts:107",
+      "source": "src/scenarios.ts:137",
       "fields": {
         "owner": "trame",
         "value": {
           "provider": {
             "issuer": "https://id.example.org",
             "audience": "reservations",
-            "roles": "roles"
+            "roles": "roles",
+            "attributes": [
+              "department",
+              "level",
+              "groups"
+            ]
           },
           "jwks": [
             {
               "kty": "RSA",
-              "n": "1FO8RjxgqD__8BA-5pfSiYS-8seE_bVkcaycTqzFMRMWrQM_J4jiXGHana45edKgir45isC5qnbgJWKTSN8WjmFNuNY-V7EFtU6yCqKPPrrB5o9RuFy0pOIDJCxjwF5lpZsZSzkyzX0lKblQ5I4_KYRzwXTeHMfYRUqenb1Jnn9P97pYpPVf0W4xEVacEbEmdfI32mqRxhc9OZoPHFORNjtMjBbQC8B-gukRRDdced4LGboCK03z0ASWziPYbMnGooq5YoMnBtc0hDVg7mhi930vOEJInWfQZYb6W4liA3ocg8uc9Rp8IhfEuhyhAV4MXsL4a0oSVQvU7ZMRTwryZw",
+              "n": "xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ",
               "e": "AQAB",
               "kid": "sample-1",
-              "alg": "RS256",
-              "use": "sig"
+              "use": "sig",
+              "alg": "RS256"
             }
           ],
-          "valid": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evN6O1w",
-          "otherAudience": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.H3UTgI1bKSw3E9vCidq7PKVYcFsSA9pEr872lEg9Ua_0SwlXujI8cUefcWO4blKN4xSjEmPaMjBpwf8YKz8nRXWRKDUQlnm5RM2yJWPKOiCQhOcZ_mORFGp9u9ikNmhMAYj9OYDOX9I_ya-kf9GbPn0z3ds1zUF1FG04JpgulciVjWdpmz03wEfUZjpAj37ySzZEbEmzVcegXPZ4Hzu5DAN4RB2kvljCpkC95vE3dpx-3E7494XByIgqNAKLPIsDpPKMMYSAlv1XUkvAaeePpjrhxBSXk2YevemKE01Mi3RfmfKeeIfkbKCIBqPd7gFEeENBVw8ZgUfOu1fulm47qA",
-          "expired": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTc2NzIyNTYwMH0.aRzcou8fT-Hx-4TWgTELiFxGKWoHc7tNj_6iiGlZIZk8lFfgVoz1M-UhBILwePA0gL_gumQtoADM-Y5eTzNVDpTnP99eCv8Wp5tEn7fRND7bbiXaaxxfvlINxMlvHTd0Pj_vQLpHm6H4-nDR0J4jwAB-0MWsBRl_4W_97P4SoYZl_OPOStCFum4oQISqk8bl_cq0hw_LuFVgo317oAYU1LanLm7oP1BCXDvE9DaVLWTESY3rOeZDnpb2sF3sZiHJP2ASvHMI_SI7CubTvNOak1IyU-VIKVUAHztdECs4twGzldpJlGAqg7xHlXO56ENefAW5C0JwoOM3jPch9OgKVQ",
-          "forged": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evNAAAA",
+          "valid": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
+          "otherAudience": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ",
+          "expired": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw",
+          "forged": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
           "person": "ada",
-          "role": "support"
+          "role": "support",
+          "attributes": {
+            "department": "geneva",
+            "level": 2
+          }
         }
       },
       "diagnostics": []
@@ -1643,7 +1869,7 @@
       "id": "scenarios.ProviderTest",
       "kind": "environment",
       "title": "A provider",
-      "source": "src/scenarios.ts:45",
+      "source": "src/scenarios.ts:47",
       "fields": {
         "owner": "trame"
       },
@@ -1653,7 +1879,7 @@
       "id": "scenarios.RelationSamples",
       "kind": "decision",
       "title": "Relations of the scenarios",
-      "source": "src/scenarios.ts:368",
+      "source": "src/scenarios.ts:444",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1774,7 +2000,7 @@
       "id": "scenarios.RelationsFollowTheModel",
       "kind": "scenario",
       "title": "Relations follow the model",
-      "source": "src/scenarios.ts:411",
+      "source": "src/scenarios.ts:487",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1806,10 +2032,52 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.RootAccountPrepared",
+      "kind": "scenario",
+      "title": "The root account made at a deployment",
+      "source": "src/scenarios.ts:384",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "root": "accounts.RootAccount",
+          "accounts": "accounts.Accounts",
+          "secrets": "accounts.SecretsKept",
+          "states": "accounts.RootStates",
+          "data": "scenarios.AccessData",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Without its secret, a deployment makes no root account",
+          "status": "passed"
+        },
+        {
+          "name": "With its secret, a deployment makes the root account, its person holding the role, signed in by that password",
+          "status": "passed"
+        },
+        {
+          "name": "Once made, a deployment finds the root account ready",
+          "status": "passed"
+        },
+        {
+          "name": "A password changed by whoever gives the one it replaces opens a session; the old one no longer does, and a wrong one changes nothing",
+          "status": "passed"
+        },
+        {
+          "name": "An account of the root's name that holds no such role is left as it is: the role is not granted again",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.SampleModel",
       "kind": "decision",
       "title": "The model of the scenarios",
-      "source": "src/scenarios.ts:174",
+      "source": "src/scenarios.ts:205",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1905,10 +2173,27 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ScenarioAttributes",
+      "kind": "function",
+      "title": "What the scenarios keep of their people",
+      "source": "src/scenarios.ts:105",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.AccessData"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108)"
+      ]
+    },
+    {
       "id": "scenarios.ScenarioModel",
       "kind": "function",
       "title": "The model the scenarios follow",
-      "source": "src/scenarios.ts:200",
+      "source": "src/scenarios.ts:231",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1923,7 +2208,7 @@
       "id": "scenarios.ScenarioProvider",
       "kind": "function",
       "title": "The provider of the scenarios",
-      "source": "src/scenarios.ts:126",
+      "source": "src/scenarios.ts:157",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1935,10 +2220,25 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ScenarioRoot",
+      "kind": "function",
+      "title": "The scenarios' first administrator",
+      "source": "src/scenarios.ts:115",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.AccessData"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ScenarioSessions",
       "kind": "function",
       "title": "Sessions of the scenarios",
-      "source": "src/scenarios.ts:96",
+      "source": "src/scenarios.ts:125",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1953,7 +2253,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:210",
+      "source": "src/scenarios.ts:241",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1965,7 +2265,7 @@
       "id": "scenarios.SignaturesForReal",
       "kind": "binding",
       "title": "Signatures checked for real",
-      "source": "src/scenarios.ts:159",
+      "source": "src/scenarios.ts:190",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1977,7 +2277,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:39",
+      "source": "src/scenarios.ts:41",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -2032,13 +2332,23 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:66",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
       },
       "result": {
         "derived": [
+          {
+            "node": "accounts.RootMadeAtDeployment",
+            "via": "accounts.DeploymentSecrets",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "admission.AttributesOfTheCaller",
+            "via": "admission.AdmittedByRoles",
+            "obligation": "sdlc.DecisionsApplied"
+          },
           {
             "node": "admission.CheckedBeforeTheBody",
             "via": "admission.AdmittedByRoles",
@@ -2076,6 +2386,11 @@
           },
           {
             "node": "scenarios.AccountsIdentifyTheirPeople",
+            "via": "accounts.AccountsAsRecords",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.RootAccountPrepared",
             "via": "accounts.AccountsAsRecords",
             "obligation": "sdlc.FunctionsVerified"
           },
@@ -2128,19 +2443,30 @@
           "accounts.Accounts",
           "accounts.AccountsAsRecords",
           "accounts.BySession",
+          "accounts.DeploymentSecrets",
           "accounts.Holder",
           "accounts.Passwords",
           "accounts.RandomTokens",
+          "accounts.RootAccount",
+          "accounts.RootMadeAtDeployment",
+          "accounts.RootSettings",
+          "accounts.RootStates",
           "accounts.ScryptParameters",
           "accounts.ScryptPasswords",
+          "accounts.SecretsInMemory",
+          "accounts.SecretsInTheEnvironment",
+          "accounts.SecretsKept",
           "accounts.Session",
           "accounts.SessionSettings",
           "accounts.SessionTokens",
           "accounts.TokenSize",
           "admission.AdmittedByRoles",
+          "admission.AttributesOfTheCaller",
           "admission.CallerAdmission",
           "admission.CheckedBeforeTheBody",
           "admission.Guarding",
+          "attributes.Abac",
+          "attributes.SubjectAttributes",
           "combining.Combining",
           "combining.CombiningChosenByTheProduct",
           "combining.DenyOverrides",
@@ -2174,6 +2500,7 @@
           "scenarios.AccessData",
           "scenarios.AccountsIdentifyTheirPeople",
           "scenarios.AccountsInMemory",
+          "scenarios.AttributesOfTheScenarios",
           "scenarios.CombinedDenyOverrides",
           "scenarios.CombinedDenyUnlessPermit",
           "scenarios.CombinedFirstApplicable",
@@ -2200,9 +2527,12 @@
           "scenarios.ProviderTest",
           "scenarios.RelationSamples",
           "scenarios.RelationsFollowTheModel",
+          "scenarios.RootAccountPrepared",
           "scenarios.SampleModel",
+          "scenarios.ScenarioAttributes",
           "scenarios.ScenarioModel",
           "scenarios.ScenarioProvider",
+          "scenarios.ScenarioRoot",
           "scenarios.ScenarioSessions",
           "scenarios.ScenarioSettings",
           "scenarios.SignaturesForReal",
@@ -2229,9 +2559,7 @@
           "words.WordsLanguage"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The library of access is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -2337,7 +2665,7 @@
       "kind": "artifact",
       "title": "The library of access",
       "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -2345,11 +2673,9 @@
       },
       "result": {
         "path": "src",
-        "code": "d60c2d7c"
+        "code": "325066d0"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2601,6 +2927,76 @@
       "kind": "deps"
     },
     {
+      "from": "accounts.RootAccount",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.RootSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.RootStates",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.RootSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.SecretsInTheEnvironment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.SecretsKept",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.SecretsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.RootStates",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.RootAccount",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootStates",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
       "from": "accounts.ScryptParameters",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -2619,6 +3015,26 @@
       "from": "accounts.ScryptPasswords",
       "to": "std/system.NodeEncodings",
       "kind": "deps"
+    },
+    {
+      "from": "accounts.SecretsInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.SecretsInMemory",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.SecretsInMemory",
+      "to": "accounts.SecretsKept",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.SecretsInTheEnvironment",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "implements"
     },
     {
       "from": "accounts.Session",
@@ -2643,6 +3059,11 @@
     {
       "from": "admission.AdmittedByRoles",
       "to": "identification.Identification",
+      "kind": "deps"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
+      "to": "attributes.SubjectAttributes",
       "kind": "deps"
     },
     {
@@ -2676,6 +3097,21 @@
       "kind": "deps"
     },
     {
+      "from": "admission.AttributesOfTheCaller",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "admission.AttributesOfTheCaller",
+      "to": "attributes.SubjectAttributes",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "admission.AttributesOfTheCaller",
+      "to": "admission.AdmittedByRoles",
+      "kind": "appliedBy"
+    },
+    {
       "from": "admission.CheckedBeforeTheBody",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -2694,6 +3130,11 @@
       "from": "admission.CheckedBeforeTheBody",
       "to": "admission.Guarding",
       "kind": "appliedBy"
+    },
+    {
+      "from": "attributes.Abac",
+      "to": "product.CallersKnown",
+      "kind": "serves"
     },
     {
       "from": "combining.CombiningChosenByTheProduct",
@@ -3006,6 +3447,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_3_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.AccessChecks",
       "to": "words.WordsLanguage",
       "kind": "language"
@@ -3043,6 +3489,11 @@
     {
       "from": "scenarios.AccountsIdentifyTheirPeople",
       "to": "scenarios.ScenarioSessions",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "scenarios.ScenarioAttributes",
       "kind": "verifies"
     },
     {
@@ -3142,6 +3593,26 @@
     },
     {
       "from": "scenarios.AccountsInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
+      "to": "scenarios.ScenarioAttributes",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
+      "to": "std/patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
       "to": "product.CallersKnown",
       "kind": "serves"
     },
@@ -3516,6 +3987,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.AttributesOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
       "from": "scenarios.ProviderIdentifiesItsPeople",
       "to": "provider.ByProvider",
       "kind": "verifies"
@@ -3641,6 +4117,76 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.RootAccount",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.ScenarioRoot",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.SecretsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.AccountsAsRecords",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.RootAccount",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.SecretsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.RootStates",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioAttributes",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioAttributes",
+      "to": "attributes.SubjectAttributes",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioAttributes",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioModel",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -3671,6 +4217,21 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.ScenarioRoot",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioRoot",
+      "to": "accounts.RootSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioRoot",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioSessions",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -3693,6 +4254,16 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioModel",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioRoot",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "accounts.SecretsInMemory",
       "kind": "chooses"
     },
     {

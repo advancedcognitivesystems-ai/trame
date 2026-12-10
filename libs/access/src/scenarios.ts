@@ -1,7 +1,7 @@
 /** Access · Scenarios */
 
 import type { JsonWebKey } from "node:crypto"
-import { Identity, GuardEffect, type Admitted, type Caller, type Quantity } from "#trame/kernel"
+import { Identity, GuardEffect, type Admitted, type Caller, type CallerAttributes, type Quantity } from "#trame/kernel"
 import type { Request, Response } from "#trame/kinds/entry-point"
 import { environment } from "#trame/kinds/environment"
 import { binding } from "#trame/kinds/binding"
@@ -15,9 +15,11 @@ import { ClockStopped } from "#std/running"
 import { CallerInMemory, TheCaller } from "#std/access"
 import { Http } from "#std/web"
 import { Time, h } from "#std/measures"
-import { Strategy, Adapter } from "#std/patterns"
+import { Strategy, Adapter, Plugin } from "#std/patterns"
 import { AsTheLanguageSays } from "#judgment/hardening"
 import { Accounts, AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, SessionSettings } from "./accounts"
+import { RootSettings, RootAccount, RootStates, SecretsKept, SecretsInMemory } from "./accounts"
+import { SubjectAttributes } from "./attributes"
 import { ByProvider, ProviderKeys, ProviderSettings, type ProviderWay } from "./provider"
 import { CallerAdmission, AdmittedByRoles } from "./admission"
 import { Combining, Xacml, DenyOverrides, PermitOverrides, FirstApplicable, DenyUnlessPermit, PermitUnlessDeny } from "./combining"
@@ -84,9 +86,36 @@ export const HashedForReal = binding({
  * What the scenarios give
  * A person, their password and a wrong one, the role granted and another; how long a session lasts in the scenarios.
  */
-export const AccessData = decision<{ person: string; password: string; wrong: string; role: string; other: string; lasts: Quantity<typeof Time> }>({
+export const AccessData = decision<{
+  person: string; password: string; wrong: string; role: string; other: string; lasts: Quantity<typeof Time>; attributes: CallerAttributes
+  root: { person: string; role: string; secret: string; password: string; next: string }
+}>({
   owner: "trame",
-  value: { person: "ada", password: "correct horse battery staple", wrong: "correct horse", role: "support", other: "operator", lasts: h(8) },
+  value: {
+    person: "ada", password: "correct horse battery staple", wrong: "correct horse", role: "support", other: "operator", lasts: h(8),
+    attributes: { limit: 25 },
+    root: { person: "root", role: "admin", secret: "ACCESS_ROOT_PASSWORD", password: "a first password, given once", next: "the root's own password" },
+  },
+})
+
+/**
+ * What the scenarios keep of their people
+ * An add-on of the attributes of who calls: the attributes the scenarios give their person, none to anyone else.
+ */
+export const ScenarioAttributes = fn({
+  owner: "trame", implements: [SubjectAttributes], serves: [CallersKnown],
+  deps: { data: AccessData },
+  body: ({ data }) => ({ of: async (caller: Caller): Promise<CallerAttributes> => (caller.person === data.person ? data.attributes : {}) }),
+})
+
+/**
+ * The scenarios' first administrator
+ * The root account the scenarios decide: its person, its role, the name of the secret its first password is in.
+ */
+export const ScenarioRoot = fn({
+  owner: "trame", implements: [RootSettings], serves: [CallersKnown],
+  deps: { data: AccessData },
+  body: ({ data }) => ({ person: data.root.person, role: data.root.role, secret: data.root.secret }),
 })
 
 /**
@@ -101,21 +130,23 @@ export const ScenarioSessions = fn({
 
 /**
  * A provider's sample
- * The provider the scenarios trust (its issuer, the product's client, the claim of roles), its public key, and tokens it
- * signed once: one valid until 2030, one for another client, one ended in January 2026, one whose signature was changed.
+ * The provider the scenarios trust (its issuer, the product's client, the claim of roles, the claims carried as
+ * attributes), its public key, and tokens it signed once (again for access 0.3.0, with a department and a level): one
+ * valid until 2030, one for another client, one ended in January 2026, one whose signature was changed.
  */
 export const ProviderSample = decision<{
   provider: ProviderWay; jwks: JsonWebKey[]; valid: string; otherAudience: string; expired: string; forged: string; person: string; role: string
+  attributes: CallerAttributes
 }>({
   owner: "trame",
   value: {
-    provider: { issuer: "https://id.example.org", audience: "reservations", roles: "roles" },
-    jwks: [{"kty": "RSA", "n": "1FO8RjxgqD__8BA-5pfSiYS-8seE_bVkcaycTqzFMRMWrQM_J4jiXGHana45edKgir45isC5qnbgJWKTSN8WjmFNuNY-V7EFtU6yCqKPPrrB5o9RuFy0pOIDJCxjwF5lpZsZSzkyzX0lKblQ5I4_KYRzwXTeHMfYRUqenb1Jnn9P97pYpPVf0W4xEVacEbEmdfI32mqRxhc9OZoPHFORNjtMjBbQC8B-gukRRDdced4LGboCK03z0ASWziPYbMnGooq5YoMnBtc0hDVg7mhi930vOEJInWfQZYb6W4liA3ocg8uc9Rp8IhfEuhyhAV4MXsL4a0oSVQvU7ZMRTwryZw", "e": "AQAB", "kid": "sample-1", "alg": "RS256", "use": "sig"}],
-    valid: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evN6O1w",
-    otherAudience: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.H3UTgI1bKSw3E9vCidq7PKVYcFsSA9pEr872lEg9Ua_0SwlXujI8cUefcWO4blKN4xSjEmPaMjBpwf8YKz8nRXWRKDUQlnm5RM2yJWPKOiCQhOcZ_mORFGp9u9ikNmhMAYj9OYDOX9I_ya-kf9GbPn0z3ds1zUF1FG04JpgulciVjWdpmz03wEfUZjpAj37ySzZEbEmzVcegXPZ4Hzu5DAN4RB2kvljCpkC95vE3dpx-3E7494XByIgqNAKLPIsDpPKMMYSAlv1XUkvAaeePpjrhxBSXk2YevemKE01Mi3RfmfKeeIfkbKCIBqPd7gFEeENBVw8ZgUfOu1fulm47qA",
-    expired: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTc2NzIyNTYwMH0.aRzcou8fT-Hx-4TWgTELiFxGKWoHc7tNj_6iiGlZIZk8lFfgVoz1M-UhBILwePA0gL_gumQtoADM-Y5eTzNVDpTnP99eCv8Wp5tEn7fRND7bbiXaaxxfvlINxMlvHTd0Pj_vQLpHm6H4-nDR0J4jwAB-0MWsBRl_4W_97P4SoYZl_OPOStCFum4oQISqk8bl_cq0hw_LuFVgo317oAYU1LanLm7oP1BCXDvE9DaVLWTESY3rOeZDnpb2sF3sZiHJP2ASvHMI_SI7CubTvNOak1IyU-VIKVUAHztdECs4twGzldpJlGAqg7xHlXO56ENefAW5C0JwoOM3jPch9OgKVQ",
-    forged: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evNAAAA",
-    person: "ada", role: "support",
+    provider: { issuer: "https://id.example.org", audience: "reservations", roles: "roles", attributes: ["department", "level", "groups"] },
+    jwks: [{"kty": "RSA", "n": "xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ", "e": "AQAB", "kid": "sample-1", "use": "sig", "alg": "RS256"}],
+    valid: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
+    otherAudience: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ",
+    expired: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw",
+    forged: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
+    person: "ada", role: "support", attributes: { department: "geneva", level: 2 },
   },
 })
 
@@ -208,8 +239,17 @@ export const ScenarioModel = fn({
  * Where the scenarios run, the accounts' settings and the model of the relations are theirs.
  */
 export const ScenarioSettings = binding({
-  owner: "trame", chooses: [ScenarioSessions, ScenarioModel], environments: [Test], follows: [Strategy], serves: [CallersKnown],
+  owner: "trame", chooses: [ScenarioSessions, ScenarioModel, ScenarioRoot, SecretsInMemory], environments: [Test], follows: [Strategy], serves: [CallersKnown],
   context: "A command of the library reads its settings through its ports: a scenario answers them with its own.",
+})
+
+/**
+ * The attributes the scenarios keep
+ * Where the library's scenarios run, who calls carries the attributes the scenarios give their person.
+ */
+export const AttributesOfTheScenarios = binding({
+  owner: "trame", chooses: [ScenarioAttributes], environments: [Test], follows: [Plugin], serves: [CallersKnown],
+  context: "An add-on of the attributes of who calls is a product's: the scenarios play one on the person they sign in.",
 })
 
 /**
@@ -223,9 +263,15 @@ export const AccessChecks = catalog({
     wrongPasswordRefused: () => "A wrong password opens no session",
     unidentifiedRefused: () => "A request that carries no session's token is refused before the body (401)",
     callerAdmitted: () => "A request that carries a session's token runs the body for its person and their roles, within their scope",
+    attributesGiven: () => "Who calls carries the attributes each add-on gives of them, before the body",
+    rootMissing: () => "Without its secret, a deployment makes no root account",
+    rootMade: () => "With its secret, a deployment makes the root account, its person holding the role, signed in by that password",
+    rootReady: () => "Once made, a deployment finds the root account ready",
+    passwordChanged: () => "A password changed by whoever gives the one it replaces opens a session; the old one no longer does, and a wrong one changes nothing",
+    rootLeft: () => "An account of the root's name that holds no such role is left as it is: the role is not granted again",
     roleRefused: () => "A role the caller does not hold, or no longer, is refused before the body (403)",
     sessionClosed: () => "A session closed identifies nobody any more",
-    providerAdmits: () => "A token the provider signed, for the product, not ended, runs the body for its person and the roles its claim gives",
+    providerAdmits: () => "A token the provider signed, for the product, not ended, runs the body for its person, the roles its claim gives and the claims its settings carry as attributes",
     providerRefuses: () => "A token for another client, ended, or whose signature was changed, identifies nobody (401)",
     permittedRuns: () => "A call a rule permits runs the body; a denying rule that applies, a rule that does not apply or one that fails refuses it (403)",
     combinedDenyOverrides: () => "Decisions combine as XACML 3.0's deny-overrides says: a Deny wins, then an error that could have denied",
@@ -254,7 +300,7 @@ interface Witness {
  */
 export const AccountsIdentifyTheirPeople = scenario({
   owner: "trame",
-  verifies: [AccountsAsRecords, BySession, BearerToken, ScryptPasswords, RandomTokens, AdmittedByRoles, ScenarioSessions],
+  verifies: [AccountsAsRecords, BySession, BearerToken, ScryptPasswords, RandomTokens, AdmittedByRoles, ScenarioSessions, ScenarioAttributes],
   env: Test,
   deps: { accounts: Accounts, admission: CallerAdmission, scope: TheCaller, data: AccessData, http: Http, checks: AccessChecks },
   body: ({ accounts, admission, scope, data, http, checks }) => async (check) => {
@@ -281,6 +327,7 @@ export const AccountsIdentifyTheirPeople = scenario({
     const [ran] = someone.ran()
     check(checks.callerAdmitted(), answered.status === http.ok && ran?.caller?.person === person && !!ran.caller.roles.includes(role) && ran.scoped === person &&
       scope.current() === undefined)
+    check(checks.attributesGiven(), JSON.stringify(ran?.caller?.attributes) === JSON.stringify(data.attributes))
     const lacking = await admission.admit(bearing(opened.token), asked([other]), witness().handler)
     await accounts.revoke(person, role)
     const revoked = await admission.admit(bearing(opened.token), asked([role]), witness().handler)
@@ -307,7 +354,8 @@ export const ProviderIdentifiesItsPeople = scenario({
     const handler = async (request: Request): Promise<Response> => ((caller = request.caller), { status: http.ok, body: request.caller?.person })
     const bearing = (token: string): Request => ({ params: {}, headers: { [http.authorization]: http.bearer + token } })
     const valid = await admission.admit(bearing(sample.valid), asked, handler)
-    check(checks.providerAdmits(), valid.status === http.ok && caller?.person === sample.person && !!caller.roles.includes(sample.role))
+    check(checks.providerAdmits(), valid.status === http.ok && caller?.person === sample.person && !!caller.roles.includes(sample.role) &&
+      JSON.stringify(caller.attributes) === JSON.stringify(sample.attributes))
     const refused = await Promise.all([sample.otherAudience, sample.expired, sample.forged].map((t) => admission.admit(bearing(t), asked, handler)))
     const none = await admission.admit({ params: {} }, asked, handler)
     check(checks.providerRefuses(), [...refused, none].every((r) => r.status === http.unauthorized))
@@ -325,7 +373,35 @@ export const PlayedAsAProductRuns = adr({
   consequences: "The scenarios run the real hashing, tokens and signatures; a provider's tokens are a sample it signed once, the scenarios sign nothing.",
   rejected: { "Doubles of the hashing and the signatures": "they would agree with the scenarios, whatever Node.js does" },
   serves: [CallersKnown],
-  appliedBy: [AccountsInMemory, HashedForReal, ProviderInMemory, SignaturesForReal, ScenarioSettings, LanguageJudgment],
+  appliedBy: [AccountsInMemory, HashedForReal, ProviderInMemory, SignaturesForReal, ScenarioSettings, LanguageJudgment, AttributesOfTheScenarios],
+})
+
+/**
+ * The root account made at a deployment
+ * Without its secret, nothing; with it, the account made and the role granted, signed in by that password; again,
+ * ready; its password changed by its person; the role taken back, an account of that name is left as it is.
+ */
+export const RootAccountPrepared = scenario({
+  owner: "trame",
+  verifies: [RootAccount, ScenarioRoot, SecretsInMemory, AccountsAsRecords],
+  env: Test,
+  deps: { root: RootAccount, accounts: Accounts, secrets: SecretsKept, states: RootStates, data: AccessData, checks: AccessChecks },
+  body: ({ root, accounts, secrets, states, data, checks }) => async (check) => {
+    const [made, ready, missing, taken] = states
+    const { person, role, secret, password, next } = data.root
+    const none = await root.prepare()
+    check(checks.rootMissing(), none.state === missing && !none.stops && !(await accounts.holds(person, role)))
+    secrets.give(secret, password)
+    const first = await root.prepare()
+    check(checks.rootMade(), first.state === made && !first.stops && (await accounts.holds(person, role)) && (await accounts.open(person, password)) !== undefined)
+    check(checks.rootReady(), (await root.prepare()).state === ready)
+    const refused = await accounts.change(person, data.wrong, next)
+    const changed = await accounts.change(person, password, next)
+    check(checks.passwordChanged(), !refused && changed && (await accounts.open(person, next)) !== undefined && (await accounts.open(person, password)) === undefined)
+    await accounts.revoke(person, role)
+    const left = await root.prepare()
+    check(checks.rootLeft(), left.state === taken && left.stops && !(await accounts.holds(person, role)))
+  },
 })
 
 /**

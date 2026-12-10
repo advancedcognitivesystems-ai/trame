@@ -24,12 +24,38 @@ Standard · `TokenSize`
 - Constants: { bytes: { value: 32, meaning: The bytes drawn for a token: 256 bits of chance }, encoding: { value: base64url, meaning: How a token is written: base64url, without padding } }
 - Serves: Callers known
 
+### What preparing the root account did
+
+Vocabulary · `RootStates`
+
+- Owner: trame
+- Words: { made: The account made, its person holding the role, ready: Its person holds the role already, missing: Its secret was not given: nothing made, taken: An account of that name holds no such role: left to the operators }
+- Serves: Callers known
+
+### The root account is made at a deployment
+
+Architecture decision · `RootMadeAtDeployment` · **held**
+
+- Decided by: trame
+- Context: A product administered through its own API needs a first administrator: nobody can grant the role to the first, and a console of its own would be a second way in.
+- Consequences: A deployment prepares the root account: the person the product decides, their first password a secret the deployment is given (read where it runs, never in the graph, never printed), holding the role that administers it; nothing when they hold it; an account of that name without the role is left to the operators. The person changes their password through the product.
+- Rejected: A password drawn and printed once, what a deployment prints is kept where it ran: a CI's log would hold it; A console of the product, a second way in, which nothing in the graph would guard; The first account to sign up, whoever reaches the product first would administer it
+- Serves: Callers known
+- Applied by: The first administrator, The secrets of a deployment, Secrets in the environment, The secrets a scenario gives, Secrets in memory, What preparing the root account did, The root account
+
 ### The accounts a product keeps
 
 Port · `Accounts`
 
 - Owner: trame
-- Declared effects: { create: read, write, random, asynchronous, open: read, write, random, time, asynchronous, close: write, grant: read, write, revoke: read, write }
+- Declared effects: { create: read, write, random, asynchronous, open: read, write, random, time, asynchronous, close: write, grant: read, write, revoke: read, write, holds: read, change: read, write, random, asynchronous }
+
+### The secrets of a deployment
+
+Port · `DeploymentSecrets`
+
+- Owner: trame
+- Declared effects: { read: read }
 
 ### Passwords
 
@@ -37,6 +63,20 @@ Port · `Passwords`
 
 - Owner: trame
 - Declared effects: { hash: random, asynchronous, verify: asynchronous }
+
+### The first administrator
+
+Port · `RootSettings`
+
+- Owner: trame
+- Declared effects: 
+
+### The secrets a scenario gives
+
+Port · `SecretsKept`
+
+- Owner: trame
+- Declared effects: 
 
 ### How a product's sessions are
 
@@ -72,6 +112,23 @@ Function · `BySession` · **held**
 - Implements: Who calls
 - Depends on: The token a request carries, A session, The roles a person holds, The tokens of sessions
 
+### The root account
+
+Function · `RootAccount` · **held**
+
+- Owner: trame
+- Parameters: { accounts: accounts.Accounts, settings: accounts.RootSettings, secrets: accounts.DeploymentSecrets, states: accounts.RootStates }
+- Serves: Callers known
+- Depends on: The accounts a product keeps, The first administrator, The secrets of a deployment, What preparing the root account did
+
+### Secrets in memory
+
+Function · `SecretsInMemory` · **held**
+
+- Owner: trame
+- Serves: Callers known
+- Implements: The secrets of a deployment, The secrets a scenario gives
+
 ### Tokens drawn by Node.js
 
 Implementation · `RandomTokens` · **held**
@@ -89,6 +146,13 @@ Implementation · `ScryptPasswords` · **held**
 - Parameters: { scrypt: accounts.ScryptParameters, encodings: std/system.NodeEncodings }
 - Implements: Passwords
 - Depends on: Scrypt, as OWASP says
+
+### Secrets in the environment
+
+Implementation · `SecretsInTheEnvironment`
+
+- Owner: trame
+- Implements: The secrets of a deployment
 
 ### An account
 
@@ -122,6 +186,17 @@ Entity · `Session` · **held**
 
 ## Access · Admission
 
+### Who calls carries their attributes
+
+Architecture decision · `AttributesOfTheCaller` · **held**
+
+- Decided by: trame
+- Context: The rules that guard a call (access 0.2.0) read the resource and the moment, but of who calls only their identity and their roles: a support agent's limit, a person's department, could only become roles, one per value.
+- Consequences: A caller carries attributes: the claims a provider's settings name, then what each add-on of SubjectAttributes gives from the product's records, in its order; a guard compares them with the resource's. The admission gives them once, before the guards.
+- Rejected: A role per value, a limit of 25 francs and one of 50 would be two roles, and a rule could not compare a price with them; Each guard reads the caller's records, each guard would read them again, and the provider's claims would not be at hand
+- Serves: Callers known
+- Applied by: The attributes of who calls, Admitted by identity and roles
+
 ### Who calls is checked before the body
 
 Architecture decision · `CheckedBeforeTheBody` · **held**
@@ -152,10 +227,30 @@ Port · `Guarding`
 Function · `AdmittedByRoles` · **held**
 
 - Owner: trame
-- Parameters: { identification: identification.Identification, scope: std/access.TheCaller, combining: combining.Combining, xacml: combining.Xacml, http: std/web.Http, counts: std/algebra.Counts, say: words.AccessWords }
+- Parameters: { identification: identification.Identification, attributes: attributes.SubjectAttributes, scope: std/access.TheCaller, combining: combining.Combining, xacml: combining.Xacml, http: std/web.Http, counts: std/algebra.Counts, say: words.AccessWords }
 - Serves: Callers known
 - Implements: The admission
-- Depends on: Who calls, How rules combine, XACML 3.0, What the admission says
+- Depends on: Who calls, The attributes of who calls, How rules combine, XACML 3.0, What the admission says
+
+## Access · Attributes
+
+### Attribute-based access control
+
+Standard · `Abac`
+
+- Maintained by: trame
+- Source: NIST Special Publication 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, § 2.1 and § 3 (subject, object and environment attributes; rules over them)
+- Address: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+- Constants: {  }
+- Serves: Callers known
+
+### The attributes of who calls
+
+Port · `SubjectAttributes`
+
+- Owner: trame
+- Declared effects: { of: read, network, asynchronous }
+- Extension point: true
 
 ## Access · Combining
 
@@ -472,6 +567,18 @@ Release · `R0_2_0`
 - Language: shared
 - Serves: Callers known
 
+### Version 0.3.0
+
+Release · `R0_3_0`
+
+- Released by: trame
+- Version: 0.3.0
+- Released on: 2026-12-10
+- What changes: What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret
+- Fingerprint: a622cb204fe953cc
+- Language: shared
+- Serves: Callers known
+
 ## Access · Scenarios
 
 ### What the scenarios give
@@ -479,7 +586,7 @@ Release · `R0_2_0`
 Decision · `AccessData`
 
 - Decided by: trame
-- Value: { person: ada, password: correct horse battery staple, wrong: correct horse, role: support, other: operator, lasts: 8 h }
+- Value: { person: ada, password: correct horse battery staple, wrong: correct horse, role: support, other: operator, lasts: 8 h, attributes: { limit: 25 s }, root: { person: root, role: admin, secret: ACCESS_ROOT_PASSWORD, password: a first password, given once, next: the root's own password } }
 
 ### Decisions to combine
 
@@ -493,7 +600,7 @@ Decision · `CombiningSamples`
 Decision · `ProviderSample`
 
 - Decided by: trame
-- Value: { provider: { issuer: https://id.example.org, audience: reservations, roles: roles }, jwks: { kty: RSA, n: 1FO8RjxgqD__8BA-5pfSiYS-8seE_bVkcaycTqzFMRMWrQM_J4jiXGHana45edKgir45isC5qnbgJWKTSN8WjmFNuNY-V7EFtU6yCqKPPrrB5o9RuFy0pOIDJCxjwF5lpZsZSzkyzX0lKblQ5I4_KYRzwXTeHMfYRUqenb1Jnn9P97pYpPVf0W4xEVacEbEmdfI32mqRxhc9OZoPHFORNjtMjBbQC8B-gukRRDdced4LGboCK03z0ASWziPYbMnGooq5YoMnBtc0hDVg7mhi930vOEJInWfQZYb6W4liA3ocg8uc9Rp8IhfEuhyhAV4MXsL4a0oSVQvU7ZMRTwryZw, e: AQAB, kid: sample-1, alg: RS256, use: sig }, valid: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evN6O1w, otherAudience: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.H3UTgI1bKSw3E9vCidq7PKVYcFsSA9pEr872lEg9Ua_0SwlXujI8cUefcWO4blKN4xSjEmPaMjBpwf8YKz8nRXWRKDUQlnm5RM2yJWPKOiCQhOcZ_mORFGp9u9ikNmhMAYj9OYDOX9I_ya-kf9GbPn0z3ds1zUF1FG04JpgulciVjWdpmz03wEfUZjpAj37ySzZEbEmzVcegXPZ4Hzu5DAN4RB2kvljCpkC95vE3dpx-3E7494XByIgqNAKLPIsDpPKMMYSAlv1XUkvAaeePpjrhxBSXk2YevemKE01Mi3RfmfKeeIfkbKCIBqPd7gFEeENBVw8ZgUfOu1fulm47qA, expired: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTc2NzIyNTYwMH0.aRzcou8fT-Hx-4TWgTELiFxGKWoHc7tNj_6iiGlZIZk8lFfgVoz1M-UhBILwePA0gL_gumQtoADM-Y5eTzNVDpTnP99eCv8Wp5tEn7fRND7bbiXaaxxfvlINxMlvHTd0Pj_vQLpHm6H4-nDR0J4jwAB-0MWsBRl_4W_97P4SoYZl_OPOStCFum4oQISqk8bl_cq0hw_LuFVgo317oAYU1LanLm7oP1BCXDvE9DaVLWTESY3rOeZDnpb2sF3sZiHJP2ASvHMI_SI7CubTvNOak1IyU-VIKVUAHztdECs4twGzldpJlGAqg7xHlXO56ENefAW5C0JwoOM3jPch9OgKVQ, forged: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evNAAAA, person: ada, role: support }
+- Value: { provider: { issuer: https://id.example.org, audience: reservations, roles: roles, attributes: department, level, groups }, jwks: { kty: RSA, n: xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ, e: AQAB, kid: sample-1, use: sig, alg: RS256 }, valid: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ, otherAudience: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ, expired: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw, forged: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ, person: ada, role: support, attributes: { department: geneva, level: 2 } }
 
 ### Relations of the scenarios
 
@@ -529,7 +636,7 @@ Architecture decision · `PlayedAsAProductRuns` · **held**
 - Consequences: The scenarios run the real hashing, tokens and signatures; a provider's tokens are a sample it signed once, the scenarios sign nothing.
 - Rejected: Doubles of the hashing and the signatures, they would agree with the scenarios, whatever Node.js does
 - Serves: Callers known
-- Applied by: Accounts on a database in memory, Hashed and drawn for real, A provider in memory, Signatures checked for real, The scenarios' settings, Judged as the language says
+- Applied by: Accounts on a database in memory, Hashed and drawn for real, A provider in memory, Signatures checked for real, The scenarios' settings, Judged as the language says, The attributes the scenarios keep
 
 ### The provider's keys, in memory
 
@@ -540,6 +647,16 @@ Function · `KeysInMemory` · **held**
 - Serves: Callers known
 - Implements: The provider's keys
 - Depends on: A provider's sample
+
+### What the scenarios keep of their people
+
+Function · `ScenarioAttributes` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.AccessData }
+- Serves: Callers known
+- Implements: The attributes of who calls
+- Depends on: What the scenarios give
 
 ### The model the scenarios follow
 
@@ -560,6 +677,16 @@ Function · `ScenarioProvider` · **held**
 - Serves: Callers known
 - Implements: The provider a product trusts
 - Depends on: A provider's sample
+
+### The scenarios' first administrator
+
+Function · `ScenarioRoot` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.AccessData }
+- Serves: Callers known
+- Implements: The first administrator
+- Depends on: What the scenarios give
 
 ### Sessions of the scenarios
 
@@ -585,6 +712,16 @@ Technical choice · `AccountsInMemory` · **held**
 - Decided by: trame
 - Context: What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory.
 - Chooses: Accounts as records, Identified by a session, Admitted by identity and roles, Deny overrides, Relations checked here
+- In: Test
+- Serves: Callers known
+
+### The attributes the scenarios keep
+
+Technical choice · `AttributesOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: An add-on of the attributes of who calls is a product's: the scenarios play one on the person they sign in.
+- Chooses: What the scenarios keep of their people
 - In: Test
 - Serves: Callers known
 
@@ -659,7 +796,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: Sessions of the scenarios, The model the scenarios follow
+- Chooses: Sessions of the scenarios, The model the scenarios follow, The scenarios' first administrator, Secrets in memory
 - In: Test
 - Serves: Callers known
 
@@ -716,7 +853,7 @@ Scenario · `AccountsIdentifyTheirPeople` · **held**
 
 - Owner: trame
 - Parameters: { accounts: accounts.Accounts, admission: admission.CallerAdmission, scope: std/access.TheCaller, data: scenarios.AccessData, http: std/web.Http, checks: scenarios.AccessChecks }
-- Verifies: Accounts as records, Identified by a session, The token a request carries, Scrypt in Node.js, Tokens drawn by Node.js, Admitted by identity and roles, Sessions of the scenarios
+- Verifies: Accounts as records, Identified by a session, The token a request carries, Scrypt in Node.js, Tokens drawn by Node.js, Admitted by identity and roles, Sessions of the scenarios, What the scenarios keep of their people
 - In: Test
 - Depends on: The accounts a product keeps, The admission, What the scenarios give, What the library's scenarios check
 
@@ -800,6 +937,16 @@ Scenario · `RelationsFollowTheModel` · **held**
 - In: Test
 - Depends on: Relations, Relations of the scenarios, What the library's scenarios check
 
+### The root account made at a deployment
+
+Scenario · `RootAccountPrepared` · **held**
+
+- Owner: trame
+- Parameters: { root: accounts.RootAccount, accounts: accounts.Accounts, secrets: accounts.SecretsKept, states: accounts.RootStates, data: scenarios.AccessData, checks: scenarios.AccessChecks }
+- Verifies: The root account, The scenarios' first administrator, Secrets in memory, Accounts as records
+- In: Test
+- Depends on: The root account, The accounts a product keeps, The secrets a scenario gives, What preparing the root account did, What the scenarios give, What the library's scenarios check
+
 ## Access · SDLC
 
 ### How a pull request is checked on GitHub
@@ -840,7 +987,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The library of access
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -848,7 +995,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

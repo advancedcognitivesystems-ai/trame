@@ -8,16 +8,37 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:56, never the way at line 56), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:63, never the way at line 63) | [Admitted by identity and roles](#AdmittedByRoles) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70) | [Admitted by identity and roles](#AdmittedByRoles) | to be assigned |  |
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](#Guarding) | trame |  |
 
-## Architecture decision
+## Architecture decisions
+
+<a id="AttributesOfTheCaller"></a>
+
+### Who calls carries their attributes
+
+`AttributesOfTheCaller` · `src/admission.ts:107` · status: **held**
+
+A rule that guards a call reads the caller's attributes, given before it is asked, with those of the resource and of the moment it reads itself (access 0.3.0), as NIST's ABAC says.
+
+Context: The rules that guard a call (access 0.2.0) read the resource and the moment, but of who calls only their identity and their roles: a support agent's limit, a person's department, could only become roles, one per value.
+
+Consequences: A caller carries attributes: the claims a provider's settings name, then what each add-on of SubjectAttributes gives from the product's records, in its order; a guard compares them with the resource's. The admission gives them once, before the guards.
+
+| Rejected | Why |
+|---|---|
+| A role per value | a limit of 25 francs and one of 50 would be two roles, and a rule could not compare a price with them |
+| Each guard reads the caller's records | each guard would read them again, and the provider's claims would not be at hand |
+
+- Decided by: trame
+- Serves: [Callers known](product.md#CallersKnown)
+- Applied by: [The attributes of who calls](attributes.md#SubjectAttributes), [Admitted by identity and roles](#AdmittedByRoles)
 
 <a id="CheckedBeforeTheBody"></a>
 
 ### Who calls is checked before the body
 
-`CheckedBeforeTheBody` · `src/admission.ts:83` · status: **held**
+`CheckedBeforeTheBody` · `src/admission.ts:90` · status: **held**
 
 The program asks the admission before the body of each entry point whose audience carries an identity: nothing in a body can forget it, and the body receives who calls.
 
@@ -40,7 +61,7 @@ Consequences: A component of a product whose audiences carry an identity depends
 
 ### The admission
 
-`CallerAdmission` · `src/admission.ts:28`
+`CallerAdmission` · `src/admission.ts:29`
 
 What a component's program asks before the body of an entry point whose audience carries an identity: a component depends on it by the name the language reads (admission).
 
@@ -92,7 +113,7 @@ What a component's program asks before the body of an entry point whose audience
 
 ### A rule that guards a call
 
-`Guarding` · `src/admission.ts:36`
+`Guarding` · `src/admission.ts:37`
 
 What a rule of a product that guards an entry point is (C7, part 2): given who calls and their request, it answers whether it applies. It may read (a relation, a record, the moment), never change anything: a guard decides, the body acts. A product's rule that reads realizes this contract.
 
@@ -140,9 +161,9 @@ What a rule of a product that guards an entry point is (C7, part 2): given who c
 
 ### Admitted by identity and roles
 
-`AdmittedByRoles` · `src/admission.ts:46` · status: **held**
+`AdmittedByRoles` · `src/admission.ts:47` · status: **held**
 
-The caller identified, then the identities the audience carries and the roles it admits checked: refused as HTTP says (401 nobody identified, 403 an identity or a role missing). Within the caller's scope, the rules that guard the entry point (since access 0.2.0) are asked in their order, each giving its effect when it applies, NotApplicable when it does not, Indeterminate when it fails; their decisions combine as the product's strategy says, and anything but Permit refuses the call (403). Then the body runs for that caller, within their scope.
+The caller identified and given their attributes (since access 0.3.0), then the identities the audience carries and the roles it admits checked: refused as HTTP says (401 nobody identified, 403 an identity or a role missing). Within the caller's scope, the rules that guard the entry point (since access 0.2.0) are asked in their order, each giving its effect when it applies, NotApplicable when it does not, Indeterminate when it fails; their decisions combine as the product's strategy says, and anything but Permit refuses the call (403). Then the body runs for that caller, within their scope.
 
 9 branches:
 
@@ -152,11 +173,11 @@ The caller identified, then the identities the audience carries and the roles it
 The scenarios run 7 of the 9 branches they measure each way.
 
 - Owner: trame
-- Parameters: `identification` ← [Who calls](identification.md#Identification) · `scope` ← [Who calls](../.trame/std/docs/access.md#TheCaller) · `combining` ← [How rules combine](combining.md#Combining) · `xacml` ← [XACML 3.0](combining.md#Xacml) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `say` ← [What the admission says](words.md#AccessWords)
+- Parameters: `identification` ← [Who calls](identification.md#Identification) · `attributes` ← [The attributes of who calls](attributes.md#SubjectAttributes) · `scope` ← [Who calls](../.trame/std/docs/access.md#TheCaller) · `combining` ← [How rules combine](combining.md#Combining) · `xacml` ← [XACML 3.0](combining.md#Xacml) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `say` ← [What the admission says](words.md#AccessWords)
 - Body: inline, in the declaration
 - Effects: asynchronous, network, read, time
 - Serves: [Callers known](product.md#CallersKnown)
 - Implements: [The admission](#CallerAdmission)
-- Applies: [Who calls is checked before the body](#CheckedBeforeTheBody)
+- Applies: [Who calls carries their attributes](#AttributesOfTheCaller), [Who calls is checked before the body](#CheckedBeforeTheBody)
 - Verified by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople), [Rules that guard a call](scenarios.md#GuardsDecideTheCall), [A provider identifies its people](scenarios.md#ProviderIdentifiesItsPeople)
 - Chosen by: [Accounts on a database in memory](scenarios.md#AccountsInMemory), [A provider in memory](scenarios.md#ProviderInMemory)

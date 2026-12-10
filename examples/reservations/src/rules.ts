@@ -3,15 +3,21 @@
 import { decision } from "#trame/kinds/decision"
 import { fn } from "#trame/kinds/function"
 import type { Guarded } from "#trame/kinds/entry-point"
+import type { Caller, CallerAttributes } from "#trame/kernel"
+import { SubjectAttributes } from "#access/attributes"
+import { Records } from "#data/records"
+import { ValueTypes } from "#std/algebra"
+import { AgentLimit } from "./data"
 import { Relations, RelationsModel, Zanzibar, type AuthorizationModel } from "#access/relations"
 import { Guarding } from "#access/admission"
-import { ChargerType, CancelWithoutStress } from "./cancellation"
+import { ChargerType, CancelWithoutStress, chf } from "./cancellation"
 import { ReservationReading, Clock } from "./architecture"
 
 // What guards a call beyond who calls (C7, part 2). A station's managers read the reservations at their station: a
 // relation through the station, as Zanzibar keeps it, in the service's model of relations (OpenFGA's JSON). Support
 // cancels for a driver a reservation that has not started yet, and never one on an ultra charger during their launch:
-// attributes of the reservation and of the moment. The rules are functions the scenarios verify, each realizing
+// attributes of the reservation and of the moment; and only up to the agent's limit, an attribute of who calls (C7, the
+// end). The rules are functions the scenarios verify, each realizing
 // libs/access's Guarding (it reads, never changes anything); how their decisions combine is the service's strategy
 // (deny-overrides).
 
@@ -95,4 +101,43 @@ export const OnAnUltraCharger = fn({
   serves: [CancelWithoutStress],
   deps: { reservations: ReservationReading },
   body: ({ reservations }) => async ({ request }: Guarded) => (await reservations.find(request.params.id))?.charger === ChargerType.ultra,
+})
+
+/**
+ * The words of who calls
+ * The attributes of who calls that the service's rules read, by their names.
+ */
+export const CallerWords = decision<{ limit: string }>({ owner: "karim", value: { limit: "limit" } })
+
+/**
+ * An agent's limit, carried
+ * Who calls carries the limit the operators set them, when they have one.
+ */
+export const LimitOfAnAgent = fn({
+  owner: "karim",
+  implements: [SubjectAttributes],
+  serves: [CancelWithoutStress],
+  deps: { records: Records, limits: AgentLimit, words: CallerWords },
+  body: ({ records, limits, words }) => ({
+    of: async (caller: Caller): Promise<CallerAttributes> => {
+      const kept = caller.person === undefined ? undefined : await records.find(limits, caller.person)
+      return kept ? { [words.limit]: kept.most } : {}
+    },
+  }),
+})
+
+/**
+ * Above their limit
+ * The reservation named by the request costs more than the limit of who calls, or they have none.
+ */
+export const AboveTheirLimit = fn({
+  owner: "karim",
+  implements: [Guarding],
+  serves: [CancelWithoutStress],
+  deps: { reservations: ReservationReading, words: CallerWords, values: ValueTypes },
+  body: ({ reservations, words, values }) => async ({ caller, request }: Guarded) => {
+    const limit = caller.attributes?.[words.limit]
+    const r = await reservations.find(request.params.id)
+    return !values.isNumber(limit) || (!!r && r.price > chf(limit))
+  },
 })

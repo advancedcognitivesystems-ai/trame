@@ -24,11 +24,13 @@ import { Adapter } from "#std/patterns"
 import { CancelWithoutStress } from "./cancellation"
 import { Roles } from "./access"
 import { ReservationsApi } from "./architecture"
-import { KeptReservation, KeptRefund } from "./data"
-import { Account, Session, Holder, Accounts } from "#access/accounts"
+import { KeptReservation, KeptRefund, AgentLimit } from "./data"
+import { Account, Session, Holder, Accounts, RootAccount, RootSettings, SecretsInTheEnvironment, SecretsInMemory } from "#access/accounts"
 import { Relationship, Relations } from "#access/relations"
-import { ApiMessages, AccessMessages, RuleMessages } from "./messages"
-import { Production, Local, PostgresDatabase, HttpPayment, SystemClock, NodeServer, FileDatabase } from "./infra"
+import { ApiMessages, AccessMessages, RuleMessages, AdministrationMessages } from "./messages"
+import { Production, Local, Test, PostgresDatabase, HttpPayment, SystemClock, NodeServer, FileDatabase } from "./infra"
+import { ValueTypes } from "#std/algebra"
+import { chf } from "./cancellation"
 import { GitHubWorkflow, type WorkflowSettings } from "#ci/github"
 import { decision } from "#trame/kinds/decision"
 import { amend } from "#trame/kinds/amendment"
@@ -98,13 +100,112 @@ export const PrepareStorage = entryPoint({
   trigger: command("prepare-storage"),
   deps: {
     records: Records, reservations: KeptReservation, refunds: KeptRefund, accounts: Account, sessions: Session, holders: Holder,
-    relationships: Relationship, say: ApiMessages, exit: ExitStatus,
+    relationships: Relationship, limits: AgentLimit, say: ApiMessages, exit: ExitStatus,
   },
-  body: ({ records, reservations, refunds, accounts, sessions, holders, relationships, say, exit }) => async () => {
-    const kept = [reservations, refunds, accounts, sessions, holders, relationships]
+  body: ({ records, reservations, refunds, accounts, sessions, holders, relationships, limits, say, exit }) => async () => {
+    const kept = [reservations, refunds, accounts, sessions, holders, relationships, limits]
     for (const entity of kept) await records.prepare(entity)
     return { status: exit.success, body: [say.prepared(kept.map((e) => e.name))] }
   },
+})
+
+/**
+ * The service's first administrator
+ * Who the deployment makes the root account of, the role that administers the service, and the name of the secret its
+ * first password is given in (C7, the end).
+ */
+export const FirstAdministrator = decision<{ person: string; role: string; secret: string }>({
+  owner: "karim",
+  value: { person: "operations", role: "admin", secret: "RESERVATIONS_ROOT_PASSWORD" },
+  rejected: { "A person's own name": "the account outlives whoever first runs the service: they change its password, then grant the role to the others" },
+})
+
+/**
+ * The service's root account
+ * The first administrator, as the service decides.
+ */
+export const OurRoot = fn({
+  owner: "karim",
+  implements: [RootSettings],
+  serves: [CancelWithoutStress],
+  deps: { first: FirstAdministrator },
+  body: ({ first }) => first,
+})
+
+/**
+ * Prepare the root account
+ * Made at a deployment when the service has none, with the password the deployment is given as a secret; nothing made
+ * without it. A deployment stops when an account of that name holds no such role (C7, the end).
+ */
+export const PrepareRoot = entryPoint({
+  owner: "karim",
+  in: ReservationsSdlc,
+  for: TheOperators,
+  serves: [CancelWithoutStress],
+  trigger: command("prepare-root"),
+  deps: { root: RootAccount, first: FirstAdministrator, say: AdministrationMessages, exit: ExitStatus },
+  body: ({ root, first, say, exit }) => async () => {
+    const { state, stops } = await root.prepare()
+    return { status: stops ? exit.failure : exit.success, body: [say.rootPrepared(first.person, state)] }
+  },
+})
+
+/**
+ * Set an agent's limit
+ * An operator sets how much a support agent may cancel for a driver: from their next request, they carry it.
+ */
+export const SetLimit = entryPoint({
+  owner: "karim",
+  in: ReservationsSdlc,
+  for: TheOperators,
+  serves: [CancelWithoutStress],
+  trigger: command("set-limit", {
+    help: "Sets how much a support agent may cancel for a driver",
+    arguments: [{ name: "person", meaning: "The agent, as they signed up" }, { name: "amount", meaning: "The most, in francs" }],
+  }),
+  deps: { records: Records, limits: AgentLimit, values: ValueTypes, say: AdministrationMessages, exit: ExitStatus },
+  body: ({ records, limits, values, say, exit }) => async (request) => {
+    const { person, amount } = (request as CommandRequest).body?.arguments ?? {}
+    const most = Number(amount)
+    if (!values.isText(person) || !Number.isFinite(most)) return { status: exit.failure, body: [say.limitWanted()] }
+    const kept = await records.find(limits, person)
+    if (kept) await records.update(limits, person, { most: chf(most) })
+    else await records.insert(limits, { person, most: chf(most) })
+    return { status: exit.success, body: [say.limitSet(person, most)] }
+  },
+})
+
+/**
+ * The root account, where the service is deployed
+ * Its first password is a variable of the environment the deployment runs in.
+ */
+export const RootOfTheService = binding({
+  owner: "karim",
+  chooses: [OurRoot],
+  environments: [Local, Production],
+  follows: [Strategy],
+})
+
+/**
+ * Secrets where the service is deployed
+ * A secret is a variable of the environment the deployment runs in.
+ */
+export const SecretsWhereItRuns = binding({
+  owner: "karim",
+  chooses: [SecretsInTheEnvironment],
+  environments: [Local, Production],
+  follows: [Adapter],
+})
+
+/**
+ * The root account, in the scenarios
+ * The secret of its first password is the one a scenario gives.
+ */
+export const RootInTheScenarios = binding({
+  owner: "karim",
+  chooses: [OurRoot, SecretsInMemory],
+  environments: [Test],
+  follows: [Strategy],
 })
 
 /**
@@ -264,7 +365,7 @@ export const OnThisMachine = shipment({
   target: "local",
   ships: [LocalProgram],
   policy: MachineMode,
-  deploys: [PrepareStorage],
+  deploys: [PrepareStorage, PrepareRoot],
   environment: Local,
 })
 

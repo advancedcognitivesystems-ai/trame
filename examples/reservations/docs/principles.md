@@ -14,6 +14,27 @@
 
 ## Architecture decisions
 
+<a id="AdministeredThroughItsApi"></a>
+
+### The service is administered through its API
+
+`AdministeredThroughItsApi` · `src/principles.ts:187` · status: **unknown** · published
+
+Its first administrator is the root account its deployment makes; an agent's limit is an attribute of who calls, which a rule compares with the reservation's price (C7, the end).
+
+Context: Granting a role took an operator at the machine, and support's agents could cancel any reservation not started, whatever it cost.
+
+Consequences: The deployment makes the root account from a secret it is given; administrators grant roles through the API; each agent carries the limit the operators set, which the rule AboveTheirLimit compares with the reservation's price.
+
+| Rejected | Why |
+|---|---|
+| A console of the service's own | a second way in, which nothing in the graph would guard |
+| A role per limit | a rule could not compare a price with a role |
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [The root account, where the service is deployed](sdlc.md#RootOfTheService), [Secrets where the service is deployed](sdlc.md#SecretsWhereItRuns), [The root account, in the scenarios](sdlc.md#RootInTheScenarios), [Who calls carries their limit](infra.md#AttributesOfOurPeople)
+
 <a id="JudgedHarder"></a>
 
 ### The service judges itself harder than the language

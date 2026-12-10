@@ -19,7 +19,7 @@ The language of what the service and its scenarios say: British English.
 | tag | en-GB |
 
 - Decided by: karim
-- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Messages of the API](#ApiMessages), [Checks of the rules](#RuleChecks), [Messages of the rules](#RuleMessages), [Checks of the scenarios](#ScenarioChecks)
+- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Checks of the administration](#AdministrationChecks), [Messages of the administration](#AdministrationMessages), [Messages of the API](#ApiMessages), [Checks of the rules](#RuleChecks), [Messages of the rules](#RuleMessages), [Checks of the scenarios](#ScenarioChecks)
 
 ## Message catalogs
 
@@ -74,7 +74,63 @@ What the service answers to who signs up, signs in, or is granted a role (C7).
 
 - Owner: karim
 - Written in: [Language](#Language)
-- Used by: [Sign in](api.md#SignIn), [Sign up](api.md#SignUp), [Grant a role](sdlc.md#GrantRole)
+- Used by: [Grant a role](api.md#GrantByAnAdministrator), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp), [Grant a role](sdlc.md#GrantRole)
+
+<a id="AdministrationChecks"></a>
+
+### Checks of the administration
+
+`AdministrationChecks` · `src/messages.ts:132` · published
+
+What the scenario of the root account and of the administrators checks, as its report says it.
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    rootMissing: () => "Without the secret of its first password, the deployment makes no root account, and goes on",
+    rootMade: () => "Given the secret, the deployment makes the root account, which signs in with it",
+    administratorGrants: () => "The root account grants a person a role through the service's API",
+    driverCannotGrant: () => "A driver cannot grant a role (403)",
+    passwordChanged: () => "The root account changes its password through the API, then signs in with the new one only",
+    rootReady: () => "Deployed again, the root account is found ready",
+    onlyUpToTheirLimit: () => "Support never cancels one that costs more than the agent's limit, an attribute of who calls (403)",
+    noLimitNoCancel: () => "An agent without a limit cancels nothing for a driver (403)",
+    unknownRoleRefused: () => "A role the service does not know is not granted (400)",
+    wrongPasswordChangesNothing: () => "A password changed by giving a wrong one changes nothing (403)",
+  })
+```
+
+</details>
+
+- Owner: lea
+- Written in: [Language](#Language)
+- Used by: [Administered through the API](scenarios.md#AdministeredThroughTheApi), [What guards a reservation](scenarios.md#GuardedByRules)
+
+<a id="AdministrationMessages"></a>
+
+### Messages of the administration
+
+`AdministrationMessages` · `src/messages.ts:117` · published
+
+What the service says to who changes their password, what the deployment says of the root account, and what the operators' command says when it sets an agent's limit (C7, the end).
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    passwordNotChanged: () => "the password given is not this account's: nothing changed",
+    rootPrepared: (person: string, state: string) => `root account ${person}: ${state}`,
+    limitSet: (person: string, amount: number) => `${person} cancels up to ${amount}`,
+    limitWanted: () => "a limit takes a person and an amount of francs",
+  })
+```
+
+</details>
+
+- Owner: karim
+- Written in: [Language](#Language)
+- Used by: [Change one's password](api.md#ChangePassword), [Prepare the root account](sdlc.md#PrepareRoot), [Set an agent's limit](sdlc.md#SetLimit)
 
 <a id="ApiMessages"></a>
 

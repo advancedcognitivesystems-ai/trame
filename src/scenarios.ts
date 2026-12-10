@@ -566,6 +566,14 @@ export const AddOnsInOrder = scenario({
 })
 
 /**
- * C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)
+ * C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation
+ * (GuardedByRules), and its administration through its API (AdministeredThroughTheApi)
  */
-export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 8 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)" })
+export const ExampleShapeAmendment = amend(ExampleShape, { value: { scenarios: 9 } }, { owner: "claude", why: "C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation (GuardedByRules), and its administration through its API (AdministeredThroughTheApi)" })
+
+/**
+ * C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)
+ */
+export const GuardedEntryLimited = amend(GuardedEntry, {
+  value: { guards: [{ effect: "permit", rule: "rules.NotStartedYet" }, { effect: "deny", rule: "rules.OnAnUltraCharger" }, { effect: "deny", rule: "rules.AboveTheirLimit" }] },
+}, { owner: "claude", why: "C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)" })

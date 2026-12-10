@@ -2,17 +2,43 @@
 
 *The choices that shape the product without being values, in force on 10 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **7 architecture decisions, 7 held by the nodes that apply them**
+> **9 architecture decisions, 9 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
+| [The root account is made at a deployment](accounts.md#RootMadeAtDeployment) | **held** | [The secrets of a deployment](accounts.md#DeploymentSecrets), [The root account](accounts.md#RootAccount), [The first administrator](accounts.md#RootSettings), [What preparing the root account did](accounts.md#RootStates), [Secrets in memory](accounts.md#SecretsInMemory), [Secrets in the environment](accounts.md#SecretsInTheEnvironment), [The secrets a scenario gives](accounts.md#SecretsKept) |
 | [Who calls is checked before the body](admission.md#CheckedBeforeTheBody) | **held** | [Admitted by identity and roles](admission.md#AdmittedByRoles), [The admission](admission.md#CallerAdmission), [A rule that guards a call](admission.md#Guarding) |
+| [Who calls carries their attributes](admission.md#AttributesOfTheCaller) | **held** | [Admitted by identity and roles](admission.md#AdmittedByRoles), [The attributes of who calls](attributes.md#SubjectAttributes) |
 | [How rules combine is the product's strategy](combining.md#CombiningChosenByTheProduct) | **held** | [How rules combine](combining.md#Combining), [Deny overrides](combining.md#DenyOverrides), [Deny unless permit](combining.md#DenyUnlessPermit), [First applicable](combining.md#FirstApplicable), [Permit overrides](combining.md#PermitOverrides), [Permit unless deny](combining.md#PermitUnlessDeny) |
 | [Relations as Zanzibar keeps them](relations.md#RelationsAsZanzibar) | **held** | [Relations](relations.md#Relations), [Relations checked here](relations.md#RelationsHere), [A relationship](relations.md#Relationship) |
-| [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | **held** | [Accounts on a database in memory](scenarios.md#AccountsInMemory), [Hashed and drawn for real](scenarios.md#HashedForReal), [Judged as the language says](scenarios.md#LanguageJudgment), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Signatures checked for real](scenarios.md#SignaturesForReal) |
+| [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | **held** | [Accounts on a database in memory](scenarios.md#AccountsInMemory), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios), [Hashed and drawn for real](scenarios.md#HashedForReal), [Judged as the language says](scenarios.md#LanguageJudgment), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [Every algorithm is played](scenarios.md#EachAlgorithmPlayed) | **held** | [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed), [First applicable, where it is played](scenarios.md#FirstApplicablePlayed), [Each algorithm where it is played](scenarios.md#PermitOverridesPlayed), [Permit unless deny, where it is played](scenarios.md#PermitUnlessDenyPlayed) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+
+## Access · Accounts
+
+<a id="RootMadeAtDeployment"></a>
+
+### The root account is made at a deployment
+
+`RootMadeAtDeployment` · `src/accounts.ts:330` · status: **held**
+
+A product's first administrator is the person it decides, made by its deployment with a password given as a secret.
+
+Context: A product administered through its own API needs a first administrator: nobody can grant the role to the first, and a console of its own would be a second way in.
+
+Consequences: A deployment prepares the root account: the person the product decides, their first password a secret the deployment is given (read where it runs, never in the graph, never printed), holding the role that administers it; nothing when they hold it; an account of that name without the role is left to the operators. The person changes their password through the product.
+
+| Rejected | Why |
+|---|---|
+| A password drawn and printed once | what a deployment prints is kept where it ran: a CI's log would hold it |
+| A console of the product | a second way in, which nothing in the graph would guard |
+| The first account to sign up | whoever reaches the product first would administer it |
+
+- Decided by: trame
+- Serves: [Callers known](product.md#CallersKnown)
+- Applied by: [The first administrator](accounts.md#RootSettings), [The secrets of a deployment](accounts.md#DeploymentSecrets), [Secrets in the environment](accounts.md#SecretsInTheEnvironment), [The secrets a scenario gives](accounts.md#SecretsKept), [Secrets in memory](accounts.md#SecretsInMemory), [What preparing the root account did](accounts.md#RootStates), [The root account](accounts.md#RootAccount)
 
 ## Access · Admission
 
@@ -20,7 +46,7 @@
 
 ### Who calls is checked before the body
 
-`CheckedBeforeTheBody` · `src/admission.ts:83` · status: **held**
+`CheckedBeforeTheBody` · `src/admission.ts:90` · status: **held**
 
 The program asks the admission before the body of each entry point whose audience carries an identity: nothing in a body can forget it, and the body receives who calls.
 
@@ -36,6 +62,27 @@ Consequences: A component of a product whose audiences carry an identity depends
 - Decided by: trame
 - Serves: [Callers known](product.md#CallersKnown)
 - Applied by: [The admission](admission.md#CallerAdmission), [Admitted by identity and roles](admission.md#AdmittedByRoles), [A rule that guards a call](admission.md#Guarding)
+
+<a id="AttributesOfTheCaller"></a>
+
+### Who calls carries their attributes
+
+`AttributesOfTheCaller` · `src/admission.ts:107` · status: **held**
+
+A rule that guards a call reads the caller's attributes, given before it is asked, with those of the resource and of the moment it reads itself (access 0.3.0), as NIST's ABAC says.
+
+Context: The rules that guard a call (access 0.2.0) read the resource and the moment, but of who calls only their identity and their roles: a support agent's limit, a person's department, could only become roles, one per value.
+
+Consequences: A caller carries attributes: the claims a provider's settings name, then what each add-on of SubjectAttributes gives from the product's records, in its order; a guard compares them with the resource's. The admission gives them once, before the guards.
+
+| Rejected | Why |
+|---|---|
+| A role per value | a limit of 25 francs and one of 50 would be two roles, and a rule could not compare a price with them |
+| Each guard reads the caller's records | each guard would read them again, and the provider's claims would not be at hand |
+
+- Decided by: trame
+- Serves: [Callers known](product.md#CallersKnown)
+- Applied by: [The attributes of who calls](attributes.md#SubjectAttributes), [Admitted by identity and roles](admission.md#AdmittedByRoles)
 
 ## Access · Combining
 
@@ -89,7 +136,7 @@ Consequences: A product decides its model in OpenFGA's JSON (schema 1.1) and ans
 
 ### Played on what a product runs
 
-`PlayedAsAProductRuns` · `src/scenarios.ts:322` · status: **held**
+`PlayedAsAProductRuns` · `src/scenarios.ts:370` · status: **held**
 
 The library's scenarios play the accounts and the provider on Node.js's hashing, tokens and signatures: only the database, the clock, the caller and the provider's keys are in memory.
 
@@ -103,13 +150,13 @@ Consequences: The scenarios run the real hashing, tokens and signatures; a provi
 
 - Decided by: trame
 - Serves: [Callers known](product.md#CallersKnown)
-- Applied by: [Accounts on a database in memory](scenarios.md#AccountsInMemory), [Hashed and drawn for real](scenarios.md#HashedForReal), [A provider in memory](scenarios.md#ProviderInMemory), [Signatures checked for real](scenarios.md#SignaturesForReal), [The scenarios' settings](scenarios.md#ScenarioSettings), [Judged as the language says](scenarios.md#LanguageJudgment)
+- Applied by: [Accounts on a database in memory](scenarios.md#AccountsInMemory), [Hashed and drawn for real](scenarios.md#HashedForReal), [A provider in memory](scenarios.md#ProviderInMemory), [Signatures checked for real](scenarios.md#SignaturesForReal), [The scenarios' settings](scenarios.md#ScenarioSettings), [Judged as the language says](scenarios.md#LanguageJudgment), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios)
 
 <a id="EachAlgorithmPlayed"></a>
 
 ### Every algorithm is played
 
-`EachAlgorithmPlayed` · `src/scenarios.ts:550` · status: **held**
+`EachAlgorithmPlayed` · `src/scenarios.ts:626` · status: **held**
 
 Each strategy of Combining runs where a binding of the library's own chooses it: a product that chooses one reads it through its port, as these scenarios do.
 

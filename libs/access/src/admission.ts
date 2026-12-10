@@ -12,6 +12,7 @@ import { Http } from "#std/web"
 import { Counts } from "#std/algebra"
 import { TheCaller } from "#std/access"
 import { Identification } from "./identification"
+import { SubjectAttributes } from "./attributes"
 import { AccessWords } from "./words"
 import { CallersKnown } from "./product"
 
@@ -37,16 +38,19 @@ export const Guarding = port<GuardRule>({ owner: "trame", declaredEffects: ["rea
 
 /**
  * Admitted by identity and roles
- * The caller identified, then the identities the audience carries and the roles it admits checked: refused as HTTP says
- * (401 nobody identified, 403 an identity or a role missing). Within the caller's scope, the rules that guard the entry
+ * The caller identified and given their attributes (since access 0.3.0), then the identities the audience carries and
+ * the roles it admits checked: refused as HTTP says (401 nobody identified, 403 an identity or a role missing). Within the caller's scope, the rules that guard the entry
  * point (since access 0.2.0) are asked in their order, each giving its effect when it applies, NotApplicable when it
  * does not, Indeterminate when it fails; their decisions combine as the product's strategy says, and anything but
  * Permit refuses the call (403). Then the body runs for that caller, within their scope.
  */
 export const AdmittedByRoles = fn({
   owner: "trame", implements: [CallerAdmission], serves: [CallersKnown],
-  deps: { identification: Identification, scope: TheCaller, combining: Combining, xacml: Xacml, http: Http, counts: Counts, say: AccessWords },
-  body: ({ identification, scope, combining, xacml, http, counts, say }): Admission => {
+  deps: {
+    identification: Identification, attributes: SubjectAttributes, scope: TheCaller, combining: Combining, xacml: Xacml, http: Http, counts: Counts,
+    say: AccessWords,
+  },
+  body: ({ identification, attributes, scope, combining, xacml, http, counts, say }): Admission => {
     /** What a rule decides of a call, as XACML 3.0 says of a rule: its effect when it applies, its error extended by it. */
     const decided = async (guard: GuardOfTheCall, asked: Guarded) => {
       const permits = guard.effect === GuardEffect.permit
@@ -58,8 +62,11 @@ export const AdmittedByRoles = fn({
     }
     return {
       admit: async (request: Request, asked: Admitted, handler: Handler, guards: readonly GuardOfTheCall[] = []) => {
-        const caller = await identification.identify(request)
-        if (!caller) return { status: http.unauthorized, body: say.unidentified() }
+        const identified = await identification.identify(request)
+        if (!identified) return { status: http.unauthorized, body: say.unidentified() }
+        // The caller's attributes (access 0.3.0): what identified them, then what each add-on gives, in its order.
+        const given = await Promise.all(attributes.map((add) => add.of(identified)))
+        const caller = { ...identified, attributes: Object.assign({}, identified.attributes, ...given) }
         if (!asked.carries.every((identity) => caller[identity] !== undefined)) return { status: http.forbidden, body: say.identityMissing() }
         if (counts.any(asked.admits) && !asked.admits.some((role) => caller.roles.includes(role))) return { status: http.forbidden, body: say.roleMissing() }
         return scope.within({ caller, everyOwner: asked.everyOwner }, async () => {
@@ -90,4 +97,21 @@ export const CheckedBeforeTheBody = adr({
   },
   serves: [CallersKnown],
   appliedBy: [CallerAdmission, AdmittedByRoles, Guarding],
+})
+
+/**
+ * Who calls carries their attributes
+ * A rule that guards a call reads the caller's attributes, given before it is asked, with those of the resource and of
+ * the moment it reads itself (access 0.3.0), as NIST's ABAC says.
+ */
+export const AttributesOfTheCaller = adr({
+  owner: "trame",
+  context: "The rules that guard a call (access 0.2.0) read the resource and the moment, but of who calls only their identity and their roles: a support agent's limit, a person's department, could only become roles, one per value.",
+  consequences: "A caller carries attributes: the claims a provider's settings name, then what each add-on of SubjectAttributes gives from the product's records, in its order; a guard compares them with the resource's. The admission gives them once, before the guards.",
+  rejected: {
+    "A role per value": "a limit of 25 francs and one of 50 would be two roles, and a rule could not compare a price with them",
+    "Each guard reads the caller's records": "each guard would read them again, and the provider's claims would not be at hand",
+  },
+  serves: [CallersKnown],
+  appliedBy: [SubjectAttributes, AdmittedByRoles],
 })

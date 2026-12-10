@@ -11749,7 +11749,7 @@
           "status": "passed"
         },
         {
-          "name": "The example has 173 nodes, 8 scenarios among them",
+          "name": "The example has 196 nodes, 9 scenarios among them",
           "status": "passed"
         },
         {
@@ -12011,7 +12011,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "scenarios": 8
+          "scenarios": 9
         }
       },
       "amendedBy": [
@@ -12027,14 +12027,14 @@
     {
       "id": "scenarios.ExampleShapeAmendment",
       "kind": "amendment",
-      "title": "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)",
-      "source": "src/scenarios.ts:571",
+      "title": "C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation",
+      "source": "src/scenarios.ts:572",
       "fields": {
         "owner": "claude",
-        "why": "C7: the example plays signing in and being admitted (SignedInDrivers), and the rules that guard a reservation (GuardedByRules)",
+        "why": "C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation (GuardedByRules), and its administration through its API (AdministeredThroughTheApi)",
         "patch": {
           "value": {
-            "scenarios": 8
+            "scenarios": 9
           }
         }
       },
@@ -12131,11 +12131,55 @@
             {
               "effect": "deny",
               "rule": "rules.OnAnUltraCharger"
+            },
+            {
+              "effect": "deny",
+              "rule": "rules.AboveTheirLimit"
             }
           ]
         }
       },
+      "amendedBy": [
+        {
+          "by": "scenarios.GuardedEntryLimited",
+          "paths": [
+            "value.guards"
+          ]
+        }
+      ],
       "diagnostics": []
+    },
+    {
+      "id": "scenarios.GuardedEntryLimited",
+      "kind": "amendment",
+      "title": "C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)",
+      "source": "src/scenarios.ts:577",
+      "fields": {
+        "owner": "claude",
+        "why": "C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)",
+        "patch": {
+          "value": {
+            "guards": [
+              {
+                "effect": "permit",
+                "rule": "rules.NotStartedYet"
+              },
+              {
+                "effect": "deny",
+                "rule": "rules.OnAnUltraCharger"
+              },
+              {
+                "effect": "deny",
+                "rule": "rules.AboveTheirLimit"
+              }
+            ]
+          }
+        }
+      },
+      "active": true,
+      "diagnostics": [
+        "warning: Awaits the approval of trame, who answers for “An entry point guarded by rules, in the example”"
+      ]
     },
     {
       "id": "scenarios.GuardsBuiltWithTheEntry",
@@ -13500,6 +13544,7 @@
           "scenarios.FirstSampleAddOn",
           "scenarios.GraphLikeBefore",
           "scenarios.GuardedEntry",
+          "scenarios.GuardedEntryLimited",
           "scenarios.GuardsBuiltWithTheEntry",
           "scenarios.JudgingData",
           "scenarios.JudgingHarder",
@@ -15731,7 +15776,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9905dc1a"
+        "code": "c8ce2a3c"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -30379,6 +30424,11 @@
       "from": "scenarios.GraphLikeBefore",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedEntryLimited",
+      "to": "scenarios.GuardedEntry",
+      "kind": "amends"
     },
     {
       "from": "scenarios.GuardsBuiltWithTheEntry",

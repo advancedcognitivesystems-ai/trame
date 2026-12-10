@@ -59,13 +59,13 @@ Consequences: Three rules judge the effects of every entry point and function at
 
 The service that reads and cancels reservations.
 
-7 entry points: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
+9 entry points: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Change one's password](api.md#ChangePassword), [Grant a role](api.md#GrantByAnAdministrator), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
 
 - Owner: karim
 - Language: typescript
 - Startup: `exposure` ← [HTTP exposure](#HttpExposure) · `admission` ← [The admission](../../../libs/access/docs/admission.md#CallerAdmission)
 - Effects: asynchronous, network, read, time
-- Exposes: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
+- Exposes: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Change one's password](api.md#ChangePassword), [Grant a role](api.md#GrantByAnAdministrator), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Sign in](api.md#SignIn), [Sign up](api.md#SignUp)
 - Produces: [The program for a laptop](sdlc.md#LocalProgram), [The program for production](sdlc.md#ProductionProgram)
 
 ## Ports
@@ -377,7 +377,7 @@ Finds a reservation by its identifier.
 
 - Owner: karim
 - Effects: asynchronous, read
-- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Not started yet](rules.md#NotStartedYet), [On an ultra charger](rules.md#OnAnUltraCharger)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Above their limit](rules.md#AboveTheirLimit), [Not started yet](rules.md#NotStartedYet), [On an ultra charger](rules.md#OnAnUltraCharger)
 - Implemented by: [Reservations as records](infra.md#ReservationRecords)
 
 ## Architecture rules

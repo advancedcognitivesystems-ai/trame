@@ -54,6 +54,8 @@ export interface ProviderWay {
   readonly audience: string
   /** The claim that holds the roles a person holds, if the provider gives them. */
   readonly roles?: string
+  /** The claims carried as the caller's attributes, by their names (access 0.3.0): those that hold a text, a number, a flag or texts. */
+  readonly attributes?: readonly string[]
 }
 
 /**
@@ -88,7 +90,8 @@ export const KeysOfTheProvider = implementation({
 /**
  * Identified by the provider
  * A request is a person's when it carries a token the provider signed with one of its keys (RS256), issued by it, for
- * the product, not ended nor yet to come: the person it is about, and the roles its claim gives; nothing otherwise.
+ * the product, not ended nor yet to come: the person it is about, the roles its claim gives, and as their attributes
+ * the claims the settings name (access 0.3.0); nothing otherwise.
  */
 export const ByProvider = implementation({
   owner: "trame", implements: [Identification],

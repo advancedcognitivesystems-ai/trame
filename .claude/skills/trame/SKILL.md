@@ -165,6 +165,9 @@ on a decision's word in a body.
   [permit(Rule), deny(Other)]`: each rule a function realizing libs/access's `Guarding` (reads, never writes) or a
   requirement; their decisions combine by the product's strategy of `Combining` (XACML 3.0's algorithms); relations
   follow the product's model in OpenFGA's JSON, checked by `RelationsHere` (AGENTS.md, section 5d; `docs/callers.md`).
+  A caller carries attributes a guard compares with the resource's (access 0.3.0): the provider's claims its settings
+  name, then each add-on of `SubjectAttributes` the product chooses. A product's first administrator is made by its
+  deployment from a secret it is given (`RootAccount`, `RootSettings`, `DeploymentSecrets`), never a password printed.
 - A rule applies a requirement of `#judgment/rules` (`Reaches`, `NeverReaches`, `Linked`, `WithoutEffects`, `WordsOf`) with
   its `params`, never a hidden function, and says why: it `serves` a goal, or an ADR applies it.
 - Never edit `docs/`, `graph.json`, `snapshot.json`, `generations/`, `src/releases.ts` or `evidence/` by hand.
