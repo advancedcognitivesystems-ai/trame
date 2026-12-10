@@ -39,10 +39,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "160",
+        "version": "161",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g160"
+        "at": "../../generations/g161"
       },
       "diagnostics": []
     },
@@ -278,7 +278,7 @@
       },
       "result": {
         "path": "src",
-        "code": "a40a2bc7"
+        "code": "10d61a97"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

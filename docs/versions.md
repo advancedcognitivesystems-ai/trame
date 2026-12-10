@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 10 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **160 releases of 1 component; 95 releases on a language of their own**
+> **161 releases of 1 component; 95 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 161](releases.md#G161) | 10 December 2026 | Evidence sealed by the ways a project chooses (C4): libs/signatures' extension point Signatures, chosen where the commands run (Trame: SSH signatures with the key git signs with, then attribution), each record checked by the way it names, a signature counted only by a key its signer's actor declares (the actor's new field keys) | [Generation 160](releases.md#G160) | shared |
 | [Generation 160](releases.md#G160) | 10 December 2026 | A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run | [Generation 159](releases.md#G159) | shared |
 | [Generation 159](releases.md#G159) | 10 December 2026 | A generation ships with what its scenarios run measured: NextGeneration requires CoverageMeasured, and trame ship gives a check's program in the engine the acts a command of the project has, so the measure is recorded | [Generation 158](releases.md#G158) | shared |
 | [Generation 158](releases.md#G158) | 9 December 2026 | A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one | [Generation 157](releases.md#G157) | shared |
