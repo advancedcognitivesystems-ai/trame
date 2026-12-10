@@ -21,9 +21,9 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [Identified by the provider](provider.md#ByProvider) | `src/code/by-provider.ts:40` | a presence | `!valid \|\| claims[jwt.issuer] !== settings.issuer \|\| !audiences.includes(settings.audience) \|\| ends === undefined \|\| ends <= now` | [The clock](../.trame/std/docs/running.md#TheClock), [The provider's keys](provider.md#ProviderKeys), [The provider a product trusts](provider.md#ProviderSettings) | not measured |
-| [Identified by the provider](provider.md#ByProvider) | `src/code/by-provider.ts:43` | a truth | `Array.isArray(roles)` | [The provider a product trusts](provider.md#ProviderSettings) | not measured |
-| [Relations checked here](relations.md#RelationsHere) | `src/relations.ts:155` | a truth | `made` | [The product's model of relations](relations.md#RelationsModel) | not measured |
+| [Identified by the provider](provider.md#ByProvider) | `src/code/by-provider.ts:40` | a presence | `!valid \|\| claims[jwt.issuer] !== settings.issuer \|\| !audiences.includes(settings.audience) \|\| ends === undefined \|\| ends <= now` | [The clock](../.trame/std/docs/running.md#TheClock), [The provider's keys](provider.md#ProviderKeys), [The provider a product trusts](provider.md#ProviderSettings) | both ways |
+| [Identified by the provider](provider.md#ByProvider) | `src/code/by-provider.ts:43` | a truth | `Array.isArray(roles)` | [The provider a product trusts](provider.md#ProviderSettings) | one way |
+| [Relations checked here](relations.md#RelationsHere) | `src/relations.ts:155` | a truth | `made` | [The product's model of relations](relations.md#RelationsModel) | one way |
 
 <a id="business"></a>
 
@@ -33,18 +33,18 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Accounts as records](accounts.md#AccountsAsRecords) | 7 | 0 |
-| [Identified by a session](accounts.md#BySession) | 3 | 0 |
+| [Accounts as records](accounts.md#AccountsAsRecords) | 7 | 3 |
+| [Identified by a session](accounts.md#BySession) | 3 | 3 |
 | [Scrypt in Node.js](accounts.md#ScryptPasswords) | 3 | 0 |
-| [Admitted by identity and roles](admission.md#AdmittedByRoles) | 7 | 0 |
-| [Deny overrides](combining.md#DenyOverrides) | 5 | 0 |
-| [Deny unless permit](combining.md#DenyUnlessPermit) | 1 | 0 |
-| [First applicable](combining.md#FirstApplicable) | 1 | 0 |
-| [Permit overrides](combining.md#PermitOverrides) | 5 | 0 |
-| [Permit unless deny](combining.md#PermitUnlessDeny) | 1 | 0 |
-| [The token a request carries](identification.md#BearerToken) | 1 | 0 |
-| [Identified by the provider](provider.md#ByProvider) | 8 | 0 |
-| [Relations checked here](relations.md#RelationsHere) | 19 | 0 |
+| [Admitted by identity and roles](admission.md#AdmittedByRoles) | 7 | 5 |
+| [Deny overrides](combining.md#DenyOverrides) | 5 | 4 |
+| [Deny unless permit](combining.md#DenyUnlessPermit) | 1 | 1 |
+| [First applicable](combining.md#FirstApplicable) | 1 | 1 |
+| [Permit overrides](combining.md#PermitOverrides) | 5 | 2 |
+| [Permit unless deny](combining.md#PermitUnlessDeny) | 1 | 1 |
+| [The token a request carries](identification.md#BearerToken) | 1 | 1 |
+| [Identified by the provider](provider.md#ByProvider) | 8 | 3 |
+| [Relations checked here](relations.md#RelationsHere) | 19 | 12 |
 
 <a id="decided"></a>
 
@@ -54,7 +54,7 @@ A decided value alone: a flag, a threshold
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [Identified by the provider](provider.md#ByProvider) | `src/code/by-provider.ts:42` | a presence | `settings.roles === undefined` | [The provider a product trusts](provider.md#ProviderSettings) | not measured |
+| [Identified by the provider](provider.md#ByProvider) | `src/code/by-provider.ts:42` | a presence | `settings.roles === undefined` | [The provider a product trusts](provider.md#ProviderSettings) | one way |
 | [The keys the provider says](provider.md#KeysOfTheProvider) | `src/code/keys-of-the-provider.ts:14` | a truth | `Array.isArray(keys)` | [The provider a product trusts](provider.md#ProviderSettings) | not measured |
 
 <a id="answer"></a>
@@ -65,6 +65,6 @@ What a port answers alone, or a failure caught
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Admitted by identity and roles](admission.md#AdmittedByRoles) | 2 | 0 |
+| [Admitted by identity and roles](admission.md#AdmittedByRoles) | 2 | 2 |
 | [Identified by the provider](provider.md#ByProvider) | 3 | 0 |
 | [The keys the provider says](provider.md#KeysOfTheProvider) | 1 | 0 |

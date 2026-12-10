@@ -1983,7 +1983,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/seals/attribution.ts:10, never the way at line 10)"
+      ]
     },
     {
       "id": "seals.SealedWithWhatItSays",
@@ -3037,11 +3039,5 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "1 node of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

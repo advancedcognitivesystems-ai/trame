@@ -1203,6 +1203,8 @@
           "processLog": "architecture.ProcessLog",
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "records": "shipping.MeasureRecords",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
           "samples": "command-scenarios.MeasureSamples",
@@ -13867,6 +13869,16 @@
     {
       "from": "command-scenarios.MeasuredOnDemand",
       "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "shipping.MeasureRecords",
       "kind": "deps"
     },
     {

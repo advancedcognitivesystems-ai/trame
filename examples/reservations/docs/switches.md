@@ -21,7 +21,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [Refund on cancellation](cancellation.md#Refund) | `src/cancellation.ts:91` | a threshold | `leadTime >= period[r.charger]` | [Free cancellation period](cancellation.md#FreeCancellationPeriod) | not measured |
+| [Refund on cancellation](cancellation.md#Refund) | `src/cancellation.ts:91` | a threshold | `leadTime >= period[r.charger]` | [Free cancellation period](cancellation.md#FreeCancellationPeriod) | both ways |
 | [A day ahead, a full refund](consumer.md#FullRefundAhead) | `src/consumer.ts:35` | a threshold | `leadTime < notice` | [Notice for a full refund](consumer.md#FullRefundNotice) | not measured |
 | [Real payment provider](infra.md#HttpPayment) | `src/code/http-payment.ts:16` | a truth | `!r.ok` | [Payment provider address](infra.md#ProviderUrl) | not measured |
 
@@ -33,13 +33,13 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Cancel for a driver](api.md#CancelForADriver) | 2 | 0 |
-| [Cancel a reservation](api.md#CancelReservation) | 2 | 0 |
-| [Read any reservation](api.md#ReadAnyReservation) | 1 | 0 |
-| [Read a reservation](api.md#ReadReservation) | 1 | 0 |
-| [Read a reservation at one's station](api.md#ReadStationReservation) | 1 | 0 |
-| [Sign in](api.md#SignIn) | 3 | 0 |
-| [Sign up](api.md#SignUp) | 3 | 0 |
+| [Cancel for a driver](api.md#CancelForADriver) | 2 | 1 |
+| [Cancel a reservation](api.md#CancelReservation) | 2 | 1 |
+| [Read any reservation](api.md#ReadAnyReservation) | 1 | 1 |
+| [Read a reservation](api.md#ReadReservation) | 1 | 1 |
+| [Read a reservation at one's station](api.md#ReadStationReservation) | 1 | 1 |
+| [Sign in](api.md#SignIn) | 3 | 1 |
+| [Sign up](api.md#SignUp) | 3 | 1 |
 | [Node HTTP server](infra.md#NodeServer) | 10 | 0 |
 | [Simulated payment provider](infra.md#SimulatedPayment) | 1 | 0 |
 | [A manager of its station](rules.md#ManagerOfItsStation) | 1 | 0 |

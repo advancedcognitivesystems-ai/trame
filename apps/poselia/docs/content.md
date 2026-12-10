@@ -26,6 +26,8 @@ In a pose that sets the legs apart, reached from a level above (standing, folded
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: ghalaax
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Used by: [A sequence composed](composing.md#ComposedSequence), [The composer](composing.md#ComposerViewOf)
@@ -77,6 +79,8 @@ The poses of a sequence, judged by their level: it begins standing and ends stan
 
 - Rule: 1
 - Data: 2
+
+The scenarios run 3 of the 3 branches they measure each way.
 
 - Owner: ghalaax
 - Parameters: `ways` ← [The ways between levels](#LevelWays) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `seq` ← [Sequences](../.trame/std/docs/algebra.md#Sequences)

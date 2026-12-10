@@ -32,7 +32,7 @@ import { PageRendering, HtmlSyntax, SvgFigures } from "#documents/rendering"
 import { WebTreeSitter, Esbuild, StoppedClock, NoReportsInTest, NoInstallsInTest, NodeCommandLine, MemoryTerminal, NodeHashing, RunsInTheProcess, InPlaceSources } from "./platform"
 import { ReleaseRecords, EnginePin } from "./generations"
 import { PackageAudit } from "./packages"
-import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureRecording } from "./shipping"
+import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureRecording, MeasureRecords } from "./shipping"
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
@@ -851,7 +851,7 @@ export const MeasureSamples = decision<{ by: string; undeclared: string }>({
 
 /**
  * Measured on demand
- * In the example (since g158): a build that no measure speaks of says once to each owner that one is awaited; the
+ * In the example (since g158), its measures set aside: a build that no measure speaks of says once to each owner that one is awaited; the
  * engine's measure prints what the scenarios ran of each node of its code a scenario verifies; recorded as the evidence
  * of someone the example does not declare, it is refused; recorded as its owner's, it is sealed, and the next build
  * reads from it how the scenarios ran each branch and awaits none. The API's measure starts the engine again and gives
@@ -863,13 +863,17 @@ export const MeasuredOnDemand = scenario({
   env: Test,
   deps: {
     measure: Measure, preparation: Preparation, recording: MeasureRecording, terminalLog: TerminalLog, processLog: ProcessLog, writing: FileWriting,
-    paths: Paths, line: TrameCommands, exitStatus: ExitStatus, samples: MeasureSamples, signatures: Signatures, texts: Texts, values: ValueTypes,
-    counts: Counts, messages: ScenarioMessages,
+    paths: Paths, layout: Layout, records: MeasureRecords, line: TrameCommands, exitStatus: ExitStatus, samples: MeasureSamples, signatures: Signatures,
+    texts: Texts, values: ValueTypes, counts: Counts, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { preparation, line, messages, counts, samples } = d
     const o = preparation.options(line.build, [], line.build)
     const awaited = (ctx: { c: { diags: { code?: string }[] } }) => ctx.c.diags.filter((x) => x.code === HoleCode.coverageAwaited)
+    // From the example as no measure speaks of it: its file of measures emptied, in memory.
+    const file = d.paths.join(o.root, d.layout.evidence, d.records.file + d.layout.evidenceExtension)
+    d.writing.mkdirSync(d.paths.dirname(file), { recursive: true })
+    d.writing.writeFileSync(file, JSON.stringify([]))
     const before = await preparation.prepare(o)
     check(messages.measureAwaited(), counts.any(awaited(before)))
     // The engine's measure, as a person never types it: what it prints is the measure.

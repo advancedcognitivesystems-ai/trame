@@ -8,7 +8,7 @@
 | People who try it on a phone | 0 | 0 | 1 | 0 |
 | Who publishes Poselia | 0 | 0 | 1 | 0 |
 | claude | 0 | 0 | 0 | 2 |
-| ghalaax | 0 | 0 | 27 | 258 |
+| ghalaax | 0 | 0 | 26 | 258 |
 | trame | 0 | 0 | 1 | 1 |
 
 <a id="A teacher who practises"></a>
@@ -78,7 +78,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 30 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | ghalaax |  |
 | warning | `adoption-awaited` | Adopts An entity is described once: its owner has not adopted it yet (trame evidence principles.KeptOnThePhone adopted --by ghalaax) | [What the app keeps stays on the device](principles.md#KeptOnThePhone) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: The public environment, read is unknown | [The public environment, set](sdlc.md#EnvironmentSet) | ghalaax |  |
 | warning | `shipment-awaits` | To ship: Poselia is unknown | [Into the main branch](sdlc.md#IntoMain) | ghalaax |  |
@@ -382,3 +381,32 @@ Nothing to decide or watch.
 | Node | Kind | State |
 |---|---|---|
 | [The judgment](packages.md#Judgment) | Package |  |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/home-view.ts:31, never the way at line 31), catalogs[l] (src/code/home-view.ts:38, never the way at line 38), pose?.name (src/code/home-view.ts:54, never the way at line 54), leading === undefined (src/code/home-view.ts:56, never the way at line 56), pose (src/code/home-view.ts:57, never the way not written) | [The home view](app.md#HomeViewOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: g.planar(w) < mv.folded (src/body.ts:673, never the way at line 673) | [The body between two poses](body.md#BodyAt) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: len(sub(from, to)) < mv.still (src/body.ts:568, never the way at line 568), a > angles.wrapAbove (src/body.ts:572, never the way at line 572) | [A foot on its way](body.md#FootOnItsWay) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: at (src/body.ts:394, never the way at line 394), right.rests (src/body.ts:399, never the way at line 399), left.rests (src/body.ts:399, never the way at line 399) | [A pose ready to move](body.md#KeyOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: v.length(across) < v.tolerance.length (src/code/mat-space.ts:67, never the way at line 67) | [The space of the mat](body.md#MatSpace) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: g.len(pole) < g.tolerance (src/body.ts:530, never the way at line 530) | [A leg on its foot](body.md#PlantedLeg) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: g.len(normal) < g.tolerance (src/body.ts:613, never the way at line 613) | [A leg that steps](body.md#SteppingLeg) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: distance > g.tolerance (src/body.ts:323, never the way at line 323), len(side) < g.tolerance (src/body.ts:328, never the way at line 328) | [A limb reaches its end](body.md#TwoBones) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/composer-view.ts:27, never the way at line 27), counts.isEmpty(chosen) (src/code/composer-view.ts:31, never the way at line 32), judged.begins (src/code/composer-view.ts:34, never the way at line 34) | [The composer](composing.md#ComposerViewOf) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: ways[l] (src/code/drawn-sequence.ts:35, never the way at line 35), distance.get(l) (src/code/drawn-sequence.ts:37, never the way at line 37), pick === undefined (src/code/drawn-sequence.ts:56, never the way at line 56) | [A sequence drawn by lot](composing.md#DrawnSequence) | to be assigned |  |
+| warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: ids === undefined (src/code/show-composer.ts:29, never the way not written), ids (src/code/show-composer.ts:30, never the way at line 30), ids (src/code/show-composer.ts:57, never the way at line 57), ids (src/code/show-composer.ts:61, never the way at line 61), view(state()).practisable (src/code/show-composer.ts:69, never the way not written) | [Show the composer](composing.md#ShowComposer) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: shape.dashed (src/marks.ts:79, never the way at line 79) | [A landmark on the body](marks.md#MarkOnBody) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/marks-on.ts:24, never the way at line 24) | [The landmarks of a pose](marks.md#MarksOn) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](practice.md#HoldPhases) | to be assigned |  |
+| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/moment-of.ts:56, never the way at line 56), practice.total > counts.zero (src/code/moment-of.ts:89, never the way at line 89), when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving \|\| !playing (src/code/moment-of.ts:95, never the way at line 95) | [The moment of a practice](practice.md#MomentOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/play-practice.ts:39, never the way at line 39) | [Play a practice](practice.md#PlayPractice) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !pose (src/code/practice-of.ts:25, never the way at line 25) | [A practice](practice.md#PracticeOf) | to be assigned |  |
+| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: await none(selectors.poses) (src/code/open-the-page.ts:15, never the way at line 15), await none(selectors.sequences) (src/code/open-the-page.ts:16, never the way at line 16), !(await none(selectors.play)) (src/code/open-the-page.ts:17, never the way not written), await none(selectors.player) (src/code/open-the-page.ts:21, never the way at line 21) | [Open the page](sdlc.md#OpenThePage) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: differs.length (src/sdlc.ts:333, never the way at line 333) | [Read the public environment](sdlc.md#ReadThePublicEnvironment) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: failed !== undefined (src/sdlc.ts:354, never the way at line 354), differs.length (src/sdlc.ts:356, never the way at line 357) | [Set the public environment](sdlc.md#SetThePublicEnvironment) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: phase === BreathPhase.inhale \|\| phase === BreathPhase.exhale (src/settings.ts:95, never the way at line 95) | [A phase set by the person](settings.md#AdjustedBreath) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: second === undefined (src/settings.ts:141, never the way at line 141) | [A breath measured by tapping](settings.md#MeasuredBreath) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: speaks (src/code/settings-view.ts:37, never the way at line 37) | [The settings view](settings.md#SettingsViewOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !found (src/settings.ts:207, never the way at line 207) | [The voice the person chose](settings.md#VoiceChoice) | to be assigned |  |

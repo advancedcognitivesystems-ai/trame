@@ -35,9 +35,9 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:641` | a truth | `more` | [The explorer of a graph](markup.md#ExplorerMarkup) | not measured |
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:694` | a truth | `activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:699` | a truth | `t.matches(activated) && activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
-| [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) | not measured |
-| [Page](page.md#Page) | `src/code/page/page.ts:95` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | not measured |
-| [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) | not measured |
+| [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) | both ways |
+| [Page](page.md#Page) | `src/code/page/page.ts:95` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | one way |
+| [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) | both ways |
 
 <a id="business"></a>
 
@@ -47,18 +47,18 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 0 |
+| [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 6 |
 | [Show the graph](browser.md#ShowGraph) | 68 | 0 |
 | [Values with their units](language.md#Units) | 3 | 0 |
-| [Page](page.md#Page) | 2 | 0 |
-| [Common rendering](rendering.md#Common) | 37 | 0 |
-| [HTML writer](rendering.md#HtmlSyntax) | 30 | 0 |
-| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 0 |
-| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 0 |
-| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 0 |
-| [The renderer](rendering.md#Rendering) | 15 | 0 |
-| [Figures in SVG](rendering.md#SvgFigures) | 45 | 0 |
-| [Figures as text](rendering.md#TextFigures) | 15 | 0 |
+| [Page](page.md#Page) | 2 | 1 |
+| [Common rendering](rendering.md#Common) | 37 | 11 |
+| [HTML writer](rendering.md#HtmlSyntax) | 30 | 13 |
+| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 9 |
+| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 2 |
+| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 3 |
+| [The renderer](rendering.md#Rendering) | 15 | 10 |
+| [Figures in SVG](rendering.md#SvgFigures) | 45 | 15 |
+| [Figures as text](rendering.md#TextFigures) | 15 | 9 |
 
 <a id="decided"></a>
 
@@ -95,7 +95,7 @@ Nothing the graph passes: the body's constants and its own values
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Explorer of a graph](browser.md#ExplorerFigures) | 4 | 0 |
+| [Explorer of a graph](browser.md#ExplorerFigures) | 4 | 1 |
 | [Show the graph](browser.md#ShowGraph) | 80 | 0 |
 | [Page](page.md#Page) | 1 | 0 |
-| [Figures in SVG](rendering.md#SvgFigures) | 7 | 0 |
+| [Figures in SVG](rendering.md#SvgFigures) | 7 | 3 |

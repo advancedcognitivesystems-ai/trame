@@ -32,4 +32,4 @@ What the body receives, or what a port answers with it: the product's data
 | [A node reaches what it must](rules.md#Reaches) | 1 | 0 |
 | [Effects a node may not have](rules.md#WithoutEffects) | 3 | 0 |
 | [Words of a vocabulary](rules.md#WordsOf) | 6 | 0 |
-| [Attribution](seals.md#Attribution) | 2 | 0 |
+| [Attribution](seals.md#Attribution) | 2 | 1 |

@@ -100,7 +100,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:45, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:49, never the way not written), had (src/code/accounts-as-records.ts:49, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:53, never the way not written)"
+      ]
     },
     {
       "id": "accounts.BySession",
@@ -269,7 +271,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name || salt === undefined || hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written)"
+      ]
     },
     {
       "id": "accounts.Session",
@@ -384,7 +388,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:56, never the way at line 56), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:63, never the way at line 63)"
+      ]
     },
     {
       "id": "admission.CallerAdmission",
@@ -479,7 +485,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64)"
+      ]
     },
     {
       "id": "combining.DenyUnlessPermit",
@@ -524,7 +532,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) || (errorP && (errorD || denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88)"
+      ]
     },
     {
       "id": "combining.PermitUnlessDeny",
@@ -734,7 +744,9 @@
           "language": "typescript"
         }
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 7 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:16, never the way at line 16), !header || !claims || header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:29, never the way at line 29), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:35, never the way at line 35), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:35, never run), (starts !== undefined && starts > now) || !values.isText(person) (src/code/by-provider.ts:41, never the way at line 41), settings.roles === undefined (src/code/by-provider.ts:42, never the way at line 42), Array.isArray(roles) (src/code/by-provider.ts:43, never the way at line 43)"
+      ]
     },
     {
       "id": "provider.JsonWebTokens",
@@ -982,7 +994,9 @@
         },
         "body": "(function)"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset || !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written)"
+      ]
     },
     {
       "id": "relations.Relationship",
@@ -4079,11 +4093,5 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": [
-    {
-      "severity": "warning",
-      "where": "evidence",
-      "what": "12 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
-    }
-  ]
+  "diagnostics": []
 }

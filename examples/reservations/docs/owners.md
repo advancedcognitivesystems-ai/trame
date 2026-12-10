@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| karim | 1 | 0 | 21 | 157 |
-| lea | 0 | 0 | 2 | 15 |
+| karim | 1 | 0 | 20 | 157 |
+| lea | 0 | 0 | 1 | 15 |
 | trame | 0 | 0 | 3 | 0 |
 
 <a id="The operators"></a>
@@ -47,7 +47,6 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | blocking | `value-undecided` | Decide "Legal cap on cancellation fees" | [Legal cap on cancellation fees](legal.md#FeeCap) | karim | concerns "Late cancellation fee", "The cap, decided" |
-| warning | `coverage-awaited` | 12 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | karim |  |
 | warning | `assumption-to-check` | Check the assumption before 1 December 2026 (in 32 days) | [Idempotent payment provider](cancellation.md#IdempotentProvider) | karim | no evidence yet |
 | warning | `slo-unmeasured` | No production measurement wired | [Immediate refund](cancellation.md#ImmediateRefund) | karim |  |
 | warning | `decision-cap-uncheckable` | Cap cannot be checked: "Legal cap on cancellation fees" is not decided | [Late cancellation fee](cancellation.md#LateFee) | karim |  |
@@ -237,7 +236,6 @@ Nothing to decide or watch.
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 1 node of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | lea |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of lea, who answers for “Free cancellation period” | [Ultra period requested by support](support.md#SupportUltraPeriod) | lea |  |
 
 ### Owns
@@ -269,3 +267,17 @@ Nothing to decide or watch.
 | warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code, branches | [Production Postgres database](infra.md#PostgresDatabase) | trame |  |
 | warning | `shipment-awaits` | To ship: Each caller is kept to their own records is unknown | [A release](sdlc.md#Release) | trame |  |
 | warning | `shipment-awaits` | To ship: A command that keeps running asks the machine through ports is unknown | [A release](sdlc.md#Release) | trame |  |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6) | [Cancel for a driver](api.md#CancelForADriver) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6) | [Cancel a reservation](api.md#CancelReservation) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:122, never the way at line 122), values.isText(person) && values.isText(password) (src/api.ts:123, never the way at line 123) | [Sign in](api.md#SignIn) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:104, never the way at line 104), !values.isText(person) \|\| !values.isText(password) (src/api.ts:105, never the way at line 105) | [Sign up](api.md#SignUp) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !references.has(key) (src/infra.ts:214, never the way not written) | [Simulated payment provider](infra.md#SimulatedPayment) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:70, never the way not written) | [A manager of its station](rules.md#ManagerOfItsStation) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:84, never the way not written) | [Not started yet](rules.md#NotStartedYet) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:126, never the way at line 126), !person \|\| !role \|\| !roles.some((word) => word === role) (src/sdlc.ts:127, never the way at line 127) | [Grant a role](sdlc.md#GrantRole) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:153, never the way at line 153), !object \|\| !relation \|\| !user (src/sdlc.ts:154, never the way at line 154) | [Relate](sdlc.md#Relate) | to be assigned |  |

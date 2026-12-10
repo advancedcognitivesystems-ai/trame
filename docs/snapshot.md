@@ -663,10 +663,10 @@ Scenario · `ManifestWritten` · **held**
 Scenario · `MeasuredOnDemand` · **held**
 
 - Owner: trame
-- Parameters: { measure: commands.Measure, preparation: commands.Preparation, recording: shipping.MeasureRecording, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, paths: architecture.Paths, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { measure: commands.Measure, preparation: commands.Preparation, recording: shipping.MeasureRecording, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Measure what the scenarios run, Preparation, A measure in a fresh process, The engine started again, A measure recorded, Compiler
 - In: Test
-- Depends on: Measure what the scenarios run, Preparation, A measure recorded, Terminal log, Process log, File writing, Paths, Trame's commands, Who a measure is recorded for, Messages of the scenarios
+- Depends on: Measure what the scenarios run, Preparation, A measure recorded, Terminal log, Process log, File writing, Paths, Project layout, Where measures are kept, Trame's commands, Who a measure is recorded for, Messages of the scenarios
 
 ### The packages audited
 

@@ -1,0 +1,1186 @@
+[
+  {
+    "node": "algorithms.SeededDraws",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "b3bc2043",
+    "scenarios": [
+      "scenarios.DrawsKeepTheirPromise"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 39,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 43,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          44
+        ]
+      },
+      {
+        "line": 46,
+        "column": 10,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "b602b5013345ee32bdb1bd9182ff8a4239e25f9b6d083fc23f352ef505227330"
+  },
+  {
+    "node": "commands.BringBack",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "e66de023",
+    "scenarios": [
+      "scenarios.RunsBroughtBackWhenAttested"
+    ],
+    "value": 3,
+    "ran": [
+      {
+        "line": 11,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          12
+        ]
+      },
+      {
+        "line": 13,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 14,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 19,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 22,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 27,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 28,
+        "column": 15,
+        "run": "one-way",
+        "left": [
+          29
+        ]
+      },
+      {
+        "line": 29,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          30
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "6cf375bfeced2f8c6912a8faf448a2a94d0a3dfca0248324fd1856b6b42be9d3"
+  },
+  {
+    "node": "commands.MakeSite",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "d5b7ba63",
+    "scenarios": [
+      "scenarios.SiteMadeFromItsProjects"
+    ],
+    "value": 4,
+    "ran": [
+      {
+        "line": 10,
+        "column": 31,
+        "run": "one-way",
+        "left": [
+          11
+        ]
+      },
+      {
+        "line": 11,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 15,
+        "column": 68,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 17,
+        "column": 34,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 20,
+        "column": 37,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 24,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          26
+        ]
+      },
+      {
+        "line": 30,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 32,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          33
+        ]
+      },
+      {
+        "line": 34,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          35
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "f232e91a5222496d163666b6a6c36eba9e88fce3614c47223cc9adf61886894a"
+  },
+  {
+    "node": "commands.MergePullRequest",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "88d3bb67",
+    "scenarios": [
+      "scenarios.MergedOnceItHolds"
+    ],
+    "value": 8,
+    "ran": [
+      {
+        "line": 13,
+        "column": 16,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 14,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          15
+        ]
+      },
+      {
+        "line": 15,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 15,
+        "column": 27,
+        "run": "one-way",
+        "left": [
+          16
+        ]
+      },
+      {
+        "line": 16,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          17
+        ]
+      },
+      {
+        "line": 16,
+        "column": 61,
+        "run": "never",
+        "left": [
+          17
+        ],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 18,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          19
+        ]
+      },
+      {
+        "line": 19,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 23,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          24
+        ]
+      },
+      {
+        "line": 24,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 26,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 28,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 31,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          32
+        ]
+      },
+      {
+        "line": 32,
+        "column": 35,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 34,
+        "column": 16,
+        "run": "one-way",
+        "left": [
+          35
+        ]
+      },
+      {
+        "line": 35,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          36
+        ]
+      },
+      {
+        "line": 37,
+        "column": 6,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 37,
+        "column": 39,
+        "run": "one-way",
+        "left": [
+          38
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "9806a3936b499d0d9f3c620a2a9645f9c95ccb998bf95e618eb0982dd95c954e"
+  },
+  {
+    "node": "commands.OpenPullRequest",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "c5cfa17b",
+    "scenarios": [
+      "scenarios.MergedOnceItHolds",
+      "scenarios.PullRequestOpened"
+    ],
+    "value": 5,
+    "ran": [
+      {
+        "line": 10,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          11
+        ]
+      },
+      {
+        "line": 13,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          14
+        ]
+      },
+      {
+        "line": 14,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 15,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          16
+        ]
+      },
+      {
+        "line": 17,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          18
+        ]
+      },
+      {
+        "line": 21,
+        "column": 48,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 26,
+        "column": 35,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 27,
+        "column": 67,
+        "run": "one-way",
+        "left": [
+          28
+        ]
+      },
+      {
+        "line": 31,
+        "column": 15,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 31,
+        "column": 109,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 32,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          33
+        ]
+      },
+      {
+        "line": 33,
+        "column": 17,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 36,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 36,
+        "column": 23,
+        "run": "one-way",
+        "left": [
+          37
+        ]
+      },
+      {
+        "line": 37,
+        "column": 18,
+        "run": "one-way",
+        "left": [
+          38
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "f0bfbbfbfbeea8f710583dd65df49790bfaded0ff5f8a02a3cf11844cdf331a5"
+  },
+  {
+    "node": "commands.Propagate",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "89dbdec5",
+    "scenarios": [
+      "scenarios.PropagatedInOrder"
+    ],
+    "value": 8,
+    "ran": [
+      {
+        "line": 13,
+        "column": 21,
+        "run": "one-way",
+        "left": [
+          14
+        ]
+      },
+      {
+        "line": 14,
+        "column": 6,
+        "run": "one-way",
+        "left": [
+          15
+        ]
+      },
+      {
+        "line": 19,
+        "column": 43,
+        "run": "one-way",
+        "left": [
+          20
+        ]
+      },
+      {
+        "line": 22,
+        "column": 11,
+        "run": "one-way",
+        "left": [
+          23
+        ]
+      },
+      {
+        "line": 22,
+        "column": 30,
+        "run": "one-way",
+        "left": [
+          23
+        ]
+      },
+      {
+        "line": 24,
+        "column": 77,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 24,
+        "column": 107,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 27,
+        "column": 46,
+        "run": "one-way",
+        "left": [
+          28
+        ]
+      },
+      {
+        "line": 32,
+        "column": 8,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 41,
+        "column": 66,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 44,
+        "column": 11,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 49,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 51,
+        "column": 8,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 53,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          54
+        ]
+      },
+      {
+        "line": 56,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          58
+        ]
+      },
+      {
+        "line": 56,
+        "column": 48,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "b6cfafdef9d1ac74d1e75a8f2fea290666e9d3c8f0b0be386440e0dfbadf713a"
+  },
+  {
+    "node": "engine.EvidenceInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "09281ecf",
+    "scenarios": [
+      "scenarios.RunsBroughtBackWhenAttested"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 155,
+        "column": 72,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "975331d1aa8b7b4987289b24939ae30f55e3818b690823dfe71ca2e5083e2f1f"
+  },
+  {
+    "node": "engine.ProjectCompiledHere",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "a64fcc8e",
+    "scenarios": [
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.PayloadOfTheSmallProject",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.PlanWithoutABuild",
+      "commands/scenarios.SnapshotTaken",
+      "commands/scenarios.ViewAnswersItsDocument"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 10,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          11
+        ]
+      },
+      {
+        "line": 18,
+        "column": 21,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      }
+    ],
+    "signature": "attribution",
+    "seal": "edaada82e64c61f3214ca2cf4cd57a18a987cd181cbc12227cf518b1d9d24244"
+  },
+  {
+    "node": "engine.ReadByTheEngine",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "209b59b1",
+    "scenarios": [
+      "commands/scenarios.DevServesThePage",
+      "commands/scenarios.PageExported",
+      "documents/scenarios.ThePageIsMade",
+      "scenarios.LanguagesRead"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 9,
+        "column": 8,
+        "run": "one-way",
+        "left": [
+          10
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "cf2c44b77fc37ec1f0c7056e6b0d3fc71269bd57f5884c97be76452e90636848"
+  },
+  {
+    "node": "repository.EnvironmentCompared",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "3a0a7bfd",
+    "scenarios": [
+      "scenarios.EnvironmentInMemoryKeeps"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 240,
+        "column": 68,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 242,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 244,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 245,
+        "column": 12,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "21a0e8bb4b1166f300c1054cf84ca6730a38f706e08f19d4cf2fd52f5a1ca659"
+  },
+  {
+    "node": "repository.PullRequestsInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "b3aa57c7",
+    "scenarios": [
+      "scenarios.MergedOnceItHolds"
+    ],
+    "value": 3,
+    "ran": [
+      {
+        "line": 764,
+        "column": 61,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 765,
+        "column": 60,
+        "run": "one-way",
+        "left": [
+          766
+        ]
+      },
+      {
+        "line": 765,
+        "column": 72,
+        "run": "one-way",
+        "left": [
+          766
+        ]
+      },
+      {
+        "line": 768,
+        "column": 12,
+        "run": "one-way",
+        "left": [
+          769
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "7e6989eae0de2ae12470d3ada5d204b2a101623122c42b42e17870dcd29ad048"
+  },
+  {
+    "node": "repository.RepositoryCompared",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "90a3e438",
+    "scenarios": [
+      "scenarios.RepositoryInMemoryKeeps"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 175,
+        "column": 68,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 177,
+        "column": 6,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 186,
+        "column": 10,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "8f1e893bb2fcd5e521ac0112ed2bd2a85cbe43526fc7d46b835005248b907121"
+  },
+  {
+    "node": "repository.RepositoryInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "c534893d",
+    "scenarios": [
+      "scenarios.RepositoryInMemoryKeeps"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 422,
+        "column": 43,
+        "run": "one-way",
+        "left": [
+          423
+        ]
+      },
+      {
+        "line": 423,
+        "column": 15,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "a8e96b025e41382788422d6cd2f0295573f1d6ab4cef277f60d370641bab8fea"
+  },
+  {
+    "node": "running.ServerInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "446f5d31",
+    "scenarios": [
+      "commands/scenarios.DevServesThePage",
+      "scenarios.RunningInMemory"
+    ],
+    "value": 2,
+    "ran": [
+      {
+        "line": 36,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          37
+        ]
+      },
+      {
+        "line": 53,
+        "column": 14,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 61,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 63,
+        "column": 14,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 68,
+        "column": 10,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "7c32a87bd8a061f0897fdd28a173efb7c1c99bb70e5b565397009e5e7e3cfa2c"
+  },
+  {
+    "node": "tooling.AnswersInJson",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "06cceaa2",
+    "scenarios": [
+      "scenarios.LinesReadAnswersWritten"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 20,
+        "column": 20,
+        "run": "one-way",
+        "left": [
+          21
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "65a2c03d41debe4a0effdcc951e33d0dc21f9bdcdfba0a6b8d117b3b001d48bc"
+  },
+  {
+    "node": "tooling.BrowserInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "52212d41",
+    "scenarios": [
+      "scenarios.ToolingInMemory"
+    ],
+    "value": 2,
+    "ran": [
+      {
+        "line": 478,
+        "column": 21,
+        "run": "one-way",
+        "left": [
+          479
+        ]
+      },
+      {
+        "line": 481,
+        "column": 45,
+        "run": "one-way",
+        "left": [
+          482
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "582c54a635472c0c374e25feaf012634631060ace6e5c30c55788b34842d7012"
+  },
+  {
+    "node": "tooling.CommandLineRead",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "636b033a",
+    "scenarios": [
+      "scenarios.LinesReadAnswersWritten"
+    ],
+    "value": 6,
+    "ran": [
+      {
+        "line": 19,
+        "column": 21,
+        "run": "one-way",
+        "left": [
+          20
+        ]
+      },
+      {
+        "line": 20,
+        "column": 48,
+        "run": "one-way",
+        "left": [
+          21
+        ]
+      },
+      {
+        "line": 22,
+        "column": 38,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 32,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 37,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 38,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 39,
+        "column": 8,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 43,
+        "column": 20,
+        "run": "one-way",
+        "left": [
+          44
+        ]
+      },
+      {
+        "line": 43,
+        "column": 35,
+        "run": "one-way",
+        "left": [
+          44
+        ]
+      },
+      {
+        "line": 44,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 50,
+        "column": 10,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 52,
+        "column": 19,
+        "run": "one-way",
+        "left": [
+          53
+        ]
+      },
+      {
+        "line": 53,
+        "column": 63,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 54,
+        "column": 42,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 57,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 58,
+        "column": 10,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "00f90e507fba31b49e6090288c0e484b2b3eee4452abb28082ce5091cab42766"
+  },
+  {
+    "node": "tooling.CommandLines",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "7bb2058d",
+    "scenarios": [
+      "scenarios.LinesReadAnswersWritten"
+    ],
+    "value": 5,
+    "ran": [
+      {
+        "line": 27,
+        "column": 4,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 29,
+        "column": 37,
+        "run": "one-way",
+        "left": [
+          30
+        ]
+      },
+      {
+        "line": 32,
+        "column": 20,
+        "run": "one-way",
+        "left": [
+          33
+        ]
+      },
+      {
+        "line": 34,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 35,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 37,
+        "column": 10,
+        "run": "one-way",
+        "left": [
+          38
+        ]
+      },
+      {
+        "line": 39,
+        "column": 21,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 40,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 41,
+        "column": 46,
+        "run": "one-way",
+        "left": [
+          42
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "98de0eb066b2465d2c83a93bb556f37dbbdb79930959624e5e1fdcbe17c96b38"
+  },
+  {
+    "node": "tooling.FilesInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "24506357",
+    "scenarios": [
+      "commands/scenarios.BuildWritesTheDocuments",
+      "commands/scenarios.PlanAfterTheSameBuild",
+      "commands/scenarios.PlanSaysWhatChanges",
+      "commands/scenarios.SnapshotTaken",
+      "scenarios.PropagatedInOrder",
+      "scenarios.SiteMadeFromItsProjects",
+      "scenarios.ToolingInMemory"
+    ],
+    "value": 3,
+    "ran": [
+      {
+        "line": 251,
+        "column": 30,
+        "run": "one-way",
+        "left": [
+          252
+        ]
+      },
+      {
+        "line": 253,
+        "column": 61,
+        "run": "one-way",
+        "left": [
+          254
+        ]
+      },
+      {
+        "line": 254,
+        "column": 57,
+        "run": "one-way",
+        "left": [
+          255
+        ]
+      }
+    ],
+    "signature": "attribution",
+    "seal": "5d2449a293c4a997ba1917c2d31dbde565bdfb8f8fd22b10b813e3175be6abf0"
+  },
+  {
+    "node": "tooling.ProgramRunsInMemory",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "8015fa35",
+    "scenarios": [
+      "scenarios.PropagatedInOrder",
+      "scenarios.SiteMadeFromItsProjects"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 326,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 327,
+        "column": 15,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "a968de532aab31e703cdec598e18af5caa4fce6c560b2466e689411a76ad04a4"
+  }
+]

@@ -81,6 +81,8 @@ The catalog of the language the app speaks now: each catalog under the tag of it
 
 - Own workings: 1
 
+The scenarios run 0 of the 1 branch they measure each way.
+
 - Owner: ghalaax
 - Parameters: `fr` ← [Words in French](#WordsFr) · `en` ← [Words in English](#WordsEn) · `language` ← [The app's language](#AppLanguage)
 - Body: inline, in the declaration
