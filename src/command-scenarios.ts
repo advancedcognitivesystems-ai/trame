@@ -6,13 +6,13 @@ import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } fro
 import { ActorField, AmendmentField, BundleMode, EvidenceSource, SignatureType, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
-import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine } from "./architecture"
+import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
 import { Signatures, Attribution } from "#judgment/seals"
 import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
   Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
-  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure,
+  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure, ProjectActs,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
 import { SyntaxReader, BodyChecks } from "./syntax"
@@ -859,21 +859,24 @@ export const MeasureSamples = decision<{ by: string; undeclared: string }>({
  */
 export const MeasuredOnDemand = scenario({
   owner: "trame",
-  verifies: [Measure, Preparation, FreshMeasure, Relaunched, MeasureRecording, Compiler],
+  verifies: [Measure, Preparation, FreshMeasure, Relaunched, MeasureRecording, ProjectActs, Compiler],
   env: Test,
   deps: {
-    measure: Measure, preparation: Preparation, recording: MeasureRecording, terminalLog: TerminalLog, processLog: ProcessLog, writing: FileWriting,
-    paths: Paths, layout: Layout, records: MeasureRecords, line: TrameCommands, exitStatus: ExitStatus, samples: MeasureSamples, signatures: Signatures,
-    texts: Texts, values: ValueTypes, counts: Counts, messages: ScenarioMessages,
+    measure: Measure, preparation: Preparation, acts: ProjectActs, place: AmendmentPlace, terminalLog: TerminalLog, processLog: ProcessLog,
+    writing: FileWriting, reading: FileReading, paths: Paths, layout: Layout, records: MeasureRecords, line: TrameCommands, exitStatus: ExitStatus,
+    samples: MeasureSamples, signatures: Signatures, encodings: NodeEncodings, texts: Texts, values: ValueTypes, counts: Counts, messages: ScenarioMessages,
   },
   body: (d) => async (check) => {
     const { preparation, line, messages, counts, samples } = d
     const o = preparation.options(line.build, [], line.build)
     const awaited = (ctx: { c: { diags: { code?: string }[] } }) => ctx.c.diags.filter((x) => x.code === HoleCode.coverageAwaited)
+    const write = (file: string, text: string) => {
+      d.writing.mkdirSync(d.paths.dirname(file), { recursive: true })
+      d.writing.writeFileSync(file, text)
+    }
     // From the example as no measure speaks of it: its file of measures emptied, in memory.
     const file = d.paths.join(o.root, d.layout.evidence, d.records.file + d.layout.evidenceExtension)
-    d.writing.mkdirSync(d.paths.dirname(file), { recursive: true })
-    d.writing.writeFileSync(file, JSON.stringify([]))
+    write(file, JSON.stringify([]))
     const before = await preparation.prepare(o)
     check(messages.measureAwaited(), counts.any(awaited(before)))
     // The engine's measure, as a person never types it: what it prints is the measure.
@@ -882,19 +885,17 @@ export const MeasuredOnDemand = scenario({
     const [text] = d.terminalLog.lines().slice(printed)
     const measure = JSON.parse(text ?? JSON.stringify({ nodes: [] })) as MeasureGiven
     check(messages.measureGivesEachNode(), measured.status === d.exitStatus.success && counts.any(measure.nodes) && measure.nodes.every((n) => d.values.isText(n.fingerprint)))
-    // Recorded as the evidence of someone the example does not declare: refused.
-    const actors = before.c.graph.all(KindName.actor).nodes().map((v) => v.field(ActorField.handle)).filter(d.values.isText)
-    check(messages.measureByUndeclaredRefused(samples.undeclared), d.recording.recorded(o.root, o.today, measure, samples.undeclared, actors).refused !== undefined)
-    // Recorded as its owner's: sealed, and read by the next build.
-    const recorded = d.recording.recorded(o.root, o.today, measure, samples.by, actors)
-    if (recorded.refused === undefined) {
-      d.writing.mkdirSync(d.paths.dirname(recorded.file), { recursive: true })
-      d.writing.writeFileSync(recorded.file, recorded.text)
-    }
-    const entries = JSON.parse(recorded.text ?? JSON.stringify([])) as (Evidence & { node: string })[]
+    // Recorded through what a command may do to the project, as the evidence of someone the example does not declare:
+    // refused; as its owner's: sealed, and read by the next build.
+    const acts = d.acts.actsFor(o, before, d.place, write)
+    const refused = await acts.recordMeasure?.(measure, { by: samples.undeclared })
+    check(messages.measureByUndeclaredRefused(samples.undeclared), d.values.isText(refused?.refused))
+    const recorded = await acts.recordMeasure?.(measure, { by: samples.by })
+    const entries = JSON.parse(String(d.reading.readFileSync(file, d.encodings.utf8))) as (Evidence & { node: string })[]
     const after = await preparation.prepare(o)
     const read = after.c.graph.branches?.() ?? []
-    check(messages.measureRecordedAndRead(samples.by), counts.any(entries) && entries.every((e) => e.by === samples.by && e.source === EvidenceSource.measured && e.seal === d.signatures.seal({ ...e })) &&
+    check(messages.measureRecordedAndRead(samples.by), recorded?.recorded === entries.length && counts.any(entries) &&
+      entries.every((e) => e.by === samples.by && e.source === EvidenceSource.measured && e.seal === d.signatures.seal({ ...e })) &&
       counts.isEmpty(awaited(after)) && read.some((b) => b.run !== undefined))
     // The API's measure: the engine started again, what it prints given back; a process that fails, why.
     const given = preparation.api({ o, ctx: after }).prepared()

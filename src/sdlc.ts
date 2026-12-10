@@ -23,7 +23,7 @@ import { Adapter, Strategy, Command, Plugin } from "#std/patterns"
 import { SystemSupported, NodeRecentEnough, GitInstalled, WhatTheMachineRuns, type MachineRequired } from "#machine/machine"
 import { OpenPullRequest, MergePullRequest, Propagate, PullRequestSettings, PropagationSettings, MakeSite, SiteSettings } from "#std/commands"
 import { ProjectInTheEngine } from "#std/engine"
-import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce } from "#commands/commands"
+import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart } from "./conventions"
@@ -244,6 +244,17 @@ export const PlanRunsInTheEngine = check({
 })
 
 /**
+ * What the scenarios run is measured
+ * The library's coverage, run by the engine that ships, on the project it prepared: the engine measures Trame in a
+ * process of its own and records what the scenarios ran as evidence (since g158). A generation ships with a measure that
+ * speaks of its code: its branches the scenarios run one way only are said, and none awaits a measure.
+ */
+export const CoverageMeasured = check({
+  owner: "trame", on: [], runs: CoverageWrittenOnce, by: Maintainers,
+  verifies: [CoverageWrittenOnce],
+})
+
+/**
  * The SDLC in memory
  * In the scenarios, the browser shows the page a scenario writes, and the repository is kept in memory.
  */
@@ -387,13 +398,15 @@ export const OpeningTheGraphPage = scenario({
  * The next generation
  * The engine as the graph describes it now, frozen into the next generation and pinned by Trame and the example, the
  * way a generation is made: what it must prove is derived from what the candidate reaches (the laws it plays, the
- * scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand. The
- * advance deploys it, and refuses a candidate the requirement "Accept a candidate" does not accept.
+ * scenarios of its code, the requirements of the goals it serves, the rules, the packages), nothing listed by hand; and
+ * what the scenarios run, measured (since g158), which no derivation sees. The advance deploys it, and refuses a candidate
+ * the requirement "Accept a candidate" does not accept.
  */
 export const NextGeneration = shipment({
   owner: "trame",
   target: "generation",
   ships: [EngineCandidate, GraphPage],
+  requires: [CoverageMeasured],
   policy: GenerationMode,
   deploys: [Advance],
   environment: Local,

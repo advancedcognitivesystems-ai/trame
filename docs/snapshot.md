@@ -325,7 +325,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **unknown**
+Architecture decision · `OurPageAssembled` · **held**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -336,7 +336,7 @@ Architecture decision · `OurPageAssembled` · **unknown**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **unknown**
+Technical choice · `TheBrowserRunsThePage` · **held**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -663,10 +663,10 @@ Scenario · `ManifestWritten` · **held**
 Scenario · `MeasuredOnDemand` · **held**
 
 - Owner: trame
-- Parameters: { measure: commands.Measure, preparation: commands.Preparation, recording: shipping.MeasureRecording, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
-- Verifies: Measure what the scenarios run, Preparation, A measure in a fresh process, The engine started again, A measure recorded, Compiler
+- Parameters: { measure: commands.Measure, preparation: commands.Preparation, acts: commands.ProjectActs, place: architecture.AmendmentPlace, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, encodings: std/system.NodeEncodings, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Measure what the scenarios run, Preparation, A measure in a fresh process, The engine started again, A measure recorded, What a person may do to a project, through the API, Compiler
 - In: Test
-- Depends on: Measure what the scenarios run, Preparation, A measure recorded, Terminal log, Process log, File writing, Paths, Project layout, Where measures are kept, Trame's commands, Who a measure is recorded for, Messages of the scenarios
+- Depends on: Measure what the scenarios run, Preparation, What a person may do to a project, through the API, Where an amendment goes, Terminal log, Process log, File writing, File reading, Paths, Project layout, Where measures are kept, Trame's commands, Who a measure is recorded for, Messages of the scenarios
 
 ### The packages audited
 
@@ -884,6 +884,15 @@ Function · `Preparation` · **held**
 - Serves: A specification that runs
 - Depends on: Trame's commands, Compiler, Compilation API, Laws, Views, Lock, Terminal, Process, Clock, Sort problems by severity, Messages of the commands, Project layout, References, The project's commands, The commands the engine keeps, Machine outputs, Paths, File reading, Syntax reader, Payload, Date bundle, A measure in a fresh process, Watching a project, Project
 
+### What a person may do to a project, through the API
+
+Function · `ProjectActs` · **held**
+
+- Owner: trame
+- Parameters: { amending: commands.Amending, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, paths: architecture.Paths, values: std/algebra.ValueTypes, file: std/text.TextFile }
+- Serves: A specification that runs
+- Depends on: An amendment prepared, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded, Paths
+
 ### The project's commands
 
 Function · `ProjectCommands` · **held**
@@ -978,10 +987,10 @@ Entry point · `CommandOrView` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
-- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, amending: commands.Amending, place: architecture.AmendmentPlace, page: commands.ProjectPage, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, values: std/algebra.ValueTypes, file: std/text.TextFile }
+- Parameters: { line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, preparation: commands.Preparation, renderView: commands.RenderView, compiler: engine.Compiler, views: engine.Views, assembler: commands.Assembler, projectCommands: commands.ProjectCommands, writing: architecture.FileWriting, paths: architecture.Paths, currentProcess: architecture.Process, posix: std/system.Posix, events: std/system.NodeEvents, terminal: architecture.Terminal, counts: std/algebra.Counts, sequences: std/algebra.Sequences, messages: messages.CommandMessages, place: architecture.AmendmentPlace, page: commands.ProjectPage, acts: commands.ProjectActs }
 - Serves: A specification that runs
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, An amendment prepared, Where an amendment goes, The project's page, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded
+- Depends on: Trame's commands, Preparation, Render a view, Compiler, Views, Assembler, The project's commands, File writing, Paths, Process, Terminal, Messages of the commands, Where an amendment goes, The project's page, What a person may do to a project, through the API
 
 ### Deliver
 
@@ -1110,10 +1119,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
 
 ### Test the laws
 
@@ -3099,7 +3108,7 @@ Architecture decision · `LibrariesByName` · **held**
 
 ### Every question of the machine is an add-on
 
-Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
+Architecture decision · `MachineQuestionsAsAddOns` · **held**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.
@@ -6042,7 +6051,7 @@ Function · `GraphPageSelectors` · **held**
 
 ### What the machine runs, for Trame
 
-Function · `OurMachineSettings` · **unknown**
+Function · `OurMachineSettings` · **held**
 
 - Owner: trame
 - Parameters: { machines: sdlc.OurMachines }
@@ -6216,7 +6225,7 @@ Technical choice · `SiteOfStd` · **held**
 
 ### What the machine must also have
 
-Technical choice · `WhatTheMachineMustHave` · **unknown**
+Technical choice · `WhatTheMachineMustHave` · **held**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
@@ -6281,7 +6290,7 @@ Artefact · `EngineCandidate` · **unknown**
 
 ### The graph page
 
-Artefact · `GraphPage` · **unknown**
+Artefact · `GraphPage` · **held**
 
 - Owner: trame
 - Path: trame-page.html
@@ -6342,9 +6351,16 @@ Check · `CandidateRunsOnTheMachine` · **unknown**
 - Signed by: Trame's maintainers
 - Verifies: System files, for reading, System files, for writing, Trees on disk, Node process, Node programs, Node terminal, System clock, npm's reports, npm installs, Runs kept on disk
 
+### What the scenarios run is measured
+
+Check · `CoverageMeasured` · **unknown**
+
+- Owner: trame
+- Signed by: Trame's maintainers
+
 ### The graph page opens
 
-Check · `GraphPageOpens` · **unknown**
+Check · `GraphPageOpens` · **held**
 
 - Owner: trame
 - Checks: The graph page
@@ -6353,7 +6369,7 @@ Check · `GraphPageOpens` · **unknown**
 
 ### The machine has what Trame needs
 
-Check · `MachineAsked` · **unknown**
+Check · `MachineAsked` · **held**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -6362,7 +6378,7 @@ Check · `MachineAsked` · **unknown**
 
 ### trame plan runs in the engine
 
-Check · `PlanRunsInTheEngine` · **unknown**
+Check · `PlanRunsInTheEngine` · **held**
 
 - Owner: trame
 - Signed by: Trame's maintainers
@@ -6393,6 +6409,7 @@ Shipment · `NextGeneration` · **unknown**
 - Owner: trame
 - Target: generation
 - Ships: The candidate engine, The graph page
+- Requires: What the scenarios run is measured
 - Deployed by: Advance
 - Programs assembled for: Local
 - Follows the policy: How a generation is made

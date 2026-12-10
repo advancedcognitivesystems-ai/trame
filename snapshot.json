@@ -661,7 +661,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -675,7 +675,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -1198,10 +1198,12 @@
         "deps": {
           "measure": "commands.Measure",
           "preparation": "commands.Preparation",
-          "recording": "shipping.MeasureRecording",
+          "acts": "commands.ProjectActs",
+          "place": "architecture.AmendmentPlace",
           "terminalLog": "architecture.TerminalLog",
           "processLog": "architecture.ProcessLog",
           "writing": "architecture.FileWriting",
+          "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
           "layout": "conventions.Layout",
           "records": "shipping.MeasureRecords",
@@ -1209,6 +1211,7 @@
           "exitStatus": "std/system.ExitStatus",
           "samples": "command-scenarios.MeasureSamples",
           "signatures": "judgment/seals.Signatures",
+          "encodings": "std/system.NodeEncodings",
           "texts": "std/algebra.Texts",
           "values": "std/algebra.ValueTypes",
           "counts": "std/algebra.Counts",
@@ -2022,15 +2025,9 @@
           "counts": "std/algebra.Counts",
           "sequences": "std/algebra.Sequences",
           "messages": "messages.CommandMessages",
-          "amending": "commands.Amending",
           "place": "architecture.AmendmentPlace",
           "page": "commands.ProjectPage",
-          "giving": "commands.EvidenceGiving",
-          "bringing": "commands.EvidenceBringing",
-          "sdlc": "shipping.SdlcEvidence",
-          "measures": "shipping.MeasureRecording",
-          "values": "std/algebra.ValueTypes",
-          "file": "std/text.TextFile"
+          "acts": "commands.ProjectActs"
         },
         "body": {
           "file": "./code/commands/command-or-view.ts",
@@ -2378,6 +2375,29 @@
       }
     },
     {
+      "id": "commands.ProjectActs",
+      "kind": "function",
+      "title": "What a person may do to a project, through the API",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "amending": "commands.Amending",
+          "giving": "commands.EvidenceGiving",
+          "bringing": "commands.EvidenceBringing",
+          "sdlc": "shipping.SdlcEvidence",
+          "measures": "shipping.MeasureRecording",
+          "paths": "architecture.Paths",
+          "values": "std/algebra.ValueTypes",
+          "file": "std/text.TextFile"
+        },
+        "body": {
+          "file": "./code/commands/acts.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
       "id": "commands.ProjectCommands",
       "kind": "function",
       "title": "The project's commands",
@@ -2670,7 +2690,9 @@
           "page": "commands.ProjectPage",
           "reader": "syntax.SyntaxReader",
           "gnu": "std/text.GnuPositions",
-          "person": "shipping.ProgramPerson"
+          "person": "shipping.ProgramPerson",
+          "acts": "commands.ProjectActs",
+          "place": "architecture.AmendmentPlace"
         },
         "body": {
           "file": "./code/commands/ship.ts",
@@ -6659,7 +6681,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -10308,6 +10330,15 @@
       }
     },
     {
+      "id": "sdlc.CoverageMeasured",
+      "kind": "check",
+      "title": "What the scenarios run is measured",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "sdlc.EngineCallersIdentified",
       "kind": "obligation",
       "title": "Its callers identified",
@@ -10361,7 +10392,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -10383,7 +10414,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10459,7 +10490,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -10671,7 +10702,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10759,7 +10790,7 @@
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -11193,7 +11224,7 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
@@ -13828,6 +13859,11 @@
     },
     {
       "from": "command-scenarios.MeasuredOnDemand",
+      "to": "commands.ProjectActs",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
       "to": "engine.Compiler",
       "kind": "verifies"
     },
@@ -13848,7 +13884,12 @@
     },
     {
       "from": "command-scenarios.MeasuredOnDemand",
-      "to": "shipping.MeasureRecording",
+      "to": "commands.ProjectActs",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.AmendmentPlace",
       "kind": "deps"
     },
     {
@@ -13864,6 +13905,11 @@
     {
       "from": "command-scenarios.MeasuredOnDemand",
       "to": "architecture.FileWriting",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.MeasuredOnDemand",
+      "to": "architecture.FileReading",
       "kind": "deps"
     },
     {
@@ -15248,11 +15294,6 @@
     },
     {
       "from": "commands.CommandOrView",
-      "to": "commands.Amending",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.CommandOrView",
       "to": "architecture.AmendmentPlace",
       "kind": "deps"
     },
@@ -15263,22 +15304,7 @@
     },
     {
       "from": "commands.CommandOrView",
-      "to": "commands.EvidenceGiving",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.CommandOrView",
-      "to": "commands.EvidenceBringing",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.CommandOrView",
-      "to": "shipping.SdlcEvidence",
-      "kind": "deps"
-    },
-    {
-      "from": "commands.CommandOrView",
-      "to": "shipping.MeasureRecording",
+      "to": "commands.ProjectActs",
       "kind": "deps"
     },
     {
@@ -15807,6 +15833,41 @@
       "kind": "deps"
     },
     {
+      "from": "commands.ProjectActs",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.ProjectActs",
+      "to": "commands.Amending",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
+      "to": "commands.EvidenceGiving",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
+      "to": "commands.EvidenceBringing",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
+      "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
+      "to": "shipping.MeasureRecording",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
       "from": "commands.ProjectCommands",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -16284,6 +16345,16 @@
     {
       "from": "commands.Ship",
       "to": "shipping.ProgramPerson",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "commands.ProjectActs",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "architecture.AmendmentPlace",
       "kind": "deps"
     },
     {
@@ -22622,6 +22693,11 @@
       "kind": "serves"
     },
     {
+      "from": "sdlc.CoverageMeasured",
+      "to": "sdlc.Maintainers",
+      "kind": "by"
+    },
+    {
       "from": "sdlc.EngineCallersIdentified",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -22765,6 +22841,11 @@
       "from": "sdlc.NextGeneration",
       "to": "sdlc.GraphPage",
       "kind": "ships"
+    },
+    {
+      "from": "sdlc.NextGeneration",
+      "to": "sdlc.CoverageMeasured",
+      "kind": "requires"
     },
     {
       "from": "sdlc.NextGeneration",

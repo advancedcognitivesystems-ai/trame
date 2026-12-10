@@ -15,7 +15,7 @@ import {
 import type { GnuPositions } from "#std/text"
 import type { Api as ProjectPageApi } from "../page/project-page"
 import type { Handler, Trigger } from "../../../kinds/entry-point"
-import type { Bundler, FileReading, FileWriting, Paths, Process, Terminal } from "../../architecture"
+import type { AmendmentPlace, Bundler, FileReading, FileWriting, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { TrameCommands } from "../../conventions"
 import type { NodeEvents, NodeEncodings } from "#std/system"
@@ -29,12 +29,17 @@ import type { Api as RunPlanApi } from "./run-plan"
 import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as ReaderApi } from "../syntax/reader"
 import type { Api as PersonApi } from "./program-person"
+import type { Api as ActsApi } from "./acts"
 
 export interface Deps {
   /** The page's program as the project assembles it, which the engine's API gives a command that writes a page (since g139). */
   page: ProjectPageApi
   /** What a program it runs is given of the person who ships, and whom for, when its line declares them (since g150). */
   person: PersonApi
+  /** What a program it runs in the engine may do to the project, as a command of the project may (since g159). */
+  acts: ActsApi
+  /** Where an amendment goes, which only a command writes. */
+  place: AmendmentPlace
   /** The engine's reader: what a writer writes in a language Trame reads is read back before it is written (since g145). */
   reader: ReaderApi
   /** How a place in a text is written (line:column). */
@@ -174,7 +179,15 @@ const body = (deps: Deps): Handler => async (req) => {
     const args = [...(trigger?.type === TriggerType.command ? [trigger.name] : []), ...deps.person.given(trigger, by, o.for), ...forwarded]
     const made = await assembledProgram(component)
     // A program whose commands run in the engine (since g119): imported here, with the engine's API (since g124).
-    if (made.inTheEngine) return deps.currentProcess.runHere(made.program, args, deps.preparation.api({ o, ctx: { c, comp }, page: () => deps.page.script(o, { c, comp }) }))
+    // It acts on the project as the dispatch lets a command act (since g159): a measure it makes is recorded.
+    if (made.inTheEngine) {
+      const ctx = { c, comp }
+      const acts = deps.acts.actsFor(o, ctx, deps.place, (file, text) => {
+        deps.writing.mkdirSync(dirname(file), { recursive: true })
+        deps.writing.writeFileSync(file, text)
+      })
+      return deps.currentProcess.runHere(made.program, args, deps.preparation.api({ o, ctx, acts, page: () => deps.page.script(o, ctx) }))
+    }
     const child = deps.currentProcess.runTs(made.launcher, args)
     return new Promise<number>((end) => child.on(deps.events.exit, (code: number | null) => end(code ?? exitStatus.failure)))
   }

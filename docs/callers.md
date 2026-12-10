@@ -12,9 +12,7 @@
 | [Audit the packages](commands.md#Audit) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Write the manifest](commands.md#WriteManifest) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Deliver](commands.md#Deliver) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
-| [Ship](commands.md#Ship) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Record evidence](commands.md#RecordEvidence) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
-| [Release a version](commands.md#Release) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Ask the machine](commands.md#Doctor) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Measure what the scenarios run](commands.md#Measure) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Amend](commands.md#Amend) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
@@ -23,6 +21,8 @@
 | [Start a project](commands.md#Init) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Assemble a component](commands.md#Assemble) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Run a component](commands.md#Run) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
+| [Ship](commands.md#Ship) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
+| [Release a version](commands.md#Release) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [A command of the project, or a view](commands.md#CommandOrView) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Examples](commands.md#Examples) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Help](commands.md#Help) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
