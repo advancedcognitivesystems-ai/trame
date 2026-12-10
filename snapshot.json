@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10",
+  "at": "2026-10-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -698,7 +698,6 @@
           "samples": "command-scenarios.AdoptionSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "ways": "signatures/seals.Signatures",
           "checks": "signatures/seals.SealChecks",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
@@ -1032,7 +1031,6 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "ways": "signatures/seals.Signatures",
           "checks": "signatures/seals.SealChecks",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
@@ -1213,7 +1211,6 @@
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
           "samples": "command-scenarios.MeasureSamples",
-          "ways": "signatures/seals.Signatures",
           "checks": "signatures/seals.SealChecks",
           "encodings": "std/system.NodeEncodings",
           "texts": "std/algebra.Texts",
@@ -1640,7 +1637,6 @@
           "currentProcess": "architecture.Process",
           "paths": "architecture.Paths",
           "trees": "architecture.FileTrees",
-          "ways": "signatures/seals.Signatures",
           "checks": "signatures/seals.SealChecks",
           "writing": "architecture.FileWriting",
           "compiler": "engine.Compiler",
@@ -5186,7 +5182,7 @@
       "id": "packages.BashGrammar",
       "kind": "package",
       "title": "Grammar of Bash",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -5490,7 +5486,7 @@
       "id": "packages.YamlGrammar",
       "kind": "package",
       "title": "Grammar of YAML",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -6368,7 +6364,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -6446,7 +6442,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6721,7 +6717,7 @@
       "id": "principles.MachineQuestionsAsAddOns",
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -10562,7 +10558,7 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -10586,7 +10582,6 @@
             "commands",
             "documents",
             "judgment",
-            "access",
             "reservations",
             "poselia"
           ],
@@ -10595,7 +10590,7 @@
           "method": "merge",
           "autoMerge": true,
           "deletesMerged": true,
-          "pages": true
+          "pages": false
         },
         "rejected": {
           "Squashed": "a branch would merge as one commit, and the generations it advances are each a commit",
@@ -10801,7 +10796,7 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -11059,11 +11054,6 @@
             "runners": "RunnersWritten"
           },
           {
-            "name": "access",
-            "dir": "libs/access",
-            "runners": "RunnersWritten"
-          },
-          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -11267,7 +11257,6 @@
             "libs/judgment",
             "libs/commands",
             "libs/documents",
-            "libs/access",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -11362,7 +11351,7 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."

@@ -16,7 +16,7 @@ import { MergedUnlessDecided } from "#std/repository"
 import { Local } from "./taken"
 
 // How a version of the library becomes available (C1): through its own graph, judged by the judgment's families. A
-// version holds all its code, which its policy reaches: its functions and its implementations verified by scenarios,
+// version holds all its code, which its policy reaches: its functions and its commands verified by scenarios,
 // the requirements of its goals held (the criteria of each family and each rule), its decisions applied, its packages
 // safe; then trame release freezes it.
 
@@ -28,11 +28,12 @@ export const TheLibrary = artifact({ owner: "trame", path: "src", version: true 
 
 /**
  * Its code verified
- * Every function and every implementation of the library is verified by a scenario: one nothing proves keeps the
- * version.
+ * Every function and every command of the library is verified by a scenario: one nothing proves keeps the version. An
+ * implementation that reaches what no scenario of the library can (GitHub's API, since 0.2.0) is proved where a project
+ * that chooses it runs it, as std's and libs/access's are; the others its scenarios verify all the same.
  */
 export const CodeVerified = obligation({
-  owner: "trame", applies: Verified, params: { kinds: [KindName.function, KindName.implementation] }, gaps: Severity.error, serves: [VersionsThatHold],
+  owner: "trame", applies: Verified, params: { kinds: [KindName.function, KindName.entry] }, gaps: Severity.error, serves: [VersionsThatHold],
 })
 
 /**

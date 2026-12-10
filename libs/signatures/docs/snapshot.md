@@ -2,6 +2,107 @@
 
 *The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
 
+## Signatures · Scenarios of the keys
+
+### The project whose people sign
+
+Decision · `KeyedProject`
+
+- Decided by: trame
+- Value: { root: #signatures/samples/keyed, today: 2026-12-10 }
+
+### Played on a graph, published in memory
+
+Architecture decision · `KeysPlayedOnAGraph` · **held**
+
+- Decided by: trame
+- Context: A command that reads actors from a graph a scenario wrote would prove only what its author thought the engine gives; GitHub answers only on the network.
+- Consequences: The scenarios compile a small project of the library's own, whose people declare their keys, and publish what they say in memory; the keys read on GitHub are proved where a project runs the command.
+- Rejected: GitHub's API in the scenarios, a build would need the network, and its answers would change with its users' keys
+- Serves: Keys as their people publish them
+- Applied by: Compiled by the engine that plays them, Played on the project whose people sign, Keys published in the scenarios
+
+### The keys a scenario publishes
+
+Port · `KeysPublishedKept`
+
+- Owner: trame
+- Declared effects: 
+
+### Keys published in memory
+
+Function · `KeysPublishedHere` · **held**
+
+- Owner: trame
+- Parameters: { places: std/repository.IdentityPlaces }
+- Serves: Keys as their people publish them
+- Implements: Where keys are published, The keys a scenario publishes
+
+### Which project the scenarios compile
+
+Function · `TheKeyedProject` · **held**
+
+- Owner: trame
+- Parameters: { keyed: keys.KeyedProject }
+- Serves: Keys as their people publish them
+- Depends on: The project whose people sign
+
+### What the scenarios of the keys check
+
+Message catalog · `KeysChecksSaid`
+
+- Owner: trame
+- Written in: The language of the library's words
+
+### Compiled by the engine that plays them
+
+Technical choice · `KeysCompiledByTheEngine` · **held**
+
+- Decided by: trame
+- Context: The command reads the actors the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives.
+- In: Test
+- Serves: Keys as their people publish them
+
+### Keys published in the scenarios
+
+Technical choice · `KeysOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: GitHub answers only on the network, and its users' keys change: the scenarios say what is published.
+- Chooses: Keys published in memory
+- In: Test
+- Serves: Keys as their people publish them
+
+### Played on the project whose people sign
+
+Technical choice · `PlayedOnTheKeyedProject` · **held**
+
+- Decided by: trame
+- Context: The library's own project is the one being compiled when its scenarios play: they compile another, small and of the library's own.
+- Chooses: Which project the scenarios compile
+- In: Test
+- Serves: Keys as their people publish them
+
+### Keys as their people publish them
+
+Scenario · `KeysAsTheirPeoplePublish` · **held**
+
+- Owner: trame
+- Parameters: { keys: published.KeysOfTheActors, project: std/engine.TheProject, publishing: keys.KeysPublishedKept, places: std/repository.IdentityPlaces, say: published.KeysWords, lines: documents/text.TerminalText, exit: std/system.ExitStatus, counts: std/algebra.Counts, values: std/algebra.ValueTypes, said: keys.KeysChecksSaid }
+- Verifies: Keys, Keys published in memory, Which project the scenarios compile
+- In: Test
+- Depends on: Keys, The keys a scenario publishes, What the keys command says, What the scenarios of the keys check
+
+### Keys not as published
+
+Scenario · `KeysNotAsPublished` · **held**
+
+- Owner: trame
+- Parameters: { keys: published.KeysOfTheActors, project: std/engine.TheProject, publishing: keys.KeysPublishedKept, places: std/repository.IdentityPlaces, say: published.KeysWords, lines: documents/text.TerminalText, exit: std/system.ExitStatus, counts: std/algebra.Counts, values: std/algebra.ValueTypes, said: keys.KeysChecksSaid }
+- Verifies: Keys, Keys published in memory, Which project the scenarios compile
+- In: Test
+- Depends on: Keys, The keys a scenario publishes, What the keys command says, What the scenarios of the keys check
+
 ## Signatures · Packages
 
 ### commands
@@ -86,6 +187,12 @@ Package · `StandardLibrary`
 
 ## Signatures · Product
 
+### Keys as their people publish them
+
+Goal · `KeysAsPublished`
+
+- Owner: trame
+
 ### Evidence sealed as its project chooses
 
 Goal · `SealedAsChosen`
@@ -97,6 +204,94 @@ Goal · `SealedAsChosen`
 Goal · `VersionsThatHold`
 
 - Owner: trame
+
+## Signatures · Keys published
+
+### GitHub's signing keys
+
+Standard · `GitHubSigningKeys`
+
+- Maintained by: trame
+- Source: GitHub REST API: Users, SSH signing keys (List SSH signing keys for a user, GET /users/{username}/ssh_signing_keys)
+- Address: https://docs.github.com/en/rest/users/ssh-signing-keys#list-ssh-signing-keys-for-a-user
+- Constants: { users: { value: https://api.github.com/users/, meaning: Before a login: a user of GitHub, in its REST API }, signingKeys: { value: /ssh_signing_keys, meaning: After it: the SSH keys the user signs with }, key: { value: key, meaning: In each object of the list: a key, its type and the key in base64 } }
+- Serves: Keys as their people publish them
+
+### Keys checked where their people publish them
+
+Architecture decision · `KeysCheckedWherePublished` · **held**
+
+- Decided by: trame
+- Context: An actor declares its keys in the graph, which the engine trusts for the signatures it counts: a key copied wrong, or one its person no longer signs with, would go unseen.
+- Consequences: Each place people publish keys at is an add-on of PublishedKeys (GitHub's, SigningKeysOnGitHub, so far); the command keys looks for each key declared where its actor is known, and fails on one that is not published there. A project takes it by KeysCheckedOnAMachine, chooses the places it reads, and has a check of its shipments run it, which proves them.
+- Rejected: Keys read from GitHub at each build, every build would need the network, and the limit of calls without a token; Keys taken from GitHub, none declared, the graph would no longer say whose signature counts: what GitHub answers today would
+- Serves: Keys as their people publish them
+- Applied by: Where keys are published, Signing keys on GitHub, Keys, Keys checked on a machine, The library's keys command
+
+### The library's commands
+
+Component · `SignatureCommands`
+
+- Owner: trame
+- Language: typescript
+- Startup: { exposure: std/tooling.ProgramCommands }
+
+### Where keys are published
+
+Port · `PublishedKeys`
+
+- Owner: trame
+- Declared effects: { place: , keys: network, asynchronous }
+- Extension point: true
+
+### Keys
+
+Entry point · `KeysOfTheActors` · **held**
+
+- Owner: trame
+- Trigger: { type: command, name: keys, help: Whether the public keys the actors declare are those their people publish }
+- Parameters: { project: std/engine.TheProject, places: published.PublishedKeys, lines: documents/text.TerminalText, say: published.KeysWords, exit: std/system.ExitStatus, values: std/algebra.ValueTypes, counts: std/algebra.Counts, texts: std/algebra.Texts }
+- Serves: Keys as their people publish them
+- Part of: The library's commands
+- Depends on: Where keys are published, What the keys command says
+
+### What the keys command says
+
+Message catalog · `KeysWords`
+
+- Owner: trame
+- Parameters: { language: words.WordsLanguage }
+- Written in: The language of the library's words
+- Depends on: The language of the library's words
+
+### Signing keys on GitHub
+
+Implementation · `SigningKeysOnGitHub`
+
+- Owner: trame
+- Parameters: { github: published.GitHubSigningKeys, places: std/repository.IdentityPlaces, format: seals.SshSignatureFormat, texts: std/algebra.Texts, values: std/algebra.ValueTypes }
+- Implements: Where keys are published
+- Depends on: GitHub's signing keys, SSH signatures
+
+### The library's keys command
+
+Technical choice · `KeysCheckedHere` · **held**
+
+- Decided by: trame
+- Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+- Chooses: Keys
+- Takes: Keys checked on a machine
+- In: Local
+- Serves: Keys as their people publish them
+
+### Keys checked on a machine
+
+Technical choice · `KeysCheckedOnAMachine`
+
+- Decided by: trame
+- Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+- Chooses: Keys
+- Serves: Keys as their people publish them
 
 ## Signatures · Releases
 
@@ -112,6 +307,18 @@ Release · `R0_1_0`
 - Language: shared
 - Serves: Evidence sealed as its project chooses, Versions that hold
 
+### Version 0.1.1
+
+Release · `R0_1_1`
+
+- Released by: trame
+- Version: 0.1.1
+- Released on: 2026-12-10
+- What changes: A way seals what the record says with the way that sealed it, as the record keeps it
+- Fingerprint: c525ff50a40e637b
+- Language: shared
+- Serves: Evidence sealed as its project chooses, Versions that hold
+
 ## Signatures · Scenarios
 
 ### Seals of the scenarios
@@ -124,7 +331,12 @@ U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgMrZk/Q85PxH/cewOcGC6WXZ2EF
 LVIgmA0jp4CLflxPwAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL
 c3NoLWVkMjU1MTkAAABAles2PdEoJrT7V6UR7NUFeh+dfdYilxjEdI9LQY9sADWexuovW/
 vH+XFY9cd2i5McZL6J1yYAmj3b592N03l6Aw==
------END SSH SIGNATURE-----, key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT8, other: { file: /nowhere/id_ed25519, public: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT9 } }
+-----END SSH SIGNATURE-----, key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT8, other: { file: /nowhere/id_ed25519, public: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT9 }, elsewhere: -----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgD8wophbV4nuOvPKlE5FYs3FLzr
+BVl0SRKKh5dvpfGegAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5
+AAAAQFIHTnss9gnohHaW+F550lcN0w8kTK7BeAIr/79hu8y0JEW9QadKLXZu/4q/dfh+Gk
+f6u/Gurzu/62KfB2JUUw4=
+-----END SSH SIGNATURE----- }
 
 ### Played on what a project runs
 

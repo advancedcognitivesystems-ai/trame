@@ -19,4 +19,5 @@ What the library says in its scenarios: in British English, as Trame's.
 | tag | en-GB |
 
 - Decided by: trame
-- Language of: [What the scenarios check](scenarios.md#SealChecksSaid)
+- Language of: [What the scenarios of the keys check](keys.md#KeysChecksSaid), [What the keys command says](published.md#KeysWords), [What the scenarios check](scenarios.md#SealChecksSaid)
+- Used by: [What the keys command says](published.md#KeysWords)

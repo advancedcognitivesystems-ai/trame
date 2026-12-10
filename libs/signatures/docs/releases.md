@@ -4,7 +4,7 @@
 
 > **Nothing to report**
 
-## Release
+## Releases
 
 <a id="R0_1_0"></a>
 
@@ -17,6 +17,22 @@ How evidence is sealed, a project's strategy: attribution, and signatures by SSH
 - Version: `0.1.0`
 - Released on: 10 December 2026
 - Fingerprint: `8256c58c0f905112`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_1_1"></a>
+
+### Version 0.1.1
+
+`R0_1_1` · `src/releases.ts:25`
+
+A way seals what the record says with the way that sealed it, as the record keeps it
+
+- Version: `0.1.1`
+- Released on: 10 December 2026
+- Fingerprint: `c525ff50a40e637b`
 - Language: the repository's, shared
 
 - Released by: trame

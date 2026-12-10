@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 57 |
+| trame | 0 | 0 | 3 | 79 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 2 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `coverage-awaited` | 3 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `shipment-awaits` | To ship: The library of signatures is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of signatures](sdlc.md#TheLibrary) | trame |  |
 
@@ -20,6 +20,17 @@
 
 | Node | Kind | State |
 |---|---|---|
+| [The project whose people sign](keys.md#KeyedProject) | Decision |  |
+| [Keys as their people publish them](keys.md#KeysAsTheirPeoplePublish) | Scenario | **held** |
+| [What the scenarios of the keys check](keys.md#KeysChecksSaid) | Message catalog |  |
+| [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine) | Technical choice | **held** |
+| [Keys not as published](keys.md#KeysNotAsPublished) | Scenario | **held** |
+| [Keys published in the scenarios](keys.md#KeysOfTheScenarios) | Technical choice | **held** |
+| [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph) | Architecture decision | **held** |
+| [Keys published in memory](keys.md#KeysPublishedHere) | Function | **held** |
+| [The keys a scenario publishes](keys.md#KeysPublishedKept) | Port |  |
+| [Played on the project whose people sign](keys.md#PlayedOnTheKeyedProject) | Technical choice | **held** |
+| [Which project the scenarios compile](keys.md#TheKeyedProject) | Function | **held** |
 | [commands](packages.md#commandsLibrary) | Package |  |
 | [The library of continuous integration](packages.md#ContinuousIntegration) | Package |  |
 | [documents](packages.md#documentsLibrary) | Package |  |
@@ -27,9 +38,20 @@
 | [Trame](packages.md#Language) | Package |  |
 | [The people of the repository](packages.md#People) | Package |  |
 | [std](packages.md#StandardLibrary) | Package |  |
+| [Keys as their people publish them](product.md#KeysAsPublished) | Goal |  |
 | [Evidence sealed as its project chooses](product.md#SealedAsChosen) | Goal |  |
 | [Versions that hold](product.md#VersionsThatHold) | Goal |  |
+| [GitHub's signing keys](published.md#GitHubSigningKeys) | Standard |  |
+| [The library's keys command](published.md#KeysCheckedHere) | Technical choice | **held** |
+| [Keys checked on a machine](published.md#KeysCheckedOnAMachine) | Technical choice |  |
+| [Keys checked where their people publish them](published.md#KeysCheckedWherePublished) | Architecture decision | **held** |
+| [Keys](published.md#KeysOfTheActors) | Entry point | **held** |
+| [What the keys command says](published.md#KeysWords) | Message catalog |  |
+| [Where keys are published](published.md#PublishedKeys) | Port |  |
+| [The library's commands](published.md#SignatureCommands) | Component |  |
+| [Signing keys on GitHub](published.md#SigningKeysOnGitHub) | Implementation |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
+| [Version 0.1.1](releases.md#R0_1_1) | Release |  |
 | [Every way checked](scenarios.md#EveryWayChecked) | Technical choice | **held** |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | Scenario | **held** |
 | [Git's key, read on the machine](scenarios.md#GitsKeyRead) | Technical choice | **held** |
@@ -77,9 +99,3 @@
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: text(keyParts.next()) !== format.ed25519 \|\| text(signature.next()) !== format.ed25519 \|\| text(space) !== namespace \|\| hash !== format.hash (src/code/ssh-signature-check.ts:46, never the way at line 46) | [SSH signatures, checked](seals.md#SshSignatureCheck) | to be assigned |  |

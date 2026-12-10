@@ -2,10 +2,12 @@
 
 *What answers each port in each environment on 10 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
-> **8 technical choices for 31 ports, in 4 environments**
+> **13 technical choices for 34 ports, in 4 environments**
 
 | Port | Test | On the machine | Local | Browser |
 |---|---|---|---|---|
+| [The keys a scenario publishes](keys.md#KeysPublishedKept) | [Keys published in memory](keys.md#KeysPublishedHere) | — | — | — |
+| [Where keys are published](published.md#PublishedKeys) | [Keys published in memory](keys.md#KeysPublishedHere) | — | — | — |
 | [Signatures](seals.md#Signatures) | [Attribution](seals.md#Attribution), [Signed by SSH key](seals.md#SshSignatures) | — | — | — |
 | [The checks of seals](seals.md#SealChecks) | [Attribution, checked](seals.md#AttributionCheck), [SSH signatures, checked](seals.md#SshSignatureCheck) | — | — | — |
 | [The key at hand](seals.md#SigningKeys) | [The key at hand, in memory](seals.md#KeyInMemory) | [Git's key for signing](seals.md#GitSigningKey) | — | — |
@@ -26,7 +28,8 @@
 | [Syntax of the page](../.trame/documents/docs/rendering.md#PageSyntax) | — | — | [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax) | — |
 | [Figures of the page](../.trame/documents/docs/rendering.md#PageFigures) | — | — | [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures) | — |
 | [Hardening](../.trame/judgment/docs/hardening.md#Hardening) | [As the language says](../.trame/judgment/docs/hardening.md#AsTheLanguageSays) | — | — | — |
-| [The project at hand](../.trame/std/docs/engine.md#TheProject) | — | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
+| [The project at hand](../.trame/std/docs/engine.md#TheProject) | [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere) | — | [The project the engine prepared](../.trame/std/docs/engine.md#ProjectInTheEngine) | — |
+| [The project of a scenario](../.trame/std/docs/engine.md#ProjectOfTheScenario) | [Which project the scenarios compile](keys.md#TheKeyedProject) | — | — | — |
 | [Reading a language](../.trame/std/docs/engine.md#LanguageReading) | — | — | [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine) | — |
 | [Loading of a page](../.trame/std/docs/platform.md#PageLoading) | — | — | — | [The browser loads the page](../.trame/std/docs/platform.md#BrowserLoading) |
 | [How a pull request is merged](../.trame/std/docs/repository.md#Merging) | — | — | [Merged once it holds, unless people decided](../.trame/std/docs/repository.md#MergedUnlessDecided) | — |
@@ -40,9 +43,131 @@
 
 | Pattern | Status | Followed by |
 |---|---|---|
-| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Judged as the language says](scenarios.md#LanguageJudgment), [The key at hand, in memory](scenarios.md#KeyOfTheScenarios), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../.trame/std/docs/sdlc.md#OurWayOfMerging) |
-| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [Git's key, read on the machine](scenarios.md#GitsKeyRead), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
-| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [Sealed as a project would](scenarios.md#SealedInOrder), [Every way checked](scenarios.md#EveryWayChecked), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
+| [Strategy](../.trame/std/docs/patterns.md#Strategy) | **held** | [Played on the project whose people sign](keys.md#PlayedOnTheKeyedProject), [Judged as the language says](scenarios.md#LanguageJudgment), [The key at hand, in memory](scenarios.md#KeyOfTheScenarios), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](../.trame/std/docs/scenarios.md#InMemory), [Judged as the language says](../.trame/std/docs/scenarios.md#LanguageJudgment), [The scenarios' settings](../.trame/std/docs/scenarios.md#ScenarioSettings), [Each way of merging where it is played](../.trame/std/docs/scenarios.md#ByAPersonPlayed), [Merged when it holds, where it is played](../.trame/std/docs/scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](../.trame/std/docs/sdlc.md#OurWayOfMerging) |
+| [Adapter](../.trame/std/docs/patterns.md#Adapter) | **held** | [Compiled by the engine that plays them](keys.md#KeysCompiledByTheEngine), [Git's key, read on the machine](scenarios.md#GitsKeyRead), [Compiled by the engine that plays them](../.trame/commands/docs/scenarios.md#CompiledByTheEngine), [The page's files and its reading, as on a machine](../.trame/commands/docs/scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](../.trame/commands/docs/scenarios.md#WaitingOnTheMachine), [The small project, served](../.trame/commands/docs/scenarios.md#ServedFromTheSmallProject), [The page made on a machine](../.trame/documents/docs/compositions.md#ThePageOnAMachine), [The page in a browser](../.trame/documents/docs/compositions.md#ThePageInABrowser), [Read by the engine](../.trame/documents/docs/scenarios.md#LanguagesRead), [Style sheets read beside the library](../.trame/documents/docs/scenarios.md#SheetsRead), [Sealed by attribution](../.trame/judgment/docs/scenarios.md#SealedInTheScenarios), [Waiting on the machine](../.trame/std/docs/scenarios.md#WaitingAsAPersonWould), [Read by the engine that builds](../.trame/std/docs/scenarios.md#ReadInTheEngine) |
+| [Command](../.trame/std/docs/patterns.md#Command) | **held** | [Keys checked on a machine](published.md#KeysCheckedOnAMachine), [The commands on a machine](../.trame/commands/docs/compositions.md#CommandsOnAMachine) |
+| [Plugin](../.trame/std/docs/patterns.md#Plugin) | **held** | [Keys published in the scenarios](keys.md#KeysOfTheScenarios), [Sealed as a project would](scenarios.md#SealedInOrder), [Every way checked](scenarios.md#EveryWayChecked), [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](../.trame/std/docs/scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](../.trame/std/docs/scenarios.md#HistoryOfTheScenarios) |
+
+## Signatures · Scenarios of the keys
+
+<a id="KeysCompiledByTheEngine"></a>
+
+### Compiled by the engine that plays them
+
+`KeysCompiledByTheEngine` · `src/keys.ts:77` · status: **held**
+
+In the scenarios of the keys, the project at hand is compiled by the engine that plays them, as on a machine by the engine that runs the command.
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The project at hand](../.trame/std/docs/engine.md#TheProject) | [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere) | an implementation |
+
+Context: The command reads the actors the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives.
+
+- Decided by: trame
+- Chooses: [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere)
+- In: [Test](scenarios.md#Test)
+- Follows: [Adapter](../.trame/std/docs/patterns.md#Adapter)
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applies: [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph)
+
+<a id="PlayedOnTheKeyedProject"></a>
+
+### Played on the project whose people sign
+
+`PlayedOnTheKeyedProject` · `src/keys.ts:86` · status: **held**
+
+In the scenarios, the project at hand is the one whose people sign.
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The project of a scenario](../.trame/std/docs/engine.md#ProjectOfTheScenario) | [Which project the scenarios compile](keys.md#TheKeyedProject) | a function |
+
+Context: The library's own project is the one being compiled when its scenarios play: they compile another, small and of the library's own.
+
+- Decided by: trame
+- Chooses: [Which project the scenarios compile](keys.md#TheKeyedProject)
+- In: [Test](scenarios.md#Test)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applies: [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph)
+
+<a id="KeysOfTheScenarios"></a>
+
+### Keys published in the scenarios
+
+`KeysOfTheScenarios` · `src/keys.ts:95` · status: **held**
+
+In the scenarios, the keys are published where a scenario says.
+
+In [Test](scenarios.md#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The keys a scenario publishes](keys.md#KeysPublishedKept), [Where keys are published](published.md#PublishedKeys) | [Keys published in memory](keys.md#KeysPublishedHere) | a function |
+
+Context: GitHub answers only on the network, and its users' keys change: the scenarios say what is published.
+
+- Decided by: trame
+- Chooses: [Keys published in memory](keys.md#KeysPublishedHere)
+- In: [Test](scenarios.md#Test)
+- Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applies: [Played on a graph, published in memory](keys.md#KeysPlayedOnAGraph)
+
+## Signatures · Keys published
+
+<a id="KeysCheckedOnAMachine"></a>
+
+### Keys checked on a machine
+
+`KeysCheckedOnAMachine` · `src/published.ts:131`
+
+The keys command: a project takes it where its commands run, chooses there the places it reads keys at (GitHub's, SigningKeysOnGitHub), and has a check of its shipments run it.
+
+A composition offered: it names no environment, and holds where a choice takes it.
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command keys | [Keys](published.md#KeysOfTheActors) | a command of a library |
+
+Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+
+- Decided by: trame
+- Chooses: [Keys](published.md#KeysOfTheActors)
+- Follows: [Command](../.trame/std/docs/patterns.md#Command)
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Taken by: [The library's keys command](published.md#KeysCheckedHere)
+- Applies: [Keys checked where their people publish them](published.md#KeysCheckedWherePublished)
+
+<a id="KeysCheckedHere"></a>
+
+### The library's keys command
+
+`KeysCheckedHere` · `src/published.ts:144` · status: **held**
+
+The library offers its command and runs it where its commands run, reading no place: the people it names are declared in libs/team, whose keys the projects that choose GitHub's place check.
+
+In [Local](taken.md#Local):
+
+Takes [Keys checked on a machine](published.md#KeysCheckedOnAMachine), and what it chooses:
+
+| Port | Answered by | Which is |
+|---|---|---|
+| the command keys | [Keys](published.md#KeysOfTheActors) | a command of a library |
+
+Context: A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell.
+
+- Decided by: trame
+- Chooses: [Keys](published.md#KeysOfTheActors)
+- Takes: [Keys checked on a machine](published.md#KeysCheckedOnAMachine)
+- In: [Local](taken.md#Local)
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished)
+- Applies: [Keys checked where their people publish them](published.md#KeysCheckedWherePublished)
 
 ## Signatures · Scenarios
 
@@ -144,7 +269,7 @@ Context: Signing for real takes ssh-keygen and a person's key: the scenarios say
 
 ### Git's key, read on the machine
 
-`GitsKeyRead` · `src/scenarios.ts:156` · status: **held**
+`GitsKeyRead` · `src/scenarios.ts:172` · status: **held**
 
 Where the scenarios read the machine, the key at hand is git's.
 
@@ -169,7 +294,7 @@ Context: What git says of the key it signs with differs from one machine to the 
 
 ### Merged once it holds, unless people decided
 
-`OurWayOfMerging` · `src/sdlc.ts:95` · status: **held**
+`OurWayOfMerging` · `src/sdlc.ts:96` · status: **held**
 
 GitHub merges a pull request once its checks hold, unless it changes what people decided (a lock of the repository's projects): a person merges it then. std's way of merging, chosen where the project's commands run and its workflows are written (std 0.44.0, ci 0.13.0).
 

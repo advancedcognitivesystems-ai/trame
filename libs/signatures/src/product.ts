@@ -16,6 +16,13 @@ import { goal } from "#trame/kinds/goal"
 export const SealedAsChosen = goal({ owner: "trame" })
 
 /**
+ * Keys as their people publish them
+ * The keys an actor declares are those its person publishes where they are known (GitHub, for its users): a key copied
+ * wrong, or one its person no longer signs with, is found before a signature by it is trusted (since 0.2.0).
+ */
+export const KeysAsPublished = goal({ owner: "trame" })
+
+/**
  * Versions that hold
  * A version of the library is shipped through its graph, and holds what it promises.
  */

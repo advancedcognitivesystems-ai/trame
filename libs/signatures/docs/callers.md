@@ -1,3 +1,9 @@
 # Callers
 
-The graph has no entry point.
+*Who may call each entry point, from where, and the records it reaches that belong to someone, as of 10 December 2026. Its audience says who may call it; its trigger says where from. Records that belong to a person or a tenant ask an audience that carries that identity, or one that reaches every owner's records; until identification comes (C7), nothing checks who calls.*
+
+> **1 entry point for 1 audience; 0 of them reach records that belong to someone**
+
+| Entry point | For | Called from | Records it reaches that belong to someone |
+|---|---|---|---|
+| [Keys](published.md#KeysOfTheActors) | [Anyone](../.trame/std/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |

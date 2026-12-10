@@ -129,4 +129,4 @@ Where the project runs what it takes from the libraries, written by trame init.
 Where the project runs what it takes from the libraries, written by trame init.
 
 - Owner: trame
-- Technical choices: [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken)
+- Technical choices: [The library's keys command](published.md#KeysCheckedHere), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [What the libraries offer, taken: CommandsOnAMachine](#CommandsTaken)

@@ -2,6 +2,188 @@
   "generated": "2026-12-10",
   "nodes": [
     {
+      "id": "keys.KeyedProject",
+      "kind": "decision",
+      "title": "The project whose people sign",
+      "source": "src/keys.ts:31",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "root": "#signatures/samples/keyed",
+          "today": "2026-12-10"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysAsTheirPeoplePublish",
+      "kind": "scenario",
+      "title": "Keys as their people publish them",
+      "source": "src/keys.ts:143",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keys": "published.KeysOfTheActors",
+          "project": "std/engine.TheProject",
+          "publishing": "keys.KeysPublishedKept",
+          "places": "std/repository.IdentityPlaces",
+          "say": "published.KeysWords",
+          "lines": "documents/text.TerminalText",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes",
+          "said": "keys.KeysChecksSaid"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Every key the actors declare published where they are known, the command says each one, and succeeds",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysChecksSaid",
+      "kind": "catalog",
+      "title": "What the scenarios of the keys check",
+      "source": "src/keys.ts:116",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysCompiledByTheEngine",
+      "kind": "binding",
+      "title": "Compiled by the engine that plays them",
+      "source": "src/keys.ts:77",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The command reads the actors the engine compiled: a graph a scenario wrote by hand would check the command against what its author thought the engine gives."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysNotAsPublished",
+      "kind": "scenario",
+      "title": "Keys not as published",
+      "source": "src/keys.ts:165",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keys": "published.KeysOfTheActors",
+          "project": "std/engine.TheProject",
+          "publishing": "keys.KeysPublishedKept",
+          "places": "std/repository.IdentityPlaces",
+          "say": "published.KeysWords",
+          "lines": "documents/text.TerminalText",
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "values": "std/algebra.ValueTypes",
+          "said": "keys.KeysChecksSaid"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A key not among those published where its actor is known, the command says so, and fails",
+          "status": "passed"
+        },
+        {
+          "name": "A key nobody answers for, the command says it is unread, and fails",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysOfTheScenarios",
+      "kind": "binding",
+      "title": "Keys published in the scenarios",
+      "source": "src/keys.ts:95",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "GitHub answers only on the network, and its users' keys change: the scenarios say what is published."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysPlayedOnAGraph",
+      "kind": "adr",
+      "title": "Played on a graph, published in memory",
+      "source": "src/keys.ts:104",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A command that reads actors from a graph a scenario wrote would prove only what its author thought the engine gives; GitHub answers only on the network.",
+        "consequences": "The scenarios compile a small project of the library's own, whose people declare their keys, and publish what they say in memory; the keys read on GitHub are proved where a project runs the command.",
+        "rejected": {
+          "GitHub's API in the scenarios": "a build would need the network, and its answers would change with its users' keys"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysPublishedHere",
+      "kind": "function",
+      "title": "Keys published in memory",
+      "source": "src/keys.ts:58",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "places": "std/repository.IdentityPlaces"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.KeysPublishedKept",
+      "kind": "port",
+      "title": "The keys a scenario publishes",
+      "source": "src/keys.ts:52",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.PlayedOnTheKeyedProject",
+      "kind": "binding",
+      "title": "Played on the project whose people sign",
+      "source": "src/keys.ts:86",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library's own project is the one being compiled when its scenarios play: they compile another, small and of the library's own."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "keys.TheKeyedProject",
+      "kind": "function",
+      "title": "Which project the scenarios compile",
+      "source": "src/keys.ts:37",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keyed": "keys.KeyedProject"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "packages.commandsLibrary",
       "kind": "package",
       "title": "commands",
@@ -103,6 +285,16 @@
       "diagnostics": []
     },
     {
+      "id": "product.KeysAsPublished",
+      "kind": "goal",
+      "title": "Keys as their people publish them",
+      "source": "src/product.ts:23",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "product.SealedAsChosen",
       "kind": "goal",
       "title": "Evidence sealed as its project chooses",
@@ -116,9 +308,172 @@
       "id": "product.VersionsThatHold",
       "kind": "goal",
       "title": "Versions that hold",
-      "source": "src/product.ts:22",
+      "source": "src/product.ts:29",
       "fields": {
         "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.GitHubSigningKeys",
+      "kind": "standard",
+      "title": "GitHub's signing keys",
+      "source": "src/published.ts:53",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub REST API: Users, SSH signing keys (List SSH signing keys for a user, GET /users/{username}/ssh_signing_keys)",
+        "url": "https://docs.github.com/en/rest/users/ssh-signing-keys#list-ssh-signing-keys-for-a-user",
+        "constants": {
+          "users": {
+            "value": "https://api.github.com/users/",
+            "meaning": "Before a login: a user of GitHub, in its REST API"
+          },
+          "signingKeys": {
+            "value": "/ssh_signing_keys",
+            "meaning": "After it: the SSH keys the user signs with"
+          },
+          "key": {
+            "value": "key",
+            "meaning": "In each object of the list: a key, its type and the key in base64"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.KeysCheckedHere",
+      "kind": "binding",
+      "title": "The library's keys command",
+      "source": "src/published.ts:144",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.KeysCheckedOnAMachine",
+      "kind": "binding",
+      "title": "Keys checked on a machine",
+      "source": "src/published.ts:131",
+      "fields": {
+        "owner": "trame",
+        "context": "A key copied wrong into the graph counts no signature, and one its person no longer signs with counts old ones still: the graph alone cannot tell."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.KeysCheckedWherePublished",
+      "kind": "adr",
+      "title": "Keys checked where their people publish them",
+      "source": "src/published.ts:156",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An actor declares its keys in the graph, which the engine trusts for the signatures it counts: a key copied wrong, or one its person no longer signs with, would go unseen.",
+        "consequences": "Each place people publish keys at is an add-on of PublishedKeys (GitHub's, SigningKeysOnGitHub, so far); the command keys looks for each key declared where its actor is known, and fails on one that is not published there. A project takes it by KeysCheckedOnAMachine, chooses the places it reads, and has a check of its shipments run it, which proves them.",
+        "rejected": {
+          "Keys read from GitHub at each build": "every build would need the network, and the limit of calls without a token",
+          "Keys taken from GitHub, none declared": "the graph would no longer say whose signature counts: what GitHub answers today would"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.KeysOfTheActors",
+      "kind": "entry",
+      "title": "Keys",
+      "source": "src/published.ts:117",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "trigger": {
+          "type": "command",
+          "name": "keys",
+          "help": "Whether the public keys the actors declare are those their people publish"
+        },
+        "deps": {
+          "project": "std/engine.TheProject",
+          "places": "published.PublishedKeys",
+          "lines": "documents/text.TerminalText",
+          "say": "published.KeysWords",
+          "exit": "std/system.ExitStatus",
+          "values": "std/algebra.ValueTypes",
+          "counts": "std/algebra.Counts",
+          "texts": "std/algebra.Texts"
+        },
+        "body": {
+          "file": "./code/keys-of-the-actors.ts",
+          "language": "typescript"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.KeysWords",
+      "kind": "catalog",
+      "title": "What the keys command says",
+      "source": "src/published.ts:92",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "language": "words.WordsLanguage"
+        },
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.PublishedKeys",
+      "kind": "port",
+      "title": "Where keys are published",
+      "source": "src/published.ts:46",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "place": [],
+          "keys": [
+            "network",
+            "asynchronous"
+          ]
+        },
+        "extension": true
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.SignatureCommands",
+      "kind": "component",
+      "title": "The library's commands",
+      "source": "src/published.ts:83",
+      "fields": {
+        "owner": "trame",
+        "language": "typescript",
+        "deps": {
+          "exposure": "std/tooling.ProgramCommands"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "published.SigningKeysOnGitHub",
+      "kind": "implementation",
+      "title": "Signing keys on GitHub",
+      "source": "src/published.ts:71",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "github": "published.GitHubSigningKeys",
+          "places": "std/repository.IdentityPlaces",
+          "format": "seals.SshSignatureFormat",
+          "texts": "std/algebra.Texts",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": {
+          "file": "./code/signing-keys-on-github.ts",
+          "language": "typescript"
+        }
       },
       "diagnostics": []
     },
@@ -133,6 +488,21 @@
         "date": "2026-12-10",
         "what": "How evidence is sealed, a project's strategy: attribution, and signatures by SSH key, each record saying its way",
         "fingerprint": "8256c58c0f905112",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_1_1",
+      "kind": "release",
+      "title": "Version 0.1.1",
+      "source": "src/releases.ts:25",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.1",
+        "date": "2026-12-10",
+        "what": "A way seals what the record says with the way that sealed it, as the record keeps it",
+        "fingerprint": "c525ff50a40e637b",
         "language": "shared"
       },
       "diagnostics": []
@@ -153,7 +523,7 @@
       "id": "scenarios.GitsKeyAsTheMachineHasIt",
       "kind": "scenario",
       "title": "Git's key, as the machine has it",
-      "source": "src/scenarios.ts:165",
+      "source": "src/scenarios.ts:181",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -176,7 +546,7 @@
       "id": "scenarios.GitsKeyRead",
       "kind": "binding",
       "title": "Git's key, read on the machine",
-      "source": "src/scenarios.ts:156",
+      "source": "src/scenarios.ts:172",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -212,7 +582,7 @@
       "id": "scenarios.OnTheMachine",
       "kind": "environment",
       "title": "On the machine",
-      "source": "src/scenarios.ts:150",
+      "source": "src/scenarios.ts:166",
       "fields": {
         "owner": "trame"
       },
@@ -222,7 +592,7 @@
       "id": "scenarios.PlayedAsAProjectRuns",
       "kind": "adr",
       "title": "Played on what a project runs",
-      "source": "src/scenarios.ts:181",
+      "source": "src/scenarios.ts:197",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -238,7 +608,7 @@
       "id": "scenarios.SealChecksSaid",
       "kind": "catalog",
       "title": "What the scenarios check",
-      "source": "src/scenarios.ts:91",
+      "source": "src/scenarios.ts:100",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -261,7 +631,7 @@
       "id": "scenarios.SealedInTheProjectsOrder",
       "kind": "scenario",
       "title": "Records sealed in the project's order",
-      "source": "src/scenarios.ts:108",
+      "source": "src/scenarios.ts:119",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -283,6 +653,10 @@
         {
           "name": "A key at hand the graph does not declare as the signer's signs nothing",
           "status": "passed"
+        },
+        {
+          "name": "A record given through an agent is sealed by attribution with whom it went through, and holds",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -291,7 +665,7 @@
       "id": "scenarios.SealSamples",
       "kind": "decision",
       "title": "Seals of the scenarios",
-      "source": "src/scenarios.ts:70",
+      "source": "src/scenarios.ts:71",
       "fields": {
         "owner": "trame",
         "value": {
@@ -316,7 +690,8 @@
           "other": {
             "file": "/nowhere/id_ed25519",
             "public": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT9"
-          }
+          },
+          "elsewhere": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgD8wophbV4nuOvPKlE5FYs3FLzr\nBVl0SRKKh5dvpfGegAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5\nAAAAQFIHTnss9gnohHaW+F550lcN0w8kTK7BeAIr/79hu8y0JEW9QadKLXZu/4q/dfh+Gk\nf6u/Gurzu/62KfB2JUUw4=\n-----END SSH SIGNATURE-----"
         }
       },
       "diagnostics": []
@@ -325,7 +700,7 @@
       "id": "scenarios.SignaturesChecked",
       "kind": "scenario",
       "title": "Signatures checked by Node.js",
-      "source": "src/scenarios.ts:131",
+      "source": "src/scenarios.ts:145",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -344,6 +719,10 @@
         },
         {
           "name": "A seal that is no SSH signature does not hold, and says no key",
+          "status": "passed"
+        },
+        {
+          "name": "A signature made for another namespace than evidence's does not hold, and says no key",
           "status": "passed"
         }
       ],
@@ -364,13 +743,13 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "Its code verified",
-      "source": "src/sdlc.ts:34",
+      "source": "src/sdlc.ts:35",
       "fields": {
         "owner": "trame",
         "params": {
           "kinds": [
             "function",
-            "implementation"
+            "entry"
           ]
         },
         "gaps": "error"
@@ -381,7 +760,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "Its decisions applied",
-      "source": "src/sdlc.ts:49",
+      "source": "src/sdlc.ts:50",
       "fields": {
         "owner": "trame"
       },
@@ -391,7 +770,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:101",
+      "source": "src/sdlc.ts:102",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -408,7 +787,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "source": "src/sdlc.ts:69",
+      "source": "src/sdlc.ts:70",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -416,6 +795,16 @@
       },
       "result": {
         "derived": [
+          {
+            "node": "keys.KeysAsTheirPeoplePublish",
+            "via": "keys.KeysPublishedHere",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "keys.KeysNotAsPublished",
+            "via": "keys.KeysPublishedHere",
+            "obligation": "sdlc.CodeVerified"
+          },
           {
             "node": "scenarios.SealedInTheProjectsOrder",
             "via": "seals.Attribution",
@@ -430,6 +819,16 @@
             "node": "scenarios.GitsKeyAsTheMachineHasIt",
             "via": "seals.GitSigningKey",
             "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "keys.KeysPlayedOnAGraph",
+            "via": "keys.KeysCompiledByTheEngine",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "published.KeysCheckedWherePublished",
+            "via": "published.KeysCheckedHere",
+            "obligation": "sdlc.DecisionsApplied"
           },
           {
             "node": "scenarios.PlayedAsAProjectRuns",
@@ -456,6 +855,17 @@
         "preceded": [],
         "reached": [
           "sdlc.TheLibrary",
+          "keys.KeyedProject",
+          "keys.KeysAsTheirPeoplePublish",
+          "keys.KeysChecksSaid",
+          "keys.KeysCompiledByTheEngine",
+          "keys.KeysNotAsPublished",
+          "keys.KeysOfTheScenarios",
+          "keys.KeysPlayedOnAGraph",
+          "keys.KeysPublishedHere",
+          "keys.KeysPublishedKept",
+          "keys.PlayedOnTheKeyedProject",
+          "keys.TheKeyedProject",
           "packages.commandsLibrary",
           "packages.ContinuousIntegration",
           "packages.documentsLibrary",
@@ -463,8 +873,18 @@
           "packages.Language",
           "packages.People",
           "packages.StandardLibrary",
+          "product.KeysAsPublished",
           "product.SealedAsChosen",
           "product.VersionsThatHold",
+          "published.GitHubSigningKeys",
+          "published.KeysCheckedHere",
+          "published.KeysCheckedOnAMachine",
+          "published.KeysCheckedWherePublished",
+          "published.KeysOfTheActors",
+          "published.KeysWords",
+          "published.PublishedKeys",
+          "published.SignatureCommands",
+          "published.SigningKeysOnGitHub",
           "scenarios.EveryWayChecked",
           "scenarios.GitsKeyAsTheMachineHasIt",
           "scenarios.GitsKeyRead",
@@ -521,7 +941,7 @@
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:95",
+      "source": "src/sdlc.ts:96",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -532,7 +952,7 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "Its packages safe",
-      "source": "src/sdlc.ts:55",
+      "source": "src/sdlc.ts:56",
       "fields": {
         "owner": "trame"
       },
@@ -542,7 +962,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:77",
+      "source": "src/sdlc.ts:78",
       "fields": {
         "owner": "trame",
         "value": {
@@ -573,7 +993,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:118",
+      "source": "src/sdlc.ts:119",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -590,7 +1010,7 @@
       "id": "sdlc.RequirementsServed",
       "kind": "obligation",
       "title": "Its requirements held",
-      "source": "src/sdlc.ts:43",
+      "source": "src/sdlc.ts:44",
       "fields": {
         "owner": "trame"
       },
@@ -600,7 +1020,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:132",
+      "source": "src/sdlc.ts:133",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -629,7 +1049,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5344fe05"
+        "code": "8c8a2bee"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -639,7 +1059,7 @@
       "id": "sdlc.VersionMode",
       "kind": "policy",
       "title": "How a version is made",
-      "source": "src/sdlc.ts:62",
+      "source": "src/sdlc.ts:63",
       "fields": {
         "owner": "trame"
       },
@@ -903,9 +1323,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: text(keyParts.next()) !== format.ed25519 || text(signature.next()) !== format.ed25519 || text(space) !== namespace || hash !== format.hash (src/code/ssh-signature-check.ts:46, never the way at line 46)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "seals.SshSignatureFormat",
@@ -1096,6 +1514,276 @@
   ],
   "edges": [
     {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "published.KeysOfTheActors",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "keys.KeysPublishedHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "std/engine.ProjectCompiledHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "keys.TheKeyedProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "published.KeysOfTheActors",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "std/engine.TheProject",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "keys.KeysPublishedKept",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "std/repository.IdentityPlaces",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "published.KeysWords",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "documents/text.TerminalText",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysAsTheirPeoplePublish",
+      "to": "keys.KeysChecksSaid",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysChecksSaid",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "keys.KeysCompiledByTheEngine",
+      "to": "std/engine.ProjectCompiledHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "keys.KeysCompiledByTheEngine",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "keys.KeysCompiledByTheEngine",
+      "to": "std/patterns.Adapter",
+      "kind": "follows"
+    },
+    {
+      "from": "keys.KeysCompiledByTheEngine",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "published.KeysOfTheActors",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "keys.KeysPublishedHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "std/engine.ProjectCompiledHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "keys.TheKeyedProject",
+      "kind": "verifies"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "published.KeysOfTheActors",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "std/engine.TheProject",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "keys.KeysPublishedKept",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "std/repository.IdentityPlaces",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "published.KeysWords",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "documents/text.TerminalText",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysNotAsPublished",
+      "to": "keys.KeysChecksSaid",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.KeysOfTheScenarios",
+      "to": "keys.KeysPublishedHere",
+      "kind": "chooses"
+    },
+    {
+      "from": "keys.KeysOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "keys.KeysOfTheScenarios",
+      "to": "std/patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "keys.KeysOfTheScenarios",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "keys.KeysPlayedOnAGraph",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "keys.KeysPlayedOnAGraph",
+      "to": "keys.KeysCompiledByTheEngine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "keys.KeysPlayedOnAGraph",
+      "to": "keys.PlayedOnTheKeyedProject",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "keys.KeysPlayedOnAGraph",
+      "to": "keys.KeysOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "keys.KeysPublishedHere",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "keys.KeysPublishedHere",
+      "to": "published.PublishedKeys",
+      "kind": "implements"
+    },
+    {
+      "from": "keys.KeysPublishedHere",
+      "to": "keys.KeysPublishedKept",
+      "kind": "implements"
+    },
+    {
+      "from": "keys.KeysPublishedHere",
+      "to": "std/repository.IdentityPlaces",
+      "kind": "deps"
+    },
+    {
+      "from": "keys.PlayedOnTheKeyedProject",
+      "to": "keys.TheKeyedProject",
+      "kind": "chooses"
+    },
+    {
+      "from": "keys.PlayedOnTheKeyedProject",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "keys.PlayedOnTheKeyedProject",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "keys.PlayedOnTheKeyedProject",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "keys.TheKeyedProject",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "keys.TheKeyedProject",
+      "to": "std/engine.ProjectOfTheScenario",
+      "kind": "implements"
+    },
+    {
+      "from": "keys.TheKeyedProject",
+      "to": "keys.KeyedProject",
+      "kind": "deps"
+    },
+    {
       "from": "packages.commandsLibrary",
       "to": "product.VersionsThatHold",
       "kind": "serves"
@@ -1131,12 +1819,192 @@
       "kind": "serves"
     },
     {
+      "from": "published.GitHubSigningKeys",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "published.KeysCheckedHere",
+      "to": "published.KeysOfTheActors",
+      "kind": "chooses"
+    },
+    {
+      "from": "published.KeysCheckedHere",
+      "to": "published.KeysCheckedOnAMachine",
+      "kind": "takes"
+    },
+    {
+      "from": "published.KeysCheckedHere",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "published.KeysCheckedHere",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "published.KeysCheckedOnAMachine",
+      "to": "published.KeysOfTheActors",
+      "kind": "chooses"
+    },
+    {
+      "from": "published.KeysCheckedOnAMachine",
+      "to": "std/patterns.Command",
+      "kind": "follows"
+    },
+    {
+      "from": "published.KeysCheckedOnAMachine",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "published.KeysCheckedWherePublished",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "published.KeysCheckedWherePublished",
+      "to": "published.PublishedKeys",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "published.KeysCheckedWherePublished",
+      "to": "published.SigningKeysOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "published.KeysCheckedWherePublished",
+      "to": "published.KeysOfTheActors",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "published.KeysCheckedWherePublished",
+      "to": "published.KeysCheckedOnAMachine",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "published.KeysCheckedWherePublished",
+      "to": "published.KeysCheckedHere",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "product.KeysAsPublished",
+      "kind": "serves"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "published.SignatureCommands",
+      "kind": "in"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "std/access.Anyone",
+      "kind": "for"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "std/engine.TheProject",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "published.PublishedKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "documents/text.TerminalText",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "published.KeysWords",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysOfTheActors",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "published.KeysWords",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "published.KeysWords",
+      "to": "words.WordsLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "published.SignatureCommands",
+      "to": "std/tooling.ProgramCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "published.SigningKeysOnGitHub",
+      "to": "published.PublishedKeys",
+      "kind": "implements"
+    },
+    {
+      "from": "published.SigningKeysOnGitHub",
+      "to": "published.GitHubSigningKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "published.SigningKeysOnGitHub",
+      "to": "std/repository.IdentityPlaces",
+      "kind": "deps"
+    },
+    {
+      "from": "published.SigningKeysOnGitHub",
+      "to": "seals.SshSignatureFormat",
+      "kind": "deps"
+    },
+    {
+      "from": "published.SigningKeysOnGitHub",
+      "to": "std/algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "published.SigningKeysOnGitHub",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
       "from": "releases.R0_1_0",
       "to": "product.SealedAsChosen",
       "kind": "serves"
     },
     {
       "from": "releases.R0_1_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_1",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_1",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
@@ -1981,7 +2849,7 @@
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "2 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "3 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }

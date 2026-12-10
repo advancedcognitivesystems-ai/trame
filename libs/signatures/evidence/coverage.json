@@ -1,23 +1,74 @@
 [
   {
+    "node": "published.KeysOfTheActors",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "f22a93d9",
+    "scenarios": [
+      "keys.KeysAsTheirPeoplePublish",
+      "keys.KeysNotAsPublished"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 14,
+        "column": 19,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 17,
+        "column": 12,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 20,
+        "column": 10,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 21,
+        "column": 21,
+        "run": "one-way",
+        "left": [],
+        "unwrittenLeft": true
+      },
+      {
+        "line": 22,
+        "column": 34,
+        "run": "both",
+        "left": []
+      },
+      {
+        "line": 26,
+        "column": 12,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "d640fa2d211ada60f54d257d82ae8120a9f91403dd7c8080afb802814bc57b90"
+  },
+  {
     "node": "seals.CanonicalRecord",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "13b29542",
+    "fingerprint": "38a9afbf",
     "scenarios": [
       "scenarios.SealedInTheProjectsOrder",
       "scenarios.SignaturesChecked"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 98,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          99
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 99,
@@ -27,14 +78,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "40567fc5719308df60e83e729ec4747b038f518cd9ee9c95961f362ed25610ce"
+    "seal": "54be21325018f755926665099ba445bc8a759395436e1b043bab0ab3c6f27619"
   },
   {
     "node": "seals.GitSigningKey",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "5dd01a6a",
+    "fingerprint": "ea76e292",
     "scenarios": [
       "scenarios.GitsKeyAsTheMachineHasIt"
     ],
@@ -90,18 +141,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5c6e2841acbc279c435e1251a6076bc365baa8f329920a8ee5adbd61563ee519"
+    "seal": "d261df5ce215555fca23a62cf9ca80a7a7830323d253f08e93ba40d9e8fd73b0"
   },
   {
     "node": "seals.SshSignatureCheck",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "9f5446ff",
+    "fingerprint": "0ecc76ed",
     "scenarios": [
       "scenarios.SignaturesChecked"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 35,
@@ -118,10 +169,8 @@
       {
         "line": 45,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          46
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 35,
@@ -133,14 +182,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1f48704d85bdf492f2062e2d715ff7f3635df6faa7b25f651339f955c36771e4"
+    "seal": "6b2b1919231972b85013251b1c9ea874eadca9fcfe6664fd2ad099605172bd5e"
   },
   {
     "node": "seals.SshSignatures",
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "d5256b50",
+    "fingerprint": "7de12f6f",
     "scenarios": [
       "scenarios.SealedInTheProjectsOrder"
     ],
@@ -155,6 +204,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "856587a998b0992b9047afe487eb29c1f5861864cbfa4772cba2d10397ba7460"
+    "seal": "6b807cb31ab3d552fa01ddaec0c72403429ad2d99693c5df4ea096f0f20cb7aa"
   }
 ]

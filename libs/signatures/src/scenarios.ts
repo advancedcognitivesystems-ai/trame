@@ -65,9 +65,10 @@ export const KeyOfTheScenarios = binding({
 /**
  * Seals of the scenarios
  * A record of evidence, the same record changed afterwards, a signature ssh-keygen made once of the record for the
- * namespace of evidence (its key thrown away), that key's public part, and a key the signer never declared.
+ * namespace of evidence (its key thrown away), that key's public part, a key the signer never declared, and a signature
+ * of the same record made for git's namespace (another key thrown away).
  */
-export const SealSamples = decision<{ record: EvidenceRecord; changed: EvidenceRecord; signature: string; key: string; other: SigningKey }>({
+export const SealSamples = decision<{ record: EvidenceRecord; changed: EvidenceRecord; signature: string; key: string; other: SigningKey; elsewhere: string }>({
   owner: "trame",
   value: {
     record: { node: "sample.Check", source: "check", at: "2026-12-10", value: 1, by: "ada", signature: "ssh" },
@@ -82,6 +83,14 @@ export const SealSamples = decision<{ record: EvidenceRecord; changed: EvidenceR
     ].join("\n"),
     key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT8",
     other: { file: "/nowhere/id_ed25519", public: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT9" },
+    elsewhere: [
+      "-----BEGIN SSH SIGNATURE-----",
+      "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgD8wophbV4nuOvPKlE5FYs3FLzr",
+      "BVl0SRKKh5dvpfGegAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5",
+      "AAAAQFIHTnss9gnohHaW+F550lcN0w8kTK7BeAIr/79hu8y0JEW9QadKLXZu/4q/dfh+Gk",
+      "f6u/Gurzu/62KfB2JUUw4=",
+      "-----END SSH SIGNATURE-----",
+    ].join("\n"),
   },
 })
 
@@ -96,6 +105,8 @@ export const SealChecksSaid = catalog({
     notTheirs: () => "A key at hand the graph does not declare as the signer's signs nothing",
     signed: () => "A signature ssh-keygen made holds for the record it signed, by the key it holds, and no longer once the record is changed",
     unknown: () => "A seal that is no SSH signature does not hold, and says no key",
+    elsewhere: () => "A signature made for another namespace than evidence's does not hold, and says no key",
+    through: () => "A record given through an agent is sealed by attribution with whom it went through, and holds",
     gitsKey: () => "Git's key is none, or a key whose file is named and whose public part is its type and its key",
   }),
 })
@@ -120,6 +131,9 @@ export const SealedInTheProjectsOrder = scenario({
     check(said.attributed(), sealed?.way === attribution && !!checked?.check(kept(samples.record), sealed.seal).holds && !checked.check(kept(samples.changed), sealed.seal).holds)
     keys.give(samples.other)
     check(said.notTheirs(), first(samples.record)?.way === attribution)
+    const through = { ...samples.record, through: [signer.by] }
+    const sealedThrough = first(through)
+    check(said.through(), sealedThrough?.way === attribution && !!checked?.check({ ...through, signature: sealedThrough.way }, sealedThrough.seal).holds)
   },
 })
 
@@ -140,6 +154,8 @@ export const SignaturesChecked = scenario({
     check(said.signed(), !!held?.holds && held.key === samples.key && !checking?.check(samples.changed, samples.signature).holds)
     const other = checking?.check(samples.record, samples.key)
     check(said.unknown(), !!other && !other.holds && other.key === undefined)
+    const elsewhere = checking?.check(samples.record, samples.elsewhere)
+    check(said.elsewhere(), !!elsewhere && !elsewhere.holds && elsewhere.key === undefined)
   },
 })
 
