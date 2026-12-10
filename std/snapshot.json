@@ -1199,6 +1199,14 @@
             "value": "href",
             "meaning": "The address a link leads to (§ 4.6.2)"
           },
+          "target": {
+            "value": "target",
+            "meaning": "Where a link opens (§ 4.6.2)"
+          },
+          "blank": {
+            "value": "_blank",
+            "meaning": "A new browsing context: the page that links stays open (§ 7.3.1.7)"
+          },
           "mark": {
             "value": "mark",
             "meaning": "A run of text marked for the reader's attention (§ 4.5.23)"
@@ -3796,6 +3804,32 @@
       }
     },
     {
+      "id": "releases.R0_46_0",
+      "kind": "release",
+      "title": "Version 0.46.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.46.0",
+        "date": "2026-12-10",
+        "what": "A project's history read where its repository keeps it: the extension point EarlierVersions, and HistoryOnGitHub with the place a project decides",
+        "fingerprint": "667919292095197f",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_46_1",
+      "kind": "release",
+      "title": "Version 0.46.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.46.1",
+        "date": "2026-12-10",
+        "what": "HTML: where a link opens (target, _blank)",
+        "fingerprint": "976781c9c7a1f4ae",
+        "language": "shared"
+      }
+    },
+    {
       "id": "releases.R0_5_0",
       "kind": "release",
       "title": "Version 0.5.0",
@@ -4217,6 +4251,34 @@
         "body": {
           "file": "./code/tooling/github-cli-runs.ts",
           "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "repository.GitHubCommitsOfAPath",
+      "kind": "standard",
+      "title": "GitHub's history of a path",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
+        "url": "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views",
+        "constants": {
+          "site": {
+            "value": "https://github.com",
+            "meaning": "GitHub's site, before the repository's owner and name"
+          },
+          "name": {
+            "value": "GitHub",
+            "meaning": "What the place is called"
+          },
+          "commits": {
+            "value": "commits",
+            "meaning": "After the repository, before the branch: the commits of the branch"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Between the steps of an address"
+          }
         }
       }
     },
@@ -4673,6 +4735,35 @@
       }
     },
     {
+      "id": "repository.HistoryOnGitHub",
+      "kind": "function",
+      "title": "A project's history on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "place": "repository.PlaceOnGitHubSettings",
+          "github": "repository.GitHubCommitsOfAPath"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "kind": "adr",
+      "title": "A page carries its day; its history is where the repository keeps it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An exported page carried each date its graph changes at and the last days something was given, each compiled and packed: Trame's reached 20 MB, more than a hosted page holds. A repository already keeps each of those days whole: a commit keeps the documents and the graph as they were.",
+        "consequences": "Each add-on of EarlierVersions a project chooses gives a place the page links to. On GitHub, HistoryOnGitHub gives the commits of the project's branch that changed its documents, from where the project says it is (PlaceOnGitHubSettings). Another forge is one more add-on.",
+        "rejected": {
+          "Every date packed in the page": "the page grows with the history, and compiles the graph again at each date it carries",
+          "Each day's documents published beside the page": "a second store of what the repository already keeps"
+        }
+      }
+    },
+    {
       "id": "repository.IdentityPlaces",
       "kind": "vocabulary",
       "title": "Where an identity is kept",
@@ -4750,6 +4841,15 @@
         "rejected": {
           "The word kept in the settings, the bodies comparing it": "the primary rule: a way of doing chosen by a word is a strategy hidden in each body that reads it"
         }
+      }
+    },
+    {
+      "id": "repository.PlaceOnGitHubSettings",
+      "kind": "port",
+      "title": "Where a project is on GitHub",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -5253,6 +5353,31 @@
       "fields": {
         "owner": "trame",
         "context": "The library offers one format of its own; Markdown and text are libs/documents', which projects choose beside it."
+      }
+    },
+    {
+      "id": "scenarios.HistoryOfTheScenarios",
+      "kind": "binding",
+      "title": "The scenarios' history, on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library offers one place a project's history is read at, GitHub: its scenario plays it on the place the scenarios give."
+      }
+    },
+    {
+      "id": "scenarios.HistoryOnGitHubPlayed",
+      "kind": "scenario",
+      "title": "A project's history on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "earlier": "tooling.EarlierVersions",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -5998,6 +6123,15 @@
             "media": "text/plain",
             "text": "a page",
             "wait": 10
+          },
+          "history": {
+            "place": {
+              "repository": "owner/project",
+              "branch": "main",
+              "path": "libs/a-library/docs"
+            },
+            "url": "https://github.com/owner/project/commits/main/libs/a-library/docs",
+            "name": "GitHub"
           }
         }
       }
@@ -6011,6 +6145,19 @@
         "value": {
           "tag": "en-GB"
         }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioPlaceOnGitHub",
+      "kind": "function",
+      "title": "Where the scenarios' project is on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.ScenarioData"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -6618,9 +6765,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.8.1"
+        "at": "../libs/commands/releases/0.9.0"
       }
     },
     {
@@ -6640,9 +6787,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
-        "at": "../libs/documents/releases/0.7.0"
+        "at": "../libs/documents/releases/0.8.0"
       }
     },
     {
@@ -6930,6 +7077,18 @@
           "file": "./code/tooling/engine-commands.ts",
           "language": "typescript"
         }
+      }
+    },
+    {
+      "id": "tooling.EarlierVersions",
+      "kind": "port",
+      "title": "Where the earlier versions are read",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "where": []
+        },
+        "extension": true
       }
     },
     {
@@ -11336,6 +11495,86 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_46_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_5_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11726,6 +11965,11 @@
       "kind": "deps"
     },
     {
+      "from": "repository.GitHubCommitsOfAPath",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "repository.GitHubPagesSite",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -11744,6 +11988,46 @@
       "from": "repository.GitHubRunsCli",
       "to": "product.CitedNotCopied",
       "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "tooling.EarlierVersions",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "repository.GitHubCommitsOfAPath",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "tooling.EarlierVersions",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "appliedBy"
     },
     {
       "from": "repository.IdentityPlaces",
@@ -12351,6 +12635,56 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.ScenarioPlaceOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "tooling.EarlierVersions",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.HowTheScenariosRun",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -12383,6 +12717,11 @@
     {
       "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.FormatsOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.HistoryOfTheScenarios",
       "kind": "appliedBy"
     },
     {
@@ -13136,6 +13475,21 @@
       "kind": "language"
     },
     {
+      "from": "scenarios.ScenarioPlaceOnGitHub",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioPlaceOnGitHub",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioPlaceOnGitHub",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioPropagation",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -13183,6 +13537,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioSite",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioPlaceOnGitHub",
       "kind": "chooses"
     },
     {

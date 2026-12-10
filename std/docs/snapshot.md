@@ -466,7 +466,7 @@ Standard · `Html`
 - Maintained by: trame
 - Source: WHATWG HTML: § 13.1 Writing HTML documents (the DOCTYPE, elements, start and end tags, attributes); § 3.2.6 Global attributes; § 4 The elements of HTML
 - Address: https://html.spec.whatwg.org/multipage/syntax.html#writing
-- Constants: { lessThan: { value: <, meaning: Opens a tag }, greaterThan: { value: >, meaning: Closes a tag }, space: { value:  , meaning: Separates the name of an element from its attributes, and each attribute from the next (ASCII whitespace) }, id: { value: id, meaning: The identifier of an element: a script finds the element by it, an address targets it }, class: { value: class, meaning: The classes of an element, which style sheets select }, hidden: { value: hidden, meaning: The element is not shown, until a script shows it }, lang: { value: lang, meaning: The language of the content }, div: { value: div, meaning: A block with no meaning of its own, which a class names (§ 4.4.15) }, span: { value: span, meaning: A run of text with no meaning of its own (§ 4.5.26) }, p: { value: p, meaning: A paragraph (§ 4.4.1) }, a: { value: a, meaning: A link, or a place that a script makes one (§ 4.5.1) }, href: { value: href, meaning: The address a link leads to (§ 4.6.2) }, mark: { value: mark, meaning: A run of text marked for the reader's attention (§ 4.5.23) }, code: { value: code, meaning: A fragment of code: an identifier, a path (§ 4.5.15) }, time: { value: time, meaning: A date, with its value for machines (§ 4.5.14) }, datetime: { value: datetime, meaning: The value of a date for machines (§ 4.5.14) }, ul: { value: ul, meaning: A list whose order does not matter (§ 4.4.7) }, li: { value: li, meaning: An item of a list (§ 4.4.8) }, dl: { value: dl, meaning: A list of names and their values (§ 4.4.9) }, dt: { value: dt, meaning: A name, in such a list (§ 4.4.10) }, dd: { value: dd, meaning: Its value (§ 4.4.11) }, table: { value: table, meaning: A table (§ 4.9.1) }, thead: { value: thead, meaning: The rows that head a table (§ 4.9.6) }, tbody: { value: tbody, meaning: The rows of its data (§ 4.9.5) }, tr: { value: tr, meaning: A row (§ 4.9.8) }, th: { value: th, meaning: A cell that heads a column (§ 4.9.10) }, td: { value: td, meaning: A cell of data (§ 4.9.9) }, pre: { value: pre, meaning: Preformatted text: its lines and spaces are kept (§ 4.4.3) }, details: { value: details, meaning: Content the reader opens (§ 4.11.1) }, summary: { value: summary, meaning: What it says when closed (§ 4.11.2) }, section: { value: section, meaning: A section of a document, with its heading (§ 4.3.3) }, article: { value: article, meaning: A part that stands on its own: a node's card (§ 4.3.2) }, figure: { value: figure, meaning: A figure, with its caption (§ 4.4.12) }, figcaption: { value: figcaption, meaning: The caption of a figure (§ 4.4.13) }, button: { value: button, meaning: A button (§ 4.10.6) }, type: { value: type, meaning: What a button does (§ 4.10.6) }, buttonType: { value: button, meaning: A button that only runs the page's script: it submits nothing (§ 4.10.6) }, tabindex: { value: tabindex, meaning: An element that the keyboard can reach (§ 6.6.3) }, focusable: { value: 0, meaning: Reached in the order of the document (§ 6.6.3) }, style: { value: style, meaning: Declarations of CSS for this element alone (§ 3.2.6) }, window: { value: window, meaning: The global object of a page's scripts (§ 7.2 The Window object) }, module: { value: module, meaning: The type of a script that is a module: deferred, it may wait at its top level (§ 4.12.1) }, b: { value: b, meaning: A run of text set apart, without more importance (§ 4.5.21) }, small: { value: small, meaning: A side comment, in smaller print (§ 4.5.4) }, h2: { value: h2, meaning: A heading of the second rank (§ 4.3.6) }, ol: { value: ol, meaning: A list whose order matters (§ 4.4.5) }, select: { value: select, meaning: A list of choices (§ 4.10.7) }, option: { value: option, meaning: A choice of a list (§ 4.10.10) }, optgroup: { value: optgroup, meaning: A group of choices, under its label (§ 4.10.9) }, form: { value: form, meaning: A form: fields a person fills in, and what sends them }, textarea: { value: textarea, meaning: A field of several lines of text }, textType: { value: text, meaning: The type of an input that takes a line of text }, numberType: { value: number, meaning: The type of an input that takes a number }, dateType: { value: date, meaning: The type of an input that takes a calendar date }, name: { value: name, meaning: The name a field of a form is read by }, input: { value: input, meaning: A field (§ 4.10.5) }, datalist: { value: datalist, meaning: The choices a field suggests (§ 4.10.8) }, label: { value: label, meaning: The label of a group of choices (§ 4.10.9) }, value: { value: value, meaning: The value of a choice (§ 4.10.10) }, selected: { value: selected, meaning: The choice that is chosen (§ 4.10.10) }, disabled: { value: disabled, meaning: A control the person cannot use (§ 4.10.18.5) }, title: { value: title, meaning: Advisory information on an element, shown as a tip (§ 3.2.6.1) }, list: { value: list, meaning: The identifier of the choices a field suggests (§ 4.10.5.3.9) }, placeholder: { value: placeholder, meaning: A hint shown in an empty field (§ 4.10.5.3.10) }, search: { value: search, meaning: The type of a field where the person searches (§ 4.10.5.1.3) }, h1: { value: h1, meaning: The heading of the first rank: the page's own (§ 4.3.6) }, h3: { value: h3, meaning: A heading of the third rank (§ 4.3.6) }, header: { value: header, meaning: What introduces a page or a section (§ 4.3.8) }, main: { value: main, meaning: The main content of the page (§ 4.4.14) }, footer: { value: footer, meaning: What closes a page or a section (§ 4.3.9) }, nav: { value: nav, meaning: A set of links or controls to move in the page (§ 4.3.4) } }
+- Constants: { lessThan: { value: <, meaning: Opens a tag }, greaterThan: { value: >, meaning: Closes a tag }, space: { value:  , meaning: Separates the name of an element from its attributes, and each attribute from the next (ASCII whitespace) }, id: { value: id, meaning: The identifier of an element: a script finds the element by it, an address targets it }, class: { value: class, meaning: The classes of an element, which style sheets select }, hidden: { value: hidden, meaning: The element is not shown, until a script shows it }, lang: { value: lang, meaning: The language of the content }, div: { value: div, meaning: A block with no meaning of its own, which a class names (§ 4.4.15) }, span: { value: span, meaning: A run of text with no meaning of its own (§ 4.5.26) }, p: { value: p, meaning: A paragraph (§ 4.4.1) }, a: { value: a, meaning: A link, or a place that a script makes one (§ 4.5.1) }, href: { value: href, meaning: The address a link leads to (§ 4.6.2) }, target: { value: target, meaning: Where a link opens (§ 4.6.2) }, blank: { value: _blank, meaning: A new browsing context: the page that links stays open (§ 7.3.1.7) }, mark: { value: mark, meaning: A run of text marked for the reader's attention (§ 4.5.23) }, code: { value: code, meaning: A fragment of code: an identifier, a path (§ 4.5.15) }, time: { value: time, meaning: A date, with its value for machines (§ 4.5.14) }, datetime: { value: datetime, meaning: The value of a date for machines (§ 4.5.14) }, ul: { value: ul, meaning: A list whose order does not matter (§ 4.4.7) }, li: { value: li, meaning: An item of a list (§ 4.4.8) }, dl: { value: dl, meaning: A list of names and their values (§ 4.4.9) }, dt: { value: dt, meaning: A name, in such a list (§ 4.4.10) }, dd: { value: dd, meaning: Its value (§ 4.4.11) }, table: { value: table, meaning: A table (§ 4.9.1) }, thead: { value: thead, meaning: The rows that head a table (§ 4.9.6) }, tbody: { value: tbody, meaning: The rows of its data (§ 4.9.5) }, tr: { value: tr, meaning: A row (§ 4.9.8) }, th: { value: th, meaning: A cell that heads a column (§ 4.9.10) }, td: { value: td, meaning: A cell of data (§ 4.9.9) }, pre: { value: pre, meaning: Preformatted text: its lines and spaces are kept (§ 4.4.3) }, details: { value: details, meaning: Content the reader opens (§ 4.11.1) }, summary: { value: summary, meaning: What it says when closed (§ 4.11.2) }, section: { value: section, meaning: A section of a document, with its heading (§ 4.3.3) }, article: { value: article, meaning: A part that stands on its own: a node's card (§ 4.3.2) }, figure: { value: figure, meaning: A figure, with its caption (§ 4.4.12) }, figcaption: { value: figcaption, meaning: The caption of a figure (§ 4.4.13) }, button: { value: button, meaning: A button (§ 4.10.6) }, type: { value: type, meaning: What a button does (§ 4.10.6) }, buttonType: { value: button, meaning: A button that only runs the page's script: it submits nothing (§ 4.10.6) }, tabindex: { value: tabindex, meaning: An element that the keyboard can reach (§ 6.6.3) }, focusable: { value: 0, meaning: Reached in the order of the document (§ 6.6.3) }, style: { value: style, meaning: Declarations of CSS for this element alone (§ 3.2.6) }, window: { value: window, meaning: The global object of a page's scripts (§ 7.2 The Window object) }, module: { value: module, meaning: The type of a script that is a module: deferred, it may wait at its top level (§ 4.12.1) }, b: { value: b, meaning: A run of text set apart, without more importance (§ 4.5.21) }, small: { value: small, meaning: A side comment, in smaller print (§ 4.5.4) }, h2: { value: h2, meaning: A heading of the second rank (§ 4.3.6) }, ol: { value: ol, meaning: A list whose order matters (§ 4.4.5) }, select: { value: select, meaning: A list of choices (§ 4.10.7) }, option: { value: option, meaning: A choice of a list (§ 4.10.10) }, optgroup: { value: optgroup, meaning: A group of choices, under its label (§ 4.10.9) }, form: { value: form, meaning: A form: fields a person fills in, and what sends them }, textarea: { value: textarea, meaning: A field of several lines of text }, textType: { value: text, meaning: The type of an input that takes a line of text }, numberType: { value: number, meaning: The type of an input that takes a number }, dateType: { value: date, meaning: The type of an input that takes a calendar date }, name: { value: name, meaning: The name a field of a form is read by }, input: { value: input, meaning: A field (§ 4.10.5) }, datalist: { value: datalist, meaning: The choices a field suggests (§ 4.10.8) }, label: { value: label, meaning: The label of a group of choices (§ 4.10.9) }, value: { value: value, meaning: The value of a choice (§ 4.10.10) }, selected: { value: selected, meaning: The choice that is chosen (§ 4.10.10) }, disabled: { value: disabled, meaning: A control the person cannot use (§ 4.10.18.5) }, title: { value: title, meaning: Advisory information on an element, shown as a tip (§ 3.2.6.1) }, list: { value: list, meaning: The identifier of the choices a field suggests (§ 4.10.5.3.9) }, placeholder: { value: placeholder, meaning: A hint shown in an empty field (§ 4.10.5.3.10) }, search: { value: search, meaning: The type of a field where the person searches (§ 4.10.5.1.3) }, h1: { value: h1, meaning: The heading of the first rank: the page's own (§ 4.3.6) }, h3: { value: h3, meaning: A heading of the third rank (§ 4.3.6) }, header: { value: header, meaning: What introduces a page or a section (§ 4.3.8) }, main: { value: main, meaning: The main content of the page (§ 4.4.14) }, footer: { value: footer, meaning: What closes a page or a section (§ 4.3.9) }, nav: { value: nav, meaning: A set of links or controls to move in the page (§ 4.3.4) } }
 - Serves: A published value is cited, not copied
 
 ### SVG
@@ -1792,6 +1792,30 @@ Release · `R0_45_0`
 - Language: shared
 - Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
 
+### Version 0.46.0
+
+Release · `R0_46_0`
+
+- Released by: trame
+- Version: 0.46.0
+- Released on: 2026-12-10
+- What changes: A project's history read where its repository keeps it: the extension point EarlierVersions, and HistoryOnGitHub with the place a project decides
+- Fingerprint: 667919292095197f
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
+### Version 0.46.1
+
+Release · `R0_46_1`
+
+- Released by: trame
+- Version: 0.46.1
+- Released on: 2026-12-10
+- What changes: HTML: where a link opens (target, _blank)
+- Fingerprint: 976781c9c7a1f4ae
+- Language: shared
+- Serves: Who calls, named once, Commands chosen, not written again, A published value is cited, not copied, Known designs, named, Ports of the platform, realized once, Shared operations instead of literals, Rules applied, not written again, Versions that hold
+
 ### Version 0.5.0
 
 Release · `R0_5_0`
@@ -1874,6 +1898,16 @@ Standard · `GitHubAutoMerge`
 - Constants: { pr: { value: pr, meaning: The commands of pull requests }, merge: { value: merge, meaning: Merges one, or asks it merged }, auto: { value: --auto, meaning: Once it holds: its checks passed }, byMerge: { value: --merge, meaning: By a merge commit }, bySquash: { value: --squash, meaning: Squashed into one commit }, byRebase: { value: --rebase, meaning: Its commits rebased }, repo: { value: --repo, meaning: The repository, owner/name }, route: { value: /ccr/auto_merge, meaning: After the pull request: the route of the proxy that asks GitHub to merge it once it holds }, method: { value: merge_method, meaning: How it is merged, in the body of that route } }
 - Serves: A published value is cited, not copied
 
+### GitHub's history of a path
+
+Standard · `GitHubCommitsOfAPath`
+
+- Maintained by: trame
+- Source: GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)
+- Address: https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views
+- Constants: { site: { value: https://github.com, meaning: GitHub's site, before the repository's owner and name }, name: { value: GitHub, meaning: What the place is called }, commits: { value: commits, meaning: After the repository, before the branch: the commits of the branch }, separator: { value: /, meaning: Between the steps of an address } }
+- Serves: A published value is cited, not copied
+
 ### A site on GitHub Pages
 
 Standard · `GitHubPagesSite`
@@ -1954,6 +1988,17 @@ Decision · `EvidenceArtefacts`
 - Value: { joint: -, word: evidence }
 - Rejected: The shipment's name alone, it names the artefact that holds what the shipment ships; A name each project decides, bring-back would have to be told, for each project, what its writer already knows
 
+### A page carries its day; its history is where the repository keeps it
+
+Architecture decision · `HistoryWhereTheRepositoryKeepsIt` · **held**
+
+- Decided by: trame
+- Context: An exported page carried each date its graph changes at and the last days something was given, each compiled and packed: Trame's reached 20 MB, more than a hosted page holds. A repository already keeps each of those days whole: a commit keeps the documents and the graph as they were.
+- Consequences: Each add-on of EarlierVersions a project chooses gives a place the page links to. On GitHub, HistoryOnGitHub gives the commits of the project's branch that changed its documents, from where the project says it is (PlaceOnGitHubSettings). Another forge is one more add-on.
+- Rejected: Every date packed in the page, the page grows with the history, and compiles the graph again at each date it carries; Each day's documents published beside the page, a second store of what the repository already keeps
+- Serves: Ports of the platform, realized once
+- Applied by: Where the earlier versions are read, Where a project is on GitHub, A project's history on GitHub
+
 ### How a pull request merges is a strategy
 
 Architecture decision · `MergingAsStrategies` · **held**
@@ -2011,6 +2056,13 @@ Port · `BranchesKept`
 ### How a pull request is merged
 
 Port · `Merging`
+
+- Owner: trame
+- Declared effects: 
+
+### Where a project is on GitHub
+
+Port · `PlaceOnGitHubSettings`
 
 - Owner: trame
 - Declared effects: 
@@ -2073,6 +2125,16 @@ Function · `EnvironmentCompared` · **held**
 - Parameters: { parts: repository.EnvironmentParts }
 - Serves: Ports of the platform, realized once
 - Depends on: The parts of an environment
+
+### A project's history on GitHub
+
+Function · `HistoryOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { place: repository.PlaceOnGitHubSettings, github: repository.GitHubCommitsOfAPath }
+- Serves: Ports of the platform, realized once
+- Implements: Where the earlier versions are read
+- Depends on: Where a project is on GitHub, GitHub's history of a path
 
 ### Merged by a person
 
@@ -2335,7 +2397,7 @@ Decision · `ScenarioCommand`
 Decision · `ScenarioData`
 
 - Decided by: trame
-- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 } }
+- Value: { seeds: 1, 2, text: a seed, draws: 200, bounds: { lo: 1, hi: 6 }, weighted: { item: light, weight: 1 }, { item: heavy, weight: 3 }, { item: never, weight: 0 }, never: never, preference: { name: voice, value: off, unset: pace }, sentence: { text: Breathe in, language: en }, turned: 0.5, 0.25, file: { path: dist/page.html, text: <p>a page</p>, copy: public/index.html }, page: { path: dist/page.html, selector: .poses li, count: 12, text: Mountain, error: The page broke, language: fr }, repository: { name: owner/project, settings: { branch: main, checks: project, library, upToDate: false, approvals: 1, method: merge, autoMerge: true, deletesMerged: true, pages: true }, left: { methods: merge, squash, autoMerge: false, deletesMerged: true, protected: false, checks: library, upToDate: false }, differs: methods, autoMerge, protected, approvals, checks }, environment: { settings: { name: public, reviewers: someone, branch: main }, other: { name: public, reviewers: someone, else, branch: release }, differs: reviewers, branches }, pullRequest: { way: { repository: owner/project, base: main, method: merge, lock: trame.lock, projects: { name: project, dir: . }, { name: app, dir: apps/app } }, branch: work, title: A change, free: src/product.ts, apps/app/src/app.ts, decided: apps/app/trame.lock, apps/app/src/app.ts, open: { number: 7, url: https://github.com/owner/project/pull/7 }, elsewhere: more-work, check: project }, propagation: { settings: { engine: { launcher: trame.sh, upgrade: upgrade, ship: ship, build: build, by: --by, today: TRAME_TODAY }, configuration: trame.json, references: trame.json, src/packages.ts, projects: { name: project, dir: ., reads: example, runners: RunnersWritten }, { name: example, dir: examples/example, day: 2026-10-30, runners: RunnersWritten }, { name: app, dir: apps/app, runners: RunnersWritten }, { name: lib, dir: libs/lib } }, by: --by, person: ada, described: { ./trame.json: {"libraries":{"lib":"libs/lib"}}, examples/example/trame.json: {"libraries":{"lib":"../../libs/lib","app":"../../apps/app"}}, apps/app/trame.json: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.1.0"}}}, libs/lib/trame.json: {"libraries":{"app":{"path":"../../apps/app","version":"0.1.0"}}} }, order: app, lib, example, project, moves: { dir: apps/app, path: apps/app/trame.json, to: {"libraries":{"lib":{"path":"../../libs/lib","version":"0.2.0"}}} } }, callers: { person: ada, other: grace }, site: { settings: { engine: { launcher: trame.sh, export: export, deliver: deliver, ship: ship, by: --by, for: --for }, dir: site, graphs: { dir: ., at:  }, { dir: libs/lib, at: graphs/lib }, apps: { dir: apps/app, shipment: OnTheSite, file: dist/app.html, at: app } }, by: a-runner, person: ada, page: <p>the app</p>, app: apps/app/dist/app.html, exports: { dir: ., page: site/index.html }, { dir: libs/lib, page: ../../site/graphs/lib/index.html }, served: site/app/index.html }, bringing: { way: { repository: owner/project }, run: 41, unread: 40, empty: 42, doubted: 43, unattested: 45, refused: 44, kept: { artefact: preview-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true }, { path: shipments/Preview.json, text: {}, attested: true } }, { artefact: public-evidence, files: { path: sdlc.json, text: {"records":[]}, attested: true } }, answers: { records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }, refusal: a seal is broken }, sheet: { written: :root { --ink: black; } p { color: var(--ink); }, cut: p { color: var(--ink }, served: { port: 4173, path: /, status: 200, header: content-type, media: text/plain, text: a page, wait: 10 }, history: { place: { repository: owner/project, branch: main, path: libs/a-library/docs }, url: https://github.com/owner/project/commits/main/libs/a-library/docs, name: GitHub } }
 
 ### The language of the library's scenarios
 
@@ -2364,7 +2426,7 @@ Architecture decision · `HowTheScenariosRun` · **held**
 - Consequences: A project that judges harder chooses EveryWarning or one of its own (C4); the library leaves its warnings as points to watch. Reading HTML and CSS needs an engine: the library's build has one.
 - Rejected: Scenarios on the machine, they would touch the disk, a browser and GitHub at each build of the library; Strict judgment for the library itself, a library's warnings are often what its projects decide (a port nobody realizes here)
 - Serves: Ports of the platform, realized once
-- Applied by: In memory, Waiting on the machine, The scenarios' settings, Judged as the language says, Read by the engine that builds, The formats of the scenarios
+- Applied by: In memory, Waiting on the machine, The scenarios' settings, Judged as the language says, Read by the engine that builds, The formats of the scenarios, The scenarios' history, on GitHub
 
 ### Where the scenarios' runs are brought back from
 
@@ -2374,6 +2436,16 @@ Function · `ScenarioBringingBack` · **held**
 - Parameters: { data: scenarios.ScenarioData }
 - Serves: Ports of the platform, realized once
 - Implements: How runs are brought back
+- Depends on: What the library's scenarios are given
+
+### Where the scenarios' project is on GitHub
+
+Function · `ScenarioPlaceOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { data: scenarios.ScenarioData }
+- Serves: Ports of the platform, realized once
+- Implements: Where a project is on GitHub
 - Depends on: What the library's scenarios are given
 
 ### How the scenarios' versions are carried
@@ -2441,6 +2513,17 @@ Technical choice · `FormatsOfTheScenarios` · **held**
 - Follows: Plugin
 - Serves: Ports of the platform, realized once
 
+### The scenarios' history, on GitHub
+
+Technical choice · `HistoryOfTheScenarios` · **held**
+
+- Decided by: trame
+- Context: The library offers one place a project's history is read at, GitHub: its scenario plays it on the place the scenarios give.
+- Chooses: A project's history on GitHub
+- In: Test
+- Follows: Plugin
+- Serves: Ports of the platform, realized once
+
 ### In memory
 
 Technical choice · `InMemory` · **held**
@@ -2479,7 +2562,7 @@ Technical choice · `ScenarioSettings` · **held**
 
 - Decided by: trame
 - Context: A command of the library reads its settings through its ports: a scenario answers them with its own.
-- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made
+- Chooses: How the scenarios' pull requests are opened, How the scenarios' versions are carried, Where the scenarios' runs are brought back from, How the scenarios' site is made, Where the scenarios' project is on GitHub
 - In: Test
 - Follows: Strategy
 - Serves: Ports of the platform, realized once
@@ -2563,6 +2646,16 @@ Scenario · `EnvironmentInMemoryKeeps` · **held**
 - Verifies: A repository kept in memory, An environment compared with its settings
 - In: Test
 - Depends on: A repository on GitHub, An environment compared with its settings, What the library's scenarios are given, What the library's scenarios check, Counts
+
+### A project's history on GitHub
+
+Scenario · `HistoryOnGitHubPlayed` · **held**
+
+- Owner: trame
+- Parameters: { earlier: tooling.EarlierVersions, data: scenarios.ScenarioData, checks: scenarios.ScenarioChecks }
+- Verifies: A project's history on GitHub, Where the scenarios' project is on GitHub
+- In: Test
+- Depends on: Where the earlier versions are read, What the library's scenarios are given, What the library's scenarios check
 
 ### The languages read by the engine
 
@@ -2938,9 +3031,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.8.1
+- Its path: ../libs/commands/releases/0.9.0
 - Serves: Ports of the platform, realized once
 
 ### documents
@@ -2949,9 +3042,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.7.0
+- Its path: ../libs/documents/releases/0.8.0
 - Serves: Ports of the platform, realized once
 
 ### What the libraries offer, taken: CommandsOnAMachine
@@ -3111,6 +3204,14 @@ Port · `BrowserScripted`
 
 - Owner: trame
 - Declared effects: 
+
+### Where the earlier versions are read
+
+Port · `EarlierVersions`
+
+- Owner: trame
+- Declared effects: { where:  }
+- Extension point: true
 
 ### Project files
 

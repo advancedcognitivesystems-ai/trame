@@ -141,7 +141,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 4 December 2026 by claude, fingerprint `aa22d72a3bc54fc8eee6fc79ccc912bb98df48301527fec0d930d6fb88ca32ac`.
+Built 10 December 2026 by claude, fingerprint `b3db712c5e22cef6aa86217d2075f0dc01c0247f37d3707ecdec32e1d4a64dea`.
 
 Shipped by [The next version](#NextVersion) 26 November 2026, fingerprint `c129edb86a12dca60dd21dfcf77b504ac47a7e649c124520e962fb790a76c725`.
 
@@ -166,6 +166,8 @@ Shipped by [The next version](#NextVersion) 29 November 2026, fingerprint `9d4f5
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `a9bd5eed73a2f2e4952a44b1a4b68f324c27074946ca51cd250b31d720136108`.
 
 Shipped by [The next version](#NextVersion) 4 December 2026, fingerprint `aa22d72a3bc54fc8eee6fc79ccc912bb98df48301527fec0d930d6fb88ca32ac`.
+
+Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `b3db712c5e22cef6aa86217d2075f0dc01c0247f37d3707ecdec32e1d4a64dea`.
 
 - Owner: trame
 - A version of the project: true
@@ -203,7 +205,7 @@ A version of the renderers, for the projects that import it: shipped by trame re
 | [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged once it holds, unless people decided](#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Shipped 4 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-04-511537d3.json`.
+Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-7c807a43.json`.
 
 - Owner: trame
 - Ships: [The renderers of documents](#TheLibrary)

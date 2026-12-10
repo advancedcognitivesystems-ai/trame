@@ -2,16 +2,24 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (10 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **30 days · 54 versions released · 227 pieces of evidence**
+> **30 days · 56 versions released · 233 pieces of evidence**
 
 ## 10 December 2026
 
 | What | Node | By |
 |---|---|---|
+| Released as 0.46.0 | [Version 0.46.0](releases.md#R0_46_0) | trame |
+| Released as 0.46.1 | [Version 0.46.1](releases.md#R0_46_1) | trame |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
+| Shipped | [The next version](sdlc.md#NextVersion) | claude |
 | Built | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
 | Shipped | [The files that run it elsewhere](sdlc.md#RunnersWritten) | claude |
+| Built | [The standard library](sdlc.md#TheLibrary) | claude |
+| Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
+| Built | [The standard library](sdlc.md#TheLibrary) | claude |
+| Shipped | [The standard library](sdlc.md#TheLibrary) | claude |
 
 ## 9 December 2026
 

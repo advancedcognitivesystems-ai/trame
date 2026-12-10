@@ -90,7 +90,7 @@ Consequences: The engine's g.lib, the renderers and the page read the same nodes
 
 ### A style sheet writes no value
 
-`StyleThroughVariables` · `src/page.ts:965` · status: **held**
+`StyleThroughVariables` · `src/page.ts:992` · status: **held**
 
 The values of the page's appearance are decisions of the graph: the page writes them as variables before its style sheets, which hold only variables, names and keywords.
 
@@ -138,7 +138,7 @@ Consequences: The words of a document are said once, by the renderer; a new form
 
 ### The scenarios render as a project does
 
-`HowTheScenariosRender` · `src/scenarios.ts:503` · status: **held**
+`HowTheScenariosRender` · `src/scenarios.ts:507` · status: **held**
 
 The renderers are pure: they receive documents in the intermediate format, the contract of the views, and give text. The scenarios render documents written in it, with each syntax and each kind of figures the library offers, chosen as a project chooses them; what its syntax elements write in HTML is read back by the engine that builds the library.
 

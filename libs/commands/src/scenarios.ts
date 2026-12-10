@@ -2,7 +2,7 @@
 
 import { environment } from "#trame/kinds/environment"
 import { implementation } from "#trame/kinds/implementation"
-import { code, BundleMode } from "#trame/kernel"
+import { code } from "#trame/kernel"
 import { binding } from "#trame/kinds/binding"
 import { decision } from "#trame/kinds/decision"
 import { catalog } from "#trame/kinds/catalog"
@@ -13,7 +13,8 @@ import { TheProject, ProjectOfTheScenario, ProjectCompiledHere, EngineAsAProvide
 import { Files, FilesKept, FilesInMemory } from "#std/tooling"
 import { ServerKept, LinesKept, ClockStopped, ServerInMemory, LinesInMemory, MachineTimers } from "#std/running"
 import { Http } from "#std/web"
-import { Strategy, Adapter, Bridge } from "#std/patterns"
+import { Strategy, Adapter, Bridge, Plugin } from "#std/patterns"
+import { PlaceOnGitHubSettings, HistoryOnGitHub, type PlaceOnGitHub } from "#std/repository"
 import { ExitStatus } from "#std/system"
 import { Counts } from "#std/algebra"
 import { DocumentName, ViewGroup, ViewName } from "#trame/kernel"
@@ -22,7 +23,7 @@ import { MarkdownSyntax, MermaidDiagrams, PlainTextSyntax, TextFigures, HtmlSynt
 import { SheetsBesideTheLibrary, GzipInBase64, DevService, PageWords } from "#documents/page"
 import { InTheDecidedLanguage } from "#documents/language"
 import { WrittenOnce } from "./product"
-import { Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday, Coverage } from "./commands"
+import { Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday, Coverage, RenderedPayload } from "./commands"
 import type { Payload as Compiled, Bundle } from "#trame/kernel"
 import { TerminalText } from "#documents/text"
 import type { Build } from "./code/comparison"
@@ -118,7 +119,7 @@ export const ScenarioWords = catalog({
     payloadToday: () => "A payload carries the graph at its day, each document rendered for files, for the terminal and for the page",
     payloadDates: (n: number) => `With --all, the payload holds the ${n} dates a page offers, today's whole, another's documents as today's left to it`,
     differencesSaid: () => "Two payloads alike differ in nothing; a node removed, the difference says so",
-    pageExported: () => "An export writes the page, titled by the project, the graph packed in it, and says how many dates it offers",
+    pageExported: () => "An export writes the page, titled by the project, the graph at its day packed in it, a link to where its earlier days are read, and says the day",
     devServes: () => "trame dev serves the page, titled by the project, and the graph as it compiled it",
     devStreams: () => "trame dev opens a stream of compilations, which says first who follows the project",
     devAmends: () => "An amendment the page posts is answered as the engine prepares it",
@@ -305,11 +306,15 @@ export const WaitingOnTheMachine = binding({
  * What the page's commands are given in the scenarios: the program's name, a sample program, the instant a bundle is
  * made at, what the project's watch follows, why an amendment is refused and evidence given too, the port asked.
  */
-export const PageSample = decision<{ program: string; script: string; instant: string; watched: readonly string[]; refused: string; unrecorded: string; port: string }>({
+export const PageSample = decision<{
+  program: string; script: string; instant: string; watched: readonly string[]; refused: string; unrecorded: string; port: string
+  place: PlaceOnGitHub; history: string
+}>({
   owner: "trame",
   value: {
     program: "trame", script: "start()", instant: "2026-11-26T08:00:00.000Z", watched: ["src/", "trame.lock"], refused: "amended nowhere in a scenario",
     unrecorded: "recorded nowhere in a scenario", port: "4171",
+    place: { repository: "owner/small", branch: "main", path: "docs" }, history: "https://github.com/owner/small/commits/main/docs",
   },
 })
 
@@ -323,6 +328,42 @@ export const TheSmallProjectServed = implementation({
   owner: "trame", implements: [TheProject],
   deps: { chosen: ProjectOfTheScenario, sample: PageSample, say: EngineWords },
   body: code.file("./code/scenarios/small-project-served.ts"),
+})
+
+/**
+ * Where the small project is on GitHub
+ * In the scenarios of the page's commands, the small project's documents in a repository on GitHub.
+ */
+export const SmallProjectOnGitHub = fn({
+  owner: "trame", implements: [PlaceOnGitHubSettings], serves: [WrittenOnce],
+  deps: { sample: PageSample },
+  body: ({ sample }) => sample.place,
+})
+
+/**
+ * The small project's history, on GitHub
+ * In the scenarios of the page's commands, the small project's earlier days and versions are read on GitHub, where the
+ * sample says it is.
+ */
+export const HistoryOfTheSmallProject = binding({
+  owner: "trame",
+  chooses: [HistoryOnGitHub],
+  environments: [Served],
+  follows: [Plugin],
+  serves: [WrittenOnce],
+  context: "An exported page links to where its earlier days are read: the scenario sees the link the project's choice gives.",
+})
+
+/**
+ * Where the small project is, on GitHub
+ * In the scenarios of the page's commands, the place the small project's history is read at is the sample's.
+ */
+export const TheSmallProjectPlaced = binding({
+  owner: "trame",
+  chooses: [SmallProjectOnGitHub],
+  environments: [Served],
+  follows: [Strategy],
+  serves: [WrittenOnce],
 })
 
 /**
@@ -368,22 +409,21 @@ export const PayloadOfTheSmallProject = scenario({
 
 /**
  * A page exported
- * The small project exported: the page written where the layout says, titled by the project, carrying its graph packed;
- * the command says how many dates it offers.
+ * The small project exported: the page written where the layout says, titled by the project, carrying its graph at its
+ * day, packed, and a link to the place its earlier days are read at; the command says the day and where it went.
  */
 export const PageExported = scenario({
   owner: "trame",
-  verifies: [Export, TheSmallProjectServed, TheSmallProject, SheetsBesideTheLibrary, GzipInBase64, ReadByTheEngine],
+  verifies: [Export, RenderedPayload, TheSmallProjectServed, TheSmallProject, SmallProjectOnGitHub, HistoryOnGitHub, SheetsBesideTheLibrary, GzipInBase64, ReadByTheEngine],
   env: Served,
-  deps: { exported: Export, project: TheProject, kept: FilesKept, words: PageWords, say: CommandWords, exit: ExitStatus, checks: ScenarioWords },
-  body: ({ exported, project, kept, words, say, exit, checks }) => async (check) => {
+  deps: { exported: Export, project: TheProject, kept: FilesKept, words: PageWords, sample: PageSample, say: CommandWords, exit: ExitStatus, checks: ScenarioWords },
+  body: ({ exported, project, kept, words, sample, say, exit, checks }) => async (check) => {
     const r = await exported({ params: { command: String() }, body: { args: [] } })
     const { page } = project.layout()
     const compiled = await project.compiled()
     const written = kept.written().get(page) ?? String()
-    const bundle = await compiled.bundle(BundleMode.export)
-    check(checks.pageExported(), r.status === exit.success && written.includes(words.pageTitle(compiled.title)) &&
-      JSON.stringify(r.body) === JSON.stringify([say.exported(bundle.dates.length, page)]))
+    check(checks.pageExported(), r.status === exit.success && written.includes(words.pageTitle(compiled.title)) && written.includes(sample.history) &&
+      JSON.stringify(r.body) === JSON.stringify([say.exported(compiled.today, page)]))
   },
 })
 
@@ -425,7 +465,7 @@ export const DevServesThePage = scenario({
 /**
  * A command writes documents as a project does
  * The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its
- * syntax a choice per audience. Its scenarios choose the syntaxes a project chooses.
+ * syntax a choice per audience. Its scenarios choose the syntaxes a project chooses, and where its history is read.
  */
 export const WrittenAsAProjectDoes = adr({
   owner: "trame",
@@ -434,7 +474,10 @@ export const WrittenAsAProjectDoes = adr({
   rejected: { "A renderer of the commands' own": "the walk and the words of the documents repeated" },
   serves: [WrittenOnce],
   adopts: [OneRendererManySyntaxes],
-  appliedBy: [DocumentsAsFiles, FiguresOfTheDocuments, DocumentsLanguage, PageAsAProjectMakesIt, PageFilesAsOnAMachine, WaitingOnTheMachine, ServedFromTheSmallProject],
+  appliedBy: [
+    DocumentsAsFiles, FiguresOfTheDocuments, DocumentsLanguage, PageAsAProjectMakesIt, PageFilesAsOnAMachine, WaitingOnTheMachine, ServedFromTheSmallProject,
+    HistoryOfTheSmallProject, TheSmallProjectPlaced,
+  ],
 })
 
 /**

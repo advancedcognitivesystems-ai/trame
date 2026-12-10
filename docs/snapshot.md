@@ -325,7 +325,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **held**
+Architecture decision · `OurPageAssembled` · **unknown**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -336,7 +336,7 @@ Architecture decision · `OurPageAssembled` · **held**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **held**
+Technical choice · `TheBrowserRunsThePage` · **unknown**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -2184,10 +2184,10 @@ Package · `DocumentRenderers`
 
 - Owner: trame
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/documents/releases/0.7.0
+- Its path: libs/documents/releases/0.8.0
 - Serves: A single source of truth
 
 ### esbuild
@@ -2206,10 +2206,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.8.1
+- Its path: libs/commands/releases/0.9.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2286,10 +2286,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: std/releases/0.45.0
+- Its path: std/releases/0.46.1
 - Serves: A single source of truth
 
 ### tsx
@@ -2505,14 +2505,14 @@ Function · `StoppedClock` · **held**
 
 ### System files, for reading
 
-Implementation · `DiskReading` · **held**
+Implementation · `DiskReading` · **unknown**
 
 - Owner: trame
 - Implements: File reading
 
 ### Trees on disk
 
-Implementation · `DiskTrees` · **held**
+Implementation · `DiskTrees` · **unknown**
 
 - Owner: trame
 - Parameters: { diff: std/text.UnifiedDiff, node: std/system.NodeCli, events: std/system.NodeEvents }
@@ -2520,7 +2520,7 @@ Implementation · `DiskTrees` · **held**
 
 ### System files, for writing
 
-Implementation · `DiskWriting` · **held**
+Implementation · `DiskWriting` · **unknown**
 
 - Owner: trame
 - Implements: File writing
@@ -2594,7 +2594,7 @@ Implementation · `NodePaths` · **held**
 
 ### Node process
 
-Implementation · `NodeProcess` · **held**
+Implementation · `NodeProcess` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, node: std/system.NodeCli, runner: platform.TypeScriptRunner, variables: conventions.TrameEnvironment, exit: std/system.ExitStatus, values: std/algebra.ValueTypes }
@@ -2603,7 +2603,7 @@ Implementation · `NodeProcess` · **held**
 
 ### Node programs
 
-Implementation · `NodePrograms` · **held**
+Implementation · `NodePrograms` · **unknown**
 
 - Owner: trame
 - Parameters: { node: std/system.NodeCli, runner: platform.TypeScriptRunner, events: std/system.NodeEvents }
@@ -2612,7 +2612,7 @@ Implementation · `NodePrograms` · **held**
 
 ### Node terminal
 
-Implementation · `NodeTerminal` · **held**
+Implementation · `NodeTerminal` · **unknown**
 
 - Owner: trame
 - Parameters: { argv: std/system.NodeArguments, exitStatus: std/system.ExitStatus, events: std/system.NodeEvents, posix: std/system.Posix, messages: messages.PlatformMessages }
@@ -2630,7 +2630,7 @@ Implementation · `NoInstallsInTest` · **held**
 
 ### npm installs
 
-Implementation · `NpmInstall` · **held**
+Implementation · `NpmInstall` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, node: std/system.NodeCli, events: std/system.NodeEvents, exitStatus: std/system.ExitStatus }
@@ -2638,7 +2638,7 @@ Implementation · `NpmInstall` · **held**
 
 ### npm's reports
 
-Implementation · `NpmReports` · **held**
+Implementation · `NpmReports` · **unknown**
 
 - Owner: trame
 - Parameters: { npm: std/system.NpmCli, values: std/algebra.ValueTypes, counts: std/algebra.Counts, punctuation: documents/language.Punctuation }
@@ -2676,7 +2676,7 @@ Implementation · `RunsInTheProcess` · **held**
 
 ### Runs kept on disk
 
-Implementation · `RunsOnDisk` · **held**
+Implementation · `RunsOnDisk` · **unknown**
 
 - Owner: trame
 - Parameters: { layout: conventions.Layout, files: platform.EngineFiles, engines: engine.EngineFingerprint, scope: engine.KeptRunsScope, encodings: std/system.NodeEncodings }
@@ -2685,7 +2685,7 @@ Implementation · `RunsOnDisk` · **held**
 
 ### System clock
 
-Implementation · `SystemClock` · **held**
+Implementation · `SystemClock` · **unknown**
 
 - Owner: trame
 - Parameters: { iso: std/measures.Iso8601, environment: conventions.TrameEnvironment, sequences: std/algebra.Sequences }
@@ -2817,7 +2817,7 @@ Technical choice · `MeasuredByV8` · **held**
 
 ### On a machine, Node.js reads, writes and runs
 
-Technical choice · `NodeMachine` · **held**
+Technical choice · `NodeMachine` · **unknown**
 
 - Decided by: trame
 - Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
@@ -2877,7 +2877,7 @@ Technical choice · `RunsKeptInTheProcess` · **held**
 
 ### On a machine, runs are kept on disk
 
-Technical choice · `RunsKeptOnDisk` · **held**
+Technical choice · `RunsKeptOnDisk` · **unknown**
 
 - Decided by: trame
 - Context: The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.
@@ -3108,7 +3108,7 @@ Architecture decision · `LibrariesByName` · **held**
 
 ### Every question of the machine is an add-on
 
-Architecture decision · `MachineQuestionsAsAddOns` · **unknown**
+Architecture decision · `MachineQuestionsAsAddOns` · **held**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.
@@ -3206,7 +3206,7 @@ Architecture decision · `PreludeLayer` · **held**
 
 ### A run is kept while what it reads is as it was
 
-Architecture decision · `RunsKept` · **held**
+Architecture decision · `RunsKept` · **unknown**
 
 - Decided by: trame
 - Context: A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).
@@ -3228,7 +3228,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **held**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -6060,6 +6060,17 @@ Architecture decision · `OneSiteFromTheGraphs` · **unknown**
 - Serves: A specification that runs
 - Applied by: How Trame's site is made, The site Trame takes from std, The site on GitHub Pages, The site's workflow
 
+### Trame's page carries its day, and links to its history
+
+Architecture decision · `OurPageLinksItsHistory` · **held**
+
+- Decided by: trame
+- Context: Trame's exported page carried every date its graph changes at and the last days something was given: it reached 20 MB, and its artifact could no longer be published.
+- Consequences: The page weighs what one day weighs. Each commit of main keeps Trame's documents and graph as they were: the page links to the commits that changed them, and a generation is the commit that froze it.
+- Rejected: Every date in the page, the page grows with the history, and a host refuses it past 16 MB; Its history on Trame's site, the site would keep a copy of each day the repository keeps already
+- Serves: A specification that runs
+- Applied by: Trame's history, on GitHub, Where Trame is, on the machine
+
 ### Trame's SDLC
 
 Component · `TrameSdlc`
@@ -6079,11 +6090,20 @@ Function · `GraphPageSelectors` · **held**
 
 ### What the machine runs, for Trame
 
-Function · `OurMachineSettings` · **unknown**
+Function · `OurMachineSettings` · **held**
 
 - Owner: trame
 - Parameters: { machines: sdlc.OurMachines }
 - Depends on: The machines Trame runs on
+
+### Where Trame is on GitHub
+
+Function · `OurPlaceOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { repository: sdlc.TheRepository, main: sdlc.MainBranch, layout: conventions.Layout }
+- Serves: A specification that runs
+- Depends on: Trame's repository, How the repository merges into main, Project layout
 
 ### How a version is carried across Trame's repository
 
@@ -6200,13 +6220,30 @@ Technical choice · `CommandsWrittenOnce` · **unknown**
 - In: Local
 - Serves: A specification that runs
 
+### Trame's history, on GitHub
+
+Technical choice · `OurHistoryOnGitHub` · **held**
+
+- Decided by: trame
+- In: Local, Test
+- Serves: A specification that runs
+
+### Where Trame is, on the machine
+
+Technical choice · `OurPlaceChosen` · **held**
+
+- Decided by: trame
+- Chooses: Where Trame is on GitHub
+- In: Local
+- Serves: A specification that runs
+
 ### Trame's settings in the scenarios
 
 Technical choice · `OurSettingsInTheScenarios` · **held**
 
 - Decided by: trame
 - Context: What the settings give is played before a command of std reads them on the machine.
-- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made
+- Chooses: How Trame's pull requests are opened, How a version is carried across Trame's repository, How Trame's site is made, Where Trame is on GitHub
 - In: Test
 
 ### Merged once it holds, unless people decided
@@ -6253,7 +6290,7 @@ Technical choice · `SiteOfStd` · **held**
 
 ### What the machine must also have
 
-Technical choice · `WhatTheMachineMustHave` · **unknown**
+Technical choice · `WhatTheMachineMustHave` · **held**
 
 - Decided by: trame
 - Context: On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22.
@@ -6290,6 +6327,16 @@ Scenario · `OurCommandsSettled` · **held**
 - In: Test
 - Depends on: The repository's site, What the repository's site holds, Trame's repository, How the repository merges into main, The repository's projects, Project layout, Trame's commands, Day of the scenarios, Messages of the scenarios
 
+### Trame's history is read on GitHub
+
+Scenario · `OurHistoryLinked` · **held**
+
+- Owner: trame
+- Parameters: { earlier: std/tooling.EarlierVersions, repository: sdlc.TheRepository, main: sdlc.MainBranch, layout: conventions.Layout, posix: std/system.Posix, messages: messages.ScenarioMessages }
+- Verifies: Where Trame is on GitHub
+- In: Test
+- Depends on: Trame's repository, How the repository merges into main, Project layout, Messages of the scenarios
+
 ### The repository is set as the graph decides
 
 Scenario · `SettingTheRepository` · **held**
@@ -6310,7 +6357,7 @@ Role · `Maintainers`
 
 ### The candidate engine
 
-Artefact · `EngineCandidate` · **held**
+Artefact · `EngineCandidate` · **unknown**
 
 - Owner: trame
 - Path: out/local/trame-cli.ts
@@ -6318,7 +6365,7 @@ Artefact · `EngineCandidate` · **held**
 
 ### The graph page
 
-Artefact · `GraphPage` · **held**
+Artefact · `GraphPage` · **unknown**
 
 - Owner: trame
 - Path: trame-page.html
@@ -6362,7 +6409,7 @@ Artefact · `TheEngine` · **unknown**
 
 ### The candidate plays the laws
 
-Check · `CandidateKeepsTheLaws` · **held**
+Check · `CandidateKeepsTheLaws` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6371,7 +6418,7 @@ Check · `CandidateKeepsTheLaws` · **held**
 
 ### The candidate runs on the machine
 
-Check · `CandidateRunsOnTheMachine` · **held**
+Check · `CandidateRunsOnTheMachine` · **unknown**
 
 - Owner: trame
 - Checks: The candidate engine
@@ -6381,14 +6428,14 @@ Check · `CandidateRunsOnTheMachine` · **held**
 
 ### What the scenarios run is measured
 
-Check · `CoverageMeasured` · **held**
+Check · `CoverageMeasured` · **unknown**
 
 - Owner: trame
 - Signed by: Trame's maintainers
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **held**
+Check · `GraphPageOpens` · **unknown**
 
 - Owner: trame
 - Checks: The graph page
@@ -6397,7 +6444,7 @@ Check · `GraphPageOpens` · **held**
 
 ### The machine has what Trame needs
 
-Check · `MachineAsked` · **unknown**
+Check · `MachineAsked` · **held**
 
 - Owner: trame
 - Run by the engine's command: doctor
@@ -6432,7 +6479,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **held**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

@@ -385,7 +385,7 @@ The documents of docs/ and the snapshot: the renderer, in the syntax of files.
 - Parameters: `rendering` ← [The renderer](#Rendering) · `syntax` ← [Syntax of the documents written as files](#FileSyntax)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Used by: [Build](../.trame/commands/docs/commands.md#Build), [Payload](../.trame/commands/docs/commands.md#Payload), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [Documents in Markdown](#AnswersInMarkdown), [The documents, rendered](scenarios.md#DocumentsRendered)
+- Used by: [Build](../.trame/commands/docs/commands.md#Build), [The graph rendered for a page](../.trame/commands/docs/commands.md#RenderedPayload), [Snapshot](../.trame/commands/docs/commands.md#Snapshot), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [A snapshot writes the graph in force](../.trame/commands/docs/scenarios.md#SnapshotTaken), [Documents in Markdown](#AnswersInMarkdown), [The documents, rendered](scenarios.md#DocumentsRendered)
 - Applies: [One renderer, its syntax a choice](#OneRendererManySyntaxes)
 - Verified by: [The documents, rendered](scenarios.md#DocumentsRendered)
 
@@ -471,7 +471,7 @@ Each document formatted for the page, and the changes the page announces: the li
 - Parameters: `rendering` ← [The renderer](#Rendering) · `syntax` ← [Syntax of the page](#PageSyntax)
 - Body: inline, in the declaration
 - Serves: [A graph shown in a page, for every project](product.md#ShownInAPage)
-- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Payload](../.trame/commands/docs/commands.md#Payload), [The documents in the page](scenarios.md#DocumentsInThePage)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [The graph rendered for a page](../.trame/commands/docs/commands.md#RenderedPayload), [The documents in the page](scenarios.md#DocumentsInThePage)
 - Applies: [One renderer, its syntax a choice](#OneRendererManySyntaxes)
 - Verified by: [The documents in the page](scenarios.md#DocumentsInThePage)
 
@@ -556,7 +556,7 @@ A summary, a view: the renderer, in the syntax of the terminal.
 - Parameters: `rendering` ← [The renderer](#Rendering) · `syntax` ← [Syntax of the terminal](#TerminalSyntax)
 - Body: inline, in the declaration
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)
-- Used by: [Build](../.trame/commands/docs/commands.md#Build), [Payload](../.trame/commands/docs/commands.md#Payload), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [Documents at a terminal](#AnswersAtATerminal), [The documents, rendered](scenarios.md#DocumentsRendered)
+- Used by: [Build](../.trame/commands/docs/commands.md#Build), [The graph rendered for a page](../.trame/commands/docs/commands.md#RenderedPayload), [A build writes the documents and the graph](../.trame/commands/docs/scenarios.md#BuildWritesTheDocuments), [Documents at a terminal](#AnswersAtATerminal), [The documents, rendered](scenarios.md#DocumentsRendered)
 - Applies: [One renderer, its syntax a choice](#OneRendererManySyntaxes)
 - Verified by: [The documents, rendered](scenarios.md#DocumentsRendered)
 

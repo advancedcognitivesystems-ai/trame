@@ -12,15 +12,15 @@
     },
     "commands": {
       "at": ".trame/commands",
-      "version": "0.8.1"
+      "version": "0.9.0"
     },
     "documents": {
       "at": ".trame/documents",
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     "std": {
       "at": ".trame/std",
-      "version": "0.45.0"
+      "version": "0.46.1"
     }
   }
 }

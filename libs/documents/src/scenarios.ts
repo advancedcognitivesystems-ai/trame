@@ -17,7 +17,7 @@ import {
   Common, Rendering, FileRendering, TerminalRendering, PageRendering, MarkdownSyntax, PlainTextSyntax, HtmlSyntax, MermaidDiagrams, TextFigures, SvgFigures,
   AnswersAtATerminal, AnswersInMarkdown,
 } from "./rendering"
-import { Page, PageScripts, PageWords, SheetsBesideTheLibrary } from "./page"
+import { Page, PageScripts, PageWords, SheetsBesideTheLibrary, type EarlierPlace } from "./page"
 import { ExplorerFigures } from "./browser"
 import { Doctype, EscapedText } from "./html"
 import { SampleDocuments } from "./samples"
@@ -77,7 +77,7 @@ export const ScenarioWords = catalog({
     answersPrinted: () => "Documents a command answers, printed at a terminal, read as the renderer of the terminal gives them",
     answersWritten: () => "Documents a command answers, in Markdown, read as the renderer of files gives them, their references leading where the answer says",
     shownInThePage: (title: string) => `${title}, in the page, reads as expected`,
-    pageMade: () => "A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts",
+    pageMade: () => "A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts, a link to each place its earlier days are read at",
     pageHosted: () => "A page a host shows has no skeleton: no DOCTYPE, its title and its scripts all the same",
     mapDrawn: () => "A large graph is explored from the map of its layers",
     focusDrawn: (title: string) => `${title}, in focus, is drawn with its neighbours`,
@@ -446,11 +446,14 @@ export const DocumentsInThePage = scenario({
 /**
  * A page asked for
  * What a command gives Page to make a page: a program, bundled; the name of the program that writes it; the project
- * it shows; the graph, packed.
+ * it shows; the graph, packed; where its earlier days and versions are read.
  */
-export const PageAsked = decision<{ script: string; program: string; project: string; packed: string }>({
+export const PageAsked = decision<{ script: string; program: string; project: string; packed: string; earlier: EarlierPlace[] }>({
   owner: "trame",
-  value: { script: "start()", program: "trame", project: "Small", packed: "H4sIAAAA" },
+  value: {
+    script: "start()", program: "trame", project: "Small", packed: "H4sIAAAA",
+    earlier: [{ url: "https://github.com/owner/project/commits/main/docs", name: "GitHub" }],
+  },
 })
 
 /**
@@ -464,7 +467,8 @@ export const ThePageIsMade = scenario({
   env: Test,
   deps: { page: Page, asked: PageAsked, scripts: PageScripts, doctype: Doctype, words: PageWords, checks: ScenarioWords },
   body: ({ page, asked, scripts, doctype, words, checks }) => async (check) => {
-    const pieces = (made: string) => made.includes(words.pageTitle(asked.project)) && made.includes(scripts(asked.script, asked.packed, undefined))
+    const pieces = (made: string) => made.includes(words.pageTitle(asked.project)) && made.includes(scripts(asked.script, asked.packed, undefined)) &&
+      asked.earlier.every((place) => made.includes(place.url) && made.includes(words.earlierDays()))
     const standalone = await page.pageHtml(asked)
     check(checks.pageMade(), standalone.startsWith(doctype()) && pieces(standalone))
     const hosted = await page.pageHtml({ ...asked, fragment: true })

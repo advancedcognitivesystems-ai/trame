@@ -1218,7 +1218,7 @@
     "source": "measured",
     "at": "2026-12-10",
     "by": "claude",
-    "fingerprint": "fb8ceee6",
+    "fingerprint": "d9434080",
     "scenarios": [
       "sdlc.OpeningThePage"
     ],
@@ -1275,7 +1275,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8fa795fdcc9842ab0a466c349a369e0f10e08f8ad7feafd983b15cc4cfbfa3ac"
+    "seal": "9b0ac6ca139ca56d5a0fb8ff48370bac2db89a2d282b691fccc44e06535b6ab0"
   },
   {
     "node": "sdlc.PlaceThePage",

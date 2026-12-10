@@ -126,6 +126,7 @@
           "service": "documents/page.DevService",
           "port": "commands.DevPort",
           "debounce": "commands.DevDebounce",
+          "earlier": "std/tooling.EarlierVersions",
           "server": "std/running.HttpServing",
           "waiting": "std/running.Waiting",
           "clock": "std/running.TheClock",
@@ -204,12 +205,30 @@
           "files": "std/tooling.Files",
           "page": "documents/page.Page",
           "packing": "documents/page.GraphPacking",
+          "rendered": "commands.RenderedPayload",
+          "earlier": "std/tooling.EarlierVersions",
+          "clock": "std/running.TheClock",
           "say": "commands.CommandWords",
           "exit": "std/system.ExitStatus"
         },
         "body": {
           "file": "./code/export.ts",
           "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.ExportedForItsDay",
+      "kind": "adr",
+      "title": "An exported page carries its day",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An exported page carried each date its graph changes at and the last days something was given, each compiled in a fresh process of the engine and packed: Trame's reached 20 MB, more than a hosted page holds.",
+        "consequences": "trame export renders the project of the command at its day, once (RenderedPayload, which trame payload uses too), and the page links to each place an add-on of std's EarlierVersions gives, as the project chooses. A page made for every date is trame dev's, on a machine.",
+        "rejected": {
+          "Every date packed in the page": "the page grows with the history, and compiles the graph again at each date it carries",
+          "Fewer documents on each date": "a day of history already carried only its documents and figures, and the page still weighed more than a host takes"
         }
       }
     },
@@ -237,9 +256,7 @@
         },
         "deps": {
           "project": "std/engine.TheProject",
-          "written": "documents/rendering.FileRendering",
-          "printed": "documents/rendering.TerminalRendering",
-          "page": "documents/rendering.PageRendering",
+          "rendered": "commands.RenderedPayload",
           "same": "commands.SameAsToday",
           "exit": "std/system.ExitStatus"
         },
@@ -288,6 +305,24 @@
         },
         "body": {
           "file": "./code/plan.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.RenderedPayload",
+      "kind": "function",
+      "title": "The graph rendered for a page",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "written": "documents/rendering.FileRendering",
+          "printed": "documents/rendering.TerminalRendering",
+          "page": "documents/rendering.PageRendering"
+        },
+        "body": {
+          "file": "./code/rendered-payload.ts",
           "language": "typescript"
         }
       }
@@ -440,10 +475,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "../documents/releases/0.7.0"
+        "at": "../documents/releases/0.8.0"
       }
     },
     {
@@ -491,9 +526,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
-        "at": "../../std/releases/0.45.0"
+        "at": "../../std/releases/0.46.1"
       }
     },
     {
@@ -674,6 +709,19 @@
       }
     },
     {
+      "id": "releases.R0_9_0",
+      "kind": "release",
+      "title": "Version 0.9.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.9.0",
+        "date": "2026-12-10",
+        "what": "An exported page carries its day, rendered once, and links to where its earlier days are read",
+        "fingerprint": "ae366e3009596b66",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
@@ -779,6 +827,16 @@
       }
     },
     {
+      "id": "scenarios.HistoryOfTheSmallProject",
+      "kind": "binding",
+      "title": "The small project's history, on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An exported page links to where its earlier days are read: the scenario sees the link the project's choice gives."
+      }
+    },
+    {
       "id": "scenarios.PageAsAProjectMakesIt",
       "kind": "binding",
       "title": "The page, as a project makes it",
@@ -800,6 +858,7 @@
           "project": "std/engine.TheProject",
           "kept": "std/tooling.FilesKept",
           "words": "documents/page.PageWords",
+          "sample": "scenarios.PageSample",
           "say": "commands.CommandWords",
           "exit": "std/system.ExitStatus",
           "checks": "scenarios.ScenarioWords"
@@ -833,7 +892,13 @@
           ],
           "refused": "amended nowhere in a scenario",
           "unrecorded": "recorded nowhere in a scenario",
-          "port": "4171"
+          "port": "4171",
+          "place": {
+            "repository": "owner/small",
+            "branch": "main",
+            "path": "docs"
+          },
+          "history": "https://github.com/owner/small/commits/main/docs"
         }
       }
     },
@@ -995,6 +1060,19 @@
       }
     },
     {
+      "id": "scenarios.SmallProjectOnGitHub",
+      "kind": "function",
+      "title": "Where the small project is on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sample": "scenarios.PageSample"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.SnapshotTaken",
       "kind": "scenario",
       "title": "A snapshot writes the graph in force",
@@ -1033,6 +1111,15 @@
           "small": "scenarios.SmallProject"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.TheSmallProjectPlaced",
+      "kind": "binding",
+      "title": "Where the small project is, on GitHub",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
       }
     },
     {
@@ -1146,7 +1233,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1231,7 +1318,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1387,8 +1474,28 @@
     },
     {
       "from": "commands.Export",
+      "to": "commands.RenderedPayload",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Export",
       "to": "commands.CommandWords",
       "kind": "deps"
+    },
+    {
+      "from": "commands.ExportedForItsDay",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.ExportedForItsDay",
+      "to": "commands.Export",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "commands.ExportedForItsDay",
+      "to": "commands.RenderedPayload",
+      "kind": "appliedBy"
     },
     {
       "from": "commands.Payload",
@@ -1399,6 +1506,11 @@
       "from": "commands.Payload",
       "to": "commands.Commands",
       "kind": "in"
+    },
+    {
+      "from": "commands.Payload",
+      "to": "commands.RenderedPayload",
+      "kind": "deps"
     },
     {
       "from": "commands.Payload",
@@ -1434,6 +1546,11 @@
       "from": "commands.Plan",
       "to": "commands.CommandWords",
       "kind": "deps"
+    },
+    {
+      "from": "commands.RenderedPayload",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
     },
     {
       "from": "commands.SameAsToday",
@@ -1631,6 +1748,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_9_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.BuildWritesTheDocuments",
       "to": "commands.Build",
       "kind": "verifies"
@@ -1801,6 +1923,16 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.HistoryOfTheSmallProject",
+      "to": "scenarios.Served",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.HistoryOfTheSmallProject",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.PageAsAProjectMakesIt",
       "to": "scenarios.Test",
       "kind": "environments"
@@ -1822,6 +1954,11 @@
     },
     {
       "from": "scenarios.PageExported",
+      "to": "commands.RenderedPayload",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.PageExported",
       "to": "scenarios.TheSmallProjectServed",
       "kind": "verifies"
     },
@@ -1832,12 +1969,22 @@
     },
     {
       "from": "scenarios.PageExported",
+      "to": "scenarios.SmallProjectOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.PageExported",
       "to": "scenarios.Served",
       "kind": "env"
     },
     {
       "from": "scenarios.PageExported",
       "to": "commands.Export",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PageExported",
+      "to": "scenarios.PageSample",
       "kind": "deps"
     },
     {
@@ -2056,6 +2203,16 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.SmallProjectOnGitHub",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.SmallProjectOnGitHub",
+      "to": "scenarios.PageSample",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.SnapshotTaken",
       "to": "commands.Snapshot",
       "kind": "verifies"
@@ -2089,6 +2246,21 @@
       "from": "scenarios.TheSmallProject",
       "to": "scenarios.SmallProject",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.TheSmallProjectPlaced",
+      "to": "scenarios.SmallProjectOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.TheSmallProjectPlaced",
+      "to": "scenarios.Served",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.TheSmallProjectPlaced",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
     },
     {
       "from": "scenarios.TheSmallProjectServed",
@@ -2188,6 +2360,16 @@
     {
       "from": "scenarios.WrittenAsAProjectDoes",
       "to": "scenarios.ServedFromTheSmallProject",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.WrittenAsAProjectDoes",
+      "to": "scenarios.HistoryOfTheSmallProject",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.WrittenAsAProjectDoes",
+      "to": "scenarios.TheSmallProjectPlaced",
       "kind": "appliedBy"
     },
     {

@@ -321,10 +321,10 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.45.0
+- Its path: ../../std/releases/0.46.1
 - Serves: Callers known
 
 ## Access · Product
@@ -917,9 +917,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.8.1
+- Its path: ../commands/releases/0.9.0
 - Serves: Callers known
 
 ### documents
@@ -928,9 +928,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.7.0
+- Its path: ../documents/releases/0.8.0
 - Serves: Callers known
 
 ### What the libraries offer, taken: CommandsOnAMachine

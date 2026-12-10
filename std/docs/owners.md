@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 365 |
+| trame | 0 | 0 | 3 | 375 |
 
 <a id="trame"></a>
 
@@ -178,6 +178,8 @@
 | [Version 0.43.0](releases.md#R0_43_0) | Release |  |
 | [Version 0.44.0](releases.md#R0_44_0) | Release |  |
 | [Version 0.45.0](releases.md#R0_45_0) | Release |  |
+| [Version 0.46.0](releases.md#R0_46_0) | Release |  |
+| [Version 0.46.1](releases.md#R0_46_1) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
 | [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Version 0.7.0](releases.md#R0_7_0) | Release |  |
@@ -198,10 +200,13 @@
 | [GitHub's pull requests, by its command line](repository.md#GitHubCliPullRequests) | Implementation |  |
 | [GitHub's command line](repository.md#GitHubCliRepository) | Implementation |  |
 | [GitHub's command line, for runs](repository.md#GitHubCliRuns) | Implementation |  |
+| [GitHub's history of a path](repository.md#GitHubCommitsOfAPath) | Standard |  |
 | [A site on GitHub Pages](repository.md#GitHubPagesSite) | Standard |  |
 | [GitHub's API for pull requests](repository.md#GitHubPullRequestsApi) | Standard |  |
 | [GitHub's API for a repository](repository.md#GitHubRepositoryApi) | Standard |  |
 | [GitHub's runs and attestations](repository.md#GitHubRunsCli) | Standard |  |
+| [A project's history on GitHub](repository.md#HistoryOnGitHub) | Function | **held** |
+| [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | Architecture decision | **held** |
 | [Where an identity is kept](repository.md#IdentityPlaces) | Vocabulary |  |
 | [Merged by a person](repository.md#MergedByAPerson) | Function | **held** |
 | [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) | Function | **held** |
@@ -209,6 +214,7 @@
 | [How GitHub merges a pull request](repository.md#MergeMethods) | Vocabulary |  |
 | [How a pull request is merged](repository.md#Merging) | Port |  |
 | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | Architecture decision | **held** |
+| [Where a project is on GitHub](repository.md#PlaceOnGitHubSettings) | Port |  |
 | [Pull requests](repository.md#PullRequests) | Port |  |
 | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | Function | **held** |
 | [The pull requests a scenario keeps](repository.md#PullRequestsKept) | Port |  |
@@ -245,6 +251,8 @@
 | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | Architecture decision | **held** |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | Scenario | **held** |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | Technical choice | **held** |
+| [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) | Technical choice | **held** |
+| [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | Scenario | **held** |
 | [How the library's scenarios run](scenarios.md#HowTheScenariosRun) | Architecture decision | **held** |
 | [In memory](scenarios.md#InMemory) | Technical choice | **held** |
 | [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
@@ -268,6 +276,7 @@
 | [A command's line, in the scenarios](scenarios.md#ScenarioCommand) | Decision |  |
 | [What the library's scenarios are given](scenarios.md#ScenarioData) | Decision |  |
 | [The language of the library's scenarios](scenarios.md#ScenarioLanguage) | Decision |  |
+| [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | Function | **held** |
 | [How the scenarios' versions are carried](scenarios.md#ScenarioPropagation) | Function | **held** |
 | [How the scenarios' pull requests are opened](scenarios.md#ScenarioPullRequests) | Function | **held** |
 | [The scenarios' settings](scenarios.md#ScenarioSettings) | Technical choice | **held** |
@@ -323,6 +332,7 @@
 | [A command's line, read](tooling.md#CommandLineRead) | Function | **held** |
 | [Commands, their lines read and their answers written](tooling.md#CommandLines) | Function | **held** |
 | [Commands run in the engine](tooling.md#CommandsInTheEngine) | Implementation |  |
+| [Where the earlier versions are read](tooling.md#EarlierVersions) | Port |  |
 | [Project files](tooling.md#Files) | Port |  |
 | [Files kept in memory](tooling.md#FilesInMemory) | Function | **held** |
 | [Files written](tooling.md#FilesKept) | Port |  |
@@ -396,11 +406,11 @@
 | warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: named !== undefined && !Number.isInteger(named) (src/code/commands/merge-pull-request.ts:15, never the way at line 15), number === undefined (src/code/commands/merge-pull-request.ts:17, never the way at line 17), !read (src/code/commands/merge-pull-request.ts:19, never the way at line 19), runs === undefined (src/code/commands/merge-pull-request.ts:24, never the way at line 24), (await pulls.files(repository, number)) (src/code/commands/merge-pull-request.ts:32, never the way at line 32), !(await pulls.merge(repository, number, method)) (src/code/commands/merge-pull-request.ts:36, never the way at line 36), branch === read.head (src/code/commands/merge-pull-request.ts:38, never the way not written), (await branches.update(read.base)) (src/code/commands/merge-pull-request.ts:38, never the way at line 38) | [Merge a pull request](commands.md#MergePullRequest) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: !title (src/code/commands/open-pull-request.ts:11, never the way at line 11), changed === undefined (src/code/commands/open-pull-request.ts:18, never the way at line 18), description (src/code/commands/open-pull-request.ts:32, never the way not written), !made (src/code/commands/open-pull-request.ts:33, never the way at line 33), (await pulls.mergeOnceItHolds(repository, made.number, method)) (src/code/commands/open-pull-request.ts:38, never the way at line 38) | [Open a pull request](commands.md#OpenPullRequest) | to be assigned |  |
 | warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: at === undefined (src/code/commands/propagate.ts:14, never the way at line 14), !person (src/code/commands/propagate.ts:15, never the way at line 15), files.exists(described(p)) (src/code/commands/propagate.ts:20, never the way at line 20), text (src/code/commands/propagate.ts:23, never the way at line 23), (JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries (src/code/commands/propagate.ts:23, never the way at line 23), needs.get(p.name) (src/code/commands/propagate.ts:28, never the way at line 28), (await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success (src/code/commands/propagate.ts:54, never the way at line 54), (await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success (src/code/commands/propagate.ts:57, never the way at line 58) | [Propagate](commands.md#Propagate) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:766, never the way at line 766), known.get(number)?.head (src/repository.ts:766, never the way at line 766), !read?.open (src/repository.ts:769, never the way at line 769) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:423, never the way at line 423) | [A repository kept in memory](repository.md#RepositoryInMemory) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:767, never the way at line 767), known.get(number)?.head (src/repository.ts:767, never the way at line 767), !read?.open (src/repository.ts:770, never the way at line 770) | [Pull requests kept in memory](repository.md#PullRequestsInMemory) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:424, never the way at line 424) | [A repository kept in memory](repository.md#RepositoryInMemory) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: !handler (src/code/running/server-in-memory.ts:37, never the way at line 37), chunk !== undefined (src/code/running/server-in-memory.ts:54, never the way not written) | [A server in memory](running.md#ServerInMemory) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: only !== undefined && counts.isEmpty(more) (src/code/tooling/answers-in-json.ts:21, never the way at line 21) | [Documents in JSON](tooling.md#AnswersInJson) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: pages.get(path) (src/tooling.ts:479, never the way at line 479), page.elements[selector]?.count (src/tooling.ts:482, never the way at line 482) | [A browser kept in memory](tooling.md#BrowserInMemory) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: pages.get(path) (src/tooling.ts:498, never the way at line 498), page.elements[selector]?.count (src/tooling.ts:501, never the way at line 501) | [A browser kept in memory](tooling.md#BrowserInMemory) | to be assigned |  |
 | warning | `branch-untested` | 6 branches the scenarios do not run each way: play the case that takes the way left: trigger.type === TriggerType.command (src/code/tooling/command-line.ts:20, never the way at line 20), declared?.options (src/code/tooling/command-line.ts:21, never the way at line 21), option.takes (src/code/tooling/command-line.ts:44, never the way at line 44), rest.shift() (src/code/tooling/command-line.ts:44, never the way at line 44), option.takes && value !== true (src/code/tooling/command-line.ts:51, never the way not written), declared?.arguments (src/code/tooling/command-line.ts:53, never the way at line 53) | [A command's line, read](tooling.md#CommandLineRead) | to be assigned |  |
 | warning | `branch-untested` | 5 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(body) (src/code/tooling/command-lines.ts:28, never the way not written), r.trigger.type !== TriggerType.command (src/code/tooling/command-lines.ts:30, never the way at line 30), (req.body as { args?: readonly string[] } \| undefined)?.args (src/code/tooling/command-lines.ts:33, never the way at line 33), !isDocuments(answer.body) (src/code/tooling/command-lines.ts:38, never the way at line 38), values.isText(asked) (src/code/tooling/command-lines.ts:42, never the way at line 42) | [Commands, their lines read and their answers written](tooling.md#CommandLines) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: files.get(path) (src/tooling.ts:252, never the way at line 252), files.get(from) (src/tooling.ts:254, never the way at line 254), files.get(path) (src/tooling.ts:255, never the way at line 255) | [Files kept in memory](tooling.md#FilesInMemory) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: files.get(path) (src/tooling.ts:271, never the way at line 271), files.get(from) (src/tooling.ts:273, never the way at line 273), files.get(path) (src/tooling.ts:274, never the way at line 274) | [Files kept in memory](tooling.md#FilesInMemory) | to be assigned |  |

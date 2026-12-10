@@ -755,7 +755,7 @@
       "kind": "adr",
       "title": "Trame's page, assembled",
       "source": "src/browser.ts:30",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -774,7 +774,7 @@
       "kind": "binding",
       "title": "The browser runs the page",
       "source": "src/browser.ts:18",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -3601,7 +3601,7 @@
         }
       },
       "diagnostics": [
-        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: !o.args.length (src/code/commands/upgrade.ts:52, never the way not written), current === undefined || !decl (src/code/commands/upgrade.ts:59, never the way not written), c.graph.packageVersions?.(v.ref) (src/code/commands/upgrade.ts:60, never the way not written), newest === undefined (src/code/commands/upgrade.ts:63, never the way not written), edits.get(file) (src/code/commands/upgrade.ts:68, never the way not written), at !== undefined && before !== undefined (src/code/commands/upgrade.ts:70, never the way not written), starts.find((l) => l > e.line) (src/code/commands/upgrade.ts:87, never the way not written), code (src/code/commands/upgrade.ts:102, never the way not written)"
+        "warning: 9 branches the scenarios do not run each way: play the case that takes the way left: !o.args.length (src/code/commands/upgrade.ts:52, never the way not written), current === undefined || !decl (src/code/commands/upgrade.ts:59, never the way not written), c.graph.packageVersions?.(v.ref) (src/code/commands/upgrade.ts:60, never the way not written), newest === undefined (src/code/commands/upgrade.ts:63, never the way not written), edits.get(file) (src/code/commands/upgrade.ts:68, never the way not written), at !== undefined && before !== undefined (src/code/commands/upgrade.ts:70, never the way not written), v.decl && join(o.root, v.decl.file) === file (src/code/commands/upgrade.ts:84, never run), starts.find((l) => l > e.line) (src/code/commands/upgrade.ts:87, never the way not written), code (src/code/commands/upgrade.ts:102, never run)"
       ]
     },
     {
@@ -4813,7 +4813,7 @@
         }
       },
       "diagnostics": [
-        "warning: 54 branches the scenarios do not run each way: play the case that takes the way left: e instanceof Error (src/code/engine/compiler.ts:352, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:362, never the way at line 362), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:368, never the way at line 368), dirs.name !== undefined (src/code/engine/compiler.ts:391, never the way not written), i (src/code/engine/compiler.ts:422, never the way not written), !frozen(way) (src/code/engine/compiler.ts:543, never the way at line 543), values.isText(entry) (src/code/engine/compiler.ts:566, never the way at line 566), was === undefined (src/code/engine/compiler.ts:568, never the way at line 568), was === fingerprint (src/code/engine/compiler.ts:568, never the way at line 568), name === undefined (src/code/engine/compiler.ts:640, never the way at line 640), values.isText(name) (src/code/engine/compiler.ts:646, never the way not written), r.global === undefined (src/code/engine/compiler.ts:654, never the way at line 654), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:656, never the way at line 656), r.member === undefined (src/code/engine/compiler.ts:656, never run), r.member === undefined (src/code/engine/compiler.ts:657, never the way at line 657), check (src/code/engine/compiler.ts:727, never the way not written), !(r.error instanceof Hole) (src/code/engine/compiler.ts:782, never the way not written), c.value !== REMOVE (src/code/engine/compiler.ts:794, never the way not written), arbiter (src/code/engine/compiler.ts:836, never run), tm.base (src/code/engine/compiler.ts:899, never the way not written), isHole(previous) (src/code/engine/compiler.ts:904, never the way at line 904), tm.amendedBy (src/code/engine/compiler.ts:910, never the way not written), l.branches (src/code/engine/compiler.ts:1014, never the way not written), !ownCode(n) (src/code/engine/compiler.ts:1015, never the way not written), b.ways (src/code/engine/compiler.ts:1017, never the way not written), spotted.has(key) (src/code/engine/compiler.ts:1019, never the way not written), blocked.get(hole.key) (src/code/engine/compiler.ts:1041, never run), byKey.get(k) (src/code/engine/compiler.ts:1043, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1059, never the way not written), x (src/code/engine/compiler.ts:1070, never the way at line 1070), own.get(n) (src/code/engine/compiler.ts:1078, never the way not written), f.label (src/code/engine/compiler.ts:1123, never the way not written), meta(refined.node).id (src/code/engine/compiler.ts:1137, never the way not written), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1156, never the way at line 1156), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1169, never the way at line 1169), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1170, never the way at line 1170), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1172, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1172, never the way at line 1172), node (src/code/engine/compiler.ts:1180, never the way not written), passed.get(p) (src/code/engine/compiler.ts:1208, never the way at line 1208), classedBranches.get(n) (src/code/engine/compiler.ts:1212, never the way not written), info (src/code/engine/compiler.ts:1232, never the way not written), reaches.get(n) (src/code/engine/compiler.ts:1261, never the way not written), values.isNumber(factor) (src/code/engine/compiler.ts:1300, never the way at line 1300), e.source (src/code/engine/compiler.ts:1333, never the way not written), !(e instanceof Hole) (src/code/engine/compiler.ts:1350, never the way not written), s === undefined (src/code/engine/compiler.ts:1367, never the way at line 1367), coverage.counted.get(spotKey(f.file, s)) (src/code/engine/compiler.ts:1389, never run), references.isWholeNode(p) (src/code/engine/compiler.ts:1433, never the way at line 1433), contested (src/code/engine/compiler.ts:1443, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1447, never the way not written), def.fields[first]?.label (src/code/engine/compiler.ts:1458, never the way not written), !(e instanceof Hole) (src/code/engine/compiler.ts:1483, never the way not written), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1504, never the way not written)"
+        "warning: 53 branches the scenarios do not run each way: play the case that takes the way left: e instanceof Error (src/code/engine/compiler.ts:352, never run), byRef(a.by, b.by) (src/code/engine/compiler.ts:362, never the way at line 362), q !== p && overlaps(q, p) (src/code/engine/compiler.ts:368, never the way at line 368), dirs.name !== undefined (src/code/engine/compiler.ts:391, never the way not written), i (src/code/engine/compiler.ts:422, never the way not written), !frozen(way) (src/code/engine/compiler.ts:543, never the way at line 543), values.isText(entry) (src/code/engine/compiler.ts:566, never the way at line 566), was === undefined (src/code/engine/compiler.ts:568, never the way at line 568), was === fingerprint (src/code/engine/compiler.ts:568, never the way at line 568), name === undefined (src/code/engine/compiler.ts:640, never the way at line 640), values.isText(name) (src/code/engine/compiler.ts:646, never the way not written), r.global === undefined (src/code/engine/compiler.ts:654, never the way at line 654), platform.globalObjects.includes(r.global) (src/code/engine/compiler.ts:656, never the way at line 656), r.member === undefined (src/code/engine/compiler.ts:656, never run), r.member === undefined (src/code/engine/compiler.ts:657, never the way at line 657), check (src/code/engine/compiler.ts:727, never the way not written), !(r.error instanceof Hole) (src/code/engine/compiler.ts:782, never the way not written), c.value !== REMOVE (src/code/engine/compiler.ts:794, never the way not written), arbiter (src/code/engine/compiler.ts:836, never run), tm.base (src/code/engine/compiler.ts:899, never the way not written), isHole(previous) (src/code/engine/compiler.ts:904, never the way at line 904), tm.amendedBy (src/code/engine/compiler.ts:910, never the way not written), l.branches (src/code/engine/compiler.ts:1014, never the way not written), !ownCode(n) (src/code/engine/compiler.ts:1015, never the way not written), b.ways (src/code/engine/compiler.ts:1017, never the way not written), spotted.has(key) (src/code/engine/compiler.ts:1019, never the way not written), blocked.get(hole.key) (src/code/engine/compiler.ts:1041, never run), byKey.get(k) (src/code/engine/compiler.ts:1043, never run), !(e instanceof Hole) (src/code/engine/compiler.ts:1059, never the way not written), own.get(n) (src/code/engine/compiler.ts:1078, never the way not written), f.label (src/code/engine/compiler.ts:1123, never the way not written), meta(refined.node).id (src/code/engine/compiler.ts:1137, never the way not written), values.isObject(c) && values.isText((c as Constant).value) (src/code/engine/compiler.ts:1156, never the way at line 1156), deps.answeredByQueries[check as BodyCheck] (src/code/engine/compiler.ts:1169, never the way at line 1169), captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name)) (src/code/engine/compiler.ts:1170, never the way at line 1170), way === CheckAnswer.analysis (src/code/engine/compiler.ts:1172, never the way not written), deps.analyses[description.tag]?.includes(check as BodyCheck) (src/code/engine/compiler.ts:1172, never the way at line 1172), node (src/code/engine/compiler.ts:1180, never the way not written), passed.get(p) (src/code/engine/compiler.ts:1208, never the way at line 1208), classedBranches.get(n) (src/code/engine/compiler.ts:1212, never the way not written), info (src/code/engine/compiler.ts:1232, never the way not written), reaches.get(n) (src/code/engine/compiler.ts:1261, never the way not written), values.isNumber(factor) (src/code/engine/compiler.ts:1300, never the way at line 1300), e.source (src/code/engine/compiler.ts:1333, never the way not written), !(e instanceof Hole) (src/code/engine/compiler.ts:1350, never the way not written), s === undefined (src/code/engine/compiler.ts:1367, never the way at line 1367), coverage.counted.get(spotKey(f.file, s)) (src/code/engine/compiler.ts:1389, never run), references.isWholeNode(p) (src/code/engine/compiler.ts:1433, never the way at line 1433), contested (src/code/engine/compiler.ts:1443, never the way not written), !isContested(path) (src/code/engine/compiler.ts:1447, never the way not written), def.fields[first]?.label (src/code/engine/compiler.ts:1458, never the way not written), !(e instanceof Hole) (src/code/engine/compiler.ts:1483, never the way not written), deps.counts.any(ownNodes) (src/code/engine/compiler.ts:1504, never the way not written)"
       ]
     },
     {
@@ -6284,7 +6284,7 @@
       "id": "messages.AdvanceMessages",
       "kind": "catalog",
       "title": "Messages of an advance",
-      "source": "src/messages.ts:859",
+      "source": "src/messages.ts:860",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6327,7 +6327,7 @@
       "id": "messages.CountsInTheLanguage",
       "kind": "adr",
       "title": "A catalog counts in its language",
-      "source": "src/messages.ts:948",
+      "source": "src/messages.ts:949",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6524,10 +6524,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/documents/releases/0.7.0"
+        "at": "libs/documents/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -6558,10 +6558,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.8.1"
+        "at": "libs/commands/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -6709,10 +6709,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
         "from": "path",
-        "at": "std/releases/0.45.0"
+        "at": "std/releases/0.46.1"
       },
       "diagnostics": []
     },
@@ -6916,7 +6916,7 @@
       "kind": "implementation",
       "title": "System files, for reading",
       "source": "src/platform.ts:76",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6931,7 +6931,7 @@
       "kind": "implementation",
       "title": "Trees on disk",
       "source": "src/platform.ts:193",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6951,7 +6951,7 @@
       "kind": "implementation",
       "title": "System files, for writing",
       "source": "src/platform.ts:165",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "body": {
@@ -7353,7 +7353,7 @@
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
       "source": "src/platform.ts:379",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -7400,7 +7400,7 @@
       "kind": "implementation",
       "title": "Node process",
       "source": "src/platform.ts:173",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7423,7 +7423,7 @@
       "kind": "implementation",
       "title": "Node programs",
       "source": "src/platform.ts:183",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7443,7 +7443,7 @@
       "kind": "implementation",
       "title": "Node terminal",
       "source": "src/platform.ts:202",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7496,7 +7496,7 @@
       "kind": "implementation",
       "title": "npm installs",
       "source": "src/platform.ts:135",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7517,7 +7517,7 @@
       "kind": "implementation",
       "title": "npm's reports",
       "source": "src/platform.ts:145",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7693,7 +7693,7 @@
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
       "source": "src/platform.ts:446",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -7709,7 +7709,7 @@
       "kind": "implementation",
       "title": "Runs kept on disk",
       "source": "src/platform.ts:354",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7751,7 +7751,7 @@
       "kind": "implementation",
       "title": "System clock",
       "source": "src/platform.ts:211",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -8227,7 +8227,7 @@
       "kind": "adr",
       "title": "Every question of the machine is an add-on",
       "source": "src/principles.ts:583",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it: what a project needs of its machine was not the engine's to know.",
@@ -8373,7 +8373,7 @@
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
       "source": "src/principles.ts:533",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -8409,7 +8409,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:454",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -12395,7 +12395,7 @@
       "id": "sdlc.AdvanceAGeneration",
       "kind": "entry",
       "title": "Advance",
-      "source": "src/sdlc.ts:972",
+      "source": "src/sdlc.ts:1044",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12432,7 +12432,7 @@
       "id": "sdlc.AdvancedInOneCommand",
       "kind": "scenario",
       "title": "A generation advanced in one command",
-      "source": "src/sdlc.ts:999",
+      "source": "src/sdlc.ts:1071",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12466,7 +12466,7 @@
       "id": "sdlc.AdvanceSample",
       "kind": "decision",
       "title": "Who advances, and what changes",
-      "source": "src/sdlc.ts:988",
+      "source": "src/sdlc.ts:1060",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12480,7 +12480,7 @@
       "id": "sdlc.ApplyTheRepositorySettings",
       "kind": "entry",
       "title": "Set the repository's settings",
-      "source": "src/sdlc.ts:543",
+      "source": "src/sdlc.ts:545",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12510,7 +12510,7 @@
       "id": "sdlc.ArchitectureApplied",
       "kind": "obligation",
       "title": "The decisions of the architecture hold",
-      "source": "src/sdlc.ts:111",
+      "source": "src/sdlc.ts:113",
       "fields": {
         "owner": "trame"
       },
@@ -12520,7 +12520,7 @@
       "id": "sdlc.ArchitectureRuled",
       "kind": "obligation",
       "title": "The rules of the architecture hold",
-      "source": "src/sdlc.ts:123",
+      "source": "src/sdlc.ts:125",
       "fields": {
         "owner": "trame"
       },
@@ -12530,7 +12530,7 @@
       "id": "sdlc.AutoMergeInASession",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked in a session",
-      "source": "src/sdlc.ts:891",
+      "source": "src/sdlc.ts:904",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -12542,7 +12542,7 @@
       "id": "sdlc.AutoMergeOnTheMachine",
       "kind": "binding",
       "title": "GitHub merges once it holds, asked by its command line",
-      "source": "src/sdlc.ts:879",
+      "source": "src/sdlc.ts:892",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -12554,7 +12554,7 @@
       "id": "sdlc.CandidateChecked",
       "kind": "obligation",
       "title": "The candidate is checked by programs",
-      "source": "src/sdlc.ts:117",
+      "source": "src/sdlc.ts:119",
       "fields": {
         "owner": "trame",
         "params": {
@@ -12567,35 +12567,39 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "source": "src/sdlc.ts:87",
-      "status": "held",
+      "source": "src/sdlc.ts:89",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "23623089"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "source": "src/sdlc.ts:156",
-      "status": "held",
+      "source": "src/sdlc.ts:158",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
         "code": "6bde32f0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.CommandsOfStd",
       "kind": "binding",
       "title": "The commands Trame takes from std",
-      "source": "src/sdlc.ts:837",
+      "source": "src/sdlc.ts:850",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12610,7 +12614,7 @@
       "id": "sdlc.CommandsWrittenOnce",
       "kind": "binding",
       "title": "The commands Trame takes from libs/commands",
-      "source": "src/sdlc.ts:853",
+      "source": "src/sdlc.ts:866",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -12623,21 +12627,23 @@
       "id": "sdlc.CoverageMeasured",
       "kind": "check",
       "title": "What the scenarios run is measured",
-      "source": "src/sdlc.ts:252",
-      "status": "held",
+      "source": "src/sdlc.ts:254",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "500abb7d"
+        "code": "1e75fdc0"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.EngineCallersIdentified",
       "kind": "obligation",
       "title": "Its callers identified",
-      "source": "src/sdlc.ts:136",
+      "source": "src/sdlc.ts:138",
       "fields": {
         "owner": "trame",
         "gaps": "error"
@@ -12648,23 +12654,25 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "source": "src/sdlc.ts:81",
-      "status": "held",
+      "source": "src/sdlc.ts:83",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "dbe19bfd"
+        "code": "6ab181c3"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.EnginePackagesSafe",
       "kind": "obligation",
       "title": "The packages are safe",
-      "source": "src/sdlc.ts:129",
+      "source": "src/sdlc.ts:131",
       "fields": {
         "owner": "trame"
       },
@@ -12674,7 +12682,7 @@
       "id": "sdlc.EngineVerified",
       "kind": "obligation",
       "title": "The engine is verified",
-      "source": "src/sdlc.ts:95",
+      "source": "src/sdlc.ts:97",
       "fields": {
         "owner": "trame",
         "params": {
@@ -12691,7 +12699,7 @@
       "id": "sdlc.GenerationMode",
       "kind": "policy",
       "title": "How a generation is made",
-      "source": "src/sdlc.ts:144",
+      "source": "src/sdlc.ts:146",
       "fields": {
         "owner": "trame"
       },
@@ -12701,8 +12709,8 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "source": "src/sdlc.ts:274",
-      "status": "held",
+      "source": "src/sdlc.ts:276",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -12710,15 +12718,17 @@
       },
       "result": {
         "path": "trame-page.html",
-        "code": "d6625235"
+        "code": "a5892031"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.GraphPageOpening",
       "kind": "decision",
       "title": "How the graph page is opened",
-      "source": "src/sdlc.ts:280",
+      "source": "src/sdlc.ts:282",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12731,21 +12741,23 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "source": "src/sdlc.ts:358",
-      "status": "held",
+      "source": "src/sdlc.ts:360",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "afdbacfe"
+        "code": "69c5412c"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
+      ]
     },
     {
       "id": "sdlc.GraphPageScenarioData",
       "kind": "decision",
       "title": "What the scenario of the graph page shows",
-      "source": "src/sdlc.ts:367",
+      "source": "src/sdlc.ts:369",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12758,7 +12770,7 @@
       "id": "sdlc.GraphPageSelectors",
       "kind": "function",
       "title": "What the graph page is asked",
-      "source": "src/sdlc.ts:288",
+      "source": "src/sdlc.ts:290",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -12778,7 +12790,7 @@
       "id": "sdlc.HowAGenerationAdvances",
       "kind": "decision",
       "title": "How a generation advances",
-      "source": "src/sdlc.ts:957",
+      "source": "src/sdlc.ts:1029",
       "fields": {
         "owner": "trame",
         "value": {
@@ -12800,7 +12812,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "source": "src/sdlc.ts:433",
+      "source": "src/sdlc.ts:435",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -13061,6 +13073,11 @@
           {
             "node": "sdlc.MachineAsked",
             "via": "sdlc.OurMachineSettings",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
+            "node": "sdlc.OurHistoryLinked",
+            "via": "sdlc.OurPlaceOnGitHub",
             "obligation": "sdlc.EngineVerified"
           },
           {
@@ -13530,8 +13547,13 @@
           "sdlc.OpeningTheGraphPage",
           "sdlc.OpenTheGraphPage",
           "sdlc.OurCommandsSettled",
+          "sdlc.OurHistoryLinked",
+          "sdlc.OurHistoryOnGitHub",
           "sdlc.OurMachines",
           "sdlc.OurMachineSettings",
+          "sdlc.OurPageLinksItsHistory",
+          "sdlc.OurPlaceChosen",
+          "sdlc.OurPlaceOnGitHub",
           "sdlc.OurPropagation",
           "sdlc.OurPullRequests",
           "sdlc.OurSettingsInTheScenarios",
@@ -13607,15 +13629,15 @@
       },
       "diagnostics": [
         "warning: To ship: The engine is unknown",
-        "warning: To ship: The machine has what Trame needs is unknown",
-        "warning: To ship: trame plan runs in the engine is unknown"
+        "warning: To ship: trame plan runs in the engine is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
       "id": "sdlc.LanguageServed",
       "kind": "obligation",
       "title": "The language serves what it says",
-      "source": "src/sdlc.ts:104",
+      "source": "src/sdlc.ts:106",
       "fields": {
         "owner": "trame"
       },
@@ -13625,8 +13647,8 @@
       "id": "sdlc.MachineAsked",
       "kind": "check",
       "title": "The machine has what Trame needs",
-      "source": "src/sdlc.ts:231",
-      "status": "unknown",
+      "source": "src/sdlc.ts:233",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "command": "doctor"
@@ -13634,15 +13656,13 @@
       "result": {
         "code": "1b5a8d9f"
       },
-      "diagnostics": [
-        "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.MainBranch",
       "kind": "decision",
       "title": "How the repository merges into main",
-      "source": "src/sdlc.ts:501",
+      "source": "src/sdlc.ts:503",
       "fields": {
         "owner": "trame",
         "value": {
@@ -13696,7 +13716,7 @@
       "id": "sdlc.MainBranchAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
-      "source": "src/sdlc.ts:1024",
+      "source": "src/sdlc.ts:1096",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)",
@@ -13716,7 +13736,7 @@
       "id": "sdlc.MainBranchAmendment2",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository; its check is required on each pull request",
-      "source": "src/sdlc.ts:1029",
+      "source": "src/sdlc.ts:1101",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository; its check is required on each pull request",
@@ -13749,7 +13769,7 @@
       "id": "sdlc.Maintainers",
       "kind": "role",
       "title": "Trame's maintainers",
-      "source": "src/sdlc.ts:71",
+      "source": "src/sdlc.ts:73",
       "fields": {
         "owner": "trame",
         "people": [
@@ -13775,7 +13795,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:467",
+      "source": "src/sdlc.ts:469",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -13792,7 +13812,7 @@
       "id": "sdlc.MergeMode",
       "kind": "policy",
       "title": "How a change merges",
-      "source": "src/sdlc.ts:426",
+      "source": "src/sdlc.ts:428",
       "fields": {
         "owner": "trame"
       },
@@ -13802,8 +13822,8 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "source": "src/sdlc.ts:405",
-      "status": "held",
+      "source": "src/sdlc.ts:407",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -14301,6 +14321,11 @@
             "obligation": "sdlc.EngineVerified"
           },
           {
+            "node": "sdlc.OurHistoryLinked",
+            "via": "sdlc.OurPlaceOnGitHub",
+            "obligation": "sdlc.EngineVerified"
+          },
+          {
             "node": "sdlc.OpeningTheGraphPage",
             "via": "sdlc.OpenTheGraphPage",
             "obligation": "sdlc.EngineVerified"
@@ -14601,26 +14626,34 @@
           "packages.NpmLockfile",
           "commands.WriteManifest",
           "sdlc.GraphPage",
+          "sdlc.TheRepository",
+          "sdlc.MainBranch",
+          "sdlc.OurPlaceOnGitHub",
           "sdlc.OpenTheGraphPage",
           "sdlc.TrameSdlc",
           "sdlc.HowAGenerationAdvances",
           "sdlc.SdlcWords",
           "sdlc.AdvanceAGeneration",
-          "sdlc.TheRepository",
-          "sdlc.MainBranch",
           "sdlc.ApplyTheRepositorySettings",
           "sdlc.GraphPageSelectors",
           "sdlc.GraphPageOpening",
           "sdlc.ReadTheRepositorySettings"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The candidate engine is unknown",
+        "warning: To ship: The graph page is unknown",
+        "warning: To ship: What the scenarios run is measured is unknown",
+        "warning: To ship: The candidate plays the laws is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown",
+        "warning: To ship: The graph page opens is unknown"
+      ]
     },
     {
       "id": "sdlc.OneSiteFromTheGraphs",
       "kind": "adr",
       "title": "One site, made from the graphs",
-      "source": "src/sdlc.ts:773",
+      "source": "src/sdlc.ts:775",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14637,7 +14670,7 @@
       "id": "sdlc.OpeningTheGraphPage",
       "kind": "scenario",
       "title": "The graph page is opened as a person would",
-      "source": "src/sdlc.ts:374",
+      "source": "src/sdlc.ts:376",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14670,7 +14703,7 @@
       "id": "sdlc.OpenTheGraphPage",
       "kind": "entry",
       "title": "Open the graph page",
-      "source": "src/sdlc.ts:341",
+      "source": "src/sdlc.ts:343",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14701,7 +14734,7 @@
       "id": "sdlc.OurCommandsSettled",
       "kind": "scenario",
       "title": "Trame's settings, as std's commands read them",
-      "source": "src/sdlc.ts:918",
+      "source": "src/sdlc.ts:990",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14739,10 +14772,47 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.OurHistoryLinked",
+      "kind": "scenario",
+      "title": "Trame's history is read on GitHub",
+      "source": "src/sdlc.ts:971",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "earlier": "std/tooling.EarlierVersions",
+          "repository": "sdlc.TheRepository",
+          "main": "sdlc.MainBranch",
+          "layout": "conventions.Layout",
+          "posix": "std/system.Posix",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Trame's page links to one place, the commits of its repository's main branch that changed its documents",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurHistoryOnGitHub",
+      "kind": "binding",
+      "title": "Trame's history, on GitHub",
+      "source": "src/sdlc.ts:929",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.OurMachines",
       "kind": "decision",
       "title": "The machines Trame runs on",
-      "source": "src/sdlc.ts:192",
+      "source": "src/sdlc.ts:194",
       "fields": {
         "owner": "trame",
         "value": {
@@ -14763,8 +14833,8 @@
       "id": "sdlc.OurMachineSettings",
       "kind": "function",
       "title": "What the machine runs, for Trame",
-      "source": "src/sdlc.ts:205",
-      "status": "unknown",
+      "source": "src/sdlc.ts:207",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -14775,10 +14845,58 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.OurPageLinksItsHistory",
+      "kind": "adr",
+      "title": "Trame's page carries its day, and links to its history",
+      "source": "src/sdlc.ts:954",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Trame's exported page carried every date its graph changes at and the last days something was given: it reached 20 MB, and its artifact could no longer be published.",
+        "consequences": "The page weighs what one day weighs. Each commit of main keeps Trame's documents and graph as they were: the page links to the commits that changed them, and a generation is the commit that froze it.",
+        "rejected": {
+          "Every date in the page": "the page grows with the history, and a host refuses it past 16 MB",
+          "Its history on Trame's site": "the site would keep a copy of each day the repository keeps already"
+        }
+      },
+      "result": {
+        "adopted": "88ec0bdb"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurPlaceChosen",
+      "kind": "binding",
+      "title": "Where Trame is, on the machine",
+      "source": "src/sdlc.ts:941",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.OurPlaceOnGitHub",
+      "kind": "function",
+      "title": "Where Trame is on GitHub",
+      "source": "src/sdlc.ts:816",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "repository": "sdlc.TheRepository",
+          "main": "sdlc.MainBranch",
+          "layout": "conventions.Layout"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.OurPropagation",
       "kind": "function",
       "title": "How a version is carried across Trame's repository",
-      "source": "src/sdlc.ts:814",
+      "source": "src/sdlc.ts:827",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14801,7 +14919,7 @@
       "id": "sdlc.OurPullRequests",
       "kind": "function",
       "title": "How Trame's pull requests are opened",
-      "source": "src/sdlc.ts:801",
+      "source": "src/sdlc.ts:803",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14819,7 +14937,7 @@
       "id": "sdlc.OurSettingsInTheScenarios",
       "kind": "binding",
       "title": "Trame's settings in the scenarios",
-      "source": "src/sdlc.ts:903",
+      "source": "src/sdlc.ts:916",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14831,7 +14949,7 @@
       "id": "sdlc.OurSite",
       "kind": "function",
       "title": "How Trame's site is made",
-      "source": "src/sdlc.ts:696",
+      "source": "src/sdlc.ts:698",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14847,14 +14965,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:705, never the way not written)"
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: projects.find((p) => p.name === a.project)?.dir (src/sdlc.ts:707, never the way not written)"
       ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:461",
+      "source": "src/sdlc.ts:463",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -14865,13 +14983,13 @@
       "id": "sdlc.PlanRunsInTheEngine",
       "kind": "check",
       "title": "trame plan runs in the engine",
-      "source": "src/sdlc.ts:241",
+      "source": "src/sdlc.ts:243",
       "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "bd049bdf"
+        "code": "1666cb62"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -14881,7 +14999,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:442",
+      "source": "src/sdlc.ts:444",
       "fields": {
         "owner": "trame",
         "value": {
@@ -14916,7 +15034,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:484",
+      "source": "src/sdlc.ts:486",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -14935,7 +15053,7 @@
       "id": "sdlc.ReadTheRepositorySettings",
       "kind": "entry",
       "title": "Read the repository's settings",
-      "source": "src/sdlc.ts:528",
+      "source": "src/sdlc.ts:530",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -14965,7 +15083,7 @@
       "id": "sdlc.RepositoryProjects",
       "kind": "decision",
       "title": "The repository's projects",
-      "source": "src/sdlc.ts:643",
+      "source": "src/sdlc.ts:645",
       "fields": {
         "owner": "trame",
         "value": [
@@ -15057,7 +15175,7 @@
       "id": "sdlc.RepositoryProjectsAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, carried after the libraries it imports",
-      "source": "src/sdlc.ts:1039",
+      "source": "src/sdlc.ts:1111",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, carried after the libraries it imports",
@@ -15144,13 +15262,13 @@
       "id": "sdlc.RepositoryRead",
       "kind": "check",
       "title": "The repository is read from GitHub",
-      "source": "src/sdlc.ts:558",
+      "source": "src/sdlc.ts:560",
       "status": "unknown",
       "fields": {
         "owner": "trame"
       },
       "result": {
-        "code": "d921d931"
+        "code": "118be2e3"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -15160,7 +15278,7 @@
       "id": "sdlc.RepositoryScenarioData",
       "kind": "decision",
       "title": "The repository left by hand, in the scenario",
-      "source": "src/sdlc.ts:564",
+      "source": "src/sdlc.ts:566",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15186,7 +15304,7 @@
       "id": "sdlc.RepositorySet",
       "kind": "shipment",
       "title": "The repository as decided",
-      "source": "src/sdlc.ts:609",
+      "source": "src/sdlc.ts:611",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15256,14 +15374,15 @@
         ]
       },
       "diagnostics": [
-        "warning: To ship: The repository is read from GitHub is unknown"
+        "warning: To ship: The repository is read from GitHub is unknown",
+        "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
     {
       "id": "sdlc.RepositoryWorkOnAMachine",
       "kind": "binding",
       "title": "The repository's work on a machine",
-      "source": "src/sdlc.ts:867",
+      "source": "src/sdlc.ts:880",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15275,7 +15394,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:790",
+      "source": "src/sdlc.ts:792",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15299,7 +15418,7 @@
       "id": "sdlc.SdlcInMemory",
       "kind": "binding",
       "title": "The SDLC in memory",
-      "source": "src/sdlc.ts:261",
+      "source": "src/sdlc.ts:263",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -15311,7 +15430,7 @@
       "id": "sdlc.SdlcOnTheMachine",
       "kind": "binding",
       "title": "The SDLC on the machine",
-      "source": "src/sdlc.ts:179",
+      "source": "src/sdlc.ts:181",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15323,7 +15442,7 @@
       "id": "sdlc.SdlcWords",
       "kind": "catalog",
       "title": "What the programs of Trame's SDLC say",
-      "source": "src/sdlc.ts:310",
+      "source": "src/sdlc.ts:312",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -15334,7 +15453,7 @@
       "id": "sdlc.SettingsMode",
       "kind": "policy",
       "title": "How the repository is set",
-      "source": "src/sdlc.ts:601",
+      "source": "src/sdlc.ts:603",
       "fields": {
         "owner": "trame"
       },
@@ -15344,7 +15463,7 @@
       "id": "sdlc.SettingTheRepository",
       "kind": "scenario",
       "title": "The repository is set as the graph decides",
-      "source": "src/sdlc.ts:574",
+      "source": "src/sdlc.ts:576",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -15382,7 +15501,7 @@
       "id": "sdlc.SiteFiles",
       "kind": "artifact",
       "title": "The repository's site",
-      "source": "src/sdlc.ts:672",
+      "source": "src/sdlc.ts:674",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15390,7 +15509,7 @@
       },
       "result": {
         "path": "site",
-        "code": "7ab4871a"
+        "code": "7a624368"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -15400,7 +15519,7 @@
       "id": "sdlc.SiteMode",
       "kind": "policy",
       "title": "The way of the site",
-      "source": "src/sdlc.ts:728",
+      "source": "src/sdlc.ts:730",
       "fields": {
         "owner": "trame"
       },
@@ -15410,7 +15529,7 @@
       "id": "sdlc.SiteOfStd",
       "kind": "binding",
       "title": "The site Trame takes from std",
-      "source": "src/sdlc.ts:713",
+      "source": "src/sdlc.ts:715",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -15425,7 +15544,7 @@
       "id": "sdlc.SiteOnGitHub",
       "kind": "decision",
       "title": "When the site is made on GitHub",
-      "source": "src/sdlc.ts:743",
+      "source": "src/sdlc.ts:745",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15475,7 +15594,7 @@
       "id": "sdlc.SiteOnGitHubAmendment",
       "kind": "amendment",
       "title": "C7: libs/access is a project of the repository, whose graph the site exports",
-      "source": "src/sdlc.ts:1034",
+      "source": "src/sdlc.ts:1106",
       "fields": {
         "owner": "claude",
         "why": "C7: libs/access is a project of the repository, whose graph the site exports",
@@ -15507,7 +15626,7 @@
       "id": "sdlc.SiteOnPages",
       "kind": "shipment",
       "title": "The site on GitHub Pages",
-      "source": "src/sdlc.ts:735",
+      "source": "src/sdlc.ts:737",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15557,7 +15676,7 @@
       "id": "sdlc.SiteParts",
       "kind": "decision",
       "title": "What the repository's site holds",
-      "source": "src/sdlc.ts:681",
+      "source": "src/sdlc.ts:683",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15584,7 +15703,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "source": "src/sdlc.ts:759",
+      "source": "src/sdlc.ts:761",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15603,7 +15722,7 @@
       "id": "sdlc.TheEngine",
       "kind": "artifact",
       "title": "The engine",
-      "source": "src/sdlc.ts:419",
+      "source": "src/sdlc.ts:421",
       "status": "unknown",
       "fields": {
         "owner": "trame",
@@ -15612,7 +15731,7 @@
       },
       "result": {
         "path": "src",
-        "code": "4673563d"
+        "code": "9905dc1a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -15622,7 +15741,7 @@
       "id": "sdlc.TheRepository",
       "kind": "decision",
       "title": "Trame's repository",
-      "source": "src/sdlc.ts:520",
+      "source": "src/sdlc.ts:522",
       "fields": {
         "owner": "trame",
         "value": {
@@ -15635,7 +15754,7 @@
       "id": "sdlc.TrameSdlc",
       "kind": "component",
       "title": "Trame's SDLC",
-      "source": "src/sdlc.ts:166",
+      "source": "src/sdlc.ts:168",
       "fields": {
         "owner": "trame",
         "language": "typescript",
@@ -15649,8 +15768,8 @@
       "id": "sdlc.WhatTheMachineMustHave",
       "kind": "binding",
       "title": "What the machine must also have",
-      "source": "src/sdlc.ts:217",
-      "status": "unknown",
+      "source": "src/sdlc.ts:219",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "On 17 November a machine whose browsers had moved refused the check of the page, and trame doctor said nothing of it; the pull requests and the propagation need Git, and the engine's loader Node 22."
@@ -31507,6 +31626,76 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "sdlc.OurPlaceOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "std/repository.HistoryOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "std/tooling.EarlierVersions",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "sdlc.TheRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "sdlc.MainBranch",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "std/system.Posix",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurHistoryLinked",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurHistoryOnGitHub",
+      "to": "std/repository.HistoryOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurHistoryOnGitHub",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurHistoryOnGitHub",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurHistoryOnGitHub",
+      "to": "std/patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "sdlc.OurHistoryOnGitHub",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
       "from": "sdlc.OurMachineSettings",
       "to": "machine/machine.WhatTheMachineRuns",
       "kind": "implements"
@@ -31514,6 +31703,71 @@
     {
       "from": "sdlc.OurMachineSettings",
       "to": "sdlc.OurMachines",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurPageLinksItsHistory",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurPageLinksItsHistory",
+      "to": "sdlc.OurHistoryOnGitHub",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.OurPageLinksItsHistory",
+      "to": "sdlc.OurPlaceChosen",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.OurPageLinksItsHistory",
+      "to": "std/repository.HistoryWhereTheRepositoryKeepsIt",
+      "kind": "adopts"
+    },
+    {
+      "from": "sdlc.OurPlaceChosen",
+      "to": "sdlc.OurPlaceOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurPlaceChosen",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.OurPlaceChosen",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "sdlc.OurPlaceChosen",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurPlaceOnGitHub",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurPlaceOnGitHub",
+      "to": "std/repository.PlaceOnGitHubSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "sdlc.OurPlaceOnGitHub",
+      "to": "sdlc.TheRepository",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurPlaceOnGitHub",
+      "to": "sdlc.MainBranch",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurPlaceOnGitHub",
+      "to": "conventions.Layout",
       "kind": "deps"
     },
     {
@@ -31614,6 +31868,11 @@
     {
       "from": "sdlc.OurSettingsInTheScenarios",
       "to": "sdlc.OurSite",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.OurSettingsInTheScenarios",
+      "to": "sdlc.OurPlaceOnGitHub",
       "kind": "chooses"
     },
     {

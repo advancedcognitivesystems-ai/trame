@@ -790,6 +790,38 @@ TypeScript answers the check of branches by the engine's analysis (g155): what d
 - Released by: trame
 - Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
 
+<a id="R0_46_0"></a>
+
+### Version 0.46.0
+
+`R0_46_0` · `src/releases.ts:714`
+
+A project's history read where its repository keeps it: the extension point EarlierVersions, and HistoryOnGitHub with the place a project decides
+
+- Version: `0.46.0`
+- Released on: 10 December 2026
+- Fingerprint: `667919292095197f`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_46_1"></a>
+
+### Version 0.46.1
+
+`R0_46_1` · `src/releases.ts:727`
+
+HTML: where a link opens (target, _blank)
+
+- Version: `0.46.1`
+- Released on: 10 December 2026
+- Fingerprint: `976781c9c7a1f4ae`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Who calls, named once](product.md#CallersNamed), [Commands chosen, not written again](product.md#ChosenCommands), [A published value is cited, not copied](product.md#CitedNotCopied), [Known designs, named](product.md#KnownDesigns), [Ports of the platform, realized once](product.md#RealizedOnce), [Shared operations instead of literals](product.md#SharedOperations), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
 <a id="R0_5_0"></a>
 
 ### Version 0.5.0

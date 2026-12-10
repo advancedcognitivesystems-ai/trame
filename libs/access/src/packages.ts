@@ -17,7 +17,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "16
  * The standard library: the caller of a request and its scope (std 0.42.0's access), HTTP's statuses and headers, the
  * clock, the measures, the patterns.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.45.0", joins: "library", from: "path", at: "../../std/releases/0.45.0", serves: [CallersKnown] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.46.1", joins: "library", from: "path", at: "../../std/releases/0.46.1", serves: [CallersKnown] })
 
 /**
  * The library of data

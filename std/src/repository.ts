@@ -14,6 +14,7 @@ import { Texts, ValueTypes, Counts } from "./algebra"
 import { TextFile } from "./text"
 import { RealizedOnce, CitedNotCopied } from "./product"
 import { Sha256 } from "./algorithms"
+import { EarlierVersions } from "./tooling"
 
 // The settings of a repository on GitHub, as a project's graph decides them: its main branch receives nothing but pull
 // requests, which pass the checks the graph names and as many approvals as it says; GitHub may merge one once it holds,
@@ -936,4 +937,69 @@ export const RunsBroughtBack = adr({
   },
   serves: [RealizedOnce],
   appliedBy: [EvidenceArtefacts, Runs, GitHubCliRuns, RunsKept, RunsInMemory],
+})
+
+// A project's history on GitHub (std 0.46.0): an exported page carries its day only; the days and versions before are
+// the commits of its repository, each of which keeps the documents and the graph as they were.
+
+/** Where a project is on GitHub: its repository (owner/name), the branch its versions reach, the path of its documents. */
+export interface PlaceOnGitHub {
+  readonly repository: string
+  readonly branch: string
+  readonly path: string
+}
+
+/**
+ * Where a project is on GitHub
+ * What a project decides when its history is read on GitHub: its repository, the branch its versions merge into, the
+ * directory of its documents in the repository.
+ */
+export const PlaceOnGitHubSettings = port<PlaceOnGitHub>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * GitHub's history of a path
+ * GitHub's site shows the commits of a branch that changed a path (the history of a file or a directory), each a link
+ * to the repository as that commit left it.
+ */
+export const GitHubCommitsOfAPath = standard({
+  owner: "trame",
+  serves: [CitedNotCopied],
+  source: "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
+  url: "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views",
+  constants: {
+    site: { value: "https://github.com", meaning: "GitHub's site, before the repository's owner and name" },
+    name: { value: "GitHub", meaning: "What the place is called" },
+    commits: { value: "commits", meaning: "After the repository, before the branch: the commits of the branch" },
+    separator: { value: "/", meaning: "Between the steps of an address" },
+  },
+})
+
+/**
+ * A project's history on GitHub
+ * The place an exported page links to for its earlier days and versions: the commits of the project's branch that
+ * changed its documents, on GitHub's site.
+ */
+export const HistoryOnGitHub = fn({
+  owner: "trame", implements: [EarlierVersions], serves: [RealizedOnce],
+  deps: { place: PlaceOnGitHubSettings, github: GitHubCommitsOfAPath },
+  body: ({ place, github }) => ({
+    where: () => ({ url: [github.site, place.repository, github.commits, place.branch, place.path].join(github.separator), name: github.name }),
+  }),
+})
+
+/**
+ * A page carries its day; its history is where the repository keeps it
+ * An exported page carries the day it was exported; its earlier days and versions are read where the project's
+ * repository keeps them, which the page links to (std 0.46.0).
+ */
+export const HistoryWhereTheRepositoryKeepsIt = adr({
+  owner: "trame",
+  context: "An exported page carried each date its graph changes at and the last days something was given, each compiled and packed: Trame's reached 20 MB, more than a hosted page holds. A repository already keeps each of those days whole: a commit keeps the documents and the graph as they were.",
+  consequences: "Each add-on of EarlierVersions a project chooses gives a place the page links to. On GitHub, HistoryOnGitHub gives the commits of the project's branch that changed its documents, from where the project says it is (PlaceOnGitHubSettings). Another forge is one more add-on.",
+  rejected: {
+    "Every date packed in the page": "the page grows with the history, and compiles the graph again at each date it carries",
+    "Each day's documents published beside the page": "a second store of what the repository already keeps",
+  },
+  serves: [RealizedOnce],
+  appliedBy: [EarlierVersions, PlaceOnGitHubSettings, HistoryOnGitHub],
 })

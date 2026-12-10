@@ -11,8 +11,8 @@
 | warning | `branch-untested` | 12 branches the scenarios do not run each way: play the case that takes the way left: (n.result as { derived?: { node: string }[] } \| undefined)?.derived (src/code/comparison.ts:53, never run), e.from === n.id (src/code/comparison.ts:54, never run), n.diagnostics (src/code/comparison.ts:60, never the way at line 60), b.diagnostics (src/code/comparison.ts:61, never the way at line 61), x.fields \|\| x.result (src/code/comparison.ts:80, never the way not written), !hasIssue.has(key(i)) (src/code/comparison.ts:86, never the way at line 86), i.node === undefined (src/code/comparison.ts:89, never run), touched.has(s) (src/code/comparison.ts:93, never run), o.get(s) (src/code/comparison.ts:93, never run), nodes.get(id)?.title (src/code/comparison.ts:101, never the way at line 101), i.node === undefined (src/code/comparison.ts:103, never run), nodes.get(id)?.title (src/code/comparison.ts:117, never run) | [Two builds compared](#BuildComparison) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: b.asked (src/code/coverage.ts:21, never run) | [Coverage](#Coverage) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/dev.ts:20, never the way at line 20), asked === undefined \|\| asked === true (src/code/dev.ts:22, never the way at line 22), url === service.events (src/code/dev.ts:113, never the way not written) | [Dev](#Dev) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:11, never the way at line 11), given?.file (src/code/export.ts:15, never the way not written) | [Export](#Export) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:26, never run), historyOnly (src/code/payload.ts:27, never the way at line 27) | [Payload](#Payload) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:12, never the way at line 12), given?.file (src/code/export.ts:16, never the way not written) | [Export](#Export) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:24, never run), historyOnly (src/code/payload.ts:25, never the way at line 25) | [Payload](#Payload) | to be assigned |  |
 | warning | `branch-untested` | 11 branches the scenarios do not run each way: play the case that takes the way left: next.nodes.find((n) => n.ref === ref)?.title ?? prev.nodes.find((n) => n.ref === ref)?.title (src/code/differences.ts:19, never the way at line 19), !before.has(r) (src/code/differences.ts:25, never the way at line 25), r in prev.state.statuses && old !== s (src/code/differences.ts:30, never the way at line 31), old (src/code/differences.ts:32, never run), s (src/code/differences.ts:33, never run), !oldIssues.has(i.key) (src/code/differences.ts:40, never the way at line 40), i.owner (src/code/differences.ts:40, never run), !newIssues.has(i.key) (src/code/differences.ts:43, never the way at line 43), !o (src/code/differences.ts:49, never run), o.outcome !== r.outcome \|\| o.applied.join() !== r.applied.join() (src/code/differences.ts:50, never run), r.outcome === ResolutionOutcome.contested (src/code/differences.ts:53, never run) | [What the last change changed](#PayloadDifferences) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body?.arguments (src/code/view.ts:10, never the way at line 10), view (src/code/view.ts:12, never the way at line 12) | [View](#View) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: a.refused (src/code/view-refused.ts:15, never the way at line 18, 19, never the way not written), a.view (src/code/view-refused.ts:18, never run), a.asked (src/code/view-refused.ts:18, never run) | [Why a view gives no document, said](#ViewRefused) | to be assigned |  |
@@ -23,7 +23,7 @@
 
 ### Debouncing of saves
 
-`DevDebounce` · `src/commands.ts:290`
+`DevDebounce` · `src/commands.ts:304`
 
 In trame dev, saves close together trigger a single recompilation. In milliseconds.
 
@@ -37,7 +37,7 @@ In trame dev, saves close together trigger a single recompilation. In millisecon
 
 ### The port of trame dev
 
-`DevPort` · `src/commands.ts:284`
+`DevPort` · `src/commands.ts:298`
 
 Where the page of trame dev is served on the machine, unless the line says another.
 
@@ -50,7 +50,7 @@ Where the page of trame dev is served on the machine, unless the line says anoth
 
 ### The language the commands speak
 
-`WordsLanguage` · `src/commands.ts:47`
+`WordsLanguage` · `src/commands.ts:49`
 
 British English, the language Trame's engine and its documents speak: what a command says sits beside what the engine and the views say, at the same terminal.
 
@@ -63,13 +63,37 @@ British English, the language Trame's engine and its documents speak: what a com
 - Language of: [What the commands say](#CommandWords), [What the scenarios check](scenarios.md#ScenarioWords)
 - Used by: [What the commands say](#CommandWords)
 
+## Architecture decision
+
+<a id="ExportedForItsDay"></a>
+
+### An exported page carries its day
+
+`ExportedForItsDay` · `src/commands.ts:355` · status: **held**
+
+An exported page carries the project at the day its line says, and links to where its earlier days and versions are read (0.9.0); trame dev, on a machine, still offers every date the graph changes at.
+
+Context: An exported page carried each date its graph changes at and the last days something was given, each compiled in a fresh process of the engine and packed: Trame's reached 20 MB, more than a hosted page holds.
+
+Consequences: trame export renders the project of the command at its day, once (RenderedPayload, which trame payload uses too), and the page links to each place an add-on of std's EarlierVersions gives, as the project chooses. A page made for every date is trame dev's, on a machine.
+
+| Rejected | Why |
+|---|---|
+| Every date packed in the page | the page grows with the history, and compiles the graph again at each date it carries |
+| Fewer documents on each date | a day of history already carried only its documents and figures, and the page still weighed more than a host takes |
+
+- Decided by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applied by: [Export](#Export), [The graph rendered for a page](#RenderedPayload)
+- Adopts: [A page carries its day; its history is where the repository keeps it](../.trame/std/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
+
 ## Component
 
 <a id="Commands"></a>
 
 ### The library's commands
 
-`Commands` · `src/commands.ts:36`
+`Commands` · `src/commands.ts:38`
 
 The component whose entry points are the commands the library offers: a program's command line, whose first argument names the command. It names no environment: a project assembles it where its choice holds, in the engine's process.
 
@@ -87,7 +111,7 @@ The component whose entry points are the commands the library offers: a program'
 
 ### Two builds compared
 
-`BuildComparison` · `src/commands.ts:148` · status: **held**
+`BuildComparison` · `src/commands.ts:150` · status: **held**
 
 The nodes added and removed, the statuses that change, the nodes whose fields, result or edges change, the issues raised and resolved, the shipments whose obligations are touched; then said line by line, with the title and the kind of each node as either build knows it.
 
@@ -108,7 +132,7 @@ The scenarios run 2 of the 14 branches they measure each way.
 
 ### What the last change changed
 
-`PayloadDifferences` · `src/commands.ts:262` · status: **held**
+`PayloadDifferences` · `src/commands.ts:264` · status: **held**
 
 Between two payloads of the same day, compiled one after the other: the nodes added and removed, the statuses that change, the issues raised and resolved, the overlaps new or settled differently; a document the page announces, or nothing when nothing changed. Pure: trame dev uses it, the engine's own too until it leaves.
 
@@ -126,11 +150,27 @@ The scenarios run 2 of the 13 branches they measure each way.
 - Used by: [Dev](#Dev), [A payload of the graph](scenarios.md#PayloadOfTheSmallProject)
 - Verified by: [A payload of the graph](scenarios.md#PayloadOfTheSmallProject)
 
+<a id="RenderedPayload"></a>
+
+### The graph rendered for a page
+
+`RenderedPayload` · `src/commands.ts:287` · status: **held**
+
+The project at its day as a page receives it, each document rendered for files, for the terminal and for the page, by libs/documents in each audience's syntax: what trame payload answers, and what an exported page carries (0.9.0).
+
+- Owner: trame
+- Parameters: `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `printed` ← [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering) · `page` ← [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering)
+- Body: `./code/rendered-payload.ts` (typescript)
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Used by: [Export](#Export), [Payload](#Payload)
+- Applies: [An exported page carries its day](#ExportedForItsDay)
+- Verified by: [A page exported](scenarios.md#PageExported)
+
 <a id="SameAsToday"></a>
 
 ### A date's documents as today's
 
-`SameAsToday` · `src/commands.ts:274` · status: **held**
+`SameAsToday` · `src/commands.ts:276` · status: **held**
 
 The documents of another date that are today's but for the date of the graph: a page of several dates carries them once, on today's, which it moves back to their date. The engine's own payload uses it too until it leaves.
 
@@ -144,7 +184,7 @@ The documents of another date that are today's but for the date of the graph: a 
 
 ### Why a view gives no document, said
 
-`ViewRefused` · `src/commands.ts:206` · status: **held**
+`ViewRefused` · `src/commands.ts:208` · status: **held**
 
 The reason the engine's API gives (no view of that name, no such node or module, a view that does not apply to the node), in the words of the commands: the library's view and the engine's own say it alike.
 
@@ -167,7 +207,7 @@ The scenarios run 0 of the 3 branches they measure each way.
 
 ### Build
 
-`Build` · `src/commands.ts:178` · status: **held**
+`Build` · `src/commands.ts:180` · status: **held**
 
 trame build [--at <date>]: the documents of the project at hand written for people, its graph for tools and agents. The engine runs the views at the day the line says: each document a view writes as a file is written in the syntax of files (libs/documents), with where each card is; graph.json and snapshot.json as the engine gives them; the summary printed in the syntax of the terminal; then the files written, named.
 
@@ -194,7 +234,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### Coverage
 
-`Coverage` · `src/commands.ts:242` · status: **held**
+`Coverage` · `src/commands.ts:244` · status: **held**
 
 trame coverage --by <actor> [--at <date>]: what the scenarios of the project at hand run, measured by the engine in a process of its own (V8 counts it from its start; a build counts nothing), then recorded as the evidence of the actor who asks, which every build reads while the code is as it was measured (0.8.0, on g158). It says how many nodes it measured and where it recorded them, then, node by node, the branches the project asks to be run each way that the scenarios do not.
 
@@ -226,7 +266,7 @@ The scenarios run 3 of the 7 branches they measure each way.
 
 ### Dev
 
-`Dev` · `src/commands.ts:340` · status: **held**
+`Dev` · `src/commands.ts:375` · status: **held**
 
 trame dev [--port <port>]: the page served, the project compiled at each date in a fresh process, again at each save after a pause, the open page told on a stream of events; a compilation refused keeps the last valid graph. The page may amend a chosen value: the engine prepares the amendment and records it, unless it is refused or only previewed; and give evidence on a check by hand, a review or an adoption, which the engine records as trame evidence does.
 
@@ -244,7 +284,7 @@ Triggered by `command dev`
 The scenarios run 4 of the 17 branches they measure each way.
 
 - Owner: trame
-- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `page` ← [Page](../.trame/documents/docs/page.md#Page) · `rendering` ← [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering) · `differences` ← [What the last change changed](#PayloadDifferences) · `service` ← [What trame dev serves](../.trame/documents/docs/page.md#DevService) · `port` ← [The port of trame dev](#DevPort) · `debounce` ← [Debouncing of saves](#DevDebounce) · `server` ← [Serving HTTP](../.trame/std/docs/running.md#HttpServing) · `waiting` ← [Timers](../.trame/std/docs/running.md#Waiting) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `printing` ← [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `media` ← [Media types](../.trame/std/docs/web.md#MediaTypes) · `events` ← [Server-sent events](../.trame/std/docs/web.md#ServerSentEvents) · `node` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `uri` ← [URI](../.trame/std/docs/web.md#Uri) · `codeLines` ← [Code lines](../.trame/documents/docs/text.md#CodeLines) · `dates` ← [Dates](../.trame/documents/docs/language.md#Dates) · `lists` ← [Lists](../.trame/documents/docs/language.md#Lists) · `language` ← [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
+- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `page` ← [Page](../.trame/documents/docs/page.md#Page) · `rendering` ← [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering) · `differences` ← [What the last change changed](#PayloadDifferences) · `service` ← [What trame dev serves](../.trame/documents/docs/page.md#DevService) · `port` ← [The port of trame dev](#DevPort) · `debounce` ← [Debouncing of saves](#DevDebounce) · `earlier` ← [Where the earlier versions are read](../.trame/std/docs/tooling.md#EarlierVersions) · `server` ← [Serving HTTP](../.trame/std/docs/running.md#HttpServing) · `waiting` ← [Timers](../.trame/std/docs/running.md#Waiting) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `printing` ← [Printing as it goes](../.trame/std/docs/running.md#LinesPrinted) · `http` ← [HTTP](../.trame/std/docs/web.md#Http) · `media` ← [Media types](../.trame/std/docs/web.md#MediaTypes) · `events` ← [Server-sent events](../.trame/std/docs/web.md#ServerSentEvents) · `node` ← [Node.js events](../.trame/std/docs/system.md#NodeEvents) · `uri` ← [URI](../.trame/std/docs/web.md#Uri) · `codeLines` ← [Code lines](../.trame/documents/docs/text.md#CodeLines) · `dates` ← [Dates](../.trame/documents/docs/language.md#Dates) · `lists` ← [Lists](../.trame/documents/docs/language.md#Lists) · `language` ← [The language of the documents](../.trame/documents/docs/language.md#DocumentLanguage) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `sequences` ← [Sequences](../.trame/std/docs/algebra.md#Sequences) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/dev.ts` (typescript)
 - Effects: asynchronous, network, read, terminal, time
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
@@ -258,9 +298,9 @@ The scenarios run 4 of the 17 branches they measure each way.
 
 ### Export
 
-`Export` · `src/commands.ts:320` · status: **held**
+`Export` · `src/commands.ts:334` · status: **held**
 
-trame export [file] [--fragment]: a page a browser opens as it is, the project compiled at each date it offers (in a fresh process, with its history), packed in it; its program the engine's, bundled. Without a skeleton with --fragment, for a host that gives its own.
+trame export [file] [--fragment]: a page a browser opens as it is, the project at the day its line says packed in it (since 0.9.0, that day only), with a link to each place its earlier days and versions are read at, as the project's choice says; its program the engine's, bundled. Without a skeleton with --fragment, for a host that gives its own.
 
 Triggered by `command export`
 
@@ -272,21 +312,21 @@ Triggered by `command export`
 |---|---|
 | `fragment` | without the skeleton of a document, for a host that gives its own |
 
-3 branches:
+2 branches:
 
 - Data: 2
-- Answer: 1
 
-The scenarios run 0 of the 3 branches they measure each way.
+The scenarios run 0 of the 2 branches they measure each way.
 
 - Owner: trame
-- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `page` ← [Page](../.trame/documents/docs/page.md#Page) · `packing` ← [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
+- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `files` ← [Project files](../.trame/std/docs/tooling.md#Files) · `page` ← [Page](../.trame/documents/docs/page.md#Page) · `packing` ← [Packing the graph](../.trame/documents/docs/page.md#GraphPacking) · `rendered` ← [The graph rendered for a page](#RenderedPayload) · `earlier` ← [Where the earlier versions are read](../.trame/std/docs/tooling.md#EarlierVersions) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `say` ← [What the commands say](#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
 - Body: `./code/export.ts` (typescript)
-- Effects: asynchronous, read, write
+- Effects: asynchronous, read, time, write
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Part of: [The library's commands](#Commands)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
 - Chosen by: [What the libraries offer, taken: CommandsOnAMachine](../.trame/ci/docs/taken.md#CommandsTaken), [The commands on a machine](compositions.md#CommandsOnAMachine), [What the libraries offer, taken: CommandsOnAMachine](../.trame/documents/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/judgment/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](../.trame/std/docs/taken.md#CommandsTaken), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Applies: [An exported page carries its day](#ExportedForItsDay)
 - Verified by: [A page exported](scenarios.md#PageExported)
 - Used by: [A page exported](scenarios.md#PageExported)
 
@@ -294,7 +334,7 @@ The scenarios run 0 of the 3 branches they measure each way.
 
 ### Payload
 
-`Payload` · `src/commands.ts:299` · status: **held**
+`Payload` · `src/commands.ts:313` · status: **held**
 
 trame payload [--all] [--history]: the project at hand in the intermediate format, at the day its line says, each document rendered for files, for the terminal and for the page, by libs/documents in each audience's syntax; with --all, at each date a page offers too, a document as today's carried once; with --history, the last days something was given. What trame export and trame dev compile in a fresh process.
 
@@ -313,7 +353,7 @@ Triggered by `command payload`
 The scenarios run 2 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `written` ← [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering) · `printed` ← [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering) · `page` ← [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering) · `same` ← [A date's documents as today's](#SameAsToday) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
+- Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `rendered` ← [The graph rendered for a page](#RenderedPayload) · `same` ← [A date's documents as today's](#SameAsToday) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus)
 - Body: `./code/payload.ts` (typescript)
 - Effects: asynchronous, read
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
@@ -327,7 +367,7 @@ The scenarios run 2 of the 5 branches they measure each way.
 
 ### Plan
 
-`Plan` · `src/commands.ts:162` · status: **held**
+`Plan` · `src/commands.ts:164` · status: **held**
 
 trame plan [--at <date>]: what a build would change, written nowhere. The project at hand, compiled by the engine at the day its line says, is compared with graph.json, the last build: the nodes added and removed, the statuses that change, the nodes otherwise changed, the issues raised and resolved, then the shipments touched. Without a build to compare with, it says so.
 
@@ -354,7 +394,7 @@ The scenarios run 2 of the 2 branches they measure each way.
 
 ### Snapshot
 
-`Snapshot` · `src/commands.ts:192` · status: **held**
+`Snapshot` · `src/commands.ts:194` · status: **held**
 
 trame snapshot [--at <date>]: snapshot.json, the graph in force for agents, at the day the line says; then the documents of the snapshot's view, written in the syntax of files, and the files written, named.
 
@@ -381,7 +421,7 @@ The scenarios run 1 of the 1 branch they measure each way.
 
 ### View
 
-`View` · `src/commands.ts:219` · status: **held**
+`View` · `src/commands.ts:221` · status: **held**
 
 trame view <view> [node|module] [--at <date>]: one view of the project at hand, at the day the line says, which the engine runs; a view of a node or of a module is given its name. It answers the view's document, written in the format the line names (std's --format: text, Markdown with where each card is, JSON); or why there is none.
 
@@ -415,7 +455,7 @@ The scenarios run 1 of the 3 branches they measure each way.
 
 ### What the commands say
 
-`CommandWords` · `src/commands.ts:56`
+`CommandWords` · `src/commands.ts:58`
 
 <details><summary>The messages, in code</summary>
 
@@ -469,8 +509,8 @@ The scenarios run 1 of the 3 branches they measure each way.
         `${condition} (${file}:${line}): ${never ? "never run" : [...(left.length ? [`never the way at line ${left.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", ")}`,
       /** What a snapshot wrote, and the day of the graph it took. */
       snapshotTaken: (date: string, files: readonly string[]) => `snapshot of ${date} · written: ${files.join(", ")}`,
-      /** What an export wrote: how many dates its page offers, and where it went (0.5.0). */
-      exported: (dates: number, file: string) => `export · ${plural(dates, { one: "date", other: "dates" })} · written: ${file}`,
+      /** What an export wrote: the day its page carries, and where it went (0.9.0). */
+      exported: (day: string, file: string) => `export of ${day} · written: ${file}`,
       // What trame dev prints while it follows the project (0.5.0, the engine's before).
       listening: (program: string, address: string, date: string) => `${program} dev · ${address} · graph of ${date}`,
       /** What the stream of compilations says first, as a comment. */

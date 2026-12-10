@@ -16,7 +16,7 @@ export const Language = pkg({ owner: "trame", packageName: "trame", version: "16
  * The library the judgment is written with: the operations its bodies share, the patterns its choices follow, the
  * standards its seal cites.
  */
-export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.45.0", joins: "library", at: "../../std/releases/0.45.0", serves: [VersionsThatHold] })
+export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version: "0.46.1", joins: "library", at: "../../std/releases/0.46.1", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration
@@ -41,10 +41,10 @@ export const People = pkg({
  * commands
  * The commands every project runs, which the library takes.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.8.1", joins: "library", at: "../commands/releases/0.8.1", serves: [VersionsThatHold] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.9.0", joins: "library", at: "../commands/releases/0.9.0", serves: [VersionsThatHold] })
 
 /**
  * documents
  * The documents' renderers and page, which the library takes.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.7.0", joins: "library", at: "../documents/releases/0.7.0", serves: [VersionsThatHold] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.8.0", joins: "library", at: "../documents/releases/0.8.0", serves: [VersionsThatHold] })

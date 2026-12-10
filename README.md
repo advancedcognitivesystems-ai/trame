@@ -13,7 +13,7 @@ capability therefore exists only if it is written in the graph, and serves only 
 npm install
 ./trame.sh build                                   # the generation trame.json pins builds Trame's documents (docs/)
 ./trame.sh advance --by <name>                     # it assembles the described engine and checks it (≈ 20 min); --promote "…" freezes it
-./trame.sh export trame-by-trame.html              # the page of Trame's graph, every date included
+./trame.sh export trame-by-trame.html              # the page of Trame's graph today, linked to its history on GitHub
 ./trame.sh manifest && npm install                 # writes package.json from the graph's packages, the language's and libraries' names, then installs them
 mkdir garden && cd garden && ../trame.sh init "Garden" --by me   # starts a project: trame.json, src/product.ts, AGENTS.md and the skill, package.json
 cd std && ../trame.sh release 0.1.0 "…" --by me    # ships a version of the standard library through its graph, then freezes it
@@ -634,7 +634,10 @@ today judges evidence as it was given: the code and the engine of that day are n
 held then (judged against today's code, every past day of Trame showed its shipment unknown). A document that differs
 from today's only by the date of the graph is carried once and moved to its date by the page; a day of history carries
 its documents and figures, not the views of each node, the snapshot nor the outputs for tools: the page of Trame's
-graph went from 7.7 MB for two dates to about 6 for seven. The view **journal** (`docs/journal.md`) tells the project's history day by day: the versions
+graph went from 7.7 MB for two dates to about 6 for seven, then reached 20 MB with Trame's history. Since commands
+0.9.0 (10 December) an exported page carries its day only, about 6 MB: each commit of main keeps the documents and the
+graph as they were, and the page links to the commits that changed them (std's extension point `EarlierVersions`,
+`HistoryOnGitHub` with the place a project decides); `trame dev` still offers every date. The view **journal** (`docs/journal.md`) tells the project's history day by day: the versions
 released, and each piece of evidence with the node it is about and who gave it.
 
 The programs of the SDLC are code like the product's: a component of the project whose entry points use the ports of

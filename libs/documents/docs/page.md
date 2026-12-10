@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of a narrow screen](#NarrowScreenStyle) | trame |  |
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of the page](#PageStyle) | trame |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:81, never the way at line 81), missing.length (src/code/page/page.ts:95, never the way at line 95) | [Page](#Page) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:84, never the way at line 84), missing.length (src/code/page/page.ts:98, never the way at line 98), o.earlier (src/code/page/page.ts:103, never the way at line 103) | [Page](#Page) | to be assigned |  |
 
 ## Vocabulary
 
@@ -18,7 +18,7 @@
 
 ### The renderings of a document
 
-`RenderingModes` · `src/page.ts:52`
+`RenderingModes` · `src/page.ts:66`
 
 The page shows a document in one of three renderings; the first is shown first. Its style sheet and its script know them by these words: the script is typed by them, so a word changed here stops it from compiling.
 
@@ -37,7 +37,7 @@ The page shows a document in one of three renderings; the first is shown first. 
 
 ### Banner
 
-`Banner` · `src/page.ts:470` · status: **held**
+`Banner` · `src/page.ts:497` · status: **held**
 
 Where the script tells the last change, in trame dev: hidden until there is one.
 
@@ -58,7 +58,7 @@ Section: Main area
 
 ### Brand
 
-`Brand` · `src/page.ts:294` · status: **held**
+`Brand` · `src/page.ts:308` · status: **held**
 
 At the top of the side bar: the logo, the name of the program that writes the page and its subtitle.
 
@@ -84,7 +84,7 @@ Section: Side bar
 
 ### State of the compilation
 
-`CompilationState` · `src/page.ts:328` · status: **held**
+`CompilationState` · `src/page.ts:342` · status: **held**
 
 Where the script tells whether the graph compiled, and when.
 
@@ -105,7 +105,7 @@ Section: Side bar
 
 ### Dates
 
-`DatePicker` · `src/page.ts:344` · status: **held**
+`DatePicker` · `src/page.ts:358` · status: **held**
 
 The dates the graph can be read at: a label, then the group of buttons the script writes, one per date, and a note on what a date shows.
 
@@ -118,7 +118,8 @@ Section: Side bar
 
 | Input | Writes | Checked |
 |---|---|---|
-| `"Graph in force on"` | `["<div>","  <p class=\"label\" id=\"dates-label\">Graph in force on</p>","  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","  <div class=\"date-note\" id=\"date-note\"></div>","</div>"]` | held, read as HTML markup |
+| `"Graph in force on", {"said":"Earlier days and versions:","places":[]}` | `["<div>","  <p class=\"label\" id=\"dates-label\">Graph in force on</p>","  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","  <div class=\"date-note\" id=\"date-note\"></div>","</div>"]` | held, read as HTML markup |
+| `"Graph in force on", {"said":"Earlier days and versions:","places":[{"url":"https://github.com/owner/project/commits/main/docs","name":"GitHub"}]}` | `["<div>","  <p class=\"label\" id=\"dates-label\">Graph in force on</p>","  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","  <div class=\"date-note\" id=\"date-note\"></div>","  <p class=\"date-note\">Earlier days and versions: <a href=\"https://github.com/owner/project/commits/main/docs\" target=\"_blank\">GitHub</a></p>","</div>"]` | held, read as HTML markup |
 
 - Owner: trame
 - Parameters: `standard` ← [The page](#ThePage) · `regions` ← [Regions of the page](#PageRegions) · `html` ← [HTML](../.trame/std/docs/html.md#Html) · `aria` ← [WAI-ARIA](../.trame/std/docs/html.md#Aria) · `block` ← [Element over several lines](html.md#HtmlBlock) · `element` ← [HTML element](html.md#HtmlElement) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
@@ -131,7 +132,7 @@ Section: Side bar
 
 ### Head of the document
 
-`DocumentHead` · `src/page.ts:513` · status: **held**
+`DocumentHead` · `src/page.ts:540` · status: **held**
 
 Where the script writes the path of the document and the date of the graph; then the choice of rendering.
 
@@ -158,7 +159,7 @@ Section: Main area
 
 ### Document picker
 
-`DocumentPicker` · `src/page.ts:394` · status: **held**
+`DocumentPicker` · `src/page.ts:421` · status: **held**
 
 On small screens, in place of the navigation: a labelled select, where the script writes an option per document.
 
@@ -186,7 +187,7 @@ Section: Side bar
 
 ### Arrowheads of the figures
 
-`FigureMarkers` · `src/page.ts:582` · status: **held**
+`FigureMarkers` · `src/page.ts:609` · status: **held**
 
 The ends of the edges, defined once in the page, each under its identifier, in a drawing that takes no room: every figure refers to them. One per stroke of an edge: the base, the accent of a winner, the bad of what is discarded, the warning of what is contested.
 
@@ -207,7 +208,7 @@ Section: Figures
 
 ### Fonts
 
-`FontLinks` · `src/page.ts:773` · status: **held**
+`FontLinks` · `src/page.ts:800` · status: **held**
 
 The connections to the origins of the fonts, opened before they are asked, then the style sheet that declares them. The files of fonts are fetched without credentials, as fonts always are: the connection opened beforehand must be one without credentials too.
 
@@ -237,7 +238,7 @@ Section: 4.6.7.11 Link type preconnect; 4.6.7.17 Link type stylesheet; 2.5.4 COR
 
 ### Logo
 
-`Logo` · `src/page.ts:249` · status: **held**
+`Logo` · `src/page.ts:263` · status: **held**
 
 The brand drawn as a weave: three threads of warp, in the accent colour, and two threads of weft (trame, in French), in the colour of the text, broken where they pass under the warp; on a soft accent square with rounded corners. Decoration: assistive technologies skip it.
 
@@ -268,7 +269,7 @@ Section: Brand
 
 ### Main area
 
-`MainArea` · `src/page.ts:545` · status: **held**
+`MainArea` · `src/page.ts:572` · status: **held**
 
 The banner, the head of the document, then the document, which the script writes.
 
@@ -281,7 +282,7 @@ Section: Main area
 
 | Input | Writes | Checked |
 |---|---|---|
-| `{"program":"trame","subtitle":"graph","dates":"Dates","navigation":"Views","document":"Document","rendering":"Rendering","renderings":["Rendered","Markdown","Text"]}` | `["<main>","  <div class=\"banner\" id=\"banner\" hidden></div>","  <header class=\"doc-head\">","    <div class=\"path\" id=\"doc-path\"></div>","    <div class=\"toggle\" id=\"toggle\" role=\"group\" aria-label=\"Rendering\">","      <button type=\"button\" id=\"view-rendered\" aria-pressed=\"true\">Rendered</button>","      <button type=\"button\" id=\"view-markdown\" aria-pressed=\"false\">Markdown</button>","      <button type=\"button\" id=\"view-text\" aria-pressed=\"false\">Text</button>","    </div>","  </header>","  <article class=\"doc\" id=\"doc\"></article>","</main>"]` | held, read as HTML markup |
+| `{"program":"trame","subtitle":"graph","dates":"Dates","earlier":{"said":"Earlier:","places":[]},"navigation":"Views","document":"Document","rendering":"Rendering","renderings":["Rendered","Markdown","Text"]}` | `["<main>","  <div class=\"banner\" id=\"banner\" hidden></div>","  <header class=\"doc-head\">","    <div class=\"path\" id=\"doc-path\"></div>","    <div class=\"toggle\" id=\"toggle\" role=\"group\" aria-label=\"Rendering\">","      <button type=\"button\" id=\"view-rendered\" aria-pressed=\"true\">Rendered</button>","      <button type=\"button\" id=\"view-markdown\" aria-pressed=\"false\">Markdown</button>","      <button type=\"button\" id=\"view-text\" aria-pressed=\"false\">Text</button>","    </div>","  </header>","  <article class=\"doc\" id=\"doc\"></article>","</main>"]` | held, read as HTML markup |
 
 - Owner: trame
 - Parameters: `standard` ← [The page](#ThePage) · `regions` ← [Regions of the page](#PageRegions) · `html` ← [HTML](../.trame/std/docs/html.md#Html) · `block` ← [Element over several lines](html.md#HtmlBlock) · `element` ← [HTML element](html.md#HtmlElement) · `banner` ← [Banner](#Banner) · `head` ← [Head of the document](#DocumentHead) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
@@ -294,7 +295,7 @@ Section: Main area
 
 ### Rules of a narrow screen
 
-`NarrowScreenRule` · `src/page.ts:752` · status: **held**
+`NarrowScreenRule` · `src/page.ts:779` · status: **held**
 
 The rules that apply below a width, in a media rule on the width of the viewport: a media query cannot read a variable, so the width is written in it.
 
@@ -320,7 +321,7 @@ Section: Style
 
 ### Navigation
 
-`Navigation` · `src/page.ts:376` · status: **held**
+`Navigation` · `src/page.ts:403` · status: **held**
 
 Where the script writes a button per document and per view.
 
@@ -345,7 +346,7 @@ Section: Side bar
 
 ### Document of the page
 
-`PageDocument` · `src/page.ts:831` · status: **held**
+`PageDocument` · `src/page.ts:858` · status: **held**
 
 The page as a document of its own: the DOCTYPE, the root element in the language of the page, a head (the encoding, the viewport, the host's fit, the title, the fonts, the style), a body (the shell, the scripts). As a fragment, for a host that gives the skeleton of the document (an artifact): the title, the host's fit, the fonts, the style, the shell, the scripts. The viewport is as wide as the device, not zoomed, and covers the whole screen; so does the host.
 
@@ -384,7 +385,7 @@ Section: Document
 
 ### Scripts of the page
 
-`PageScripts` · `src/page.ts:805` · status: **held**
+`PageScripts` · `src/page.ts:832` · status: **held**
 
 The globals the page reads, each assigned in a script of its own before it: the mode of trame dev, the compiled graph, compressed ("A page carries its graph compressed"). Then the page's program, a module.
 
@@ -406,7 +407,7 @@ Section: Scripts
 
 ### Choice of rendering
 
-`RenderingToggle` · `src/page.ts:486` · status: **held**
+`RenderingToggle` · `src/page.ts:513` · status: **held**
 
 A group of toggle buttons, one per rendering of a document, the first one pressed. The script hides the group when the page shows a file rather than a document.
 
@@ -427,7 +428,7 @@ Section: Main area
 
 ### Shell
 
-`Shell` · `src/page.ts:617` · status: **held**
+`Shell` · `src/page.ts:644` · status: **held**
 
 What the page shows before its script runs: the side bar and the main area, empty, which the script fills.
 
@@ -439,7 +440,7 @@ Section: Shell
 
 | Input | Writes | Checked |
 |---|---|---|
-| `{"program":"trame","subtitle":"graph","dates":"Dates","navigation":"Views","document":"Document","rendering":"Rendering","renderings":["Rendered","Markdown","Text"]}` | `["<div class=\"app\">","  <aside class=\"side\">","    <div class=\"brand\">","      <svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\">","        <rect x=\"0\" y=\"0\" width=\"26\" height=\"26\" rx=\"6\" fill=\"var(--accent-soft)\"/>","        <g stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M7 5v16M13 5v16M19 5v16\"/></g>","        <g stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3\"/></g>","      </svg>","      <div class=\"brand-name\">trame <span>graph</span></div>","    </div>","    <div class=\"status\" id=\"status\"></div>","    <div>","      <p class=\"label\" id=\"dates-label\">Dates</p>","      <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","      <div class=\"date-note\" id=\"date-note\"></div>","    </div>","    <nav class=\"nav\" id=\"nav\" aria-label=\"Views\"></nav>","    <div class=\"mobile-pick\">","      <label class=\"label\" for=\"doc-select\">Document</label>","      <select id=\"doc-select\"></select>","    </div>","  </aside>","  <main>","    <div class=\"banner\" id=\"banner\" hidden></div>","    <header class=\"doc-head\">","      <div class=\"path\" id=\"doc-path\"></div>","      <div class=\"toggle\" id=\"toggle\" role=\"group\" aria-label=\"Rendering\">","        <button type=\"button\" id=\"view-rendered\" aria-pressed=\"true\">Rendered</button>","        <button type=\"button\" id=\"view-markdown\" aria-pressed=\"false\">Markdown</button>","        <button type=\"button\" id=\"view-text\" aria-pressed=\"false\">Text</button>","      </div>","    </header>","    <article class=\"doc\" id=\"doc\"></article>","  </main>","  <svg class=\"figure-defs\" width=\"0\" height=\"0\" aria-hidden=\"true\">","    <defs><marker id=\"arrow-base\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"arrow-to-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow-accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"arrow-to-bad\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow-bad\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"arrow-to-warn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow-warn\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs>","  </svg>","</div>"]` | held, read as HTML markup |
+| `{"program":"trame","subtitle":"graph","dates":"Dates","earlier":{"said":"Earlier:","places":[]},"navigation":"Views","document":"Document","rendering":"Rendering","renderings":["Rendered","Markdown","Text"]}` | `["<div class=\"app\">","  <aside class=\"side\">","    <div class=\"brand\">","      <svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\">","        <rect x=\"0\" y=\"0\" width=\"26\" height=\"26\" rx=\"6\" fill=\"var(--accent-soft)\"/>","        <g stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M7 5v16M13 5v16M19 5v16\"/></g>","        <g stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3\"/></g>","      </svg>","      <div class=\"brand-name\">trame <span>graph</span></div>","    </div>","    <div class=\"status\" id=\"status\"></div>","    <div>","      <p class=\"label\" id=\"dates-label\">Dates</p>","      <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","      <div class=\"date-note\" id=\"date-note\"></div>","    </div>","    <nav class=\"nav\" id=\"nav\" aria-label=\"Views\"></nav>","    <div class=\"mobile-pick\">","      <label class=\"label\" for=\"doc-select\">Document</label>","      <select id=\"doc-select\"></select>","    </div>","  </aside>","  <main>","    <div class=\"banner\" id=\"banner\" hidden></div>","    <header class=\"doc-head\">","      <div class=\"path\" id=\"doc-path\"></div>","      <div class=\"toggle\" id=\"toggle\" role=\"group\" aria-label=\"Rendering\">","        <button type=\"button\" id=\"view-rendered\" aria-pressed=\"true\">Rendered</button>","        <button type=\"button\" id=\"view-markdown\" aria-pressed=\"false\">Markdown</button>","        <button type=\"button\" id=\"view-text\" aria-pressed=\"false\">Text</button>","      </div>","    </header>","    <article class=\"doc\" id=\"doc\"></article>","  </main>","  <svg class=\"figure-defs\" width=\"0\" height=\"0\" aria-hidden=\"true\">","    <defs><marker id=\"arrow-base\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"arrow-to-accent\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow-accent\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"arrow-to-bad\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow-bad\" d=\"M0,0 L10,5 L0,10 z\"/></marker><marker id=\"arrow-to-warn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path class=\"arrow-warn\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs>","  </svg>","</div>"]` | held, read as HTML markup |
 
 - Owner: trame
 - Parameters: `standard` ← [The page](#ThePage) · `html` ← [HTML](../.trame/std/docs/html.md#Html) · `block` ← [Element over several lines](html.md#HtmlBlock) · `side` ← [Side bar](#SideBar) · `main` ← [Main area](#MainArea) · `markers` ← [Arrowheads of the figures](#FigureMarkers)
@@ -452,7 +453,7 @@ Section: Shell
 
 ### Side bar
 
-`SideBar` · `src/page.ts:426` · status: **held**
+`SideBar` · `src/page.ts:453` · status: **held**
 
 The brand, the state of the compilation, the dates, the navigation, the document picker.
 
@@ -465,7 +466,7 @@ Section: Side bar
 
 | Input | Writes | Checked |
 |---|---|---|
-| `{"program":"trame","subtitle":"graph","dates":"Dates","navigation":"Views","document":"Document","rendering":"Rendering","renderings":["Rendered","Markdown","Text"]}` | `["<aside class=\"side\">","  <div class=\"brand\">","    <svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\">","      <rect x=\"0\" y=\"0\" width=\"26\" height=\"26\" rx=\"6\" fill=\"var(--accent-soft)\"/>","      <g stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M7 5v16M13 5v16M19 5v16\"/></g>","      <g stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3\"/></g>","    </svg>","    <div class=\"brand-name\">trame <span>graph</span></div>","  </div>","  <div class=\"status\" id=\"status\"></div>","  <div>","    <p class=\"label\" id=\"dates-label\">Dates</p>","    <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","    <div class=\"date-note\" id=\"date-note\"></div>","  </div>","  <nav class=\"nav\" id=\"nav\" aria-label=\"Views\"></nav>","  <div class=\"mobile-pick\">","    <label class=\"label\" for=\"doc-select\">Document</label>","    <select id=\"doc-select\"></select>","  </div>","</aside>"]` | held, read as HTML markup |
+| `{"program":"trame","subtitle":"graph","dates":"Dates","earlier":{"said":"Earlier:","places":[]},"navigation":"Views","document":"Document","rendering":"Rendering","renderings":["Rendered","Markdown","Text"]}` | `["<aside class=\"side\">","  <div class=\"brand\">","    <svg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\">","      <rect x=\"0\" y=\"0\" width=\"26\" height=\"26\" rx=\"6\" fill=\"var(--accent-soft)\"/>","      <g stroke=\"var(--accent)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M7 5v16M13 5v16M19 5v16\"/></g>","      <g stroke=\"var(--ink)\" stroke-width=\"2.2\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3\"/></g>","    </svg>","    <div class=\"brand-name\">trame <span>graph</span></div>","  </div>","  <div class=\"status\" id=\"status\"></div>","  <div>","    <p class=\"label\" id=\"dates-label\">Dates</p>","    <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>","    <div class=\"date-note\" id=\"date-note\"></div>","  </div>","  <nav class=\"nav\" id=\"nav\" aria-label=\"Views\"></nav>","  <div class=\"mobile-pick\">","    <label class=\"label\" for=\"doc-select\">Document</label>","    <select id=\"doc-select\"></select>","  </div>","</aside>"]` | held, read as HTML markup |
 
 - Owner: trame
 - Parameters: `standard` ← [The page](#ThePage) · `html` ← [HTML](../.trame/std/docs/html.md#Html) · `block` ← [Element over several lines](html.md#HtmlBlock) · `brand` ← [Brand](#Brand) · `state` ← [State of the compilation](#CompilationState) · `dates` ← [Dates](#DatePicker) · `navigation` ← [Navigation](#Navigation) · `picker` ← [Document picker](#DocumentPicker)
@@ -478,7 +479,7 @@ Section: Side bar
 
 ### Colours of a status
 
-`StatusStyle` · `src/page.ts:721` · status: **held**
+`StatusStyle` · `src/page.ts:748` · status: **held**
 
 The pill of a status, and the box of a node in a figure, in the colours of its status: the background and the text, the fill and the stroke.
 
@@ -506,7 +507,7 @@ Section: Style
 
 ### Theme
 
-`Theme` · `src/page.ts:680` · status: **held**
+`Theme` · `src/page.ts:707` · status: **held**
 
 The colours, the fonts and the measures of the page as CSS variables of the root element: light; dark when the system prefers it and the person did not choose light; dark when the person chose it. In dark, the browser draws its own controls dark. The measures are the same in both.
 
@@ -537,7 +538,7 @@ Section: Style
 
 ### What trame dev serves
 
-`DevService` · `src/page.ts:233`
+`DevService` · `src/page.ts:247`
 
 The paths the page is asked at, the bundle of the graph, the stream of its changes, the address of amendments; the events of that stream; the host it answers on: what the page in trame dev and the server it follows share.
 
@@ -564,7 +565,7 @@ Decides 2 branches of the code:
 
 ### Files for tools in the page
 
-`MachineHighlighting` · `src/page.ts:151`
+`MachineHighlighting` · `src/page.ts:165`
 
 A file of JSON is shown with its parts coloured: a key (a text before a colon), a text, a literal, a number. The pattern finds them in the file's escaped text: the first group a text, the second the colon after a key, the third a literal, the fourth a number.
 
@@ -580,7 +581,7 @@ A file of JSON is shown with its parts coloured: a key (a text before a colon), 
 
 ### A page carries its graph compressed
 
-`PackedGraph` · `src/page.ts:181`
+`PackedGraph` · `src/page.ts:195`
 
 An exported page holds the graph at every date, each document written three times (HTML, Markdown, text): in JSON, about 15 MB a date. Compressed with gzip and written in base64, it is about 2 MB; the browser decompresses it itself (DecompressionStream), before the page shows its first document.
 
@@ -597,7 +598,7 @@ An exported page holds the graph at every date, each document written three time
 
 ### Regions of the page
 
-`PageRegions` · `src/page.ts:124`
+`PageRegions` · `src/page.ts:138`
 
 The identifiers of the regions the shell writes and the page fills: the state of the compilation, the dates and their note, the navigation, the picker of documents and that of nodes, the banner and its button, the choice of rendering and the prefix of its buttons, the path of the document, the document. A region that a class styles too has that name for class.
 
@@ -623,7 +624,7 @@ The identifiers of the regions the shell writes and the page fills: the state of
 
 ### Where the page's style sheets are
 
-`PageSheetFiles` · `src/page.ts:897`
+`PageSheetFiles` · `src/page.ts:924`
 
 Beside the code that reads them, in the library's sources (and in each of its versions): the page's, and the rules of a narrow screen.
 
@@ -639,7 +640,7 @@ Beside the code that reads them, in the library's sources (and in each of its ve
 
 ### Style of the standalone document
 
-`StandaloneStyle` · `src/page.ts:165`
+`StandaloneStyle` · `src/page.ts:179`
 
 What a host gives a fragment and a standalone document must say itself: room for the safe areas of the screen (a notch, rounded corners), no margin around the body, a hidden element that stays hidden whatever the style sheet says, images no wider than their container. By selector, the declarations of each rule.
 
@@ -652,7 +653,7 @@ What a host gives a fragment and a standalone document must say itself: room for
 
 Decides 1 branch of the code:
 
-- [Page](#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Used by: [Page](#Page)
@@ -661,7 +662,7 @@ Decides 1 branch of the code:
 
 ### The page
 
-`ThePage` · `src/page.ts:88`
+`ThePage` · `src/page.ts:102`
 
 Trame's page shows the graph in a browser, standalone (trame export) or live (trame dev). A side bar holds the brand, the state of the compilation, the dates the graph can be read at, the navigation between documents and views (a select on small screens); the main area holds a banner for the last change, the head of the document (its path and the choice of rendering) and the document. The page's program and its style sheet find these regions by the classes and identifiers their elements declare; the program receives the compiled graph, and the mode of trame dev, through globals of the window. Its colours and fonts are the decisions of appearance, written as CSS variables, light and dark; a theme the person chooses is an attribute of the root element. The value holds what several elements share: the class of the labels of the side bar, the attribute and the names of the themes, the prefix of the class of a status, the names of the globals, the name under which the browser keeps the person's place, the name of the files for tools among the documents, the view a reference opens when no document holds the node's card, and the prompt written before a command. The renderings of a document are a vocabulary.
 
@@ -693,7 +694,7 @@ Decides 2 branches of the code:
 
 ### A style sheet writes no value
 
-`StyleThroughVariables` · `src/page.ts:965` · status: **held**
+`StyleThroughVariables` · `src/page.ts:992` · status: **held**
 
 The values of the page's appearance are decisions of the graph: the page writes them as variables before its style sheets, which hold only variables, names and keywords.
 
@@ -717,7 +718,7 @@ Consequences: Each family of measures is a decision of appearance, and the theme
 
 ### Packing the graph
 
-`GraphPacking` · `src/page.ts:200`
+`GraphPacking` · `src/page.ts:214`
 
 What a command that exports a page does to the graph it carries: compressed as the page decompresses it.
 
@@ -750,7 +751,7 @@ What a command that exports a page does to the graph it carries: compressed as t
 
 ### The page's style sheets
 
-`PageSheets` · `src/page.ts:890`
+`PageSheets` · `src/page.ts:917`
 
 The text of the page's style sheet and of the rules of a narrow screen, as they are written beside the code that reads them.
 
@@ -777,7 +778,7 @@ The text of the page's style sheet and of the rules of a narrow screen, as they 
 
 Decides 1 branch of the code:
 
-- [Page](#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Owner: trame
 - Effects: read
@@ -790,17 +791,17 @@ Decides 1 branch of the code:
 
 ### Page
 
-`Page` · `src/page.ts:919` · status: **held**
+`Page` · `src/page.ts:946` · status: **held**
 
 The page put together: its shell, its theme and the style of a standalone document, written by the syntax elements of the page; its style sheets; its program, which the command that writes it gives, bundled; the compiled graph, packed. What it writes is read back before it is given (by std's reader, LanguageReading): the style in CSS, where each variable used must be written, and the page in HTML.
 
-4 branches:
+5 branches:
 
 - Rule: 1
-- Data: 2
+- Data: 3
 - Own workings: 1
 
-The scenarios run 1 of the 4 branches they measure each way.
+The scenarios run 1 of the 5 branches they measure each way.
 
 - Owner: trame
 - Parameters: `standalone` ← [Style of the standalone document](#StandaloneStyle) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `palette` ← [Palette](appearance.md#Palette) · `typography` ← [Typography](appearance.md#Typography) · `narrowScreen` ← [Narrow screen](appearance.md#NarrowScreen) · `spacing` ← [Spacing](appearance.md#Spacing) · `radii` ← [Radii](appearance.md#Radii) · `typeScale` ← [Type scale](appearance.md#TypeScale) · `opacities` ← [Opacities](appearance.md#Opacities) · `strokes` ← [Strokes](appearance.md#Strokes) · `motion` ← [Motion](appearance.md#Motion) · `pageLayout` ← [Page layout](appearance.md#PageLayout) · `sheets` ← [The page's style sheets](#PageSheets) · `shell` ← [Shell](#Shell) · `theme` ← [Theme](#Theme) · `statusStyle` ← [Colours of a status](#StatusStyle) · `narrow` ← [Rules of a narrow screen](#NarrowScreenRule) · `fonts` ← [Fonts](#FontLinks) · `scripts` ← [Scripts of the page](#PageScripts) · `document` ← [Document of the page](#PageDocument) · `rule` ← [Rule](html.md#CssRule) · `declaration` ← [Declaration](html.md#CssDeclaration) · `words` ← [Words of the page](#PageWords) · `language` ← [The language of the documents](language.md#DocumentLanguage) · `reading` ← [Reading a language](../.trame/std/docs/engine.md#LanguageReading) · `markup` ← [HTML markup](../.trame/std/docs/languages.md#HtmlMarkup) · `css` ← [CSS style sheets](../.trame/std/docs/languages.md#CssStyleSheets) · `gnu` ← [Positions in a file](../.trame/std/docs/text.md#GnuPositions)
@@ -818,7 +819,7 @@ The scenarios run 1 of the 4 branches they measure each way.
 
 ### Style sheet of a narrow screen
 
-`NarrowScreenStyle` · `src/page.ts:953`
+`NarrowScreenStyle` · `src/page.ts:980`
 
 Below the width of a narrow screen, the navigator stacks over the reading column and the documents are reached by a picker. The page writes these rules in a media rule (NarrowScreenRule), after the style sheet of the page.
 
@@ -832,7 +833,7 @@ Below the width of a narrow screen, the navigator stacks over the reading column
 
 ### Style sheet of the page
 
-`PageStyle` · `src/page.ts:941`
+`PageStyle` · `src/page.ts:968`
 
 The appearance of the page: a navigator kept in view beside a reading column, the documents, their figures. Here, and only here, the page chooses how things look; what they mean comes from the format of the documents.
 
@@ -848,7 +849,7 @@ The appearance of the page: a navigator kept in view beside a reading column, th
 
 ### Words of the page
 
-`PageWords` · `src/page.ts:221`
+`PageWords` · `src/page.ts:235`
 
 What the page says around the documents (its title, the labels of its side bar, the state of the compilation, the dates, the navigation, the banner, the figures, the explorer, the amendments), and why a page is not given. Written in the library's language; its counts follow it.
 
@@ -865,7 +866,7 @@ The messages are written in `./code/page/words.ts`.
 
 ### gzip, in base64
 
-`GzipInBase64` · `src/page.ts:207` · status: **held**
+`GzipInBase64` · `src/page.ts:221` · status: **held**
 
 The graph a page carries, compressed by Node.js's zlib and written in the encoding "A page carries its graph compressed" names: what the browser's DecompressionStream makes whole again.
 
@@ -880,7 +881,7 @@ The graph a page carries, compressed by Node.js's zlib and written in the encodi
 
 ### Style sheets beside the library
 
-`SheetsBesideTheLibrary` · `src/page.ts:906` · status: **held**
+`SheetsBesideTheLibrary` · `src/page.ts:933` · status: **held**
 
 The page's style sheets read from the library's files, where its version keeps them.
 

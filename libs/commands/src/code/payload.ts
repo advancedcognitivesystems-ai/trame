@@ -1,20 +1,18 @@
-// trame payload: the project at hand in the intermediate format (for trame dev and the export), at the day its line says,
-// and with --all at each date a page offers. Each document is rendered for the files, for the terminal and for the page,
-// by libs/documents in each audience's syntax: the page redoes none of them. Another date's documents as today's are
-// left to today's; a day of history carries only its documents and figures.
+// trame payload: the project at hand in the intermediate format (for trame dev), at the day its line says, and with
+// --all at each date a page offers. Each document is rendered for the files, for the terminal and for the page, by
+// libs/documents in each audience's syntax (RenderedPayload, since 0.9.0): the page redoes none of them. Another date's
+// documents as today's are left to today's; a day of history carries only its documents and figures.
 
 import { DocumentName, ViewGroup } from "#trame/kernel"
-import type { BodyOf, CompiledProject, Document, Payload as Compiled, Places } from "#trame/kernel"
+import type { BodyOf, CompiledProject, Document, Payload as Compiled } from "#trame/kernel"
 import type { CommandRequest } from "#trame/kinds/entry-point"
 import type { Payload } from "../commands"
 
-const body: BodyOf<typeof Payload> = ({ project, written, printed, page, same, exit }) => async (req) => {
+const body: BodyOf<typeof Payload> = ({ project, rendered, same, exit }) => async (req) => {
   const { all, history } = (req as CommandRequest).body?.options ?? {}
-  const renders = (docs: readonly Document[], places: Places): Compiled["renders"] =>
-    Object.fromEntries(docs.map((d) => [d.id, { markdown: written.render(d, places), text: printed.render(d), html: page.render(d) }]))
+  const { renders, atItsDay } = rendered
   const compiled = await project.compiled()
-  const { documents, places } = await compiled.documents()
-  const first: Compiled = { ...(await compiled.payload(documents)), renders: renders(documents, places) }
+  const first: Compiled = await atItsDay(compiled)
   if (all === undefined) return { status: exit.success, body: [JSON.stringify(first)] }
   /**
    * Another date's payload: its documents as today's left to today's, only the others rendered. A day of history only

@@ -174,3 +174,16 @@ export const R0_8_1 = release({
   language: "shared",
   serves: [WrittenOnce],
 })
+
+/**
+ * Version 0.9.0
+ */
+export const R0_9_0 = release({
+  owner: "trame",
+  version: "0.9.0",
+  date: "2026-12-10",
+  what: "An exported page carries its day, rendered once, and links to where its earlier days are read",
+  fingerprint: "ae366e3009596b66",
+  language: "shared",
+  serves: [WrittenOnce],
+})

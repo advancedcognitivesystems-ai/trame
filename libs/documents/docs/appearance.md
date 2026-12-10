@@ -100,7 +100,7 @@ How long the page moves: the pulse of a compilation running, the flash of the no
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Used by: [Page](page.md#Page)
@@ -140,7 +140,7 @@ How much shows of what fades: full, then from strong to faintest (what is inacti
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Used by: [Page](page.md#Page)
@@ -172,7 +172,7 @@ The widths of the page and of its parts: the navigator, the whole page, the meas
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Variables used by: [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Style sheet of the page](page.md#PageStyle)
@@ -219,7 +219,7 @@ The rounding of corners, from the mark of an open value (2xs) to a chip (3xl); r
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Used by: [Page](page.md#Page)
@@ -263,7 +263,7 @@ The space around and between things: margins, paddings, gaps, offsets. The steps
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Variables used by: [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Style sheet of the page](page.md#PageStyle)
@@ -300,7 +300,7 @@ The width of lines (a border, an underline), of the focus ring and its offset, t
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Used by: [Page](page.md#Page)
@@ -380,7 +380,7 @@ The sizes of text, its weights, its line heights and its letter spacing. The siz
 
 Decides 1 branch of the code:
 
-- [Page](page.md#Page), `src/code/page/page.ts:95`, Rule, `missing.length`
+- [Page](page.md#Page), `src/code/page/page.ts:98`, Rule, `missing.length`
 
 - Decided by: trame
 - Variables used by: [Style sheet of a narrow screen](page.md#NarrowScreenStyle), [Style sheet of the page](page.md#PageStyle)

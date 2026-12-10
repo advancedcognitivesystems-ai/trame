@@ -216,7 +216,7 @@ The instant it is: when a compilation starts and ends, the time a person reads.
 
 - Owner: trame
 - Effects: time
-- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Running, in memory](scenarios.md#RunningInMemory)
+- Used by: [Dev](../.trame/commands/docs/commands.md#Dev), [Export](../.trame/commands/docs/commands.md#Export), [Running, in memory](scenarios.md#RunningInMemory)
 - Implemented by: [A clock stopped](#ClockStopped), [The machine's clock](#MachineClock)
 - Applies: [A command that keeps running asks the machine through ports](#RunningThroughPorts)
 

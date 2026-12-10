@@ -172,6 +172,25 @@ export const MachineNeeds = extensionPoint<MachineNeed>({ owner: "trame", declar
  */
 export const ProjectRepairs = extensionPoint<ProjectRepair>({ owner: "trame", declaredEffects: { repair: ["read", "write"] } })
 
+/** A place where a project's earlier days and versions are read: its address, and what the place is called (std 0.46.0). */
+export interface EarlierVersionsPlace {
+  readonly url: string
+  readonly name: string
+}
+
+/** Where one add-on reads a project's earlier days and versions. */
+export interface EarlierVersionsWhere {
+  where(): EarlierVersionsPlace
+}
+
+/**
+ * Where the earlier versions are read
+ * The extension point of an exported page (std 0.46.0): the page carries its day only, and links to each place an
+ * add-on its project's choice makes gives, where its earlier days and versions are read, each kept whole. None chosen,
+ * the page links nowhere.
+ */
+export const EarlierVersions = extensionPoint<EarlierVersionsWhere>({ owner: "trame", declaredEffects: { where: [] } })
+
 /**
  * Node's command line
  * The first argument given to the program chooses the entry point whose command it names, which receives the others;

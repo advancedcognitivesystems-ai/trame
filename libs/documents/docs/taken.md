@@ -34,13 +34,13 @@ Consequences: The project takes each composition whole in its environments; what
 A library the project builds on, at the version the language's home uses.
 
 - Name: `commands`
-- Version: `0.8.1`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../commands/releases/0.8.1`
+- Its path: `../commands/releases/0.9.0`
 
 - Owner: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce)

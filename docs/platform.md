@@ -246,24 +246,24 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Test](architecture.md#Test) | [Packages by their local path](#LocalPaths), [Packages from the local registry](#LocalRegistry) | [Each origin its source](#EachOriginItsSource), [Each origin its source](#EachOriginItsSource) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
-| [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.9.0/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.9.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.9.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.9.0/docs/taken.md#Local) | none | — |
+| [Test](../libs/documents/releases/0.8.0/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/documents/releases/0.8.0/docs/taken.md#Browser) | none | — |
+| [Local](../libs/documents/releases/0.8.0/docs/taken.md#Local) | none | — |
 | [Strict](../libs/judgment/releases/0.4.0/docs/scenarios.md#Strict) | none | — |
 | [Test](../libs/judgment/releases/0.4.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/judgment/releases/0.4.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
-| [Merged by a person](../std/releases/0.45.0/docs/scenarios.md#MergingByAPerson) | none | — |
-| [Test](../std/releases/0.45.0/docs/scenarios.md#Test) | none | — |
-| [Merged when it holds](../std/releases/0.45.0/docs/scenarios.md#WhenItHolds) | none | — |
-| [Browser](../std/releases/0.45.0/docs/taken.md#Browser) | none | — |
-| [Local](../std/releases/0.45.0/docs/taken.md#Local) | none | — |
+| [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
+| [Browser](../std/releases/0.46.1/docs/taken.md#Browser) | none | — |
+| [Local](../std/releases/0.46.1/docs/taken.md#Local) | none | — |
 
 - Owner: trame
 - Extension point: true
@@ -290,7 +290,7 @@ The current directory is the example project's, or the project of the repository
 The scenarios run 2 of the 3 branches they measure each way.
 
 - Owner: trame
-- Parameters: `root` ← [Example project](#ExampleRoot) · `paths` ← [Paths](architecture.md#Paths) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
+- Parameters: `root` ← [Example project](#ExampleRoot) · `paths` ← [Paths](architecture.md#Paths) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
 - Body: `./code/platform/example-process.ts` (typescript)
 - Implements: [Process](architecture.md#Process), [Programs](architecture.md#Programs), [Process log](architecture.md#ProcessLog)
 - Chosen by: [Scenarios run in memory](#InMemoryScenarios)
@@ -305,7 +305,7 @@ The scenarios run 2 of the 3 branches they measure each way.
 Keeps each line. Exiting throws an error instead of stopping the process. The scenario types the arguments the next command line reads.
 
 - Owner: trame
-- Parameters: `kept` ← [Lines shown on an exit in test](#LinesOnExit) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
+- Parameters: `kept` ← [Lines shown on an exit in test](#LinesOnExit) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
 - Body: `./code/platform/memory-terminal.ts` (typescript)
 - Implements: [Terminal](architecture.md#Terminal), [Terminal log](architecture.md#TerminalLog)
 - Verified by: [The command line](command-scenarios.md#CommandLineChooses)
@@ -332,7 +332,7 @@ The scenarios ask no registry: no package is reported on.
 `StoppedClock` · `src/platform.ts:315` · status: **held**
 
 - Owner: trame
-- Parameters: `day` ← [Day of the scenarios](#TestDay) · `time` ← [Time of the scenarios](#TestTime) · `iso` ← [ISO 8601 dates](../std/releases/0.45.0/docs/measures.md#Iso8601)
+- Parameters: `day` ← [Day of the scenarios](#TestDay) · `time` ← [Time of the scenarios](#TestTime) · `iso` ← [ISO 8601 dates](../std/releases/0.46.1/docs/measures.md#Iso8601)
 - Body: `./code/platform/stopped-clock.ts` (typescript)
 - Implements: [Clock](architecture.md#Clock)
 - Verified by: [A component assembled](command-scenarios.md#ComponentAssembled), [The graph as before](scenarios.md#GraphLikeBefore)
@@ -344,7 +344,7 @@ The scenarios ask no registry: no package is reported on.
 
 ### System files, for reading
 
-`DiskReading` · `src/platform.ts:76` · status: **held**
+`DiskReading` · `src/platform.ts:76` · status: **unknown**
 
 - Owner: trame
 - Body: `./code/platform/disk-reading.ts` (typescript)
@@ -356,7 +356,7 @@ The scenarios ask no registry: no package is reported on.
 
 ### Trees on disk
 
-`DiskTrees` · `src/platform.ts:193` · status: **held**
+`DiskTrees` · `src/platform.ts:193` · status: **unknown**
 
 Copies, links and removes with Node's file system; compares with GNU diff.
 
@@ -365,7 +365,7 @@ Copies, links and removes with Node's file system; compares with GNU diff.
 - Data: 1
 
 - Owner: trame
-- Parameters: `diff` ← [Unified differences](../std/releases/0.45.0/docs/text.md#UnifiedDiff) · `node` ← [Node.js command line and child processes](../std/releases/0.45.0/docs/system.md#NodeCli) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents)
+- Parameters: `diff` ← [Unified differences](../std/releases/0.46.1/docs/text.md#UnifiedDiff) · `node` ← [Node.js command line and child processes](../std/releases/0.46.1/docs/system.md#NodeCli) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents)
 - Body: `./code/platform/trees.ts` (typescript)
 - Implements: [File trees](architecture.md#FileTrees)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -375,7 +375,7 @@ Copies, links and removes with Node's file system; compares with GNU diff.
 
 ### System files, for writing
 
-`DiskWriting` · `src/platform.ts:165` · status: **held**
+`DiskWriting` · `src/platform.ts:165` · status: **unknown**
 
 - Owner: trame
 - Body: `./code/platform/disk-writing.ts` (typescript)
@@ -410,7 +410,7 @@ The first strategy of where an amendment goes: written in the sources, at the en
 The scenarios run 7 of the 8 branches they measure each way.
 
 - Owner: trame
-- Parameters: `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.45.0/docs/typescript.md#TypeScriptSyntax) · `doc` ← [Documentation comment](../std/releases/0.45.0/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.45.0/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.45.0/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.45.0/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.45.0/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.45.0/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.45.0/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.45.0/docs/typescript.md#InlineArray) · `imports` ← [Import of names](../std/releases/0.45.0/docs/typescript.md#NamedImport) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
+- Parameters: `reading` ← [File reading](architecture.md#FileReading) · `writing` ← [File writing](architecture.md#FileWriting) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `syntax` ← [The syntax of the programs written in TypeScript](../std/releases/0.46.1/docs/typescript.md#TypeScriptSyntax) · `doc` ← [Documentation comment](../std/releases/0.46.1/docs/typescript.md#DocBlock) · `exported` ← [Export](../std/releases/0.46.1/docs/typescript.md#ExportDeclaration) · `constant` ← [Constant](../std/releases/0.46.1/docs/typescript.md#ConstDeclaration) · `call` ← [Call](../std/releases/0.46.1/docs/typescript.md#Call) · `object` ← [Object](../std/releases/0.46.1/docs/typescript.md#ObjectLiteral) · `property` ← [Property](../std/releases/0.46.1/docs/typescript.md#Property) · `text` ← [Text](../std/releases/0.46.1/docs/typescript.md#StringLiteral) · `list` ← [List on one line](../std/releases/0.46.1/docs/typescript.md#InlineArray) · `imports` ← [Import of names](../std/releases/0.46.1/docs/typescript.md#NamedImport) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes) · `texts` ← [Texts](../std/releases/0.46.1/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts)
 - Body: `./code/platform/in-place-sources.ts` (typescript)
 - Effects: read, write
 - Implements: [Where an amendment goes](architecture.md#AmendmentPlace)
@@ -433,7 +433,7 @@ A package on this machine (the generation a project pins, a library, a version i
 The scenarios run 5 of the 6 branches they measure each way.
 
 - Owner: trame
-- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `origins` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageOrigins)
+- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `specifiers` ← [Node.js module specifiers](../std/releases/0.46.1/docs/system.md#NodeModuleSpecifiers) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `origins` ← [Where a package comes from](../std/releases/0.46.1/docs/tooling.md#PackageOrigins)
 - Body: `./code/platform/local-paths.ts` (typescript)
 - Effects: read, write
 - Implements: [The sources of each origin](#OriginSources)
@@ -456,7 +456,7 @@ A version published on this machine: reached through a link to it, published onc
 The scenarios run 3 of the 4 branches they measure each way.
 
 - Owner: trame
-- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `place` ← [Where the local registry is](#LocalRegistryPlace) · `npm` ← [npm's manifest](../std/releases/0.45.0/docs/system.md#NpmManifest) · `layout` ← [Project layout](conventions.md#Layout) · `origins` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageOrigins)
+- Parameters: `trees` ← [File trees](architecture.md#FileTrees) · `writing` ← [File writing](architecture.md#FileWriting) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `place` ← [Where the local registry is](#LocalRegistryPlace) · `npm` ← [npm's manifest](../std/releases/0.46.1/docs/system.md#NpmManifest) · `layout` ← [Project layout](conventions.md#Layout) · `origins` ← [Where a package comes from](../std/releases/0.46.1/docs/tooling.md#PackageOrigins)
 - Body: `./code/platform/local-registry.ts` (typescript)
 - Effects: read, write
 - Implements: [The sources of each origin](#OriginSources)
@@ -480,7 +480,7 @@ What the engine writes stays in memory and is read back first; the disk undernea
 The scenarios run 20 of the 29 branches they measure each way.
 
 - Owner: trame
-- Parameters: `paths` ← [Paths](architecture.md#Paths) · `temporary` ← [Temporary directories in memory](#MemoryTemporary) · `diff` ← [Unified differences](../std/releases/0.45.0/docs/text.md#UnifiedDiff) · `file` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
+- Parameters: `paths` ← [Paths](architecture.md#Paths) · `temporary` ← [Temporary directories in memory](#MemoryTemporary) · `diff` ← [Unified differences](../std/releases/0.46.1/docs/text.md#UnifiedDiff) · `file` ← [Text file](../std/releases/0.46.1/docs/text.md#TextFile) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `texts` ← [Texts](../std/releases/0.46.1/docs/algebra.md#Texts) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
 - Body: `./code/platform/memory-files.ts` (typescript)
 - Implements: [File reading](architecture.md#FileReading), [File writing](architecture.md#FileWriting), [File trees](architecture.md#FileTrees), [Write log](architecture.md#WriteLog)
 - Chosen by: [Scenarios write in memory, over the disk](#FilesInMemoryOverTheDisk)
@@ -504,7 +504,7 @@ The first argument chooses the command; the following ones are passed to it as t
 The scenarios run 4 of the 10 branches they measure each way.
 
 - Owner: trame
-- Parameters: `terminal` ← [Terminal](architecture.md#Terminal) · `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `kept` ← [The commands the engine keeps](conventions.md#KeptCommands) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
+- Parameters: `terminal` ← [Terminal](architecture.md#Terminal) · `exitStatus` ← [Exit status](../std/releases/0.46.1/docs/system.md#ExitStatus) · `line` ← [Trame's commands](conventions.md#TrameCommands) · `kept` ← [The commands the engine keeps](conventions.md#KeptCommands) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
 - Body: `./code/platform/command-line.ts` (typescript)
 - Effects: terminal
 - Implements: [Command line](architecture.md#CommandLine)
@@ -539,7 +539,7 @@ The scenarios run 4 of the 10 branches they measure each way.
 
 ### Node process
 
-`NodeProcess` · `src/platform.ts:173` · status: **held**
+`NodeProcess` · `src/platform.ts:173` · status: **unknown**
 
 6 branches:
 
@@ -547,7 +547,7 @@ The scenarios run 4 of the 10 branches they measure each way.
 - Own workings: 1
 
 - Owner: trame
-- Parameters: `argv` ← [Node.js process arguments](../std/releases/0.45.0/docs/system.md#NodeArguments) · `node` ← [Node.js command line and child processes](../std/releases/0.45.0/docs/system.md#NodeCli) · `runner` ← [Runner of TypeScript](#TypeScriptRunner) · `variables` ← [Trame's environment](conventions.md#TrameEnvironment) · `exit` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes)
+- Parameters: `argv` ← [Node.js process arguments](../std/releases/0.46.1/docs/system.md#NodeArguments) · `node` ← [Node.js command line and child processes](../std/releases/0.46.1/docs/system.md#NodeCli) · `runner` ← [Runner of TypeScript](#TypeScriptRunner) · `variables` ← [Trame's environment](conventions.md#TrameEnvironment) · `exit` ← [Exit status](../std/releases/0.46.1/docs/system.md#ExitStatus) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes)
 - Body: `./code/platform/process.ts` (typescript)
 - Implements: [Process](architecture.md#Process)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -557,7 +557,7 @@ The scenarios run 4 of the 10 branches they measure each way.
 
 ### Node programs
 
-`NodePrograms` · `src/platform.ts:183` · status: **held**
+`NodePrograms` · `src/platform.ts:183` · status: **unknown**
 
 Another engine, run with the same loader; what it prints on its standard output is read, its errors reach the terminal.
 
@@ -566,7 +566,7 @@ Another engine, run with the same loader; what it prints on its standard output 
 - Rule: 1
 
 - Owner: trame
-- Parameters: `node` ← [Node.js command line and child processes](../std/releases/0.45.0/docs/system.md#NodeCli) · `runner` ← [Runner of TypeScript](#TypeScriptRunner) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents)
+- Parameters: `node` ← [Node.js command line and child processes](../std/releases/0.46.1/docs/system.md#NodeCli) · `runner` ← [Runner of TypeScript](#TypeScriptRunner) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents)
 - Body: `./code/platform/programs.ts` (typescript)
 - Implements: [Programs](architecture.md#Programs)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -576,14 +576,14 @@ Another engine, run with the same loader; what it prints on its standard output 
 
 ### Node terminal
 
-`NodeTerminal` · `src/platform.ts:202` · status: **held**
+`NodeTerminal` · `src/platform.ts:202` · status: **unknown**
 
 2 branches:
 
 - Own workings: 2
 
 - Owner: trame
-- Parameters: `argv` ← [Node.js process arguments](../std/releases/0.45.0/docs/system.md#NodeArguments) · `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `posix` ← [POSIX signals and errors](../std/releases/0.45.0/docs/system.md#Posix) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
+- Parameters: `argv` ← [Node.js process arguments](../std/releases/0.46.1/docs/system.md#NodeArguments) · `exitStatus` ← [Exit status](../std/releases/0.46.1/docs/system.md#ExitStatus) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents) · `posix` ← [POSIX signals and errors](../std/releases/0.46.1/docs/system.md#Posix) · `messages` ← [Messages of the platform](messages.md#PlatformMessages)
 - Body: `./code/platform/terminal.ts` (typescript)
 - Implements: [Terminal](architecture.md#Terminal)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -598,7 +598,7 @@ Another engine, run with the same loader; what it prints on its standard output 
 The scenarios install nothing: an installation asked succeeds and writes, in memory, a lockfile that names nothing installed.
 
 - Owner: trame
-- Parameters: `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `lock` ← [npm's lockfile](packages.md#NpmLockfile)
+- Parameters: `exitStatus` ← [Exit status](../std/releases/0.46.1/docs/system.md#ExitStatus) · `writing` ← [File writing](architecture.md#FileWriting) · `paths` ← [Paths](architecture.md#Paths) · `layout` ← [Project layout](conventions.md#Layout) · `lock` ← [npm's lockfile](packages.md#NpmLockfile)
 - Body: inline, in the declaration
 - Effects: write
 - Implements: [Packages installed](architecture.md#PackageInstalls)
@@ -609,7 +609,7 @@ The scenarios install nothing: an installation asked succeeds and writes, in mem
 
 ### npm installs
 
-`NpmInstall` · `src/platform.ts:135` · status: **held**
+`NpmInstall` · `src/platform.ts:135` · status: **unknown**
 
 The packages a project's manifest names, installed by npm's command line in the project's directory, which writes what it installed into the lockfile; without the registry's audit, which trame audit asks.
 
@@ -618,7 +618,7 @@ The packages a project's manifest names, installed by npm's command line in the 
 - Data: 1
 
 - Owner: trame
-- Parameters: `npm` ← [npm's command line](../std/releases/0.45.0/docs/system.md#NpmCli) · `node` ← [Node.js command line and child processes](../std/releases/0.45.0/docs/system.md#NodeCli) · `events` ← [Node.js events](../std/releases/0.45.0/docs/system.md#NodeEvents) · `exitStatus` ← [Exit status](../std/releases/0.45.0/docs/system.md#ExitStatus)
+- Parameters: `npm` ← [npm's command line](../std/releases/0.46.1/docs/system.md#NpmCli) · `node` ← [Node.js command line and child processes](../std/releases/0.46.1/docs/system.md#NodeCli) · `events` ← [Node.js events](../std/releases/0.46.1/docs/system.md#NodeEvents) · `exitStatus` ← [Exit status](../std/releases/0.46.1/docs/system.md#ExitStatus)
 - Body: `./code/platform/npm-install.ts` (typescript)
 - Implements: [Packages installed](architecture.md#PackageInstalls)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -628,7 +628,7 @@ The packages a project's manifest names, installed by npm's command line in the 
 
 ### npm's reports
 
-`NpmReports` · `src/platform.ts:145` · status: **held**
+`NpmReports` · `src/platform.ts:145` · status: **unknown**
 
 The registry's reports on the packages a project installs, asked of npm's command line.
 
@@ -637,7 +637,7 @@ The registry's reports on the packages a project installs, asked of npm's comman
 - Data: 4
 
 - Owner: trame
-- Parameters: `npm` ← [npm's command line](../std/releases/0.45.0/docs/system.md#NpmCli) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `punctuation` ← [Punctuation](../libs/documents/releases/0.7.0/docs/language.md#Punctuation)
+- Parameters: `npm` ← [npm's command line](../std/releases/0.46.1/docs/system.md#NpmCli) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts) · `punctuation` ← [Punctuation](../libs/documents/releases/0.8.0/docs/language.md#Punctuation)
 - Body: `./code/platform/npm-reports.ts` (typescript)
 - Implements: [Reports on packages](architecture.md#PackageReports)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -659,10 +659,10 @@ Each reference says where its package comes from (by its path, from the registry
 The scenarios run 3 of the 3 branches they measure each way.
 
 - Owner: trame
-- Parameters: `sources` ← [The sources of each origin](#OriginSources) · `origins` ← [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageOrigins)
+- Parameters: `sources` ← [The sources of each origin](#OriginSources) · `origins` ← [Where a package comes from](../std/releases/0.46.1/docs/tooling.md#PackageOrigins)
 - Body: `./code/platform/packages-by-origin.ts` (typescript)
 - Effects: read, write
-- Implements: [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources)
+- Implements: [Where a package comes from](../std/releases/0.46.1/docs/tooling.md#PackageSources)
 - Verified by: [The manifest written](command-scenarios.md#ManifestWritten), [The packages upgraded](command-scenarios.md#PackagesUpgraded)
 - Applies: [The sources of the origins are chosen](#OriginsChosen), [A package is used by its name](principles.md#PackagesByName)
 - Chosen by: [Each package comes from where its reference says](#PackagesByTheirOrigin)
@@ -712,7 +712,7 @@ One map for the whole process, by keys that already tell the projects and the st
 
 ### Runs kept on disk
 
-`RunsOnDisk` · `src/platform.ts:354` · status: **held**
+`RunsOnDisk` · `src/platform.ts:354` · status: **unknown**
 
 Under the project's library links, one directory per engine (found from where its code is), one file per run: the next build, the assembly after a build and the generation that builds the same graph again find what was played.
 
@@ -723,7 +723,7 @@ Under the project's library links, one directory per engine (found from where it
 - Decided: 1
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `files` ← [Where the engine's own files are](#EngineFiles) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `scope` ← [What tells a project's runs apart](engine.md#KeptRunsScope) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `files` ← [Where the engine's own files are](#EngineFiles) · `engines` ← [The fingerprint of an engine](engine.md#EngineFingerprint) · `scope` ← [What tells a project's runs apart](engine.md#KeptRunsScope) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings)
 - Body: `./code/platform/runs-on-disk.ts` (typescript)
 - Effects: read
 - Implements: [Where runs are kept](architecture.md#RunStore)
@@ -734,14 +734,14 @@ Under the project's library links, one directory per engine (found from where it
 
 ### System clock
 
-`SystemClock` · `src/platform.ts:211` · status: **held**
+`SystemClock` · `src/platform.ts:211` · status: **unknown**
 
 1 branch:
 
 - Own workings: 1
 
 - Owner: trame
-- Parameters: `iso` ← [ISO 8601 dates](../std/releases/0.45.0/docs/measures.md#Iso8601) · `environment` ← [Trame's environment](conventions.md#TrameEnvironment) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences)
+- Parameters: `iso` ← [ISO 8601 dates](../std/releases/0.46.1/docs/measures.md#Iso8601) · `environment` ← [Trame's environment](conventions.md#TrameEnvironment) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences)
 - Body: `./code/platform/system-clock.ts` (typescript)
 - Implements: [Clock](architecture.md#Clock)
 - Chosen by: [On a machine, Node.js reads, writes and runs](#NodeMachine)
@@ -777,7 +777,7 @@ Runs the TypeScript modules of the project as they are; the language they name i
 The scenarios run 10 of the 15 branches they measure each way.
 
 - Owner: trame
-- Parameters: `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript)
+- Parameters: `prelude` ← [Prelude](architecture.md#Prelude) · `names` ← [The language's names](conventions.md#LanguageNames) · `specifiers` ← [Node.js module specifiers](../std/releases/0.46.1/docs/system.md#NodeModuleSpecifiers) · `language` ← [TypeScript](../std/releases/0.46.1/docs/languages.md#TypeScript)
 - Body: `./code/platform/tsx-loader.ts` (typescript)
 - Effects: read
 - Implements: [Module loader](architecture.md#ModuleLoader)
@@ -801,7 +801,7 @@ What a scenario runs, counted block by block by V8 through Node.js's inspector (
 The scenarios run 3 of the 20 branches they measure each way.
 
 - Owner: trame
-- Parameters: `protocol` ← [The inspector protocol](standards.md#InspectorProtocol) · `maps` ← [Source maps](standards.md#SourceMaps) · `text` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences)
+- Parameters: `protocol` ← [The inspector protocol](standards.md#InspectorProtocol) · `maps` ← [Source maps](standards.md#SourceMaps) · `text` ← [Text file](../std/releases/0.46.1/docs/text.md#TextFile) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences)
 - Body: `./code/platform/v8-coverage.ts` (typescript)
 - Implements: [What the code ran](architecture.md#CodeCoverage)
 - Chosen by: [What the scenarios run is measured by V8](#MeasuredByV8)
@@ -857,7 +857,7 @@ Consequences: The amendment is a declaration in the module of the node it amends
 - Decided by: trame
 - Chooses: [Amendments in place](#InPlaceSources)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue)
 
@@ -882,7 +882,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 - Decided by: trame
 - Chooses: [TypeScript compiler](#RealTypeScript)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -906,7 +906,7 @@ Context:
 - Decided by: trame
 - Chooses: [Packages by their local path](#LocalPaths), [Packages from the local registry](#LocalRegistry)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Plugin](../std/releases/0.45.0/docs/patterns.md#Plugin)
+- Follows: [Plugin](../std/releases/0.46.1/docs/patterns.md#Plugin)
 - Applies: [The sources of the origins are chosen](#OriginsChosen)
 
 <a id="EngineFilesBesideCode"></a>
@@ -932,7 +932,7 @@ Context: A frozen generation runs from its own directory, and reaches the shared
 - Decided by: trame
 - Chooses: [Trame's prelude](#TramePrelude)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -958,7 +958,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 - Decided by: trame
 - Chooses: [esbuild](#Esbuild)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -988,7 +988,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 - Decided by: trame
 - Chooses: [Files in memory, over the disk](#MemoryFiles), [No installer in test](#NoInstallsInTest)
 - In: [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [What a command does is played in memory first](principles.md#PlayedInMemoryFirst)
 
@@ -1008,7 +1008,7 @@ In [Test](architecture.md#Test):
 | [Terminal](architecture.md#Terminal), [Terminal log](architecture.md#TerminalLog) | [Terminal in memory](#MemoryTerminal) | a function |
 | [Reports on packages](architecture.md#PackageReports) | [No registry in test](#NoReportsInTest) | a function |
 | [Clock](architecture.md#Clock) | [Stopped clock](#StoppedClock) | a function |
-| [Serving HTTP](../std/releases/0.45.0/docs/running.md#HttpServing), [The server asked](../std/releases/0.45.0/docs/running.md#ServerKept) | [A server in memory](../std/releases/0.45.0/docs/running.md#ServerInMemory) | a function |
+| [Serving HTTP](../std/releases/0.46.1/docs/running.md#HttpServing), [The server asked](../std/releases/0.46.1/docs/running.md#ServerKept) | [A server in memory](../std/releases/0.46.1/docs/running.md#ServerInMemory) | a function |
 
 Context: A scenario runs the described engine on the example and reads what it wrote and printed; it must give the same result every day and leave nothing behind.
 
@@ -1021,9 +1021,9 @@ Consequences: These realizations touch nothing but the disk they read: the logs 
 | Commands that refuse in test | the advance, the release, the manifest, the shipment and trame dev would be verified nowhere |
 
 - Decided by: trame
-- Chooses: [Terminal in memory](#MemoryTerminal), [Stopped clock](#StoppedClock), [No registry in test](#NoReportsInTest), [Example process](#ExampleProcess), [A server in memory](../std/releases/0.45.0/docs/running.md#ServerInMemory)
+- Chooses: [Terminal in memory](#MemoryTerminal), [Stopped clock](#StoppedClock), [No registry in test](#NoReportsInTest), [Example process](#ExampleProcess), [A server in memory](../std/releases/0.46.1/docs/running.md#ServerInMemory)
 - In: [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy), [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory)
+- Follows: [Strategy](../std/releases/0.46.1/docs/patterns.md#Strategy), [Abstract Factory](../std/releases/0.46.1/docs/patterns.md#AbstractFactory)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -1046,14 +1046,14 @@ Context:
 - Decided by: trame
 - Chooses: [V8's coverage](#V8Coverage)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Applies: [What the scenarios run is measured by V8](#MeasuredByV8OnTheMachine)
 
 <a id="NodeMachine"></a>
 
 ### On a machine, Node.js reads, writes and runs
 
-`NodeMachine` · `src/platform.ts:379` · status: **held**
+`NodeMachine` · `src/platform.ts:379` · status: **unknown**
 
 On the machine where trame is started, Node.js reads and writes the files, copies and compares trees, starts processes and other engines, serves HTTP, shows the terminal and gives the time.
 
@@ -1070,7 +1070,7 @@ In [Local](architecture.md#Local):
 | [Packages installed](architecture.md#PackageInstalls) | [npm installs](#NpmInstall) | an implementation |
 | [Reports on packages](architecture.md#PackageReports) | [npm's reports](#NpmReports) | an implementation |
 | [Clock](architecture.md#Clock) | [System clock](#SystemClock) | an implementation |
-| [Serving HTTP](../std/releases/0.45.0/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.45.0/docs/running.md#NodeHttpServing) | an implementation |
+| [Serving HTTP](../std/releases/0.46.1/docs/running.md#HttpServing) | [A server of Node.js](../std/releases/0.46.1/docs/running.md#NodeHttpServing) | an implementation |
 
 Context: What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.
 
@@ -1081,9 +1081,9 @@ Consequences: Writing goes through FileWriting and FileTrees only, which the rul
 | A library to compare trees | GNU diff writes the unified format the advance keeps, and is on every machine that runs it |
 
 - Decided by: trame
-- Chooses: [System files, for reading](#DiskReading), [System files, for writing](#DiskWriting), [Trees on disk](#DiskTrees), [Node process](#NodeProcess), [Node programs](#NodePrograms), [Node terminal](#NodeTerminal), [System clock](#SystemClock), [npm's reports](#NpmReports), [npm installs](#NpmInstall), [A server of Node.js](../std/releases/0.45.0/docs/running.md#NodeHttpServing)
+- Chooses: [System files, for reading](#DiskReading), [System files, for writing](#DiskWriting), [Trees on disk](#DiskTrees), [Node process](#NodeProcess), [Node programs](#NodePrograms), [Node terminal](#NodeTerminal), [System clock](#SystemClock), [npm's reports](#NpmReports), [npm installs](#NpmInstall), [A server of Node.js](../std/releases/0.46.1/docs/running.md#NodeHttpServing)
 - In: [Local](architecture.md#Local)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter), [Abstract Factory](../std/releases/0.46.1/docs/patterns.md#AbstractFactory)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -1101,7 +1101,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 | [Hashing](architecture.md#Hashing) | [SHA-256 hashes](#NodeHashing) | an implementation |
 | [Paths](architecture.md#Paths) | [Node paths](#NodePaths) | an implementation |
 | [Results kept](architecture.md#KeptResults) | [Results kept in the process](#ResultsInTheProcess) | an implementation |
-| [Timers](../std/releases/0.45.0/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers) | an implementation |
+| [Timers](../std/releases/0.46.1/docs/running.md#Waiting) | [The machine's timers](../std/releases/0.46.1/docs/running.md#MachineTimers) | an implementation |
 
 Context: The bootstrap ran on Node.js, and the tools Trame uses are npm packages that resolve the Node way: the TypeScript compiler, esbuild, tsx, the tree-sitter grammars.
 
@@ -1113,9 +1113,9 @@ Consequences: Node's built-in modules appear only in these implementations; movi
 | Bun | faster to start, but the WebAssembly grammars and the TypeScript compiler were not tried on it |
 
 - Decided by: trame
-- Chooses: [Node paths](#NodePaths), [SHA-256 hashes](#NodeHashing), [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers), [Command line](#NodeCommandLine), [Results kept in the process](#ResultsInTheProcess)
+- Chooses: [Node paths](#NodePaths), [SHA-256 hashes](#NodeHashing), [The machine's timers](../std/releases/0.46.1/docs/running.md#MachineTimers), [Command line](#NodeCommandLine), [Results kept in the process](#ResultsInTheProcess)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter), [Abstract Factory](../std/releases/0.45.0/docs/patterns.md#AbstractFactory)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter), [Abstract Factory](../std/releases/0.46.1/docs/patterns.md#AbstractFactory)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -1131,7 +1131,7 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Where a package comes from](../std/releases/0.45.0/docs/tooling.md#PackageSources) | [Packages by their origin](#PackagesByOrigin) | an implementation |
+| [Where a package comes from](../std/releases/0.46.1/docs/tooling.md#PackageSources) | [Packages by their origin](#PackagesByOrigin) | an implementation |
 
 Context: Each project names its packages by their names (E1); where a package comes from is the configuration the graph holds for each reference: a library developed beside the project is reached by its path, a version published from the registry (decided 1 November).
 
@@ -1145,7 +1145,7 @@ Consequences: The import map leads each name to where the strategy placed the pa
 - Decided by: trame
 - Chooses: [Packages by their origin](#PackagesByOrigin)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A package is used by its name](principles.md#PackagesByName)
 
@@ -1174,7 +1174,7 @@ Consequences: A scenario is played again only when the code it wires or a file i
 - Decided by: trame
 - Chooses: [The runs of a project](engine.md#ProjectRuns)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Strategy](../std/releases/0.45.0/docs/patterns.md#Strategy)
+- Follows: [Strategy](../std/releases/0.46.1/docs/patterns.md#Strategy)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A run is kept while what it reads is as it was](principles.md#RunsKept)
 
@@ -1201,7 +1201,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 - Decided by: trame
 - Chooses: [Runs kept in the process](#RunsInTheProcess)
 - In: [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A run is kept while what it reads is as it was](principles.md#RunsKept)
 
@@ -1209,7 +1209,7 @@ Consequences: What a scenario of a scenario's project played is found again in t
 
 ### On a machine, runs are kept on disk
 
-`RunsKeptOnDisk` · `src/platform.ts:446` · status: **held**
+`RunsKeptOnDisk` · `src/platform.ts:446` · status: **unknown**
 
 In [Local](architecture.md#Local):
 
@@ -1228,7 +1228,7 @@ Consequences: Each project keeps its runs under .trame/runs, by engine; the olde
 - Decided by: trame
 - Chooses: [Runs kept on disk](#RunsOnDisk)
 - In: [Local](architecture.md#Local)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A run is kept while what it reads is as it was](principles.md#RunsKept)
 
@@ -1255,7 +1255,7 @@ Context: Bodies are written in several languages (TypeScript, Terraform, CSS) an
 - Decided by: trame
 - Chooses: [tree-sitter in WebAssembly](#WebTreeSitter)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)
 
@@ -1283,6 +1283,6 @@ Consequences: The processes the engine starts import the same runner (the decisi
 - Decided by: trame
 - Chooses: [tsx loader](#TsxLoader)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A technology is changed in one node](product.md#ReplaceableTechnology)
 - Applies: [A technology is chosen in one node](principles.md#TechnologyInOneNode)

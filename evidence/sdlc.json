@@ -13562,6 +13562,16 @@
     "seal": "a2f7310ba262b3d9ec1468d155c10c33a25b59bf61a7a5f61c9263eca08cc191"
   },
   {
+    "node": "sdlc.OurPageLinksItsHistory",
+    "source": "adopted",
+    "fingerprint": "88ec0bdb",
+    "at": "2026-12-10",
+    "value": 1,
+    "by": "claude",
+    "signature": "attribution",
+    "seal": "2a8ba004ef4eb4aa4a660f473b1704960a2c03b007dca3841ad8c8dbdee8de82"
+  },
+  {
     "node": "sdlc.PlanRunsInTheEngine",
     "at": "2026-12-10",
     "source": "check",

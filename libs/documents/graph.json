@@ -4826,9 +4826,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
-        "at": "../../std/releases/0.45.0"
+        "at": "../../std/releases/0.46.1"
       },
       "diagnostics": []
     },
@@ -4836,7 +4836,7 @@
       "id": "page.Banner",
       "kind": "syntax",
       "title": "Banner",
-      "source": "src/page.ts:470",
+      "source": "src/page.ts:497",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4872,7 +4872,7 @@
       "id": "page.Brand",
       "kind": "syntax",
       "title": "Brand",
-      "source": "src/page.ts:294",
+      "source": "src/page.ts:308",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4950,7 +4950,7 @@
       "id": "page.CompilationState",
       "kind": "syntax",
       "title": "State of the compilation",
-      "source": "src/page.ts:328",
+      "source": "src/page.ts:342",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -4986,7 +4986,7 @@
       "id": "page.DatePicker",
       "kind": "syntax",
       "title": "Dates",
-      "source": "src/page.ts:344",
+      "source": "src/page.ts:358",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5014,7 +5014,11 @@
         "examples": [
           {
             "input": [
-              "Graph in force on"
+              "Graph in force on",
+              {
+                "said": "Earlier days and versions:",
+                "places": []
+              }
             ],
             "output": [
               "<div>",
@@ -5023,13 +5027,39 @@
               "  <div class=\"date-note\" id=\"date-note\"></div>",
               "</div>"
             ]
+          },
+          {
+            "input": [
+              "Graph in force on",
+              {
+                "said": "Earlier days and versions:",
+                "places": [
+                  {
+                    "url": "https://github.com/owner/project/commits/main/docs",
+                    "name": "GitHub"
+                  }
+                ]
+              }
+            ],
+            "output": [
+              "<div>",
+              "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
+              "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
+              "  <div class=\"date-note\" id=\"date-note\"></div>",
+              "  <p class=\"date-note\">Earlier days and versions: <a href=\"https://github.com/owner/project/commits/main/docs\" target=\"_blank\">GitHub</a></p>",
+              "</div>"
+            ]
           }
         ]
       },
       "result": [
         {
           "input": [
-            "Graph in force on"
+            "Graph in force on",
+            {
+              "said": "Earlier days and versions:",
+              "places": []
+            }
           ],
           "expected": [
             "<div>",
@@ -5047,6 +5077,38 @@
           ],
           "parses": true,
           "held": true
+        },
+        {
+          "input": [
+            "Graph in force on",
+            {
+              "said": "Earlier days and versions:",
+              "places": [
+                {
+                  "url": "https://github.com/owner/project/commits/main/docs",
+                  "name": "GitHub"
+                }
+              ]
+            }
+          ],
+          "expected": [
+            "<div>",
+            "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
+            "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
+            "  <div class=\"date-note\" id=\"date-note\"></div>",
+            "  <p class=\"date-note\">Earlier days and versions: <a href=\"https://github.com/owner/project/commits/main/docs\" target=\"_blank\">GitHub</a></p>",
+            "</div>"
+          ],
+          "actual": [
+            "<div>",
+            "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
+            "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
+            "  <div class=\"date-note\" id=\"date-note\"></div>",
+            "  <p class=\"date-note\">Earlier days and versions: <a href=\"https://github.com/owner/project/commits/main/docs\" target=\"_blank\">GitHub</a></p>",
+            "</div>"
+          ],
+          "parses": true,
+          "held": true
         }
       ],
       "diagnostics": []
@@ -5055,7 +5117,7 @@
       "id": "page.DevService",
       "kind": "decision",
       "title": "What trame dev serves",
-      "source": "src/page.ts:233",
+      "source": "src/page.ts:247",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5078,7 +5140,7 @@
       "id": "page.DocumentHead",
       "kind": "syntax",
       "title": "Head of the document",
-      "source": "src/page.ts:513",
+      "source": "src/page.ts:540",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5170,7 +5232,7 @@
       "id": "page.DocumentPicker",
       "kind": "syntax",
       "title": "Document picker",
-      "source": "src/page.ts:394",
+      "source": "src/page.ts:421",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5243,7 +5305,7 @@
       "id": "page.FigureMarkers",
       "kind": "syntax",
       "title": "Arrowheads of the figures",
-      "source": "src/page.ts:582",
+      "source": "src/page.ts:609",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5298,7 +5360,7 @@
       "id": "page.FontLinks",
       "kind": "syntax",
       "title": "Fonts",
-      "source": "src/page.ts:773",
+      "source": "src/page.ts:800",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5366,7 +5428,7 @@
       "id": "page.GraphPacking",
       "kind": "port",
       "title": "Packing the graph",
-      "source": "src/page.ts:200",
+      "source": "src/page.ts:214",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -5377,7 +5439,7 @@
       "id": "page.GzipInBase64",
       "kind": "implementation",
       "title": "gzip, in base64",
-      "source": "src/page.ts:207",
+      "source": "src/page.ts:221",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5395,7 +5457,7 @@
       "id": "page.Logo",
       "kind": "syntax",
       "title": "Logo",
-      "source": "src/page.ts:249",
+      "source": "src/page.ts:263",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5482,7 +5544,7 @@
       "id": "page.MachineHighlighting",
       "kind": "decision",
       "title": "Files for tools in the page",
-      "source": "src/page.ts:151",
+      "source": "src/page.ts:165",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5496,7 +5558,7 @@
       "id": "page.MainArea",
       "kind": "syntax",
       "title": "Main area",
-      "source": "src/page.ts:545",
+      "source": "src/page.ts:572",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5529,6 +5591,10 @@
                 "program": "trame",
                 "subtitle": "graph",
                 "dates": "Dates",
+                "earlier": {
+                  "said": "Earlier:",
+                  "places": []
+                },
                 "navigation": "Views",
                 "document": "Document",
                 "rendering": "Rendering",
@@ -5563,6 +5629,10 @@
               "program": "trame",
               "subtitle": "graph",
               "dates": "Dates",
+              "earlier": {
+                "said": "Earlier:",
+                "places": []
+              },
               "navigation": "Views",
               "document": "Document",
               "rendering": "Rendering",
@@ -5611,7 +5681,7 @@
       "id": "page.NarrowScreenRule",
       "kind": "syntax",
       "title": "Rules of a narrow screen",
-      "source": "src/page.ts:752",
+      "source": "src/page.ts:779",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5656,7 +5726,7 @@
       "id": "page.NarrowScreenStyle",
       "kind": "stylesheet",
       "title": "Style sheet of a narrow screen",
-      "source": "src/page.ts:953",
+      "source": "src/page.ts:980",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5672,7 +5742,7 @@
       "id": "page.Navigation",
       "kind": "syntax",
       "title": "Navigation",
-      "source": "src/page.ts:376",
+      "source": "src/page.ts:403",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5718,7 +5788,7 @@
       "id": "page.PackedGraph",
       "kind": "decision",
       "title": "A page carries its graph compressed",
-      "source": "src/page.ts:181",
+      "source": "src/page.ts:195",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5737,7 +5807,7 @@
       "id": "page.Page",
       "kind": "function",
       "title": "Page",
-      "source": "src/page.ts:919",
+      "source": "src/page.ts:946",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5777,14 +5847,14 @@
         }
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:81, never the way at line 81), missing.length (src/code/page/page.ts:95, never the way at line 95)"
+        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:84, never the way at line 84), missing.length (src/code/page/page.ts:98, never the way at line 98), o.earlier (src/code/page/page.ts:103, never the way at line 103)"
       ]
     },
     {
       "id": "page.PageDocument",
       "kind": "syntax",
       "title": "Document of the page",
-      "source": "src/page.ts:831",
+      "source": "src/page.ts:858",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5941,7 +6011,7 @@
       "id": "page.PageRegions",
       "kind": "decision",
       "title": "Regions of the page",
-      "source": "src/page.ts:124",
+      "source": "src/page.ts:138",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5965,7 +6035,7 @@
       "id": "page.PageScripts",
       "kind": "syntax",
       "title": "Scripts of the page",
-      "source": "src/page.ts:805",
+      "source": "src/page.ts:832",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6030,7 +6100,7 @@
       "id": "page.PageSheetFiles",
       "kind": "decision",
       "title": "Where the page's style sheets are",
-      "source": "src/page.ts:897",
+      "source": "src/page.ts:924",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6044,7 +6114,7 @@
       "id": "page.PageSheets",
       "kind": "port",
       "title": "The page's style sheets",
-      "source": "src/page.ts:890",
+      "source": "src/page.ts:917",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -6057,7 +6127,7 @@
       "id": "page.PageStyle",
       "kind": "stylesheet",
       "title": "Style sheet of the page",
-      "source": "src/page.ts:941",
+      "source": "src/page.ts:968",
       "fields": {
         "owner": "trame",
         "body": {
@@ -6073,7 +6143,7 @@
       "id": "page.PageWords",
       "kind": "catalog",
       "title": "Words of the page",
-      "source": "src/page.ts:221",
+      "source": "src/page.ts:235",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6090,7 +6160,7 @@
       "id": "page.RenderingModes",
       "kind": "vocabulary",
       "title": "The renderings of a document",
-      "source": "src/page.ts:52",
+      "source": "src/page.ts:66",
       "fields": {
         "owner": "trame",
         "words": {
@@ -6105,7 +6175,7 @@
       "id": "page.RenderingToggle",
       "kind": "syntax",
       "title": "Choice of rendering",
-      "source": "src/page.ts:486",
+      "source": "src/page.ts:513",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6176,7 +6246,7 @@
       "id": "page.SheetsBesideTheLibrary",
       "kind": "implementation",
       "title": "Style sheets beside the library",
-      "source": "src/page.ts:906",
+      "source": "src/page.ts:933",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6195,7 +6265,7 @@
       "id": "page.Shell",
       "kind": "syntax",
       "title": "Shell",
-      "source": "src/page.ts:617",
+      "source": "src/page.ts:644",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6222,6 +6292,10 @@
                 "program": "trame",
                 "subtitle": "graph",
                 "dates": "Dates",
+                "earlier": {
+                  "said": "Earlier:",
+                  "places": []
+                },
                 "navigation": "Views",
                 "document": "Document",
                 "rendering": "Rendering",
@@ -6282,6 +6356,10 @@
               "program": "trame",
               "subtitle": "graph",
               "dates": "Dates",
+              "earlier": {
+                "said": "Earlier:",
+                "places": []
+              },
               "navigation": "Views",
               "document": "Document",
               "rendering": "Rendering",
@@ -6382,7 +6460,7 @@
       "id": "page.SideBar",
       "kind": "syntax",
       "title": "Side bar",
-      "source": "src/page.ts:426",
+      "source": "src/page.ts:453",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6415,6 +6493,10 @@
                 "program": "trame",
                 "subtitle": "graph",
                 "dates": "Dates",
+                "earlier": {
+                  "said": "Earlier:",
+                  "places": []
+                },
                 "navigation": "Views",
                 "document": "Document",
                 "rendering": "Rendering",
@@ -6458,6 +6540,10 @@
               "program": "trame",
               "subtitle": "graph",
               "dates": "Dates",
+              "earlier": {
+                "said": "Earlier:",
+                "places": []
+              },
               "navigation": "Views",
               "document": "Document",
               "rendering": "Rendering",
@@ -6524,7 +6610,7 @@
       "id": "page.StandaloneStyle",
       "kind": "decision",
       "title": "Style of the standalone document",
-      "source": "src/page.ts:165",
+      "source": "src/page.ts:179",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6549,7 +6635,7 @@
       "id": "page.StatusStyle",
       "kind": "syntax",
       "title": "Colours of a status",
-      "source": "src/page.ts:721",
+      "source": "src/page.ts:748",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6621,7 +6707,7 @@
       "id": "page.StyleThroughVariables",
       "kind": "adr",
       "title": "A style sheet writes no value",
-      "source": "src/page.ts:965",
+      "source": "src/page.ts:992",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6639,7 +6725,7 @@
       "id": "page.Theme",
       "kind": "syntax",
       "title": "Theme",
-      "source": "src/page.ts:680",
+      "source": "src/page.ts:707",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6743,7 +6829,7 @@
       "id": "page.ThePage",
       "kind": "decision",
       "title": "The page",
-      "source": "src/page.ts:88",
+      "source": "src/page.ts:102",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6966,6 +7052,21 @@
         "date": "2026-12-04",
         "what": "Evidence given from the page in trame dev: a button on a check made by hand, a review or an adoption, a form whose verdicts and signers the card gives, sent to trame dev's address of evidence through the port Evidence from the page",
         "fingerprint": "95821a7332efcba4",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_8_0",
+      "kind": "release",
+      "title": "Version 0.8.0",
+      "source": "src/releases.ts:168",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.0",
+        "date": "2026-12-10",
+        "what": "The page links to each place its earlier days and versions are read at",
+        "fingerprint": "d661b6d1719398c8",
         "language": "shared"
       },
       "diagnostics": []
@@ -8256,7 +8357,7 @@
       "id": "scenarios.HowTheScenariosRender",
       "kind": "adr",
       "title": "The scenarios render as a project does",
-      "source": "src/scenarios.ts:503",
+      "source": "src/scenarios.ts:507",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8347,7 +8448,13 @@
           "script": "start()",
           "program": "trame",
           "project": "Small",
-          "packed": "H4sIAAAA"
+          "packed": "H4sIAAAA",
+          "earlier": [
+            {
+              "url": "https://github.com/owner/project/commits/main/docs",
+              "name": "GitHub"
+            }
+          ]
         }
       },
       "diagnostics": []
@@ -8438,7 +8545,7 @@
       "id": "scenarios.TheExplorerDraws",
       "kind": "scenario",
       "title": "The explorer of a large graph",
-      "source": "src/scenarios.ts:479",
+      "source": "src/scenarios.ts:483",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8467,7 +8574,7 @@
       "id": "scenarios.ThePageIsMade",
       "kind": "scenario",
       "title": "A page made",
-      "source": "src/scenarios.ts:461",
+      "source": "src/scenarios.ts:464",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -8483,7 +8590,7 @@
       },
       "result": [
         {
-          "name": "A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts",
+          "name": "A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts, a link to each place its earlier days are read at",
           "status": "passed"
         },
         {
@@ -8983,7 +9090,7 @@
       },
       "result": {
         "path": "src",
-        "code": "7183a548"
+        "code": "e3bf006a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -9017,9 +9124,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../commands/releases/0.8.1"
+        "at": "../commands/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -12449,6 +12556,16 @@
     },
     {
       "from": "releases.R0_7_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },

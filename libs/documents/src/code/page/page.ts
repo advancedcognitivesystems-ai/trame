@@ -9,6 +9,7 @@ import type { Colours as Palette, Fonts } from "../../appearance"
 import type { GnuPositions, TextFile } from "#std/text"
 import type { CssDeclaration, CssRule } from "../../html"
 import type * as page from "../../page"
+import type { EarlierPlace } from "../../page"
 import type * as appearance from "../../appearance"
 
 export interface PageOptions {
@@ -23,6 +24,8 @@ export interface PageOptions {
   fragment?: boolean
   /** What the project calls itself: the page's title names it. */
   project?: string
+  /** Each place the page's earlier days and versions are read at, which it links to (documents 0.8.0): none, no link. */
+  earlier?: readonly EarlierPlace[]
 }
 
 export interface Deps {
@@ -97,6 +100,7 @@ const body = (deps: Deps) => {
       program: o.program,
       subtitle: words.brandSubtitle(),
       dates: words.datesLabel(),
+      earlier: { said: words.earlierDays(), places: o.earlier ?? [] },
       navigation: words.navigationLabel(),
       document: words.documentLabel(),
       rendering: words.renderingLabel(),

@@ -197,3 +197,19 @@ Evidence given from the page in trame dev: a button on a check made by hand, a r
 
 - Released by: trame
 - Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)
+
+<a id="R0_8_0"></a>
+
+### Version 0.8.0
+
+`R0_8_0` · `src/releases.ts:168`
+
+The page links to each place its earlier days and versions are read at
+
+- Version: `0.8.0`
+- Released on: 10 December 2026
+- Fingerprint: `d661b6d1719398c8`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Documents rendered once, for every project](product.md#RenderedOnce), [A graph shown in a page, for every project](product.md#ShownInAPage)

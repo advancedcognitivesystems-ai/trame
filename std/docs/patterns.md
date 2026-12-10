@@ -111,13 +111,15 @@ A choice that follows it has several realizations of an extension point, which a
 
 | Followed by | Shape |
 |---|---|
+| [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject) | has the shape |
 | [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat) | has the shape |
 | [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers) | has the shape |
 | [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios) | has the shape |
+| [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios) | has the shape |
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios)
+- Followed by: [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [Answers in every format](../.trame/documents/docs/compositions.md#AnswersInEveryFormat), [The formats of the answers](../.trame/documents/docs/scenarios.md#FormatsOfTheAnswers), [The formats of the scenarios](scenarios.md#FormatsOfTheScenarios), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios)
 
 <a id="Repository"></a>
 
@@ -156,6 +158,7 @@ A choice that follows it has realizations that are functions.
 | [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments) | has the shape |
 | [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt) | has the shape |
 | [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject) | has the shape |
+| [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced) | has the shape |
 | [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging) | has the shape |
 | [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage) | has the shape |
 | [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes) | has the shape |
@@ -166,6 +169,7 @@ A choice that follows it has realizations that are functions.
 | [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml) | has the shape |
 | [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText) | has the shape |
 | [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText) | has the shape |
+| [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging) | has the shape |
 | [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment) | has the shape |
 | [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment) | has the shape |
 | [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging) | has the shape |
@@ -178,4 +182,4 @@ A choice that follows it has realizations that are functions.
 
 - Maintained by: trame
 - Serves: [Known designs, named](product.md#KnownDesigns)
-- Followed by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [Each way of merging where it is played](scenarios.md#ByAPersonPlayed), [In memory](scenarios.md#InMemory), [Judged as the language says](scenarios.md#LanguageJudgment), [The scenarios' settings](scenarios.md#ScenarioSettings), [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
+- Followed by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Files in Markdown, the terminal in text](../.trame/commands/docs/scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](../.trame/commands/docs/scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](../.trame/commands/docs/scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](../.trame/commands/docs/scenarios.md#PageAsAProjectMakesIt), [Played on a small project](../.trame/commands/docs/scenarios.md#PlayedOnASmallProject), [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [In the language decided](../.trame/documents/docs/compositions.md#DocumentsInTheirLanguage), [Documents in their syntaxes](../.trame/documents/docs/compositions.md#DocumentsInTheirSyntaxes), [Figures in Mermaid](../.trame/documents/docs/scenarios.md#FiguresInMermaid), [Files in Markdown](../.trame/documents/docs/scenarios.md#FilesInMarkdown), [The scenarios' language](../.trame/documents/docs/scenarios.md#InTheScenariosLanguage), [The page's figures in SVG](../.trame/documents/docs/scenarios.md#PageFiguresDrawn), [The page in HTML](../.trame/documents/docs/scenarios.md#PageInHtml), [Figures at a terminal, as text](../.trame/documents/docs/scenarios.md#TerminalFiguresAsText), [The terminal in text](../.trame/documents/docs/scenarios.md#TerminalInText), [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging), [Judged as the language says](../.trame/judgment/docs/scenarios.md#LanguageJudgment), [Judged strictly](../.trame/judgment/docs/scenarios.md#StrictJudgment), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [Each way of merging where it is played](scenarios.md#ByAPersonPlayed), [In memory](scenarios.md#InMemory), [Judged as the language says](scenarios.md#LanguageJudgment), [The scenarios' settings](scenarios.md#ScenarioSettings), [Merged when it holds, where it is played](scenarios.md#WhenItHoldsPlayed), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)

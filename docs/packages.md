@@ -61,7 +61,7 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 The scenarios run 5 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `semver` ← [Semantic versioning](../std/releases/0.45.0/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
+- Parameters: `semver` ← [Semantic versioning](../std/releases/0.46.1/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts)
 - Body: inline, in the declaration
 - Serves: [A single source of truth](product.md#SingleSource)
 - Used by: [Audit the packages](commands.md#Audit), [Upgrade](commands.md#Upgrade), [Graph](engine.md#GraphApi), [The documents write in the decided language](scenarios.md#DocumentWords)
@@ -135,14 +135,14 @@ The grammar the engine reads std's CssStyleSheets with (since g129: the language
 The language the documents are written in, as a port Trame realizes with its Language, and what writes in it (dates, lists, punctuation, units); the renderers of files and of the terminal, which the engine's commands use, and the one renderer the page gives its syntax: at the version Trame uses, by its path in the repository.
 
 - Name: `documents`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/documents/releases/0.7.0`
+- Its path: `libs/documents/releases/0.8.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -174,14 +174,14 @@ Bundles the page's program into one module.
 The commands written once on std's ports of the engine (plan, so far), which Trame runs in place of the engine's own, at the version it uses, by its path in the repository.
 
 - Name: `commands`
-- Version: `0.8.1`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/commands/releases/0.8.1`
+- Its path: `libs/commands/releases/0.9.0`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)
@@ -313,14 +313,14 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The structures, standards, patterns and ports Trame's graph and its engine build on, at the version Trame pins: std ships its versions apart, and Trame moves to a new one once it is released (E1). Reached by its path in this repository, at the version it froze.
 
 - Name: `std`
-- Version: `0.45.0`
+- Version: `0.46.1`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `std/releases/0.45.0`
+- Its path: `std/releases/0.46.1`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

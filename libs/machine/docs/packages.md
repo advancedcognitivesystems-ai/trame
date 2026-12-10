@@ -98,13 +98,13 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 The library the questions are written with: its extension point MachineNeeds, which they realize, and what it says of the platform and of Git.
 
 - Name: `std`
-- Version: `0.45.0`
+- Version: `0.46.1`
 - Installed: Not installed in the project: its lockfile lists no std
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../std/releases/0.45.0`
+- Its path: `../../std/releases/0.46.1`
 
 - Owner: trame
 - Serves: [The machine is asked once](product.md#AskedOnce)

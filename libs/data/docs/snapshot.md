@@ -134,9 +134,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.45.0
+- Its path: ../../std/releases/0.46.1
 - Serves: Data described once
 
 ## Data · Principles
@@ -933,9 +933,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.8.1
+- Its path: ../commands/releases/0.9.0
 - Serves: Data described once
 
 ### documents
@@ -944,9 +944,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../documents/releases/0.7.0
+- Its path: ../documents/releases/0.8.0
 - Serves: Data described once
 
 ### What the libraries offer, taken: CommandsOnAMachine

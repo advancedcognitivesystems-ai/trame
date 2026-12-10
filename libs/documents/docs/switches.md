@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 10 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **418 branches in 14 bodies; 0 strategies hidden**
+> **419 branches in 14 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 17 |
-| Data | What the body receives, or what a port answers with it: the product's data | 299 |
+| Data | What the body receives, or what a port answers with it: the product's data | 300 |
 | Decided | A decided value alone: a flag, a threshold | 7 |
 | Answer | What a port answers alone, or a failure caught | 3 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 92 |
@@ -36,7 +36,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:694` | a truth | `activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
 | [Show the graph](browser.md#ShowGraph) | `src/code/page/show.ts:699` | a truth | `t.matches(activated) && activate(t)` | [Drawing of the explorer](appearance.md#ExplorerDrawing), [The explorer of a graph](markup.md#ExplorerMarkup), [The language of the documents](language.md#DocumentLanguage) | not measured |
 | [Values with their units](language.md#Units) | `src/language.ts:154` | a truth | `Number.isInteger(written)` | [How a number is written](language.md#NumberDisplay) | both ways |
-| [Page](page.md#Page) | `src/code/page/page.ts:95` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | one way |
+| [Page](page.md#Page) | `src/code/page/page.ts:98` | a truth | `missing.length` | [Motion](appearance.md#Motion), [Opacities](appearance.md#Opacities), [Page layout](appearance.md#PageLayout), [Radii](appearance.md#Radii), [The page's style sheets](page.md#PageSheets), [Spacing](appearance.md#Spacing), [Style of the standalone document](page.md#StandaloneStyle), [Strokes](appearance.md#Strokes), [Type scale](appearance.md#TypeScale) | one way |
 | [HTML writer](rendering.md#HtmlSyntax) | `src/code/rendering/html.ts:102` | a threshold | `depth > headings.section` | [Documents in the page](markup.md#DocumentMarkup) | both ways |
 
 <a id="business"></a>
@@ -50,7 +50,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 6 |
 | [Show the graph](browser.md#ShowGraph) | 68 | 0 |
 | [Values with their units](language.md#Units) | 3 | 0 |
-| [Page](page.md#Page) | 2 | 1 |
+| [Page](page.md#Page) | 3 | 1 |
 | [Common rendering](rendering.md#Common) | 37 | 11 |
 | [HTML writer](rendering.md#HtmlSyntax) | 30 | 13 |
 | [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 9 |

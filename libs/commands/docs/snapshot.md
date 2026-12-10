@@ -27,6 +27,17 @@ Decision · `WordsLanguage`
 - Value: { tag: en-GB }
 - Rejected: std's language of its commands, a choice of std's, which may change for std's reasons
 
+### An exported page carries its day
+
+Architecture decision · `ExportedForItsDay` · **held**
+
+- Decided by: trame
+- Context: An exported page carried each date its graph changes at and the last days something was given, each compiled in a fresh process of the engine and packed: Trame's reached 20 MB, more than a hosted page holds.
+- Consequences: trame export renders the project of the command at its day, once (RenderedPayload, which trame payload uses too), and the page links to each place an add-on of std's EarlierVersions gives, as the project chooses. A page made for every date is trame dev's, on a machine.
+- Rejected: Every date packed in the page, the page grows with the history, and compiles the graph again at each date it carries; Fewer documents on each date, a day of history already carried only its documents and figures, and the page still weighed more than a host takes
+- Serves: Commands every project runs, written once
+- Applied by: Export, The graph rendered for a page
+
 ### The library's commands
 
 Component · `Commands`
@@ -52,6 +63,14 @@ Function · `PayloadDifferences` · **held**
 - Parameters: { punctuation: documents/language.Punctuation, say: commands.CommandWords }
 - Serves: Commands every project runs, written once
 - Depends on: What the commands say
+
+### The graph rendered for a page
+
+Function · `RenderedPayload` · **held**
+
+- Owner: trame
+- Parameters: { written: documents/rendering.FileRendering, printed: documents/rendering.TerminalRendering, page: documents/rendering.PageRendering }
+- Serves: Commands every project runs, written once
 
 ### A date's documents as today's
 
@@ -97,7 +116,7 @@ Entry point · `Dev` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: dev, help: The page, compiled again at each save, options: { name: port, meaning: the port it is served on, takes: port } }
-- Parameters: { project: std/engine.TheProject, page: documents/page.Page, rendering: documents/rendering.PageRendering, differences: commands.PayloadDifferences, service: documents/page.DevService, port: commands.DevPort, debounce: commands.DevDebounce, server: std/running.HttpServing, waiting: std/running.Waiting, clock: std/running.TheClock, printing: std/running.LinesPrinted, http: std/web.Http, media: std/web.MediaTypes, events: std/web.ServerSentEvents, node: std/system.NodeEvents, uri: std/web.Uri, codeLines: documents/text.CodeLines, dates: documents/language.Dates, lists: documents/language.Lists, language: documents/language.DocumentLanguage, file: std/text.TextFile, say: commands.CommandWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
+- Parameters: { project: std/engine.TheProject, page: documents/page.Page, rendering: documents/rendering.PageRendering, differences: commands.PayloadDifferences, service: documents/page.DevService, port: commands.DevPort, debounce: commands.DevDebounce, earlier: std/tooling.EarlierVersions, server: std/running.HttpServing, waiting: std/running.Waiting, clock: std/running.TheClock, printing: std/running.LinesPrinted, http: std/web.Http, media: std/web.MediaTypes, events: std/web.ServerSentEvents, node: std/system.NodeEvents, uri: std/web.Uri, codeLines: documents/text.CodeLines, dates: documents/language.Dates, lists: documents/language.Lists, language: documents/language.DocumentLanguage, file: std/text.TextFile, say: commands.CommandWords, exit: std/system.ExitStatus, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts }
 - Serves: Commands every project runs, written once
 - Part of: The library's commands
 - Depends on: What the last change changed, The port of trame dev, Debouncing of saves, What the commands say
@@ -108,10 +127,10 @@ Entry point · `Export` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: export, help: A page a browser opens as it is, arguments: { name: file, meaning: where the page goes, from the project's root (the layout's page by default), optional: true }, options: { name: fragment, meaning: without the skeleton of a document, for a host that gives its own } }
-- Parameters: { project: std/engine.TheProject, files: std/tooling.Files, page: documents/page.Page, packing: documents/page.GraphPacking, say: commands.CommandWords, exit: std/system.ExitStatus }
+- Parameters: { project: std/engine.TheProject, files: std/tooling.Files, page: documents/page.Page, packing: documents/page.GraphPacking, rendered: commands.RenderedPayload, earlier: std/tooling.EarlierVersions, clock: std/running.TheClock, say: commands.CommandWords, exit: std/system.ExitStatus }
 - Serves: Commands every project runs, written once
 - Part of: The library's commands
-- Depends on: What the commands say
+- Depends on: The graph rendered for a page, What the commands say
 
 ### Payload
 
@@ -119,10 +138,10 @@ Entry point · `Payload` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: payload, help: The graph in the intermediate format, for a page, options: { name: all, meaning: at each date a page offers, not only the day of the line }, { name: history, meaning: with --all, the last days something was given too } }
-- Parameters: { project: std/engine.TheProject, written: documents/rendering.FileRendering, printed: documents/rendering.TerminalRendering, page: documents/rendering.PageRendering, same: commands.SameAsToday, exit: std/system.ExitStatus }
+- Parameters: { project: std/engine.TheProject, rendered: commands.RenderedPayload, same: commands.SameAsToday, exit: std/system.ExitStatus }
 - Serves: Commands every project runs, written once
 - Part of: The library's commands
-- Depends on: A date's documents as today's
+- Depends on: The graph rendered for a page, A date's documents as today's
 
 ### Plan
 
@@ -210,10 +229,10 @@ Package · `Documents`
 
 - Owner: trame
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../documents/releases/0.7.0
+- Its path: ../documents/releases/0.8.0
 - Serves: Commands every project runs, written once
 
 ### The judgment
@@ -257,9 +276,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.45.0
+- Its path: ../../std/releases/0.46.1
 - Serves: Commands every project runs, written once
 
 ## Commands · Product
@@ -428,6 +447,18 @@ Release · `R0_8_1`
 - Language: shared
 - Serves: Commands every project runs, written once
 
+### Version 0.9.0
+
+Release · `R0_9_0`
+
+- Released by: trame
+- Version: 0.9.0
+- Released on: 2026-12-10
+- What changes: An exported page carries its day, rendered once, and links to where its earlier days are read
+- Fingerprint: ae366e3009596b66
+- Language: shared
+- Serves: Commands every project runs, written once
+
 ## Commands · Scenarios
 
 ### The small project's page
@@ -435,7 +466,7 @@ Release · `R0_8_1`
 Decision · `PageSample`
 
 - Decided by: trame
-- Value: { program: trame, script: start(), instant: 2026-11-26T08:00:00.000Z, watched: src/, trame.lock, refused: amended nowhere in a scenario, unrecorded: recorded nowhere in a scenario, port: 4171 }
+- Value: { program: trame, script: start(), instant: 2026-11-26T08:00:00.000Z, watched: src/, trame.lock, refused: amended nowhere in a scenario, unrecorded: recorded nowhere in a scenario, port: 4171, place: { repository: owner/small, branch: main, path: docs }, history: https://github.com/owner/small/commits/main/docs }
 
 ### Views the scenarios ask for
 
@@ -478,7 +509,16 @@ Architecture decision · `WrittenAsAProjectDoes` · **held**
 - Consequences: What a build writes is what the engine's build wrote, character for character: the same views, the same renderer, the same places.
 - Rejected: A renderer of the commands' own, the walk and the words of the documents repeated
 - Serves: Commands every project runs, written once
-- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language libs/documents decided, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served
+- Applied by: Files in Markdown, the terminal in text, Figures in Mermaid and in text, In the language libs/documents decided, The page, as a project makes it, The page's files and its reading, as on a machine, Waiting as a person would, The small project, served, The small project's history, on GitHub, Where the small project is, on GitHub
+
+### Where the small project is on GitHub
+
+Function · `SmallProjectOnGitHub` · **held**
+
+- Owner: trame
+- Parameters: { sample: scenarios.PageSample }
+- Serves: Commands every project runs, written once
+- Depends on: The small project's page
 
 ### Which project the scenarios compile
 
@@ -540,6 +580,15 @@ Technical choice · `FiguresOfTheDocuments` · **held**
 - In: Test, Served
 - Serves: Commands every project runs, written once
 
+### The small project's history, on GitHub
+
+Technical choice · `HistoryOfTheSmallProject` · **held**
+
+- Decided by: trame
+- Context: An exported page links to where its earlier days are read: the scenario sees the link the project's choice gives.
+- In: Served
+- Serves: Commands every project runs, written once
+
 ### The page, as a project makes it
 
 Technical choice · `PageAsAProjectMakesIt` · **held**
@@ -575,6 +624,15 @@ Technical choice · `ServedFromTheSmallProject` · **held**
 - Decided by: trame
 - Context: A bundle is compiled in a fresh process of the engine on a machine: a scenario makes it in its own.
 - Chooses: The small project, served
+- In: Served
+- Serves: Commands every project runs, written once
+
+### Where the small project is, on GitHub
+
+Technical choice · `TheSmallProjectPlaced` · **held**
+
+- Decided by: trame
+- Chooses: Where the small project is on GitHub
 - In: Served
 - Serves: Commands every project runs, written once
 
@@ -635,10 +693,10 @@ Scenario · `DevServesThePage` · **held**
 Scenario · `PageExported` · **held**
 
 - Owner: trame
-- Parameters: { exported: commands.Export, project: std/engine.TheProject, kept: std/tooling.FilesKept, words: documents/page.PageWords, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords }
-- Verifies: Export, The small project, served, Which project the scenarios compile
+- Parameters: { exported: commands.Export, project: std/engine.TheProject, kept: std/tooling.FilesKept, words: documents/page.PageWords, sample: scenarios.PageSample, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords }
+- Verifies: Export, The graph rendered for a page, The small project, served, Which project the scenarios compile, Where the small project is on GitHub
 - In: Served
-- Depends on: Export, What the commands say, What the scenarios check
+- Depends on: Export, The small project's page, What the commands say, What the scenarios check
 
 ### A payload of the graph
 
@@ -740,7 +798,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -748,7 +806,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

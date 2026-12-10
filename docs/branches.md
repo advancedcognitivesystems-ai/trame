@@ -204,7 +204,7 @@ From what its condition reads and what each parameter brings: its class, its tes
 The scenarios run 21 of the 23 branches they measure each way.
 
 - Owner: trame
-- Parameters: `gives` ← [What a dependency brings a branch](#WhatADependencyGives) · `refused` ← [Which branches are refused](#BranchesRefused) · `tested` ← [Which branches the scenarios run both ways](#BranchesTested) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
+- Parameters: `gives` ← [What a dependency brings a branch](#WhatADependencyGives) · `refused` ← [Which branches are refused](#BranchesRefused) · `tested` ← [Which branches the scenarios run both ways](#BranchesTested) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts)
 - Body: `./code/engine/branch-classes.ts` (typescript)
 - Serves: [Every choice is a strategy of its domain](product.md#StrategiesOfTheirDomain)
 - Applies: [The scenarios run each branch both ways](#BranchesRunBothWays), [Every branch is classed by what decides it](#EveryBranchClassed)

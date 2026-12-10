@@ -26,6 +26,8 @@ import { ProjectInTheEngine } from "#std/engine"
 import { Plan as PlanWrittenOnce, Export as ExportWrittenOnce, Coverage as CoverageWrittenOnce } from "#commands/commands"
 import { CommandsOnAMachine } from "#commands/compositions"
 import { GitCliBranches, GitHubCliPullRequests, AutoMergeByGitHubCli, AutoMergeInAClaudeSession, MergedUnlessDecided } from "#std/repository"
+import { HistoryOnGitHub, PlaceOnGitHubSettings, HistoryWhereTheRepositoryKeepsIt } from "#std/repository"
+import { EarlierVersions } from "#std/tooling"
 import { Layout, TrameCommands, TrameEnvironment, ProjectStart } from "./conventions"
 import { TypeScript } from "#std/languages"
 import { Posix, NodeEvents } from "#std/system"
@@ -807,6 +809,17 @@ export const OurPullRequests = fn({
 })
 
 /**
+ * Where Trame is on GitHub
+ * Its repository, the branch its versions merge into, its documents at the repository's root: where the earlier days
+ * and versions of its page are read.
+ */
+export const OurPlaceOnGitHub = fn({
+  owner: "trame", implements: [PlaceOnGitHubSettings], serves: [ExecutableSpecification],
+  deps: { repository: TheRepository, main: MainBranch, layout: Layout },
+  body: ({ repository, main, layout }) => ({ repository: repository.name, branch: main.branch, path: layout.documents }),
+})
+
+/**
  * How a version is carried across Trame's repository
  * By trame.sh at its root, with the words of Trame's command line, across the repository's projects; the example at
  * the day of the scenarios.
@@ -902,10 +915,69 @@ export const AutoMergeInASession = binding({
  */
 export const OurSettingsInTheScenarios = binding({
   owner: "trame",
-  chooses: [OurPullRequests, OurPropagation, OurSite],
+  chooses: [OurPullRequests, OurPropagation, OurSite, OurPlaceOnGitHub],
   environments: [Test],
   follows: [Strategy],
   context: "What the settings give is played before a command of std reads them on the machine.",
+})
+
+/**
+ * Trame's history, on GitHub
+ * Trame's page links to the commits of its main branch that changed its documents: each day and each version before,
+ * as GitHub keeps them.
+ */
+export const OurHistoryOnGitHub = binding({
+  owner: "trame",
+  chooses: [HistoryOnGitHub],
+  environments: [Local, Test],
+  follows: [Plugin],
+  serves: [ExecutableSpecification],
+})
+
+/**
+ * Where Trame is, on the machine
+ * Where its commands run, Trame's place on GitHub is the one its graph decides.
+ */
+export const OurPlaceChosen = binding({
+  owner: "trame",
+  chooses: [OurPlaceOnGitHub],
+  environments: [Local],
+  follows: [Strategy],
+  serves: [ExecutableSpecification],
+})
+
+/**
+ * Trame's page carries its day, and links to its history
+ * Trame's exported page (its artifact, the root of its site) carries the day it is exported; its days and versions
+ * before are the commits of its repository on GitHub, which the page links to.
+ */
+export const OurPageLinksItsHistory = adr({
+  owner: "trame",
+  context: "Trame's exported page carried every date its graph changes at and the last days something was given: it reached 20 MB, and its artifact could no longer be published.",
+  consequences: "The page weighs what one day weighs. Each commit of main keeps Trame's documents and graph as they were: the page links to the commits that changed them, and a generation is the commit that froze it.",
+  rejected: {
+    "Every date in the page": "the page grows with the history, and a host refuses it past 16 MB",
+    "Its history on Trame's site": "the site would keep a copy of each day the repository keeps already",
+  },
+  serves: [ExecutableSpecification],
+  adopts: [HistoryWhereTheRepositoryKeepsIt],
+  appliedBy: [OurHistoryOnGitHub, OurPlaceChosen],
+})
+
+/**
+ * Trame's history is read on GitHub
+ * Trame's page links to one place: the commits of its repository's main branch that changed its documents.
+ */
+export const OurHistoryLinked = scenario({
+  owner: "trame",
+  verifies: [OurPlaceOnGitHub, HistoryOnGitHub],
+  env: Test,
+  deps: { earlier: EarlierVersions, repository: TheRepository, main: MainBranch, layout: Layout, posix: Posix, messages: ScenarioMessages },
+  body: ({ earlier, repository, main, layout, posix, messages }) => async (check) => {
+    const places = earlier.map((e) => e.where().url)
+    const [url] = places
+    check(messages.ourHistoryLinked(), places.length === [url].length && [repository.name, main.branch, layout.documents].every((part) => !!url?.includes(posix.slash + part)))
+  },
 })
 
 /**

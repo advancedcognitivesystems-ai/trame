@@ -151,7 +151,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 8 December 2026 by claude, fingerprint `dbc5b7e37ac6d5a53cc500a7b5b2f1b186357b0ef031c4a66be50987698ddd5b`.
+Built 10 December 2026 by claude, fingerprint `b1f61e01420eb259c8ab3b3a29a05756eeadff3b621da0a9239a2691957faa98`.
 
 Shipped by [The next version](#NextVersion) 10 November 2026, fingerprint `899a945c8e6cedd8f5b631d42814486280ce02f0b93c4e2b7dac85775c2c8c9d`.
 
@@ -233,6 +233,10 @@ Shipped by [The next version](#NextVersion) 8 December 2026, fingerprint `9b6e49
 
 Shipped by [The next version](#NextVersion) 8 December 2026, fingerprint `dbc5b7e37ac6d5a53cc500a7b5b2f1b186357b0ef031c4a66be50987698ddd5b`.
 
+Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `3b14fdc3a972ef6d92b519af229da5ecbca10f17165a751020771e80702a1bb9`.
+
+Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `b1f61e01420eb259c8ab3b3a29a05756eeadff3b621da0a9239a2691957faa98`.
+
 - Owner: trame
 - A version of the project: true
 - Shipped by: [The next version](#NextVersion)
@@ -258,6 +262,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The device's services, as ports](platform.md#DeviceAsPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [Animation frames](platform.md#AnimationFrames) |
 | [A repository is set by its project's graph](repository.md#RepositoryThroughItsApi) | **held** | [Its decisions applied](#DecisionsApplied), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
 | [What a run kept comes back by a pull request](repository.md#RunsBroughtBack) | **held** | [Its decisions applied](#DecisionsApplied), for [The artefact that keeps a shipment's evidence](repository.md#EvidenceArtefacts) |
+| [A page carries its day; its history is where the repository keeps it](repository.md#HistoryWhereTheRepositoryKeepsIt) | **held** | [Its decisions applied](#DecisionsApplied), for [A project's history on GitHub](repository.md#HistoryOnGitHub) |
 | [How a pull request merges is a strategy](repository.md#MergingAsStrategies) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged by a person](repository.md#MergedByAPerson) |
 | [A command that keeps running asks the machine through ports](running.md#RunningThroughPorts) | **held** | [Its decisions applied](#DecisionsApplied), for [A clock stopped](running.md#ClockStopped) |
 | [Every way of merging is played](scenarios.md#EachWayOfMergingPlayed) | **held** | [Its decisions applied](#DecisionsApplied), for [Each way of merging where it is played](scenarios.md#ByAPersonPlayed) |
@@ -283,6 +288,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The languages read by the engine](scenarios.md#LanguagesRead) | **held** | [Its functions verified](#FunctionsVerified), for [Read by the engine](engine.md#ReadByTheEngine) |
 | [The device, in memory](scenarios.md#DeviceInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [The screen kept awake, in memory](platform.md#AwakeInMemory) |
 | [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps) | **held** | [Its functions verified](#FunctionsVerified), for [An environment compared with its settings](repository.md#EnvironmentCompared) |
+| [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [A project's history on GitHub](repository.md#HistoryOnGitHub) |
 | [Merged by a person, played](scenarios.md#MergedByAPersonPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [Merged by a person](repository.md#MergedByAPerson) |
 | [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [Merged once it holds, unless people decided](repository.md#MergedUnlessDecided) |
 | [Merged when it holds, played](scenarios.md#MergedWhenItHoldsPlayed) | **held** | [Its functions verified](#FunctionsVerified), for [Merged when it holds](repository.md#MergedWhenItHolds) |
@@ -293,7 +299,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A browser kept in memory](tooling.md#BrowserInMemory) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
-Shipped 8 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-08-064a656c.json`.
+Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-e0c66333.json`.
 
 - Owner: trame
 - Ships: [The standard library](#TheLibrary)

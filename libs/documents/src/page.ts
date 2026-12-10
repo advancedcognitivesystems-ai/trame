@@ -38,10 +38,24 @@ export interface ShellWords {
   program: string
   subtitle: string
   dates: string
+  /** Where the earlier days and versions of the page are read (documents 0.8.0): what leads to them, each place. */
+  earlier: EarlierDays
   navigation: string
   document: string
   rendering: string
   renderings: readonly string[]
+}
+
+/** A place an exported page's earlier days and versions are read at: its address, what it is called. */
+export interface EarlierPlace {
+  readonly url: string
+  readonly name: string
+}
+
+/** What leads to the places an exported page's earlier days and versions are read at, and each place. */
+export interface EarlierDays {
+  readonly said: string
+  readonly places: readonly EarlierPlace[]
 }
 
 /**
@@ -351,19 +365,32 @@ export const DatePicker = syntax({
     labelId: { value: "dates-label", meaning: "The identifier of the label, which names the group" },
   },
   deps: { regions: PageRegions, html: Html, aria: Aria, block: HtmlBlock, element: HtmlElement, texts: Texts },
-  write: ({ standard: { label: labelClass }, paragraph, labelId, regions: { dates, dateNote: note }, html, aria, block, element, texts: { empty } }) => (label: string) =>
+  write: ({ standard: { label: labelClass }, paragraph, labelId, regions: { dates, dateNote: note }, html, aria, block, element, texts: { empty } }) => (label: string, earlier: EarlierDays) =>
     block(html.div, {}, [
       element(paragraph, { [html.class]: labelClass, [html.id]: labelId }, label),
       element(html.div, { [html.class]: dates, [html.id]: dates, [aria.role]: aria.group, [aria.labelledBy]: labelId }, empty),
       element(html.div, { [html.class]: note, [html.id]: note }, empty),
+      // Each place the page's earlier days and versions are read at: a link that opens apart.
+      ...earlier.places.map((place) => element(paragraph, { [html.class]: note }, earlier.said + html.space +
+        element(html.a, { [html.href]: place.url, [html.target]: html.blank }, place.name))),
     ]),
   examples: [{
-    input: ["Graph in force on"],
+    input: ["Graph in force on", { said: "Earlier days and versions:", places: [] }],
     output: [
       "<div>",
       "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
       "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
       "  <div class=\"date-note\" id=\"date-note\"></div>",
+      "</div>",
+    ],
+  }, {
+    input: ["Graph in force on", { said: "Earlier days and versions:", places: [{ url: "https://github.com/owner/project/commits/main/docs", name: "GitHub" }] }],
+    output: [
+      "<div>",
+      "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
+      "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
+      "  <div class=\"date-note\" id=\"date-note\"></div>",
+      "  <p class=\"date-note\">Earlier days and versions: <a href=\"https://github.com/owner/project/commits/main/docs\" target=\"_blank\">GitHub</a></p>",
       "</div>",
     ],
   }],
@@ -434,9 +461,9 @@ export const SideBar = syntax({
   },
   deps: { html: Html, block: HtmlBlock, brand: Brand, state: CompilationState, dates: DatePicker, navigation: Navigation, picker: DocumentPicker },
   write: ({ tag, side, html, block, brand, state, dates, navigation, picker }) => (words: ShellWords) =>
-    block(tag, { [html.class]: side }, [...brand(words.program, words.subtitle), state(), ...dates(words.dates), navigation(words.navigation), ...picker(words.document)]),
+    block(tag, { [html.class]: side }, [...brand(words.program, words.subtitle), state(), ...dates(words.dates, words.earlier), navigation(words.navigation), ...picker(words.document)]),
   examples: [{
-    input: [{ program: "trame", subtitle: "graph", dates: "Dates", navigation: "Views", document: "Document", rendering: "Rendering", renderings: ["Rendered", "Markdown", "Text"] }],
+    input: [{ program: "trame", subtitle: "graph", dates: "Dates", earlier: { said: "Earlier:", places: [] }, navigation: "Views", document: "Document", rendering: "Rendering", renderings: ["Rendered", "Markdown", "Text"] }],
     output: [
       "<aside class=\"side\">",
       "  <div class=\"brand\">",
@@ -555,7 +582,7 @@ export const MainArea = syntax({
   write: ({ tag, article, regions: { doc }, html, block, element, banner, head, texts: { empty } }) => (words: ShellWords) =>
     block(tag, {}, [banner(), ...head(words.rendering, words.renderings), element(article, { [html.class]: doc, [html.id]: doc }, empty)]),
   examples: [{
-    input: [{ program: "trame", subtitle: "graph", dates: "Dates", navigation: "Views", document: "Document", rendering: "Rendering", renderings: ["Rendered", "Markdown", "Text"] }],
+    input: [{ program: "trame", subtitle: "graph", dates: "Dates", earlier: { said: "Earlier:", places: [] }, navigation: "Views", document: "Document", rendering: "Rendering", renderings: ["Rendered", "Markdown", "Text"] }],
     output: [
       "<main>",
       "  <div class=\"banner\" id=\"banner\" hidden></div>",
@@ -625,7 +652,7 @@ export const Shell = syntax({
   deps: { html: Html, block: HtmlBlock, side: SideBar, main: MainArea, markers: FigureMarkers },
   write: ({ app, html, block, side, main, markers }) => (words: ShellWords) => block(html.div, { [html.class]: app }, [...side(words), ...main(words), ...markers()]),
   examples: [{
-    input: [{ program: "trame", subtitle: "graph", dates: "Dates", navigation: "Views", document: "Document", rendering: "Rendering", renderings: ["Rendered", "Markdown", "Text"] }],
+    input: [{ program: "trame", subtitle: "graph", dates: "Dates", earlier: { said: "Earlier:", places: [] }, navigation: "Views", document: "Document", rendering: "Rendering", renderings: ["Rendered", "Markdown", "Text"] }],
     output: [
       "<div class=\"app\">",
       "  <aside class=\"side\">",

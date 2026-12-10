@@ -35,7 +35,7 @@ A shipment ships when it has obligations and every one of them holds: an obligat
 - Data: 1
 
 - Owner: trame
-- Parameters: `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts)
+- Parameters: `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts)
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
 - Served by: [Evidence brought back](commands.md#EvidenceBringing), [Evidence given](commands.md#EvidenceGiving), [Record evidence](commands.md#RecordEvidence), [Ship](commands.md#Ship)
 - Used by: [Ship](commands.md#Ship)
@@ -134,7 +134,7 @@ What the scenarios ran of each node measured, as evidence of the actor who asked
 The scenarios run 1 of the 5 branches they measure each way.
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where measures are kept](#MeasureRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where measures are kept](#MeasureRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.46.1/docs/text.md#JsonFormatting) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts) · `messages` ← [Messages of the commands](messages.md#CommandMessages)
 - Body: `./code/commands/measure-records.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -157,7 +157,7 @@ What trame ship gives a program it runs (one that produces, checks or deploys) o
 The scenarios run 3 of the 4 branches they measure each way.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `long` ← [Long options](../std/releases/0.45.0/docs/tooling.md#LongOptions)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `long` ← [Long options](../std/releases/0.46.1/docs/tooling.md#LongOptions)
 - Body: `./code/commands/program-person.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson)
@@ -178,7 +178,7 @@ What trame ship and trame evidence share: the fingerprint of an artefact on disk
 The scenarios run 6 of the 6 branches they measure each way.
 
 - Owner: trame
-- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.45.0/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures)
+- Parameters: `layout` ← [Project layout](conventions.md#Layout) · `records` ← [Where the SDLC's evidence is kept](#ShippingRecords) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.46.1/docs/algorithms.md#Sha256) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `json` ← [JSON formatting](../std/releases/0.46.1/docs/text.md#JsonFormatting) · `fingerprints` ← [Fingerprints](engine.md#Fingerprints) · `signatures` ← [Signatures](../libs/judgment/releases/0.4.0/docs/seals.md#Signatures)
 - Body: `./code/commands/sdlc-evidence.ts` (typescript)
 - Effects: read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -203,7 +203,7 @@ What a runner elsewhere (a service of continuous integration, a script) needs to
 The scenarios run 9 of the 17 branches they measure each way.
 
 - Owner: trame
-- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `layout` ← [Project layout](conventions.md#Layout) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.45.0/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.45.0/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.45.0/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.45.0/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.45.0/docs/tooling.md#StandardOptions)
+- Parameters: `line` ← [Trame's commands](conventions.md#TrameCommands) · `project` ← [Project](engine.md#Project) · `layout` ← [Project layout](conventions.md#Layout) · `pin` ← [The engine a project runs](generations.md#EnginePin) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `posix` ← [POSIX signals and errors](../std/releases/0.46.1/docs/system.md#Posix) · `formats` ← [Formats of an answer](../std/releases/0.46.1/docs/tooling.md#AnswerFormats) · `media` ← [Media types](../std/releases/0.46.1/docs/web.md#MediaTypes) · `long` ← [Long options](../std/releases/0.46.1/docs/tooling.md#LongOptions) · `standard` ← [The options of every command](../std/releases/0.46.1/docs/tooling.md#StandardOptions)
 - Body: `./code/commands/run-plan.ts` (typescript)
 - Effects: asynchronous, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
@@ -238,6 +238,6 @@ Consequences: Each record carries its seal; the compiler counts a record only wh
 - Decided by: trame
 - Chooses: [Attribution](../libs/judgment/releases/0.4.0/docs/seals.md#Attribution)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Evidence is sealed](principles.md#EvidenceSealed)
