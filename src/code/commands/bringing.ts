@@ -8,7 +8,7 @@
 import type { BroughtBack, ProvidedBy } from "../../../trame/kernel"
 import type { FileReading, Paths } from "../../architecture"
 import type { CommandMessages } from "../../messages"
-import type { Signatures } from "#judgment/seals"
+import type { SealChecking } from "#signatures/seals"
 import type { NodeEncodings } from "#std/system"
 import type { ValueTypes } from "#std/algebra"
 import type { Api as SdlcApi, Entry } from "./sdlc-evidence"
@@ -18,7 +18,8 @@ export interface Deps {
   reading: FileReading
   paths: Paths
   encodings: ProvidedBy<typeof NodeEncodings>
-  signatures: Signatures
+  /** Every way the engine knows: a record is checked by the way it names (C4, since g161). */
+  checks: readonly SealChecking[]
   values: ProvidedBy<typeof ValueTypes>
   messages: ProvidedBy<typeof CommandMessages>
 }
@@ -29,7 +30,7 @@ export type Brings =
   | { refused?: undefined; entries: Entry[]; dossiers: { file: string; text: string }[] }
 
 const body = (deps: Deps) => {
-  const { sdlc, reading, paths, encodings, signatures, values, messages } = deps
+  const { sdlc, reading, paths, encodings, checks, values, messages } = deps
 
   function bring(root: string, brought: BroughtBack): Brings {
     const evidence = paths.basename(sdlc.file(root))
@@ -43,10 +44,12 @@ const body = (deps: Deps) => {
     const seals = new Set(held.map((e) => e.seal).filter(values.isText))
     const unsealed = new Set(held.filter((e) => !values.isText(e.seal)).map((e) => JSON.stringify(e)))
     const fresh = records.filter((e) => (values.isText(e.seal) ? !seals.has(e.seal) : !unsealed.has(JSON.stringify(e))))
-    const broken = fresh.filter((e) => !values.isText(e.seal) || signatures.seal({ ...e }) !== e.seal)
+    const holds = (e: Entry & { seal?: string }) =>
+      values.isText(e.seal) && !!checks.find((c) => c.way === e.signature)?.check({ ...e } as Readonly<Record<string, unknown>>, e.seal).holds
+    const broken = fresh.filter((e) => !holds(e))
     if (broken.length) return { refused: broken.map((e) => messages.broughtSealBroken(e.node, e.at)) }
-    // A record the project holds stays as it is; a new one is sealed again by the same seal, which says the same.
-    const entries = fresh.map(({ seal: _, ...e }) => e as Entry)
+    // A record the project holds stays as it is; a new one keeps the seal it came with (whose key, the build judges).
+    const entries = fresh as Entry[]
     // The dossiers, one directory down: a path any deeper, or that leaves it, refuses the whole.
     const shipped = brought.files.filter((f) => f.path.startsWith(dossiers + paths.sep))
     const misnamed = shipped.filter((f) => paths.join(dossiers, paths.basename(f.path)) !== f.path)

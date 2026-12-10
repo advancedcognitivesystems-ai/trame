@@ -375,6 +375,8 @@ export const EngineCommands = { programs: "std/tooling.CommandsInTheEngine", inI
 export const KeptCommandPoints = {
   machine: { programs: "std/tooling.MachineNeeds", inItsLibrary: "tooling.MachineNeeds" },
   repairs: { programs: "std/tooling.ProjectRepairs", inItsLibrary: "tooling.ProjectRepairs" },
+  /** How a project seals the evidence it writes (C4, since g161): libs/signatures' ways, which its choice orders. */
+  seals: { programs: "signatures/seals.Signatures", inItsLibrary: "seals.Signatures" },
 } as const
 
 /**
@@ -662,7 +664,7 @@ export const OwnedField = { ownedBy: "ownedBy" } as const
  * Who acts (C4, since g113): an actor's handle (the text an owner, a role's people, a piece of evidence give), what it is,
  * the members of a team, its identities elsewhere (its login on GitHub); the engine reads the names.
  */
-export const ActorField = { handle: "handle", sort: "sort", identities: "identities" } as const
+export const ActorField = { handle: "handle", sort: "sort", identities: "identities", keys: "keys" } as const
 export const ActorEdge = { members: "members" } as const
 /** What an actor is: a person, a team of actors, an agent acting for people, a machine. */
 export const ActorSort = { person: "person", team: "team", agent: "agent", machine: "machine" } as const

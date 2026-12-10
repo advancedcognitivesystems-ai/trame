@@ -483,7 +483,7 @@ Decision · `ViewSamples`
 Scenario · `AdoptionRecorded` · **held**
 
 - Owner: trame
-- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.AdoptionSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, ways: signatures/seals.Signatures, checks: signatures/seals.SealChecks, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Record evidence, Evidence given
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What an adoption is checked with, Trame's commands, Messages of the scenarios
@@ -573,7 +573,7 @@ Scenario · `EngineApiGiven` · **held**
 Scenario · `EvidenceBroughtBack` · **held**
 
 - Owner: trame
-- Parameters: { bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, signatures: judgment/seals.Signatures, clock: architecture.Clock, samples: command-scenarios.AdoptionSamples, projects: command-scenarios.ProjectSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, ways: signatures/seals.Signatures, checks: signatures/seals.SealChecks, clock: architecture.Clock, samples: command-scenarios.AdoptionSamples, projects: command-scenarios.ProjectSamples, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Evidence brought back, Evidence of the SDLC
 - In: Test
 - Depends on: Evidence brought back, Evidence of the SDLC, File writing, Process, Paths, Project layout, Clock, What an adoption is checked with, What the scenarios ask of those projects, Messages of the scenarios
@@ -583,7 +583,7 @@ Scenario · `EvidenceBroughtBack` · **held**
 Scenario · `EvidenceForSomeone` · **held**
 
 - Owner: trame
-- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { evidence: commands.RecordEvidence, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, layout: conventions.Layout, records: shipping.ShippingRecords, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, ways: signatures/seals.Signatures, checks: signatures/seals.SealChecks, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Record evidence, Evidence given
 - In: Test
 - Depends on: Record evidence, Write log, Process, Paths, Project layout, Where the SDLC's evidence is kept, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
@@ -663,7 +663,7 @@ Scenario · `ManifestWritten` · **held**
 Scenario · `MeasuredOnDemand` · **held**
 
 - Owner: trame
-- Parameters: { measure: commands.Measure, preparation: commands.Preparation, acts: commands.ProjectActs, place: architecture.AmendmentPlace, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, signatures: judgment/seals.Signatures, encodings: std/system.NodeEncodings, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Parameters: { measure: commands.Measure, preparation: commands.Preparation, acts: commands.ProjectActs, place: architecture.AmendmentPlace, terminalLog: architecture.TerminalLog, processLog: architecture.ProcessLog, writing: architecture.FileWriting, reading: architecture.FileReading, paths: architecture.Paths, layout: conventions.Layout, records: shipping.MeasureRecords, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.MeasureSamples, ways: signatures/seals.Signatures, checks: signatures/seals.SealChecks, encodings: std/system.NodeEncodings, texts: std/algebra.Texts, values: std/algebra.ValueTypes, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
 - Verifies: Measure what the scenarios run, Preparation, A measure in a fresh process, The engine started again, A measure recorded, What a person may do to a project, through the API, Compiler
 - In: Test
 - Depends on: Measure what the scenarios run, Preparation, What a person may do to a project, through the API, Where an amendment goes, Terminal log, Process log, File writing, File reading, Paths, Project layout, Where measures are kept, Trame's commands, Who a measure is recorded for, Messages of the scenarios
@@ -773,8 +773,8 @@ Scenario · `RegistryFilled` · **held**
 Scenario · `ShipmentsRun` · **held**
 
 - Owner: trame
-- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, signatures: judgment/seals.Signatures, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
-- Verifies: Ship, Record evidence, Evidence given, Evidence of the SDLC, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
+- Parameters: { ship: commands.Ship, evidence: commands.RecordEvidence, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, terminalLog: architecture.TerminalLog, currentProcess: architecture.Process, paths: architecture.Paths, trees: architecture.FileTrees, ways: signatures/seals.Signatures, checks: signatures/seals.SealChecks, writing: architecture.FileWriting, compiler: engine.Compiler, clock: architecture.Clock, compilerMessages: messages.CompilerMessages, layout: conventions.Layout, records: shipping.ShippingRecords, projects: command-scenarios.ScenarioProjects, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.ScenarioMessages }
+- Verifies: Ship, Record evidence, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, A shipment's pipeline, The plan of a run elsewhere, SHA-256 hashes, The fingerprint of an engine
 - In: Test
 - Depends on: Ship, Record evidence, Process log, Write log, Terminal log, Process, Paths, File trees, File writing, Compiler, Clock, Messages of the compiler, Project layout, Where the SDLC's evidence is kept, The projects of the repository the scenarios enter, What the scenarios ask of those projects, Trame's commands, Messages of the scenarios
 
@@ -853,7 +853,7 @@ Function · `Assembler` · **held**
 Function · `EvidenceBringing` · **held**
 
 - Owner: trame
-- Parameters: { sdlc: shipping.SdlcEvidence, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, signatures: judgment/seals.Signatures, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Parameters: { sdlc: shipping.SdlcEvidence, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, checks: signatures/seals.SealChecks, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Depends on: Evidence of the SDLC, File reading, Paths, Messages of the commands
 
@@ -865,6 +865,15 @@ Function · `EvidenceGiving` · **held**
 - Parameters: { line: conventions.TrameCommands, sdlc: shipping.SdlcEvidence, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Depends on: Trame's commands, Evidence of the SDLC, Messages of the commands
+
+### How the evidence a command writes is sealed
+
+Function · `EvidenceSealing` · **held**
+
+- Owner: trame
+- Parameters: { ways: signatures/seals.Signatures, addOns: commands.AddOns, values: std/algebra.ValueTypes, messages: messages.CommandMessages }
+- Serves: A specification that runs
+- Depends on: The add-ons of a command the engine keeps, Messages of the commands
 
 ### Rewriting an example
 
@@ -889,9 +898,9 @@ Function · `Preparation` · **held**
 Function · `ProjectActs` · **held**
 
 - Owner: trame
-- Parameters: { amending: commands.Amending, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, paths: architecture.Paths, values: std/algebra.ValueTypes, file: std/text.TextFile }
+- Parameters: { amending: commands.Amending, giving: commands.EvidenceGiving, bringing: commands.EvidenceBringing, sdlc: shipping.SdlcEvidence, measures: shipping.MeasureRecording, sealing: commands.EvidenceSealing, paths: architecture.Paths, values: std/algebra.ValueTypes, file: std/text.TextFile }
 - Serves: A specification that runs
-- Depends on: An amendment prepared, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded, Paths
+- Depends on: An amendment prepared, Evidence given, Evidence brought back, Evidence of the SDLC, A measure recorded, How the evidence a command writes is sealed, Paths
 
 ### The project's commands
 
@@ -1075,10 +1084,10 @@ Entry point · `RecordEvidence` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: evidence }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, giving: commands.EvidenceGiving, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, writing: architecture.FileWriting, paths: architecture.Paths, terminal: architecture.Terminal, messages: messages.CommandMessages }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Evidence given, Evidence of the SDLC, File writing, Paths, Terminal, Messages of the commands
+- Depends on: Trame's commands, Preparation, Evidence given, Evidence of the SDLC, How the evidence a command writes is sealed, File writing, Paths, Terminal, Messages of the commands
 
 ### Fill the registry
 
@@ -1119,10 +1128,10 @@ Entry point · `Ship` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: ship }
-- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
+- Parameters: { exitStatus: std/system.ExitStatus, line: conventions.TrameCommands, preparation: commands.Preparation, deliver: commands.Deliver, assembly: engine.Assembly, assembler: commands.Assembler, sdlc: shipping.SdlcEvidence, sealing: commands.EvidenceSealing, runPlan: shipping.ShipmentRunPlan, holds: (rule), bundler: architecture.Bundler, led: delivery.NamesLed, programBundle: shipping.ProgramBundle, currentProcess: architecture.Process, projectCommands: commands.ProjectCommands, events: std/system.NodeEvents, reading: architecture.FileReading, writing: architecture.FileWriting, paths: architecture.Paths, encodings: std/system.NodeEncodings, terminal: architecture.Terminal, sequences: std/algebra.Sequences, counts: std/algebra.Counts, values: std/algebra.ValueTypes, engines: engine.EngineFingerprint, messages: messages.CommandMessages, page: commands.ProjectPage, reader: syntax.SyntaxReader, gnu: std/text.GnuPositions, person: shipping.ProgramPerson, acts: commands.ProjectActs, place: architecture.AmendmentPlace }
 - Serves: Ship only what holds
 - Part of: Trame on the command line
-- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
+- Depends on: Trame's commands, Preparation, Deliver, Assembly, Assembler, Evidence of the SDLC, How the evidence a command writes is sealed, The plan of a run elsewhere, Ship only what holds, Bundler, The names a bundle is led by, The fingerprint of a program, Process, The project's commands, File reading, File writing, Paths, Terminal, The fingerprint of an engine, Messages of the commands, The project's page, Syntax reader, Who a program is given, What a person may do to a project, through the API, Where an amendment goes
 
 ### Test the laws
 
@@ -1531,7 +1540,7 @@ Function · `CompilationApi` · **held**
 Function · `Compiler` · **held**
 
 - Owner: trame
-- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
+- Parameters: { encodings: std/system.NodeEncodings, specifiers: std/system.NodeModuleSpecifiers, values: std/algebra.ValueTypes, layout: conventions.Layout, severityOrder: (rule), cycles: engine.Cycles, references: engine.References, positions: engine.Positions, loader: architecture.ModuleLoader, reading: architecture.FileReading, paths: architecture.Paths, analysis: engine.StaticAnalysis, project: engine.Project, graph: engine.GraphApi, wiring: engine.Wiring, drivers: languages.Drivers, prelude: architecture.Prelude, counts: std/algebra.Counts, sequences: std/algebra.Sequences, texts: std/algebra.Texts, messages: messages.CompilerMessages, fingerprints: engine.Fingerprints, checks: signatures/seals.SealChecks, engines: engine.EngineFingerprint, runs: architecture.KeptRuns, platform: judgment/effects.PlatformEffects, names: conventions.LanguageNames, packages: std/tooling.PackageSources, judged: engine.JudgedHarder, answeredByQueries: syntax.AnsweredByQueries, analyses: syntax.AnalysesOfTheEngine, captures: syntax.Captures, classing: branches.BranchClassing, code: branches.BranchesOfCode, coverage: architecture.CodeCoverage }
 - Serves: A specification that runs
 - Depends on: Project layout, Sort problems by severity, Cycles, References, Positions, Module loader, File reading, Paths, Static reading, Project, Graph, Wiring, Drivers, Prelude, Messages of the compiler, Fingerprints, The fingerprint of an engine, Runs kept, The language's names, Judged harder, What a check answered by a query reads, What the engine's analyses answer, Captures, How a branch is classed, The branches of code, What the code ran
 
@@ -2280,6 +2289,18 @@ Package · `People`
 - Its path: libs/team/releases/0.1.0
 - Serves: A single source of truth
 
+### The signatures
+
+Package · `SignaturesLibrary`
+
+- Owner: trame
+- Name: signatures
+- Version: 0.1.1
+- How it joins the graph: library
+- Where it comes from: path
+- Its path: libs/signatures/releases/0.1.1
+- Serves: A single source of truth
+
 ### The standard library
 
 Package · `StandardLibrary`
@@ -3020,16 +3041,16 @@ Architecture decision · `EveryLiteralDeclared` · **held**
 - Serves: A single source of truth
 - Applied by: Compiler, Syntax reader
 
-### Evidence is sealed
+### Evidence is sealed as its project chooses
 
 Architecture decision · `EvidenceSealed` · **held**
 
 - Decided by: trame
-- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).
-- Consequences: A record that no longer matches its seal is an error naming it. How a runner of GitHub signs, and where a person's keys live, are other realizations of the same port, to come with D2.
-- Rejected: A key now, where keys live is a question still open; the seal changes nothing to how a record is given; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
+- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.
+- Consequences: A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors; an agent and a runner of GitHub seal by attribution.
+- Rejected: Attribution alone, a law, how evidence is signed is a project's strategy; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
 - Serves: A specification that runs
-- Applied by: Evidence sealed by attribution
+- Applied by: Trame's ways of sealing, The ways of sealing, in the scenarios, Every way, checked, The key git signs with, No key, in the scenarios
 
 ### Generations: frozen engines
 
@@ -6643,7 +6664,7 @@ Acceptance criteria · `ShipOnlyWhatHoldsCriteria` · **held**
 Function · `MeasureRecording` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, records: shipping.MeasureRecords, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, signatures: judgment/seals.Signatures, counts: std/algebra.Counts, messages: messages.CommandMessages }
+- Parameters: { layout: conventions.Layout, records: shipping.MeasureRecords, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, counts: std/algebra.Counts, messages: messages.CommandMessages }
 - Serves: A specification that runs
 - Depends on: Project layout, Where measures are kept, File reading, Paths, Messages of the commands
 
@@ -6661,7 +6682,7 @@ Function · `ProgramPerson` · **held**
 Function · `SdlcEvidence` · **held**
 
 - Owner: trame
-- Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints, signatures: judgment/seals.Signatures }
+- Parameters: { layout: conventions.Layout, records: shipping.ShippingRecords, reading: architecture.FileReading, paths: architecture.Paths, hashing: architecture.Hashing, sha256: std/algorithms.Sha256, encodings: std/system.NodeEncodings, json: std/text.JsonFormatting, fingerprints: engine.Fingerprints }
 - Serves: A specification that runs
 - Depends on: Project layout, Where the SDLC's evidence is kept, File reading, Paths, Hashing, Fingerprints
 
@@ -6674,15 +6695,45 @@ Function · `ShipmentRunPlan` · **held**
 - Serves: A specification that runs
 - Depends on: Trame's commands, Project, Project layout, The engine a project runs, File reading, Paths
 
-### Evidence sealed by attribution
+### Every way, checked
 
-Technical choice · `SealedByAttribution` · **held**
+Technical choice · `EveryWayChecked` · **held**
 
 - Decided by: trame
-- Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.
-- Consequences: Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.
-- Rejected: A key now, where keys live is a question still open; the seal changes nothing to how a record is given; No seal, a rule in AGENTS.md, a rule nobody checks protects nothing
 - In: Local, Test
+- Serves: A specification that runs
+
+### The key git signs with
+
+Technical choice · `GitsKeyAtHand` · **held**
+
+- Decided by: trame
+- In: Local
+- Serves: A specification that runs
+
+### No key, in the scenarios
+
+Technical choice · `NoKeyInTheScenarios` · **held**
+
+- Decided by: trame
+- In: Test
+- Serves: A specification that runs
+
+### Trame's ways of sealing
+
+Technical choice · `OurWaysOfSealing` · **held**
+
+- Decided by: trame
+- Context: A person who signs their commits with an SSH key signs their evidence with it; an agent or a runner holds no durable key.
+- In: Local
+- Serves: A specification that runs
+
+### The ways of sealing, in the scenarios
+
+Technical choice · `SealedInTheScenarios` · **held**
+
+- Decided by: trame
+- In: Test
 - Serves: A specification that runs
 
 ## Trame · Standards

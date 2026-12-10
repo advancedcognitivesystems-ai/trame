@@ -363,7 +363,7 @@
 | Evidence given | [web-tree-sitter](packages.md#WebTreeSitterPackage) |  |
 | Evidence given | [Grammar of YAML](packages.md#YamlGrammar) |  |
 | Evidence given | [Grammar of YAML](packages.md#YamlGrammar) |  |
-| Evidence given | [Evidence is sealed](principles.md#EvidenceSealed) | claude |
+| Evidence given | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |

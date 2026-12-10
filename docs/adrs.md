@@ -48,7 +48,7 @@
 | [The words are in catalogs](principles.md#WordsInCatalogs) | **held** | [Messages of an advance](messages.md#AdvanceMessages), [Messages of the commands](messages.md#CommandMessages), [Messages of the compiler](messages.md#CompilerMessages), [Messages of the drivers](messages.md#DriverMessages), [Messages of the laws](messages.md#LawMessages), [Messages of the outputs](messages.md#OutputMessages), [Messages of the platform](messages.md#PlatformMessages), [Messages of the scenarios](messages.md#ScenarioMessages), [Messages of the views](messages.md#ViewMessages), [Checks of a body](syntax.md#BodyChecks), [Syntax reader](syntax.md#SyntaxReader) |
 | [What a command does is played in memory first](principles.md#PlayedInMemoryFirst) | **held** | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory) |
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | **unknown** | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
-| [Evidence is sealed](principles.md#EvidenceSealed) | **held** | [Evidence sealed by attribution](shipping.md#SealedByAttribution) |
+| [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | **held** | [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios) |
 | [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue) | **held** | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
 | [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [What the machine must also have](sdlc.md#WhatTheMachineMustHave) |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | **unknown** | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) |
@@ -136,7 +136,7 @@ Consequences: Trame's environment Browser chooses the library's realizations; th
 
 ### What the scenarios run is measured on demand, and kept as evidence
 
-`MeasureAsEvidence` · `src/commands.ts:311` · status: **held**
+`MeasureAsEvidence` · `src/commands.ts:324` · status: **held**
 
 A build counts nothing; a measure is made when asked, in a process of its own, and recorded as sealed evidence that every build reads while it speaks of the code as it is.
 
@@ -251,7 +251,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 ### A catalog counts in its language
 
-`CountsInTheLanguage` · `src/messages.ts:949` · status: **held**
+`CountsInTheLanguage` · `src/messages.ts:950` · status: **held**
 
 A count and its noun follow the plural rules of the language the catalog is written in, with the forms the catalog writes for each category; nothing below the catalogs presumes a language.
 
@@ -940,25 +940,25 @@ Consequences: A build after a change to one body plays again only the scenarios 
 
 <a id="EvidenceSealed"></a>
 
-### Evidence is sealed
+### Evidence is sealed as its project chooses
 
 `EvidenceSealed` · `src/principles.ts:551` · status: **held**
 
-Each record of evidence is sealed with what it says (an attribution: its SHA-256), the judgment library's port Signatures realized so until keys are decided: a record changed afterwards no longer matches its seal and is not counted.
+Each record of evidence is sealed by the first of the project's ways that can for its signer, then the engine's: by the key git signs with when its signer declares it, by attribution otherwise; the engine checks every record by the way it names (C4, since g161; by attribution alone since g72).
 
-Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).
+Context: The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.
 
-Consequences: A record that no longer matches its seal is an error naming it. How a runner of GitHub signs, and where a person's keys live, are other realizations of the same port, to come with D2.
+Consequences: A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors; an agent and a runner of GitHub seal by attribution.
 
 | Rejected | Why |
 |---|---|
-| A key now | where keys live is a question still open; the seal changes nothing to how a record is given |
+| Attribution alone, a law | how evidence is signed is a project's strategy |
 | No seal, a rule in AGENTS.md | a rule nobody checks protects nothing |
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Evidence sealed by attribution](shipping.md#SealedByAttribution)
-- Adopts: [A record is sealed with what it says](../libs/judgment/releases/0.4.0/docs/seals.md#SealedWithWhatItSays)
+- Applied by: [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios)
+- Adopts: [Evidence sealed as its project chooses](../libs/signatures/releases/0.1.1/docs/seals.md#SealedByTheWaysChosen)
 
 <a id="AmendmentsBesideTheirValue"></a>
 

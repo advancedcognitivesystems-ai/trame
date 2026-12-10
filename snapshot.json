@@ -698,7 +698,8 @@
           "samples": "command-scenarios.AdoptionSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "signatures": "judgment/seals.Signatures",
+          "ways": "signatures/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -1003,7 +1004,8 @@
           "currentProcess": "architecture.Process",
           "paths": "architecture.Paths",
           "layout": "conventions.Layout",
-          "signatures": "judgment/seals.Signatures",
+          "ways": "signatures/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "clock": "architecture.Clock",
           "samples": "command-scenarios.AdoptionSamples",
           "projects": "command-scenarios.ProjectSamples",
@@ -1030,7 +1032,8 @@
           "samples": "command-scenarios.ProjectSamples",
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
-          "signatures": "judgment/seals.Signatures",
+          "ways": "signatures/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "counts": "std/algebra.Counts",
           "messages": "messages.ScenarioMessages"
         },
@@ -1210,7 +1213,8 @@
           "line": "conventions.TrameCommands",
           "exitStatus": "std/system.ExitStatus",
           "samples": "command-scenarios.MeasureSamples",
-          "signatures": "judgment/seals.Signatures",
+          "ways": "signatures/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "encodings": "std/system.NodeEncodings",
           "texts": "std/algebra.Texts",
           "values": "std/algebra.ValueTypes",
@@ -1636,7 +1640,8 @@
           "currentProcess": "architecture.Process",
           "paths": "architecture.Paths",
           "trees": "architecture.FileTrees",
-          "signatures": "judgment/seals.Signatures",
+          "ways": "signatures/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "writing": "architecture.FileWriting",
           "compiler": "engine.Compiler",
           "clock": "architecture.Clock",
@@ -2111,7 +2116,7 @@
           "reading": "architecture.FileReading",
           "paths": "architecture.Paths",
           "encodings": "std/system.NodeEncodings",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "values": "std/algebra.ValueTypes",
           "messages": "messages.CommandMessages"
         },
@@ -2138,6 +2143,25 @@
         },
         "body": {
           "file": "./code/commands/giving.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "commands.EvidenceSealing",
+      "kind": "function",
+      "title": "How the evidence a command writes is sealed",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "ways": "signatures/seals.Signatures",
+          "addOns": "commands.AddOns",
+          "values": "std/algebra.ValueTypes",
+          "messages": "messages.CommandMessages"
+        },
+        "body": {
+          "file": "./code/commands/sealing.ts",
           "language": "typescript"
         }
       }
@@ -2387,6 +2411,7 @@
           "bringing": "commands.EvidenceBringing",
           "sdlc": "shipping.SdlcEvidence",
           "measures": "shipping.MeasureRecording",
+          "sealing": "commands.EvidenceSealing",
           "paths": "architecture.Paths",
           "values": "std/algebra.ValueTypes",
           "file": "std/text.TextFile"
@@ -2486,6 +2511,7 @@
           "preparation": "commands.Preparation",
           "giving": "commands.EvidenceGiving",
           "sdlc": "shipping.SdlcEvidence",
+          "sealing": "commands.EvidenceSealing",
           "writing": "architecture.FileWriting",
           "paths": "architecture.Paths",
           "terminal": "architecture.Terminal",
@@ -2669,6 +2695,7 @@
           "assembly": "engine.Assembly",
           "assembler": "commands.Assembler",
           "sdlc": "shipping.SdlcEvidence",
+          "sealing": "commands.EvidenceSealing",
           "runPlan": "shipping.ShipmentRunPlan",
           "holds": "(function)",
           "bundler": "architecture.Bundler",
@@ -3880,7 +3907,7 @@
           "texts": "std/algebra.Texts",
           "messages": "messages.CompilerMessages",
           "fingerprints": "engine.Fingerprints",
-          "signatures": "judgment/seals.Signatures",
+          "checks": "signatures/seals.SealChecks",
           "engines": "engine.EngineFingerprint",
           "runs": "architecture.KeptRuns",
           "platform": "judgment/effects.PlatformEffects",
@@ -5358,6 +5385,19 @@
       }
     },
     {
+      "id": "packages.SignaturesLibrary",
+      "kind": "package",
+      "title": "The signatures",
+      "fields": {
+        "owner": "trame",
+        "packageName": "signatures",
+        "version": "0.1.1",
+        "joins": "library",
+        "from": "path",
+        "at": "libs/signatures/releases/0.1.1"
+      }
+    },
+    {
       "id": "packages.StandardLibrary",
       "kind": "package",
       "title": "The standard library",
@@ -6565,14 +6605,14 @@
     {
       "id": "principles.EvidenceSealed",
       "kind": "adr",
-      "title": "Evidence is sealed",
+      "title": "Evidence is sealed as its project chooses",
       "status": "held",
       "fields": {
         "owner": "trame",
-        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72).",
-        "consequences": "A record that no longer matches its seal is an error naming it. How a runner of GitHub signs, and where a person's keys live, are other realizations of the same port, to come with D2.",
+        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it (g72). An attribution tells it, and proves no one's identity; a person who signs their commits by key could not sign their evidence.",
+        "consequences": "A record that no longer holds its seal, or holds a key its signer never declared, is an error naming it. Trame's people declare their public keys on their actors; an agent and a runner of GitHub seal by attribution.",
         "rejected": {
-          "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
+          "Attribution alone, a law": "how evidence is signed is a project's strategy",
           "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing"
         }
       }
@@ -11329,6 +11369,24 @@
       }
     },
     {
+      "id": "shipping.EveryWayChecked",
+      "kind": "binding",
+      "title": "Every way, checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "shipping.GitsKeyAtHand",
+      "kind": "binding",
+      "title": "The key git signs with",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
       "id": "shipping.MeasureRecording",
       "kind": "function",
       "title": "A measure recorded",
@@ -11342,7 +11400,6 @@
           "paths": "architecture.Paths",
           "encodings": "std/system.NodeEncodings",
           "json": "std/text.JsonFormatting",
-          "signatures": "judgment/seals.Signatures",
           "counts": "std/algebra.Counts",
           "messages": "messages.CommandMessages"
         },
@@ -11364,6 +11421,25 @@
         "rejected": {
           "In the SDLC's file": "a measure of each node at each run would outweigh the rest, and the page carries that file's history"
         }
+      }
+    },
+    {
+      "id": "shipping.NoKeyInTheScenarios",
+      "kind": "binding",
+      "title": "No key, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "shipping.OurWaysOfSealing",
+      "kind": "binding",
+      "title": "Trame's ways of sealing",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A person who signs their commits with an SSH key signs their evidence with it; an agent or a runner holds no durable key."
       }
     },
     {
@@ -11417,8 +11493,7 @@
           "sha256": "std/algorithms.Sha256",
           "encodings": "std/system.NodeEncodings",
           "json": "std/text.JsonFormatting",
-          "fingerprints": "engine.Fingerprints",
-          "signatures": "judgment/seals.Signatures"
+          "fingerprints": "engine.Fingerprints"
         },
         "body": {
           "file": "./code/commands/sdlc-evidence.ts",
@@ -11427,18 +11502,12 @@
       }
     },
     {
-      "id": "shipping.SealedByAttribution",
+      "id": "shipping.SealedInTheScenarios",
       "kind": "binding",
-      "title": "Evidence sealed by attribution",
+      "title": "The ways of sealing, in the scenarios",
       "status": "held",
       "fields": {
-        "owner": "trame",
-        "context": "The evidence of the SDLC is a file anyone can edit: a record changed by hand would count as if the engine had written it, and AGENTS.md could only ask not to.",
-        "consequences": "Each record carries its seal; the compiler counts a record only while its seal matches, and says which one does not. A signature with a key is another realization of the same port, chosen here.",
-        "rejected": {
-          "A key now": "where keys live is a question still open; the seal changes nothing to how a record is given",
-          "No seal, a rule in AGENTS.md": "a rule nobody checks protects nothing"
-        }
+        "owner": "trame"
       }
     },
     {
@@ -14657,6 +14726,11 @@
     },
     {
       "from": "command-scenarios.ShipmentsRun",
+      "to": "commands.EvidenceSealing",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.ShipmentsRun",
       "to": "engine.ShipmentPipeline",
       "kind": "verifies"
     },
@@ -15556,6 +15630,21 @@
       "kind": "deps"
     },
     {
+      "from": "commands.EvidenceSealing",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "commands.EvidenceSealing",
+      "to": "commands.AddOns",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.EvidenceSealing",
+      "to": "messages.CommandMessages",
+      "kind": "deps"
+    },
+    {
       "from": "commands.ExampleRewriting",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -15962,6 +16051,11 @@
     },
     {
       "from": "commands.ProjectActs",
+      "to": "commands.EvidenceSealing",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.ProjectActs",
       "to": "architecture.Paths",
       "kind": "deps"
     },
@@ -16088,6 +16182,11 @@
     {
       "from": "commands.RecordEvidence",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.RecordEvidence",
+      "to": "commands.EvidenceSealing",
       "kind": "deps"
     },
     {
@@ -16363,6 +16462,11 @@
     {
       "from": "commands.Ship",
       "to": "shipping.SdlcEvidence",
+      "kind": "deps"
+    },
+    {
+      "from": "commands.Ship",
+      "to": "commands.EvidenceSealing",
       "kind": "deps"
     },
     {
@@ -18436,6 +18540,11 @@
       "kind": "serves"
     },
     {
+      "from": "packages.SignaturesLibrary",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
       "from": "packages.StandardLibrary",
       "to": "product.SingleSource",
       "kind": "serves"
@@ -19487,7 +19596,27 @@
     },
     {
       "from": "principles.EvidenceSealed",
-      "to": "shipping.SealedByAttribution",
+      "to": "shipping.OurWaysOfSealing",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.SealedInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.EveryWayChecked",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.GitsKeyAtHand",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.EvidenceSealed",
+      "to": "shipping.NoKeyInTheScenarios",
       "kind": "appliedBy"
     },
     {
@@ -23621,6 +23750,31 @@
       "kind": "environments"
     },
     {
+      "from": "shipping.EveryWayChecked",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.EveryWayChecked",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.EveryWayChecked",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.GitsKeyAtHand",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.GitsKeyAtHand",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
       "from": "shipping.MeasureRecording",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -23649,6 +23803,26 @@
       "from": "shipping.MeasureRecording",
       "to": "messages.CommandMessages",
       "kind": "deps"
+    },
+    {
+      "from": "shipping.NoKeyInTheScenarios",
+      "to": "architecture.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.NoKeyInTheScenarios",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
+    },
+    {
+      "from": "shipping.OurWaysOfSealing",
+      "to": "architecture.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "shipping.OurWaysOfSealing",
+      "to": "product.ExecutableSpecification",
+      "kind": "serves"
     },
     {
       "from": "shipping.ProgramPerson",
@@ -23696,17 +23870,12 @@
       "kind": "deps"
     },
     {
-      "from": "shipping.SealedByAttribution",
-      "to": "architecture.Local",
-      "kind": "environments"
-    },
-    {
-      "from": "shipping.SealedByAttribution",
+      "from": "shipping.SealedInTheScenarios",
       "to": "architecture.Test",
       "kind": "environments"
     },
     {
-      "from": "shipping.SealedByAttribution",
+      "from": "shipping.SealedInTheScenarios",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
     },

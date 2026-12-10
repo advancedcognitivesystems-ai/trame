@@ -3,7 +3,6 @@
 
 import type { Evidence, ProvidedBy } from "../../../trame/kernel"
 import type { FileReading, Hashing, Layout, Paths } from "../../architecture"
-import type { Signatures } from "#judgment/seals"
 import type { Sha256 } from "#std/algorithms"
 import type { NodeEncodings } from "#std/system"
 import type { Api as FingerprintsApi } from "../engine/fingerprints"
@@ -21,8 +20,6 @@ export interface Deps {
   encodings: ProvidedBy<typeof NodeEncodings>
   json: { indentation: number }
   fingerprints: FingerprintsApi
-  /** How each new record is sealed. */
-  signatures: Signatures
 }
 
 const body = (deps: Deps) => {
@@ -76,10 +73,11 @@ const body = (deps: Deps) => {
      * The file of the SDLC's evidence with this evidence added, for the command to write: what says the same thing of the
      * same version on the same day is replaced.
      */
-    added(root: string, entries: readonly Entry[]): { file: string; text: string } {
+    added(root: string, entries: readonly Entry[], seal: (e: Entry) => Entry): { file: string; text: string } {
       const file = join(root, layout.evidence, records.evidence + layout.evidenceExtension)
       const before = reading.existsSync(file) ? (JSON.parse(reading.readFileSync(file, encodings.utf8)) as Entry[]) : []
-      const sealed = entries.map((e) => ({ ...e, seal: deps.signatures.seal({ ...e }) }))
+      // Each record sealed as the project chooses (C4, since g161); one brought back keeps the seal it came with.
+      const sealed = entries.map(seal)
       const kept = [...before.filter((e) => !entries.some((n) => same(e, n))), ...sealed]
         .sort((a, b) => a.at.localeCompare(b.at) || a.node.localeCompare(b.node))
       return { file, text: text(kept) }

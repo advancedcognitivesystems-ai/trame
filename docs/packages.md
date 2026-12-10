@@ -58,8 +58,6 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 
 - Data: 5
 
-The scenarios run 5 of the 5 branches they measure each way.
-
 - Owner: trame
 - Parameters: `semver` ← [Semantic versioning](../std/releases/0.46.1/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts)
 - Body: inline, in the declaration
@@ -300,6 +298,27 @@ Who works on Trame's repository, declared once as actors (C4): every owner of th
 - How it joins the graph: `library`
 - Where it comes from: `path`
 - Its path: `libs/team/releases/0.1.0`
+
+- Owner: trame
+- Serves: [A single source of truth](product.md#SingleSource)
+
+<a id="SignaturesLibrary"></a>
+
+### The signatures
+
+`SignaturesLibrary` · `src/packages.ts:236`
+
+How the evidence Trame writes is sealed (C4): the ways of libs/signatures, which a project orders and the engine checks, every one; at the version Trame uses, by its path in the repository.
+
+- Name: `signatures`
+- Version: `0.1.1`
+- Installed: Not installed in the project: its lockfile lists no signatures
+- Vulnerabilities: No report yet: trame audit asks the registry
+- Latest version: No report yet: trame audit asks the registry
+- What it may do: not said: an implementation that imports it cannot promise anything
+- How it joins the graph: `library`
+- Where it comes from: `path`
+- Its path: `libs/signatures/releases/0.1.1`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

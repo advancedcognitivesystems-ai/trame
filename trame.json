@@ -28,6 +28,10 @@
       "at": "libs/team/releases/0.1.0",
       "version": "0.1.0"
     },
+    "signatures": {
+      "at": "libs/signatures/releases/0.1.1",
+      "version": "0.1.1"
+    },
     "std": {
       "at": "std/releases/0.46.1",
       "version": "0.46.1"

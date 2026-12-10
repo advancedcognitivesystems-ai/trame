@@ -61,6 +61,10 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -101,6 +105,10 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -109,7 +117,7 @@ Gathers the page's program and what it imports into a single module for the brow
 
 Decides 1 branch of the code:
 
-- [Ship](commands.md#Ship), `src/code/commands/ship.ts:251`, Rule, `fingerprint === undefined`
+- [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
 
 - Owner: trame
 - Effects: read
@@ -143,6 +151,10 @@ Decides 1 branch of the code:
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -188,6 +200,10 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -196,22 +212,22 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 
 Decides 16 branches of the code:
 
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1015`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1259`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1260`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1299`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1300`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1380`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1486`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1487`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1503`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1508`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1519`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1522`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1523`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1530`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1538`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1039`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1283`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1284`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1323`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1324`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1329`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1404`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1510`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1511`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1527`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1532`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1543`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1554`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `judge`
 
 - Owner: trame
 - Effects: asynchronous, execution
@@ -247,6 +263,10 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -285,6 +305,10 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -305,24 +329,24 @@ Decides 56 branches of the code:
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:294`, Rule, `!deps.accept(report)`
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:332`, Rule, `!existsSync(archived)`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
-- [Ship](commands.md#Ship), `src/code/commands/ship.ts:251`, Rule, `fingerprint === undefined`
+- [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:143`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:312`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:315`, Rule, `lock.packages`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:316`, Rule, `path.startsWith(under)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:329`, Rule, `!existsSync(dir)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:331`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:334`, Rule, `e.seal !== undefined && deps.signatures.seal({ ...e }) !== e.seal`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:338`, Rule, `e.source === EvidenceSource.measured`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:342`, Rule, `out.get(e.node)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:405`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:406`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:422`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:424`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:576`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:315`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `lock.packages`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:319`, Rule, `path.startsWith(under)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:353`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:355`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:362`, Rule, `e.source === EvidenceSource.measured`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:366`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:446`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:448`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:450`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:452`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:454`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:600`, Rule, `!existsSync(file)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:356`, Rule, `byPath`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:359`, Rule, `leaves`
 - [Lock](engine.md#Lock), `src/code/engine/lock.ts:52`, Rule, `!exists(root)`
@@ -393,6 +417,10 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -437,6 +465,10 @@ Decides 3 branches of the code:
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -475,6 +507,10 @@ Decides 3 branches of the code:
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -519,6 +555,10 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -562,6 +602,10 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -571,21 +615,21 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 Decides 16 branches of the code:
 
 - [A run is kept, and given back until a file it read changes](doctor.md#RunsAnswer), `src/doctor.ts:136`, Rule, `kept`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1259`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1260`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1299`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1300`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1380`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1486`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1487`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1503`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1508`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1519`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1522`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1523`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1530`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1538`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1283`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1284`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1323`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1324`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1329`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1404`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1510`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1511`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1527`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1532`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1543`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1554`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `judge`
 
 - Owner: trame
 - Effects: keeps, read
@@ -627,6 +671,10 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -667,6 +715,10 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -707,6 +759,10 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -747,6 +803,10 @@ Computations on file paths, without touching the files.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -776,25 +836,25 @@ Decides 75 branches of the code:
 - [Advance](commands.md#Advance), `src/code/commands/advance.ts:399`, Rule, `!deps.project.isHome(project)`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:429`, Rule, `!deps.reading.existsSync(deps.paths.join(at, configuration))`
 - [Preparation](commands.md#Preparation), `src/code/commands/preparation.ts:432`, Rule, `!read`
-- [Ship](commands.md#Ship), `src/code/commands/ship.ts:251`, Rule, `fingerprint === undefined`
+- [Ship](commands.md#Ship), `src/code/commands/ship.ts:256`, Rule, `fingerprint === undefined`
 - [Write the manifest](commands.md#WriteManifest), `src/code/commands/manifest.ts:143`, Rule, `JSON.stringify(derived) !== JSON.stringify(configuration)`
 - [A program runs with the engine's loader, and prints what it says](doctor.md#ProgramsAnswer), `src/doctor.ts:116`, Rule, `ran.status === exitStatus.success`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:312`, Rule, `!existsSync(file)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:315`, Rule, `lock.packages`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:316`, Rule, `path.startsWith(under)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:329`, Rule, `!existsSync(dir)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:331`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:334`, Rule, `e.seal !== undefined && deps.signatures.seal({ ...e }) !== e.seal`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:338`, Rule, `e.source === EvidenceSource.measured`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:342`, Rule, `out.get(e.node)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:405`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:406`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:422`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:424`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:576`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:315`, Rule, `!existsSync(file)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:318`, Rule, `lock.packages`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:319`, Rule, `path.startsWith(under)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:353`, Rule, `!existsSync(dir)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:355`, Rule, `!f.endsWith(deps.layout.evidenceExtension)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:362`, Rule, `e.source === EvidenceSource.measured`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:366`, Rule, `out.get(e.node)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:446`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:448`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:450`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:452`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:454`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:600`, Rule, `!existsSync(file)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `prefix !== undefined && inside.startsWith(prefix)`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:332`, Rule, `inside === module`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:333`, Rule, `rest !== undefined`
@@ -822,7 +882,7 @@ Decides 75 branches of the code:
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:29`, Rule, `!reading.existsSync(file)`
 - [Packages from the local registry](platform.md#LocalRegistry), `src/code/platform/local-registry.ts:36`, Rule, `reading.existsSync(dir)`
 - [Files in memory, over the disk](platform.md#MemoryFiles), `src/code/platform/memory-files.ts:67`, Rule, `sequences.head(relative(dir, f).split(sep))`
-- [A measure recorded](shipping.md#MeasureRecording), `src/code/commands/measure-records.ts:51`, Rule, `reading.existsSync(file)`
+- [A measure recorded](shipping.md#MeasureRecording), `src/code/commands/measure-records.ts:48`, Rule, `reading.existsSync(file)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:48`, Rule, `read(join(root, layout.configuration))`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:54`, Rule, `values.isText(pinned)`
 - [The plan of a run elsewhere](shipping.md#ShipmentRunPlan), `src/code/commands/run-plan.ts:82`, Rule, `lib !== undefined && locked(lib.home)`
@@ -864,46 +924,51 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
 | [Browser](../std/releases/0.46.1/docs/taken.md#Browser) | none | — |
 | [Local](../std/releases/0.46.1/docs/taken.md#Local) | none | — |
 
-Decides 50 branches of the code:
+Decides 51 branches of the code:
 
 - [An amendment prepared](commands.md#Amending), `src/code/commands/amending.ts:134`, Rule, `prepared.refused !== undefined || !prepared.record || a.dryRun`
 - [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:365`, Rule, `v.kind === k.name`
 - [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:366`, Rule, `!k.summary || !mine.length`
 - [Compilation API](engine.md#CompilationApi), `src/code/engine/compilation-api.ts:368`, Rule, `s`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:405`, Rule, `!isNode(v)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:406`, Rule, `!meta(v).id`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:422`, Rule, `i`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:424`, Rule, `u`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:426`, Rule, `named_`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:428`, Rule, `r`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `b`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1015`, Rule, `!ownCode(n)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1170`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1172`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1179`, Rule, `why === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1198`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1217`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1259`, Rule, `driver.asked?.({ key: file, file })`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1260`, Rule, `any(asked)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1299`, Rule, `values.isObject(raw)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1300`, Rule, `values.isNumber(factor)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1305`, Rule, `catalog`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1380`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1486`, Rule, `x.on`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1487`, Rule, `x.owner ?? ownerOf(on)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1503`, Rule, `deps.counts.isEmpty(handles)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1508`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1519`, Rule, `e.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1522`, Rule, `evaluating`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1523`, Rule, `b.library === undefined`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1530`, Rule, `evaluating && strategy`
-- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1538`, Rule, `judge`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:358`, Rule, `e.seal !== undefined && !holds(e, e.seal)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:429`, Rule, `!isNode(v)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:430`, Rule, `!meta(v).id`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:446`, Rule, `i`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:448`, Rule, `u`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:450`, Rule, `named_`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:452`, Rule, `r`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:454`, Rule, `b`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1039`, Rule, `!ownCode(n)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1194`, Rule, `captured === undefined || isEmpty(needed) || needed.some((name) => captured.has(name))`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1196`, Rule, `deps.analyses[description.tag]?.includes(check as BodyCheck)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1203`, Rule, `why === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1222`, Rule, `found === undefined || !deps.code.kinds.includes(meta(n).def.name) || !contractOf(driver).answered.has(BodyCheck.branches)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1241`, Rule, `named === undefined || !contractOf(driver).answered.has(BodyCheck.parameters)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1283`, Rule, `driver.asked?.({ key: file, file })`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1284`, Rule, `any(asked)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1323`, Rule, `values.isObject(raw)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1324`, Rule, `values.isNumber(factor)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1329`, Rule, `catalog`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1404`, Rule, `!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1510`, Rule, `x.on`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1511`, Rule, `x.owner ?? ownerOf(on)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1527`, Rule, `deps.counts.isEmpty(handles)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1532`, Rule, `deps.values.isText(owner) && !handles.has(owner)`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1543`, Rule, `e.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1546`, Rule, `evaluating`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1547`, Rule, `b.library === undefined`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1554`, Rule, `evaluating && strategy`
+- [Compiler](engine.md#Compiler), `src/code/engine/compiler.ts:1562`, Rule, `judge`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:218`, Rule, `known && known.kinds.length === kinds.length && known.kinds.every((k, i) => k === kinds[i])`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:255`, Rule, `r instanceof Promise`
 - [Laws](engine.md#Laws), `src/code/engine/laws.ts:268`, Rule, `!same([JSON.stringify(a), JSON.stringify(b)])`
@@ -970,6 +1035,10 @@ The current directory, the environment, and starting other processes.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1015,6 +1084,10 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1054,6 +1127,10 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1098,6 +1175,10 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1142,6 +1223,10 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1191,6 +1276,10 @@ The arguments, the outputs, the exit code.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1235,6 +1324,10 @@ What the engine printed, when the terminal is simulated.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1274,6 +1367,10 @@ Reads the code of the graph and checks it.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1320,6 +1417,10 @@ What the engine wrote, when writing is simulated.
 | [Local](../libs/judgment/releases/0.4.0/docs/taken.md#Local) | none | — |
 | [Browser](../libs/machine/releases/0.1.1/docs/taken.md#Browser) | none | — |
 | [Local](../libs/machine/releases/0.1.1/docs/taken.md#Local) | none | — |
+| [On the machine](../libs/signatures/releases/0.1.1/docs/scenarios.md#OnTheMachine) | none | — |
+| [Test](../libs/signatures/releases/0.1.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/signatures/releases/0.1.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/signatures/releases/0.1.1/docs/taken.md#Local) | none | — |
 | [Merged by a person](../std/releases/0.46.1/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../std/releases/0.46.1/docs/scenarios.md#Test) | none | — |
 | [Merged when it holds](../std/releases/0.46.1/docs/scenarios.md#WhenItHolds) | none | — |
@@ -1420,7 +1521,7 @@ The machine where `trame` is started: real files, real terminal, real clock.
 
 - Owner: trame
 - Deploys: [Trame on the command line](#TrameCli), [Trame's SDLC](sdlc.md#TrameSdlc)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The site Trame takes from std](sdlc.md#SiteOfStd), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [On a machine, Node.js reads, writes and runs](platform.md#NodeMachine), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Where Trame is, on the machine](sdlc.md#OurPlaceChosen), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine), [The site Trame takes from std](sdlc.md#SiteOfStd), [What the machine must also have](sdlc.md#WhatTheMachineMustHave), [Every way, checked](shipping.md#EveryWayChecked), [The key git signs with](shipping.md#GitsKeyAtHand), [Trame's ways of sealing](shipping.md#OurWaysOfSealing), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
 - Runs the programs of: [Into the main branch](sdlc.md#IntoMain), [The next generation](sdlc.md#NextGeneration), [The repository as decided](sdlc.md#RepositorySet), [The site on GitHub Pages](sdlc.md#SiteOnPages)
 
 <a id="Session"></a>
@@ -1446,4 +1547,4 @@ The scenarios: the engine reads the real files of the example (or of the project
 - The build evaluates here: true
 - Deploys: [Trame on the command line](#TrameCli)
 - Scenarios: [An adoption recorded](command-scenarios.md#AdoptionRecorded), [An advance, in memory](command-scenarios.md#AdvanceInMemory), [A body is read and checked](command-scenarios.md#BodiesReadAndChecked), [The command line](command-scenarios.md#CommandLineChooses), [A component assembled](command-scenarios.md#ComponentAssembled), [A component run](command-scenarios.md#ComponentRun), [Declarations published](command-scenarios.md#DeclarationsPublished), [The doctor](command-scenarios.md#DoctorAsks), [The engine's API](command-scenarios.md#EngineApiGiven), [Evidence brought back](command-scenarios.md#EvidenceBroughtBack), [Evidence given for someone](command-scenarios.md#EvidenceForSomeone), [An example's output written again](command-scenarios.md#ExampleOutputRewritten), [The examples of a project, met](command-scenarios.md#ExamplesMet), [A library carries kinds](command-scenarios.md#KindsCarried), [The laws, tested by their command](command-scenarios.md#LawsTested), [A command of a library the project chooses](command-scenarios.md#LibraryCommandRun), [A library released](command-scenarios.md#LibraryReleased), [The manifest written](command-scenarios.md#ManifestWritten), [Measured on demand](command-scenarios.md#MeasuredOnDemand), [The packages audited](command-scenarios.md#PackagesAudited), [The packages upgraded](command-scenarios.md#PackagesUpgraded), [The example's page, as it assembles it](command-scenarios.md#PageAsTheProjectAssemblesIt), [The page delivered](command-scenarios.md#PageDelivered), [A program given the person who ships](command-scenarios.md#ProgramsGivenThePerson), [A command of the project](command-scenarios.md#ProjectCommandRun), [A project repaired](command-scenarios.md#ProjectRepaired), [A project started](command-scenarios.md#ProjectStarted), [A published value changed](command-scenarios.md#PublishedValueChanged), [The registry filled](command-scenarios.md#RegistryFilled), [Shipments run, evidence given](command-scenarios.md#ShipmentsRun), [Stages shipped in order](command-scenarios.md#StagesShipped), [A Terraform module is checked](command-scenarios.md#TerraformModulesChecked), [A value amended](command-scenarios.md#ValueAmended), [Add-ons, in the order chosen](scenarios.md#AddOnsInOrder), [What an audience asks is written before the body](scenarios.md#AdmissionWrittenBeforeTheBody), [A body amended runs amended](scenarios.md#AmendedBodiesRun), [Each branch classed by what decides it](scenarios.md#BranchesClassed), [The described engine compiles the example](scenarios.md#CompileExample), [V8 counts each way](scenarios.md#CountedEachWay), [The documents write in the decided language](scenarios.md#DocumentWords), [EngineReckons](scenarios.md#EngineReckons), [The graph as before](scenarios.md#GraphLikeBefore), [The rules that guard an entry point are built with it](scenarios.md#GuardsBuiltWithTheEntry), [A project judges harder, never softer](scenarios.md#JudgingHarder), [The laws of the kinds hold](scenarios.md#KindLaws), [A generation advanced in one command](sdlc.md#AdvancedInOneCommand), [The graph page is opened as a person would](sdlc.md#OpeningTheGraphPage), [Trame's settings, as std's commands read them](sdlc.md#OurCommandsSettled), [Trame's history is read on GitHub](sdlc.md#OurHistoryLinked), [The repository is set as the graph decides](sdlc.md#SettingTheRepository)
-- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Evidence sealed by attribution](shipping.md#SealedByAttribution), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
+- Technical choices: [What the engine asks the machine](doctor.md#EngineQuestions), [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [How the engine makes a page](page.md#PageMadeOnTheMachine), [Amendments go in the sources](platform.md#AmendmentsInPlace), [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations), [Each origin its source](platform.md#EachOriginItsSource), [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode), [esbuild bundles the page's program](platform.md#EsbuildBundles), [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk), [Scenarios run in memory](platform.md#InMemoryScenarios), [What the scenarios run is measured by V8](platform.md#MeasuredByV8), [NodePlatform](platform.md#NodePlatform), [Each package comes from where its reference says](platform.md#PackagesByTheirOrigin), [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [tree-sitter reads the bodies](platform.md#TreeSitterReads), [tsx runs TypeScript](platform.md#TsxRuns), [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText), [The sample add-ons, second first](scenarios.md#SampleAddOnsInOrder), [Trame's history, on GitHub](sdlc.md#OurHistoryOnGitHub), [Trame's settings in the scenarios](sdlc.md#OurSettingsInTheScenarios), [The SDLC in memory](sdlc.md#SdlcInMemory), [Every way, checked](shipping.md#EveryWayChecked), [No key, in the scenarios](shipping.md#NoKeyInTheScenarios), [The ways of sealing, in the scenarios](shipping.md#SealedInTheScenarios), [std's languages, read by the engine](syntax.md#StdLanguagesRead)

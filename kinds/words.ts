@@ -629,6 +629,7 @@ const body = () => ({
   actorMembers: () => "Members",
   actorMemberOf: () => "Member of",
   actorIdentities: () => "Identities",
+  actorKeys: () => "Public key",
   actorPerson: () => "a person",
   actorTeam: () => "a team",
   actorAgent: () => "an agent, acting for people",

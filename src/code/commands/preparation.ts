@@ -473,7 +473,7 @@ const body = (deps: Deps) => {
    * it is (a program no generation records, as in the scenarios), whose evidence then names none either.
    */
   async function reread(o: Options, engine: string | undefined): Promise<Ctx> {
-    loaded = { ...loaded!, ...readEvidence(o.root), engine }
+    loaded = { ...loaded!, ...readEvidence(o.root, loaded!.nodes), engine }
     return at(o, o.today)
   }
 

@@ -11,6 +11,7 @@ const fields = {
   [ActorField.handle]: field.text(say.actorHandle()),
   [ActorField.sort]: field.value<ActorSort>(say.actorSort()),
   [ActorField.identities]: optional(field.map(say.actorIdentities())),
+  [ActorField.keys]: optional(field.value<readonly string[]>(say.actorKeys())),
 }
 const F = keysOf(fields)
 const edges = {
@@ -39,11 +40,11 @@ const shapeOf = (v: View, g: Graph): string =>
 const kind = defineKind({
   name: KindName.actor,
   label: { one: say.actorActor(), many: say.actorActors() },
-  renderOwns: [F.handle, F.sort, F.identities],
+  renderOwns: [F.handle, F.sort, F.identities, F.keys],
   fields,
   edges,
   statement: ChangeWay.stated,
-  changes: { [F.handle]: ChangeWay.chosen, [F.sort]: ChangeWay.chosen, [F.identities]: ChangeWay.chosen, [E.members]: ChangeWay.chosen },
+  changes: { [F.handle]: ChangeWay.chosen, [F.sort]: ChangeWay.chosen, [F.identities]: ChangeWay.chosen, [F.keys]: ChangeWay.chosen, [E.members]: ChangeWay.chosen },
 
   holes: (self, g) => {
     const { values, counts } = g.lib
@@ -70,10 +71,13 @@ const kind = defineKind({
     const said = Object.values(ActorSort).find((s) => s === sort)
     const identities = self.field(F.identities)
     const entries = values.isObject(identities) ? Object.entries(identities as Record<string, unknown>).filter(([, v]) => values.isText(v)) : []
+    const keys = self.field(F.keys)
+    const declared = Array.isArray(keys) ? keys.filter(values.isText) : []
     return [doc.facts([
       { label: say.actorHandle(), value: [doc.ident(String(handleOf(self)))] },
       { label: say.actorSort(), value: [said ? sorts[said]() : String(sort)] },
       ...entries.map(([where, who]) => ({ label: texts.concat([say.actorIdentities(), texts.space, where]), value: [doc.ident(String(who))] })),
+      ...declared.map((key) => ({ label: say.actorKeys(), value: [doc.ident(key)] })),
     ])]
   },
 })
@@ -86,6 +90,8 @@ interface ActorInput {
   sort: ActorSort
   /** Its identities elsewhere, by place: its login on GitHub. */
   identities?: Readonly<Record<string, string>>
+  /** Its public keys, in OpenSSH's form: a signature made with one is theirs (C4, since g161). */
+  keys?: readonly string[]
   /** The actors a team gathers. */
   members?: readonly Node<typeof KindName.actor>[]
   /** What it is declared for. */
