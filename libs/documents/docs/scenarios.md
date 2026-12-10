@@ -78,7 +78,7 @@ Each sample document as the page shows it, written in HTML.
 
 `PageAsked` · `src/scenarios.ts:451`
 
-What a command gives Page to make a page: a program, bundled; the name of the program that writes it; the project it shows; the graph, packed.
+What a command gives Page to make a page: a program, bundled; the name of the program that writes it; the project it shows; the graph, packed; where its earlier days and versions are read.
 
 | Case | Value |
 |---|---|
@@ -86,6 +86,7 @@ What a command gives Page to make a page: a program, bundled; the name of the pr
 | program | trame |
 | project | Small |
 | packed | H4sIAAAA |
+| earlier | { url: https://github.com/owner/project/commits/main/docs, name: GitHub } |
 
 - Decided by: trame
 - Used by: [A page made](#ThePageIsMade)
@@ -96,7 +97,7 @@ What a command gives Page to make a page: a program, bundled; the name of the pr
 
 ### The scenarios render as a project does
 
-`HowTheScenariosRender` · `src/scenarios.ts:503` · status: **held**
+`HowTheScenariosRender` · `src/scenarios.ts:507` · status: **held**
 
 The renderers are pure: they receive documents in the intermediate format, the contract of the views, and give text. The scenarios render documents written in it, with each syntax and each kind of figures the library offers, chosen as a project chooses them; what its syntax elements write in HTML is read back by the engine that builds the library.
 
@@ -134,7 +135,7 @@ Consequences: A change of the renderers shows in the expected documents, line by
     answersPrinted: () => "Documents a command answers, printed at a terminal, read as the renderer of the terminal gives them",
     answersWritten: () => "Documents a command answers, in Markdown, read as the renderer of files gives them, their references leading where the answer says",
     shownInThePage: (title: string) => `${title}, in the page, reads as expected`,
-    pageMade: () => "A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts",
+    pageMade: () => "A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts, a link to each place its earlier days are read at",
     pageHosted: () => "A page a host shows has no skeleton: no DOCTYPE, its title and its scripts all the same",
     mapDrawn: () => "A large graph is explored from the map of its layers",
     focusDrawn: (title: string) => `${title}, in focus, is drawn with its neighbours`,
@@ -514,7 +515,7 @@ Dates as people read them, lists joined, the marks of the language and numbers i
 
 ### The explorer of a large graph
 
-`TheExplorerDraws` · `src/scenarios.ts:479` · status: **held**
+`TheExplorerDraws` · `src/scenarios.ts:483` · status: **held**
 
 The sample graph explored: the map of its layers, then its first node in focus with its neighbours.
 
@@ -541,7 +542,7 @@ The sample graph explored: the map of its layers, then its first node in focus w
 
 ### A page made
 
-`ThePageIsMade` · `src/scenarios.ts:461` · status: **held**
+`ThePageIsMade` · `src/scenarios.ts:464` · status: **held**
 
 The page a command asks for, standalone then hosted: its DOCTYPE first, or none; its title naming the project; its program and the graph in its scripts; its style and its markup read back by the engine, each in its language.
 
@@ -549,7 +550,7 @@ The page a command asks for, standalone then hosted: its DOCTYPE first, or none;
 
 | Criterion | Result |
 |---|---|
-| A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts | passed |
+| A page is a document of its own: its DOCTYPE first, its title naming the project, its program and the graph in its scripts, a link to each place its earlier days are read at | passed |
 | A page a host shows has no skeleton: no DOCTYPE, its title and its scripts all the same | passed |
 
 <details><summary>The code it runs: 4 nodes</summary>

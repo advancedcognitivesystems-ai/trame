@@ -12,19 +12,19 @@ import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.8.1", joins: "library", at: "../libs/commands/releases/0.8.1", serves: [RunsElsewhere] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.9.0", joins: "library", at: "../libs/commands/releases/0.9.0", serves: [RunsElsewhere] })
 
 /**
  * documents
  * A library the project builds on, at the version the language's home uses.
  */
-export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.7.0", joins: "library", at: "../libs/documents/releases/0.7.0", serves: [RunsElsewhere] })
+export const documentsLibrary = pkg({ owner: "trame", packageName: "documents", version: "0.8.0", joins: "library", at: "../libs/documents/releases/0.8.0", serves: [RunsElsewhere] })
 
 /**
  * std
  * A library the project builds on, at the version the language's home uses.
  */
-export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.45.0", joins: "library", at: "../std/releases/0.45.0", serves: [RunsElsewhere] })
+export const stdLibrary = pkg({ owner: "trame", packageName: "std", version: "0.46.1", joins: "library", at: "../std/releases/0.46.1", serves: [RunsElsewhere] })
 
 /**
  * Local

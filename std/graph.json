@@ -1236,7 +1236,7 @@
       "id": "html.Aria",
       "kind": "standard",
       "title": "WAI-ARIA",
-      "source": "src/html.ts:98",
+      "source": "src/html.ts:100",
       "fields": {
         "owner": "trame",
         "source": "W3C, Accessible Rich Internet Applications (WAI-ARIA) 1.2: § 5.3 roles, § 6.7 states and properties",
@@ -1298,7 +1298,7 @@
       "id": "html.Css",
       "kind": "standard",
       "title": "CSS",
-      "source": "src/html.ts:186",
+      "source": "src/html.ts:188",
       "fields": {
         "owner": "trame",
         "source": "W3C, CSS Syntax Module Level 3 (§ 5 rules and declarations, § 4 tokens)",
@@ -1433,6 +1433,14 @@
           "href": {
             "value": "href",
             "meaning": "The address a link leads to (§ 4.6.2)"
+          },
+          "target": {
+            "value": "target",
+            "meaning": "Where a link opens (§ 4.6.2)"
+          },
+          "blank": {
+            "value": "_blank",
+            "meaning": "A new browsing context: the page that links stays open (§ 7.3.1.7)"
           },
           "mark": {
             "value": "mark",
@@ -1678,7 +1686,7 @@
       "id": "html.Svg",
       "kind": "standard",
       "title": "SVG",
-      "source": "src/html.ts:123",
+      "source": "src/html.ts:125",
       "fields": {
         "owner": "trame",
         "source": "W3C, Scalable Vector Graphics (SVG) 2: § 1.3 the SVG namespace, § 5 document structure (svg, g), § 9 basic shapes (rect), § 9.3 paths, § 13 painting",
@@ -4928,6 +4936,36 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_46_0",
+      "kind": "release",
+      "title": "Version 0.46.0",
+      "source": "src/releases.ts:714",
+      "fields": {
+        "owner": "trame",
+        "version": "0.46.0",
+        "date": "2026-12-10",
+        "what": "A project's history read where its repository keeps it: the extension point EarlierVersions, and HistoryOnGitHub with the place a project decides",
+        "fingerprint": "667919292095197f",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_46_1",
+      "kind": "release",
+      "title": "Version 0.46.1",
+      "source": "src/releases.ts:727",
+      "fields": {
+        "owner": "trame",
+        "version": "0.46.1",
+        "date": "2026-12-10",
+        "what": "HTML: where a link opens (target, _blank)",
+        "fingerprint": "976781c9c7a1f4ae",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "releases.R0_5_0",
       "kind": "release",
       "title": "Version 0.5.0",
@@ -5006,7 +5044,7 @@
       "id": "repository.AutoMerge",
       "kind": "port",
       "title": "The automatic merge",
-      "source": "src/repository.ts:655",
+      "source": "src/repository.ts:656",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5023,7 +5061,7 @@
       "id": "repository.AutoMergeByGitHubCli",
       "kind": "implementation",
       "title": "The automatic merge, by GitHub's command line",
-      "source": "src/repository.ts:696",
+      "source": "src/repository.ts:697",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5045,7 +5083,7 @@
       "id": "repository.AutoMergeInAClaudeSession",
       "kind": "implementation",
       "title": "The automatic merge, in a session of Claude Code",
-      "source": "src/repository.ts:706",
+      "source": "src/repository.ts:707",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5068,7 +5106,7 @@
       "id": "repository.Branches",
       "kind": "port",
       "title": "The branches",
-      "source": "src/repository.ts:453",
+      "source": "src/repository.ts:454",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5100,7 +5138,7 @@
       "id": "repository.BranchesInMemory",
       "kind": "function",
       "title": "Branches kept in memory",
-      "source": "src/repository.ts:520",
+      "source": "src/repository.ts:521",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5112,7 +5150,7 @@
       "id": "repository.BranchesKept",
       "kind": "port",
       "title": "The branches a scenario keeps",
-      "source": "src/repository.ts:514",
+      "source": "src/repository.ts:515",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -5123,7 +5161,7 @@
       "id": "repository.EnvironmentCompared",
       "kind": "function",
       "title": "An environment compared with its settings",
-      "source": "src/repository.ts:235",
+      "source": "src/repository.ts:236",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5138,7 +5176,7 @@
       "id": "repository.EnvironmentParts",
       "kind": "vocabulary",
       "title": "The parts of an environment",
-      "source": "src/repository.ts:212",
+      "source": "src/repository.ts:213",
       "fields": {
         "owner": "trame",
         "words": {
@@ -5153,7 +5191,7 @@
       "id": "repository.EvidenceArtefacts",
       "kind": "decision",
       "title": "The artefact that keeps a shipment's evidence",
-      "source": "src/repository.ts:824",
+      "source": "src/repository.ts:825",
       "fields": {
         "owner": "trame",
         "value": {
@@ -5171,7 +5209,7 @@
       "id": "repository.GitCliBranches",
       "kind": "implementation",
       "title": "Git's branches",
-      "source": "src/repository.ts:497",
+      "source": "src/repository.ts:498",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5193,7 +5231,7 @@
       "id": "repository.GitCommandLine",
       "kind": "standard",
       "title": "Git's command line",
-      "source": "src/repository.ts:466",
+      "source": "src/repository.ts:467",
       "fields": {
         "owner": "trame",
         "source": "Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--set-upstream), git-fetch, git-diff (--name-only, A...B: since the merge base), git-checkout, git-merge (--ff-only)",
@@ -5275,7 +5313,7 @@
       "id": "repository.GitHubAutoMerge",
       "kind": "standard",
       "title": "GitHub's ways of asking a merge once it holds",
-      "source": "src/repository.ts:663",
+      "source": "src/repository.ts:664",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --repo); the proxy of a Claude Code session, answering a call to GraphQL: PUT /repos/{owner}/{repo}/pulls/{n}/ccr/auto_merge",
@@ -5325,7 +5363,7 @@
       "id": "repository.GitHubCliPullRequests",
       "kind": "implementation",
       "title": "GitHub's pull requests, by its command line",
-      "source": "src/repository.ts:686",
+      "source": "src/repository.ts:687",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5349,7 +5387,7 @@
       "id": "repository.GitHubCliRepository",
       "kind": "implementation",
       "title": "GitHub's command line",
-      "source": "src/repository.ts:376",
+      "source": "src/repository.ts:377",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5372,7 +5410,7 @@
       "id": "repository.GitHubCliRuns",
       "kind": "implementation",
       "title": "GitHub's command line, for runs",
-      "source": "src/repository.ts:891",
+      "source": "src/repository.ts:892",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5393,10 +5431,40 @@
       "diagnostics": []
     },
     {
+      "id": "repository.GitHubCommitsOfAPath",
+      "kind": "standard",
+      "title": "GitHub's history of a path",
+      "source": "src/repository.ts:964",
+      "fields": {
+        "owner": "trame",
+        "source": "GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it)",
+        "url": "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views",
+        "constants": {
+          "site": {
+            "value": "https://github.com",
+            "meaning": "GitHub's site, before the repository's owner and name"
+          },
+          "name": {
+            "value": "GitHub",
+            "meaning": "What the place is called"
+          },
+          "commits": {
+            "value": "commits",
+            "meaning": "After the repository, before the branch: the commits of the branch"
+          },
+          "separator": {
+            "value": "/",
+            "meaning": "Between the steps of an address"
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "repository.GitHubPagesSite",
       "kind": "standard",
       "title": "A site on GitHub Pages",
-      "source": "src/repository.ts:809",
+      "source": "src/repository.ts:810",
       "fields": {
         "owner": "trame",
         "source": "GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) at the top of the source",
@@ -5414,7 +5482,7 @@
       "id": "repository.GitHubPullRequestsApi",
       "kind": "standard",
       "title": "GitHub's API for pull requests",
-      "source": "src/repository.ts:603",
+      "source": "src/repository.ts:604",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Pulls (List pull requests: head, state; Create a pull request: title, head, base, body; number, html_url; Get a pull request: head.ref, head.sha, base.ref, state; List pull requests files: filename; Merge a pull request: merge_method), Checks (List check runs for a Git reference: check_runs, name, status, conclusion); GitHub CLI manual: gh api (--method, --input, a query)",
@@ -5556,7 +5624,7 @@
       "id": "repository.GitHubRepositoryApi",
       "kind": "standard",
       "title": "GitHub's API for a repository",
-      "source": "src/repository.ts:301",
+      "source": "src/repository.ts:302",
       "fields": {
         "owner": "trame",
         "source": "GitHub REST API: Repositories (Get, Update a repository), Rules (Get rules for a branch; Get, Create and Update a repository ruleset), Pages (Get, Create a GitHub Pages site, build_type workflow), Deployment environments (Get, Create or update an environment: reviewers, deployment_branch_policy), Deployment branch policies (List, Create), Users (Get a user); GitHub CLI manual: gh api (--method, --input)",
@@ -5802,7 +5870,7 @@
       "id": "repository.GitHubRunsCli",
       "kind": "standard",
       "title": "GitHub's runs and attestations",
-      "source": "src/repository.ts:866",
+      "source": "src/repository.ts:867",
       "fields": {
         "owner": "trame",
         "source": "GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attestation verify (--repo)",
@@ -5853,10 +5921,43 @@
       "diagnostics": []
     },
     {
+      "id": "repository.HistoryOnGitHub",
+      "kind": "function",
+      "title": "A project's history on GitHub",
+      "source": "src/repository.ts:982",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "place": "repository.PlaceOnGitHubSettings",
+          "github": "repository.GitHubCommitsOfAPath"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "kind": "adr",
+      "title": "A page carries its day; its history is where the repository keeps it",
+      "source": "src/repository.ts:995",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An exported page carried each date its graph changes at and the last days something was given, each compiled and packed: Trame's reached 20 MB, more than a hosted page holds. A repository already keeps each of those days whole: a commit keeps the documents and the graph as they were.",
+        "consequences": "Each add-on of EarlierVersions a project chooses gives a place the page links to. On GitHub, HistoryOnGitHub gives the commits of the project's branch that changed its documents, from where the project says it is (PlaceOnGitHubSettings). Another forge is one more add-on.",
+        "rejected": {
+          "Every date packed in the page": "the page grows with the history, and compiles the graph again at each date it carries",
+          "Each day's documents published beside the page": "a second store of what the repository already keeps"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "repository.IdentityPlaces",
       "kind": "vocabulary",
       "title": "Where an identity is kept",
-      "source": "src/repository.ts:257",
+      "source": "src/repository.ts:258",
       "fields": {
         "owner": "trame",
         "words": {
@@ -5869,7 +5970,7 @@
       "id": "repository.MergedByAPerson",
       "kind": "function",
       "title": "Merged by a person",
-      "source": "src/repository.ts:57",
+      "source": "src/repository.ts:58",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5881,7 +5982,7 @@
       "id": "repository.MergedUnlessDecided",
       "kind": "function",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/repository.ts:76",
+      "source": "src/repository.ts:77",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5896,7 +5997,7 @@
       "id": "repository.MergedWhenItHolds",
       "kind": "function",
       "title": "Merged when it holds",
-      "source": "src/repository.ts:66",
+      "source": "src/repository.ts:67",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5908,7 +6009,7 @@
       "id": "repository.MergeMethods",
       "kind": "vocabulary",
       "title": "How GitHub merges a pull request",
-      "source": "src/repository.ts:30",
+      "source": "src/repository.ts:31",
       "fields": {
         "owner": "trame",
         "words": {
@@ -5923,7 +6024,7 @@
       "id": "repository.Merging",
       "kind": "port",
       "title": "How a pull request is merged",
-      "source": "src/repository.ts:51",
+      "source": "src/repository.ts:52",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -5934,7 +6035,7 @@
       "id": "repository.MergingAsStrategies",
       "kind": "adr",
       "title": "How a pull request merges is a strategy",
-      "source": "src/repository.ts:87",
+      "source": "src/repository.ts:88",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -5947,10 +6048,21 @@
       "diagnostics": []
     },
     {
+      "id": "repository.PlaceOnGitHubSettings",
+      "kind": "port",
+      "title": "Where a project is on GitHub",
+      "source": "src/repository.ts:957",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "repository.PullRequests",
       "kind": "port",
       "title": "Pull requests",
-      "source": "src/repository.ts:590",
+      "source": "src/repository.ts:591",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -5997,7 +6109,7 @@
       "id": "repository.PullRequestsInMemory",
       "kind": "function",
       "title": "Pull requests kept in memory",
-      "source": "src/repository.ts:738",
+      "source": "src/repository.ts:739",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6009,14 +6121,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:766, never the way at line 766), known.get(number)?.head (src/repository.ts:766, never the way at line 766), !read?.open (src/repository.ts:769, never the way at line 769)"
+        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:767, never the way at line 767), known.get(number)?.head (src/repository.ts:767, never the way at line 767), !read?.open (src/repository.ts:770, never the way at line 770)"
       ]
     },
     {
       "id": "repository.PullRequestsKept",
       "kind": "port",
       "title": "The pull requests a scenario keeps",
-      "source": "src/repository.ts:729",
+      "source": "src/repository.ts:730",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6027,7 +6139,7 @@
       "id": "repository.RepositoryApi",
       "kind": "port",
       "title": "A repository on GitHub",
-      "source": "src/repository.ts:286",
+      "source": "src/repository.ts:287",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6059,7 +6171,7 @@
       "id": "repository.RepositoryCompared",
       "kind": "function",
       "title": "A repository compared with its settings",
-      "source": "src/repository.ts:170",
+      "source": "src/repository.ts:171",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6074,21 +6186,21 @@
       "id": "repository.RepositoryInMemory",
       "kind": "function",
       "title": "A repository kept in memory",
-      "source": "src/repository.ts:403",
+      "source": "src/repository.ts:404",
       "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:423, never the way at line 423)"
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:424, never the way at line 424)"
       ]
     },
     {
       "id": "repository.RepositoryKept",
       "kind": "port",
       "title": "The repositories a scenario keeps",
-      "source": "src/repository.ts:394",
+      "source": "src/repository.ts:395",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6099,7 +6211,7 @@
       "id": "repository.RepositoryParts",
       "kind": "vocabulary",
       "title": "The parts of a repository's settings",
-      "source": "src/repository.ts:140",
+      "source": "src/repository.ts:141",
       "fields": {
         "owner": "trame",
         "words": {
@@ -6119,7 +6231,7 @@
       "id": "repository.RepositoryThroughItsApi",
       "kind": "adr",
       "title": "A repository is set by its project's graph",
-      "source": "src/repository.ts:790",
+      "source": "src/repository.ts:791",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6136,7 +6248,7 @@
       "id": "repository.Runs",
       "kind": "port",
       "title": "The runs of a repository",
-      "source": "src/repository.ts:859",
+      "source": "src/repository.ts:860",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -6155,7 +6267,7 @@
       "id": "repository.RunsBroughtBack",
       "kind": "adr",
       "title": "What a run kept comes back by a pull request",
-      "source": "src/repository.ts:929",
+      "source": "src/repository.ts:930",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6172,7 +6284,7 @@
       "id": "repository.RunsInMemory",
       "kind": "function",
       "title": "Runs kept in memory",
-      "source": "src/repository.ts:912",
+      "source": "src/repository.ts:913",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6184,7 +6296,7 @@
       "id": "repository.RunsKept",
       "kind": "port",
       "title": "The runs a scenario keeps",
-      "source": "src/repository.ts:906",
+      "source": "src/repository.ts:907",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -6414,7 +6526,7 @@
       "id": "scenarios.ByAPersonPlayed",
       "kind": "binding",
       "title": "Each way of merging where it is played",
-      "source": "src/scenarios.ts:914",
+      "source": "src/scenarios.ts:959",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -6425,7 +6537,7 @@
       "id": "scenarios.CallerKeptInMemory",
       "kind": "scenario",
       "title": "Who calls, kept in memory",
-      "source": "src/scenarios.ts:404",
+      "source": "src/scenarios.ts:420",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6448,7 +6560,7 @@
       "id": "scenarios.DeviceInMemory",
       "kind": "scenario",
       "title": "The device, in memory",
-      "source": "src/scenarios.ts:642",
+      "source": "src/scenarios.ts:658",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6490,7 +6602,7 @@
       "id": "scenarios.DrawsKeepTheirPromise",
       "kind": "scenario",
       "title": "Seeded draws keep their promise",
-      "source": "src/scenarios.ts:614",
+      "source": "src/scenarios.ts:630",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6526,7 +6638,7 @@
       "id": "scenarios.EachWayOfMergingPlayed",
       "kind": "adr",
       "title": "Every way of merging is played",
-      "source": "src/scenarios.ts:961",
+      "source": "src/scenarios.ts:1006",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6542,7 +6654,7 @@
       "id": "scenarios.EnvironmentInMemoryKeeps",
       "kind": "scenario",
       "title": "An environment kept in memory",
-      "source": "src/scenarios.ts:591",
+      "source": "src/scenarios.ts:607",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6575,7 +6687,7 @@
       "id": "scenarios.FormatsOfTheScenarios",
       "kind": "binding",
       "title": "The formats of the scenarios",
-      "source": "src/scenarios.ts:765",
+      "source": "src/scenarios.ts:781",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6584,10 +6696,45 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.HistoryOfTheScenarios",
+      "kind": "binding",
+      "title": "The scenarios' history, on GitHub",
+      "source": "src/scenarios.ts:794",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library offers one place a project's history is read at, GitHub: its scenario plays it on the place the scenarios give."
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.HistoryOnGitHubPlayed",
+      "kind": "scenario",
+      "title": "A project's history on GitHub",
+      "source": "src/scenarios.ts:808",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "earlier": "tooling.EarlierVersions",
+          "data": "scenarios.ScenarioData",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A project's earlier versions are read on GitHub: the commits of its branch that changed its documents",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.HowTheScenariosRun",
       "kind": "adr",
       "title": "How the library's scenarios run",
-      "source": "src/scenarios.ts:851",
+      "source": "src/scenarios.ts:896",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6628,7 +6775,7 @@
       "id": "scenarios.LanguagesRead",
       "kind": "scenario",
       "title": "The languages read by the engine",
-      "source": "src/scenarios.ts:702",
+      "source": "src/scenarios.ts:718",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6667,7 +6814,7 @@
       "id": "scenarios.LinesReadAnswersWritten",
       "kind": "scenario",
       "title": "A command's line read, its answer written",
-      "source": "src/scenarios.ts:809",
+      "source": "src/scenarios.ts:854",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6704,7 +6851,7 @@
       "id": "scenarios.MergedByAPersonPlayed",
       "kind": "scenario",
       "title": "Merged by a person, played",
-      "source": "src/scenarios.ts:921",
+      "source": "src/scenarios.ts:966",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6727,7 +6874,7 @@
       "id": "scenarios.MergedOnceItHolds",
       "kind": "scenario",
       "title": "A pull request merged once it holds",
-      "source": "src/scenarios.ts:364",
+      "source": "src/scenarios.ts:380",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6764,7 +6911,7 @@
       "id": "scenarios.MergedUnlessDecidedPlayed",
       "kind": "scenario",
       "title": "Merged unless people decided, played",
-      "source": "src/scenarios.ts:947",
+      "source": "src/scenarios.ts:992",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6787,7 +6934,7 @@
       "id": "scenarios.MergedWhenItHoldsPlayed",
       "kind": "scenario",
       "title": "Merged when it holds, played",
-      "source": "src/scenarios.ts:934",
+      "source": "src/scenarios.ts:979",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6810,7 +6957,7 @@
       "id": "scenarios.MergingByAPerson",
       "kind": "environment",
       "title": "Merged by a person",
-      "source": "src/scenarios.ts:901",
+      "source": "src/scenarios.ts:946",
       "fields": {
         "owner": "trame"
       },
@@ -6820,7 +6967,7 @@
       "id": "scenarios.MergingChecks",
       "kind": "catalog",
       "title": "What the scenarios of merging check",
-      "source": "src/scenarios.ts:887",
+      "source": "src/scenarios.ts:932",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -6831,7 +6978,7 @@
       "id": "scenarios.MergingSamples",
       "kind": "decision",
       "title": "Ways of merging, played",
-      "source": "src/scenarios.ts:868",
+      "source": "src/scenarios.ts:913",
       "fields": {
         "owner": "trame",
         "value": {
@@ -6880,7 +7027,7 @@
       "id": "scenarios.PropagatedInOrder",
       "kind": "scenario",
       "title": "A version carried across the projects",
-      "source": "src/scenarios.ts:528",
+      "source": "src/scenarios.ts:544",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6917,7 +7064,7 @@
       "id": "scenarios.PullRequestOpened",
       "kind": "scenario",
       "title": "A pull request opened",
-      "source": "src/scenarios.ts:326",
+      "source": "src/scenarios.ts:342",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6969,7 +7116,7 @@
       "id": "scenarios.RepositoryInMemoryKeeps",
       "kind": "scenario",
       "title": "A repository kept in memory",
-      "source": "src/scenarios.ts:567",
+      "source": "src/scenarios.ts:583",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -6999,7 +7146,7 @@
       "id": "scenarios.RunningInMemory",
       "kind": "scenario",
       "title": "Running, in memory",
-      "source": "src/scenarios.ts:724",
+      "source": "src/scenarios.ts:740",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7046,7 +7193,7 @@
       "id": "scenarios.RunsBroughtBackWhenAttested",
       "kind": "scenario",
       "title": "A run brought back only when GitHub attests it",
-      "source": "src/scenarios.ts:436",
+      "source": "src/scenarios.ts:452",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7092,7 +7239,7 @@
       "id": "scenarios.ScenarioBringingBack",
       "kind": "function",
       "title": "Where the scenarios' runs are brought back from",
-      "source": "src/scenarios.ts:291",
+      "source": "src/scenarios.ts:297",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7118,7 +7265,7 @@
       "id": "scenarios.ScenarioCommand",
       "kind": "decision",
       "title": "A command's line, in the scenarios",
-      "source": "src/scenarios.ts:778",
+      "source": "src/scenarios.ts:823",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7201,7 +7348,7 @@
       "id": "scenarios.ScenarioData",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:171",
+      "source": "src/scenarios.ts:172",
       "fields": {
         "owner": "trame",
         "value": {
@@ -7519,6 +7666,15 @@
             "media": "text/plain",
             "text": "a page",
             "wait": 10
+          },
+          "history": {
+            "place": {
+              "repository": "owner/project",
+              "branch": "main",
+              "path": "libs/a-library/docs"
+            },
+            "url": "https://github.com/owner/project/commits/main/libs/a-library/docs",
+            "name": "GitHub"
           }
         }
       },
@@ -7538,10 +7694,25 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ScenarioPlaceOnGitHub",
+      "kind": "function",
+      "title": "Where the scenarios' project is on GitHub",
+      "source": "src/scenarios.ts:317",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.ScenarioData"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ScenarioPropagation",
       "kind": "function",
       "title": "How the scenarios' versions are carried",
-      "source": "src/scenarios.ts:281",
+      "source": "src/scenarios.ts:287",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7556,7 +7727,7 @@
       "id": "scenarios.ScenarioPullRequests",
       "kind": "function",
       "title": "How the scenarios' pull requests are opened",
-      "source": "src/scenarios.ts:271",
+      "source": "src/scenarios.ts:277",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7571,7 +7742,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:311",
+      "source": "src/scenarios.ts:327",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7583,7 +7754,7 @@
       "id": "scenarios.ScenarioSite",
       "kind": "function",
       "title": "How the scenarios' site is made",
-      "source": "src/scenarios.ts:301",
+      "source": "src/scenarios.ts:307",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7598,7 +7769,7 @@
       "id": "scenarios.SiteMadeFromItsProjects",
       "kind": "scenario",
       "title": "A site made from its projects",
-      "source": "src/scenarios.ts:492",
+      "source": "src/scenarios.ts:508",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7645,7 +7816,7 @@
       "id": "scenarios.ToolingInMemory",
       "kind": "scenario",
       "title": "The tooling, in memory",
-      "source": "src/scenarios.ts:676",
+      "source": "src/scenarios.ts:692",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -7687,7 +7858,7 @@
       "id": "scenarios.WhenItHolds",
       "kind": "environment",
       "title": "Merged when it holds",
-      "source": "src/scenarios.ts:907",
+      "source": "src/scenarios.ts:952",
       "fields": {
         "owner": "trame"
       },
@@ -7697,7 +7868,7 @@
       "id": "scenarios.WhenItHoldsPlayed",
       "kind": "binding",
       "title": "Merged when it holds, where it is played",
-      "source": "src/scenarios.ts:916",
+      "source": "src/scenarios.ts:961",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -7814,6 +7985,11 @@
           {
             "node": "repository.RunsBroughtBack",
             "via": "repository.EvidenceArtefacts",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "repository.HistoryWhereTheRepositoryKeepsIt",
+            "via": "repository.HistoryOnGitHub",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -7939,6 +8115,11 @@
           {
             "node": "scenarios.EnvironmentInMemoryKeeps",
             "via": "repository.EnvironmentCompared",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.HistoryOnGitHubPlayed",
+            "via": "repository.HistoryOnGitHub",
             "obligation": "sdlc.FunctionsVerified"
           },
           {
@@ -8115,10 +8296,13 @@
           "repository.GitHubCliPullRequests",
           "repository.GitHubCliRepository",
           "repository.GitHubCliRuns",
+          "repository.GitHubCommitsOfAPath",
           "repository.GitHubPagesSite",
           "repository.GitHubPullRequestsApi",
           "repository.GitHubRepositoryApi",
           "repository.GitHubRunsCli",
+          "repository.HistoryOnGitHub",
+          "repository.HistoryWhereTheRepositoryKeepsIt",
           "repository.IdentityPlaces",
           "repository.MergedByAPerson",
           "repository.MergedUnlessDecided",
@@ -8126,6 +8310,7 @@
           "repository.MergeMethods",
           "repository.Merging",
           "repository.MergingAsStrategies",
+          "repository.PlaceOnGitHubSettings",
           "repository.PullRequests",
           "repository.PullRequestsInMemory",
           "repository.PullRequestsKept",
@@ -8162,6 +8347,8 @@
           "scenarios.EachWayOfMergingPlayed",
           "scenarios.EnvironmentInMemoryKeeps",
           "scenarios.FormatsOfTheScenarios",
+          "scenarios.HistoryOfTheScenarios",
+          "scenarios.HistoryOnGitHubPlayed",
           "scenarios.HowTheScenariosRun",
           "scenarios.InMemory",
           "scenarios.LanguageJudgment",
@@ -8185,6 +8372,7 @@
           "scenarios.ScenarioCommand",
           "scenarios.ScenarioData",
           "scenarios.ScenarioLanguage",
+          "scenarios.ScenarioPlaceOnGitHub",
           "scenarios.ScenarioPropagation",
           "scenarios.ScenarioPullRequests",
           "scenarios.ScenarioSettings",
@@ -8239,6 +8427,7 @@
           "tooling.CommandLineRead",
           "tooling.CommandLines",
           "tooling.CommandsInTheEngine",
+          "tooling.EarlierVersions",
           "tooling.Files",
           "tooling.FilesInMemory",
           "tooling.FilesKept",
@@ -8429,7 +8618,7 @@
       },
       "result": {
         "path": "src",
-        "code": "13573f9c"
+        "code": "46d22de1"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8783,9 +8972,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.8.1"
+        "at": "../libs/commands/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -8809,9 +8998,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
-        "at": "../libs/documents/releases/0.7.0"
+        "at": "../libs/documents/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -9040,7 +9229,7 @@
       "id": "tooling.BrowserInMemory",
       "kind": "function",
       "title": "A browser kept in memory",
-      "source": "src/tooling.ts:467",
+      "source": "src/tooling.ts:486",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9050,14 +9239,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: pages.get(path) (src/tooling.ts:479, never the way at line 479), page.elements[selector]?.count (src/tooling.ts:482, never the way at line 482)"
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: pages.get(path) (src/tooling.ts:498, never the way at line 498), page.elements[selector]?.count (src/tooling.ts:501, never the way at line 501)"
       ]
     },
     {
       "id": "tooling.BrowserScripted",
       "kind": "port",
       "title": "Browser script",
-      "source": "src/tooling.ts:460",
+      "source": "src/tooling.ts:479",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -9131,7 +9320,7 @@
       "id": "tooling.CommandsInTheEngine",
       "kind": "implementation",
       "title": "Commands run in the engine",
-      "source": "src/tooling.ts:194",
+      "source": "src/tooling.ts:213",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9146,10 +9335,24 @@
       "diagnostics": []
     },
     {
+      "id": "tooling.EarlierVersions",
+      "kind": "port",
+      "title": "Where the earlier versions are read",
+      "source": "src/tooling.ts:192",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "where": []
+        },
+        "extension": true
+      },
+      "diagnostics": []
+    },
+    {
       "id": "tooling.Files",
       "kind": "port",
       "title": "Project files",
-      "source": "src/tooling.ts:214",
+      "source": "src/tooling.ts:233",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -9177,7 +9380,7 @@
       "id": "tooling.FilesInMemory",
       "kind": "function",
       "title": "Files kept in memory",
-      "source": "src/tooling.ts:245",
+      "source": "src/tooling.ts:264",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9188,14 +9391,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: files.get(path) (src/tooling.ts:252, never the way at line 252), files.get(from) (src/tooling.ts:254, never the way at line 254), files.get(path) (src/tooling.ts:255, never the way at line 255)"
+        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: files.get(path) (src/tooling.ts:271, never the way at line 271), files.get(from) (src/tooling.ts:273, never the way at line 273), files.get(path) (src/tooling.ts:274, never the way at line 274)"
       ]
     },
     {
       "id": "tooling.FilesKept",
       "kind": "port",
       "title": "Files written",
-      "source": "src/tooling.ts:228",
+      "source": "src/tooling.ts:247",
       "fields": {
         "owner": "trame",
         "declaredEffects": []
@@ -9206,7 +9409,7 @@
       "id": "tooling.HeadlessBrowser",
       "kind": "port",
       "title": "Headless browser",
-      "source": "src/tooling.ts:364",
+      "source": "src/tooling.ts:383",
       "fields": {
         "owner": "trame",
         "declaredEffects": [
@@ -9223,7 +9426,7 @@
       "id": "tooling.HeadlessChromium",
       "kind": "decision",
       "title": "Chromium without a screen",
-      "source": "src/tooling.ts:396",
+      "source": "src/tooling.ts:415",
       "fields": {
         "owner": "trame",
         "value": {
@@ -9275,7 +9478,7 @@
       "id": "tooling.MachineFiles",
       "kind": "implementation",
       "title": "The machine's files",
-      "source": "src/tooling.ts:235",
+      "source": "src/tooling.ts:254",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9314,7 +9517,7 @@
       "id": "tooling.NodeProgramCommands",
       "kind": "implementation",
       "title": "Node's command line",
-      "source": "src/tooling.ts:181",
+      "source": "src/tooling.ts:200",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9334,7 +9537,7 @@
       "id": "tooling.NodeProgramRuns",
       "kind": "implementation",
       "title": "Programs run by Node",
-      "source": "src/tooling.ts:292",
+      "source": "src/tooling.ts:311",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9354,7 +9557,7 @@
       "id": "tooling.PackageOrigins",
       "kind": "vocabulary",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:547",
+      "source": "src/tooling.ts:566",
       "fields": {
         "owner": "trame",
         "words": {
@@ -9368,7 +9571,7 @@
       "id": "tooling.PackageSources",
       "kind": "port",
       "title": "Where a package comes from",
-      "source": "src/tooling.ts:537",
+      "source": "src/tooling.ts:556",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -9393,7 +9596,7 @@
       "id": "tooling.PlaywrightApi",
       "kind": "standard",
       "title": "Playwright's API",
-      "source": "src/tooling.ts:381",
+      "source": "src/tooling.ts:400",
       "fields": {
         "owner": "trame",
         "source": "Playwright documentation, class Page, event \"pageerror\"",
@@ -9411,7 +9614,7 @@
       "id": "tooling.PlaywrightBrowser",
       "kind": "implementation",
       "title": "Chromium, driven by Playwright",
-      "source": "src/tooling.ts:410",
+      "source": "src/tooling.ts:429",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9431,7 +9634,7 @@
       "id": "tooling.PlaywrightBrowserInstalled",
       "kind": "implementation",
       "title": "Playwright's browser, installed",
-      "source": "src/tooling.ts:435",
+      "source": "src/tooling.ts:454",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -9448,7 +9651,7 @@
       "id": "tooling.PlaywrightPackage",
       "kind": "package",
       "title": "Playwright",
-      "source": "src/tooling.ts:371",
+      "source": "src/tooling.ts:390",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9484,7 +9687,7 @@
       "id": "tooling.ProgramRuns",
       "kind": "port",
       "title": "Programs run",
-      "source": "src/tooling.ts:285",
+      "source": "src/tooling.ts:304",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -9503,7 +9706,7 @@
       "id": "tooling.ProgramRunsInMemory",
       "kind": "function",
       "title": "Programs run in memory",
-      "source": "src/tooling.ts:316",
+      "source": "src/tooling.ts:335",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9519,7 +9722,7 @@
       "id": "tooling.ProgramRunsKept",
       "kind": "port",
       "title": "The programs a scenario keeps: the file it says a program writes is written when that program runs.",
-      "source": "src/tooling.ts:309",
+      "source": "src/tooling.ts:328",
       "fields": {
         "owner": "trame",
         "declaredEffects": {
@@ -9573,7 +9776,7 @@
       "id": "tooling.ToolingAsPorts",
       "kind": "adr",
       "title": "The SDLC's tooling is realized once",
-      "source": "src/tooling.ts:562",
+      "source": "src/tooling.ts:581",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -9586,7 +9789,7 @@
       "id": "tooling.ToolWords",
       "kind": "catalog",
       "title": "What the library's tools say",
-      "source": "src/tooling.ts:420",
+      "source": "src/tooling.ts:439",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -14096,6 +14299,86 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_46_0",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.CallersNamed",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.ChosenCommands",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.KnownDesigns",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.SharedOperations",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_46_1",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
       "from": "releases.R0_5_0",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14486,6 +14769,11 @@
       "kind": "deps"
     },
     {
+      "from": "repository.GitHubCommitsOfAPath",
+      "to": "product.CitedNotCopied",
+      "kind": "serves"
+    },
+    {
       "from": "repository.GitHubPagesSite",
       "to": "product.CitedNotCopied",
       "kind": "serves"
@@ -14504,6 +14792,46 @@
       "from": "repository.GitHubRunsCli",
       "to": "product.CitedNotCopied",
       "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "tooling.EarlierVersions",
+      "kind": "implements"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.HistoryOnGitHub",
+      "to": "repository.GitHubCommitsOfAPath",
+      "kind": "deps"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "tooling.EarlierVersions",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "repository.HistoryWhereTheRepositoryKeepsIt",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "appliedBy"
     },
     {
       "from": "repository.IdentityPlaces",
@@ -15111,6 +15439,56 @@
       "kind": "serves"
     },
     {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "patterns.Plugin",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.HistoryOfTheScenarios",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "repository.HistoryOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.ScenarioPlaceOnGitHub",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "tooling.EarlierVersions",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.HistoryOnGitHubPlayed",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.HowTheScenariosRun",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -15143,6 +15521,11 @@
     {
       "from": "scenarios.HowTheScenariosRun",
       "to": "scenarios.FormatsOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.HowTheScenariosRun",
+      "to": "scenarios.HistoryOfTheScenarios",
       "kind": "appliedBy"
     },
     {
@@ -15901,6 +16284,21 @@
       "kind": "language"
     },
     {
+      "from": "scenarios.ScenarioPlaceOnGitHub",
+      "to": "product.RealizedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioPlaceOnGitHub",
+      "to": "repository.PlaceOnGitHubSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioPlaceOnGitHub",
+      "to": "scenarios.ScenarioData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioPropagation",
       "to": "product.RealizedOnce",
       "kind": "serves"
@@ -15948,6 +16346,11 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioSite",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioPlaceOnGitHub",
       "kind": "chooses"
     },
     {

@@ -93,7 +93,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "06230e42"
+        "code": "65390c13"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -277,7 +277,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
         "from": "registry"
       },
@@ -303,7 +303,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "registry"
       },

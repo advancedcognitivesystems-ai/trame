@@ -30,7 +30,7 @@ Consequences: Each language has its module (how Trame reads it, what Trame write
 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
-- Applied by: [Drivers](#Drivers), [Page](../libs/documents/releases/0.7.0/docs/page.md#Page)
+- Applied by: [Drivers](#Drivers), [Page](../libs/documents/releases/0.8.0/docs/page.md#Page)
 
 ## Function
 
@@ -49,7 +49,7 @@ The driver of each language, for the compiler (check, literals), the wiring (loa
 The scenarios run 13 of the 19 branches they measure each way.
 
 - Owner: trame
-- Parameters: `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `checks` ← [Checks of a body](syntax.md#BodyChecks) · `graph` ← [TypeScript](../std/releases/0.45.0/docs/languages.md#TypeScript) · `sheets` ← [CSS style sheets](../std/releases/0.45.0/docs/languages.md#CssStyleSheets) · `typeScriptWriter` ← [TypeScript writer](typescript.md#TypeScriptWriter) · `terraform` ← [Terraform](terraform.md#Terraform) · `modules` ← [Terraform modules](terraform.md#TerraformModules) · `terraformWriter` ← [Terraform writer](terraform.md#TerraformWriter) · `terraformChecks` ← [Checks of a Terraform module](terraform.md#TerraformChecks) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `values` ← [Types of values](../std/releases/0.45.0/docs/algebra.md#ValueTypes) · `gnu` ← [Positions in a file](../std/releases/0.45.0/docs/text.md#GnuPositions) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
+- Parameters: `reader` ← [Syntax reader](syntax.md#SyntaxReader) · `checks` ← [Checks of a body](syntax.md#BodyChecks) · `graph` ← [TypeScript](../std/releases/0.46.1/docs/languages.md#TypeScript) · `sheets` ← [CSS style sheets](../std/releases/0.46.1/docs/languages.md#CssStyleSheets) · `typeScriptWriter` ← [TypeScript writer](typescript.md#TypeScriptWriter) · `terraform` ← [Terraform](terraform.md#Terraform) · `modules` ← [Terraform modules](terraform.md#TerraformModules) · `terraformWriter` ← [Terraform writer](terraform.md#TerraformWriter) · `terraformChecks` ← [Checks of a Terraform module](terraform.md#TerraformChecks) · `loader` ← [Module loader](architecture.md#ModuleLoader) · `reading` ← [File reading](architecture.md#FileReading) · `paths` ← [Paths](architecture.md#Paths) · `values` ← [Types of values](../std/releases/0.46.1/docs/algebra.md#ValueTypes) · `gnu` ← [Positions in a file](../std/releases/0.46.1/docs/text.md#GnuPositions) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
 - Body: `./code/languages/drivers.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification)

@@ -1203,9 +1203,9 @@ Package · `StandardLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
-- Its path: ../../std/releases/0.45.0
+- Its path: ../../std/releases/0.46.1
 - Serves: Documents rendered once, for every project
 
 ## Documents · The page
@@ -1261,7 +1261,7 @@ Syntax element · `DatePicker` · **held**
 - Section: Side bar
 - Marks: { paragraph: { value: p, meaning: The label is a paragraph }, labelId: { value: dates-label, meaning: The identifier of the label, which names the group } }
 - Parameters: { standard: page.ThePage, regions: page.PageRegions, html: std/html.Html, aria: std/html.Aria, block: html.HtmlBlock, element: html.HtmlElement, texts: std/algebra.Texts }
-- Examples: { input: Graph in force on, output: <div>,   <p class="label" id="dates-label">Graph in force on</p>,   <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,   <div class="date-note" id="date-note"></div>, </div> }
+- Examples: { input: Graph in force on, { said: Earlier days and versions:, places:  }, output: <div>,   <p class="label" id="dates-label">Graph in force on</p>,   <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,   <div class="date-note" id="date-note"></div>, </div> }, { input: Graph in force on, { said: Earlier days and versions:, places: { url: https://github.com/owner/project/commits/main/docs, name: GitHub } }, output: <div>,   <p class="label" id="dates-label">Graph in force on</p>,   <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,   <div class="date-note" id="date-note"></div>,   <p class="date-note">Earlier days and versions: <a href="https://github.com/owner/project/commits/main/docs" target="_blank">GitHub</a></p>, </div> }
 - Defined by: The page
 - Depends on: The page, Regions of the page, Element over several lines, HTML element
 
@@ -1333,7 +1333,7 @@ Syntax element · `MainArea` · **held**
 - Section: Main area
 - Marks: { tag: { value: main, meaning: The main content of the page }, article: { value: article, meaning: The document } }
 - Parameters: { standard: page.ThePage, regions: page.PageRegions, html: std/html.Html, block: html.HtmlBlock, element: html.HtmlElement, banner: page.Banner, head: page.DocumentHead, texts: std/algebra.Texts }
-- Examples: { input: { program: trame, subtitle: graph, dates: Dates, navigation: Views, document: Document, rendering: Rendering, renderings: Rendered, Markdown, Text }, output: <main>,   <div class="banner" id="banner" hidden></div>,   <header class="doc-head">,     <div class="path" id="doc-path"></div>,     <div class="toggle" id="toggle" role="group" aria-label="Rendering">,       <button type="button" id="view-rendered" aria-pressed="true">Rendered</button>,       <button type="button" id="view-markdown" aria-pressed="false">Markdown</button>,       <button type="button" id="view-text" aria-pressed="false">Text</button>,     </div>,   </header>,   <article class="doc" id="doc"></article>, </main> }
+- Examples: { input: { program: trame, subtitle: graph, dates: Dates, earlier: { said: Earlier:, places:  }, navigation: Views, document: Document, rendering: Rendering, renderings: Rendered, Markdown, Text }, output: <main>,   <div class="banner" id="banner" hidden></div>,   <header class="doc-head">,     <div class="path" id="doc-path"></div>,     <div class="toggle" id="toggle" role="group" aria-label="Rendering">,       <button type="button" id="view-rendered" aria-pressed="true">Rendered</button>,       <button type="button" id="view-markdown" aria-pressed="false">Markdown</button>,       <button type="button" id="view-text" aria-pressed="false">Text</button>,     </div>,   </header>,   <article class="doc" id="doc"></article>, </main> }
 - Defined by: The page
 - Depends on: The page, Regions of the page, Element over several lines, HTML element, Banner, Head of the document
 
@@ -1428,7 +1428,7 @@ Syntax element · `Shell` · **held**
 - Section: Shell
 - Marks: { app: { value: app, meaning: The class of the whole: a grid of the side bar and the main area } }
 - Parameters: { standard: page.ThePage, html: std/html.Html, block: html.HtmlBlock, side: page.SideBar, main: page.MainArea, markers: page.FigureMarkers }
-- Examples: { input: { program: trame, subtitle: graph, dates: Dates, navigation: Views, document: Document, rendering: Rendering, renderings: Rendered, Markdown, Text }, output: <div class="app">,   <aside class="side">,     <div class="brand">,       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">,         <rect x="0" y="0" width="26" height="26" rx="6" fill="var(--accent-soft)"/>,         <g stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M7 5v16M13 5v16M19 5v16"/></g>,         <g stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3"/></g>,       </svg>,       <div class="brand-name">trame <span>graph</span></div>,     </div>,     <div class="status" id="status"></div>,     <div>,       <p class="label" id="dates-label">Dates</p>,       <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,       <div class="date-note" id="date-note"></div>,     </div>,     <nav class="nav" id="nav" aria-label="Views"></nav>,     <div class="mobile-pick">,       <label class="label" for="doc-select">Document</label>,       <select id="doc-select"></select>,     </div>,   </aside>,   <main>,     <div class="banner" id="banner" hidden></div>,     <header class="doc-head">,       <div class="path" id="doc-path"></div>,       <div class="toggle" id="toggle" role="group" aria-label="Rendering">,         <button type="button" id="view-rendered" aria-pressed="true">Rendered</button>,         <button type="button" id="view-markdown" aria-pressed="false">Markdown</button>,         <button type="button" id="view-text" aria-pressed="false">Text</button>,       </div>,     </header>,     <article class="doc" id="doc"></article>,   </main>,   <svg class="figure-defs" width="0" height="0" aria-hidden="true">,     <defs><marker id="arrow-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrow-to-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-accent" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrow-to-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-bad" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrow-to-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-warn" d="M0,0 L10,5 L0,10 z"/></marker></defs>,   </svg>, </div> }
+- Examples: { input: { program: trame, subtitle: graph, dates: Dates, earlier: { said: Earlier:, places:  }, navigation: Views, document: Document, rendering: Rendering, renderings: Rendered, Markdown, Text }, output: <div class="app">,   <aside class="side">,     <div class="brand">,       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">,         <rect x="0" y="0" width="26" height="26" rx="6" fill="var(--accent-soft)"/>,         <g stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M7 5v16M13 5v16M19 5v16"/></g>,         <g stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3"/></g>,       </svg>,       <div class="brand-name">trame <span>graph</span></div>,     </div>,     <div class="status" id="status"></div>,     <div>,       <p class="label" id="dates-label">Dates</p>,       <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,       <div class="date-note" id="date-note"></div>,     </div>,     <nav class="nav" id="nav" aria-label="Views"></nav>,     <div class="mobile-pick">,       <label class="label" for="doc-select">Document</label>,       <select id="doc-select"></select>,     </div>,   </aside>,   <main>,     <div class="banner" id="banner" hidden></div>,     <header class="doc-head">,       <div class="path" id="doc-path"></div>,       <div class="toggle" id="toggle" role="group" aria-label="Rendering">,         <button type="button" id="view-rendered" aria-pressed="true">Rendered</button>,         <button type="button" id="view-markdown" aria-pressed="false">Markdown</button>,         <button type="button" id="view-text" aria-pressed="false">Text</button>,       </div>,     </header>,     <article class="doc" id="doc"></article>,   </main>,   <svg class="figure-defs" width="0" height="0" aria-hidden="true">,     <defs><marker id="arrow-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrow-to-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-accent" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrow-to-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-bad" d="M0,0 L10,5 L0,10 z"/></marker><marker id="arrow-to-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-warn" d="M0,0 L10,5 L0,10 z"/></marker></defs>,   </svg>, </div> }
 - Defined by: The page
 - Depends on: The page, Element over several lines, Side bar, Main area, Arrowheads of the figures
 
@@ -1440,7 +1440,7 @@ Syntax element · `SideBar` · **held**
 - Section: Side bar
 - Marks: { tag: { value: aside, meaning: The side bar is beside the main content }, side: { value: side, meaning: Its class } }
 - Parameters: { standard: page.ThePage, html: std/html.Html, block: html.HtmlBlock, brand: page.Brand, state: page.CompilationState, dates: page.DatePicker, navigation: page.Navigation, picker: page.DocumentPicker }
-- Examples: { input: { program: trame, subtitle: graph, dates: Dates, navigation: Views, document: Document, rendering: Rendering, renderings: Rendered, Markdown, Text }, output: <aside class="side">,   <div class="brand">,     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">,       <rect x="0" y="0" width="26" height="26" rx="6" fill="var(--accent-soft)"/>,       <g stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M7 5v16M13 5v16M19 5v16"/></g>,       <g stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3"/></g>,     </svg>,     <div class="brand-name">trame <span>graph</span></div>,   </div>,   <div class="status" id="status"></div>,   <div>,     <p class="label" id="dates-label">Dates</p>,     <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,     <div class="date-note" id="date-note"></div>,   </div>,   <nav class="nav" id="nav" aria-label="Views"></nav>,   <div class="mobile-pick">,     <label class="label" for="doc-select">Document</label>,     <select id="doc-select"></select>,   </div>, </aside> }
+- Examples: { input: { program: trame, subtitle: graph, dates: Dates, earlier: { said: Earlier:, places:  }, navigation: Views, document: Document, rendering: Rendering, renderings: Rendered, Markdown, Text }, output: <aside class="side">,   <div class="brand">,     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">,       <rect x="0" y="0" width="26" height="26" rx="6" fill="var(--accent-soft)"/>,       <g stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M7 5v16M13 5v16M19 5v16"/></g>,       <g stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M5 9h3M10 9h6M18 9h3M5 17h3M10 17h6M18 17h3"/></g>,     </svg>,     <div class="brand-name">trame <span>graph</span></div>,   </div>,   <div class="status" id="status"></div>,   <div>,     <p class="label" id="dates-label">Dates</p>,     <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>,     <div class="date-note" id="date-note"></div>,   </div>,   <nav class="nav" id="nav" aria-label="Views"></nav>,   <div class="mobile-pick">,     <label class="label" for="doc-select">Document</label>,     <select id="doc-select"></select>,   </div>, </aside> }
 - Defined by: The page
 - Depends on: The page, Element over several lines, Brand, State of the compilation, Dates, Navigation, Document picker
 
@@ -1756,6 +1756,18 @@ Release · `R0_7_0`
 - Language: shared
 - Serves: Documents rendered once, for every project, A graph shown in a page, for every project
 
+### Version 0.8.0
+
+Release · `R0_8_0`
+
+- Released by: trame
+- Version: 0.8.0
+- Released on: 2026-12-10
+- What changes: The page links to each place its earlier days and versions are read at
+- Fingerprint: d661b6d1719398c8
+- Language: shared
+- Serves: Documents rendered once, for every project, A graph shown in a page, for every project
+
 ## Documents · Rendering
 
 ### Names of the documents
@@ -2010,7 +2022,7 @@ Decision · `ExpectedPage`
 Decision · `PageAsked`
 
 - Decided by: trame
-- Value: { script: start(), program: trame, project: Small, packed: H4sIAAAA }
+- Value: { script: start(), program: trame, project: Small, packed: H4sIAAAA, earlier: { url: https://github.com/owner/project/commits/main/docs, name: GitHub } }
 
 ### The scenarios render as a project does
 
@@ -2313,9 +2325,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.8.1
+- Its path: ../commands/releases/0.9.0
 - Serves: Documents rendered once, for every project
 
 ### What the libraries offer, taken: CommandsOnAMachine

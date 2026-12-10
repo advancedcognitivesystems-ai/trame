@@ -66,7 +66,7 @@ const body: BodyOf<typeof Dev> = (deps) => async (req) => {
     }
   }
 
-  const html = await page.pageHtml({ script: await project.page(), program, dev: true, project: compiled.title })
+  const html = await page.pageHtml({ script: await project.page(), program, dev: true, project: compiled.title, earlier: deps.earlier.map((e) => e.where()) })
   const started = server.createServer(((request: Request, res: Answer) => {
     const [url] = optional(request.url).split(uri.query)
     if (service.page.includes(url)) {

@@ -13,6 +13,8 @@ const body = ({ language }: { language: { tag: string } }) => {
   /** Next to the name of the program that writes the page, in its corner. */
   brandSubtitle: () => "graph",
   datesLabel: () => "Graph in force on",
+  /** Before each place the page's earlier days and versions are read at (documents 0.8.0). */
+  earlierDays: () => "Earlier days and versions:",
   navigationLabel: () => "Documents and views",
   documentLabel: () => "Document",
   renderingLabel: () => "Rendering",

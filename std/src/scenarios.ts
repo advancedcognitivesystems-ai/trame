@@ -12,7 +12,7 @@ import {
   PreferencesStore, MemoryPreferences, SpeechVoice, SpeechHeard, WrittenSpeech, ScreenAwake, ScreenKeptAwake, AwakeInMemory, AnimationFrames, TimeTurned,
   FramesByHand,
 } from "./platform"
-import { Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions } from "./tooling"
+import { EarlierVersions, Files, FilesKept, FilesInMemory, HeadlessBrowser, BrowserScripted, BrowserInMemory, ProgramRunsInMemory, ProgramRunsKept, AnswersInJson, CommandLines, CommandLineRead, LongOptions, LineWords, StandardOptions } from "./tooling"
 import { JsonFormatting } from "./text"
 import type { Document } from "#trame/kernel"
 import type { Trigger } from "#trame/kinds/entry-point"
@@ -22,7 +22,7 @@ import {
   type PullRequestWay, type Propagation, type BringingBackWay, type SiteWay,
 } from "./commands"
 import { BranchesInMemory, BranchesKept, PullRequestsInMemory, PullRequestsKept, RunsInMemory, RunsKept, type PullRequestOpen, type RunKept } from "./repository"
-import { Merging, MergedByAPerson, MergedWhenItHolds, MergedUnlessDecided } from "./repository"
+import { Merging, MergedByAPerson, MergedWhenItHolds, MergedUnlessDecided, PlaceOnGitHubSettings, HistoryOnGitHub, type PlaceOnGitHub } from "./repository"
 import { Strategy, Adapter, Plugin } from "./patterns"
 import { ReadByTheEngine, LanguageReading, EvidenceInMemory, EvidenceKept } from "./engine"
 import type { BroughtAnswer } from "#trame/kernel"
@@ -123,6 +123,7 @@ export const ScenarioChecks = catalog({
     textReadBack: () => "A style sheet written is read back: the variables it uses are those it writes; one cut short does not follow the grammar",
     clockStopped: () => "The clock of the scenarios shows one instant, always",
     callerKept: () => "Within a scope, the work reads its caller; after it, and after work that fails, the scope before it is back",
+    historyOnGitHub: () => "A project's earlier versions are read on GitHub: the commits of its branch that changed its documents",
     siteNeedsAPerson: () => "Without a person to make it for, no site is made, and the library says how to name them",
     siteMade: () => "Each project's graph is exported into the site from its directory, then the app is delivered and shipped to the site for the same person, and its file is served there",
     siteStops: () => "A step that fails stops the site there, and the library says which",
@@ -185,6 +186,7 @@ export const ScenarioData = decision<{
   bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; unattested: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
   sheet: { written: string; cut: string }
   served: { port: number; path: string; status: number; header: string; media: string; text: string; wait: number }
+  history: { place: PlaceOnGitHub; url: string; name: string }
 }>({
   owner: "trame",
   value: {
@@ -261,6 +263,10 @@ export const ScenarioData = decision<{
     },
     sheet: { written: ":root { --ink: black; } p { color: var(--ink); }", cut: "p { color: var(--ink" },
     served: { port: 4173, path: "/", status: 200, header: "content-type", media: "text/plain", text: "a page", wait: 10 },
+    history: {
+      place: { repository: "owner/project", branch: "main", path: "libs/a-library/docs" },
+      url: "https://github.com/owner/project/commits/main/libs/a-library/docs", name: "GitHub",
+    },
   },
 })
 
@@ -305,12 +311,22 @@ export const ScenarioSite = fn({
 })
 
 /**
+ * Where the scenarios' project is on GitHub
+ * A library's documents in a repository on GitHub, as a project says where its history is read.
+ */
+export const ScenarioPlaceOnGitHub = fn({
+  owner: "trame", implements: [PlaceOnGitHubSettings], serves: [RealizedOnce],
+  deps: { data: ScenarioData },
+  body: ({ data }) => data.history.place,
+})
+
+/**
  * The scenarios' settings
  * Where the library's scenarios run, its commands read the settings the scenarios give.
  */
 export const ScenarioSettings = binding({
   owner: "trame",
-  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite],
+  chooses: [ScenarioPullRequests, ScenarioPropagation, ScenarioBringingBack, ScenarioSite, ScenarioPlaceOnGitHub],
   environments: [Test],
   follows: [Strategy],
   serves: [RealizedOnce],
@@ -772,6 +788,35 @@ export const FormatsOfTheScenarios = binding({
 })
 
 /**
+ * The scenarios' history, on GitHub
+ * In the library's scenarios, a project's earlier versions are read on GitHub, where the scenarios say it is.
+ */
+export const HistoryOfTheScenarios = binding({
+  owner: "trame",
+  chooses: [HistoryOnGitHub],
+  environments: [Test],
+  follows: [Plugin],
+  serves: [RealizedOnce],
+  context: "The library offers one place a project's history is read at, GitHub: its scenario plays it on the place the scenarios give.",
+})
+
+/**
+ * A project's history on GitHub
+ * Where the scenarios say a project is on GitHub, its earlier versions are the commits of its branch that changed its
+ * documents, on GitHub's site.
+ */
+export const HistoryOnGitHubPlayed = scenario({
+  owner: "trame",
+  verifies: [HistoryOnGitHub, ScenarioPlaceOnGitHub],
+  env: Test,
+  deps: { earlier: EarlierVersions, data: ScenarioData, checks: ScenarioChecks },
+  body: ({ earlier, data, checks }) => async (check) => {
+    const { url, name } = data.history
+    check(checks.historyOnGitHub(), JSON.stringify(earlier.map((e) => e.where())) === JSON.stringify([{ url, name }]))
+  },
+})
+
+/**
  * A command's line, in the scenarios
  * A command that declares an argument and an option, the lines a person might type for it, and the document it answers.
  */
@@ -857,7 +902,7 @@ export const HowTheScenariosRun = adr({
     "Strict judgment for the library itself": "a library's warnings are often what its projects decide (a port nobody realizes here)",
   },
   serves: [RealizedOnce],
-  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, LanguageJudgment, ReadInTheEngine, FormatsOfTheScenarios],
+  appliedBy: [InMemory, WaitingAsAPersonWould, ScenarioSettings, LanguageJudgment, ReadInTheEngine, FormatsOfTheScenarios, HistoryOfTheScenarios],
 })
 
 /**

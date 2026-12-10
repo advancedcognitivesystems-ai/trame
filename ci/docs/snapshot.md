@@ -621,9 +621,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.8.1
+- Its path: ../libs/commands/releases/0.9.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### documents
@@ -632,9 +632,9 @@ Package · `documentsLibrary`
 
 - Owner: trame
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../libs/documents/releases/0.7.0
+- Its path: ../libs/documents/releases/0.8.0
 - Serves: A shipment runs elsewhere as it runs here
 
 ### std
@@ -643,9 +643,9 @@ Package · `stdLibrary`
 
 - Owner: trame
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
-- Its path: ../std/releases/0.45.0
+- Its path: ../std/releases/0.46.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### What the libraries offer, taken: CommandsOnAMachine

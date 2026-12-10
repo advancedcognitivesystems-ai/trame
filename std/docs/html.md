@@ -10,7 +10,7 @@
 
 ### WAI-ARIA
 
-`Aria` · `src/html.ts:98`
+`Aria` · `src/html.ts:100`
 
 The attributes that tell assistive technologies what an element is and how it is named.
 
@@ -39,7 +39,7 @@ Source: W3C, Accessible Rich Internet Applications (WAI-ARIA) 1.2: § 5.3 roles,
 
 ### CSS
 
-`Css` · `src/html.ts:186`
+`Css` · `src/html.ts:188`
 
 The syntax of style sheets: rules, declarations, functions; the lengths a page uses.
 
@@ -95,6 +95,8 @@ Source: WHATWG HTML: § 13.1 Writing HTML documents (the DOCTYPE, elements, star
 | `p` | `p` | A paragraph (§ 4.4.1) |
 | `a` | `a` | A link, or a place that a script makes one (§ 4.5.1) |
 | `href` | `href` | The address a link leads to (§ 4.6.2) |
+| `target` | `target` | Where a link opens (§ 4.6.2) |
+| `blank` | `_blank` | A new browsing context: the page that links stays open (§ 7.3.1.7) |
 | `mark` | `mark` | A run of text marked for the reader's attention (§ 4.5.23) |
 | `code` | `code` | A fragment of code: an identifier, a path (§ 4.5.15) |
 | `time` | `time` | A date, with its value for machines (§ 4.5.14) |
@@ -165,7 +167,7 @@ Source: WHATWG HTML: § 13.1 Writing HTML documents (the DOCTYPE, elements, star
 
 ### SVG
 
-`Svg` · `src/html.ts:123`
+`Svg` · `src/html.ts:125`
 
 The elements and attributes of the drawings a page holds inline.
 

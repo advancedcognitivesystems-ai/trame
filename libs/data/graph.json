@@ -225,9 +225,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
-        "at": "../../std/releases/0.45.0"
+        "at": "../../std/releases/0.46.1"
       },
       "diagnostics": []
     },
@@ -1441,7 +1441,7 @@
       },
       "result": {
         "path": "src",
-        "code": "44e194c1"
+        "code": "0416b3a3"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2637,9 +2637,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../commands/releases/0.8.1"
+        "at": "../commands/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -2663,9 +2663,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
-        "at": "../documents/releases/0.7.0"
+        "at": "../documents/releases/0.8.0"
       },
       "diagnostics": []
     },

@@ -161,3 +161,16 @@ export const R0_7_0 = release({
   language: "shared",
   serves: [RenderedOnce, ShownInAPage],
 })
+
+/**
+ * Version 0.8.0
+ */
+export const R0_8_0 = release({
+  owner: "trame",
+  version: "0.8.0",
+  date: "2026-12-10",
+  what: "The page links to each place its earlier days and versions are read at",
+  fingerprint: "d661b6d1719398c8",
+  language: "shared",
+  serves: [RenderedOnce, ShownInAPage],
+})

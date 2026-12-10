@@ -903,10 +903,10 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../std/releases/0.45.0
+- Its path: ../../std/releases/0.46.1
 - Serves: Practise yoga on one's own, guided
 
 ## Poselia · Practice
@@ -2190,9 +2190,9 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
-- Its path: ../../libs/commands/releases/0.8.1
+- Its path: ../../libs/commands/releases/0.9.0
 - Serves: Practise yoga on one's own, guided
 
 ### documents
@@ -2201,9 +2201,9 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../../libs/documents/releases/0.7.0
+- Its path: ../../libs/documents/releases/0.8.0
 - Serves: Practise yoga on one's own, guided
 
 ### What the libraries offer, taken: CommandsOnAMachine

@@ -108,7 +108,9 @@ on a decision's word in a body.
 - The page is libs/documents' (documents 0.5.0): `Page`, its look, its words and its program `PageApp`, offered (no
   environment): a project assembles it for its browser environment with the browser's realizations the library offers;
   the engine bundles it (`TheProject.page()`). `trame payload`, `export` and `dev` are libs/commands' (0.5.0), on the
-  engine's API (g136–g137) and std's `running` ports. Change the page in libs/documents, never in Trame.
+  engine's API (g136–g137) and std's `running` ports. Change the page in libs/documents, never in Trame. An exported
+  page carries its day only (commands 0.9.0); it links to where its earlier days are read, each add-on of std's
+  `EarlierVersions` the project chooses (`HistoryOnGitHub`, with its `PlaceOnGitHubSettings`).
 - A command declares its line in its trigger (`command("view", { help, arguments, options })`): std reads it, hands
   the body `arguments` and `options` by name, and writes an answer of documents (`{ documents, places? }`) in the format
   `--format` names (std's option of every command, formats chosen on `AnswerFormats`). Never declare `--format` again.

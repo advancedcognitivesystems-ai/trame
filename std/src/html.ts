@@ -29,6 +29,8 @@ export const Html = standard({
     p: { value: "p", meaning: "A paragraph (§ 4.4.1)" },
     a: { value: "a", meaning: "A link, or a place that a script makes one (§ 4.5.1)" },
     href: { value: "href", meaning: "The address a link leads to (§ 4.6.2)" },
+    target: { value: "target", meaning: "Where a link opens (§ 4.6.2)" },
+    blank: { value: "_blank", meaning: "A new browsing context: the page that links stays open (§ 7.3.1.7)" },
     mark: { value: "mark", meaning: "A run of text marked for the reader's attention (§ 4.5.23)" },
     code: { value: "code", meaning: "A fragment of code: an identifier, a path (§ 4.5.15)" },
     time: { value: "time", meaning: "A date, with its value for machines (§ 4.5.14)" },

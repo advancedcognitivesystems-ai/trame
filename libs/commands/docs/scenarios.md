@@ -16,7 +16,7 @@
 
 ### The small project's page
 
-`PageSample` · `src/scenarios.ts:308`
+`PageSample` · `src/scenarios.ts:309`
 
 What the page's commands are given in the scenarios: the program's name, a sample program, the instant a bundle is made at, what the project's watch follows, why an amendment is refused and evidence given too, the port asked.
 
@@ -29,15 +29,17 @@ What the page's commands are given in the scenarios: the program's name, a sampl
 | refused | amended nowhere in a scenario |
 | unrecorded | recorded nowhere in a scenario |
 | port | 4171 |
+| place | { repository: owner/small, branch: main, path: docs } |
+| history | https://github.com/owner/small/commits/main/docs |
 
 - Decided by: trame
-- Used by: [What the scenarios run, measured](#CoverageOfTheSmallProject), [trame dev serves the page](#DevServesThePage), [The small project, served](#TheSmallProjectServed)
+- Used by: [What the scenarios run, measured](#CoverageOfTheSmallProject), [trame dev serves the page](#DevServesThePage), [A page exported](#PageExported), [Where the small project is on GitHub](#SmallProjectOnGitHub), [The small project, served](#TheSmallProjectServed)
 
 <a id="ScenarioViews"></a>
 
 ### Views the scenarios ask for
 
-`ScenarioViews` · `src/scenarios.ts:493`
+`ScenarioViews` · `src/scenarios.ts:536`
 
 A name no view has.
 
@@ -52,7 +54,7 @@ A name no view has.
 
 ### Who owns the small project
 
-`SmallOwner` · `src/scenarios.ts:59`
+`SmallOwner` · `src/scenarios.ts:60`
 
 The actor its graph declares, who asks its measure in the scenarios.
 
@@ -65,7 +67,7 @@ The actor its graph declares, who asks its measure in the scenarios.
 
 ### The small project
 
-`SmallProject` · `src/scenarios.ts:53`
+`SmallProject` · `src/scenarios.ts:54`
 
 The project the scenarios compile, at the day they are played: a goal, the requirement that refines it, the decision it reads, the person who owns them. It lies in the library's sources, named by the library's package: a version carries it, and a project that imports the version plays the scenarios on it there.
 
@@ -83,7 +85,7 @@ The project the scenarios compile, at the day they are played: a goal, the requi
 
 ### A command is played on a real graph
 
-`PlayedOnARealGraph` · `src/scenarios.ts:206` · status: **held**
+`PlayedOnARealGraph` · `src/scenarios.ts:207` · status: **held**
 
 What a command computes from a graph is played on one the engine compiles: a small project the library carries in its sources, compiled by the engine that plays the scenarios, only the platform kept in memory. The library adopts std's decision that the engine is a provider, reached through std's ports.
 
@@ -104,9 +106,9 @@ Consequences: The small project travels with each version, named by the library'
 
 ### A command writes documents as a project does
 
-`WrittenAsAProjectDoes` · `src/scenarios.ts:430` · status: **held**
+`WrittenAsAProjectDoes` · `src/scenarios.ts:470` · status: **held**
 
-The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses.
+The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses, and where its history is read.
 
 Context: A command that wrote its documents itself would be a second renderer, whose words and layout could drift from the others'.
 
@@ -118,16 +120,32 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applied by: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [In the language libs/documents decided](#DocumentsLanguage), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Waiting as a person would](#WaitingOnTheMachine), [The small project, served](#ServedFromTheSmallProject)
+- Applied by: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [In the language libs/documents decided](#DocumentsLanguage), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Waiting as a person would](#WaitingOnTheMachine), [The small project, served](#ServedFromTheSmallProject), [The small project's history, on GitHub](#HistoryOfTheSmallProject), [Where the small project is, on GitHub](#TheSmallProjectPlaced)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)
 
-## Function
+## Functions
+
+<a id="SmallProjectOnGitHub"></a>
+
+### Where the small project is on GitHub
+
+`SmallProjectOnGitHub` · `src/scenarios.ts:337` · status: **held**
+
+In the scenarios of the page's commands, the small project's documents in a repository on GitHub.
+
+- Owner: trame
+- Parameters: `sample` ← [The small project's page](#PageSample)
+- Body: inline, in the declaration
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Implements: [Where a project is on GitHub](../.trame/std/docs/repository.md#PlaceOnGitHubSettings)
+- Verified by: [A page exported](#PageExported)
+- Chosen by: [Where the small project is, on GitHub](#TheSmallProjectPlaced)
 
 <a id="TheSmallProject"></a>
 
 ### Which project the scenarios compile
 
-`TheSmallProject` · `src/scenarios.ts:65` · status: **held**
+`TheSmallProject` · `src/scenarios.ts:66` · status: **held**
 
 The small project, as decided.
 
@@ -144,7 +162,7 @@ The small project, as decided.
 
 ### What the scenarios check
 
-`ScenarioWords` · `src/scenarios.ts:102`
+`ScenarioWords` · `src/scenarios.ts:103`
 
 <details><summary>The messages, in code</summary>
 
@@ -165,7 +183,7 @@ The small project, as decided.
     payloadToday: () => "A payload carries the graph at its day, each document rendered for files, for the terminal and for the page",
     payloadDates: (n: number) => `With --all, the payload holds the ${n} dates a page offers, today's whole, another's documents as today's left to it`,
     differencesSaid: () => "Two payloads alike differ in nothing; a node removed, the difference says so",
-    pageExported: () => "An export writes the page, titled by the project, the graph packed in it, and says how many dates it offers",
+    pageExported: () => "An export writes the page, titled by the project, the graph at its day packed in it, a link to where its earlier days are read, and says the day",
     devServes: () => "trame dev serves the page, titled by the project, and the graph as it compiled it",
     devStreams: () => "trame dev opens a stream of compilations, which says first who follows the project",
     devAmends: () => "An amendment the page posts is answered as the engine prepares it",
@@ -186,7 +204,7 @@ The small project, as decided.
 
 ### The small project, served
 
-`TheSmallProjectServed` · `src/scenarios.ts:322` · status: **held**
+`TheSmallProjectServed` · `src/scenarios.ts:327` · status: **held**
 
 In the scenarios of the page's commands, the project at hand is the small project compiled by the engine that plays them, its other dates left aside: its bundle holds the day of the line only, made in this process; its watch follows nothing; an amendment is refused, and so is evidence given; the page's program is a sample.
 
@@ -209,7 +227,7 @@ The scenarios run 0 of the 2 branches they measure each way.
 
 ### Compiled by the engine that plays them
 
-`CompiledByTheEngine` · `src/scenarios.ts:76` · status: **held**
+`CompiledByTheEngine` · `src/scenarios.ts:77` · status: **held**
 
 In the library's scenarios, the project at hand is compiled by the engine that plays them, as on a machine it is compiled by the engine that runs the command.
 
@@ -236,7 +254,7 @@ Context: A command computes from a graph the engine compiled: a graph a scenario
 
 ### Files in Markdown, the terminal in text
 
-`DocumentsAsFiles` · `src/scenarios.ts:223` · status: **held**
+`DocumentsAsFiles` · `src/scenarios.ts:224` · status: **held**
 
 In the library's scenarios, the documents a command writes as files are in Markdown with Mermaid figures, and what it prints is plain text with figures as text, as libs/documents plays them.
 
@@ -260,7 +278,7 @@ Context: A command writes its documents with the renderers of libs/documents, in
 
 ### In the language libs/documents decided
 
-`DocumentsLanguage` · `src/scenarios.ts:249` · status: **held**
+`DocumentsLanguage` · `src/scenarios.ts:250` · status: **held**
 
 In the library's scenarios, the documents are written in the language libs/documents decides, as in every project.
 
@@ -283,7 +301,7 @@ Context: The documents speak the views' language, which libs/documents decides (
 
 ### Figures in Mermaid and in text
 
-`FiguresOfTheDocuments` · `src/scenarios.ts:236` · status: **held**
+`FiguresOfTheDocuments` · `src/scenarios.ts:237` · status: **held**
 
 In the library's scenarios, the figures of the files are Mermaid diagrams, those of the terminal lines of text.
 
@@ -303,11 +321,34 @@ Context: Each syntax reaches its figures through a port of its own, chosen apart
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applies: [A command writes documents as a project does](#WrittenAsAProjectDoes)
 
+<a id="HistoryOfTheSmallProject"></a>
+
+### The small project's history, on GitHub
+
+`HistoryOfTheSmallProject` · `src/scenarios.ts:348` · status: **held**
+
+In the scenarios of the page's commands, the small project's earlier days and versions are read on GitHub, where the sample says it is.
+
+In [Served](#Served):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Where the earlier versions are read](../.trame/std/docs/tooling.md#EarlierVersions) | [A project's history on GitHub](../.trame/std/docs/repository.md#HistoryOnGitHub) | a function |
+
+Context: An exported page links to where its earlier days are read: the scenario sees the link the project's choice gives.
+
+- Decided by: trame
+- Chooses: [A project's history on GitHub](../.trame/std/docs/repository.md#HistoryOnGitHub)
+- In: [Served](#Served)
+- Follows: [Plugin](../.trame/std/docs/patterns.md#Plugin)
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applies: [A command writes documents as a project does](#WrittenAsAProjectDoes)
+
 <a id="PageAsAProjectMakesIt"></a>
 
 ### The page, as a project makes it
 
-`PageAsAProjectMakesIt` · `src/scenarios.ts:267` · status: **held**
+`PageAsAProjectMakesIt` · `src/scenarios.ts:268` · status: **held**
 
 In the library's scenarios, a document in the page is written in HTML with its figures in SVG; the page's style sheets are read beside libs/documents, the graph it carries packed with gzip, what it writes read back by the engine that plays the scenarios; the server, the clock and the lines a command prints as it goes are kept in memory, a wait is the machine's.
 
@@ -334,7 +375,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### The page's files and its reading, as on a machine
 
-`PageFilesAsOnAMachine` · `src/scenarios.ts:281` · status: **held**
+`PageFilesAsOnAMachine` · `src/scenarios.ts:282` · status: **held**
 
 In the library's scenarios, the page's style sheets are read beside libs/documents, the graph it carries is packed with gzip, and what it writes is read back by the engine that plays the scenarios.
 
@@ -359,7 +400,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### Played on a small project
 
-`PlayedOnASmallProject` · `src/scenarios.ts:90` · status: **held**
+`PlayedOnASmallProject` · `src/scenarios.ts:91` · status: **held**
 
 In the library's scenarios, the project at hand is the small project, and the project's files are kept in memory.
 
@@ -383,7 +424,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### The small project, served
 
-`ServedFromTheSmallProject` · `src/scenarios.ts:332` · status: **held**
+`ServedFromTheSmallProject` · `src/scenarios.ts:373` · status: **held**
 
 In the scenarios of the page's commands, the project at hand is the small project made for a page.
 
@@ -402,11 +443,34 @@ Context: A bundle is compiled in a fresh process of the engine on a machine: a s
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
 - Applies: [A command writes documents as a project does](#WrittenAsAProjectDoes)
 
+<a id="TheSmallProjectPlaced"></a>
+
+### Where the small project is, on GitHub
+
+`TheSmallProjectPlaced` · `src/scenarios.ts:361` · status: **held**
+
+In the scenarios of the page's commands, the place the small project's history is read at is the sample's.
+
+In [Served](#Served):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [Where a project is on GitHub](../.trame/std/docs/repository.md#PlaceOnGitHubSettings) | [Where the small project is on GitHub](#SmallProjectOnGitHub) | a function |
+
+Context: 
+
+- Decided by: trame
+- Chooses: [Where the small project is on GitHub](#SmallProjectOnGitHub)
+- In: [Served](#Served)
+- Follows: [Strategy](../.trame/std/docs/patterns.md#Strategy)
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applies: [A command writes documents as a project does](#WrittenAsAProjectDoes)
+
 <a id="WaitingOnTheMachine"></a>
 
 ### Waiting as a person would
 
-`WaitingOnTheMachine` · `src/scenarios.ts:294` · status: **held**
+`WaitingOnTheMachine` · `src/scenarios.ts:295` · status: **held**
 
 In the library's scenarios, a wait is the machine's: trame dev waits before it compiles again.
 
@@ -431,19 +495,19 @@ Context: A wait kept in memory would call at once what trame dev waits for.
 
 ### Served
 
-`Served` · `src/scenarios.ts:45`
+`Served` · `src/scenarios.ts:46`
 
 Where the page's commands are played (export, dev): the small project's page made from its graph compiled by the engine, its other dates left aside, the page's program a sample; the server, the clock and the lines kept in memory.
 
 - Owner: trame
 - Scenarios: [What the scenarios run, measured](#CoverageOfTheSmallProject), [trame dev serves the page](#DevServesThePage), [A page exported](#PageExported)
-- Technical choices: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [In the language libs/documents decided](#DocumentsLanguage), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Played on a small project](#PlayedOnASmallProject), [The small project, served](#ServedFromTheSmallProject), [Waiting as a person would](#WaitingOnTheMachine)
+- Technical choices: [Files in Markdown, the terminal in text](#DocumentsAsFiles), [In the language libs/documents decided](#DocumentsLanguage), [Figures in Mermaid and in text](#FiguresOfTheDocuments), [The small project's history, on GitHub](#HistoryOfTheSmallProject), [The page, as a project makes it](#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](#PageFilesAsOnAMachine), [Played on a small project](#PlayedOnASmallProject), [The small project, served](#ServedFromTheSmallProject), [Where the small project is, on GitHub](#TheSmallProjectPlaced), [Waiting as a person would](#WaitingOnTheMachine)
 
 <a id="Test"></a>
 
 ### Test
 
-`Test` · `src/scenarios.ts:38`
+`Test` · `src/scenarios.ts:39`
 
 Where the library's scenarios run: the small project compiled by the engine, the files kept in memory.
 
@@ -458,7 +522,7 @@ Where the library's scenarios run: the small project compiled by the engine, the
 
 ### A build writes the documents and the graph
 
-`BuildWritesTheDocuments` · `src/scenarios.ts:445` · status: **held**
+`BuildWritesTheDocuments` · `src/scenarios.ts:488` · status: **held**
 
 The small project, built in memory: each document a view writes as a file holds what the renderer of files gives it, graph.json and snapshot.json what the engine gives, and the build prints the summary, then the files it wrote.
 
@@ -487,7 +551,7 @@ The small project, built in memory: each document a view writes as a file holds 
 
 ### What the scenarios run, measured
 
-`CoverageOfTheSmallProject` · `src/scenarios.ts:533` · status: **held**
+`CoverageOfTheSmallProject` · `src/scenarios.ts:576` · status: **held**
 
 trame coverage without --by is refused: a measure is someone's evidence. With it, the small project is measured (in a scenario, without a process of its own: nothing is found) and its record is refused as the project at hand refuses it (0.8.1: a scenario starts no process, which an engine playing the library's scenarios in memory would answer).
 
@@ -515,7 +579,7 @@ trame coverage without --by is refused: a measure is someone's evidence. With it
 
 ### trame dev serves the page
 
-`DevServesThePage` · `src/scenarios.ts:396` · status: **held**
+`DevServesThePage` · `src/scenarios.ts:436` · status: **held**
 
 trame dev on the small project: the page served, titled by the project; the graph as it compiled it; a stream that says first who follows the project; an amendment answered as the engine prepares it, evidence as the engine records it; what it says as it goes.
 
@@ -529,9 +593,9 @@ trame dev on the small project: the page served, titled by the project; the grap
 | Evidence the page gives is answered as the engine records it | passed |
 | trame dev says where it listens, what it watches, and when it compiled | passed |
 
-<details><summary>The code it runs: 21 nodes</summary>
+<details><summary>The code it runs: 23 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [What the last change changed](commands.md#PayloadDifferences), [A server in memory](../.trame/std/docs/running.md#ServerInMemory), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Lines kept](../.trame/std/docs/running.md#LinesInMemory), [Dev](commands.md#Dev)
+[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [What the last change changed](commands.md#PayloadDifferences), [Where the small project is on GitHub](#SmallProjectOnGitHub), [A project's history on GitHub](../.trame/std/docs/repository.md#HistoryOnGitHub), [A server in memory](../.trame/std/docs/running.md#ServerInMemory), [The machine's timers](../.trame/std/docs/running.md#MachineTimers), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Lines kept](../.trame/std/docs/running.md#LinesInMemory), [Dev](commands.md#Dev)
 
 </details>
 
@@ -546,34 +610,34 @@ trame dev on the small project: the page served, titled by the project; the grap
 
 ### A page exported
 
-`PageExported` · `src/scenarios.ts:374` · status: **held**
+`PageExported` · `src/scenarios.ts:415` · status: **held**
 
-The small project exported: the page written where the layout says, titled by the project, carrying its graph packed; the command says how many dates it offers.
+The small project exported: the page written where the layout says, titled by the project, carrying its graph at its day, packed, and a link to the place its earlier days are read at; the command says the day and where it went.
 
 **A page exported · in [Served](#Served)**
 
 | Criterion | Result |
 |---|---|
-| An export writes the page, titled by the project, the graph packed in it, and says how many dates it offers | passed |
+| An export writes the page, titled by the project, the graph at its day packed in it, a link to where its earlier days are read, and says the day | passed |
 
-<details><summary>The code it runs: 10 nodes</summary>
+<details><summary>The code it runs: 29 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Export](commands.md#Export)
+[Which project the scenarios compile](#TheSmallProject), [The small project, served](#TheSmallProjectServed), [Seeded draws](../.trame/std/docs/algorithms.md#SeededDraws), [Files kept in memory](../.trame/std/docs/tooling.md#FilesInMemory), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine), [Page](../.trame/documents/docs/page.md#Page), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [The graph rendered for a page](commands.md#RenderedPayload), [Where the small project is on GitHub](#SmallProjectOnGitHub), [A project's history on GitHub](../.trame/std/docs/repository.md#HistoryOnGitHub), [A clock stopped](../.trame/std/docs/running.md#ClockStopped), [Export](commands.md#Export)
 
 </details>
 
 - Owner: trame
-- Parameters: `exported` ← [Export](commands.md#Export) · `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `kept` ← [Files written](../.trame/std/docs/tooling.md#FilesKept) · `words` ← [Words of the page](../.trame/documents/docs/page.md#PageWords) · `say` ← [What the commands say](commands.md#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `checks` ← [What the scenarios check](#ScenarioWords)
+- Parameters: `exported` ← [Export](commands.md#Export) · `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `kept` ← [Files written](../.trame/std/docs/tooling.md#FilesKept) · `words` ← [Words of the page](../.trame/documents/docs/page.md#PageWords) · `sample` ← [The small project's page](#PageSample) · `say` ← [What the commands say](commands.md#CommandWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `checks` ← [What the scenarios check](#ScenarioWords)
 - Body: inline, in the declaration
-- Effects: asynchronous, read, write
-- Verifies: [Export](commands.md#Export), [The small project, served](#TheSmallProjectServed), [Which project the scenarios compile](#TheSmallProject), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
+- Effects: asynchronous, read, time, write
+- Verifies: [Export](commands.md#Export), [The graph rendered for a page](commands.md#RenderedPayload), [The small project, served](#TheSmallProjectServed), [Which project the scenarios compile](#TheSmallProject), [Where the small project is on GitHub](#SmallProjectOnGitHub), [A project's history on GitHub](../.trame/std/docs/repository.md#HistoryOnGitHub), [Style sheets beside the library](../.trame/documents/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../.trame/documents/docs/page.md#GzipInBase64), [Read by the engine](../.trame/std/docs/engine.md#ReadByTheEngine)
 - In: [Served](#Served)
 
 <a id="PayloadOfTheSmallProject"></a>
 
 ### A payload of the graph
 
-`PayloadOfTheSmallProject` · `src/scenarios.ts:347` · status: **held**
+`PayloadOfTheSmallProject` · `src/scenarios.ts:388` · status: **held**
 
 The small project's payload at its day: each document rendered three times; with --all, at each date its decision's review makes a page offer, another date's documents as today's left to today's. Two payloads alike differ in nothing; a node removed, the difference says so.
 
@@ -585,9 +649,9 @@ The small project's payload at its day: each document rendered three times; with
 | With --all, the payload holds the 3 dates a page offers, today's whole, another's documents as today's left to it | passed |
 | Two payloads alike differ in nothing; a node removed, the difference says so | passed |
 
-<details><summary>The code it runs: 21 nodes</summary>
+<details><summary>The code it runs: 22 nodes</summary>
 
-[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [A date's documents as today's](commands.md#SameAsToday), [Payload](commands.md#Payload), [What the last change changed](commands.md#PayloadDifferences)
+[Which project the scenarios compile](#TheSmallProject), [A project compiled by the engine that plays the scenario](../.trame/std/docs/engine.md#ProjectCompiledHere), [In the language decided](../.trame/documents/docs/language.md#InTheDecidedLanguage), [Dates](../.trame/documents/docs/language.md#Dates), [Lists](../.trame/documents/docs/language.md#Lists), [Values with their units](../.trame/documents/docs/language.md#Units), [Common rendering](../.trame/documents/docs/rendering.md#Common), [The renderer](../.trame/documents/docs/rendering.md#Rendering), [Mermaid diagrams](../.trame/documents/docs/rendering.md#MermaidDiagrams), [Punctuation](../.trame/documents/docs/language.md#Punctuation), [Markdown writer](../.trame/documents/docs/rendering.md#MarkdownSyntax), [Rendering of the files](../.trame/documents/docs/rendering.md#FileRendering), [Figures as text](../.trame/documents/docs/rendering.md#TextFigures), [Plain text writer](../.trame/documents/docs/rendering.md#PlainTextSyntax), [Rendering in the terminal](../.trame/documents/docs/rendering.md#TerminalRendering), [Figures in SVG](../.trame/documents/docs/rendering.md#SvgFigures), [HTML writer](../.trame/documents/docs/rendering.md#HtmlSyntax), [Rendering in the page](../.trame/documents/docs/rendering.md#PageRendering), [The graph rendered for a page](commands.md#RenderedPayload), [A date's documents as today's](commands.md#SameAsToday), [Payload](commands.md#Payload), [What the last change changed](commands.md#PayloadDifferences)
 
 </details>
 
@@ -602,7 +666,7 @@ The small project's payload at its day: each document rendered three times; with
 
 ### After a build, nothing changes
 
-`PlanAfterTheSameBuild` · `src/scenarios.ts:182` · status: **held**
+`PlanAfterTheSameBuild` · `src/scenarios.ts:183` · status: **held**
 
 Against the graph a build of the same day wrote, the plan counts nothing and says nothing changes.
 
@@ -629,7 +693,7 @@ Against the graph a build of the same day wrote, the plan counts nothing and say
 
 ### A plan says what a build would change
 
-`PlanSaysWhatChanges` · `src/scenarios.ts:135` · status: **held**
+`PlanSaysWhatChanges` · `src/scenarios.ts:136` · status: **held**
 
 The last build had neither the first node of the graph nor the status of another: the plan names the node added and the status that changes, by their titles, and counts them in its first line.
 
@@ -657,7 +721,7 @@ The last build had neither the first node of the graph nor the status of another
 
 ### Without a build, a plan says so
 
-`PlanWithoutABuild` · `src/scenarios.ts:167` · status: **held**
+`PlanWithoutABuild` · `src/scenarios.ts:168` · status: **held**
 
 A project that was never built has no graph.json: the plan says there is nothing to compare with, and succeeds.
 
@@ -684,7 +748,7 @@ A project that was never built has no graph.json: the plan says there is nothing
 
 ### A snapshot writes the graph in force
 
-`SnapshotTaken` · `src/scenarios.ts:471` · status: **held**
+`SnapshotTaken` · `src/scenarios.ts:514` · status: **held**
 
 The small project's snapshot, taken in memory: snapshot.json what the engine gives, the documents of the snapshot's view what the renderer of files gives them, named with the day of the graph.
 
@@ -711,7 +775,7 @@ The small project's snapshot, taken in memory: snapshot.json what the engine giv
 
 ### A view answers its document
 
-`ViewAnswersItsDocument` · `src/scenarios.ts:500` · status: **held**
+`ViewAnswersItsDocument` · `src/scenarios.ts:543` · status: **held**
 
 The small project's index asked by name: the document the engine's view gives, and where each card is once asked; a name no view has, and a view of a node asked without its node, refused in the commands' words.
 

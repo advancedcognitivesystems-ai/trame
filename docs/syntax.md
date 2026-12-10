@@ -220,7 +220,7 @@ What a body may touch, read on its reading, the same for every language: the pre
 The scenarios run 8 of the 8 branches they measure each way.
 
 - Owner: trame
-- Parameters: `prelude` ← [The prelude's public API](conventions.md#PreludeApi) · `specifiers` ← [Node.js module specifiers](../std/releases/0.45.0/docs/system.md#NodeModuleSpecifiers) · `gnu` ← [Positions in a file](../std/releases/0.45.0/docs/text.md#GnuPositions) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
+- Parameters: `prelude` ← [The prelude's public API](conventions.md#PreludeApi) · `specifiers` ← [Node.js module specifiers](../std/releases/0.46.1/docs/system.md#NodeModuleSpecifiers) · `gnu` ← [Positions in a file](../std/releases/0.46.1/docs/text.md#GnuPositions) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `messages` ← [Messages of the drivers](messages.md#DriverMessages)
 - Body: `./code/syntax/checks.ts` (typescript)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Verified by: [A body is read and checked](command-scenarios.md#BodiesReadAndChecked)
@@ -244,7 +244,7 @@ Reads a body with the grammar and the queries of its language: the literals, the
 The scenarios run 60 of the 64 branches they measure each way.
 
 - Owner: trame
-- Parameters: `trees` ← [Syntax trees](architecture.md#SyntaxTrees) · `captures` ← [Captures](#Captures) · `roles` ← [Roles of a literal](#LiteralRoles) · `categories` ← [Categories of literals](#LiteralCategories) · `display` ← [How a literal is shown](#LiteralDisplay) · `treeSitter` ← [tree-sitter API](standards.md#TreeSitterApi) · `gnu` ← [Positions in a file](../std/releases/0.45.0/docs/text.md#GnuPositions) · `ecma` ← [ECMAScript](../std/releases/0.45.0/docs/ecmascript.md#EcmaScript) · `textFile` ← [Text file](../std/releases/0.45.0/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.45.0/docs/system.md#NodeEncodings) · `reading` ← [File reading](architecture.md#FileReading) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.45.0/docs/algorithms.md#Sha256) · `counts` ← [Counts](../std/releases/0.45.0/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.45.0/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.45.0/docs/algebra.md#Texts)
+- Parameters: `trees` ← [Syntax trees](architecture.md#SyntaxTrees) · `captures` ← [Captures](#Captures) · `roles` ← [Roles of a literal](#LiteralRoles) · `categories` ← [Categories of literals](#LiteralCategories) · `display` ← [How a literal is shown](#LiteralDisplay) · `treeSitter` ← [tree-sitter API](standards.md#TreeSitterApi) · `gnu` ← [Positions in a file](../std/releases/0.46.1/docs/text.md#GnuPositions) · `ecma` ← [ECMAScript](../std/releases/0.46.1/docs/ecmascript.md#EcmaScript) · `textFile` ← [Text file](../std/releases/0.46.1/docs/text.md#TextFile) · `encodings` ← [Node.js character encodings](../std/releases/0.46.1/docs/system.md#NodeEncodings) · `reading` ← [File reading](architecture.md#FileReading) · `kept` ← [Results kept](architecture.md#KeptResults) · `runs` ← [Where runs are kept](architecture.md#RunStore) · `layout` ← [Project layout](conventions.md#Layout) · `paths` ← [Paths](architecture.md#Paths) · `hashing` ← [Hashing](architecture.md#Hashing) · `sha256` ← [SHA-256](../std/releases/0.46.1/docs/algorithms.md#Sha256) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts) · `sequences` ← [Sequences](../std/releases/0.46.1/docs/algebra.md#Sequences) · `texts` ← [Texts](../std/releases/0.46.1/docs/algebra.md#Texts)
 - Body: `./code/syntax/reader.ts` (typescript)
 - Effects: execution, keeps, read
 - Serves: [A specification that runs](product.md#ExecutableSpecification), [A single source of truth](product.md#SingleSource)
@@ -330,13 +330,13 @@ In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
 | Port | Answered by | Which is |
 |---|---|---|
-| [Reading a language](../std/releases/0.45.0/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine) | an implementation |
+| [Reading a language](../std/releases/0.46.1/docs/engine.md#LanguageReading) | [Read by the engine](../std/releases/0.46.1/docs/engine.md#ReadByTheEngine) | an implementation |
 
 Context: A language std declares names std's port as its reader: the engine that compiles answers it, here as in any project that imports std.
 
 - Decided by: trame
-- Chooses: [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine)
+- Chooses: [Read by the engine](../std/releases/0.46.1/docs/engine.md#ReadByTheEngine)
 - In: [Local](architecture.md#Local), [Test](architecture.md#Test)
-- Follows: [Adapter](../std/releases/0.45.0/docs/patterns.md#Adapter)
+- Follows: [Adapter](../std/releases/0.46.1/docs/patterns.md#Adapter)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame)

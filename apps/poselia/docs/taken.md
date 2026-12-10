@@ -40,13 +40,13 @@ Consequences: The project takes each composition whole in its environments; what
 A library the project builds on, at the version the language's home uses.
 
 - Name: `commands`
-- Version: `0.8.1`
+- Version: `0.9.0`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../libs/commands/releases/0.8.1`
+- Its path: `../../libs/commands/releases/0.9.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
@@ -60,13 +60,13 @@ A library the project builds on, at the version the language's home uses.
 A library the project builds on, at the version the language's home uses.
 
 - Name: `documents`
-- Version: `0.7.0`
+- Version: `0.8.0`
 - Installed: Not installed in the project: its lockfile lists no documents
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
-- Its path: `../../libs/documents/releases/0.7.0`
+- Its path: `../../libs/documents/releases/0.8.0`
 
 - Owner: ghalaax
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)

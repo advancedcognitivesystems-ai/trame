@@ -3581,9 +3581,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
-        "at": "../../std/releases/0.45.0"
+        "at": "../../std/releases/0.46.1"
       }
     },
     {
@@ -3713,13 +3713,39 @@
         "examples": [
           {
             "input": [
-              "Graph in force on"
+              "Graph in force on",
+              {
+                "said": "Earlier days and versions:",
+                "places": []
+              }
             ],
             "output": [
               "<div>",
               "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
               "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
               "  <div class=\"date-note\" id=\"date-note\"></div>",
+              "</div>"
+            ]
+          },
+          {
+            "input": [
+              "Graph in force on",
+              {
+                "said": "Earlier days and versions:",
+                "places": [
+                  {
+                    "url": "https://github.com/owner/project/commits/main/docs",
+                    "name": "GitHub"
+                  }
+                ]
+              }
+            ],
+            "output": [
+              "<div>",
+              "  <p class=\"label\" id=\"dates-label\">Graph in force on</p>",
+              "  <div class=\"dates\" id=\"dates\" role=\"group\" aria-labelledby=\"dates-label\"></div>",
+              "  <div class=\"date-note\" id=\"date-note\"></div>",
+              "  <p class=\"date-note\">Earlier days and versions: <a href=\"https://github.com/owner/project/commits/main/docs\" target=\"_blank\">GitHub</a></p>",
               "</div>"
             ]
           }
@@ -4079,6 +4105,10 @@
                 "program": "trame",
                 "subtitle": "graph",
                 "dates": "Dates",
+                "earlier": {
+                  "said": "Earlier:",
+                  "places": []
+                },
                 "navigation": "Views",
                 "document": "Document",
                 "rendering": "Rendering",
@@ -4569,6 +4599,10 @@
                 "program": "trame",
                 "subtitle": "graph",
                 "dates": "Dates",
+                "earlier": {
+                  "said": "Earlier:",
+                  "places": []
+                },
                 "navigation": "Views",
                 "document": "Document",
                 "rendering": "Rendering",
@@ -4659,6 +4693,10 @@
                 "program": "trame",
                 "subtitle": "graph",
                 "dates": "Dates",
+                "earlier": {
+                  "said": "Earlier:",
+                  "places": []
+                },
                 "navigation": "Views",
                 "document": "Document",
                 "rendering": "Rendering",
@@ -5051,6 +5089,19 @@
         "date": "2026-12-04",
         "what": "Evidence given from the page in trame dev: a button on a check made by hand, a review or an adoption, a form whose verdicts and signers the card gives, sent to trame dev's address of evidence through the port Evidence from the page",
         "fingerprint": "95821a7332efcba4",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_8_0",
+      "kind": "release",
+      "title": "Version 0.8.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.0",
+        "date": "2026-12-10",
+        "what": "The page links to each place its earlier days and versions are read at",
+        "fingerprint": "d661b6d1719398c8",
         "language": "shared"
       }
     },
@@ -6275,7 +6326,13 @@
           "script": "start()",
           "program": "trame",
           "project": "Small",
-          "packed": "H4sIAAAA"
+          "packed": "H4sIAAAA",
+          "earlier": [
+            {
+              "url": "https://github.com/owner/project/commits/main/docs",
+              "name": "GitHub"
+            }
+          ]
         }
       }
     },
@@ -6538,9 +6595,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../commands/releases/0.8.1"
+        "at": "../commands/releases/0.9.0"
       }
     },
     {
@@ -8808,6 +8865,16 @@
     },
     {
       "from": "releases.R0_7_0",
+      "to": "product.ShownInAPage",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
+      "to": "product.RenderedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
       "to": "product.ShownInAPage",
       "kind": "serves"
     },

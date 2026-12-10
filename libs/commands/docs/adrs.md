@@ -2,15 +2,40 @@
 
 *The choices that shape the product without being values, in force on 10 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **5 architecture decisions, 4 held by the nodes that apply them**
+> **6 architecture decisions, 5 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
+| [An exported page carries its day](commands.md#ExportedForItsDay) | **held** | [Export](commands.md#Export), [The graph rendered for a page](commands.md#RenderedPayload) |
 | [The commands, taken whole](compositions.md#CommandsTakenWhole) | unknown | [The commands on a machine](compositions.md#CommandsOnAMachine) |
 | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | **held** | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine), [Played on a small project](scenarios.md#PlayedOnASmallProject) |
-| [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
+| [A command writes documents as a project does](scenarios.md#WrittenAsAProjectDoes) | **held** | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced), [Waiting as a person would](scenarios.md#WaitingOnTheMachine) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
+
+## Commands · Commands
+
+<a id="ExportedForItsDay"></a>
+
+### An exported page carries its day
+
+`ExportedForItsDay` · `src/commands.ts:355` · status: **held**
+
+An exported page carries the project at the day its line says, and links to where its earlier days and versions are read (0.9.0); trame dev, on a machine, still offers every date the graph changes at.
+
+Context: An exported page carried each date its graph changes at and the last days something was given, each compiled in a fresh process of the engine and packed: Trame's reached 20 MB, more than a hosted page holds.
+
+Consequences: trame export renders the project of the command at its day, once (RenderedPayload, which trame payload uses too), and the page links to each place an add-on of std's EarlierVersions gives, as the project chooses. A page made for every date is trame dev's, on a machine.
+
+| Rejected | Why |
+|---|---|
+| Every date packed in the page | the page grows with the history, and compiles the graph again at each date it carries |
+| Fewer documents on each date | a day of history already carried only its documents and figures, and the page still weighed more than a host takes |
+
+- Decided by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+- Applied by: [Export](commands.md#Export), [The graph rendered for a page](commands.md#RenderedPayload)
+- Adopts: [A page carries its day; its history is where the repository keeps it](../.trame/std/docs/repository.md#HistoryWhereTheRepositoryKeepsIt)
 
 ## Commands · Compositions
 
@@ -41,7 +66,7 @@ Consequences: A project takes the composition by a choice of its own and adopts 
 
 ### A command is played on a real graph
 
-`PlayedOnARealGraph` · `src/scenarios.ts:206` · status: **held**
+`PlayedOnARealGraph` · `src/scenarios.ts:207` · status: **held**
 
 What a command computes from a graph is played on one the engine compiles: a small project the library carries in its sources, compiled by the engine that plays the scenarios, only the platform kept in memory. The library adopts std's decision that the engine is a provider, reached through std's ports.
 
@@ -62,9 +87,9 @@ Consequences: The small project travels with each version, named by the library'
 
 ### A command writes documents as a project does
 
-`WrittenAsAProjectDoes` · `src/scenarios.ts:430` · status: **held**
+`WrittenAsAProjectDoes` · `src/scenarios.ts:470` · status: **held**
 
-The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses.
+The library's commands write the documents the views give with the renderers of libs/documents: one renderer, its syntax a choice per audience. Its scenarios choose the syntaxes a project chooses, and where its history is read.
 
 Context: A command that wrote its documents itself would be a second renderer, whose words and layout could drift from the others'.
 
@@ -76,7 +101,7 @@ Consequences: What a build writes is what the engine's build wrote, character fo
 
 - Decided by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
-- Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject)
+- Applied by: [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles), [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments), [In the language libs/documents decided](scenarios.md#DocumentsLanguage), [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt), [The page's files and its reading, as on a machine](scenarios.md#PageFilesAsOnAMachine), [Waiting as a person would](scenarios.md#WaitingOnTheMachine), [The small project, served](scenarios.md#ServedFromTheSmallProject), [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject), [Where the small project is, on GitHub](scenarios.md#TheSmallProjectPlaced)
 - Adopts: [One renderer, its syntax a choice](../.trame/documents/docs/rendering.md#OneRendererManySyntaxes)
 
 ## Commands · SDLC

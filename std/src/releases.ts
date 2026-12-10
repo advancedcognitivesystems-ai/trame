@@ -707,3 +707,29 @@ export const R0_45_0 = release({
   language: "shared",
   serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.46.0
+ */
+export const R0_46_0 = release({
+  owner: "trame",
+  version: "0.46.0",
+  date: "2026-12-10",
+  what: "A project's history read where its repository keeps it: the extension point EarlierVersions, and HistoryOnGitHub with the place a project decides",
+  fingerprint: "667919292095197f",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})
+
+/**
+ * Version 0.46.1
+ */
+export const R0_46_1 = release({
+  owner: "trame",
+  version: "0.46.1",
+  date: "2026-12-10",
+  what: "HTML: where a link opens (target, _blank)",
+  fingerprint: "976781c9c7a1f4ae",
+  language: "shared",
+  serves: [CallersNamed, ChosenCommands, CitedNotCopied, KnownDesigns, RealizedOnce, SharedOperations, SharedRules, VersionsThatHold],
+})

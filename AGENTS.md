@@ -60,7 +60,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh propagate --by <name> --env Local|Session   # std's command Trame takes (g117): each project of the repository upgraded, its workflow written again, built
 ./trame.sh examples [--accept]         # the examples of the syntax elements not met; written again in their declarations with --accept (g118)
 ./trame.sh dev [--port <port>]         # the page, recompiled at each change (libs/commands' since g140)
-./trame.sh export [page.html] [--fragment]   # the page, standalone: the dates the graph changes at, and the last days of its history (libs/commands')
+./trame.sh export [page.html] [--fragment]   # the page, standalone: the day of the line, linked to where its earlier days are read (libs/commands' 0.9.0)
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
 ./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
@@ -323,7 +323,13 @@ which says what it watches since g137, `amend(asked)` on the project a command r
 API) and on std's module `running` (`TheClock`, `Waiting`, `HttpServing`, `LinesPrinted`, realized on a machine by
 Node.js, kept in memory in a scenario); what the last change changed (`PayloadDifferences`), a date's documents as
 today's (`SameAsToday`), trame dev's port and pause (`DevPort`, `DevDebounce`) moved there. Trame takes the three
-commands (`CommandsWrittenOnce`); the engine's own are gone since g140.
+commands (`CommandsWrittenOnce`); the engine's own are gone since g140. Since commands 0.9.0 an exported page carries
+the day of its line only, rendered once (`RenderedPayload`, which `payload` uses too; ADR `ExportedForItsDay`): its
+earlier days and versions are where the repository keeps them (std 0.46.0's ADR `HistoryWhereTheRepositoryKeepsIt`),
+and the page links to each place an add-on of std's extension point `EarlierVersions` gives, as the project chooses:
+`HistoryOnGitHub` gives the commits of its branch that changed its documents, from the place it decides
+(`PlaceOnGitHubSettings`; Trame's `OurPlaceOnGitHub`, chosen by `OurHistoryOnGitHub` and `OurPlaceChosen`). None
+chosen, no link. `trame dev` offers every date the graph changes at, on a machine.
 
 **A command declares its line** (g135, std 0.31.0). Its trigger says its help, its arguments in their order and its
 options: `command("view", { help, arguments: [{ name, meaning, optional }], options: [{ name, meaning, takes }] })`;

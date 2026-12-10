@@ -4504,10 +4504,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "std",
-        "version": "0.45.0",
+        "version": "0.46.1",
         "joins": "library",
         "from": "path",
-        "at": "../../std/releases/0.45.0"
+        "at": "../../std/releases/0.46.1"
       },
       "diagnostics": []
     },
@@ -6632,7 +6632,7 @@
       },
       "result": {
         "path": "dist/poselia.html",
-        "code": "c227094a"
+        "code": "50b4d2b8"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -6662,7 +6662,7 @@
         "owner": "ghalaax"
       },
       "result": {
-        "code": "76f86ea4"
+        "code": "d4458ff6"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -7168,7 +7168,7 @@
         "owner": "ghalaax"
       },
       "result": {
-        "code": "bf5961fd"
+        "code": "9e489b2f"
       },
       "diagnostics": [
         "warning: To run: trame ship runs it on the artefacts it checks"
@@ -7975,7 +7975,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5d3a5272"
+        "code": "10462ec8"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8757,9 +8757,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.8.1",
+        "version": "0.9.0",
         "joins": "library",
-        "at": "../../libs/commands/releases/0.8.1"
+        "at": "../../libs/commands/releases/0.9.0"
       },
       "diagnostics": []
     },
@@ -8783,9 +8783,9 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "documents",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
-        "at": "../../libs/documents/releases/0.7.0"
+        "at": "../../libs/documents/releases/0.8.0"
       },
       "diagnostics": []
     },

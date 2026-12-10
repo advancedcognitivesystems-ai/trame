@@ -213,3 +213,19 @@ trame coverage's scenario starts no process: the small project, served, measures
 
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
+<a id="R0_9_0"></a>
+
+### Version 0.9.0
+
+`R0_9_0` · `src/releases.ts:181`
+
+An exported page carries its day, rendered once, and links to where its earlier days are read
+
+- Version: `0.9.0`
+- Released on: 10 December 2026
+- Fingerprint: `ae366e3009596b66`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)

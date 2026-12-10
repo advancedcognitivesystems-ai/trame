@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:766, never the way at line 766), known.get(number)?.head (src/repository.ts:766, never the way at line 766), !read?.open (src/repository.ts:769, never the way at line 769) | [Pull requests kept in memory](#PullRequestsInMemory) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:423, never the way at line 423) | [A repository kept in memory](#RepositoryInMemory) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:767, never the way at line 767), known.get(number)?.head (src/repository.ts:767, never the way at line 767), !read?.open (src/repository.ts:770, never the way at line 770) | [Pull requests kept in memory](#PullRequestsInMemory) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:424, never the way at line 424) | [A repository kept in memory](#RepositoryInMemory) | to be assigned |  |
 
 ## Standards
 
@@ -17,7 +17,7 @@
 
 ### Git's command line
 
-`GitCommandLine` · `src/repository.ts:466`
+`GitCommandLine` · `src/repository.ts:467`
 
 The commands that say which branch is checked out, push it and follow it, fetch another and list the files that differ since the two parted.
 
@@ -51,7 +51,7 @@ Source: Git manual: git (--version), git-rev-parse (--abbrev-ref), git-push (--s
 
 ### GitHub's ways of asking a merge once it holds
 
-`GitHubAutoMerge` · `src/repository.ts:663`
+`GitHubAutoMerge` · `src/repository.ts:664`
 
 GitHub's command line asks it by GraphQL (enablePullRequestAutoMerge); a session of Claude Code reaches GitHub through a proxy that refuses GraphQL and offers a route of its own, PUT on the pull request's ccr/auto_merge, as it says when GraphQL is called.
 
@@ -73,11 +73,32 @@ Source: GitHub CLI manual: gh pr merge (--auto, --merge, --squash, --rebase, --r
 - Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
 - Used by: [The automatic merge, by GitHub's command line](#AutoMergeByGitHubCli), [The automatic merge, in a session of Claude Code](#AutoMergeInAClaudeSession)
 
+<a id="GitHubCommitsOfAPath"></a>
+
+### GitHub's history of a path
+
+`GitHubCommitsOfAPath` · `src/repository.ts:964`
+
+GitHub's site shows the commits of a branch that changed a path (the history of a file or a directory), each a link to the repository as that commit left it.
+
+Source: GitHub Docs, Differences between commit views (the history of a file or directory: the commits of a branch that changed it) · `https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/differences-between-commit-views`
+
+| Constant | Value | Meaning |
+|---|---|---|
+| `site` | `https://github.com` | GitHub's site, before the repository's owner and name |
+| `name` | `GitHub` | What the place is called |
+| `commits` | `commits` | After the repository, before the branch: the commits of the branch |
+| `separator` | `/` | Between the steps of an address |
+
+- Maintained by: trame
+- Serves: [A published value is cited, not copied](product.md#CitedNotCopied)
+- Used by: [A project's history on GitHub](#HistoryOnGitHub)
+
 <a id="GitHubPagesSite"></a>
 
 ### A site on GitHub Pages
 
-`GitHubPagesSite` · `src/repository.ts:809`
+`GitHubPagesSite` · `src/repository.ts:810`
 
 What GitHub Pages serves a directory of a site by: the file it opens when an address names the directory.
 
@@ -95,7 +116,7 @@ Source: GitHub Docs, Creating a GitHub Pages site: the entry file (index.html) a
 
 ### GitHub's API for pull requests
 
-`GitHubPullRequestsApi` · `src/repository.ts:603`
+`GitHubPullRequestsApi` · `src/repository.ts:604`
 
 The calls that list the pull requests a branch has open, open one, and what GitHub answers of it.
 
@@ -144,7 +165,7 @@ Source: GitHub REST API: Pulls (List pull requests: head, state; Create a pull r
 
 ### GitHub's API for a repository
 
-`GitHubRepositoryApi` · `src/repository.ts:301`
+`GitHubRepositoryApi` · `src/repository.ts:302`
 
 The calls and the words that set a repository: its merge methods, automatic merges and merged branches deleted, its rulesets (a branch, the rules that protect it: no deletion, no rewriting, a pull request, the status checks required), the rules in force on a branch, its pages built by a workflow; and GitHub's command line, which makes the calls with the token of whoever runs it.
 
@@ -219,7 +240,7 @@ Source: GitHub REST API: Repositories (Get, Update a repository), Rules (Get rul
 
 ### GitHub's runs and attestations
 
-`GitHubRunsCli` · `src/repository.ts:866`
+`GitHubRunsCli` · `src/repository.ts:867`
 
 The commands that download the artefacts of a run, each into a directory named after it, and verify a file's attestation for a repository (Sigstore, GitHub's artifact attestations).
 
@@ -248,7 +269,7 @@ Source: GitHub CLI manual: gh run download (--repo, --pattern, --dir); gh attest
 
 ### The parts of an environment
 
-`EnvironmentParts` · `src/repository.ts:212`
+`EnvironmentParts` · `src/repository.ts:213`
 
 What an environment read back is compared on, each with what it says.
 
@@ -267,7 +288,7 @@ What an environment read back is compared on, each with what it says.
 
 ### Where an identity is kept
 
-`IdentityPlaces` · `src/repository.ts:257`
+`IdentityPlaces` · `src/repository.ts:258`
 
 The places an actor of the graph is known elsewhere, as its identities name them (libs/team: a person's login on GitHub): what a program reads to name a person to a platform.
 
@@ -283,7 +304,7 @@ The places an actor of the graph is known elsewhere, as its identities name them
 
 ### How GitHub merges a pull request
 
-`MergeMethods` · `src/repository.ts:30`
+`MergeMethods` · `src/repository.ts:31`
 
 A merge commit keeps each commit of the branch (a generation is a commit); squashed, the branch is one commit; rebased, its commits are replayed on the main branch.
 
@@ -302,7 +323,7 @@ A merge commit keeps each commit of the branch (a generation is a commit); squas
 
 ### The parts of a repository's settings
 
-`RepositoryParts` · `src/repository.ts:140`
+`RepositoryParts` · `src/repository.ts:141`
 
 What a repository read back is compared on, each with what it says.
 
@@ -328,7 +349,7 @@ What a repository read back is compared on, each with what it says.
 
 ### The artefact that keeps a shipment's evidence
 
-`EvidenceArtefacts` · `src/repository.ts:824`
+`EvidenceArtefacts` · `src/repository.ts:825`
 
 On GitHub, a workflow keeps the evidence of a shipment in an artefact named after the shipment, then the joint, then the word: what a stage after it downloads, what bring-back brings back (D2). ci's writer names them so.
 
@@ -348,11 +369,33 @@ Decides 1 branch of the code:
 
 ## Architecture decisions
 
+<a id="HistoryWhereTheRepositoryKeepsIt"></a>
+
+### A page carries its day; its history is where the repository keeps it
+
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:995` · status: **held**
+
+An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
+
+Context: An exported page carried each date its graph changes at and the last days something was given, each compiled and packed: Trame's reached 20 MB, more than a hosted page holds. A repository already keeps each of those days whole: a commit keeps the documents and the graph as they were.
+
+Consequences: Each add-on of EarlierVersions a project chooses gives a place the page links to. On GitHub, HistoryOnGitHub gives the commits of the project's branch that changed its documents, from where the project says it is (PlaceOnGitHubSettings). Another forge is one more add-on.
+
+| Rejected | Why |
+|---|---|
+| Every date packed in the page | the page grows with the history, and compiles the graph again at each date it carries |
+| Each day's documents published beside the page | a second store of what the repository already keeps |
+
+- Decided by: trame
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Applied by: [Where the earlier versions are read](tooling.md#EarlierVersions), [Where a project is on GitHub](#PlaceOnGitHubSettings), [A project's history on GitHub](#HistoryOnGitHub)
+- Adopted by: [An exported page carries its day](../.trame/commands/docs/commands.md#ExportedForItsDay)
+
 <a id="MergingAsStrategies"></a>
 
 ### How a pull request merges is a strategy
 
-`MergingAsStrategies` · `src/repository.ts:87` · status: **held**
+`MergingAsStrategies` · `src/repository.ts:88` · status: **held**
 
 Three ways of merging, each a strategy of one port, which a project chooses where its commands and its workflows are written: the command that opens a pull request and the writer of its workflow ask the way, never a word for it.
 
@@ -372,7 +415,7 @@ Consequences: The port Merging answers whether a person merges a pull request, g
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:790` · status: **held**
+`RepositoryThroughItsApi` · `src/repository.ts:791` · status: **held**
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -393,7 +436,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:929` · status: **held**
+`RunsBroughtBack` · `src/repository.ts:930` · status: **held**
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -416,7 +459,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### The automatic merge
 
-`AutoMerge` · `src/repository.ts:655`
+`AutoMerge` · `src/repository.ts:656`
 
 How GitHub is asked to merge a pull request once it holds: by its command line where GitHub's GraphQL is reached, by a route of the proxy in a session of Claude Code.
 
@@ -454,7 +497,7 @@ How GitHub is asked to merge a pull request once it holds: by its command line w
 
 ### The branches
 
-`Branches` · `src/repository.ts:453`
+`Branches` · `src/repository.ts:454`
 
 The branch a person works on in the repository: which it is, pushed, and what it changes against another.
 
@@ -513,7 +556,7 @@ Decides 15 branches of the code:
 
 ### The branches a scenario keeps
 
-`BranchesKept` · `src/repository.ts:514`
+`BranchesKept` · `src/repository.ts:515`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -544,7 +587,7 @@ Decides 15 branches of the code:
 
 ### How a pull request is merged
 
-`Merging` · `src/repository.ts:51`
+`Merging` · `src/repository.ts:52`
 
 Once the checks a repository requires hold, by a person, or by GitHub once someone asked it to, or so unless it changes what people decided (a lock of the repository's projects), which a person then merges. A way of doing: its strategies are std's, a project chooses one (std 0.44.0; a word of ci's MergeWays until then).
 
@@ -558,7 +601,7 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 | [Local](../.trame/commands/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging) |
 | [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
-| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | [Merged once it holds, unless people decided](#MergedUnlessDecided) | [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging) |
 | [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
 | [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
 | [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
@@ -574,11 +617,45 @@ Once the checks a repository requires hold, by a person, or by GitHub once someo
 - Implemented by: [Merged by a person](#MergedByAPerson), [Merged once it holds, unless people decided](#MergedUnlessDecided), [Merged when it holds](#MergedWhenItHolds)
 - Applies: [How a pull request merges is a strategy](#MergingAsStrategies)
 
+<a id="PlaceOnGitHubSettings"></a>
+
+### Where a project is on GitHub
+
+`PlaceOnGitHubSettings` · `src/repository.ts:957`
+
+What a project decides when its history is read on GitHub: its repository, the branch its versions merge into, the directory of its documents in the repository.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | [Where the small project is on GitHub](../.trame/commands/docs/scenarios.md#SmallProjectOnGitHub) | [Where the small project is, on GitHub](../.trame/commands/docs/scenarios.md#TheSmallProjectPlaced) |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
+| [Test](scenarios.md#Test) | [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Implemented by: [Where the small project is on GitHub](../.trame/commands/docs/scenarios.md#SmallProjectOnGitHub), [Where the scenarios' project is on GitHub](scenarios.md#ScenarioPlaceOnGitHub)
+- Used by: [A project's history on GitHub](#HistoryOnGitHub)
+- Applies: [A page carries its day; its history is where the repository keeps it](#HistoryWhereTheRepositoryKeepsIt)
+
 <a id="PullRequests"></a>
 
 ### Pull requests
 
-`PullRequests` · `src/repository.ts:590`
+`PullRequests` · `src/repository.ts:591`
 
 The pull requests of a repository on GitHub: the one a branch has open, one opened, merged once it holds.
 
@@ -638,7 +715,7 @@ Decides 13 branches of the code:
 
 ### The pull requests a scenario keeps
 
-`PullRequestsKept` · `src/repository.ts:729`
+`PullRequestsKept` · `src/repository.ts:730`
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -669,7 +746,7 @@ Decides 13 branches of the code:
 
 ### A repository on GitHub
 
-`RepositoryApi` · `src/repository.ts:286`
+`RepositoryApi` · `src/repository.ts:287`
 
 Applies a project's settings to a repository and reads them back, with the rights of whoever asks: only an administrator of the repository may apply them; whoever may push to it may read them.
 
@@ -711,7 +788,7 @@ Applies a project's settings to a repository and reads them back, with the right
 
 ### The repositories a scenario keeps
 
-`RepositoryKept` · `src/repository.ts:394`
+`RepositoryKept` · `src/repository.ts:395`
 
 What a scenario sets of a repository kept in memory, and the settings applied to it.
 
@@ -745,7 +822,7 @@ What a scenario sets of a repository kept in memory, and the settings applied to
 
 ### The runs of a repository
 
-`Runs` · `src/repository.ts:859`
+`Runs` · `src/repository.ts:860`
 
 What a run of a workflow kept, and whether GitHub attests that each file was made by the repository's workflows.
 
@@ -789,7 +866,7 @@ Decides 2 branches of the code:
 
 ### The runs a scenario keeps
 
-`RunsKept` · `src/repository.ts:906`
+`RunsKept` · `src/repository.ts:907`
 
 What a scenario sets of a run kept in memory.
 
@@ -825,7 +902,7 @@ What a scenario sets of a run kept in memory.
 
 ### Branches kept in memory
 
-`BranchesInMemory` · `src/repository.ts:520` · status: **held**
+`BranchesInMemory` · `src/repository.ts:521` · status: **held**
 
 In a scenario, the branch checked out and what it changes are as the scenario sets them; a push is kept.
 
@@ -840,7 +917,7 @@ In a scenario, the branch checked out and what it changes are as the scenario se
 
 ### An environment compared with its settings
 
-`EnvironmentCompared` · `src/repository.ts:235` · status: **held**
+`EnvironmentCompared` · `src/repository.ts:236` · status: **held**
 
 The parts of an environment read back that do not hold as decided: it exists, the same reviewers in any order, and the one branch decided. Nothing when it holds them all.
 
@@ -858,11 +935,28 @@ The scenarios run 4 of the 4 branches they measure each way.
 - Verified by: [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps)
 - Used by: [An environment kept in memory](scenarios.md#EnvironmentInMemoryKeeps)
 
+<a id="HistoryOnGitHub"></a>
+
+### A project's history on GitHub
+
+`HistoryOnGitHub` · `src/repository.ts:982` · status: **held**
+
+The place an exported page links to for its earlier days and versions: the commits of the project's branch that changed its documents, on GitHub's site.
+
+- Owner: trame
+- Parameters: `place` ← [Where a project is on GitHub](#PlaceOnGitHubSettings) · `github` ← [GitHub's history of a path](#GitHubCommitsOfAPath)
+- Body: inline, in the declaration
+- Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
+- Implements: [Where the earlier versions are read](tooling.md#EarlierVersions)
+- Chosen by: [The small project's history, on GitHub](../.trame/commands/docs/scenarios.md#HistoryOfTheSmallProject), [The scenarios' history, on GitHub](scenarios.md#HistoryOfTheScenarios)
+- Verified by: [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [A project's history on GitHub](scenarios.md#HistoryOnGitHubPlayed)
+- Applies: [A page carries its day; its history is where the repository keeps it](#HistoryWhereTheRepositoryKeepsIt)
+
 <a id="MergedByAPerson"></a>
 
 ### Merged by a person
 
-`MergedByAPerson` · `src/repository.ts:57` · status: **held**
+`MergedByAPerson` · `src/repository.ts:58` · status: **held**
 
 A person merges each pull request; a workflow keeps GitHub from merging it, always.
 
@@ -878,7 +972,7 @@ A person merges each pull request; a workflow keeps GitHub from merging it, alwa
 
 ### Merged once it holds, unless people decided
 
-`MergedUnlessDecided` · `src/repository.ts:76` · status: **held**
+`MergedUnlessDecided` · `src/repository.ts:77` · status: **held**
 
 GitHub merges a pull request once it holds, unless it changes what people decided: a person merges it then, and a workflow keeps GitHub from merging it when a lock changed.
 
@@ -887,7 +981,7 @@ GitHub merges a pull request once it holds, unless it changes what people decide
 - Body: inline, in the declaration
 - Serves: [Ports of the platform, realized once](product.md#RealizedOnce)
 - Implements: [How a pull request is merged](#Merging)
-- Chosen by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
+- Chosen by: [Merged once it holds, unless people decided](../.trame/ci/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/commands/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/documents/docs/sdlc.md#OurWayOfMerging), [Merged once it holds, unless people decided](../.trame/judgment/docs/sdlc.md#OurWayOfMerging), [In memory](scenarios.md#InMemory), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging)
 - Applies: [How a pull request merges is a strategy](#MergingAsStrategies)
 - Verified by: [Merged unless people decided, played](scenarios.md#MergedUnlessDecidedPlayed)
 
@@ -895,7 +989,7 @@ GitHub merges a pull request once it holds, unless it changes what people decide
 
 ### Merged when it holds
 
-`MergedWhenItHolds` · `src/repository.ts:66` · status: **held**
+`MergedWhenItHolds` · `src/repository.ts:67` · status: **held**
 
 GitHub merges a pull request once it holds, when someone asked it to; nothing keeps it from doing so.
 
@@ -911,7 +1005,7 @@ GitHub merges a pull request once it holds, when someone asked it to; nothing ke
 
 ### Pull requests kept in memory
 
-`PullRequestsInMemory` · `src/repository.ts:738` · status: **held**
+`PullRequestsInMemory` · `src/repository.ts:739` · status: **held**
 
 In a scenario, a pull request opened is numbered after those opened before it, its address the path of its call; one open from a branch is found; a merge asked, or made, is kept. A branch's last commit is named as the branch, and the checks run on it are those the scenario says; a pull request changes the files its branch changes, as the scenario says them too.
 
@@ -933,7 +1027,7 @@ The scenarios run 1 of the 4 branches they measure each way.
 
 ### A repository compared with its settings
 
-`RepositoryCompared` · `src/repository.ts:170` · status: **held**
+`RepositoryCompared` · `src/repository.ts:171` · status: **held**
 
 The parts of the settings a repository read back does not hold: it offers the one method decided and no other, the automatic merge and the deletion of merged branches as decided, its branch protected, as many approvals, the same checks in any order, up to date as decided, and its pages as decided when they were read. Nothing when it holds them all.
 
@@ -955,7 +1049,7 @@ The scenarios run 3 of the 3 branches they measure each way.
 
 ### A repository kept in memory
 
-`RepositoryInMemory` · `src/repository.ts:403` · status: **held**
+`RepositoryInMemory` · `src/repository.ts:404` · status: **held**
 
 In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said, the pages as said; reading gives back what the repository is, protected by nothing until something was applied or set, its pages only when asked; an environment set is read back as set, none before.
 
@@ -977,7 +1071,7 @@ The scenarios run 1 of the 2 branches they measure each way.
 
 ### Runs kept in memory
 
-`RunsInMemory` · `src/repository.ts:912` · status: **held**
+`RunsInMemory` · `src/repository.ts:913` · status: **held**
 
 In a scenario, a run kept what the scenario says it kept; a run never kept cannot be read.
 
@@ -995,7 +1089,7 @@ In a scenario, a run kept what the scenario says it kept; a run never kept canno
 
 ### The automatic merge, by GitHub's command line
 
-`AutoMergeByGitHubCli` · `src/repository.ts:696`
+`AutoMergeByGitHubCli` · `src/repository.ts:697`
 
 gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of whoever runs it.
 
@@ -1012,7 +1106,7 @@ gh pr merge --auto, by the method decided: GitHub's GraphQL, with the token of w
 
 ### The automatic merge, in a session of Claude Code
 
-`AutoMergeInAClaudeSession` · `src/repository.ts:706`
+`AutoMergeInAClaudeSession` · `src/repository.ts:707`
 
 The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_merge, with the method decided.
 
@@ -1025,7 +1119,7 @@ The route of the session's proxy, by gh api: PUT on the pull request's ccr/auto_
 
 ### Git's branches
 
-`GitCliBranches` · `src/repository.ts:497`
+`GitCliBranches` · `src/repository.ts:498`
 
 Asks Git, in the directory the program runs in: the branch checked out, pushed to its remote, the files it changes since it parted from another as the remote has it.
 
@@ -1043,7 +1137,7 @@ Asks Git, in the directory the program runs in: the branch checked out, pushed t
 
 ### GitHub's pull requests, by its command line
 
-`GitHubCliPullRequests` · `src/repository.ts:686`
+`GitHubCliPullRequests` · `src/repository.ts:687`
 
 Lists the pull requests a branch has open and opens one by gh api (REST), with the token of whoever runs it; asks the merge once it holds through the automatic merge chosen where it runs.
 
@@ -1061,7 +1155,7 @@ Lists the pull requests a branch has open and opens one by gh api (REST), with t
 
 ### GitHub's command line
 
-`GitHubCliRepository` · `src/repository.ts:376`
+`GitHubCliRepository` · `src/repository.ts:377`
 
 Applies the settings by gh api, with the token of whoever runs it: the merge methods, the automatic merge and the deletion of merged branches; the ruleset named after the branch, created or replaced, whose rule of pull requests asks nothing but the approvals decided (GitHub's defaults otherwise); the pages built by a workflow, created or replaced. Reads back the repository, the rules in force on the branch, and its pages when asked. A call that fails stops what applies, and is answered.
 
@@ -1080,7 +1174,7 @@ Applies the settings by gh api, with the token of whoever runs it: the merge met
 
 ### GitHub's command line, for runs
 
-`GitHubCliRuns` · `src/repository.ts:891`
+`GitHubCliRuns` · `src/repository.ts:892`
 
 Downloads the artefacts of a run that keep evidence (any name, then the joint and the word) into a directory of its own, verifies each distinct content once (std 0.41.0),, in the machine's temporary directory, reads each file, verifies each file's attestation for the repository, then removes the directory.
 

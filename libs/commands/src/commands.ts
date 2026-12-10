@@ -14,7 +14,9 @@ import { entryPoint, command } from "#trame/kinds/entry-point"
 import { fn } from "#trame/kinds/function"
 import { catalog } from "#trame/kinds/catalog"
 import { decision } from "#trame/kinds/decision"
-import { ProgramCommands, Files } from "#std/tooling"
+import { adr } from "#trame/kinds/adr"
+import { HistoryWhereTheRepositoryKeepsIt } from "#std/repository"
+import { ProgramCommands, Files, EarlierVersions } from "#std/tooling"
 import { TheProject } from "#std/engine"
 import { Anyone } from "#std/access"
 import { ExitStatus } from "#std/system"
@@ -106,8 +108,8 @@ export const CommandWords = catalog({
         `${condition} (${file}:${line}): ${never ? "never run" : [...(left.length ? [`never the way at line ${left.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", ")}`,
       /** What a snapshot wrote, and the day of the graph it took. */
       snapshotTaken: (date: string, files: readonly string[]) => `snapshot of ${date} · written: ${files.join(", ")}`,
-      /** What an export wrote: how many dates its page offers, and where it went (0.5.0). */
-      exported: (dates: number, file: string) => `export · ${plural(dates, { one: "date", other: "dates" })} · written: ${file}`,
+      /** What an export wrote: the day its page carries, and where it went (0.9.0). */
+      exported: (day: string, file: string) => `export of ${day} · written: ${file}`,
       // What trame dev prints while it follows the project (0.5.0, the engine's before).
       listening: (program: string, address: string, date: string) => `${program} dev · ${address} · graph of ${date}`,
       /** What the stream of compilations says first, as a comment. */
@@ -278,6 +280,18 @@ export const SameAsToday = fn({
 })
 
 /**
+ * The graph rendered for a page
+ * The project at its day as a page receives it, each document rendered for files, for the terminal and for the page, by
+ * libs/documents in each audience's syntax: what trame payload answers, and what an exported page carries (0.9.0).
+ */
+export const RenderedPayload = fn({
+  owner: "trame",
+  serves: [WrittenOnce],
+  deps: { written: FileRendering, printed: TerminalRendering, page: PageRendering },
+  body: code.file<typeof import("./code/rendered-payload").default>("./code/rendered-payload.ts"),
+})
+
+/**
  * The port of trame dev
  * Where the page of trame dev is served on the machine, unless the line says another.
  */
@@ -307,15 +321,15 @@ export const Payload = entryPoint({
       { name: "history", meaning: "with --all, the last days something was given too" },
     ],
   }),
-  deps: { project: TheProject, written: FileRendering, printed: TerminalRendering, page: PageRendering, same: SameAsToday, exit: ExitStatus },
+  deps: { project: TheProject, rendered: RenderedPayload, same: SameAsToday, exit: ExitStatus },
   body: code.file("./code/payload.ts"),
 })
 
 /**
  * Export
- * trame export [file] [--fragment]: a page a browser opens as it is, the project compiled at each date it offers (in a
- * fresh process, with its history), packed in it; its program the engine's, bundled. Without a skeleton with
- * --fragment, for a host that gives its own.
+ * trame export [file] [--fragment]: a page a browser opens as it is, the project at the day its line says packed in it
+ * (since 0.9.0, that day only), with a link to each place its earlier days and versions are read at, as the project's
+ * choice says; its program the engine's, bundled. Without a skeleton with --fragment, for a host that gives its own.
  */
 export const Export = entryPoint({
   owner: "trame",
@@ -326,8 +340,29 @@ export const Export = entryPoint({
     arguments: [{ name: "file", meaning: "where the page goes, from the project's root (the layout's page by default)", optional: true }],
     options: [{ name: "fragment", meaning: "without the skeleton of a document, for a host that gives its own" }],
   }),
-  deps: { project: TheProject, files: Files, page: Page, packing: GraphPacking, say: CommandWords, exit: ExitStatus },
+  deps: {
+    project: TheProject, files: Files, page: Page, packing: GraphPacking, rendered: RenderedPayload, earlier: EarlierVersions, clock: TheClock,
+    say: CommandWords, exit: ExitStatus,
+  },
   body: code.file("./code/export.ts"),
+})
+
+/**
+ * An exported page carries its day
+ * An exported page carries the project at the day its line says, and links to where its earlier days and versions are
+ * read (0.9.0); trame dev, on a machine, still offers every date the graph changes at.
+ */
+export const ExportedForItsDay = adr({
+  owner: "trame",
+  context: "An exported page carried each date its graph changes at and the last days something was given, each compiled in a fresh process of the engine and packed: Trame's reached 20 MB, more than a hosted page holds.",
+  consequences: "trame export renders the project of the command at its day, once (RenderedPayload, which trame payload uses too), and the page links to each place an add-on of std's EarlierVersions gives, as the project chooses. A page made for every date is trame dev's, on a machine.",
+  rejected: {
+    "Every date packed in the page": "the page grows with the history, and compiles the graph again at each date it carries",
+    "Fewer documents on each date": "a day of history already carried only its documents and figures, and the page still weighed more than a host takes",
+  },
+  serves: [WrittenOnce],
+  adopts: [HistoryWhereTheRepositoryKeepsIt],
+  appliedBy: [Export, RenderedPayload],
 })
 
 /**
@@ -347,7 +382,7 @@ export const Dev = entryPoint({
   }),
   deps: {
     project: TheProject, page: Page, rendering: PageRendering, differences: PayloadDifferences, service: DevService, port: DevPort, debounce: DevDebounce,
-    server: HttpServing, waiting: Waiting, clock: TheClock, printing: LinesPrinted, http: Http, media: MediaTypes, events: ServerSentEvents,
+    earlier: EarlierVersions, server: HttpServing, waiting: Waiting, clock: TheClock, printing: LinesPrinted, http: Http, media: MediaTypes, events: ServerSentEvents,
     node: NodeEvents, uri: Uri, codeLines: CodeLines, dates: Dates, lists: Lists, language: DocumentLanguage, file: TextFile,
     say: CommandWords, exit: ExitStatus, counts: Counts, sequences: Sequences, texts: Texts,
   },

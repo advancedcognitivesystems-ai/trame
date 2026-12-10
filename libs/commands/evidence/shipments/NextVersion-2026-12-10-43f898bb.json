@@ -1,0 +1,623 @@
+{
+  "shipment": "sdlc.NextVersion",
+  "title": "The next version",
+  "target": "version",
+  "at": "2026-12-10",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.TheLibrary",
+      "path": "src",
+      "fingerprint": "20221ef2f6d4c04813c20eabb9f4f1cc0cc6f7a307c7a0a0f9d716dcc51cfb1e"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-26",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "440585b54dad37fd83f2a6a529523e8b4bd6eff94a1fc4bd17f7b483ba28d312",
+          "code": "1d3a6aae",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "aeca17a58384a824",
+          "seal": "8304db77424d01350aa3fab541c24ddce7bcaf6018fc9821da2b2054a5b011a6"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-26",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "440585b54dad37fd83f2a6a529523e8b4bd6eff94a1fc4bd17f7b483ba28d312",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "14c33ea862095306a13d3c15bd427ea6a870560f7c85152c487d0cb5760ce8c5"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-26",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "746135fa4d552f3bc78aa9b66bcf670dab72b3ddc48006f3417603a8cacf262d",
+          "code": "d34bdad7",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "9cff45e26ccf7a54",
+          "seal": "da4c64bdd786a4c182776c2e58eef062afbc010508127877e0dc848692c386cd"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-26",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "746135fa4d552f3bc78aa9b66bcf670dab72b3ddc48006f3417603a8cacf262d",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "e82d0525d8f48cb82674292618947cea343922fb317c439c9c9eda6d3832f173"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-27",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "5dc07eaab63380ad10699314ed08bfa00d0ec47fbe4fb7345f4f7e71a29951df",
+          "code": "bf3a7dd0",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "203a6308a3ce37b3",
+          "seal": "d46017d00a6ce3aa542d94efd8e2f504273dfc7e535e223b42be2da9ea79209c"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-27",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "5dc07eaab63380ad10699314ed08bfa00d0ec47fbe4fb7345f4f7e71a29951df",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "b63e2146cb4bd4f5cd36b4fcaa33f0eb1fad2865ba3b57febd9a76d8227de263"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-27",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "a4e1cc90fe250c32b1af4c5dea86f06c82228e98eef4c9e01a8977583efc0be0",
+          "code": "aea518b9",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "758896ce908b9ecb",
+          "seal": "b9c4c26f9934d549516618c4ead2496875f36d09e31d2b1341e30e5f3e74a788"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-27",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "a4e1cc90fe250c32b1af4c5dea86f06c82228e98eef4c9e01a8977583efc0be0",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "b9982172913721382f1446fee757b690ebd7c499bf0092b98245004d501a9395"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-27",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "d586dda211403d3ff1b173456e0c7c5ce30b81b49b78b023bbbf32cb0ac14d40",
+          "code": "53ae97b7",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "183aaa0b0fdcf54d",
+          "seal": "bb9e7856aac3fe1927e14fac875aadb95a84d49c7906a6eb72710cb75585e70a"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-27",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "d586dda211403d3ff1b173456e0c7c5ce30b81b49b78b023bbbf32cb0ac14d40",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "e1383580790f2f20a8083512477b98798b4e9fa08055978548cd4279a0ff2aa1"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-28",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "a6a26f8a30102e2b1810a09f81fb937520968a4f006c8885611bdfadfd4808d2",
+          "code": "b2f668db",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "cbca529b66a70907",
+          "seal": "87ea920f816243f461129415a0c2563dfee880d89d406bda5626f86e23a73703"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-28",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "a6a26f8a30102e2b1810a09f81fb937520968a4f006c8885611bdfadfd4808d2",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "8661d76da9d9a8577bbcd01402682d1d05969fdf7b2d870af2abc03a5fe5ca36"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-28",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "499f401869755262dd693c8247ababdc8f3d43906fc7f31de9d6d01f70022053",
+          "code": "b91e23e0",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "83cf5a92876512a0",
+          "seal": "67e94e486dee69d5fcab2cef79007c28fa08bc53d3c7a1bb262a61209acf8d54"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-28",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "499f401869755262dd693c8247ababdc8f3d43906fc7f31de9d6d01f70022053",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "b328869ea754cc7cc372ffb0700e479e1c5cb266c5d91bb9277a4afd0ff53664"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-29",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "018eb052530825f1f8f8bdb290451fd84ca26668f5c6e52db4d80c5037a86e11",
+          "code": "a056cdbb",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "36dd079f7604cf31",
+          "seal": "365480c1fa2b2b311fd58adb810288f3d65e0203b3d7c9c5451464c43279fb42"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-29",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "018eb052530825f1f8f8bdb290451fd84ca26668f5c6e52db4d80c5037a86e11",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "c908ad4082df93980564e30128a53e2a44f73c9ec45a63b1cf5b767605e5cf40"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-29",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "da8ab1776da522147522d0bbaaf52c1fd06636e243382f48c8e5fae27a0e3c54",
+          "code": "a15adc32",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "36dd079f7604cf31",
+          "seal": "cc98d8f7ae57f2d4ea65b831cca7924705ee8bf49e72e1faf6c361a91f6c1541"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-11-29",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "da8ab1776da522147522d0bbaaf52c1fd06636e243382f48c8e5fae27a0e3c54",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "5ee82b1438cadf08a56d8e789a8d1e9056ff1bc59e5b093eaa1b5c6ff47d59fd"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-01",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "96f2763e6fd52cf80b1568d8685d39d2170c334e00cd090d5ebf4f01490eaf67",
+          "code": "9b2feafe",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "315b166e5b271d61",
+          "seal": "60d323535fbc49df882ca62ab88cc2d51d31e69795710c2d24fbf10c5dac4e19"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-01",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "96f2763e6fd52cf80b1568d8685d39d2170c334e00cd090d5ebf4f01490eaf67",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "7178ff9fd92f74bdeac0048e4b58d512d976770a48eaf92fd2120ce024f03880"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-04",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "8607b4abc07da05caade51e1c43f4e4626151fba5530f5c9ad630f5d1a38f373",
+          "code": "c0f18267",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "09e292b699f6f01b",
+          "seal": "a027da03add7f8e96fa8dc716bdf9963662b5083c821c37808ddc4b3fe482b87"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-04",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "8607b4abc07da05caade51e1c43f4e4626151fba5530f5c9ad630f5d1a38f373",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "bcd252d04ce33becb2881f1d99d404d05dbe9fe5ebd69753f5cf7a2d8544bfb3"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-09",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "4abf6e62fe21694277bd4b2e529888a36e34c3f186a61bb17ea4987bfbe2a933",
+          "code": "03b517ff",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "e7cdb10ad078e8f1",
+          "seal": "43305dbf5b676f9ad6139d0ae83c8aff15cbe0b7f13c7bdd0fa08b8527238b9d"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-09",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "4abf6e62fe21694277bd4b2e529888a36e34c3f186a61bb17ea4987bfbe2a933",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "7d6dc5c1b600bcda49c073953c1d06cc2ca99c9d127767fb7287d3f11dd08549"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "67ceb957d0b750118ed3d9b064a77f37e166dfc63e8c28e560f26b0baea0f158",
+          "code": "e8303cb6",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "e7cdb10ad078e8f1",
+          "seal": "0984598a6ba92b36c7298b013905889e711da6fb67291006aad62be72649fbc1"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "67ceb957d0b750118ed3d9b064a77f37e166dfc63e8c28e560f26b0baea0f158",
+          "subject": "sdlc.NextVersion",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "bccbb5f05e071db36e73b6467022ab1d7221976accdb8ae8661bda8e64d4aa4d"
+        },
+        {
+          "node": "sdlc.TheLibrary",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "20221ef2f6d4c04813c20eabb9f4f1cc0cc6f7a307c7a0a0f9d716dcc51cfb1e",
+          "code": "c7361d8a",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "332c1eaf373f29a5",
+          "seal": "dc97dec5ddd4fcfe6a9f781f19c112e642e24ef4ab09be7cdb4be9f9f7e8a155"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.BuildWritesTheDocuments",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Build",
+      "outcome": [
+        {
+          "name": "A build writes each document a view writes as a file, in the syntax of files, with where each card is",
+          "status": "passed"
+        },
+        {
+          "name": "A build writes graph.json and snapshot.json as the engine gives them",
+          "status": "passed"
+        },
+        {
+          "name": "A build prints the summary in the syntax of the terminal, then names the files it wrote",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.PlanAfterTheSameBuild",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.BuildComparison",
+      "outcome": [
+        {
+          "name": "Against the graph a build of the same day wrote, the plan counts nothing and says nothing changes",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.PlanSaysWhatChanges",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.BuildComparison",
+      "outcome": [
+        {
+          "name": "The plan names Ada, which the last build did not have, and counts it in its first line",
+          "status": "passed"
+        },
+        {
+          "name": "The plan names the status of A greeting is short, which the last build did not give",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.CoverageOfTheSmallProject",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Coverage",
+      "outcome": [
+        {
+          "name": "trame coverage without --by is refused: a measure is someone's evidence",
+          "status": "passed"
+        },
+        {
+          "name": "With --by, the small project is measured, then recorded as the project at hand records it: in a scenario, nowhere, which the command says",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.DevServesThePage",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Dev",
+      "outcome": [
+        {
+          "name": "trame dev serves the page, titled by the project, and the graph as it compiled it",
+          "status": "passed"
+        },
+        {
+          "name": "trame dev opens a stream of compilations, which says first who follows the project",
+          "status": "passed"
+        },
+        {
+          "name": "An amendment the page posts is answered as the engine prepares it",
+          "status": "passed"
+        },
+        {
+          "name": "Evidence the page gives is answered as the engine records it",
+          "status": "passed"
+        },
+        {
+          "name": "trame dev says where it listens, what it watches, and when it compiled",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.PageExported",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Export",
+      "outcome": [
+        {
+          "name": "An export writes the page, titled by the project, the graph at its day packed in it, a link to where its earlier days are read, and says the day",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.PayloadOfTheSmallProject",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Payload",
+      "outcome": [
+        {
+          "name": "A payload carries the graph at its day, each document rendered for files, for the terminal and for the page",
+          "status": "passed"
+        },
+        {
+          "name": "With --all, the payload holds the 3 dates a page offers, today's whole, another's documents as today's left to it",
+          "status": "passed"
+        },
+        {
+          "name": "Two payloads alike differ in nothing; a node removed, the difference says so",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.PlanWithoutABuild",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Plan",
+      "outcome": [
+        {
+          "name": "Without graph.json, the plan says there is nothing to compare with, and succeeds",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.SnapshotTaken",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.Snapshot",
+      "outcome": [
+        {
+          "name": "A snapshot writes snapshot.json and the documents of the snapshot's view, then names them with the day",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "scenarios.ViewAnswersItsDocument",
+      "kind": "scenario",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.CodeVerified",
+      "via": "commands.View",
+      "outcome": [
+        {
+          "name": "A view answers the document the engine's view gives, and where each card is when a format asks",
+          "status": "passed"
+        },
+        {
+          "name": "A view the engine cannot give (no view of that name, a view of a node without its node) says why, in the commands' words",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "node": "commands.ExportedForItsDay",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "commands.ExportedForItsDay",
+          "source": "adopted",
+          "fingerprint": "88ec0bdb",
+          "at": "2026-12-10",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "2a7d8f2e1633b72273c1e027ebf707cdb15bc52e0019c780de27ec6f04725692"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "commands.Export"
+    },
+    {
+      "node": "scenarios.PlayedOnARealGraph",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "scenarios.PlayedOnARealGraph",
+          "source": "adopted",
+          "fingerprint": "bff16b86",
+          "at": "2026-11-30",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "7c4973ff66b1f704be49e9d22efd4575cc1ae7d4d9e2d815e67e7874019252ca"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.CompiledByTheEngine"
+    },
+    {
+      "node": "scenarios.WrittenAsAProjectDoes",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "scenarios.WrittenAsAProjectDoes",
+          "source": "adopted",
+          "fingerprint": "dd7e8853",
+          "at": "2026-11-30",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "0f33c55c8796239ef23d58fb64a2bcde63f92d8caddbf0cfa481d79923c5513d"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "scenarios.DocumentsAsFiles"
+    },
+    {
+      "node": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "sdlc.OurWayOfMerging"
+    },
+    {
+      "node": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "taken.TakenFromTheLibraries",
+          "source": "adopted",
+          "fingerprint": "0e132b55",
+          "at": "2026-11-30",
+          "value": 1,
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "42881b62bfa305d99d9a4b0ad1633422f15b23c2d18ddc29e69ab909a0205967"
+        }
+      ],
+      "obligation": "sdlc.DecisionsApplied",
+      "via": "taken.CommandsTaken"
+    }
+  ],
+  "deployed": []
+}

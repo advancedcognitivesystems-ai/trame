@@ -73,7 +73,7 @@ Package · `StandardLibrary`
 
 - Owner: ghalaax
 - Name: std
-- Version: 0.45.0
+- Version: 0.46.1
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -182,7 +182,7 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.8.1
+- Version: 0.9.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
@@ -193,7 +193,7 @@ Package · `documentsLibrary`
 
 - Owner: ghalaax
 - Name: documents
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once
