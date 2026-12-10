@@ -1,14 +1,14 @@
 # Architecture decisions
 
-*The choices that shape the product without being values, in force on 10 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
+*The choices that shape the product without being values, in force on 30 October 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **54 architecture decisions, 47 held by the nodes that apply them**
+> **54 architecture decisions, 45 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
 | [Every branch is classed by what decides it](branches.md#EveryBranchClassed) | **held** | [How a branch is classed](branches.md#BranchClassing), [The branches of code](branches.md#BranchesOfCode), [Which branches are refused](branches.md#BranchesRefused), [What a dependency brings a branch](branches.md#WhatADependencyGives) |
 | [The scenarios run each branch both ways](branches.md#BranchesRunBothWays) | **held** | [How a branch is classed](branches.md#BranchClassing), [Which branches the scenarios run both ways](branches.md#BranchesTested) |
-| [Trame's page, assembled](browser.md#OurPageAssembled) | **held** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
+| [Trame's page, assembled](browser.md#OurPageAssembled) | **unknown** | [The browser runs the page](browser.md#TheBrowserRunsThePage) |
 | [What the scenarios run is measured on demand, and kept as evidence](commands.md#MeasureAsEvidence) | **held** | [Measure what the scenarios run](commands.md#Measure), [A measure in a fresh process](engine.md#FreshMeasure), [A measure recorded](shipping.md#MeasureRecording), [Where measures are kept](shipping.md#MeasureRecords) |
 | [The punctuation is the language's](documents.md#PunctuationOfTheLanguage) | **held** | [Documents written in the library's language](documents.md#DocumentsInOurLanguage), [Language](messages.md#Language) |
 | [The language receives the graph's values](engine.md#TheLanguageReceivesTheGraph) | **held** | [Graph](engine.md#GraphApi), [Views](engine.md#Views) |
@@ -50,7 +50,7 @@
 | [A run is kept while what it reads is as it was](principles.md#RunsKept) | **unknown** | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk) |
 | [Evidence is sealed](principles.md#EvidenceSealed) | **held** | [Evidence sealed by attribution](shipping.md#SealedByAttribution) |
 | [An amendment sits beside the value it changes](principles.md#AmendmentsBesideTheirValue) | **held** | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
-| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | **held** | [What the engine asks the machine](doctor.md#EngineQuestions), [What the machine must also have](sdlc.md#WhatTheMachineMustHave) |
+| [Every question of the machine is an add-on](principles.md#MachineQuestionsAsAddOns) | **unknown** | [What the engine asks the machine](doctor.md#EngineQuestions), [What the machine must also have](sdlc.md#WhatTheMachineMustHave) |
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | **unknown** | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) |
 | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | **unknown** | [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) |
 | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | **unknown** | [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead) |
@@ -112,7 +112,7 @@ Consequences: Every branch records where the code reaches it and where each of i
 
 ### Trame's page, assembled
 
-`OurPageAssembled` · `src/browser.ts:30` · status: **held**
+`OurPageAssembled` · `src/browser.ts:30` · status: **unknown**
 
 Trame assembles the library's page for its environment Browser, as the command line for a machine.
 
@@ -983,7 +983,7 @@ Consequences: Where amendments go is the port Amendments: in the sources now; on
 
 ### Every question of the machine is an add-on
 
-`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **held**
+`MachineQuestionsAsAddOns` · `src/principles.ts:583` · status: **unknown**
 
 What trame doctor asks is answered by add-ons (decided 25 November): the engine's own, chosen in its graph and asked always, then the project's, which a provider's adapter or libs/machine offers and the project chooses.
 

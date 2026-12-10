@@ -2361,3 +2361,18 @@ export const G158 = release({
   differences: "differences.diff",
   assembledBy: G157,
 })
+
+/**
+ * Generation 159
+ */
+export const G159 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g159",
+  date: "2026-12-10",
+  what: "A generation ships with what its scenarios run measured: NextGeneration requires CoverageMeasured, and trame ship gives a check's program in the engine the acts a command of the project has, so the measure is recorded",
+  fingerprint: "e93aa520e95b30cf",
+  language: "shared",
+  archive: "81bee72845596f1c",
+  assembledBy: G158,
+})
