@@ -1,0 +1,1406 @@
+{
+  "at": "2026-12-10",
+  "nodes": [
+    {
+      "id": "packages.commandsLibrary",
+      "kind": "package",
+      "title": "commands",
+      "fields": {
+        "owner": "trame",
+        "packageName": "commands",
+        "version": "0.9.0",
+        "joins": "library",
+        "at": "../commands/releases/0.9.0"
+      }
+    },
+    {
+      "id": "packages.ContinuousIntegration",
+      "kind": "package",
+      "title": "The library of continuous integration",
+      "fields": {
+        "owner": "trame",
+        "packageName": "ci",
+        "version": "0.13.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../../ci/releases/0.13.0"
+      }
+    },
+    {
+      "id": "packages.documentsLibrary",
+      "kind": "package",
+      "title": "documents",
+      "fields": {
+        "owner": "trame",
+        "packageName": "documents",
+        "version": "0.8.0",
+        "joins": "library",
+        "at": "../documents/releases/0.8.0"
+      }
+    },
+    {
+      "id": "packages.Judgment",
+      "kind": "package",
+      "title": "The judgment",
+      "fields": {
+        "owner": "trame",
+        "packageName": "judgment",
+        "version": "0.4.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../judgment/releases/0.4.0"
+      }
+    },
+    {
+      "id": "packages.Language",
+      "kind": "package",
+      "title": "Trame",
+      "fields": {
+        "owner": "trame",
+        "packageName": "trame",
+        "version": "160",
+        "joins": "language",
+        "at": "../../generations/g160"
+      }
+    },
+    {
+      "id": "packages.People",
+      "kind": "package",
+      "title": "The people of the repository",
+      "fields": {
+        "owner": "trame",
+        "packageName": "team",
+        "version": "0.1.0",
+        "joins": "library",
+        "from": "path",
+        "at": "../team/releases/0.1.0"
+      }
+    },
+    {
+      "id": "packages.StandardLibrary",
+      "kind": "package",
+      "title": "std",
+      "fields": {
+        "owner": "trame",
+        "packageName": "std",
+        "version": "0.46.1",
+        "joins": "library",
+        "at": "../../std/releases/0.46.1"
+      }
+    },
+    {
+      "id": "product.SealedAsChosen",
+      "kind": "goal",
+      "title": "Evidence sealed as its project chooses",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "product.VersionsThatHold",
+      "kind": "goal",
+      "title": "Versions that hold",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "releases.R0_1_0",
+      "kind": "release",
+      "title": "Version 0.1.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.1.0",
+        "date": "2026-12-10",
+        "what": "How evidence is sealed, a project's strategy: attribution, and signatures by SSH key, each record saying its way",
+        "fingerprint": "8256c58c0f905112",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "scenarios.EveryWayChecked",
+      "kind": "binding",
+      "title": "Every way checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The engine knows every way: the scenarios check each one."
+      }
+    },
+    {
+      "id": "scenarios.GitsKeyAsTheMachineHasIt",
+      "kind": "scenario",
+      "title": "Git's key, as the machine has it",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "keys": "seals.SigningKeys",
+          "format": "seals.SshSignatureFormat",
+          "said": "scenarios.SealChecksSaid"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.GitsKeyRead",
+      "kind": "binding",
+      "title": "Git's key, read on the machine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "What git says of the key it signs with differs from one machine to the next: the scenario reads it as it is."
+      }
+    },
+    {
+      "id": "scenarios.KeyOfTheScenarios",
+      "kind": "binding",
+      "title": "The key at hand, in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Signing for real takes ssh-keygen and a person's key: the scenarios say which key is at hand."
+      }
+    },
+    {
+      "id": "scenarios.LanguageJudgment",
+      "kind": "binding",
+      "title": "Judged as the language says",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The library raises nothing the language does not."
+      }
+    },
+    {
+      "id": "scenarios.OnTheMachine",
+      "kind": "environment",
+      "title": "On the machine",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.PlayedAsAProjectRuns",
+      "kind": "adr",
+      "title": "Played on what a project runs",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A seal that checks badly counts a forged record: a double of the hashing or of the verification would agree with the scenarios whatever Node.js does.",
+        "consequences": "The scenarios hash and verify for real; the signature they check is a sample ssh-keygen made once, its key thrown away; the key at hand is the one a scenario gives.",
+        "rejected": {
+          "Signing in the scenarios": "it takes ssh-keygen and a key on the machine that plays them"
+        }
+      }
+    },
+    {
+      "id": "scenarios.SealChecksSaid",
+      "kind": "catalog",
+      "title": "What the scenarios check",
+      "fields": {
+        "owner": "trame",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.SealedInOrder",
+      "kind": "binding",
+      "title": "Sealed as a project would",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project chooses its ways in order: the scenarios play the order a project that signs by key would choose."
+      }
+    },
+    {
+      "id": "scenarios.SealedInTheProjectsOrder",
+      "kind": "scenario",
+      "title": "Records sealed in the project's order",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "ways": "seals.Signatures",
+          "checks": "seals.SealChecks",
+          "keys": "seals.KeysKept",
+          "words": "seals.SealWays",
+          "samples": "scenarios.SealSamples",
+          "said": "scenarios.SealChecksSaid"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.SealSamples",
+      "kind": "decision",
+      "title": "Seals of the scenarios",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "record": {
+            "node": "sample.Check",
+            "source": "check",
+            "at": "2026-12-10",
+            "value": 1,
+            "by": "ada",
+            "signature": "ssh"
+          },
+          "changed": {
+            "node": "sample.Check",
+            "source": "check",
+            "at": "2026-12-10",
+            "value": 0,
+            "by": "ada",
+            "signature": "ssh"
+          },
+          "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgMrZk/Q85PxH/cewOcGC6WXZ2EF\nLVIgmA0jp4CLflxPwAAAAOdHJhbWUtZXZpZGVuY2UAAAAAAAAABnNoYTUxMgAAAFMAAAAL\nc3NoLWVkMjU1MTkAAABAles2PdEoJrT7V6UR7NUFeh+dfdYilxjEdI9LQY9sADWexuovW/\nvH+XFY9cd2i5McZL6J1yYAmj3b592N03l6Aw==\n-----END SSH SIGNATURE-----",
+          "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT8",
+          "other": {
+            "file": "/nowhere/id_ed25519",
+            "public": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDK2ZP0POT8R/3HsDnBgull2dhBS1SIJgNI6eAi35cT9"
+          }
+        }
+      }
+    },
+    {
+      "id": "scenarios.SignaturesChecked",
+      "kind": "scenario",
+      "title": "Signatures checked by Node.js",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "checks": "seals.SealChecks",
+          "words": "seals.SealWays",
+          "samples": "scenarios.SealSamples",
+          "said": "scenarios.SealChecksSaid"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.Test",
+      "kind": "environment",
+      "title": "Test",
+      "fields": {
+        "owner": "trame",
+        "evaluates": true
+      }
+    },
+    {
+      "id": "sdlc.CodeVerified",
+      "kind": "obligation",
+      "title": "Its code verified",
+      "fields": {
+        "owner": "trame",
+        "params": {
+          "kinds": [
+            "function",
+            "implementation"
+          ]
+        },
+        "gaps": "error"
+      }
+    },
+    {
+      "id": "sdlc.DecisionsApplied",
+      "kind": "obligation",
+      "title": "Its decisions applied",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.MergedByPeopleWhenTheyDecided",
+      "kind": "adr",
+      "title": "What people decided is merged by a person",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Most pull requests change code, which its checks prove; a few change what people decided (a lock), which a check cannot approve for them.",
+        "consequences": "The project chooses std's way MergedUnlessDecided: GitHub merges a pull request once it holds, unless it changes a lock; the workflow keeps it from merging then, and pull-request says why.",
+        "rejected": {
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person",
+          "Merged by a person, always": "each pull request would wait for a person, even one that changes nothing people decided"
+        }
+      }
+    },
+    {
+      "id": "sdlc.NextVersion",
+      "kind": "shipment",
+      "title": "The next version",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "target": "version"
+      }
+    },
+    {
+      "id": "sdlc.OurWayOfMerging",
+      "kind": "binding",
+      "title": "Merged once it holds, unless people decided",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PackagesSafe",
+      "kind": "obligation",
+      "title": "Its packages safe",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.PullRequestsOnGitHub",
+      "kind": "decision",
+      "title": "How a pull request is checked on GitHub",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "on": {
+            "pullRequests": [
+              "main"
+            ]
+          },
+          "job": "signatures",
+          "runsOn": "ubuntu-24.04",
+          "node": 22,
+          "artefacts": {
+            "days": 30
+          },
+          "runner": "github-actions",
+          "pullRequest": {
+            "review": false
+          }
+        },
+        "rejected": {
+          "Only when a pull request touches the project": "GitHub keeps a pull request waiting for a check it requires and that never ran",
+          "Merged by GitHub whatever it changes": "what people decided would reach main without a person"
+        }
+      }
+    },
+    {
+      "id": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "title": "The pull requests' workflow",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "path": "../../.github/workflows/signatures-pull-request.yml",
+        "media": "application/yaml"
+      }
+    },
+    {
+      "id": "sdlc.RequirementsServed",
+      "kind": "obligation",
+      "title": "Its requirements held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "sdlc.RunnersWritten",
+      "kind": "shipment",
+      "title": "The files that run it elsewhere",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.TheLibrary",
+      "kind": "artifact",
+      "title": "The library of signatures",
+      "status": "unknown",
+      "fields": {
+        "owner": "trame",
+        "path": "src",
+        "version": true
+      }
+    },
+    {
+      "id": "sdlc.VersionMode",
+      "kind": "policy",
+      "title": "How a version is made",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "seals.Attribution",
+      "kind": "implementation",
+      "title": "Attribution",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "covered": "seals.CanonicalRecord",
+          "sha256": "std/algorithms.Sha256",
+          "encodings": "std/system.NodeEncodings",
+          "ways": "seals.SealWays"
+        },
+        "body": {
+          "file": "./code/attribution.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "seals.AttributionCheck",
+      "kind": "implementation",
+      "title": "Attribution, checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "covered": "seals.CanonicalRecord",
+          "sha256": "std/algorithms.Sha256",
+          "encodings": "std/system.NodeEncodings",
+          "ways": "seals.SealWays"
+        },
+        "body": {
+          "file": "./code/attribution-check.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "seals.CanonicalRecord",
+      "kind": "function",
+      "title": "What a seal covers",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "seals.EvidenceNamespace",
+      "kind": "decision",
+      "title": "What evidence is signed for",
+      "fields": {
+        "owner": "trame",
+        "value": "trame-evidence",
+        "rejected": {
+          "git's namespace": "a signature of a commit would then pass for one of evidence"
+        }
+      }
+    },
+    {
+      "id": "seals.GitSigning",
+      "kind": "standard",
+      "title": "Git's signing of commits",
+      "fields": {
+        "owner": "trame",
+        "source": "Git manual: git-config (--get; user.signingKey, gpg.format)",
+        "url": "https://git-scm.com/docs/git-config#Documentation/git-config.txt-usersigningKey",
+        "constants": {
+          "program": {
+            "value": "git",
+            "meaning": "Git's command line"
+          },
+          "config": {
+            "value": "config",
+            "meaning": "Reads its configuration"
+          },
+          "get": {
+            "value": "--get",
+            "meaning": "The value of one variable"
+          },
+          "format": {
+            "value": "gpg.format",
+            "meaning": "How commits are signed"
+          },
+          "ssh": {
+            "value": "ssh",
+            "meaning": "By an SSH key"
+          },
+          "key": {
+            "value": "user.signingKey",
+            "meaning": "The key commits are signed with"
+          },
+          "literal": {
+            "value": "key::",
+            "meaning": "Before a key given itself, not by its file"
+          },
+          "public": {
+            "value": ".pub",
+            "meaning": "The ending of a public key's file beside its private one"
+          }
+        }
+      }
+    },
+    {
+      "id": "seals.GitSigningKey",
+      "kind": "implementation",
+      "title": "Git's key for signing",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "git": "seals.GitSigning",
+          "format": "seals.SshSignatureFormat",
+          "encodings": "std/system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/git-signing-key.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "seals.KeyInMemory",
+      "kind": "function",
+      "title": "The key at hand, in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "seals.KeysKept",
+      "kind": "port",
+      "title": "The key a scenario gives",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "seals.SealChecks",
+      "kind": "port",
+      "title": "The checks of seals",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": [],
+        "extension": true
+      }
+    },
+    {
+      "id": "seals.SealedByTheWaysChosen",
+      "kind": "adr",
+      "title": "Evidence sealed as its project chooses",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every record was sealed by attribution, a law of the engine: it tells a record changed by hand, and proves no one's identity. A person who signs their commits with a key could not sign their evidence with it, and the language said how evidence is signed (a role's signature, the prelude's SignatureType).",
+        "consequences": "A project chooses its ways of sealing in order (Signatures, an extension point): SshSignatures first seals with the key at hand when the graph declares it as its signer's, Attribution seals every record. Each record says its way; the engine checks it by that way (SealChecks), and counts a signature only when its key is declared for its signer. The language no longer says how evidence is signed.",
+        "rejected": {
+          "A law of the language": "how a project signs is its choice, as its other strategies",
+          "Keys fetched from GitHub at each build": "every build would need the network; a check compares the declared keys with GitHub's",
+          "A record refused when its signer has no key": "an agent in a container thrown away, a runner of GitHub, hold no durable key: their evidence is sealed by attribution, and says so"
+        }
+      }
+    },
+    {
+      "id": "seals.SealWays",
+      "kind": "vocabulary",
+      "title": "The ways of sealing",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "attribution": "The SHA-256 of what the record says: it tells a record changed by hand, and proves no one's identity",
+          "ssh": "A signature by the signer's SSH key, which the graph declares as theirs: it proves who signed"
+        }
+      }
+    },
+    {
+      "id": "seals.Signatures",
+      "kind": "port",
+      "title": "Signatures",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "seal": [
+            "read",
+            "process"
+          ]
+        },
+        "extension": true
+      }
+    },
+    {
+      "id": "seals.SigningKeys",
+      "kind": "port",
+      "title": "The key at hand",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "key": [
+            "read",
+            "process"
+          ]
+        }
+      }
+    },
+    {
+      "id": "seals.SshSignatureCheck",
+      "kind": "implementation",
+      "title": "SSH signatures, checked",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "covered": "seals.CanonicalRecord",
+          "format": "seals.SshSignatureFormat",
+          "namespace": "seals.EvidenceNamespace",
+          "ways": "seals.SealWays",
+          "encodings": "std/system.NodeEncodings",
+          "counts": "std/algebra.Counts"
+        },
+        "body": {
+          "file": "./code/ssh-signature-check.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "seals.SshSignatureFormat",
+      "kind": "standard",
+      "title": "SSH signatures",
+      "fields": {
+        "owner": "trame",
+        "source": "OpenSSH, PROTOCOL.sshsig (SSH signature format, version 1); ssh-keygen(1), -Y sign and -Y verify",
+        "url": "https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig",
+        "constants": {
+          "magic": {
+            "value": "SSHSIG",
+            "meaning": "The preamble of a signature and of what it signs"
+          },
+          "version": {
+            "value": 1,
+            "meaning": "The version of the format"
+          },
+          "length": {
+            "value": 4,
+            "meaning": "Bytes of the length before each string, big-endian (RFC 4251, § 5)"
+          },
+          "begin": {
+            "value": "-----BEGIN SSH SIGNATURE-----",
+            "meaning": "The first line of an armored signature"
+          },
+          "end": {
+            "value": "-----END SSH SIGNATURE-----",
+            "meaning": "Its last line"
+          },
+          "hash": {
+            "value": "sha512",
+            "meaning": "The hash of the message a signature signs"
+          },
+          "ed25519": {
+            "value": "ssh-ed25519",
+            "meaning": "An Ed25519 key, and its signatures (RFC 8709)"
+          },
+          "field": {
+            "value": " ",
+            "meaning": "Between the fields of a public key's line: its type, the key in base64, a comment"
+          },
+          "endOfLine": {
+            "value": "\n",
+            "meaning": "Between the lines of an armored signature"
+          },
+          "armor": {
+            "value": "base64",
+            "meaning": "How an armored signature and a public key's line write their bytes (RFC 4648, § 4)"
+          },
+          "jwk": {
+            "value": "jwk",
+            "meaning": "The form Node.js reads an Ed25519 public key in: a JSON Web Key (RFC 8037)"
+          },
+          "jwkType": {
+            "value": "OKP",
+            "meaning": "The type of an Ed25519 key as a JSON Web Key (RFC 8037, § 2)"
+          },
+          "jwkCurve": {
+            "value": "Ed25519",
+            "meaning": "Its curve (RFC 8037, § 2)"
+          },
+          "jwkBytes": {
+            "value": "base64url",
+            "meaning": "How a JSON Web Key writes the key's bytes (RFC 7515, § 2)"
+          },
+          "program": {
+            "value": "ssh-keygen",
+            "meaning": "OpenSSH's program that makes a signature"
+          },
+          "sign": {
+            "value": "-Y",
+            "meaning": "Its signing and checking operations"
+          },
+          "signing": {
+            "value": "sign",
+            "meaning": "Signs what it reads, the signature written out"
+          },
+          "keyFile": {
+            "value": "-f",
+            "meaning": "The key: its private file, or its public file when an agent holds it"
+          },
+          "namespace": {
+            "value": "-n",
+            "meaning": "The namespace a signature is made for"
+          }
+        }
+      }
+    },
+    {
+      "id": "seals.SshSignatures",
+      "kind": "implementation",
+      "title": "Signed by SSH key",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "covered": "seals.CanonicalRecord",
+          "keys": "seals.SigningKeys",
+          "format": "seals.SshSignatureFormat",
+          "namespace": "seals.EvidenceNamespace",
+          "ways": "seals.SealWays",
+          "encodings": "std/system.NodeEncodings"
+        },
+        "body": {
+          "file": "./code/ssh-signatures.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "taken.Browser",
+      "kind": "environment",
+      "title": "Browser",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.CommandsTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: CommandsOnAMachine",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the same commands on its own graph: the engine's own reached its modules, out of reach of any project's choice."
+      }
+    },
+    {
+      "id": "taken.Local",
+      "kind": "environment",
+      "title": "Local",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "taken.PageTaken",
+      "kind": "binding",
+      "title": "What the libraries offer, taken: ThePageInABrowser",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A project assembles the library's page for its own environment of a browser: what the program asks of the browser is what every browser has."
+      }
+    },
+    {
+      "id": "taken.TakenFromTheLibraries",
+      "kind": "adr",
+      "title": "Taken from the libraries",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "Every project runs the commands of libs/commands and shows its graph in libs/documents' page: the libraries compose what these need, with their reasons.",
+        "consequences": "The project takes each composition whole in its environments; what a release of a library adds reaches it with the release."
+      }
+    },
+    {
+      "id": "words.WordsLanguage",
+      "kind": "decision",
+      "title": "The language of the library's words",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "tag": "en-GB"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "packages.commandsLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.ContinuousIntegration",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.documentsLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Judgment",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.Language",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.People",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "packages.StandardLibrary",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_1_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.EveryWayChecked",
+      "to": "seals.AttributionCheck",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.EveryWayChecked",
+      "to": "seals.SshSignatureCheck",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.EveryWayChecked",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.EveryWayChecked",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.GitsKeyAsTheMachineHasIt",
+      "to": "seals.GitSigningKey",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GitsKeyAsTheMachineHasIt",
+      "to": "scenarios.OnTheMachine",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.GitsKeyAsTheMachineHasIt",
+      "to": "seals.SigningKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitsKeyAsTheMachineHasIt",
+      "to": "seals.SshSignatureFormat",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitsKeyAsTheMachineHasIt",
+      "to": "scenarios.SealChecksSaid",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GitsKeyRead",
+      "to": "seals.GitSigningKey",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.GitsKeyRead",
+      "to": "scenarios.OnTheMachine",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.GitsKeyRead",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.KeyOfTheScenarios",
+      "to": "seals.KeyInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.KeyOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.KeyOfTheScenarios",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.LanguageJudgment",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedAsAProjectRuns",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.PlayedAsAProjectRuns",
+      "to": "scenarios.LanguageJudgment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProjectRuns",
+      "to": "scenarios.SealedInOrder",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProjectRuns",
+      "to": "scenarios.EveryWayChecked",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProjectRuns",
+      "to": "scenarios.KeyOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProjectRuns",
+      "to": "scenarios.GitsKeyRead",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.SealChecksSaid",
+      "to": "words.WordsLanguage",
+      "kind": "language"
+    },
+    {
+      "from": "scenarios.SealedInOrder",
+      "to": "seals.SshSignatures",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.SealedInOrder",
+      "to": "seals.Attribution",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.SealedInOrder",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.SealedInOrder",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.SshSignatures",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.Attribution",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.AttributionCheck",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.CanonicalRecord",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.KeyInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.Signatures",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.SealChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.KeysKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "seals.SealWays",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "scenarios.SealSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SealedInTheProjectsOrder",
+      "to": "scenarios.SealChecksSaid",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "seals.SshSignatureCheck",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "seals.CanonicalRecord",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "seals.SealChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "seals.SealWays",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "scenarios.SealSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignaturesChecked",
+      "to": "scenarios.SealChecksSaid",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.CodeVerified",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.DecisionsApplied",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.MergedByPeopleWhenTheyDecided",
+      "to": "sdlc.OurWayOfMerging",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.TheLibrary",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.NextVersion",
+      "to": "sdlc.VersionMode",
+      "kind": "policy"
+    },
+    {
+      "from": "sdlc.OurWayOfMerging",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.PackagesSafe",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.NextVersion",
+      "kind": "runs"
+    },
+    {
+      "from": "sdlc.PullRequestWorkflow",
+      "to": "sdlc.PullRequestsOnGitHub",
+      "kind": "settings"
+    },
+    {
+      "from": "sdlc.RequirementsServed",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.RunnersWritten",
+      "to": "sdlc.PullRequestWorkflow",
+      "kind": "ships"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.CodeVerified",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.RequirementsServed",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.DecisionsApplied",
+      "kind": "obligations"
+    },
+    {
+      "from": "sdlc.VersionMode",
+      "to": "sdlc.PackagesSafe",
+      "kind": "obligations"
+    },
+    {
+      "from": "seals.Attribution",
+      "to": "seals.Signatures",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.Attribution",
+      "to": "seals.CanonicalRecord",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.Attribution",
+      "to": "seals.SealWays",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.AttributionCheck",
+      "to": "seals.SealChecks",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.AttributionCheck",
+      "to": "seals.CanonicalRecord",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.AttributionCheck",
+      "to": "seals.SealWays",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.CanonicalRecord",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.GitSigning",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.GitSigningKey",
+      "to": "seals.SigningKeys",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.GitSigningKey",
+      "to": "seals.GitSigning",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.GitSigningKey",
+      "to": "seals.SshSignatureFormat",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.KeyInMemory",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.KeyInMemory",
+      "to": "seals.SigningKeys",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.KeyInMemory",
+      "to": "seals.KeysKept",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.Signatures",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.SealChecks",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.SealWays",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.Attribution",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.AttributionCheck",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.SigningKeys",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.GitSigningKey",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.SshSignatures",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealedByTheWaysChosen",
+      "to": "seals.SshSignatureCheck",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "seals.SealWays",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.SshSignatureCheck",
+      "to": "seals.SealChecks",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.SshSignatureCheck",
+      "to": "seals.CanonicalRecord",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatureCheck",
+      "to": "seals.SshSignatureFormat",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatureCheck",
+      "to": "seals.EvidenceNamespace",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatureCheck",
+      "to": "seals.SealWays",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatureFormat",
+      "to": "product.SealedAsChosen",
+      "kind": "serves"
+    },
+    {
+      "from": "seals.SshSignatures",
+      "to": "seals.Signatures",
+      "kind": "implements"
+    },
+    {
+      "from": "seals.SshSignatures",
+      "to": "seals.CanonicalRecord",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatures",
+      "to": "seals.SigningKeys",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatures",
+      "to": "seals.SshSignatureFormat",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatures",
+      "to": "seals.EvidenceNamespace",
+      "kind": "deps"
+    },
+    {
+      "from": "seals.SshSignatures",
+      "to": "seals.SealWays",
+      "kind": "deps"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "taken.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.PageTaken",
+      "to": "taken.Browser",
+      "kind": "environments"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.CommandsTaken",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "taken.TakenFromTheLibraries",
+      "to": "taken.PageTaken",
+      "kind": "appliedBy"
+    }
+  ],
+  "open": []
+}
