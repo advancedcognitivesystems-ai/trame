@@ -58,6 +58,8 @@ Two versions compared part by part, as numbers, from the major (a part one of th
 
 - Data: 5
 
+The scenarios run 5 of the 5 branches they measure each way.
+
 - Owner: trame
 - Parameters: `semver` ← [Semantic versioning](../std/releases/0.46.1/docs/measures.md#SemanticVersioning) · `counts` ← [Counts](../std/releases/0.46.1/docs/algebra.md#Counts)
 - Body: inline, in the declaration
