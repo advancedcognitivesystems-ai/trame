@@ -72,9 +72,17 @@ export interface GraphState {
   branches?: Map<AnyNode, Branch[]>
   /**
    * What measures the code a scenario runs, the places it counts (each by its key: its file from the root, its line,
-   * its column), what the scenarios counted there so far, and whether anything measured (since g156).
+   * its column), what the scenarios counted there so far, and whether anything measured (since g156); the places each
+   * scenario counted (since g158). Only where the project is measured (since g158: the engine's measure).
    */
-  coverage?: { measure: CodeCoverage; places: readonly CodePlace[]; keys: readonly string[]; counted: Map<string, number>; measured: boolean }
+  coverage?: {
+    measure: CodeCoverage; places: readonly CodePlace[]; keys: readonly string[]; counted: Map<string, number>; measured: boolean
+    byScenario: Map<AnyNode, ReadonlySet<string>>
+  }
+  /** The node being evaluated, while it is (since g158): a scenario played is told apart by it. */
+  evaluating?: AnyNode
+  /** The fingerprint each scenario's run is kept under, once played (since g158): what a measure of it holds for. */
+  runKeys?: Map<AnyNode, string>
   /** Where the runs of the project are kept: in the process, or beyond it while its files are as they were. */
   kept?: { get(key: string): unknown; set(key: string, value: unknown): void }
   /** Compiled at a day before today: evidence is judged as it was given. */
@@ -481,7 +489,10 @@ const body = (deps: Deps) => {
       kept: async <T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T> => keptRun(parts, compute, keep),
       // A scenario played inside a measure of the code it runs, alone (since g156): what it counted is kept with its run,
       // and added to what the scenarios counted.
+      // Since g158 only where the project is measured; everywhere, the fingerprint its run is kept under is kept.
       played: async <T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T> => {
+        const scenario = st.evaluating
+        if (scenario !== undefined) st.runKeys?.set(scenario, deps.fingerprints.of(parts))
         const coverage = st.coverage
         if (!coverage) return keptRun(parts, compute, keep)
         interface Counted { result: T; counted?: Record<string, number> }
@@ -495,9 +506,11 @@ const body = (deps: Deps) => {
           })
           return { result: m.result, counted }
         }
-        const run = await keptRun<Counted>(parts, measured, (r) => keep(r.result))
+        // Kept apart from the run of a build, which counted nothing (under its parts, nested), and only once it counted.
+        const run = await keptRun<Counted>([parts], measured, (r) => r.counted !== undefined && keep(r.result))
         if (run.counted !== undefined) coverage.measured = true
         for (const [key, n] of Object.entries(run.counted ?? {})) coverage.counted.set(key, (coverage.counted.get(key) ?? zero) + n)
+        if (scenario !== undefined) coverage.byScenario.set(scenario, new Set(Object.keys(run.counted ?? {})))
         return run.result
       },
       wire: (deps, env) => {

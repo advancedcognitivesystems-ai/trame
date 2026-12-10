@@ -1,8 +1,8 @@
 # Literals
 
-*The values written in code bodies, found by the syntax reader with the queries of each language, on 8 December 2026.*
+*The values written in code bodies, found by the syntax reader with the queries of each language, on 10 December 2026.*
 
-> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 2047 declared by a catalog**
+> **0 literals to declare in 0 bodies, 0 of them already declared by a constant · 2056 declared by a catalog**
 
 A literal written in a body is an error of its node: its value belongs in the graph, with its meaning (a standard, a decision, a structure, a catalog), and the body receives it as a parameter. The text of a message catalog is what the catalog declares.
 
@@ -40,9 +40,9 @@ The text written in a message catalog is what the catalog declares: words said t
 |---|---|---|
 | [Words of the kinds](messages.md#KindWords) | 772 | `"en-GB"` `"Acceptance criteria"` `"Accepts"` |
 | [Words of the views](messages.md#ViewWords) | 392 | `"en-GB"` `"Architecture decisions"` `"The graph records no architecture decision."` |
-| [Messages of the commands](messages.md#CommandMessages) | 291 | `` `On ${…}: ${…}` `` `` `written: ${…}` `` `", "` |
-| [Messages of the scenarios](messages.md#ScenarioMessages) | 159 | `"TypeScript accepts the example"` `` `The example has ${…}, ${…} among them` `` `"node"` |
-| [Messages of the compiler](messages.md#CompilerMessages) | 130 | `` `${…} without a name: export it` `` `` `The required edge "${…}" is missing` `` `` `"${…}" must point to ${…}, not ${…}` `` |
+| [Messages of the commands](messages.md#CommandMessages) | 292 | `` `On ${…}: ${…}` `` `` `written: ${…}` `` `", "` |
+| [Messages of the scenarios](messages.md#ScenarioMessages) | 164 | `"TypeScript accepts the example"` `` `The example has ${…}, ${…} among them` `` `"node"` |
+| [Messages of the compiler](messages.md#CompilerMessages) | 133 | `` `${…} without a name: export it` `` `` `The required edge "${…}" is missing` `` `` `"${…}" must point to ${…}, not ${…}` `` |
 | [Messages of an advance](messages.md#AdvanceMessages) | 76 | `` `No generation in ${…}: see its README` `` `` `Generation in place: ${…}` `` `` `1. ${…} builds the library ${…}: the reference` `` |
 | [Words of Trame's views](messages.md#EngineViewWords) | 72 | `"en-GB"` `"Literals"` `"This engine does not record literals."` |
 | [Messages of the views](messages.md#ViewMessages) | 37 | `"?"` `"Complete declaration"` `"Answers on this graph, without crashing"` |

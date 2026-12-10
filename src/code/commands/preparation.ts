@@ -2,7 +2,7 @@
 // It started as a port of the bootstrap's command line (trame/cli.ts): same options, same order of checks.
 
 import { ViewRefusal, ViewScope, withEngine } from "../../../trame/kernel"
-import type { AmendmentAnswer, AmendmentAsked, AnyNode, BroughtAnswer, BroughtBack, EvidenceAnswer, EvidenceAsked, Compilation, CompiledProject, Document, EngineApi, LanguageReader, TextReader, ProvidedBy, Severity, View, ViewAnswer } from "../../../trame/kernel"
+import type { AmendmentAnswer, AmendmentAsked, AnyNode, BroughtAnswer, BroughtBack, EvidenceAnswer, EvidenceAsked, Compilation, CompiledProject, Document, EngineApi, LanguageReader, Measure, MeasureAnswer, MeasureAsked, TextReader, ProvidedBy, Severity, View, ViewAnswer } from "../../../trame/kernel"
 import type { Clock, FileReading, Layout, Paths, Process, Terminal } from "../../architecture"
 import type { CommandMessages } from "../../messages"
 import type { Api as CompilerApi, Compiled, Loaded } from "../engine/compiler"
@@ -22,6 +22,7 @@ import type { Api as ProjectCommandsApi } from "./project-commands"
 import type { Api as MachineApi } from "../engine/machine"
 import type { Api as PayloadApi } from "../engine/payload"
 import type { Api as DateBundleApi } from "../engine/date-bundle"
+import type { Api as FreshMeasureApi } from "../engine/fresh-measure"
 import type { Api as WatchingApi } from "../engine/watching"
 import type { Api as ProjectApi } from "../engine/project"
 
@@ -72,6 +73,8 @@ export interface Deps {
   project: ProjectApi
   payload: PayloadApi
   dateBundle: DateBundleApi
+  /** What the scenarios of a project run, measured in a fresh process, which the API gives (since g158). */
+  freshMeasure: FreshMeasureApi
   watching: WatchingApi
 }
 
@@ -84,11 +87,18 @@ export type Giving = (asked: EvidenceAsked) => Promise<EvidenceAnswer>
 /** What adds what a run elsewhere recorded to the project a command runs for (since g149, D2). */
 export type Bringing = (brought: BroughtBack) => Promise<BroughtAnswer>
 
-/** What a person may do to the project a command runs for through the API: amend a value, give evidence, bring it back. */
+/** What records a measure of what the scenarios run on the project a command runs for (since g158). */
+export type MeasureRecording = (measure: Measure, asked: MeasureAsked) => Promise<MeasureAnswer>
+
+/**
+ * What a person may do to the project a command runs for through the API: amend a value, give evidence, bring it back,
+ * record a measure.
+ */
 export interface Acts {
   amend?: Amending
   evidence?: Giving
   bringBack?: Bringing
+  recordMeasure?: MeasureRecording
 }
 
 export interface Options {
@@ -286,6 +296,18 @@ const body = (deps: Deps) => {
     handed = { key: keyOf(o), ctx }
   }
 
+  /**
+   * What the scenarios run of the project, measured in this process (since g158, the engine's command measure): read and
+   * compiled at its date, each scenario played inside a measure of the code it runs; why there is none when it cannot
+   * be read.
+   */
+  async function measuring(o: Options): Promise<Measure> {
+    const { refused, read } = await refusals(o.root, o.today)
+    if (!read) return { nodes: [], error: refused.join(line.separator) }
+    const c = await running(read, () => compileAt(read, o.today, { asGiven: o.today < deps.clock.today(), measure: true }))
+    return { nodes: c.measured ?? [] }
+  }
+
   /** Compiles the already loaded graph at a date, with trame.lock. */
   async function at(o: Options, date: string): Promise<Ctx> {
     return compiledAt(loaded!, date)
@@ -362,6 +384,7 @@ const body = (deps: Deps) => {
       payload: (documents) => withViewsOf(own, elsewhere?.compiling, () => deps.payload.makePayload(c, comp, [...documents])),
       candidates: (history) => deps.payload.candidateDates(comp, history),
       bundle: (mode) => deps.dateBundle.makeBundle(root, c.today, mode),
+      measure: () => deps.freshMeasure.measure(root, c.today),
       watch: (changed) => deps.watching.watch(root, changed),
       // The graph read once, compiled at another day (since g136): what a page offers at each of its dates.
       at: async (date) => {
@@ -376,6 +399,7 @@ const body = (deps: Deps) => {
       ...(acts.amend === undefined ? {} : { amend: acts.amend }),
       ...(acts.evidence === undefined ? {} : { evidence: acts.evidence }),
       ...(acts.bringBack === undefined ? {} : { bringBack: acts.bringBack }),
+      ...(acts.recordMeasure === undefined ? {} : { recordMeasure: acts.recordMeasure }),
     }
   }
 
@@ -478,7 +502,7 @@ const body = (deps: Deps) => {
     return { locate: located, files: new Map(docs.map((d) => [d.id, d.file])) }
   }
 
-  return { options, printLaws, refuse, prepare, attempt, handOver, at, alsoWith, reread, views, renderingContext, api }
+  return { options, printLaws, refuse, prepare, attempt, handOver, at, alsoWith, reread, views, renderingContext, api, measuring }
 }
 
 export type Api = ReturnType<typeof body>

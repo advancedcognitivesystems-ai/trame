@@ -22,7 +22,7 @@ import { MarkdownSyntax, MermaidDiagrams, PlainTextSyntax, TextFigures, HtmlSynt
 import { SheetsBesideTheLibrary, GzipInBase64, DevService, PageWords } from "#documents/page"
 import { InTheDecidedLanguage } from "#documents/language"
 import { WrittenOnce } from "./product"
-import { Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday } from "./commands"
+import { Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday, Coverage } from "./commands"
 import type { Payload as Compiled, Bundle } from "#trame/kernel"
 import { TerminalText } from "#documents/text"
 import type { Build } from "./code/comparison"
@@ -51,6 +51,12 @@ export const Served = environment({ owner: "trame" })
  * carries it, and a project that imports the version plays the scenarios on it there.
  */
 export const SmallProject = decision<ProjectChosen>({ owner: "trame", value: { root: "#commands/samples/small", today: "2026-11-26" } })
+
+/**
+ * Who owns the small project
+ * The actor its graph declares, who asks its measure in the scenarios.
+ */
+export const SmallOwner = decision<string>({ owner: "trame", value: "ada" })
 
 /**
  * Which project the scenarios compile
@@ -97,6 +103,8 @@ export const ScenarioWords = catalog({
   owner: "trame",
   language: WordsLanguage,
   messages: () => ({
+    coverageNeedsBy: () => "trame coverage without --by is refused: a measure is someone's evidence",
+    coverageMeasured: () => "With --by, the small project is measured, then recorded as the project at hand records it: in a scenario, nowhere, which the command says",
     planNamesWhatIsNew: (title: string) => `The plan names ${title}, which the last build did not have, and counts it in its first line`,
     planNamesTheStatus: (title: string) => `The plan names the status of ${title}, which the last build did not give`,
     planWithoutABuild: () => "Without graph.json, the plan says there is nothing to compare with, and succeeds",
@@ -513,5 +521,24 @@ export const ViewAnswersItsDocument = scenario({
     check(checks.viewSaysWhyNot(),
       unknown.status === exit.failure && JSON.stringify(unknown.body) === await saidFor(views.unknown) &&
       lacking.status === exit.failure && JSON.stringify(lacking.body) === await saidFor(ViewName.impact))
+  },
+})
+
+/**
+ * What the scenarios run, measured
+ * trame coverage without --by is refused: a measure is someone's evidence. With it, the small project is measured (in a
+ * scenario, without a process of its own: nothing is found) and its record is refused as the project at hand refuses it
+ * (0.8.1: a scenario starts no process, which an engine playing the library's scenarios in memory would answer).
+ */
+export const CoverageOfTheSmallProject = scenario({
+  owner: "trame",
+  verifies: [Coverage, TheSmallProjectServed, TheSmallProject],
+  env: Served,
+  deps: { coverage: Coverage, owner: SmallOwner, sample: PageSample, say: CommandWords, exit: ExitStatus, checks: ScenarioWords },
+  body: ({ coverage, owner, sample, say, exit, checks }) => async (check) => {
+    const refused = await coverage({ params: { command: String() }, body: { args: [] } })
+    check(checks.coverageNeedsBy(), refused.status === exit.failure && JSON.stringify(refused.body) === JSON.stringify([say.coverageNeedsBy()]))
+    const measured = await coverage({ params: { command: String() }, body: { args: [], options: { by: owner } } })
+    check(checks.coverageMeasured(), measured.status === exit.failure && JSON.stringify(measured.body) === JSON.stringify([sample.unrecorded]))
   },
 })

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-10",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -65,7 +65,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "157",
+        "version": "158",
         "joins": "language",
         "from": "registry"
       },
@@ -243,7 +243,7 @@
       },
       "result": {
         "path": "src",
-        "code": "978e930d"
+        "code": "88041132"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -277,7 +277,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.7.0",
+        "version": "0.8.1",
         "joins": "library",
         "from": "registry"
       },
@@ -696,6 +696,11 @@
     {
       "from": "taken.CommandsTaken",
       "to": "commands/commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Coverage",
       "kind": "chooses"
     },
     {

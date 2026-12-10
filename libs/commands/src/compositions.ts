@@ -8,7 +8,7 @@ import { ProjectInTheEngine, ReadByTheEngine } from "#std/engine"
 import { MachineClock, MachineTimers, NodeHttpServing, StandardOutput } from "#std/running"
 import { DocumentsInTheirSyntaxes, AnswersInEveryFormat, ThePageOnAMachine } from "#documents/compositions"
 import { WrittenOnce } from "./product"
-import { Plan, Build, Snapshot, View, Payload, Export, Dev } from "./commands"
+import { Plan, Build, Snapshot, View, Payload, Export, Dev, Coverage } from "./commands"
 
 // What the library offers a project to take whole (since 0.6.0, decided 29 November): the commands every project runs,
 // with what they need on a machine. A project takes the composition in the environment where its commands run, the
@@ -16,7 +16,7 @@ import { Plan, Build, Snapshot, View, Payload, Export, Dev } from "./commands"
 
 /**
  * The commands on a machine
- * The commands every project runs (plan, build, snapshot, view, payload, export, dev), in the engine's process, on the
+ * The commands every project runs (plan, build, snapshot, view, payload, export, dev, coverage), in the engine's process, on the
  * project the engine prepared: the machine's files, its clock and its timers, a server of Node.js, the standard output,
  * what the page writes read back by the engine; the documents in their syntaxes and in every format of an answer, the
  * page made on the machine (libs/documents' compositions, taken).
@@ -25,7 +25,7 @@ export const CommandsOnAMachine = binding({
   owner: "trame",
   takes: [DocumentsInTheirSyntaxes, AnswersInEveryFormat, ThePageOnAMachine],
   chooses: [
-    Plan, Build, Snapshot, View, Payload, Export, Dev,
+    Plan, Build, Snapshot, View, Payload, Export, Dev, Coverage,
     CommandsInTheEngine, ProjectInTheEngine, MachineFiles, MachineClock, MachineTimers, NodeHttpServing, StandardOutput, ReadByTheEngine,
   ],
   follows: [Command],

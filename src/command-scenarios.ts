@@ -2,17 +2,17 @@
 
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
-import type { Bundle, Payload, Pipeline } from "../trame/kernel"
-import { AmendmentField, BundleMode, EvidenceSource, SignatureType, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } from "../trame/kernel"
+import { ActorField, AmendmentField, BundleMode, EvidenceSource, SignatureType, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine } from "./architecture"
 import { Signatures, Attribution } from "#judgment/seals"
-import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns } from "./engine"
+import { PayloadBuilder, Assembly, Project, Compiler, Lock, References, DateBundle, Watching, ShipmentPipeline, Views, EngineFingerprint, ProjectRuns, FreshMeasure, Relaunched } from "./engine"
 import {
   CommandOrView, RenderView, Assemble, Assembler, TestKinds, Publish, Audit, Release, WriteManifest, Run,
   Deliver, Ship, RecordEvidence, EvidenceGiving, EvidenceBringing, Doctor, Advance, Amend, Amending, Init, ReferencesModule, Registry, Upgrade,
-  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage,
+  ProjectCommands, Help, Examples, ExampleRewriting, Preparation, AddOns, Taking, ProjectPage, Measure,
 } from "./commands"
 import { DoctorProbe, Asking, ClockAnswers, FilesAnswer, TreesAnswer, ProgramsAnswer, RunsAnswer, ServerAnswers, TimerAnswers, RegistryAnswers, InstallerAnswers } from "./doctor"
 import { SyntaxReader, BodyChecks } from "./syntax"
@@ -32,7 +32,7 @@ import { PageRendering, HtmlSyntax, SvgFigures } from "#documents/rendering"
 import { WebTreeSitter, Esbuild, StoppedClock, NoReportsInTest, NoInstallsInTest, NodeCommandLine, MemoryTerminal, NodeHashing, RunsInTheProcess, InPlaceSources } from "./platform"
 import { ReleaseRecords, EnginePin } from "./generations"
 import { PackageAudit } from "./packages"
-import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson } from "./shipping"
+import { SdlcEvidence, ShipmentRunPlan, ShippingRecords, ProgramPerson, MeasureRecording, MeasureRecords } from "./shipping"
 import { ExitStatus, NodeEncodings, NodeModuleSpecifiers } from "#std/system"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { ServerSentEvents, Http } from "#std/web"
@@ -837,6 +837,73 @@ export const AdoptionRecorded = scenario({
     const [entry] = recorded()
     check(messages.adoptionRecorded(samples.owner), given.status === d.exitStatus.success && entry?.by === samples.owner &&
       entry.fingerprint !== undefined && entry.seal === d.signatures.seal({ ...entry }))
+  },
+})
+
+/**
+ * Who a measure is recorded for
+ * In the example, an owner who asks a measure, and a name the example declares nowhere.
+ */
+export const MeasureSamples = decision<{ by: string; undeclared: string }>({
+  owner: "trame",
+  value: { by: "karim", undeclared: "mallory" },
+})
+
+/**
+ * Measured on demand
+ * In the example (since g158), its measures set aside: a build that no measure speaks of says once to each owner that one is awaited; the
+ * engine's measure prints what the scenarios ran of each node of its code a scenario verifies; recorded as the evidence
+ * of someone the example does not declare, it is refused; recorded as its owner's, it is sealed, and the next build
+ * reads from it how the scenarios ran each branch and awaits none. The API's measure starts the engine again and gives
+ * what it prints, or why it failed.
+ */
+export const MeasuredOnDemand = scenario({
+  owner: "trame",
+  verifies: [Measure, Preparation, FreshMeasure, Relaunched, MeasureRecording, Compiler],
+  env: Test,
+  deps: {
+    measure: Measure, preparation: Preparation, recording: MeasureRecording, terminalLog: TerminalLog, processLog: ProcessLog, writing: FileWriting,
+    paths: Paths, layout: Layout, records: MeasureRecords, line: TrameCommands, exitStatus: ExitStatus, samples: MeasureSamples, signatures: Signatures,
+    texts: Texts, values: ValueTypes, counts: Counts, messages: ScenarioMessages,
+  },
+  body: (d) => async (check) => {
+    const { preparation, line, messages, counts, samples } = d
+    const o = preparation.options(line.build, [], line.build)
+    const awaited = (ctx: { c: { diags: { code?: string }[] } }) => ctx.c.diags.filter((x) => x.code === HoleCode.coverageAwaited)
+    // From the example as no measure speaks of it: its file of measures emptied, in memory.
+    const file = d.paths.join(o.root, d.layout.evidence, d.records.file + d.layout.evidenceExtension)
+    d.writing.mkdirSync(d.paths.dirname(file), { recursive: true })
+    d.writing.writeFileSync(file, JSON.stringify([]))
+    const before = await preparation.prepare(o)
+    check(messages.measureAwaited(), counts.any(awaited(before)))
+    // The engine's measure, as a person never types it: what it prints is the measure.
+    const printed = d.terminalLog.lines().length
+    const measured = await d.measure({ params: { command: line.measure, commands: line.build }, body: { args: [] } })
+    const [text] = d.terminalLog.lines().slice(printed)
+    const measure = JSON.parse(text ?? JSON.stringify({ nodes: [] })) as MeasureGiven
+    check(messages.measureGivesEachNode(), measured.status === d.exitStatus.success && counts.any(measure.nodes) && measure.nodes.every((n) => d.values.isText(n.fingerprint)))
+    // Recorded as the evidence of someone the example does not declare: refused.
+    const actors = before.c.graph.all(KindName.actor).nodes().map((v) => v.field(ActorField.handle)).filter(d.values.isText)
+    check(messages.measureByUndeclaredRefused(samples.undeclared), d.recording.recorded(o.root, o.today, measure, samples.undeclared, actors).refused !== undefined)
+    // Recorded as its owner's: sealed, and read by the next build.
+    const recorded = d.recording.recorded(o.root, o.today, measure, samples.by, actors)
+    if (recorded.refused === undefined) {
+      d.writing.mkdirSync(d.paths.dirname(recorded.file), { recursive: true })
+      d.writing.writeFileSync(recorded.file, recorded.text)
+    }
+    const entries = JSON.parse(recorded.text ?? JSON.stringify([])) as (Evidence & { node: string })[]
+    const after = await preparation.prepare(o)
+    const read = after.c.graph.branches?.() ?? []
+    check(messages.measureRecordedAndRead(samples.by), counts.any(entries) && entries.every((e) => e.by === samples.by && e.source === EvidenceSource.measured && e.seal === d.signatures.seal({ ...e })) &&
+      counts.isEmpty(awaited(after)) && read.some((b) => b.run !== undefined))
+    // The API's measure: the engine started again, what it prints given back; a process that fails, why.
+    const given = preparation.api({ o, ctx: after }).prepared()
+    d.processLog.answer(JSON.stringify(measure), d.exitStatus.success)
+    const fresh = await given?.measure?.()
+    d.processLog.answer(d.texts.empty, d.exitStatus.failure)
+    const failed = await given?.measure?.()
+    check(messages.measureInAFreshProcess(), JSON.stringify(fresh) === JSON.stringify(measure) && d.values.isText(failed?.error) && counts.isEmpty(failed?.nodes ?? []) &&
+      d.processLog.started().some((s) => s.args.includes(line.measure)))
   },
 })
 

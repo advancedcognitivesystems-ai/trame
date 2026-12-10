@@ -1,13 +1,18 @@
 // What the scenarios run, measured by V8 (since g157). Node.js's inspector counts each block of the code that runs
-// (precise coverage, started once when the engine starts, so that every function is compiled with its counters); a
-// measure takes the counts before the work, to start from none, and after it. Each place of a TypeScript file asked is
-// found in the code Node.js runs through the source map tsx gives it (Source Map Revision 3, its mappings in Base64
-// VLQ): the first mapping of its line at or after its column. Its count is that of the smallest block that holds it.
-// Taking the counts starts them again from none, for every session of the process: each take adds what it counted to
-// every measure open, whoever opened it, so that a measure inside another (a scenario of the engine that compiles a
-// project whose scenarios are measured) leaves the outer one whole. One measure at a time by a realization: what other
-// work runs meanwhile would be counted with it. A place's file is absolute, or from where its project is: then any
-// script whose path ends with it is its file.
+// (precise coverage); a measure takes the counts before the work, to start from none, and after it. Each place of a
+// TypeScript file asked is found in the code Node.js runs through the source map tsx gives it (Source Map Revision 3,
+// its mappings in Base64 VLQ): the first mapping of its line at or after its column. Its count is that of the smallest
+// block that holds it.
+// While V8 counts, no code of the process runs optimized, and a function compiled before V8 counts has no counter for
+// its blocks: V8 counts only while asked (since g158). Throughout a piece of work (the engine's measure, which reads a
+// project inside it, in a process of its own, for trame coverage), or for a measure alone, until no measure is open:
+// what a measure counts is the code first compiled while V8 counts (a project read inside the work, a scenario's
+// sample).
+// Taking the counts starts them again from none for the whole process: each take adds what it counted to every measure
+// open, whoever opened it, so that a measure inside another (a scenario of the engine that compiles a project whose
+// scenarios are measured) leaves the outer one whole. One measure at a time by a realization: what other work runs
+// meanwhile would be counted with it. A place's file is absolute, or from where its project is: then any script whose
+// path ends with it is its file.
 
 import { Session } from "node:inspector/promises"
 import { findSourceMap } from "node:module"
@@ -28,17 +33,40 @@ interface Open { places: readonly { file: string; line: number; column: number }
 const open = new Set<Open>()
 /** The mappings of each script read so far, and where each of its lines starts, by the script's identity in V8. */
 const known = new Map<string, { mappings: Mapping[]; starts: number[] }>()
+/**
+ * The process's one session with the inspector, whether V8 counts, and the pieces of work it counts throughout: the
+ * counting belongs to the whole process, whichever realization turned it on.
+ */
+const inspector = { session: undefined as Session | undefined, on: false, held: new Set<object>() }
 
 const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequences }) => {
   process.setSourceMapsEnabled(true)
-  const session = new Session()
-  session.connect()
-  // Started now, before the project's modules are read: a function compiled before would run without its counters.
-  const started = session.post(protocol.profilerEnable)
-    .then(() => session.post(protocol.startPreciseCoverage, { callCount: true, detailed: true }))
-    .then(() => session.post(protocol.debuggerEnable))
-    .then(() => session.post(protocol.skipAllPauses, { skip: true }))
-  let queue: Promise<unknown> = started
+  const session = () => {
+    if (inspector.session) return inspector.session
+    const s = new Session()
+    s.connect()
+    inspector.session = s
+    return s
+  }
+  let queue: Promise<unknown> = Promise.resolve()
+
+  /** V8 counts from now: each function compiled from now on gets a counter for each of its blocks. */
+  const on = async () => {
+    if (inspector.on) return
+    inspector.on = true
+    await session().post(protocol.profilerEnable)
+    await session().post(protocol.startPreciseCoverage, { callCount: true, detailed: true })
+    await session().post(protocol.debuggerEnable)
+    await session().post(protocol.skipAllPauses, { skip: true })
+  }
+  /** V8 counts nothing more, unless a piece of work is still counted throughout or a measure is still open. */
+  const off = async () => {
+    if (!inspector.on || counts.any([...inspector.held]) || counts.any([...open])) return
+    inspector.on = false
+    known.clear()
+    await session().post(protocol.stopPreciseCoverage)
+    await session().post(protocol.debuggerDisable)
+  }
 
   /** The mappings of a source map, decoded (Base64 VLQ: each value in groups of bits, the lowest its sign). */
   const decoded = (mappings: string): Mapping[] => {
@@ -79,7 +107,7 @@ const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequenc
     if (!map) {
       const sourceMap = findSourceMap(script.url)
       if (!sourceMap) return places.map(() => undefined)
-      const { scriptSource } = await session.post(protocol.getScriptSource, { scriptId: script.scriptId }) as { scriptSource: string }
+      const { scriptSource } = await session().post(protocol.getScriptSource, { scriptId: script.scriptId }) as { scriptSource: string }
       const starts: number[] = [counts.zero]
       let at = scriptSource.indexOf(text.endOfLine)
       while (at >= counts.zero) {
@@ -122,13 +150,25 @@ const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequenc
   }
   /** The counts since the last take, added to every measure open; they start again from none. */
   const take = async () => {
-    const { result: scripts } = await session.post(protocol.takePreciseCoverage) as { result: ScriptCoverage[] }
+    const { result: scripts } = await session().post(protocol.takePreciseCoverage) as { result: ScriptCoverage[] }
     for (const m of open) await fold(m, scripts)
   }
 
   return {
+    throughout: async (work) => {
+      const held = {}
+      inspector.held.add(held)
+      try {
+        await on()
+        return await work()
+      } finally {
+        inspector.held.delete(held)
+        await off()
+      }
+    },
     measured: (work, places) => {
       const turn = queue.then(async () => {
+        await on()
         // What ran before belongs to the measures already open, not to this one.
         await take()
         const m: Open = { places, counts: places.map(() => counts.zero) }
@@ -139,6 +179,7 @@ const body: BodyOf<typeof V8Coverage> = ({ protocol, maps, text, counts, sequenc
           return { result, counts: m.counts }
         } finally {
           open.delete(m)
+          await off()
         }
       })
       queue = turn.catch(() => undefined)

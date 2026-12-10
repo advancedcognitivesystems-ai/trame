@@ -9,7 +9,7 @@ import { VersionsThatHold } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "157", joins: "language", at: "../../generations/g157", serves: [VersionsThatHold] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "158", joins: "language", at: "../../generations/g158", serves: [VersionsThatHold] })
 
 /**
  * std
@@ -41,7 +41,7 @@ export const People = pkg({
  * commands
  * The commands every project runs, which the library takes.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.7.0", joins: "library", at: "../commands/releases/0.7.0", serves: [VersionsThatHold] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.8.1", joins: "library", at: "../commands/releases/0.8.1", serves: [VersionsThatHold] })
 
 /**
  * documents

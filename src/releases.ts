@@ -2345,3 +2345,19 @@ export const G157 = release({
   differences: "differences.diff",
   assembledBy: G156,
 })
+
+/**
+ * Generation 158
+ */
+export const G158 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g158",
+  date: "2026-12-09",
+  what: "A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one",
+  fingerprint: "fba7bdbdd023c482",
+  language: "shared",
+  archive: "81bee72845596f1c",
+  differences: "differences.diff",
+  assembledBy: G157,
+})

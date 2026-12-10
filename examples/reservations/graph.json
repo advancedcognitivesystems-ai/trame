@@ -3899,7 +3899,7 @@
       },
       "result": {
         "path": "src",
-        "code": "62e7af0d"
+        "code": "242aa3e7"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -6672,6 +6672,11 @@
     {
       "from": "taken.CommandsTaken",
       "to": "commands/commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Coverage",
       "kind": "chooses"
     },
     {

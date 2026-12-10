@@ -12,7 +12,7 @@ import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.7.0", joins: "library", at: "../commands/releases/0.7.0", serves: [DeclaredOnce] })
+export const commandsLibrary = pkg({ owner: "trame", packageName: "commands", version: "0.8.1", joins: "library", at: "../commands/releases/0.8.1", serves: [DeclaredOnce] })
 
 /**
  * documents

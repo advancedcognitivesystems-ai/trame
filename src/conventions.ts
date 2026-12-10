@@ -149,6 +149,7 @@ export const commandNames = {
   assemble: "assemble", build: "build", dev: "dev", payload: "payload", export: "export", publish: "publish", run: "run",
   view: "view", snapshot: "snapshot", testKinds: "test-kinds", promotion: "promote", examples: "examples", audit: "audit", manifest: "manifest", release: "release", deliver: "deliver",
   ship: "ship", evidence: "evidence", doctor: "doctor", plan: "plan", amend: "amend", init: "init", registry: "registry", upgrade: "upgrade", help: "help", fallback: "*",
+  measure: "measure",
 } as const
 
 /**
@@ -187,6 +188,7 @@ export const TrameCommands = standard({
     upgrade: { value: commandNames.upgrade, meaning: "Moves each package of Trame the project references to the newest version its origin holds, then writes its manifest" },
     init: { value: commandNames.init, meaning: "Starts a project in the current directory: its configuration, its first module, the guide for agents, its manifest" },
     help: { value: commandNames.help, meaning: "Says what may be typed: the commands of the engine, those of the project, the views" },
+    measure: { value: commandNames.measure, meaning: "Compiles the project in a process V8 counts from its start, each scenario inside a measure, and prints what the scenarios ran, as JSON: the engine's API starts it for trame coverage (since g158)" },
     fallback: { value: commandNames.fallback, meaning: "The command that receives a word naming no other one: a view, or a command of the project" },
     optionPrefix: { value: "-", meaning: "Opens an option, not a command" },
     at: { value: "--at", meaning: "The date at which the graph is compiled" },
@@ -221,12 +223,13 @@ export const TrameCommands = standard({
  * The commands the engine keeps
  * The commands that run before a graph exists or can be read, which the engine answers itself whatever the project
  * says (E3, since g119): starting or repairing a project, asking the machine, saying what may be typed, writing the
- * manifest that lets a graph load. Every other command is the project's to compose: one it has, chosen from a library
- * or its own, replaces the engine's of the same name; a command named like one of these never runs.
+ * manifest that lets a graph load; and the measure, which begins counting before the project's code is read (since
+ * g158). Every other command is the project's to compose: one it has, chosen from a library or its own, replaces the
+ * engine's of the same name; a command named like one of these never runs.
  */
 export const KeptCommands = decision<readonly string[]>({
   owner: "trame",
-  value: [commandNames.init, commandNames.doctor, commandNames.help, commandNames.manifest],
+  value: [commandNames.init, commandNames.doctor, commandNames.help, commandNames.manifest, commandNames.measure],
   rejected: {
     "Check, a command that compiles and judges, writing nothing": "plan does it, a command like the others",
     "Every command kept until a library offers it": "a project could not replace a command of the engine, and the passage to commands the projects compose would need a second form of the rule",

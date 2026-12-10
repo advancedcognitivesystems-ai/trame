@@ -1,0 +1,31 @@
+[
+  {
+    "node": "seals.Attribution",
+    "source": "measured",
+    "at": "2026-12-10",
+    "by": "claude",
+    "fingerprint": "ebf406de",
+    "scenarios": [
+      "scenarios.RecordsSealed"
+    ],
+    "value": 1,
+    "ran": [
+      {
+        "line": 9,
+        "column": 4,
+        "run": "one-way",
+        "left": [
+          10
+        ]
+      },
+      {
+        "line": 10,
+        "column": 6,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "c4245bf278020534c0f2f5f934be7724f41cbe9df1a29b4d96a1d2999e701849"
+  }
+]

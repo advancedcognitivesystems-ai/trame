@@ -12,7 +12,7 @@ import { ThePageInABrowser, DocumentsTakenWhole } from "#documents/compositions"
  * commands
  * A library the project builds on, at the version the language's home uses, from the registry of this machine.
  */
-export const commandsLibrary = pkg({ owner: "ghalaax", packageName: "commands", version: "0.7.0", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })
+export const commandsLibrary = pkg({ owner: "ghalaax", packageName: "commands", version: "0.8.1", joins: "library", from: "registry", serves: [GeometryWrittenOnce] })
 
 /**
  * documents

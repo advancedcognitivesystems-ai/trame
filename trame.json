@@ -13,8 +13,8 @@
       "version": "0.7.0"
     },
     "commands": {
-      "at": "libs/commands/releases/0.7.0",
-      "version": "0.7.0"
+      "at": "libs/commands/releases/0.8.1",
+      "version": "0.8.1"
     },
     "judgment": {
       "at": "libs/judgment/releases/0.4.0",
@@ -33,5 +33,5 @@
       "version": "0.45.0"
     }
   },
-  "engine": "generations/g157"
+  "engine": "generations/g158"
 }

@@ -1,8 +1,8 @@
 # Callers
 
-*Who may call each entry point, from where, and the records it reaches that belong to someone, as of 8 December 2026. Its audience says who may call it; its trigger says where from. Records that belong to a person or a tenant ask an audience that carries that identity, or one that reaches every owner's records; until identification comes (C7), nothing checks who calls.*
+*Who may call each entry point, from where, and the records it reaches that belong to someone, as of 10 December 2026. Its audience says who may call it; its trigger says where from. Records that belong to a person or a tenant ask an audience that carries that identity, or one that reaches every owner's records; until identification comes (C7), nothing checks who calls.*
 
-> **23 entry points for 2 audiences; 0 of them reach records that belong to someone**
+> **24 entry points for 2 audiences; 0 of them reach records that belong to someone**
 
 | Entry point | For | Called from | Records it reaches that belong to someone |
 |---|---|---|---|
@@ -16,6 +16,7 @@
 | [Record evidence](commands.md#RecordEvidence) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Release a version](commands.md#Release) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Ask the machine](commands.md#Doctor) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
+| [Measure what the scenarios run](commands.md#Measure) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Amend](commands.md#Amend) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Upgrade](commands.md#Upgrade) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |
 | [Fill the registry](commands.md#Registry) | [Anyone](../std/releases/0.45.0/docs/access.md#Anyone) | a machine: whoever has a terminal there | — |

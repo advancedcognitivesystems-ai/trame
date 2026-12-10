@@ -33,7 +33,7 @@ calls a product and what each may do, C7; `libs/commands`: the commands every pr
 | `std/` | The standard library: a Trame project of its own (structures, standards, patterns) that Trame and the example import | you |
 | `ci/` | The library of writers that run a shipment elsewhere (GitHub Actions, Bash), from the plan the engine computes | you |
 | `docs/`, `graph.json`, `snapshot.json` | What a build writes: documents for people, the graph and its snapshot for tools and agents | the build only |
-| `evidence/` | Dated measures the nodes read (package reports, the SDLC's evidence in `sdlc.json`, dossiers under `shipments/`) | commands (`trame audit`, `trame ship`, `trame evidence`) |
+| `evidence/` | Dated measures the nodes read (package reports, the SDLC's evidence in `sdlc.json`, what the scenarios run in `coverage.json`, dossiers under `shipments/`) | commands (`trame audit`, `trame ship`, `trame evidence`, `trame coverage`) |
 | `generations/gN/` | Frozen engines, each with the graph it was assembled from; `generations/README.md` | `trame advance` only |
 | `src/releases.ts` | The generations as nodes | `trame advance` only, never by hand |
 | `examples/reservations/` | A product described with Trame: read it to see a whole graph | you |
@@ -63,6 +63,7 @@ Run from the project's directory, through the pinned generation:
 ./trame.sh export [page.html] [--fragment]   # the page, standalone: the dates the graph changes at, and the last days of its history (libs/commands')
 ./trame.sh assemble <component> --env <environment>
 ./trame.sh audit                       # the registry's reports on the packages, kept as evidence
+./trame.sh coverage --by <name> [--at <date>]   # what the scenarios run, measured in a process of its own, recorded as your evidence (libs/commands', g158)
 ./trame.sh manifest                    # the packages of the graph and the import map of the language and its libraries, written into package.json; installs them when the lockfile disagrees (g100)
 ./trame.sh upgrade [package…]          # each package of Trame the project references to the newest version its origin holds, then the manifest (g100)
 ../trame.sh init "Title" --by <owner>  # in an empty directory: starts a project (trame.json, src/product.ts, the guide, the skill, package.json); in a project, repairs what it lacks, never over a file (g120); in both, what it takes from the libraries (src/taken.ts, g139)
@@ -491,12 +492,18 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   (Trame's port `CodeCoverage`, the graph's `played`), and what it counted is kept with its run. A branch of a class
   `BranchesTested` names (a rule, data, a decided flag or threshold), in code a scenario verifies, of which a way no
   scenario took is a warning (`branch-untested`), with the way left (a line, the way not written, never run). Measuring
-  is a strategy (ADR `MeasuredByV8OnTheMachine`): on the machine, V8's coverage through Node.js's inspector since g157
-  (`V8Coverage`: precise coverage started when the engine starts, counts taken before and after each scenario, each
-  place found through tsx's source map; judgment 0.4.0 describes the inspector), in the engine's own scenarios too:
-  each take of the counts adds to every measure open, so a measure inside another (a scenario that compiles a project
-  whose scenarios are measured) leaves it whole. The view `switches` says how the scenarios ran each branch; a code
-  node's card, how many of its branches run both ways.
+  is a strategy (ADR `MeasuredByV8OnTheMachine`): V8's coverage through Node.js's inspector (`V8Coverage`, since g157:
+  counts taken before and after each scenario, each place found through tsx's source map; judgment 0.4.0 describes the
+  inspector); each take adds to every measure open, so a measure inside another leaves it whole. While V8 counts, no
+  code runs optimized (a build took twice as long in g157) and a function compiled before it counts has no counter: since
+  g158 a build counts nothing, and **a measure is made on demand** (ADR `MeasureAsEvidence`): `trame coverage --by
+  <name>` (libs/commands', which every project takes) asks the engine's API, which starts the engine again with its kept
+  command `measure` (V8 counting throughout, from before the project's code is read; a run kept with its counts given
+  back), then records what it found as sealed evidence of whoever asked (`evidence/coverage.json`, `MeasureRecords`),
+  each node's in place of the one before. Every build reads the measure that speaks of a node's code and of the runs of
+  the scenarios that ran it as they are; code no measure speaks of awaits one (`coverage-awaited`, one warning to each
+  owner). A project that wants a current measure at each shipment requires a check that runs the command. The view
+  `switches` says how the scenarios ran each branch; a code node's card, how many of its branches run both ways.
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has
   one catalog per language, each translating the first (`translates`), and chooses the catalog of the language it
@@ -671,7 +678,8 @@ What the laws refuse is the floor; this is how to write so they never have to.
   branch. Read `docs/switches.md` after a change: a new rule or a new data branch is code the scenarios must run both
   ways.
 - **Scenarios run both ways.** For each rule, each data branch and each decided flag, play the case that takes it and
-  the one that does not: what the scenarios run is measured, and a way none takes is warned (`branch-untested`).
+  the one that does not, then measure (`trame coverage --by <name>`): a way none takes is warned (`branch-untested`),
+  and code changed since the last measure awaits the next (`coverage-awaited`).
 
 ## 6. Writing kinds and views
 

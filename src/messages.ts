@@ -102,6 +102,9 @@ export const CompilerMessages = catalog({
     branchUntested: (places: { condition: string; where: string; left: string }[]) =>
       `${plural(places.length, { one: "branch", other: "branches" })} the scenarios do not run each way: play the case that takes the way left: ${places.map((p) => `${p.condition} (${p.where}, ${p.left})`).join(", ")}`,
     branchNeverRun: () => "never run",
+    /** Code a scenario verifies that no measure speaks of as it is (since g158): trame coverage measures it. */
+    coverageAwaited: (nodes: number) =>
+      `${plural(nodes, { one: "node", other: "nodes" })} of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it`,
     branchWaysLeft: (lines: number[], unwritten: boolean) =>
       [...(lines.length ? [`never the way at line ${lines.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", "),
     /** Branches that compare the word of a decision (since g155): strategies hidden in the body. */
@@ -584,6 +587,8 @@ export const CommandMessages = catalog({
     deploymentFailed: (title: string, code: number) => `${title} failed (exit status ${code}): the shipment stops there`,
     deployed: (title: string) => `deployed: ${title}`,
     shipped: (title: string, target: string, dossier: string) => `shipped ${title} (${target}) · dossier: ${dossier}`,
+    /** A measure asked by someone the graph does not declare (since g158). */
+    measureByUndeclared: (by: string) => `${by} is no actor the graph declares: a measure is recorded as the evidence of whoever asks it`,
     evidenceUsage: (passed: string, failed: string, adopted: string) =>
       `trame evidence <node> ${passed}|${failed}|${adopted} --by <name> [--subject <row>] [--language <tag>] [--note "…"] [--url <where>]`,
     /** An adoption given on what adopts nothing (since g141). */
@@ -734,6 +739,11 @@ export const ScenarioMessages = catalog({
     typeRefused: (name: string) => `A value that has not the type ${name} declares is refused`,
     typeUnread: (name: string) => `A type Trame does not read, ${name}'s, is said rather than passed over`,
     adoptionByAnotherRefused: (who: string) => `${who}, who does not own the decision, cannot adopt for it: refused, nothing recorded`,
+    measureAwaited: () => "Before any measure, a build says once to each owner that code a scenario verifies awaits a measure of what the scenarios run",
+    measureGivesEachNode: () => "The engine's measure prints, as JSON, what the scenarios ran of each node of the example's code a scenario verifies, with the fingerprint it holds for",
+    measureByUndeclaredRefused: (by: string) => `A measure recorded as the evidence of ${by}, whom the example does not declare, is refused`,
+    measureRecordedAndRead: (by: string) => `A measure recorded is ${by}'s evidence, sealed; the next build reads from it how the scenarios ran each branch, and awaits none`,
+    measureInAFreshProcess: () => "The API's measure starts the engine again with its command measure and gives what it prints; a process that fails gives why",
     adoptionRecorded: (who: string) => `${who} adopts what his decision adopts: the evidence is his, tied to what it adopts as it is, sealed`,
     viewByItsName: (view: string) => `trame ${view}, named like no command of the project, prints the view`,
     versionShippedFirst: () => "The library's version is shipped through its graph before it is frozen: its dossier is written",

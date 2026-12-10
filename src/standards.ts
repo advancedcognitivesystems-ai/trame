@@ -37,13 +37,15 @@ export const TreeSitterApi = standard({
  */
 export const InspectorProtocol = standard({
   owner: "trame",
-  source: "Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage) and Debugger (enable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers",
+  source: "Chrome DevTools Protocol, domains Profiler (enable, startPreciseCoverage, takePreciseCoverage, stopPreciseCoverage) and Debugger (enable, disable, setSkipAllPauses, getScriptSource), which Node.js's inspector answers",
   url: "https://chromedevtools.github.io/devtools-protocol/v8/Profiler/",
   constants: {
     profilerEnable: { value: "Profiler.enable", meaning: "Enables the profiler" },
     startPreciseCoverage: { value: "Profiler.startPreciseCoverage", meaning: "Counts each block of code as it runs, with callCount and detailed" },
     takePreciseCoverage: { value: "Profiler.takePreciseCoverage", meaning: "Gives the counts of each script, and starts them again from none" },
+    stopPreciseCoverage: { value: "Profiler.stopPreciseCoverage", meaning: "Counts nothing more: the code runs optimized again, and what it counted is dropped" },
     debuggerEnable: { value: "Debugger.enable", meaning: "Enables the debugger, which keeps the text of each script" },
+    debuggerDisable: { value: "Debugger.disable", meaning: "Disables the debugger" },
     skipAllPauses: { value: "Debugger.setSkipAllPauses", meaning: "Never pauses, whatever the code says" },
     getScriptSource: { value: "Debugger.getScriptSource", meaning: "The text of a script, as it runs" },
   },
