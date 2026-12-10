@@ -69,3 +69,19 @@ The platform's table describes Node.js's inspector (node:inspector/promises), it
 
 - Released by: trame
 - Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_5_0"></a>
+
+### Version 0.5.0
+
+`R0_5_0` · `src/releases.ts:64`
+
+The seal of evidence leaves for libs/signatures (C4): a project chooses how its evidence is sealed
+
+- Version: `0.5.0`
+- Released on: 10 December 2026
+- Fingerprint: `8188754c060b7ca3`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)

@@ -10,10 +10,10 @@
 | [Signatures · Packages](packages.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Product](product.md) | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Keys published](published.md) | 0 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| [Signatures · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Signatures · Releases](releases.md) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Scenarios](scenarios.md) | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 5 | 2 | 3 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · SDLC](sdlc.md) | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 2 | 4 | 1 | 2 |
-| [Signatures · Seals](seals.md) | 0 | 2 | 1 | 1 | 1 | 0 | 4 | 0 | 2 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [Signatures · Seals](seals.md) | 0 | 2 | 1 | 1 | 1 | 0 | 4 | 0 | 2 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | [Signatures · What it takes](taken.md) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [Signatures · Words](words.md) | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -24,9 +24,9 @@ The libraries the project imports: their nodes take part in the graph, their doc
 | Library | Modules | Nodes | Open issues |
 |---|---|---|---|
 | [ci 0.13.0](../.trame/ci/docs/index.md) | Continuous integration · GitHub Actions, Continuous integration · npm, Continuous integration · Packages, Continuous integration · Product, Continuous integration · Releases, Continuous integration · SDLC, Continuous integration · Shell, Continuous integration · What it takes, Continuous integration · YAML | 39 | 5 points to watch |
-| [commands 0.9.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Packages, Commands · Product, Commands · Releases, Commands · Scenarios, Commands · SDLC, Commands · What it takes | 92 | 8 points to watch |
-| [documents 0.8.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · Packages, Documents · The page, Documents · Product, Documents · Releases, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · SDLC, Documents · What it takes, Documents · Terminal text | 240 | 9 points to watch |
-| [judgment 0.4.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Packages, Judgment · Product, Judgment · Releases, Judgment · Rules, Judgment · Scenarios, Judgment · SDLC, Judgment · Seals, Judgment · What it takes | 87 | 10 points to watch |
+| [commands 0.9.0](../.trame/commands/docs/index.md) | Commands · Commands, Commands · Compositions, Commands · Packages, Commands · Product, Commands · Releases, Commands · Scenarios, Commands · SDLC, Commands · What it takes | 92 | 10 points to watch |
+| [documents 0.8.0](../.trame/documents/docs/index.md) | Documents · Appearance, Documents · The page in a browser, Documents · Compositions, Documents · HTML, Documents · Language, Documents · Markdown, Documents · Documents in the page, Documents · Mermaid, Documents · Packages, Documents · The page, Documents · Product, Documents · Releases, Documents · Rendering, Documents · Samples, Documents · Scenarios, Documents · SDLC, Documents · What it takes, Documents · Terminal text | 240 | 11 points to watch |
+| [judgment 0.5.0](../.trame/judgment/docs/index.md) | Judgment · Effects, Judgment · Hardening, Judgment · Obligations, Judgment · Packages, Judgment · Product, Judgment · Releases, Judgment · Rules, Judgment · Scenarios, Judgment · SDLC, Judgment · What it takes | 83 | 6 points to watch |
 | [std 0.46.1](../.trame/std/docs/index.md) | Standard library · Access, Standard library · Algebra, Standard library · Algorithms, Standard library · Commands, Standard library · ECMAScript, Standard library · The engine, Standard library · HTML and CSS, Standard library · Languages, Standard library · Measures, Standard library · Packages, Standard library · Design patterns, Standard library · Platform, Standard library · Product, Standard library · Releases, Standard library · Repositories on GitHub, Standard library · Running, Standard library · Scenarios, Standard library · SDLC, Standard library · System, Standard library · What it takes, Standard library · Text, Standard library · Tooling, Standard library · TypeScript, Standard library · Web | 374 | 7 points to watch |
 | [team 0.1.0](../.trame/team/docs/index.md) | Team · Packages, Team · People, Team · Product, Team · SDLC | 12 | 6 points to watch |
 
@@ -34,6 +34,6 @@ The libraries the project imports: their nodes take part in the graph, their doc
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 3 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !key \|\| !signer.keys.includes(key.public) (src/code/ssh-signatures.ts:14, never the way not written) | [Signed by SSH key](seals.md#SshSignatures) | to be assigned |  |
 | warning | `shipment-awaits` | To ship: The library of signatures is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of signatures](sdlc.md#TheLibrary) | trame |  |

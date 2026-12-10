@@ -115,11 +115,13 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 10 December 2026 by claude, fingerprint `6393f2e450209a302a714ecf65988e16622f8dadcaa2aadc8b3b2d2c7866d7c1`.
+Built 10 December 2026 by claude, fingerprint `371107d10f8e7ce002e7e757423537ccf1e1eefda064873455b4b4b0e1080b0f`.
 
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `d6eec78382244b62d04d43422a2b2e3c0b01e32da2c87e948fd3d8cdc6db8dd8`.
 
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `6393f2e450209a302a714ecf65988e16622f8dadcaa2aadc8b3b2d2c7866d7c1`.
+
+Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `371107d10f8e7ce002e7e757423537ccf1e1eefda064873455b4b4b0e1080b0f`.
 
 - Owner: trame
 - A version of the project: true
@@ -152,7 +154,7 @@ A version of the library of signatures, for the projects that import it: shipped
 | [Evidence sealed as its project chooses](seals.md#SealedByTheWaysChosen) | **held** | [Its decisions applied](#DecisionsApplied), for [Attribution](seals.md#Attribution) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
-Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-87d9c210.json`.
+Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-1e00e27f.json`.
 
 - Owner: trame
 - Ships: [The library of signatures](#TheLibrary)
@@ -173,7 +175,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-10-993e974b.json`.
+Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-10-8cc65777.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

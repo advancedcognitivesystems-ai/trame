@@ -45,85 +45,86 @@ flowchart TB
   subgraph releases["Signatures · Releases"]
     n30["Version 0.1.0<br/><small>Release</small>"]:::neutral
     n31["Version 0.1.1<br/><small>Release</small>"]:::neutral
+    n32["Version 0.2.0<br/><small>Release</small>"]:::neutral
   end
   subgraph scenarios["Signatures · Scenarios"]
-    n32["Every way checked<br/><small>Technical choice</small>"]:::held
-    n33["Git's key, as the machine has it<br/><small>Scenario</small>"]:::held
-    n34["Git's key, read on the machine<br/><small>Technical choice</small>"]:::held
-    n35["The key at hand, in memory<br/><small>Technical choice</small>"]:::held
-    n36["Judged as the language says<br/><small>Technical choice</small>"]:::held
-    n37["On the machine<br/><small>Environment</small>"]:::neutral
-    n38["Played on what a project runs<br/><small>Architecture decision</small>"]:::held
-    n39["What the scenarios check<br/><small>Message catalog</small>"]:::neutral
-    n40["Sealed as a project would<br/><small>Technical choice</small>"]:::held
-    n41["Records sealed in the project's order<br/><small>Scenario</small>"]:::held
-    n42["Seals of the scenarios<br/><small>Decision</small>"]:::neutral
-    n43["Signatures checked by Node.js<br/><small>Scenario</small>"]:::held
-    n44["Test<br/><small>Environment</small>"]:::neutral
+    n33["Every way checked<br/><small>Technical choice</small>"]:::held
+    n34["Git's key, as the machine has it<br/><small>Scenario</small>"]:::held
+    n35["Git's key, read on the machine<br/><small>Technical choice</small>"]:::held
+    n36["The key at hand, in memory<br/><small>Technical choice</small>"]:::held
+    n37["Judged as the language says<br/><small>Technical choice</small>"]:::held
+    n38["On the machine<br/><small>Environment</small>"]:::neutral
+    n39["Played on what a project runs<br/><small>Architecture decision</small>"]:::held
+    n40["What the scenarios check<br/><small>Message catalog</small>"]:::neutral
+    n41["Sealed as a project would<br/><small>Technical choice</small>"]:::held
+    n42["Records sealed in the project's order<br/><small>Scenario</small>"]:::held
+    n43["Seals of the scenarios<br/><small>Decision</small>"]:::neutral
+    n44["Signatures checked by Node.js<br/><small>Scenario</small>"]:::held
+    n45["Test<br/><small>Environment</small>"]:::neutral
   end
   subgraph sdlc["Signatures · SDLC"]
-    n45["Its code verified<br/><small>Obligation</small>"]:::neutral
-    n46["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n47["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n48["The next version<br/><small>Shipment</small>"]:::unknown
-    n49["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n50["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n51["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n52["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n53["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n54["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n55["The library of signatures<br/><small>Artefact</small>"]:::unknown
-    n56["How a version is made<br/><small>Policy</small>"]:::neutral
+    n46["Its code verified<br/><small>Obligation</small>"]:::neutral
+    n47["Its decisions applied<br/><small>Obligation</small>"]:::neutral
+    n48["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n49["The next version<br/><small>Shipment</small>"]:::unknown
+    n50["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n51["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n52["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n53["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n54["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n55["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n56["The library of signatures<br/><small>Artefact</small>"]:::unknown
+    n57["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph seals["Signatures · Seals"]
-    n57["Attribution<br/><small>Implementation</small>"]:::held
-    n58["Attribution, checked<br/><small>Implementation</small>"]:::held
-    n59["What a seal covers<br/><small>Function</small>"]:::held
-    n60["What evidence is signed for<br/><small>Decision</small>"]:::neutral
-    n61["Git's signing of commits<br/><small>Standard</small>"]:::neutral
-    n62["Git's key for signing<br/><small>Implementation</small>"]:::held
-    n63["The key at hand, in memory<br/><small>Function</small>"]:::held
-    n64["The key a scenario gives<br/><small>Port</small>"]:::neutral
-    n65["The checks of seals<br/><small>Port</small>"]:::neutral
-    n66["Evidence sealed as its project chooses<br/><small>Architecture decision</small>"]:::held
-    n67["The ways of sealing<br/><small>Vocabulary</small>"]:::neutral
-    n68["Signatures<br/><small>Port</small>"]:::neutral
-    n69["The key at hand<br/><small>Port</small>"]:::neutral
-    n70["SSH signatures, checked<br/><small>Implementation</small>"]:::held
-    n71["SSH signatures<br/><small>Standard</small>"]:::neutral
-    n72["Signed by SSH key<br/><small>Implementation</small>"]:::held
+    n58["Attribution<br/><small>Implementation</small>"]:::held
+    n59["Attribution, checked<br/><small>Implementation</small>"]:::held
+    n60["What a seal covers<br/><small>Function</small>"]:::held
+    n61["What evidence is signed for<br/><small>Decision</small>"]:::neutral
+    n62["Git's signing of commits<br/><small>Standard</small>"]:::neutral
+    n63["Git's key for signing<br/><small>Implementation</small>"]:::held
+    n64["The key at hand, in memory<br/><small>Function</small>"]:::held
+    n65["The key a scenario gives<br/><small>Port</small>"]:::neutral
+    n66["The checks of seals<br/><small>Port</small>"]:::neutral
+    n67["Evidence sealed as its project chooses<br/><small>Architecture decision</small>"]:::held
+    n68["The ways of sealing<br/><small>Vocabulary</small>"]:::neutral
+    n69["Signatures<br/><small>Port</small>"]:::neutral
+    n70["The key at hand<br/><small>Port</small>"]:::neutral
+    n71["SSH signatures, checked<br/><small>Implementation</small>"]:::held
+    n72["SSH signatures<br/><small>Standard</small>"]:::neutral
+    n73["Signed by SSH key<br/><small>Implementation</small>"]:::held
   end
   subgraph taken["Signatures · What it takes"]
-    n73["Browser<br/><small>Environment</small>"]:::neutral
-    n74["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n75["Local<br/><small>Environment</small>"]:::neutral
-    n76["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n77["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n74["Browser<br/><small>Environment</small>"]:::neutral
+    n75["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n76["Local<br/><small>Environment</small>"]:::neutral
+    n77["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n78["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph words["Signatures · Words"]
-    n78["The language of the library's words<br/><small>Decision</small>"]:::neutral
+    n79["The language of the library's words<br/><small>Decision</small>"]:::neutral
   end
   n1 -->|Verifies| n25
   n1 -->|Verifies| n7
   n1 -->|Verifies| n10
-  n1 -->|In| n44
+  n1 -->|In| n45
   n1 -->|Depends on| n25
   n1 -->|Depends on| n8
   n1 -->|Depends on| n26
   n1 -->|Depends on| n2
-  n2 -->|Written in| n78
-  n3 -->|In| n44
+  n2 -->|Written in| n79
+  n3 -->|In| n45
   n3 -->|Serves| n18
   n4 -->|Verifies| n25
   n4 -->|Verifies| n7
   n4 -->|Verifies| n10
-  n4 -->|In| n44
+  n4 -->|In| n45
   n4 -->|Depends on| n25
   n4 -->|Depends on| n8
   n4 -->|Depends on| n26
   n4 -->|Depends on| n2
   n5 -->|Chooses| n7
-  n5 -->|In| n44
+  n5 -->|In| n45
   n5 -->|Serves| n18
   n6 -->|Serves| n18
   n6 -->|Applied by| n3
@@ -133,7 +134,7 @@ flowchart TB
   n7 -->|Implements| n27
   n7 -->|Implements| n8
   n9 -->|Chooses| n10
-  n9 -->|In| n44
+  n9 -->|In| n45
   n9 -->|Serves| n18
   n10 -->|Serves| n18
   n10 -->|Depends on| n0
@@ -147,7 +148,7 @@ flowchart TB
   n21 -->|Serves| n18
   n22 -->|Chooses| n25
   n22 -->|Takes| n23
-  n22 -->|In| n75
+  n22 -->|In| n76
   n22 -->|Serves| n18
   n23 -->|Chooses| n25
   n23 -->|Serves| n18
@@ -161,120 +162,123 @@ flowchart TB
   n25 -->|Part of| n28
   n25 -->|Depends on| n27
   n25 -->|Depends on| n26
-  n26 -->|Written in| n78
-  n26 -->|Depends on| n78
+  n26 -->|Written in| n79
+  n26 -->|Depends on| n79
   n29 -->|Implements| n27
   n29 -->|Depends on| n21
-  n29 -->|Depends on| n71
+  n29 -->|Depends on| n72
   n30 -->|Serves| n19
   n30 -->|Serves| n20
   n31 -->|Serves| n19
   n31 -->|Serves| n20
-  n32 -->|Chooses| n58
-  n32 -->|Chooses| n70
-  n32 -->|In| n44
+  n32 -->|Serves| n18
   n32 -->|Serves| n19
-  n33 -->|Verifies| n62
-  n33 -->|In| n37
-  n33 -->|Depends on| n69
-  n33 -->|Depends on| n71
-  n33 -->|Depends on| n39
-  n34 -->|Chooses| n62
-  n34 -->|In| n37
-  n34 -->|Serves| n19
+  n32 -->|Serves| n20
+  n33 -->|Chooses| n59
+  n33 -->|Chooses| n71
+  n33 -->|In| n45
+  n33 -->|Serves| n19
+  n34 -->|Verifies| n63
+  n34 -->|In| n38
+  n34 -->|Depends on| n70
+  n34 -->|Depends on| n72
+  n34 -->|Depends on| n40
   n35 -->|Chooses| n63
-  n35 -->|In| n44
+  n35 -->|In| n38
   n35 -->|Serves| n19
-  n36 -->|In| n44
+  n36 -->|Chooses| n64
+  n36 -->|In| n45
   n36 -->|Serves| n19
-  n38 -->|Serves| n19
-  n38 -->|Applied by| n36
-  n38 -->|Applied by| n40
-  n38 -->|Applied by| n32
-  n38 -->|Applied by| n35
-  n38 -->|Applied by| n34
-  n39 -->|Written in| n78
-  n40 -->|Chooses| n72
-  n40 -->|Chooses| n57
-  n40 -->|In| n44
-  n40 -->|Serves| n19
-  n41 -->|Verifies| n72
-  n41 -->|Verifies| n57
-  n41 -->|Verifies| n58
-  n41 -->|Verifies| n59
-  n41 -->|Verifies| n63
-  n41 -->|In| n44
-  n41 -->|Depends on| n68
-  n41 -->|Depends on| n65
-  n41 -->|Depends on| n64
-  n41 -->|Depends on| n67
-  n41 -->|Depends on| n42
-  n41 -->|Depends on| n39
-  n43 -->|Verifies| n70
-  n43 -->|Verifies| n59
-  n43 -->|In| n44
-  n43 -->|Depends on| n65
-  n43 -->|Depends on| n67
-  n43 -->|Depends on| n42
-  n43 -->|Depends on| n39
-  n45 -->|Serves| n20
+  n37 -->|In| n45
+  n37 -->|Serves| n19
+  n39 -->|Serves| n19
+  n39 -->|Applied by| n37
+  n39 -->|Applied by| n41
+  n39 -->|Applied by| n33
+  n39 -->|Applied by| n36
+  n39 -->|Applied by| n35
+  n40 -->|Written in| n79
+  n41 -->|Chooses| n73
+  n41 -->|Chooses| n58
+  n41 -->|In| n45
+  n41 -->|Serves| n19
+  n42 -->|Verifies| n73
+  n42 -->|Verifies| n58
+  n42 -->|Verifies| n59
+  n42 -->|Verifies| n60
+  n42 -->|Verifies| n64
+  n42 -->|In| n45
+  n42 -->|Depends on| n69
+  n42 -->|Depends on| n66
+  n42 -->|Depends on| n65
+  n42 -->|Depends on| n68
+  n42 -->|Depends on| n43
+  n42 -->|Depends on| n40
+  n44 -->|Verifies| n71
+  n44 -->|Verifies| n60
+  n44 -->|In| n45
+  n44 -->|Depends on| n66
+  n44 -->|Depends on| n68
+  n44 -->|Depends on| n43
+  n44 -->|Depends on| n40
   n46 -->|Serves| n20
   n47 -->|Serves| n20
-  n47 -->|Applied by| n49
-  n48 -->|Ships| n55
-  n48 -->|Follows the policy| n56
-  n49 -->|In| n75
-  n50 -->|Serves| n20
-  n52 -->|Runs elsewhere| n48
-  n52 -->|Its writer's settings| n51
-  n53 -->|Serves| n20
-  n54 -->|Ships| n52
-  n56 -->|Its obligations| n45
-  n56 -->|Its obligations| n53
-  n56 -->|Its obligations| n46
-  n56 -->|Its obligations| n50
-  n57 -->|Implements| n68
-  n57 -->|Depends on| n59
-  n57 -->|Depends on| n67
-  n58 -->|Implements| n65
-  n58 -->|Depends on| n59
-  n58 -->|Depends on| n67
-  n59 -->|Serves| n19
-  n61 -->|Serves| n19
-  n62 -->|Implements| n69
-  n62 -->|Depends on| n61
-  n62 -->|Depends on| n71
-  n63 -->|Serves| n19
-  n63 -->|Implements| n69
-  n63 -->|Implements| n64
-  n66 -->|Serves| n19
-  n66 -->|Applied by| n68
-  n66 -->|Applied by| n65
-  n66 -->|Applied by| n67
-  n66 -->|Applied by| n57
-  n66 -->|Applied by| n58
-  n66 -->|Applied by| n69
-  n66 -->|Applied by| n62
-  n66 -->|Applied by| n72
-  n66 -->|Applied by| n70
+  n48 -->|Serves| n20
+  n48 -->|Applied by| n50
+  n49 -->|Ships| n56
+  n49 -->|Follows the policy| n57
+  n50 -->|In| n76
+  n51 -->|Serves| n20
+  n53 -->|Runs elsewhere| n49
+  n53 -->|Its writer's settings| n52
+  n54 -->|Serves| n20
+  n55 -->|Ships| n53
+  n57 -->|Its obligations| n46
+  n57 -->|Its obligations| n54
+  n57 -->|Its obligations| n47
+  n57 -->|Its obligations| n51
+  n58 -->|Implements| n69
+  n58 -->|Depends on| n60
+  n58 -->|Depends on| n68
+  n59 -->|Implements| n66
+  n59 -->|Depends on| n60
+  n59 -->|Depends on| n68
+  n60 -->|Serves| n19
+  n62 -->|Serves| n19
+  n63 -->|Implements| n70
+  n63 -->|Depends on| n62
+  n63 -->|Depends on| n72
+  n64 -->|Serves| n19
+  n64 -->|Implements| n70
+  n64 -->|Implements| n65
   n67 -->|Serves| n19
-  n70 -->|Implements| n65
-  n70 -->|Depends on| n59
-  n70 -->|Depends on| n71
-  n70 -->|Depends on| n60
-  n70 -->|Depends on| n67
-  n71 -->|Serves| n19
-  n72 -->|Implements| n68
-  n72 -->|Depends on| n59
-  n72 -->|Depends on| n69
-  n72 -->|Depends on| n71
-  n72 -->|Depends on| n60
-  n72 -->|Depends on| n67
-  n74 -->|In| n75
-  n76 -->|In| n73
-  n77 -->|Serves| n20
-  n77 -->|Applied by| n74
-  n77 -->|Applied by| n76
+  n67 -->|Applied by| n69
+  n67 -->|Applied by| n66
+  n67 -->|Applied by| n68
+  n67 -->|Applied by| n58
+  n67 -->|Applied by| n59
+  n67 -->|Applied by| n70
+  n67 -->|Applied by| n63
+  n67 -->|Applied by| n73
+  n67 -->|Applied by| n71
+  n68 -->|Serves| n19
+  n71 -->|Implements| n66
+  n71 -->|Depends on| n60
+  n71 -->|Depends on| n72
+  n71 -->|Depends on| n61
+  n71 -->|Depends on| n68
+  n72 -->|Serves| n19
+  n73 -->|Implements| n69
+  n73 -->|Depends on| n60
+  n73 -->|Depends on| n70
+  n73 -->|Depends on| n72
+  n73 -->|Depends on| n61
+  n73 -->|Depends on| n68
+  n75 -->|In| n76
+  n77 -->|In| n74
+  n78 -->|Serves| n20
+  n78 -->|Applied by| n75
+  n78 -->|Applied by| n77
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a

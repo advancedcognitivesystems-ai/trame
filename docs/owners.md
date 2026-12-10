@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Trame's maintainers | 0 | 0 | 5 | 0 |
 | claude | 0 | 0 | 0 | 9 |
-| trame | 0 | 0 | 24 | 690 |
+| trame | 0 | 0 | 23 | 690 |
 
 <a id="Trame's maintainers"></a>
 
@@ -51,7 +51,6 @@ Nothing to decide or watch.
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `coverage-awaited` | 36 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
-| warning | `adoption-stale` | What it adopts has changed since it was adopted on 10 December 2026: to adopt again (trame evidence principles.EvidenceSealed adopted --by trame), or to decide otherwise | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “Shape of the example” | [C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation](scenarios.md#ExampleShapeAmendment) | trame |  |
 | warning | `amendment-awaits-approval` | Awaits the approval of trame, who answers for “An entry point guarded by rules, in the example” | [C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)](scenarios.md#GuardedEntryLimited) | trame |  |
 | warning | `shipment-awaits` | To ship: The engine is unknown | [Into the main branch](sdlc.md#IntoMain) | trame |  |

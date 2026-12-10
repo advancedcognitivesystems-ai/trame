@@ -8102,9 +8102,7 @@
       "result": {
         "adopted": "fbda653a"
       },
-      "diagnostics": [
-        "warning: What it adopts has changed since it was adopted on 10 December 2026: to adopt again (trame evidence principles.EvidenceSealed adopted --by trame), or to decide otherwise"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.GenerationLayer",

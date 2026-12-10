@@ -37,3 +37,19 @@ A way seals what the record says with the way that sealed it, as the record keep
 
 - Released by: trame
 - Serves: [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_2_0"></a>
+
+### Version 0.2.0
+
+`R0_2_0` · `src/releases.ts:38`
+
+Whether the keys the actors declare are those their people publish: the extension point PublishedKeys, GitHub's signing keys (SigningKeysOnGitHub), the command keys and the composition KeysCheckedOnAMachine; a signature made for another namespace and a record given through an agent played
+
+- Version: `0.2.0`
+- Released on: 10 December 2026
+- Fingerprint: `5d8d850ac4e2f173`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Keys as their people publish them](product.md#KeysAsPublished), [Evidence sealed as its project chooses](product.md#SealedAsChosen), [Versions that hold](product.md#VersionsThatHold)

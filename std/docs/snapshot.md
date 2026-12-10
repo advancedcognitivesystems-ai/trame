@@ -887,10 +887,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.4.0
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../libs/judgment/releases/0.4.0
+- Its path: ../libs/judgment/releases/0.5.0
 - Serves: Versions that hold
 
 ### Trame

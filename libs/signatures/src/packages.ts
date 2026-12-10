@@ -22,7 +22,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * The judgment
  * The families of obligations a version of the library proves.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.4.0", joins: "library", from: "path", at: "../judgment/releases/0.4.0", serves: [VersionsThatHold] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../judgment/releases/0.5.0", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration

@@ -2,7 +2,7 @@
 
 *What happened to the project, day by day, the latest first, up to the date of the graph (10 December 2026): the versions released, and the evidence given, each with the node it is about and who gave it.*
 
-> **43 days · 161 versions released · 1179 pieces of evidence**
+> **43 days · 161 versions released · 1180 pieces of evidence**
 
 ## 10 December 2026
 
@@ -15,6 +15,7 @@
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
 | Deployed | [Advance](commands.md#Advance) | claude |
+| Evidence given | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | claude |
 | Evidence given | [Evidence is sealed as its project chooses](principles.md#EvidenceSealed) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |
 | Check passed | [The candidate plays the laws](sdlc.md#CandidateKeepsTheLaws) | claude |

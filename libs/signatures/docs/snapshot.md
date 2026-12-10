@@ -145,10 +145,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.4.0
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.4.0
+- Its path: ../judgment/releases/0.5.0
 - Serves: Versions that hold
 
 ### Trame
@@ -157,9 +157,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 160
+- Version: 161
 - How it joins the graph: language
-- Its path: ../../generations/g160
+- Its path: ../../generations/g161
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -318,6 +318,18 @@ Release · `R0_1_1`
 - Fingerprint: c525ff50a40e637b
 - Language: shared
 - Serves: Evidence sealed as its project chooses, Versions that hold
+
+### Version 0.2.0
+
+Release · `R0_2_0`
+
+- Released by: trame
+- Version: 0.2.0
+- Released on: 2026-12-10
+- What changes: Whether the keys the actors declare are those their people publish: the extension point PublishedKeys, GitHub's signing keys (SigningKeysOnGitHub), the command keys and the composition KeysCheckedOnAMachine; a signature made for another namespace and a record given through an agent played
+- Fingerprint: 5d8d850ac4e2f173
+- Language: shared
+- Serves: Keys as their people publish them, Evidence sealed as its project chooses, Versions that hold
 
 ## Signatures · Scenarios
 

@@ -132,6 +132,8 @@ Triggered by `command keys`
 
 - Answer: 6
 
+The scenarios run 5 of the 6 branches they measure each way.
+
 - Owner: trame
 - Parameters: `project` ← [The project at hand](../.trame/std/docs/engine.md#TheProject) · `places` ← [Where keys are published](#PublishedKeys) · `lines` ← [Terminal text](../.trame/documents/docs/text.md#TerminalText) · `say` ← [What the keys command says](#KeysWords) · `exit` ← [Exit status](../.trame/std/docs/system.md#ExitStatus) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `texts` ← [Texts](../.trame/std/docs/algebra.md#Texts)
 - Body: `./code/keys-of-the-actors.ts` (typescript)

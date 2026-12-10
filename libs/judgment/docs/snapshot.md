@@ -382,6 +382,18 @@ Release · `R0_4_0`
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
+### Version 0.5.0
+
+Release · `R0_5_0`
+
+- Released by: trame
+- Version: 0.5.0
+- Released on: 2026-12-10
+- What changes: The seal of evidence leaves for libs/signatures (C4): a project chooses how its evidence is sealed
+- Fingerprint: 8188754c060b7ca3
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
 ## Judgment · Rules
 
 ### As many links as asked
@@ -604,7 +616,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -612,7 +624,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 79 |
+| trame | 0 | 0 | 2 | 80 |
 
 <a id="trame"></a>
 
@@ -12,7 +12,6 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `coverage-awaited` | 3 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `shipment-awaits` | To ship: The library of signatures is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of signatures](sdlc.md#TheLibrary) | trame |  |
 
@@ -52,6 +51,7 @@
 | [Signing keys on GitHub](published.md#SigningKeysOnGitHub) | Implementation |  |
 | [Version 0.1.0](releases.md#R0_1_0) | Release |  |
 | [Version 0.1.1](releases.md#R0_1_1) | Release |  |
+| [Version 0.2.0](releases.md#R0_2_0) | Release |  |
 | [Every way checked](scenarios.md#EveryWayChecked) | Technical choice | **held** |
 | [Git's key, as the machine has it](scenarios.md#GitsKeyAsTheMachineHasIt) | Scenario | **held** |
 | [Git's key, read on the machine](scenarios.md#GitsKeyRead) | Technical choice | **held** |
@@ -99,3 +99,9 @@
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
+
+## unassigned
+
+| Severity | Code | What | Where | Owner | Consequence |
+|---|---|---|---|---|---|
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !key \|\| !signer.keys.includes(key.public) (src/code/ssh-signatures.ts:14, never the way not written) | [Signed by SSH key](seals.md#SshSignatures) | to be assigned |  |

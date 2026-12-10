@@ -40,7 +40,7 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.4.0
+- Version: 0.5.0
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

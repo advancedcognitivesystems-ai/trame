@@ -144,10 +144,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "joins": "library",
         "from": "path",
-        "at": "../judgment/releases/0.4.0"
+        "at": "../judgment/releases/0.5.0"
       }
     },
     {

@@ -73,4 +73,4 @@ export const MachineQuestions = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.4.0", joins: "library", from: "path", at: "../../libs/judgment/releases/0.4.0", serves: [PractiseGuided] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../../libs/judgment/releases/0.5.0", serves: [PractiseGuided] })

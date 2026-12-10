@@ -21,7 +21,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [SSH signatures, checked](seals.md#SshSignatureCheck) | `src/code/ssh-signature-check.ts:46` | an equality | `text(keyParts.next()) !== format.ed25519 \|\| text(signature.next()) !== format.ed25519 \|\| text(space) !== namespace \|\| hash !== format.hash` | [What evidence is signed for](seals.md#EvidenceNamespace) | not measured |
+| [SSH signatures, checked](seals.md#SshSignatureCheck) | `src/code/ssh-signature-check.ts:46` | an equality | `text(keyParts.next()) !== format.ed25519 \|\| text(signature.next()) !== format.ed25519 \|\| text(space) !== namespace \|\| hash !== format.hash` | [What evidence is signed for](seals.md#EvidenceNamespace) | both ways |
 
 <a id="business"></a>
 
@@ -32,8 +32,8 @@ What the body receives, or what a port answers with it: the product's data
 | Node | Branches | Run both ways |
 |---|---|---|
 | [Signing keys on GitHub](published.md#SigningKeysOnGitHub) | 3 | 0 |
-| [What a seal covers](seals.md#CanonicalRecord) | 2 | 0 |
-| [SSH signatures, checked](seals.md#SshSignatureCheck) | 2 | 0 |
+| [What a seal covers](seals.md#CanonicalRecord) | 2 | 2 |
+| [SSH signatures, checked](seals.md#SshSignatureCheck) | 2 | 2 |
 | [Signed by SSH key](seals.md#SshSignatures) | 1 | 0 |
 
 <a id="answer"></a>
@@ -44,7 +44,7 @@ What a port answers alone, or a failure caught
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Keys](published.md#KeysOfTheActors) | 6 | 0 |
+| [Keys](published.md#KeysOfTheActors) | 6 | 5 |
 | [Signing keys on GitHub](published.md#SigningKeysOnGitHub) | 1 | 0 |
 | [Git's key for signing](seals.md#GitSigningKey) | 1 | 0 |
 | [SSH signatures, checked](seals.md#SshSignatureCheck) | 1 | 0 |
