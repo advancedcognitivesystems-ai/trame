@@ -17,10 +17,10 @@ import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, SessionSet
 import { AdmittedByRoles } from "#access/admission"
 import { DenyOverrides } from "#access/combining"
 import { RelationsHere } from "#access/relations"
-import { OurModel } from "./rules"
+import { OurModel, LimitOfAnAgent } from "./rules"
 import { RouteSyntax, PaymentProviderApi } from "./standards"
 import { ApiMessages } from "./messages"
-import { Adapter, Strategy, Repository, AbstractFactory } from "#std/patterns"
+import { Adapter, Strategy, Repository, AbstractFactory, Plugin } from "#std/patterns"
 import { Records, RecordsInSql, SqlDatabase, SqliteTables, PostgresTables, SqliteInMemory, StartEmpty, SeedOfTheEntity } from "#data/records"
 import { Sqlite } from "#data/sql"
 
@@ -451,6 +451,17 @@ export const SessionsByTheMachine = binding({
   environments: [Production],
   follows: [Adapter],
   context: "A session ends at an instant: the machine's clock says when.",
+})
+
+/**
+ * Who calls carries their limit
+ * An agent's limit, kept by the service, is an attribute of who calls wherever the service runs (C7, the end).
+ */
+export const AttributesOfOurPeople = binding({
+  owner: "karim",
+  chooses: [LimitOfAnAgent],
+  environments: [Test, Local, Production],
+  follows: [Plugin],
 })
 
 /**

@@ -68,3 +68,16 @@ export const KeptRefund = entity({
   changes: { defaults: { driver: "unknown" } },
   serves: [CancelWithoutStress],
 })
+
+/**
+ * A support agent's limit
+ * The most a support agent may cancel for a driver, as a reservation's price: set by the operators, carried as an
+ * attribute of the agent when they call (C7, the end).
+ */
+export const AgentLimit = entity({
+  owner: "karim",
+  keptAs: "agent_limits",
+  key: "person",
+  fields: { person: stored.text(), most: stored.number(SwissFrancs) },
+  serves: [CancelWithoutStress],
+})

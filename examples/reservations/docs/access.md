@@ -4,13 +4,28 @@
 
 > **Nothing to report**
 
-## Vocabulary
+## Vocabularies
+
+<a id="AdministrationRoles"></a>
+
+### The role that administers the service
+
+`AdministrationRoles` · `src/access.ts:49`
+
+Held by the root account the deployment makes (C7, the end): administrators grant the service's roles through its API.
+
+| Word | Meaning |
+|---|---|
+| `admin` | Administers the service: grants its roles through its API |
+
+- Owner: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 
 <a id="Roles"></a>
 
 ### Roles
 
-`Roles` · `src/access.ts:24`
+`Roles` · `src/access.ts:25`
 
 What a person may do besides being a driver, granted by the operators while the service runs (C7): the words an audience admits.
 
@@ -20,15 +35,32 @@ What a person may do besides being a driver, granted by the operators while the 
 
 - Owner: karim
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
-- Used by: [Grant a role](sdlc.md#GrantRole)
+- Used by: [Grant a role](api.md#GrantByAnAdministrator), [Grant a role](sdlc.md#GrantRole)
 
 ## Audiences
+
+<a id="Administrators"></a>
+
+### Administrators
+
+`Administrators` · `src/access.ts:60`
+
+The people who administer the service through its API: they grant roles. The first is the root account the deployment makes; the others hold the role it grants.
+
+- Carries: a person
+- Admits: admin
+
+- Owner: karim
+- Admits: admin
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- May call: [Grant a role](api.md#GrantByAnAdministrator)
+- Used by: [Administered through the API](scenarios.md#AdministeredThroughTheApi)
 
 <a id="Drivers"></a>
 
 ### Drivers
 
-`Drivers` · `src/access.ts:17`
+`Drivers` · `src/access.ts:18`
 
 The people who reserve a charger: each is the driver of the reservations they made, and of their refunds.
 
@@ -39,11 +71,26 @@ The people who reserve a charger: each is the driver of the reservations they ma
 - May call: [Cancel a reservation](api.md#CancelReservation), [Read a reservation](api.md#ReadReservation)
 - Used by: [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
 
+<a id="PeopleSignedIn"></a>
+
+### People signed in
+
+`PeopleSignedIn` · `src/access.ts:66`
+
+Anyone with an account of the service, whatever they do there: a driver, an agent, an administrator.
+
+- Carries: a person
+
+- Owner: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- May call: [Change one's password](api.md#ChangePassword)
+- Used by: [Administered through the API](scenarios.md#AdministeredThroughTheApi)
+
 <a id="StationManagers"></a>
 
 ### Station managers
 
-`StationManagers` · `src/access.ts:42`
+`StationManagers` · `src/access.ts:43`
 
 The people who run a station: identified as any driver, each reads the reservations at their station, whoever's they are; which station is theirs is a relation the operators keep (C7, part 2).
 
@@ -59,7 +106,7 @@ The people who run a station: identified as any driver, each reads the reservati
 
 ### Support agents
 
-`SupportAgents` · `src/access.ts:35`
+`SupportAgents` · `src/access.ts:36`
 
 The people who help drivers: identified as any driver, they hold the role support, and read every driver's reservations.
 

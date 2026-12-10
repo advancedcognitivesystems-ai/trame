@@ -5753,7 +5753,7 @@ Decision · `DocumentWordsData`
 Decision · `ExampleShape`
 
 - Decided by: trame
-- Value: { scenarios: 8 }
+- Value: { scenarios: 9 }
 
 ### Expected differences on the example
 
@@ -5774,7 +5774,7 @@ Decision · `ExtensionSamples`
 Decision · `GuardedEntry`
 
 - Decided by: trame
-- Value: { component: ReservationsApi, environment: Local, entry: api.CancelForADriver, guards: { effect: permit, rule: rules.NotStartedYet }, { effect: deny, rule: rules.OnAnUltraCharger } }
+- Value: { component: ReservationsApi, environment: Local, entry: api.CancelForADriver, guards: { effect: permit, rule: rules.NotStartedYet }, { effect: deny, rule: rules.OnAnUltraCharger }, { effect: deny, rule: rules.AboveTheirLimit } }
 
 ### What the scenario of the judgment answers
 

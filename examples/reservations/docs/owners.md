@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 1 |
-| karim | 1 | 0 | 20 | 157 |
-| lea | 0 | 0 | 1 | 15 |
+| karim | 1 | 0 | 20 | 179 |
+| lea | 0 | 0 | 1 | 16 |
 | trame | 0 | 0 | 3 | 0 |
 
 <a id="The operators"></a>
@@ -72,12 +72,17 @@ Nothing to decide or watch.
 
 | Node | Kind | State |
 |---|---|---|
+| [The role that administers the service](access.md#AdministrationRoles) | Vocabulary |  |
+| [Administrators](access.md#Administrators) | Audience |  |
 | [Drivers](access.md#Drivers) | Audience |  |
+| [People signed in](access.md#PeopleSignedIn) | Audience |  |
 | [Roles](access.md#Roles) | Vocabulary |  |
 | [Station managers](access.md#StationManagers) | Audience |  |
 | [Support agents](access.md#SupportAgents) | Audience |  |
 | [Cancel for a driver](api.md#CancelForADriver) | Entry point | **held** |
 | [Cancel a reservation](api.md#CancelReservation) | Entry point | **held** |
+| [Change one's password](api.md#ChangePassword) | Entry point | **held** |
+| [Grant a role](api.md#GrantByAnAdministrator) | Entry point | **held** |
 | [Lead time of a cancellation](api.md#LeadTime) | Function | **held** |
 | [Read any reservation](api.md#ReadAnyReservation) | Entry point | **held** |
 | [Read a reservation](api.md#ReadReservation) | Entry point | **held** |
@@ -104,10 +109,12 @@ Nothing to decide or watch.
 | [A day ahead, a full refund](consumer.md#FullRefundAhead) | Requirement | **held** |
 | [Criteria of a full refund a day ahead](consumer.md#FullRefundAheadCriteria) | Acceptance criteria | **held** |
 | [Notice for a full refund](consumer.md#FullRefundNotice) | Decision |  |
+| [A support agent's limit](data.md#AgentLimit) | Entity | **held** |
 | [Chargers](data.md#Chargers) | Vocabulary |  |
 | [The refund of a cancelled reservation](data.md#KeptRefund) | Entity | **held** |
 | [A reservation](data.md#KeptReservation) | Entity | **held** |
 | [Statuses of a reservation](data.md#ReservationStatuses) | Vocabulary |  |
+| [Who calls carries their limit](infra.md#AttributesOfOurPeople) | Technical choice | **held** |
 | [Backup retention](infra.md#BackupRetention) | Decision |  |
 | [The caller of each request, kept by Node](infra.md#CallerOfEachRequest) | Technical choice | **unknown** |
 | [Cancellations as records](infra.md#CancellationRecords) | Function | **held** |
@@ -157,11 +164,13 @@ Nothing to decide or watch.
 | [Legal cap on cancellation fees](legal.md#FeeCap) | Decision | to decide |
 | [The cap, decided](legal.md#FeeCapDecided) | Amendment | not in force |
 | [Messages of access](messages.md#AccessMessages) | Message catalog |  |
+| [Messages of the administration](messages.md#AdministrationMessages) | Message catalog |  |
 | [Messages of the API](messages.md#ApiMessages) | Message catalog |  |
 | [Language](messages.md#Language) | Decision |  |
 | [Messages of the rules](messages.md#RuleMessages) | Message catalog |  |
 | [Karim](people.md#Karim) | Actor |  |
 | [The service's team](people.md#ServiceTeam) | Actor |  |
+| [The service is administered through its API](principles.md#AdministeredThroughItsApi) | Architecture decision | **unknown** |
 | [The service judges itself harder than the language](principles.md#JudgedHarder) | Architecture decision | **held** |
 | [What the service keeps is kept in SQL](principles.md#KeptInSql) | Architecture decision | **unknown** |
 | [Who calls is known before the body](principles.md#KnownBeforeTheBody) | Architecture decision | **unknown** |
@@ -173,18 +182,24 @@ Nothing to decide or watch.
 | [A table starts with reservations only outside production](principles.md#SeededOutsideProduction) | Architecture decision | **unknown** |
 | [The API is served by Node](principles.md#ServedByNode) | Architecture decision | **unknown** |
 | [The time is a port](principles.md#TimeAsAPort) | Architecture decision | **unknown** |
+| [Above their limit](rules.md#AboveTheirLimit) | Function | **held** |
+| [The words of who calls](rules.md#CallerWords) | Decision |  |
+| [An agent's limit, carried](rules.md#LimitOfAnAgent) | Function | **held** |
 | [A manager of its station](rules.md#ManagerOfItsStation) | Function | **held** |
 | [The words of the relations](rules.md#ModelWords) | Decision |  |
 | [Not started yet](rules.md#NotStartedYet) | Function | **held** |
 | [On an ultra charger](rules.md#OnAnUltraCharger) | Function | **held** |
 | [The service's relations follow its model](rules.md#OurModel) | Function | **held** |
 | [The service's model of relations](rules.md#ReservationsModel) | Decision |  |
+| [Administered through the API](scenarios.md#AdministeredThroughTheApi) | Scenario | **held** |
 | [What guards a reservation](scenarios.md#GuardedByRules) | Scenario | **held** |
 | [Read a reservation](scenarios.md#ReadScenario) | Scenario | **held** |
 | [A read never writes](scenarios.md#ReadsNeverWrite) | Scenario | **held** |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | Scenario | **held** |
 | [The scenarios' accounts](scenarios.md#ScenarioAccounts) | Decision |  |
+| [An agent's limit, in the scenarios](scenarios.md#ScenarioLimit) | Decision |  |
 | [The scenarios' relations](scenarios.md#ScenarioRelations) | Decision |  |
+| [The root account of the scenarios](scenarios.md#ScenarioRoot) | Decision |  |
 | [Who signs in, and what they may read](scenarios.md#SignedInDrivers) | Scenario | **held** |
 | [The storage is prepared](scenarios.md#StoragePrepared) | Scenario | **held** |
 | [Unknown reservation](scenarios.md#UnknownReservation) | Decision |  |
@@ -193,6 +208,7 @@ Nothing to decide or watch.
 | [Commands on this machine](sdlc.md#CommandsOnThisMachine) | Technical choice | **unknown** |
 | [The decisions hold](sdlc.md#DecisionsApplied) | Obligation |  |
 | [Every check is signed](sdlc.md#EveryCheck) | Obligation |  |
+| [The service's first administrator](sdlc.md#FirstAdministrator) | Decision |  |
 | [The requirements of the goal hold](sdlc.md#GoalServed) | Obligation |  |
 | [Grant a role](sdlc.md#GrantRole) | Entry point | **held** |
 | [How we merge](sdlc.md#HowWeMerge) | Decision |  |
@@ -207,8 +223,10 @@ Nothing to decide or watch.
 | [On this machine](sdlc.md#OnThisMachine) | Shipment | **unknown** |
 | [The operators](sdlc.md#Operators) | Role |  |
 | [Our pull requests](sdlc.md#OurPullRequests) | Function | **unknown** |
+| [The service's root account](sdlc.md#OurRoot) | Function | **held** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [The packages are safe](sdlc.md#PackagesSafe) | Obligation |  |
+| [Prepare the root account](sdlc.md#PrepareRoot) | Entry point | **held** |
 | [Prepare the storage](sdlc.md#PrepareStorage) | Entry point | **held** |
 | [The program for production](sdlc.md#ProductionProgram) | Artefact | **unknown** |
 | [What people decided, published](sdlc.md#PublishedBeforeMerging) | Obligation |  |
@@ -219,8 +237,12 @@ Nothing to decide or watch.
 | [A release](sdlc.md#Release) | Shipment | **unknown** |
 | [The way of a release](sdlc.md#ReleaseMode) | Policy |  |
 | [The service's SDLC](sdlc.md#ReservationsSdlc) | Component |  |
+| [The root account, in the scenarios](sdlc.md#RootInTheScenarios) | Technical choice | **held** |
+| [The root account, where the service is deployed](sdlc.md#RootOfTheService) | Technical choice | **held** |
 | [The rules hold](sdlc.md#RulesHeld) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
+| [Secrets where the service is deployed](sdlc.md#SecretsWhereItRuns) | Technical choice | **unknown** |
+| [Set an agent's limit](sdlc.md#SetLimit) | Entry point | **held** |
 | [The service](sdlc.md#TheService) | Artefact | **unknown** |
 | [API of the payment provider](standards.md#PaymentProviderApi) | Standard |  |
 | [Paths of entry points](standards.md#RouteSyntax) | Standard |  |
@@ -253,6 +275,7 @@ Nothing to decide or watch.
 | [Approval of the ultra period](committee.md#UltraPeriodApproval) | Approval |  |
 | [What the scenario of the judgment checks](judgment.md#JudgmentChecks) | Message catalog |  |
 | [Checks of who calls](messages.md#AccessChecks) | Message catalog |  |
+| [Checks of the administration](messages.md#AdministrationChecks) | Message catalog |  |
 | [Checks of the rules](messages.md#RuleChecks) | Message catalog |  |
 | [Checks of the scenarios](messages.md#ScenarioChecks) | Message catalog |  |
 | [Léa](people.md#Lea) | Actor |  |
@@ -274,10 +297,14 @@ Nothing to decide or watch.
 |---|---|---|---|---|---|
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6) | [Cancel for a driver](api.md#CancelForADriver) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6) | [Cancel a reservation](api.md#CancelReservation) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:207, never the way at line 207), values.isText(person) && values.isText(password) && values.isText(next) (src/api.ts:209, never the way not written) | [Change one's password](api.md#ChangePassword) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:181, never the way at line 181) | [Grant a role](api.md#GrantByAnAdministrator) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:122, never the way at line 122), values.isText(person) && values.isText(password) (src/api.ts:123, never the way at line 123) | [Sign in](api.md#SignIn) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:104, never the way at line 104), !values.isText(person) \|\| !values.isText(password) (src/api.ts:105, never the way at line 105) | [Sign up](api.md#SignUp) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !references.has(key) (src/infra.ts:214, never the way not written) | [Simulated payment provider](infra.md#SimulatedPayment) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:70, never the way not written) | [A manager of its station](rules.md#ManagerOfItsStation) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:84, never the way not written) | [Not started yet](rules.md#NotStartedYet) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:126, never the way at line 126), !person \|\| !role \|\| !roles.some((word) => word === role) (src/sdlc.ts:127, never the way at line 127) | [Grant a role](sdlc.md#GrantRole) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:153, never the way at line 153), !object \|\| !relation \|\| !user (src/sdlc.ts:154, never the way at line 154) | [Relate](sdlc.md#Relate) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === undefined (src/rules.ts:123, never the way at line 123) | [An agent's limit, carried](rules.md#LimitOfAnAgent) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:76, never the way not written) | [A manager of its station](rules.md#ManagerOfItsStation) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:90, never the way not written) | [Not started yet](rules.md#NotStartedYet) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:227, never the way at line 227), !person \|\| !role \|\| !roles.some((word) => word === role) (src/sdlc.ts:228, never the way at line 228) | [Grant a role](sdlc.md#GrantRole) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:254, never the way at line 254), !object \|\| !relation \|\| !user (src/sdlc.ts:255, never the way at line 255) | [Relate](sdlc.md#Relate) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:168, never the way at line 168), !values.isText(person) \|\| !Number.isFinite(most) (src/sdlc.ts:170, never the way at line 170), kept (src/sdlc.ts:172, never the way at line 172) | [Set an agent's limit](sdlc.md#SetLimit) | to be assigned |  |

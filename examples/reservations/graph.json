@@ -2,10 +2,52 @@
   "generated": "2026-10-30",
   "nodes": [
     {
+      "id": "access.AdministrationRoles",
+      "kind": "vocabulary",
+      "title": "The role that administers the service",
+      "source": "src/access.ts:49",
+      "fields": {
+        "owner": "karim",
+        "words": {
+          "admin": "Administers the service: grants its roles through its API"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "access.Administrators",
+      "kind": "audience",
+      "title": "Administrators",
+      "source": "src/access.ts:60",
+      "fields": {
+        "owner": "karim",
+        "carries": [
+          "person"
+        ],
+        "admits": [
+          "admin"
+        ]
+      },
+      "diagnostics": []
+    },
+    {
       "id": "access.Drivers",
       "kind": "audience",
       "title": "Drivers",
-      "source": "src/access.ts:17",
+      "source": "src/access.ts:18",
+      "fields": {
+        "owner": "karim",
+        "carries": [
+          "person"
+        ]
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "access.PeopleSignedIn",
+      "kind": "audience",
+      "title": "People signed in",
+      "source": "src/access.ts:66",
       "fields": {
         "owner": "karim",
         "carries": [
@@ -18,7 +60,7 @@
       "id": "access.Roles",
       "kind": "vocabulary",
       "title": "Roles",
-      "source": "src/access.ts:24",
+      "source": "src/access.ts:25",
       "fields": {
         "owner": "karim",
         "words": {
@@ -31,7 +73,7 @@
       "id": "access.StationManagers",
       "kind": "audience",
       "title": "Station managers",
-      "source": "src/access.ts:42",
+      "source": "src/access.ts:43",
       "fields": {
         "owner": "karim",
         "carries": [
@@ -45,7 +87,7 @@
       "id": "access.SupportAgents",
       "kind": "audience",
       "title": "Support agents",
-      "source": "src/access.ts:35",
+      "source": "src/access.ts:36",
       "fields": {
         "owner": "karim",
         "carries": [
@@ -79,6 +121,10 @@
           {
             "effect": "deny",
             "rule": "rules.OnAnUltraCharger"
+          },
+          {
+            "effect": "deny",
+            "rule": "rules.AboveTheirLimit"
           }
         ],
         "deps": {
@@ -135,6 +181,31 @@
       ]
     },
     {
+      "id": "api.ChangePassword",
+      "kind": "entry",
+      "title": "Change one's password",
+      "source": "src/api.ts:199",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/accounts/password"
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "values": "std/algebra.ValueTypes",
+          "http": "std/web.Http",
+          "messages": "messages.AdministrationMessages"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": [
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:207, never the way at line 207), values.isText(person) && values.isText(password) && values.isText(next) (src/api.ts:209, never the way not written)"
+      ]
+    },
+    {
       "id": "api.FreeCancellationEnd",
       "kind": "function",
       "title": "End of free cancellation",
@@ -150,6 +221,32 @@
         "synchronous": true
       },
       "diagnostics": []
+    },
+    {
+      "id": "api.GrantByAnAdministrator",
+      "kind": "entry",
+      "title": "Grant a role",
+      "source": "src/api.ts:173",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/roles"
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "roles": "access.Roles",
+          "values": "std/algebra.ValueTypes",
+          "http": "std/web.Http",
+          "messages": "messages.AccessMessages"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:181, never the way at line 181)"
+      ]
     },
     {
       "id": "api.LeadTime",
@@ -832,6 +929,47 @@
       "diagnostics": []
     },
     {
+      "id": "data.AgentLimit",
+      "kind": "entity",
+      "title": "A support agent's limit",
+      "source": "src/data.ts:77",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "fields": {
+          "person": {
+            "type": "text"
+          },
+          "most": {
+            "type": "number",
+            "quantity": "cancellation.SwissFrancs"
+          }
+        },
+        "key": "person",
+        "keptAs": "agent_limits"
+      },
+      "result": {
+        "deployed": {
+          "fields": {
+            "person": {
+              "type": "text"
+            },
+            "most": {
+              "type": "number",
+              "quantity": "cancellation.SwissFrancs"
+            }
+          },
+          "key": "person"
+        },
+        "version": "ac215b88",
+        "first": "ac215b88",
+        "migrations": [],
+        "undecided": [],
+        "kept": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "data.Chargers",
       "kind": "vocabulary",
       "title": "Chargers",
@@ -1047,6 +1185,17 @@
           "active": "Reserved, and not cancelled",
           "cancelled": "Cancelled, its refund recorded"
         }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "infra.AttributesOfOurPeople",
+      "kind": "binding",
+      "title": "Who calls carries their limit",
+      "source": "src/infra.ts:460",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
       },
       "diagnostics": []
     },
@@ -1465,7 +1614,7 @@
       "id": "infra.RulesOfTheService",
       "kind": "binding",
       "title": "The rules combine as deny-overrides, on relations kept here",
-      "source": "src/infra.ts:460",
+      "source": "src/infra.ts:471",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -1785,6 +1934,28 @@
       "diagnostics": []
     },
     {
+      "id": "messages.AdministrationChecks",
+      "kind": "catalog",
+      "title": "Checks of the administration",
+      "source": "src/messages.ts:132",
+      "fields": {
+        "owner": "lea",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "messages.AdministrationMessages",
+      "kind": "catalog",
+      "title": "Messages of the administration",
+      "source": "src/messages.ts:117",
+      "fields": {
+        "owner": "karim",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "messages.ApiMessages",
       "kind": "catalog",
       "title": "Messages of the API",
@@ -1874,6 +2045,23 @@
         "owner": "karim",
         "handle": "reservations",
         "sort": "team"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "principles.AdministeredThroughItsApi",
+      "kind": "adr",
+      "title": "The service is administered through its API",
+      "source": "src/principles.ts:187",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "Granting a role took an operator at the machine, and support's agents could cancel any reservation not started, whatever it cost.",
+        "consequences": "The deployment makes the root account from a secret it is given; administrators grant roles through the API; each agent carries the limit the operators set, which the rule AboveTheirLimit compares with the reservation's price.",
+        "rejected": {
+          "A console of the service's own": "a second way in, which nothing in the graph would guard",
+          "A role per limit": "a rule could not compare a price with a role"
+        }
       },
       "diagnostics": []
     },
@@ -2068,10 +2256,59 @@
       "diagnostics": []
     },
     {
+      "id": "rules.AboveTheirLimit",
+      "kind": "function",
+      "title": "Above their limit",
+      "source": "src/rules.ts:133",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "reservations": "architecture.ReservationReading",
+          "words": "rules.CallerWords",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "rules.CallerWords",
+      "kind": "decision",
+      "title": "The words of who calls",
+      "source": "src/rules.ts:110",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "limit": "limit"
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "rules.LimitOfAnAgent",
+      "kind": "function",
+      "title": "An agent's limit, carried",
+      "source": "src/rules.ts:116",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "records": "data/records.Records",
+          "limits": "data.AgentLimit",
+          "words": "rules.CallerWords"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": [
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === undefined (src/rules.ts:123, never the way at line 123)"
+      ]
+    },
+    {
       "id": "rules.ManagerOfItsStation",
       "kind": "function",
       "title": "A manager of its station",
-      "source": "src/rules.ts:64",
+      "source": "src/rules.ts:70",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2083,14 +2320,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:70, never the way not written)"
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:76, never the way not written)"
       ]
     },
     {
       "id": "rules.ModelWords",
       "kind": "decision",
       "title": "The words of the relations",
-      "source": "src/rules.ts:25",
+      "source": "src/rules.ts:31",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2106,7 +2343,7 @@
       "id": "rules.NotStartedYet",
       "kind": "function",
       "title": "Not started yet",
-      "source": "src/rules.ts:77",
+      "source": "src/rules.ts:83",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2117,14 +2354,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:84, never the way not written)"
+        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:90, never the way not written)"
       ]
     },
     {
       "id": "rules.OnAnUltraCharger",
       "kind": "function",
       "title": "On an ultra charger",
-      "source": "src/rules.ts:92",
+      "source": "src/rules.ts:98",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2139,7 +2376,7 @@
       "id": "rules.OurModel",
       "kind": "function",
       "title": "The service's relations follow its model",
-      "source": "src/rules.ts:53",
+      "source": "src/rules.ts:59",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2154,7 +2391,7 @@
       "id": "rules.ReservationsModel",
       "kind": "decision",
       "title": "The service's model of relations",
-      "source": "src/rules.ts:31",
+      "source": "src/rules.ts:37",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2198,6 +2435,69 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.AdministeredThroughTheApi",
+      "kind": "scenario",
+      "title": "Administered through the API",
+      "source": "src/scenarios.ts:283",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "prepare": "sdlc.PrepareRoot",
+          "secrets": "access/accounts.SecretsKept",
+          "first": "sdlc.FirstAdministrator",
+          "sample": "scenarios.ScenarioRoot",
+          "accounts": "scenarios.ScenarioAccounts",
+          "signUp": "api.SignUp",
+          "signIn": "api.SignIn",
+          "grant": "api.GrantByAnAdministrator",
+          "change": "api.ChangePassword",
+          "admission": "access/admission.CallerAdmission",
+          "administrators": "access.Administrators",
+          "signedIn": "access.PeopleSignedIn",
+          "exit": "std/system.ExitStatus",
+          "http": "std/web.Http",
+          "says": "messages.AdministrationChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Without the secret of its first password, the deployment makes no root account, and goes on",
+          "status": "passed"
+        },
+        {
+          "name": "Given the secret, the deployment makes the root account, which signs in with it",
+          "status": "passed"
+        },
+        {
+          "name": "The root account grants a person a role through the service's API",
+          "status": "passed"
+        },
+        {
+          "name": "A role the service does not know is not granted (400)",
+          "status": "passed"
+        },
+        {
+          "name": "A driver cannot grant a role (403)",
+          "status": "passed"
+        },
+        {
+          "name": "A password changed by giving a wrong one changes nothing (403)",
+          "status": "passed"
+        },
+        {
+          "name": "The root account changes its password through the API, then signs in with the new one only",
+          "status": "passed"
+        },
+        {
+          "name": "Deployed again, the root account is found ready",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ComplianceScenario",
       "kind": "scenario",
       "title": "Every reservation is refunded according to the rule",
@@ -2235,7 +2535,7 @@
       "id": "scenarios.GuardedByRules",
       "kind": "scenario",
       "title": "What guards a reservation",
-      "source": "src/scenarios.ts:218",
+      "source": "src/scenarios.ts:225",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2252,6 +2552,10 @@
           "managerOf": "rules.ManagerOfItsStation",
           "notStarted": "rules.NotStartedYet",
           "ultra": "rules.OnAnUltraCharger",
+          "above": "rules.AboveTheirLimit",
+          "setLimit": "sdlc.SetLimit",
+          "limit": "scenarios.ScenarioLimit",
+          "administration": "messages.AdministrationChecks",
           "kept": "data.KeptReservation",
           "accounts": "scenarios.ScenarioAccounts",
           "given": "scenarios.ScenarioRelations",
@@ -2266,11 +2570,19 @@
           "status": "passed"
         },
         {
+          "name": "An agent without a limit cancels nothing for a driver (403)",
+          "status": "passed"
+        },
+        {
           "name": "Support cancels for a driver a reservation not started yet",
           "status": "passed"
         },
         {
           "name": "Support never cancels one on an ultra charger: the rule that denies wins (403)",
+          "status": "passed"
+        },
+        {
+          "name": "Support never cancels one that costs more than the agent's limit, an attribute of who calls (403)",
           "status": "passed"
         }
       ],
@@ -2390,6 +2702,19 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ScenarioLimit",
+      "kind": "decision",
+      "title": "An agent's limit, in the scenarios",
+      "source": "src/scenarios.ts:216",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "agent": 25
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.ScenarioRelations",
       "kind": "decision",
       "title": "The scenarios' relations",
@@ -2416,6 +2741,21 @@
               "user": "station:lausanne"
             }
           ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ScenarioRoot",
+      "kind": "decision",
+      "title": "The root account of the scenarios",
+      "source": "src/scenarios.ts:272",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "granted": "dan",
+          "driver": "erin",
+          "next": "the root account's own sentence"
         }
       },
       "diagnostics": []
@@ -2514,7 +2854,7 @@
       "id": "sdlc.CallersIdentified",
       "kind": "obligation",
       "title": "Who calls, identified",
-      "source": "src/sdlc.ts:235",
+      "source": "src/sdlc.ts:336",
       "fields": {
         "owner": "karim",
         "gaps": "warning"
@@ -2525,7 +2865,7 @@
       "id": "sdlc.CodeVerified",
       "kind": "obligation",
       "title": "The code is verified",
-      "source": "src/sdlc.ts:193",
+      "source": "src/sdlc.ts:294",
       "fields": {
         "owner": "karim",
         "params": {
@@ -2542,7 +2882,7 @@
       "id": "sdlc.CommandsOnThisMachine",
       "kind": "binding",
       "title": "Commands on this machine",
-      "source": "src/sdlc.ts:80",
+      "source": "src/sdlc.ts:82",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2554,7 +2894,7 @@
       "id": "sdlc.DecisionsApplied",
       "kind": "obligation",
       "title": "The decisions hold",
-      "source": "src/sdlc.ts:205",
+      "source": "src/sdlc.ts:306",
       "fields": {
         "owner": "karim"
       },
@@ -2564,7 +2904,7 @@
       "id": "sdlc.EveryCheck",
       "kind": "obligation",
       "title": "Every check is signed",
-      "source": "src/sdlc.ts:210",
+      "source": "src/sdlc.ts:311",
       "fields": {
         "owner": "karim",
         "params": {
@@ -2574,10 +2914,28 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.FirstAdministrator",
+      "kind": "decision",
+      "title": "The service's first administrator",
+      "source": "src/sdlc.ts:117",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "person": "operations",
+          "role": "admin",
+          "secret": "RESERVATIONS_ROOT_PASSWORD"
+        },
+        "rejected": {
+          "A person's own name": "the account outlives whoever first runs the service: they change its password, then grant the role to the others"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.GoalServed",
       "kind": "obligation",
       "title": "The requirements of the goal hold",
-      "source": "src/sdlc.ts:200",
+      "source": "src/sdlc.ts:301",
       "fields": {
         "owner": "karim"
       },
@@ -2587,7 +2945,7 @@
       "id": "sdlc.GrantRole",
       "kind": "entry",
       "title": "Grant a role",
-      "source": "src/sdlc.ts:115",
+      "source": "src/sdlc.ts:216",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2615,14 +2973,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:126, never the way at line 126), !person || !role || !roles.some((word) => word === role) (src/sdlc.ts:127, never the way at line 127)"
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:227, never the way at line 227), !person || !role || !roles.some((word) => word === role) (src/sdlc.ts:228, never the way at line 228)"
       ]
     },
     {
       "id": "sdlc.HowWeMerge",
       "kind": "decision",
       "title": "How we merge",
-      "source": "src/sdlc.ts:383",
+      "source": "src/sdlc.ts:484",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2645,7 +3003,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "source": "src/sdlc.ts:295",
+      "source": "src/sdlc.ts:396",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2657,13 +3015,18 @@
         "preceded": [],
         "reached": [
           "sdlc.TheService",
+          "access.AdministrationRoles",
+          "access.Administrators",
           "access.Drivers",
+          "access.PeopleSignedIn",
           "access.Roles",
           "access.StationManagers",
           "access.SupportAgents",
           "api.CancelForADriver",
           "api.CancelReservation",
+          "api.ChangePassword",
           "api.FreeCancellationEnd",
+          "api.GrantByAnAdministrator",
           "api.LeadTime",
           "api.ReadAnyReservation",
           "api.ReadReservation",
@@ -2698,10 +3061,12 @@
           "consumer.FullRefundAhead",
           "consumer.FullRefundAheadCriteria",
           "consumer.FullRefundNotice",
+          "data.AgentLimit",
           "data.Chargers",
           "data.KeptRefund",
           "data.KeptReservation",
           "data.ReservationStatuses",
+          "infra.AttributesOfOurPeople",
           "infra.BackupRetention",
           "infra.CallerOfEachRequest",
           "infra.CancellationRecords",
@@ -2753,6 +3118,8 @@
           "legal.FeeCapDecided",
           "messages.AccessChecks",
           "messages.AccessMessages",
+          "messages.AdministrationChecks",
+          "messages.AdministrationMessages",
           "messages.ApiMessages",
           "messages.Language",
           "messages.RuleChecks",
@@ -2761,6 +3128,7 @@
           "people.Karim",
           "people.Lea",
           "people.ServiceTeam",
+          "principles.AdministeredThroughItsApi",
           "principles.JudgedHarder",
           "principles.KeptInSql",
           "principles.KnownBeforeTheBody",
@@ -2772,19 +3140,25 @@
           "principles.SeededOutsideProduction",
           "principles.ServedByNode",
           "principles.TimeAsAPort",
+          "rules.AboveTheirLimit",
+          "rules.CallerWords",
+          "rules.LimitOfAnAgent",
           "rules.ManagerOfItsStation",
           "rules.ModelWords",
           "rules.NotStartedYet",
           "rules.OnAnUltraCharger",
           "rules.OurModel",
           "rules.ReservationsModel",
+          "scenarios.AdministeredThroughTheApi",
           "scenarios.ComplianceScenario",
           "scenarios.GuardedByRules",
           "scenarios.ReadScenario",
           "scenarios.ReadsNeverWrite",
           "scenarios.RepeatedCancellationScenario",
           "scenarios.ScenarioAccounts",
+          "scenarios.ScenarioLimit",
           "scenarios.ScenarioRelations",
+          "scenarios.ScenarioRoot",
           "scenarios.SignedInDrivers",
           "scenarios.StoragePrepared",
           "scenarios.UnknownReservation",
@@ -2793,6 +3167,7 @@
           "sdlc.CommandsOnThisMachine",
           "sdlc.DecisionsApplied",
           "sdlc.EveryCheck",
+          "sdlc.FirstAdministrator",
           "sdlc.GoalServed",
           "sdlc.GrantRole",
           "sdlc.HowWeMerge",
@@ -2807,8 +3182,10 @@
           "sdlc.OnThisMachine",
           "sdlc.Operators",
           "sdlc.OurPullRequests",
+          "sdlc.OurRoot",
           "sdlc.OurWayOfMerging",
           "sdlc.PackagesSafe",
+          "sdlc.PrepareRoot",
           "sdlc.PrepareStorage",
           "sdlc.ProductionProgram",
           "sdlc.PublishedBeforeMerging",
@@ -2820,8 +3197,12 @@
           "sdlc.Release",
           "sdlc.ReleaseMode",
           "sdlc.ReservationsSdlc",
+          "sdlc.RootInTheScenarios",
+          "sdlc.RootOfTheService",
           "sdlc.RulesHeld",
           "sdlc.RunnersWritten",
+          "sdlc.SecretsWhereItRuns",
+          "sdlc.SetLimit",
           "standards.PaymentProviderApi",
           "standards.RouteSyntax",
           "support.SupportUltraPeriod",
@@ -2839,7 +3220,7 @@
       "id": "sdlc.KeptMigrates",
       "kind": "obligation",
       "title": "What the service keeps, migrated",
-      "source": "src/sdlc.ts:227",
+      "source": "src/sdlc.ts:328",
       "fields": {
         "owner": "karim",
         "gaps": "error"
@@ -2850,7 +3231,7 @@
       "id": "sdlc.LocalProgram",
       "kind": "artifact",
       "title": "The program for a laptop",
-      "source": "src/sdlc.ts:62",
+      "source": "src/sdlc.ts:64",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2858,7 +3239,7 @@
       },
       "result": {
         "path": "out/local/reservations-api.ts",
-        "code": "66fe2d27"
+        "code": "a910b4c5"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -2868,7 +3249,7 @@
       "id": "sdlc.MachineMode",
       "kind": "policy",
       "title": "The way of this machine",
-      "source": "src/sdlc.ts:249",
+      "source": "src/sdlc.ts:350",
       "fields": {
         "owner": "karim"
       },
@@ -2878,7 +3259,7 @@
       "id": "sdlc.MergedByPeopleWhenTheyDecided",
       "kind": "adr",
       "title": "What people decided is merged by a person",
-      "source": "src/sdlc.ts:327",
+      "source": "src/sdlc.ts:428",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2895,7 +3276,7 @@
       "id": "sdlc.MergeMode",
       "kind": "policy",
       "title": "How a change merges",
-      "source": "src/sdlc.ts:289",
+      "source": "src/sdlc.ts:390",
       "fields": {
         "owner": "karim"
       },
@@ -2905,7 +3286,7 @@
       "id": "sdlc.OnALaptop",
       "kind": "check",
       "title": "On a laptop",
-      "source": "src/sdlc.ts:181",
+      "source": "src/sdlc.ts:282",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2921,7 +3302,7 @@
       "id": "sdlc.OnStaging",
       "kind": "check",
       "title": "On staging",
-      "source": "src/sdlc.ts:165",
+      "source": "src/sdlc.ts:266",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2939,7 +3320,7 @@
       "id": "sdlc.OnThisMachine",
       "kind": "shipment",
       "title": "On this machine",
-      "source": "src/sdlc.ts:262",
+      "source": "src/sdlc.ts:363",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -2998,17 +3379,17 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "scenarios.GuardedByRules",
+            "via": "rules.LimitOfAnAgent",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "access/scenarios.CombinedDenyOverrides",
             "via": "access/combining.DenyOverrides",
             "obligation": "sdlc.CodeVerified"
           },
           {
             "node": "access/scenarios.GuardsDecideTheCall",
-            "via": "access/combining.DenyOverrides",
-            "obligation": "sdlc.CodeVerified"
-          },
-          {
-            "node": "scenarios.GuardedByRules",
             "via": "access/combining.DenyOverrides",
             "obligation": "sdlc.CodeVerified"
           },
@@ -3023,8 +3404,13 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
-            "node": "scenarios.StoragePrepared",
-            "via": "sdlc.PrepareStorage",
+            "node": "access/scenarios.RootAccountPrepared",
+            "via": "access/accounts.AccountsAsRecords",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "scenarios.AdministeredThroughTheApi",
+            "via": "api.ChangePassword",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -3045,6 +3431,11 @@
           {
             "node": "documents/scenarios.AnswersWritten",
             "via": "documents/rendering.AnswersAtATerminal",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "scenarios.StoragePrepared",
+            "via": "sdlc.PrepareStorage",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -3070,6 +3461,11 @@
           {
             "node": "access/relations.Relationship",
             "via": "access/relations.Relationship",
+            "obligation": "sdlc.KeptMigrates"
+          },
+          {
+            "node": "data.AgentLimit",
+            "via": "data.AgentLimit",
             "obligation": "sdlc.KeptMigrates"
           },
           {
@@ -3154,6 +3550,10 @@
           "access/accounts.RandomTokens",
           "std/running.MachineClock",
           "access/accounts.BySession",
+          "data.AgentLimit",
+          "rules.CallerWords",
+          "rules.LimitOfAnAgent",
+          "access/attributes.SubjectAttributes",
           "access/combining.Xacml",
           "access/combining.DenyOverrides",
           "access/words.AccessWords",
@@ -3174,26 +3574,31 @@
           "architecture.CancellationKey",
           "api.CancelForADriver",
           "api.CancelReservation",
-          "api.FreeCancellationEnd",
-          "api.ReadAnyReservation",
-          "api.ReadReservation",
-          "api.ReadStationReservation",
           "access/accounts.Account",
           "access/accounts.ScryptParameters",
           "access/accounts.ScryptPasswords",
           "infra.SessionLength",
           "infra.OurSessions",
           "access/accounts.AccountsAsRecords",
+          "messages.AdministrationMessages",
+          "api.ChangePassword",
+          "access.Roles",
           "messages.AccessMessages",
+          "api.GrantByAnAdministrator",
+          "api.FreeCancellationEnd",
+          "api.ReadAnyReservation",
+          "api.ReadReservation",
+          "api.ReadStationReservation",
           "api.SignIn",
           "api.SignUp",
           "rules.ManagerOfItsStation",
+          "rules.AboveTheirLimit",
           "rules.NotStartedYet",
           "rules.OnAnUltraCharger",
           "cancellation.SwissFrancs",
           "data.Chargers",
           "data.ReservationStatuses",
-          "sdlc.PrepareStorage",
+          "sdlc.PrepareRoot",
           "sdlc.ReservationsSdlc",
           "std/system.ExitStatus",
           "std/tooling.LongOptions",
@@ -3282,16 +3687,22 @@
           "std/tooling.LineWords",
           "std/tooling.CommandLines",
           "std/tooling.CommandsInTheEngine",
-          "access.Roles",
           "sdlc.GrantRole",
+          "sdlc.FirstAdministrator",
+          "sdlc.OurRoot",
+          "access/accounts.SecretsInTheEnvironment",
+          "access/accounts.RootStates",
+          "access/accounts.RootAccount",
           "access/relations.Relationship",
+          "sdlc.PrepareStorage",
           "rules.ReservationsModel",
           "rules.OurModel",
           "access/relations.OpenFgaModel",
           "access/relations.Zanzibar",
           "access/relations.RelationsHere",
           "messages.RuleMessages",
-          "sdlc.Relate"
+          "sdlc.Relate",
+          "sdlc.SetLimit"
         ]
       },
       "diagnostics": [
@@ -3302,7 +3713,7 @@
       "id": "sdlc.Operators",
       "kind": "role",
       "title": "The operators",
-      "source": "src/sdlc.ts:50",
+      "source": "src/sdlc.ts:52",
       "fields": {
         "owner": "karim",
         "people": [
@@ -3322,7 +3733,7 @@
       "id": "sdlc.OurPullRequests",
       "kind": "function",
       "title": "Our pull requests",
-      "source": "src/sdlc.ts:394",
+      "source": "src/sdlc.ts:495",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3334,10 +3745,25 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.OurRoot",
+      "kind": "function",
+      "title": "The service's root account",
+      "source": "src/sdlc.ts:127",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "first": "sdlc.FirstAdministrator"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
-      "source": "src/sdlc.ts:321",
+      "source": "src/sdlc.ts:422",
       "status": "held",
       "fields": {
         "owner": "karim"
@@ -3348,9 +3774,31 @@
       "id": "sdlc.PackagesSafe",
       "kind": "obligation",
       "title": "The packages are safe",
-      "source": "src/sdlc.ts:220",
+      "source": "src/sdlc.ts:321",
       "fields": {
         "owner": "karim"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.PrepareRoot",
+      "kind": "entry",
+      "title": "Prepare the root account",
+      "source": "src/sdlc.ts:140",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "command",
+          "name": "prepare-root"
+        },
+        "deps": {
+          "root": "access/accounts.RootAccount",
+          "first": "sdlc.FirstAdministrator",
+          "say": "messages.AdministrationMessages",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": "(function)"
       },
       "diagnostics": []
     },
@@ -3358,7 +3806,7 @@
       "id": "sdlc.PrepareStorage",
       "kind": "entry",
       "title": "Prepare the storage",
-      "source": "src/sdlc.ts:93",
+      "source": "src/sdlc.ts:95",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -3374,6 +3822,7 @@
           "sessions": "access/accounts.Session",
           "holders": "access/accounts.Holder",
           "relationships": "access/relations.Relationship",
+          "limits": "data.AgentLimit",
           "say": "messages.ApiMessages",
           "exit": "std/system.ExitStatus"
         },
@@ -3385,7 +3834,7 @@
       "id": "sdlc.ProductionProgram",
       "kind": "artifact",
       "title": "The program for production",
-      "source": "src/sdlc.ts:56",
+      "source": "src/sdlc.ts:58",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3393,7 +3842,7 @@
       },
       "result": {
         "path": "out/production/reservations-api.ts",
-        "code": "2c7dcd2f"
+        "code": "bad13d9d"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -3403,7 +3852,7 @@
       "id": "sdlc.PublishedBeforeMerging",
       "kind": "obligation",
       "title": "What people decided, published",
-      "source": "src/sdlc.ts:282",
+      "source": "src/sdlc.ts:383",
       "fields": {
         "owner": "karim",
         "gaps": "error"
@@ -3414,7 +3863,7 @@
       "id": "sdlc.PullRequestsOnGitHub",
       "kind": "decision",
       "title": "How a pull request is checked on GitHub",
-      "source": "src/sdlc.ts:303",
+      "source": "src/sdlc.ts:404",
       "fields": {
         "owner": "karim",
         "value": {
@@ -3445,7 +3894,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:416",
+      "source": "src/sdlc.ts:517",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -3465,7 +3914,7 @@
       "id": "sdlc.PullRequestsOpened",
       "kind": "binding",
       "title": "Pull requests opened by the library",
-      "source": "src/sdlc.ts:405",
+      "source": "src/sdlc.ts:506",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3477,7 +3926,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "source": "src/sdlc.ts:345",
+      "source": "src/sdlc.ts:446",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3496,7 +3945,7 @@
       "id": "sdlc.Relate",
       "kind": "entry",
       "title": "Relate",
-      "source": "src/sdlc.ts:138",
+      "source": "src/sdlc.ts:239",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -3527,14 +3976,14 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:153, never the way at line 153), !object || !relation || !user (src/sdlc.ts:154, never the way at line 154)"
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:254, never the way at line 254), !object || !relation || !user (src/sdlc.ts:255, never the way at line 255)"
       ]
     },
     {
       "id": "sdlc.Release",
       "kind": "shipment",
       "title": "A release",
-      "source": "src/sdlc.ts:255",
+      "source": "src/sdlc.ts:356",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3593,17 +4042,17 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "scenarios.GuardedByRules",
+            "via": "rules.LimitOfAnAgent",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "access/scenarios.CombinedDenyOverrides",
             "via": "access/combining.DenyOverrides",
             "obligation": "sdlc.CodeVerified"
           },
           {
             "node": "access/scenarios.GuardsDecideTheCall",
-            "via": "access/combining.DenyOverrides",
-            "obligation": "sdlc.CodeVerified"
-          },
-          {
-            "node": "scenarios.GuardedByRules",
             "via": "access/combining.DenyOverrides",
             "obligation": "sdlc.CodeVerified"
           },
@@ -3615,6 +4064,16 @@
           {
             "node": "scenarios.ComplianceScenario",
             "via": "cancellation.Refund",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "access/scenarios.RootAccountPrepared",
+            "via": "access/accounts.AccountsAsRecords",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "scenarios.AdministeredThroughTheApi",
+            "via": "api.ChangePassword",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -3635,6 +4094,11 @@
           {
             "node": "std/running.RunningThroughPorts",
             "via": "std/running.MachineClock",
+            "obligation": "sdlc.DecisionsApplied"
+          },
+          {
+            "node": "access/admission.AttributesOfTheCaller",
+            "via": "access/attributes.SubjectAttributes",
             "obligation": "sdlc.DecisionsApplied"
           },
           {
@@ -3674,12 +4138,12 @@
           },
           {
             "node": "cancellation.Refund",
-            "via": "data.KeptReservation",
+            "via": "data.AgentLimit",
             "obligation": "sdlc.GoalServed"
           },
           {
             "node": "consumer.FullRefundAhead",
-            "via": "data.KeptReservation",
+            "via": "data.AgentLimit",
             "obligation": "sdlc.GoalServed"
           },
           {
@@ -3695,6 +4159,11 @@
           {
             "node": "access/accounts.Session",
             "via": "access/accounts.Session",
+            "obligation": "sdlc.KeptMigrates"
+          },
+          {
+            "node": "data.AgentLimit",
+            "via": "data.AgentLimit",
             "obligation": "sdlc.KeptMigrates"
           },
           {
@@ -3777,6 +4246,10 @@
           "access/accounts.RandomTokens",
           "std/running.MachineClock",
           "access/accounts.BySession",
+          "data.AgentLimit",
+          "rules.CallerWords",
+          "rules.LimitOfAnAgent",
+          "access/attributes.SubjectAttributes",
           "access/combining.Xacml",
           "access/combining.DenyOverrides",
           "access/words.AccessWords",
@@ -3798,20 +4271,25 @@
           "architecture.CancellationKey",
           "api.CancelForADriver",
           "api.CancelReservation",
-          "api.FreeCancellationEnd",
-          "api.ReadAnyReservation",
-          "api.ReadReservation",
-          "api.ReadStationReservation",
           "access/accounts.Account",
           "access/accounts.ScryptParameters",
           "access/accounts.ScryptPasswords",
           "infra.SessionLength",
           "infra.OurSessions",
           "access/accounts.AccountsAsRecords",
+          "messages.AdministrationMessages",
+          "api.ChangePassword",
+          "access.Roles",
           "messages.AccessMessages",
+          "api.GrantByAnAdministrator",
+          "api.FreeCancellationEnd",
+          "api.ReadAnyReservation",
+          "api.ReadReservation",
+          "api.ReadStationReservation",
           "api.SignIn",
           "api.SignUp",
           "rules.ManagerOfItsStation",
+          "rules.AboveTheirLimit",
           "rules.NotStartedYet",
           "rules.OnAnUltraCharger",
           "cancellation.SwissFrancs",
@@ -3834,7 +4312,7 @@
       "id": "sdlc.ReleaseMode",
       "kind": "policy",
       "title": "The way of a release",
-      "source": "src/sdlc.ts:240",
+      "source": "src/sdlc.ts:341",
       "fields": {
         "owner": "karim"
       },
@@ -3844,7 +4322,7 @@
       "id": "sdlc.ReservationsSdlc",
       "kind": "component",
       "title": "The service's SDLC",
-      "source": "src/sdlc.ts:68",
+      "source": "src/sdlc.ts:70",
       "fields": {
         "owner": "karim",
         "language": "typescript",
@@ -3855,10 +4333,32 @@
       "diagnostics": []
     },
     {
+      "id": "sdlc.RootInTheScenarios",
+      "kind": "binding",
+      "title": "The root account, in the scenarios",
+      "source": "src/sdlc.ts:204",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.RootOfTheService",
+      "kind": "binding",
+      "title": "The root account, where the service is deployed",
+      "source": "src/sdlc.ts:182",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "The rules hold",
-      "source": "src/sdlc.ts:215",
+      "source": "src/sdlc.ts:316",
       "fields": {
         "owner": "karim"
       },
@@ -3868,7 +4368,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "source": "src/sdlc.ts:359",
+      "source": "src/sdlc.ts:460",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3887,10 +4387,57 @@
       ]
     },
     {
+      "id": "sdlc.SecretsWhereItRuns",
+      "kind": "binding",
+      "title": "Secrets where the service is deployed",
+      "source": "src/sdlc.ts:193",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.SetLimit",
+      "kind": "entry",
+      "title": "Set an agent's limit",
+      "source": "src/sdlc.ts:157",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "command",
+          "name": "set-limit",
+          "help": "Sets how much a support agent may cancel for a driver",
+          "arguments": [
+            {
+              "name": "person",
+              "meaning": "The agent, as they signed up"
+            },
+            {
+              "name": "amount",
+              "meaning": "The most, in francs"
+            }
+          ]
+        },
+        "deps": {
+          "records": "data/records.Records",
+          "limits": "data.AgentLimit",
+          "values": "std/algebra.ValueTypes",
+          "say": "messages.AdministrationMessages",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": [
+        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:168, never the way at line 168), !values.isText(person) || !Number.isFinite(most) (src/sdlc.ts:170, never the way at line 170), kept (src/sdlc.ts:172, never the way at line 172)"
+      ]
+    },
+    {
       "id": "sdlc.TheService",
       "kind": "artifact",
       "title": "The service",
-      "source": "src/sdlc.ts:275",
+      "source": "src/sdlc.ts:376",
       "status": "unknown",
       "fields": {
         "owner": "karim",
@@ -3899,7 +4446,7 @@
       },
       "result": {
         "path": "src",
-        "code": "242aa3e7"
+        "code": "75b0fcf1"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -4022,7 +4569,22 @@
   ],
   "edges": [
     {
+      "from": "access.AdministrationRoles",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "access.Administrators",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
       "from": "access.Drivers",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "access.PeopleSignedIn",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
     },
@@ -4162,6 +4724,41 @@
       "kind": "deps"
     },
     {
+      "from": "api.ChangePassword",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "access.PeopleSignedIn",
+      "kind": "for"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "access/accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "std/web.Http",
+      "kind": "deps"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "messages.AdministrationMessages",
+      "kind": "deps"
+    },
+    {
       "from": "api.FreeCancellationEnd",
       "to": "cancellation.Refund",
       "kind": "serves"
@@ -4174,6 +4771,46 @@
     {
       "from": "api.FreeCancellationEnd",
       "to": "std/measures.Time",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "access.Administrators",
+      "kind": "for"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "access/accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "access.Roles",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "std/web.Http",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "messages.AccessMessages",
       "kind": "deps"
     },
     {
@@ -4488,6 +5125,11 @@
       "kind": "accepts"
     },
     {
+      "from": "data.AgentLimit",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
       "from": "data.Chargers",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -4506,6 +5148,31 @@
       "from": "data.ReservationStatuses",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "rules.LimitOfAnAgent",
+      "kind": "chooses"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "std/patterns.Plugin",
+      "kind": "follows"
     },
     {
       "from": "infra.CallerOfEachRequest",
@@ -5194,6 +5861,16 @@
       "kind": "language"
     },
     {
+      "from": "messages.AdministrationChecks",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
+      "from": "messages.AdministrationMessages",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
       "from": "messages.ApiMessages",
       "to": "messages.Language",
       "kind": "language"
@@ -5237,6 +5914,31 @@
       "from": "people.ServiceTeam",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "sdlc.RootOfTheService",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "sdlc.SecretsWhereItRuns",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "sdlc.RootInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "infra.AttributesOfOurPeople",
+      "kind": "appliedBy"
     },
     {
       "from": "principles.JudgedHarder",
@@ -5439,6 +6141,56 @@
       "kind": "appliedBy"
     },
     {
+      "from": "rules.AboveTheirLimit",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.AboveTheirLimit",
+      "to": "access/admission.Guarding",
+      "kind": "implements"
+    },
+    {
+      "from": "rules.AboveTheirLimit",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.AboveTheirLimit",
+      "to": "rules.CallerWords",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.AboveTheirLimit",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "access/attributes.SubjectAttributes",
+      "kind": "implements"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "data/records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "data.AgentLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "rules.CallerWords",
+      "kind": "deps"
+    },
+    {
       "from": "rules.ManagerOfItsStation",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -5506,6 +6258,116 @@
     {
       "from": "rules.OurModel",
       "to": "rules.ReservationsModel",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.PrepareRoot",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.OurRoot",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access/accounts.RootAccount",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access/accounts.SecretsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.GrantByAnAdministrator",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.ChangePassword",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "infra.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.PrepareRoot",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access/accounts.SecretsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.FirstAdministrator",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "scenarios.ScenarioRoot",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "scenarios.ScenarioAccounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.SignUp",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.SignIn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.GrantByAnAdministrator",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.ChangePassword",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access/admission.CallerAdmission",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access.Administrators",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access.PeopleSignedIn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "std/web.Http",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "messages.AdministrationChecks",
       "kind": "deps"
     },
     {
@@ -5580,7 +6442,22 @@
     },
     {
       "from": "scenarios.GuardedByRules",
+      "to": "rules.AboveTheirLimit",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.LimitOfAnAgent",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
       "to": "sdlc.Relate",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.SetLimit",
       "kind": "verifies"
     },
     {
@@ -5661,6 +6538,26 @@
     {
       "from": "scenarios.GuardedByRules",
       "to": "rules.OnAnUltraCharger",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.AboveTheirLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.SetLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "scenarios.ScenarioLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "messages.AdministrationChecks",
       "kind": "deps"
     },
     {
@@ -6280,6 +7177,11 @@
     },
     {
       "from": "sdlc.OnThisMachine",
+      "to": "sdlc.PrepareRoot",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.OnThisMachine",
       "to": "infra.Local",
       "kind": "environment"
     },
@@ -6301,6 +7203,21 @@
     {
       "from": "sdlc.OurPullRequests",
       "to": "sdlc.HowWeMerge",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OurRoot",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurRoot",
+      "to": "access/accounts.RootSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "sdlc.OurRoot",
+      "to": "sdlc.FirstAdministrator",
       "kind": "deps"
     },
     {
@@ -6327,6 +7244,41 @@
       "from": "sdlc.PackagesSafe",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "sdlc.ReservationsSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "std/access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "access/accounts.RootAccount",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "sdlc.FirstAdministrator",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "messages.AdministrationMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
     },
     {
       "from": "sdlc.PrepareStorage",
@@ -6376,6 +7328,11 @@
     {
       "from": "sdlc.PrepareStorage",
       "to": "access/relations.Relationship",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PrepareStorage",
+      "to": "data.AgentLimit",
       "kind": "deps"
     },
     {
@@ -6560,6 +7517,46 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.RootInTheScenarios",
+      "to": "sdlc.OurRoot",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.RootInTheScenarios",
+      "to": "access/accounts.SecretsInMemory",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.RootInTheScenarios",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.RootInTheScenarios",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "sdlc.OurRoot",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
       "from": "sdlc.RulesHeld",
       "to": "judgment/obligations.Ruled",
       "kind": "applies"
@@ -6573,6 +7570,66 @@
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
       "kind": "ships"
+    },
+    {
+      "from": "sdlc.SecretsWhereItRuns",
+      "to": "access/accounts.SecretsInTheEnvironment",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.SecretsWhereItRuns",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.SecretsWhereItRuns",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.SecretsWhereItRuns",
+      "to": "std/patterns.Adapter",
+      "kind": "follows"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "sdlc.ReservationsSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "std/access.TheOperators",
+      "kind": "for"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "data/records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "data.AgentLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "std/algebra.ValueTypes",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "messages.AdministrationMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
     },
     {
       "from": "support.SupportUltraPeriod",
@@ -6817,6 +7874,12 @@
       "inferred": true
     },
     {
+      "from": "api.CancelForADriver",
+      "to": "rules.AboveTheirLimit",
+      "kind": "uses",
+      "inferred": true
+    },
+    {
       "from": "api.ReadStationReservation",
       "to": "rules.ManagerOfItsStation",
       "kind": "uses",
@@ -6825,6 +7888,12 @@
     {
       "from": "cancellation.RefundCriteria",
       "to": "cancellation.FreeCancellationPeriod",
+      "kind": "uses",
+      "inferred": true
+    },
+    {
+      "from": "data.AgentLimit",
+      "to": "cancellation.SwissFrancs",
       "kind": "uses",
       "inferred": true
     },

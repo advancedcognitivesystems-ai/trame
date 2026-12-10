@@ -1,11 +1,12 @@
 // A caller identified by the provider a product trusts (C7, access 0.1.0): the token they give (RFC 6750) is a JSON Web
 // Token the provider signed; its signature is checked with the provider's key it names (RS256, fetched again once when
 // the key is not known), its issuer, its audience and its times with the product's; the person is its subject, the
-// roles those its claim gives. Anything else identifies nobody.
+// roles those its claim gives, the attributes the claims its settings name (access 0.3.0). Anything else identifies
+// nobody.
 
 import { createPublicKey, verify } from "node:crypto"
 import type { JsonWebKey } from "node:crypto"
-import type { BodyOf, Caller } from "#trame/kernel"
+import type { BodyOf, Caller, CallerAttribute } from "#trame/kernel"
 import type { Request } from "#trame/kinds/entry-point"
 import type { ByProvider } from "../provider"
 
@@ -40,7 +41,14 @@ const body: BodyOf<typeof ByProvider> = ({ bearer, keys, settings, clock, jwt, t
       if (!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now) return undefined
       if ((starts !== undefined && starts > now) || !values.isText(person)) return undefined
       const roles = settings.roles === undefined ? [] : claims[settings.roles]
-      return { person, roles: Array.isArray(roles) ? roles.filter(values.isText) : [] }
+      // The claims the settings carry as attributes (access 0.3.0): a text, a number, a flag, or texts; any other left.
+      const carried = (value: unknown): value is CallerAttribute =>
+        values.isText(value) || values.isNumber(value) || values.isBoolean(value) || (Array.isArray(value) && value.every(values.isText))
+      const attributes = Object.fromEntries((settings.attributes ?? []).flatMap((claim) => {
+        const value = claims[claim]
+        return carried(value) ? [[claim, value] as const] : []
+      }))
+      return { person, roles: Array.isArray(roles) ? roles.filter(values.isText) : [], attributes }
     },
   }
 }

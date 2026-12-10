@@ -4,6 +4,14 @@
 
 ## Reservations · Access
 
+### The role that administers the service
+
+Vocabulary · `AdministrationRoles`
+
+- Owner: karim
+- Words: { admin: Administers the service: grants its roles through its API }
+- Serves: Cancel without stress
+
 ### Roles
 
 Vocabulary · `Roles`
@@ -12,9 +20,26 @@ Vocabulary · `Roles`
 - Words: { support: Helps a driver who calls: reads any reservation }
 - Serves: Cancel without stress
 
+### Administrators
+
+Audience · `Administrators`
+
+- Owner: karim
+- Carries: person
+- Admits: admin
+- Serves: Cancel without stress
+
 ### Drivers
 
 Audience · `Drivers`
+
+- Owner: karim
+- Carries: person
+- Serves: Cancel without stress
+
+### People signed in
+
+Audience · `PeopleSignedIn`
 
 - Owner: karim
 - Carries: person
@@ -65,12 +90,12 @@ Entry point · `CancelForADriver` · **held**
 
 - Owner: karim
 - Trigger: { type: http, method: POST, path: /support/reservations/:id/cancellation }
-- Guards: { effect: permit, rule: rules.NotStartedYet }, { effect: deny, rule: rules.OnAnUltraCharger }
+- Guards: { effect: permit, rule: rules.NotStartedYet }, { effect: deny, rule: rules.OnAnUltraCharger }, { effect: deny, rule: rules.AboveTheirLimit }
 - Parameters: { reservations: architecture.ReservationReading, cancellations: architecture.Cancellations, payment: architecture.Payment, leadTime: api.LeadTime, refund: (rule), key: architecture.CancellationKey, clock: architecture.Clock, http: std/web.Http, messages: messages.ApiMessages }
 - Serves: Refund on cancellation
 - Part of: Reservations API
 - For: Support agents
-- Depends on: Reservation reading, Cancellation records, Payment provider, Lead time of a cancellation, Refund on cancellation, Key of a cancellation's refund, Clock, Messages of the API, Not started yet, On an ultra charger
+- Depends on: Reservation reading, Cancellation records, Payment provider, Lead time of a cancellation, Refund on cancellation, Key of a cancellation's refund, Clock, Messages of the API, Not started yet, On an ultra charger, Above their limit
 
 ### Cancel a reservation
 
@@ -83,6 +108,30 @@ Entry point · `CancelReservation` · **held**
 - Part of: Reservations API
 - For: Drivers
 - Depends on: Reservation reading, Cancellation records, Payment provider, Lead time of a cancellation, Refund on cancellation, Key of a cancellation's refund, Clock, Messages of the API
+
+### Change one's password
+
+Entry point · `ChangePassword` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: POST, path: /accounts/password }
+- Parameters: { accounts: access/accounts.Accounts, values: std/algebra.ValueTypes, http: std/web.Http, messages: messages.AdministrationMessages }
+- Serves: Cancel without stress
+- Part of: Reservations API
+- For: People signed in
+- Depends on: Messages of the administration
+
+### Grant a role
+
+Entry point · `GrantByAnAdministrator` · **held**
+
+- Owner: karim
+- Trigger: { type: http, method: POST, path: /roles }
+- Parameters: { accounts: access/accounts.Accounts, roles: access.Roles, values: std/algebra.ValueTypes, http: std/web.Http, messages: messages.AccessMessages }
+- Serves: Cancel without stress
+- Part of: Reservations API
+- For: Administrators
+- Depends on: Roles, Messages of access
 
 ### Read any reservation
 
@@ -364,6 +413,17 @@ Vocabulary · `ReservationStatuses`
 - Words: { active: Reserved, and not cancelled, cancelled: Cancelled, its refund recorded }
 - Serves: Cancel without stress
 
+### A support agent's limit
+
+Entity · `AgentLimit` · **held**
+
+- Owner: karim
+- Fields: { person: { type: text }, most: { type: number, quantity: cancellation.SwissFrancs } }
+- Key: person
+- Kept as: agent_limits
+- Serves: Cancel without stress
+- Depends on: Swiss francs
+
 ### The refund of a cancelled reservation
 
 Entity · `KeptRefund` · **held**
@@ -557,6 +617,14 @@ Implementation · `SystemClock` · **unknown**
 
 - Owner: karim
 - Implements: Clock
+
+### Who calls carries their limit
+
+Technical choice · `AttributesOfOurPeople` · **held**
+
+- Decided by: karim
+- Chooses: An agent's limit, carried
+- In: Test, Local, Production
 
 ### The caller of each request, kept by Node
 
@@ -821,6 +889,20 @@ Message catalog · `AccessMessages`
 - Owner: karim
 - Written in: Language
 
+### Checks of the administration
+
+Message catalog · `AdministrationChecks`
+
+- Owner: lea
+- Written in: Language
+
+### Messages of the administration
+
+Message catalog · `AdministrationMessages`
+
+- Owner: karim
+- Written in: Language
+
 ### Messages of the API
 
 Message catalog · `ApiMessages`
@@ -880,6 +962,17 @@ Actor · `ServiceTeam`
 - Serves: Cancel without stress
 
 ## Reservations · Principles
+
+### The service is administered through its API
+
+Architecture decision · `AdministeredThroughItsApi` · **unknown**
+
+- Decided by: karim
+- Context: Granting a role took an operator at the machine, and support's agents could cancel any reservation not started, whatever it cost.
+- Consequences: The deployment makes the root account from a secret it is given; administrators grant roles through the API; each agent carries the limit the operators set, which the rule AboveTheirLimit compares with the reservation's price.
+- Rejected: A console of the service's own, a second way in, which nothing in the graph would guard; A role per limit, a rule could not compare a price with a role
+- Serves: Cancel without stress
+- Applied by: The root account, where the service is deployed, Secrets where the service is deployed, The root account, in the scenarios, Who calls carries their limit
 
 ### The service judges itself harder than the language
 
@@ -1000,6 +1093,13 @@ Architecture decision · `TimeAsAPort` · **unknown**
 
 ## Reservations · Rules
 
+### The words of who calls
+
+Decision · `CallerWords`
+
+- Decided by: karim
+- Value: { limit: limit }
+
 ### The words of the relations
 
 Decision · `ModelWords`
@@ -1014,6 +1114,24 @@ Decision · `ReservationsModel`
 - Decided by: karim
 - Value: { schema_version: 1.1, type_definitions: { type: person }, { type: station, relations: { manager: { this: {  } } } }, { type: reservation, relations: { station: { this: {  } }, manager: { tupleToUserset: { tupleset: { relation: station }, computedUserset: { relation: manager } } } } } }
 - Rejected: A station's managers listed in each reservation, a manager who joins or leaves a station would change every reservation at it
+
+### Above their limit
+
+Function · `AboveTheirLimit` · **held**
+
+- Owner: karim
+- Parameters: { reservations: architecture.ReservationReading, words: rules.CallerWords, values: std/algebra.ValueTypes }
+- Serves: Cancel without stress
+- Depends on: Reservation reading, The words of who calls
+
+### An agent's limit, carried
+
+Function · `LimitOfAnAgent` · **held**
+
+- Owner: karim
+- Parameters: { records: data/records.Records, limits: data.AgentLimit, words: rules.CallerWords }
+- Serves: Cancel without stress
+- Depends on: A support agent's limit, The words of who calls
 
 ### A manager of its station
 
@@ -1059,6 +1177,13 @@ Decision · `ScenarioAccounts`
 - Decided by: karim
 - Value: { password: a long sentence nobody guesses, wrong: a short guess, role: support }
 
+### An agent's limit, in the scenarios
+
+Decision · `ScenarioLimit`
+
+- Decided by: karim
+- Value: { agent: 25 }
+
 ### The scenarios' relations
 
 Decision · `ScenarioRelations`
@@ -1066,12 +1191,29 @@ Decision · `ScenarioRelations`
 - Decided by: karim
 - Value: { manager: carol, agent: ada, links: { object: station:geneva, relation: manager, user: person:carol }, { object: reservation:R1, relation: station, user: station:geneva }, { object: reservation:R2, relation: station, user: station:lausanne } }
 
+### The root account of the scenarios
+
+Decision · `ScenarioRoot`
+
+- Decided by: karim
+- Value: { granted: dan, driver: erin, next: the root account's own sentence }
+
 ### Unknown reservation
 
 Decision · `UnknownReservation`
 
 - Decided by: karim
 - Value: R404
+
+### Administered through the API
+
+Scenario · `AdministeredThroughTheApi` · **held**
+
+- Owner: karim
+- Parameters: { prepare: sdlc.PrepareRoot, secrets: access/accounts.SecretsKept, first: sdlc.FirstAdministrator, sample: scenarios.ScenarioRoot, accounts: scenarios.ScenarioAccounts, signUp: api.SignUp, signIn: api.SignIn, grant: api.GrantByAnAdministrator, change: api.ChangePassword, admission: access/admission.CallerAdmission, administrators: access.Administrators, signedIn: access.PeopleSignedIn, exit: std/system.ExitStatus, http: std/web.Http, says: messages.AdministrationChecks }
+- Verifies: Prepare the root account, The service's root account, Grant a role, Change one's password
+- In: Test
+- Depends on: Prepare the root account, The service's first administrator, The root account of the scenarios, The scenarios' accounts, Sign up, Sign in, Grant a role, Change one's password, Administrators, People signed in, Checks of the administration
 
 ### Every reservation is refunded according to the rule
 
@@ -1088,10 +1230,10 @@ Scenario · `ComplianceScenario` · **held**
 Scenario · `GuardedByRules` · **held**
 
 - Owner: karim
-- Parameters: { signUp: api.SignUp, signIn: api.SignIn, grant: sdlc.GrantRole, relate: sdlc.Relate, admission: access/admission.CallerAdmission, managers: access.StationManagers, support: access.SupportAgents, readAtStation: api.ReadStationReservation, cancelFor: api.CancelForADriver, managerOf: rules.ManagerOfItsStation, notStarted: rules.NotStartedYet, ultra: rules.OnAnUltraCharger, kept: data.KeptReservation, accounts: scenarios.ScenarioAccounts, given: scenarios.ScenarioRelations, http: std/web.Http, says: messages.RuleChecks }
-- Verifies: Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Relate, The service's relations follow its model
+- Parameters: { signUp: api.SignUp, signIn: api.SignIn, grant: sdlc.GrantRole, relate: sdlc.Relate, admission: access/admission.CallerAdmission, managers: access.StationManagers, support: access.SupportAgents, readAtStation: api.ReadStationReservation, cancelFor: api.CancelForADriver, managerOf: rules.ManagerOfItsStation, notStarted: rules.NotStartedYet, ultra: rules.OnAnUltraCharger, above: rules.AboveTheirLimit, setLimit: sdlc.SetLimit, limit: scenarios.ScenarioLimit, administration: messages.AdministrationChecks, kept: data.KeptReservation, accounts: scenarios.ScenarioAccounts, given: scenarios.ScenarioRelations, http: std/web.Http, says: messages.RuleChecks }
+- Verifies: Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Above their limit, An agent's limit, carried, Relate, Set an agent's limit, The service's relations follow its model
 - In: Test
-- Depends on: Sign up, Sign in, Grant a role, Relate, Station managers, Support agents, Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, A reservation, The scenarios' accounts, The scenarios' relations, Checks of the rules
+- Depends on: Sign up, Sign in, Grant a role, Relate, Station managers, Support agents, Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Above their limit, Set an agent's limit, An agent's limit, in the scenarios, Checks of the administration, A reservation, The scenarios' accounts, The scenarios' relations, Checks of the rules
 
 ### Read a reservation
 
@@ -1144,6 +1286,14 @@ Scenario · `StoragePrepared` · **held**
 
 ## Reservations · SDLC
 
+### The service's first administrator
+
+Decision · `FirstAdministrator`
+
+- Decided by: karim
+- Value: { person: operations, role: admin, secret: RESERVATIONS_ROOT_PASSWORD }
+- Rejected: A person's own name, the account outlives whoever first runs the service: they change its password, then grant the role to the others
+
 ### How we merge
 
 Decision · `HowWeMerge`
@@ -1189,6 +1339,15 @@ Function · `OurPullRequests` · **unknown**
 - Serves: Cancel without stress
 - Depends on: How we merge
 
+### The service's root account
+
+Function · `OurRoot` · **held**
+
+- Owner: karim
+- Parameters: { first: sdlc.FirstAdministrator }
+- Serves: Cancel without stress
+- Depends on: The service's first administrator
+
 ### Grant a role
 
 Entry point · `GrantRole` · **held**
@@ -1200,16 +1359,27 @@ Entry point · `GrantRole` · **held**
 - Part of: The service's SDLC
 - Depends on: Roles, Messages of access
 
+### Prepare the root account
+
+Entry point · `PrepareRoot` · **held**
+
+- Owner: karim
+- Trigger: { type: command, name: prepare-root }
+- Parameters: { root: access/accounts.RootAccount, first: sdlc.FirstAdministrator, say: messages.AdministrationMessages, exit: std/system.ExitStatus }
+- Serves: Cancel without stress
+- Part of: The service's SDLC
+- Depends on: The service's first administrator, Messages of the administration
+
 ### Prepare the storage
 
 Entry point · `PrepareStorage` · **held**
 
 - Owner: karim
 - Trigger: { type: command, name: prepare-storage }
-- Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, accounts: access/accounts.Account, sessions: access/accounts.Session, holders: access/accounts.Holder, relationships: access/relations.Relationship, say: messages.ApiMessages, exit: std/system.ExitStatus }
+- Parameters: { records: data/records.Records, reservations: data.KeptReservation, refunds: data.KeptRefund, accounts: access/accounts.Account, sessions: access/accounts.Session, holders: access/accounts.Holder, relationships: access/relations.Relationship, limits: data.AgentLimit, say: messages.ApiMessages, exit: std/system.ExitStatus }
 - Serves: Cancel without stress
 - Part of: The service's SDLC
-- Depends on: A reservation, The refund of a cancelled reservation, Messages of the API
+- Depends on: A reservation, The refund of a cancelled reservation, A support agent's limit, Messages of the API
 
 ### Relate
 
@@ -1221,6 +1391,17 @@ Entry point · `Relate` · **held**
 - Serves: Cancel without stress
 - Part of: The service's SDLC
 - Depends on: Messages of the rules
+
+### Set an agent's limit
+
+Entry point · `SetLimit` · **held**
+
+- Owner: karim
+- Trigger: { type: command, name: set-limit, help: Sets how much a support agent may cancel for a driver, arguments: { name: person, meaning: The agent, as they signed up }, { name: amount, meaning: The most, in francs } }
+- Parameters: { records: data/records.Records, limits: data.AgentLimit, values: std/algebra.ValueTypes, say: messages.AdministrationMessages, exit: std/system.ExitStatus }
+- Serves: Cancel without stress
+- Part of: The service's SDLC
+- Depends on: A support agent's limit, Messages of the administration
 
 ### Commands on this machine
 
@@ -1245,6 +1426,29 @@ Technical choice · `PullRequestsOpened` · **unknown**
 - Context: Opening a pull request is the same for every project of a repository on GitHub: the library writes it once, the service says how it merges.
 - Chooses: Our pull requests
 - In: Local
+
+### The root account, in the scenarios
+
+Technical choice · `RootInTheScenarios` · **held**
+
+- Decided by: karim
+- Chooses: The service's root account
+- In: Test
+
+### The root account, where the service is deployed
+
+Technical choice · `RootOfTheService` · **held**
+
+- Decided by: karim
+- Chooses: The service's root account
+- In: Local, Production
+
+### Secrets where the service is deployed
+
+Technical choice · `SecretsWhereItRuns` · **unknown**
+
+- Decided by: karim
+- In: Local, Production
 
 ### The operators
 
@@ -1325,7 +1529,7 @@ Shipment · `OnThisMachine` · **unknown**
 - Owner: karim
 - Target: local
 - Ships: The program for a laptop
-- Deployed by: Prepare the storage
+- Deployed by: Prepare the storage, Prepare the root account
 - Programs assembled for: Local
 - Follows the policy: The way of this machine
 

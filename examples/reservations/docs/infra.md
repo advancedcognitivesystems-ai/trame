@@ -335,6 +335,28 @@ Provisioned by Terraform.
 
 ## Technical choices
 
+<a id="AttributesOfOurPeople"></a>
+
+### Who calls carries their limit
+
+`AttributesOfOurPeople` · `src/infra.ts:460` · status: **held**
+
+An agent's limit, kept by the service, is an attribute of who calls wherever the service runs (C7, the end).
+
+In [Local](#Local), [Production](#Production), [Test](#Test):
+
+| Port | Answered by | Which is |
+|---|---|---|
+| [The attributes of who calls](../../../libs/access/docs/attributes.md#SubjectAttributes) | [An agent's limit, carried](rules.md#LimitOfAnAgent) | a function |
+
+Context: 
+
+- Decided by: karim
+- Chooses: [An agent's limit, carried](rules.md#LimitOfAnAgent)
+- In: [Test](#Test), [Local](#Local), [Production](#Production)
+- Follows: [Plugin](../../../std/docs/patterns.md#Plugin)
+- Applies: [The service is administered through its API](principles.md#AdministeredThroughItsApi)
+
 <a id="CallerOfEachRequest"></a>
 
 ### The caller of each request, kept by Node
@@ -599,7 +621,7 @@ Consequences: The repositories hold no driver and write no SQL: they name the en
 
 ### The rules combine as deny-overrides, on relations kept here
 
-`RulesOfTheService` · `src/infra.ts:460` · status: **held**
+`RulesOfTheService` · `src/infra.ts:471` · status: **held**
 
 A rule that denies wins over one that permits; relations are checked on the service's records, in its model.
 
@@ -780,7 +802,7 @@ Context: Refunds must be tried without money moving, and a scenario reads the ca
 A developer's machine: a database in a file, a simulated payment provider.
 
 - Owner: karim
-- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [A SQLite file on the developer's machine](#LocalDatabase), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
+- Technical choices: [Who calls carries their limit](#AttributesOfOurPeople), [The caller of each request, kept by Node](#CallerOfEachRequest), [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [A SQLite file on the developer's machine](#LocalDatabase), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging), [Pull requests opened by the library](sdlc.md#PullRequestsOpened), [The root account, where the service is deployed](sdlc.md#RootOfTheService), [Secrets where the service is deployed](sdlc.md#SecretsWhereItRuns), [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken)
 - Programs assembled here: [The program for a laptop](sdlc.md#LocalProgram)
 - Runs the programs of: [On this machine](sdlc.md#OnThisMachine)
 - Deploys: [The service's SDLC](sdlc.md#ReservationsSdlc)
@@ -792,7 +814,7 @@ A developer's machine: a database in a file, a simulated payment provider.
 `Production` · `src/infra.ts:43`
 
 - Owner: karim
-- Technical choices: [The caller of each request, kept by Node](#CallerOfEachRequest), [Nothing to start with in production](#EmptyInProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Postgres in production](#ProductionDatabase), [The provider's API in production](#ProviderApi), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [Sessions end by the machine's clock in production](#SessionsByTheMachine), [Drivers sign in with an account the service keeps](#SignedInWithAccounts)
+- Technical choices: [Who calls carries their limit](#AttributesOfOurPeople), [The caller of each request, kept by Node](#CallerOfEachRequest), [Nothing to start with in production](#EmptyInProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Postgres in production](#ProductionDatabase), [The provider's API in production](#ProviderApi), [The system clock elsewhere](#RealClock), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [Sessions end by the machine's clock in production](#SessionsByTheMachine), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [The root account, where the service is deployed](sdlc.md#RootOfTheService), [Secrets where the service is deployed](sdlc.md#SecretsWhereItRuns)
 - Runs the programs of: [A release](sdlc.md#Release)
 
 <a id="Test"></a>
@@ -805,5 +827,5 @@ Where the scenarios run: a database in memory, a fixed time, a simulated payment
 
 - Owner: karim
 - The build evaluates here: true
-- Technical choices: [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [The caller kept in memory in the scenarios](#ScenarioCaller), [A stopped clock in the scenarios](#ScenarioClock), [A SQLite database in memory for the scenarios](#ScenarioDatabase), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [How the service is judged](judgment.md#JudgedOurWay)
-- Scenarios: [The service's problems judged](judgment.md#OurJudgmentApplied), [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [What guards a reservation](scenarios.md#GuardedByRules), [Read a reservation](scenarios.md#ReadScenario), [A read never writes](scenarios.md#ReadsNeverWrite), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers), [The storage is prepared](scenarios.md#StoragePrepared)
+- Technical choices: [Who calls carries their limit](#AttributesOfOurPeople), [The first reservations outside production](#FirstReservationsOutsideProduction), [Passwords hashed and tokens drawn by Node](#HashedByNode), [Node's HTTP server](#HttpServerChoice), [What the service keeps, as tables](#KeptAsTables), [Reservations and cancellations as repositories over the records](#RecordRepositories), [The rules combine as deny-overrides, on relations kept here](#RulesOfTheService), [The caller kept in memory in the scenarios](#ScenarioCaller), [A stopped clock in the scenarios](#ScenarioClock), [A SQLite database in memory for the scenarios](#ScenarioDatabase), [Drivers sign in with an account the service keeps](#SignedInWithAccounts), [A simulated payment provider outside production](#SimulatedProvider), [How the service is judged](judgment.md#JudgedOurWay), [The root account, in the scenarios](sdlc.md#RootInTheScenarios)
+- Scenarios: [The service's problems judged](judgment.md#OurJudgmentApplied), [Administered through the API](scenarios.md#AdministeredThroughTheApi), [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario), [What guards a reservation](scenarios.md#GuardedByRules), [Read a reservation](scenarios.md#ReadScenario), [A read never writes](scenarios.md#ReadsNeverWrite), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers), [The storage is prepared](scenarios.md#StoragePrepared)

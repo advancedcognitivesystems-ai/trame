@@ -7,6 +7,8 @@ import { fn } from "#trame/kinds/function"
 import { implementation } from "#trame/kinds/implementation"
 import { standard } from "#trame/kinds/standard"
 import { decision } from "#trame/kinds/decision"
+import { vocabulary } from "#trame/kinds/vocabulary"
+import { adr } from "#trame/kinds/adr"
 import { entity, stored } from "#data/kinds/entity"
 import { Records } from "#data/records"
 import { TheClock } from "#std/running"
@@ -162,23 +164,32 @@ export interface Opened {
   readonly until: string
 }
 
-/** What is asked of a product's accounts: an account made, a session opened or closed, a role granted or taken back. */
+/**
+ * What is asked of a product's accounts: an account made, a session opened or closed, a role granted or taken back;
+ * whether a person holds a role, a password changed by whoever knows it (access 0.3.0).
+ */
 export interface AccountKeeping {
   create(person: string, password: string): Promise<boolean>
   open(person: string, password: string): Promise<Opened | undefined>
   close(token: string): Promise<void>
   grant(person: string, role: string): Promise<void>
   revoke(person: string, role: string): Promise<void>
+  holds(person: string, role: string): Promise<boolean>
+  change(person: string, password: string, next: string): Promise<boolean>
 }
 
 /**
  * The accounts a product keeps
  * An account made (refused when the person has one), a session opened by the right password (nothing otherwise, the
- * same whatever was wrong), closed by its token; a role granted to a person, or taken back.
+ * same whatever was wrong), closed by its token; a role granted to a person, or taken back; whether a person holds a
+ * role; a password changed by whoever gives the one it replaces (refused otherwise).
  */
 export const Accounts = port<AccountKeeping>({
   owner: "trame",
-  declaredEffects: { create: ["read", "write", "random", "asynchronous"], open: ["read", "write", "random", "time", "asynchronous"], close: ["write"], grant: ["read", "write"], revoke: ["read", "write"] },
+  declaredEffects: {
+    create: ["read", "write", "random", "asynchronous"], open: ["read", "write", "random", "time", "asynchronous"], close: ["write"], grant: ["read", "write"],
+    revoke: ["read", "write"], holds: ["read"], change: ["read", "write", "random", "asynchronous"],
+  },
 })
 
 /**
@@ -212,4 +223,119 @@ export const BySession = fn({
       return { person: session.person, roles: (await records.find(holders, session.person))?.roles ?? [] }
     },
   }),
+})
+
+// The root account (access 0.3.0): a product administered through its own API needs a first administrator, whom
+// nobody can grant the role. A deployment makes the account of the person the product decides, with the password the
+// deployment is given as a secret, never in the graph, never printed; that person then changes it through the product.
+
+/** What a product decides of its first administrator: who, the role they hold, the secret their first password is in. */
+export interface RootWay {
+  /** The person, as they sign in. */
+  readonly person: string
+  /** The role of the product's vocabulary that administers it. */
+  readonly role: string
+  /** The name of the secret the deployment is given their first password in. */
+  readonly secret: string
+}
+
+/**
+ * The first administrator
+ * The settings of the root account: a product answers them with its own decisions.
+ */
+export const RootSettings = port<RootWay>({ owner: "trame", declaredEffects: [] })
+
+/** A secret a deployment is given, by its name: nothing when it was not given. */
+export interface SecretReading {
+  read(name: string): string | undefined
+}
+
+/**
+ * The secrets of a deployment
+ * What the place a product is deployed to gives it and the graph never holds: a password, by the name the product
+ * decides.
+ */
+export const DeploymentSecrets = port<SecretReading>({ owner: "trame", declaredEffects: { read: ["read"] } })
+
+/**
+ * Secrets in the environment
+ * A secret is a variable of the environment the deployment runs in, as a CI or a host gives it.
+ */
+export const SecretsInTheEnvironment = implementation({
+  owner: "trame", implements: [DeploymentSecrets],
+  body: code.file("./code/secrets-in-the-environment.ts"),
+})
+
+/**
+ * What preparing the root account did
+ * Made it, found it ready (its person holds the role), could not (its secret not given), or left it (an account of
+ * that name holds no such role: someone took the name, or the role was taken back).
+ */
+export const RootStates = vocabulary({
+  owner: "trame",
+  words: {
+    made: "The account made, its person holding the role",
+    ready: "Its person holds the role already",
+    missing: "Its secret was not given: nothing made",
+    taken: "An account of that name holds no such role: left to the operators",
+  },
+  serves: [CallersKnown],
+})
+
+/** What preparing the root account gives: its state (a word of RootStates), and whether the deployment stops on it. */
+export interface RootPrepared {
+  readonly state: string
+  readonly stops: boolean
+}
+
+/** A secret given in a scenario, by its name. */
+export interface SecretsGiving {
+  give(name: string, value: string): void
+}
+
+/**
+ * The secrets a scenario gives
+ * What a scenario gives a deployment, by name.
+ */
+export const SecretsKept = port<SecretsGiving>({ owner: "trame", declaredEffects: [] })
+
+/**
+ * Secrets in memory
+ * A deployment's secrets as a scenario gives them: nothing until it does.
+ */
+export const SecretsInMemory = fn({
+  owner: "trame", implements: [DeploymentSecrets, SecretsKept], serves: [CallersKnown],
+  body: () => {
+    const given = new Map<string, string>()
+    return { read: (name: string) => given.get(name), give: (name: string, value: string) => void given.set(name, value) }
+  },
+})
+
+/**
+ * The root account
+ * Made at a deployment when the person the product decides has no account: their account opened with the password the
+ * deployment is given as a secret, then granted the role that administers the product. Ready when they hold it
+ * already; nothing made when the secret was not given, nor when an account of that name holds no such role.
+ */
+export const RootAccount = fn({
+  owner: "trame", serves: [CallersKnown],
+  deps: { accounts: Accounts, settings: RootSettings, secrets: DeploymentSecrets, states: RootStates },
+  body: code.file<typeof import("./code/root-account").default>("./code/root-account.ts"),
+})
+
+/**
+ * The root account is made at a deployment
+ * A product's first administrator is the person it decides, made by its deployment with a password given as a secret.
+ */
+export const RootMadeAtDeployment = adr({
+  owner: "trame",
+  context: "A product administered through its own API needs a first administrator: nobody can grant the role to the first, and a console of its own would be a second way in.",
+  consequences: "A deployment prepares the root account: the person the product decides, their first password a secret the deployment is given (read where it runs, never in the graph, never printed), holding the role that administers it; nothing when they hold it; an account of that name without the role is left to the operators. The person changes their password through the product.",
+  rejected: {
+    "A password drawn and printed once": "what a deployment prints is kept where it ran: a CI's log would hold it",
+    "A console of the product": "a second way in, which nothing in the graph would guard",
+    "The first account to sign up": "whoever reaches the product first would administer it",
+  },
+  serves: [CallersKnown],
+  appliedBy: [RootSettings, DeploymentSecrets, SecretsInTheEnvironment, SecretsKept, SecretsInMemory, RootStates, RootAccount],
 })

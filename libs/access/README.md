@@ -48,6 +48,18 @@ its rules follow relations, `RelationsHere` with its model; it answers the setti
 guards is a function of the product realizing `Guarding` (it may read, never write), or a requirement whose criteria
 play it. The reservations example is the proof.
 
-A rule on attributes (ABAC) is a rule of the product: a requirement whose body reads what it needs (the resource's
-record, the clock, the caller) and answers whether it applies. What comes next: engines that decide elsewhere (a server
-of OpenFGA, a decision point of XACML), each one more strategy of the same port, when a product needs one.
+A rule on attributes (ABAC, NIST SP 800-162) is a rule of the product: it reads the resource's record and the clock
+itself, and the caller's attributes from the request (0.3.0, `src/attributes.ts`): the claims a provider's settings
+name (`ProviderWay.attributes`), then what each add-on of the extension point `SubjectAttributes` gives from the
+product's records, which the admission gives the caller before the guards (ADR "Who calls carries their attributes").
+
+A product administered through its own API gets its first administrator from its deployment (0.3.0, in
+`src/accounts.ts`): `RootAccount` makes the account of the person the product decides (`RootSettings`), with the
+password the deployment is given as a secret (`DeploymentSecrets`: `SecretsInTheEnvironment`; in scenarios
+`SecretsInMemory` and `SecretsKept`), then grants it the role that administers; ready once made, nothing without the
+secret, and an account of that name without the role stops the deployment (`RootStates`). Nothing is drawn and printed:
+a CI's log would keep it (ADR "The root account is made at a deployment"). `Accounts.change` changes a password for
+whoever gives the one it replaces; `Accounts.holds` says whether a person holds a role.
+
+What comes next: engines that decide elsewhere (a server of OpenFGA, a decision point of XACML), each one more strategy
+of the same port, when a product needs one.

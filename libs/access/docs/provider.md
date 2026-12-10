@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 7 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:16, never the way at line 16), !header \|\| !claims \|\| header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:29, never the way at line 29), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:35, never the way at line 35), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:35, never run), (starts !== undefined && starts > now) \|\| !values.isText(person) (src/code/by-provider.ts:41, never the way at line 41), settings.roles === undefined (src/code/by-provider.ts:42, never the way at line 42), Array.isArray(roles) (src/code/by-provider.ts:43, never the way at line 43) | [Identified by the provider](#ByProvider) | to be assigned |  |
+| warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:17, never the way at line 17), !header \|\| !claims \|\| header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:30, never the way at line 30), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:36, never the way at line 36), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:36, never run), (starts !== undefined && starts > now) \|\| !values.isText(person) (src/code/by-provider.ts:42, never the way at line 42), settings.roles === undefined (src/code/by-provider.ts:43, never the way at line 43), settings.attributes (src/code/by-provider.ts:47, never the way at line 47), Array.isArray(roles) (src/code/by-provider.ts:51, never the way at line 51) | [Identified by the provider](#ByProvider) | to be assigned |  |
 
 ## Standard
 
@@ -50,7 +50,7 @@ Source: RFC 7519 (JWT), RFC 7515 (JWS), RFC 7517 (JWK), RFC 7518 § 3.3 (RS256);
 
 ### The provider's keys
 
-`ProviderKeys` · `src/provider.ts:76`
+`ProviderKeys` · `src/provider.ts:78`
 
 The public keys a provider signs its tokens with.
 
@@ -95,7 +95,7 @@ The public keys a provider signs its tokens with.
 
 Decides 1 branch of the code:
 
-- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:40`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:41`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
 
 - Owner: trame
 - Effects: asynchronous, network
@@ -106,7 +106,7 @@ Decides 1 branch of the code:
 
 ### The provider a product trusts
 
-`ProviderSettings` · `src/provider.ts:63`
+`ProviderSettings` · `src/provider.ts:65`
 
 The settings of identification by a provider: a product answers them with its own decisions.
 
@@ -144,11 +144,13 @@ The settings of identification by a provider: a product answers them with its ow
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
-Decides 4 branches of the code:
+Decides 6 branches of the code:
 
-- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:40`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
-- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:42`, Decided, `settings.roles === undefined`
-- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:43`, Rule, `Array.isArray(roles)`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:41`, Rule, `!valid || claims[jwt.issuer] !== settings.issuer || !audiences.includes(settings.audience) || ends === undefined || ends <= now`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:43`, Decided, `settings.roles === undefined`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:47`, Decided, `settings.attributes`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:49`, Rule, `carried(value)`
+- [Identified by the provider](#ByProvider), `src/code/by-provider.ts:51`, Rule, `Array.isArray(roles)`
 - [The keys the provider says](#KeysOfTheProvider), `src/code/keys-of-the-provider.ts:14`, Decided, `Array.isArray(keys)`
 
 - Owner: trame
@@ -161,18 +163,18 @@ Decides 4 branches of the code:
 
 ### Identified by the provider
 
-`ByProvider` · `src/provider.ts:93` · status: **held**
+`ByProvider` · `src/provider.ts:96` · status: **held**
 
-A request is a person's when it carries a token the provider signed with one of its keys (RS256), issued by it, for the product, not ended nor yet to come: the person it is about, and the roles its claim gives; nothing otherwise.
+A request is a person's when it carries a token the provider signed with one of its keys (RS256), issued by it, for the product, not ended nor yet to come: the person it is about, the roles its claim gives, and as their attributes the claims the settings name (access 0.3.0); nothing otherwise.
 
-14 branches:
+17 branches:
 
-- Rule: 2
-- Data: 8
-- Decided: 1
+- Rule: 3
+- Data: 9
+- Decided: 2
 - Answer: 3
 
-The scenarios run 4 of the 14 branches they measure each way.
+The scenarios run 6 of the 17 branches they measure each way.
 
 - Owner: trame
 - Parameters: `bearer` ← [The token a request carries](identification.md#BearerToken) · `keys` ← [The provider's keys](#ProviderKeys) · `settings` ← [The provider a product trusts](#ProviderSettings) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `jwt` ← [JSON Web Tokens, as OpenID Connect signs them](#JsonWebTokens) · `time` ← [Time](../.trame/std/docs/measures.md#Time) · `encodings` ← [Node.js character encodings](../.trame/std/docs/system.md#NodeEncodings) · `values` ← [Types of values](../.trame/std/docs/algebra.md#ValueTypes)
@@ -186,7 +188,7 @@ The scenarios run 4 of the 14 branches they measure each way.
 
 ### The keys the provider says
 
-`KeysOfTheProvider` · `src/provider.ts:82`
+`KeysOfTheProvider` · `src/provider.ts:84`
 
 Fetched once from where the provider says (its configuration's jwks_uri), kept, and fetched again when asked.
 

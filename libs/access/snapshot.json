@@ -50,6 +50,15 @@
           "revoke": [
             "read",
             "write"
+          ],
+          "holds": [
+            "read"
+          ],
+          "change": [
+            "read",
+            "write",
+            "random",
+            "asynchronous"
           ]
         }
       }
@@ -94,6 +103,19 @@
           "clock": "std/running.TheClock"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "accounts.DeploymentSecrets",
+      "kind": "port",
+      "title": "The secrets of a deployment",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "read": [
+            "read"
+          ]
+        }
       }
     },
     {
@@ -150,6 +172,64 @@
         "body": {
           "file": "./code/random-tokens.ts",
           "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "accounts.RootAccount",
+      "kind": "function",
+      "title": "The root account",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "accounts": "accounts.Accounts",
+          "settings": "accounts.RootSettings",
+          "secrets": "accounts.DeploymentSecrets",
+          "states": "accounts.RootStates"
+        },
+        "body": {
+          "file": "./code/root-account.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "accounts.RootMadeAtDeployment",
+      "kind": "adr",
+      "title": "The root account is made at a deployment",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A product administered through its own API needs a first administrator: nobody can grant the role to the first, and a console of its own would be a second way in.",
+        "consequences": "A deployment prepares the root account: the person the product decides, their first password a secret the deployment is given (read where it runs, never in the graph, never printed), holding the role that administers it; nothing when they hold it; an account of that name without the role is left to the operators. The person changes their password through the product.",
+        "rejected": {
+          "A password drawn and printed once": "what a deployment prints is kept where it ran: a CI's log would hold it",
+          "A console of the product": "a second way in, which nothing in the graph would guard",
+          "The first account to sign up": "whoever reaches the product first would administer it"
+        }
+      }
+    },
+    {
+      "id": "accounts.RootSettings",
+      "kind": "port",
+      "title": "The first administrator",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
+      }
+    },
+    {
+      "id": "accounts.RootStates",
+      "kind": "vocabulary",
+      "title": "What preparing the root account did",
+      "fields": {
+        "owner": "trame",
+        "words": {
+          "made": "The account made, its person holding the role",
+          "ready": "Its person holds the role already",
+          "missing": "Its secret was not given: nothing made",
+          "taken": "An account of that name holds no such role: left to the operators"
         }
       }
     },
@@ -212,6 +292,37 @@
           "file": "./code/scrypt-passwords.ts",
           "language": "typescript"
         }
+      }
+    },
+    {
+      "id": "accounts.SecretsInMemory",
+      "kind": "function",
+      "title": "Secrets in memory",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "accounts.SecretsInTheEnvironment",
+      "kind": "implementation",
+      "title": "Secrets in the environment",
+      "fields": {
+        "owner": "trame",
+        "body": {
+          "file": "./code/secrets-in-the-environment.ts",
+          "language": "typescript"
+        }
+      }
+    },
+    {
+      "id": "accounts.SecretsKept",
+      "kind": "port",
+      "title": "The secrets a scenario gives",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": []
       }
     },
     {
@@ -288,6 +399,7 @@
         "owner": "trame",
         "deps": {
           "identification": "identification.Identification",
+          "attributes": "attributes.SubjectAttributes",
           "scope": "std/access.TheCaller",
           "combining": "combining.Combining",
           "xacml": "combining.Xacml",
@@ -296,6 +408,21 @@
           "say": "words.AccessWords"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "admission.AttributesOfTheCaller",
+      "kind": "adr",
+      "title": "Who calls carries their attributes",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "The rules that guard a call (access 0.2.0) read the resource and the moment, but of who calls only their identity and their roles: a support agent's limit, a person's department, could only become roles, one per value.",
+        "consequences": "A caller carries attributes: the claims a provider's settings name, then what each add-on of SubjectAttributes gives from the product's records, in its order; a guard compares them with the resource's. The admission gives them once, before the guards.",
+        "rejected": {
+          "A role per value": "a limit of 25 francs and one of 50 would be two roles, and a rule could not compare a price with them",
+          "Each guard reads the caller's records": "each guard would read them again, and the provider's claims would not be at hand"
+        }
       }
     },
     {
@@ -340,6 +467,33 @@
           "time",
           "asynchronous"
         ]
+      }
+    },
+    {
+      "id": "attributes.Abac",
+      "kind": "standard",
+      "title": "Attribute-based access control",
+      "fields": {
+        "owner": "trame",
+        "source": "NIST Special Publication 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, § 2.1 and § 3 (subject, object and environment attributes; rules over them)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+        "constants": {}
+      }
+    },
+    {
+      "id": "attributes.SubjectAttributes",
+      "kind": "port",
+      "title": "The attributes of who calls",
+      "fields": {
+        "owner": "trame",
+        "declaredEffects": {
+          "of": [
+            "read",
+            "network",
+            "asynchronous"
+          ]
+        },
+        "extension": true
       }
     },
     {
@@ -921,6 +1075,19 @@
       }
     },
     {
+      "id": "releases.R0_3_0",
+      "kind": "release",
+      "title": "Version 0.3.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.3.0",
+        "date": "2026-12-10",
+        "what": "What a caller is besides who (ABAC: SubjectAttributes, a provider's claims) and the root account made at a deployment from a secret",
+        "fingerprint": "a622cb204fe953cc",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.AccessChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
@@ -941,7 +1108,17 @@
           "wrong": "correct horse",
           "role": "support",
           "other": "operator",
-          "lasts": 28800
+          "lasts": 28800,
+          "attributes": {
+            "limit": 25
+          },
+          "root": {
+            "person": "root",
+            "role": "admin",
+            "secret": "ACCESS_ROOT_PASSWORD",
+            "password": "a first password, given once",
+            "next": "the root's own password"
+          }
         }
       }
     },
@@ -971,6 +1148,16 @@
       "fields": {
         "owner": "trame",
         "context": "What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory."
+      }
+    },
+    {
+      "id": "scenarios.AttributesOfTheScenarios",
+      "kind": "binding",
+      "title": "The attributes the scenarios keep",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "An add-on of the attributes of who calls is a product's: the scenarios play one on the person they sign in."
       }
     },
     {
@@ -1296,24 +1483,33 @@
           "provider": {
             "issuer": "https://id.example.org",
             "audience": "reservations",
-            "roles": "roles"
+            "roles": "roles",
+            "attributes": [
+              "department",
+              "level",
+              "groups"
+            ]
           },
           "jwks": [
             {
               "kty": "RSA",
-              "n": "1FO8RjxgqD__8BA-5pfSiYS-8seE_bVkcaycTqzFMRMWrQM_J4jiXGHana45edKgir45isC5qnbgJWKTSN8WjmFNuNY-V7EFtU6yCqKPPrrB5o9RuFy0pOIDJCxjwF5lpZsZSzkyzX0lKblQ5I4_KYRzwXTeHMfYRUqenb1Jnn9P97pYpPVf0W4xEVacEbEmdfI32mqRxhc9OZoPHFORNjtMjBbQC8B-gukRRDdced4LGboCK03z0ASWziPYbMnGooq5YoMnBtc0hDVg7mhi930vOEJInWfQZYb6W4liA3ocg8uc9Rp8IhfEuhyhAV4MXsL4a0oSVQvU7ZMRTwryZw",
+              "n": "xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ",
               "e": "AQAB",
               "kid": "sample-1",
-              "alg": "RS256",
-              "use": "sig"
+              "use": "sig",
+              "alg": "RS256"
             }
           ],
-          "valid": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evN6O1w",
-          "otherAudience": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.H3UTgI1bKSw3E9vCidq7PKVYcFsSA9pEr872lEg9Ua_0SwlXujI8cUefcWO4blKN4xSjEmPaMjBpwf8YKz8nRXWRKDUQlnm5RM2yJWPKOiCQhOcZ_mORFGp9u9ikNmhMAYj9OYDOX9I_ya-kf9GbPn0z3ds1zUF1FG04JpgulciVjWdpmz03wEfUZjpAj37ySzZEbEmzVcegXPZ4Hzu5DAN4RB2kvljCpkC95vE3dpx-3E7494XByIgqNAKLPIsDpPKMMYSAlv1XUkvAaeePpjrhxBSXk2YevemKE01Mi3RfmfKeeIfkbKCIBqPd7gFEeENBVw8ZgUfOu1fulm47qA",
-          "expired": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTc2NzIyNTYwMH0.aRzcou8fT-Hx-4TWgTELiFxGKWoHc7tNj_6iiGlZIZk8lFfgVoz1M-UhBILwePA0gL_gumQtoADM-Y5eTzNVDpTnP99eCv8Wp5tEn7fRND7bbiXaaxxfvlINxMlvHTd0Pj_vQLpHm6H4-nDR0J4jwAB-0MWsBRl_4W_97P4SoYZl_OPOStCFum4oQISqk8bl_cq0hw_LuFVgo317oAYU1LanLm7oP1BCXDvE9DaVLWTESY3rOeZDnpb2sF3sZiHJP2ASvHMI_SI7CubTvNOak1IyU-VIKVUAHztdECs4twGzldpJlGAqg7xHlXO56ENefAW5C0JwoOM3jPch9OgKVQ",
-          "forged": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJpYXQiOjE3OTA4MTI4MDAsImV4cCI6MTg5MzQ1NjAwMH0.Z9YH6Zt6klh5Yx1djpO5LdBiKSm0-_asMEPINwc1U_GjgQMvQWvYRFbVsY_RXpSOVzZ9dd9unU4zCgDGeh5bdFqF3Dzzi3D1xpjM1zJW3FjFpG7ucEOTUXwC-l4aovA89Ml72fEYprdYS9RnLBAiPK1rzFvCl9S_6ZXk25Ta6s6vAG2UmOKPiCPEUZNshPS_eLv4SBlxk1K6GnWyUURAW5Jhell_9e43EKmzvzdfflRUIoBFgORVGXr82k6L5atzbU64IUdlabm23mJeblgVHpK01jwtFPsBLFQT1WylncL97KUL4l3ImzYzENPx8_TuY5mMv4SN0jOxMn6evNAAAA",
+          "valid": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
+          "otherAudience": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ",
+          "expired": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw",
+          "forged": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
           "person": "ada",
-          "role": "support"
+          "role": "support",
+          "attributes": {
+            "department": "geneva",
+            "level": 2
+          }
         }
       }
     },
@@ -1460,6 +1656,24 @@
       }
     },
     {
+      "id": "scenarios.RootAccountPrepared",
+      "kind": "scenario",
+      "title": "The root account made at a deployment",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "root": "accounts.RootAccount",
+          "accounts": "accounts.Accounts",
+          "secrets": "accounts.SecretsKept",
+          "states": "accounts.RootStates",
+          "data": "scenarios.AccessData",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.SampleModel",
       "kind": "decision",
       "title": "The model of the scenarios",
@@ -1557,6 +1771,19 @@
       }
     },
     {
+      "id": "scenarios.ScenarioAttributes",
+      "kind": "function",
+      "title": "What the scenarios keep of their people",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.AccessData"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.ScenarioModel",
       "kind": "function",
       "title": "The model the scenarios follow",
@@ -1578,6 +1805,19 @@
         "owner": "trame",
         "deps": {
           "sample": "scenarios.ProviderSample"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ScenarioRoot",
+      "kind": "function",
+      "title": "The scenarios' first administrator",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "data": "scenarios.AccessData"
         },
         "body": "(function)"
       }
@@ -1665,7 +1905,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1750,7 +1990,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The library of access",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1949,6 +2189,76 @@
       "kind": "deps"
     },
     {
+      "from": "accounts.RootAccount",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.RootSettings",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootAccount",
+      "to": "accounts.RootStates",
+      "kind": "deps"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.RootSettings",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.SecretsInTheEnvironment",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.SecretsKept",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.SecretsInMemory",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.RootStates",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootMadeAtDeployment",
+      "to": "accounts.RootAccount",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "accounts.RootStates",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
       "from": "accounts.ScryptParameters",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -1962,6 +2272,26 @@
       "from": "accounts.ScryptPasswords",
       "to": "accounts.ScryptParameters",
       "kind": "deps"
+    },
+    {
+      "from": "accounts.SecretsInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "accounts.SecretsInMemory",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.SecretsInMemory",
+      "to": "accounts.SecretsKept",
+      "kind": "implements"
+    },
+    {
+      "from": "accounts.SecretsInTheEnvironment",
+      "to": "accounts.DeploymentSecrets",
+      "kind": "implements"
     },
     {
       "from": "accounts.Session",
@@ -1990,6 +2320,11 @@
     },
     {
       "from": "admission.AdmittedByRoles",
+      "to": "attributes.SubjectAttributes",
+      "kind": "deps"
+    },
+    {
+      "from": "admission.AdmittedByRoles",
       "to": "combining.Combining",
       "kind": "deps"
     },
@@ -2002,6 +2337,21 @@
       "from": "admission.AdmittedByRoles",
       "to": "words.AccessWords",
       "kind": "deps"
+    },
+    {
+      "from": "admission.AttributesOfTheCaller",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "admission.AttributesOfTheCaller",
+      "to": "attributes.SubjectAttributes",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "admission.AttributesOfTheCaller",
+      "to": "admission.AdmittedByRoles",
+      "kind": "appliedBy"
     },
     {
       "from": "admission.CheckedBeforeTheBody",
@@ -2022,6 +2372,11 @@
       "from": "admission.CheckedBeforeTheBody",
       "to": "admission.Guarding",
       "kind": "appliedBy"
+    },
+    {
+      "from": "attributes.Abac",
+      "to": "product.CallersKnown",
+      "kind": "serves"
     },
     {
       "from": "combining.CombiningChosenByTheProduct",
@@ -2294,6 +2649,11 @@
       "kind": "serves"
     },
     {
+      "from": "releases.R0_3_0",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
       "from": "scenarios.AccessChecks",
       "to": "words.WordsLanguage",
       "kind": "language"
@@ -2331,6 +2691,11 @@
     {
       "from": "scenarios.AccountsIdentifyTheirPeople",
       "to": "scenarios.ScenarioSessions",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "scenarios.ScenarioAttributes",
       "kind": "verifies"
     },
     {
@@ -2390,6 +2755,21 @@
     },
     {
       "from": "scenarios.AccountsInMemory",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
+      "to": "scenarios.ScenarioAttributes",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
+      "to": "scenarios.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.AttributesOfTheScenarios",
       "to": "product.CallersKnown",
       "kind": "serves"
     },
@@ -2719,6 +3099,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.AttributesOfTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
       "from": "scenarios.ProviderIdentifiesItsPeople",
       "to": "provider.ByProvider",
       "kind": "verifies"
@@ -2824,6 +3209,76 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.RootAccount",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.ScenarioRoot",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.SecretsInMemory",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.AccountsAsRecords",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.RootAccount",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.Accounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.SecretsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "accounts.RootStates",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RootAccountPrepared",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ScenarioAttributes",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioAttributes",
+      "to": "attributes.SubjectAttributes",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioAttributes",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioModel",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -2854,6 +3309,21 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.ScenarioRoot",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ScenarioRoot",
+      "to": "accounts.RootSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ScenarioRoot",
+      "to": "scenarios.AccessData",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ScenarioSessions",
       "to": "product.CallersKnown",
       "kind": "serves"
@@ -2876,6 +3346,16 @@
     {
       "from": "scenarios.ScenarioSettings",
       "to": "scenarios.ScenarioModel",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "scenarios.ScenarioRoot",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ScenarioSettings",
+      "to": "accounts.SecretsInMemory",
       "kind": "chooses"
     },
     {

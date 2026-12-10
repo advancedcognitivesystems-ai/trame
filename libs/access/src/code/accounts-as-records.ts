@@ -1,6 +1,7 @@
 // The accounts, sessions and roles of a product kept as its records (C7, access 0.1.0): a password hashed before it is
 // kept; a session opened by the right password, its token given once and kept only as its digest, until the time the
-// product decides; a role granted or taken back, each person's roles a record.
+// product decides; a role granted or taken back, each person's roles a record; a password changed by whoever gives the
+// one it replaces (access 0.3.0).
 
 import type { ProvidedBy, Quantity } from "#trame/kernel"
 import type { RecordStore } from "#data/records"
@@ -51,6 +52,13 @@ const body = ({ records, accounts, sessions, holders, passwords, tokens, clock, 
     revoke: async (person, role) => {
       const had = await rolesOf(person)
       if (had?.includes(role)) await holding(person, had.filter((r) => r !== role), had)
+    },
+    holds: async (person, role) => !!(await rolesOf(person))?.includes(role),
+    change: async (person, password, next) => {
+      const account = await records.find(accounts, person)
+      if (!account || !(await passwords.verify(password, account.password))) return false
+      await records.update(accounts, person, { password: await passwords.hash(next) })
+      return true
     },
   }
 }

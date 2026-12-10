@@ -665,6 +665,22 @@ schedule or a message: nobody, the platform calls it). `docs/callers.md` (view `
   reservation to its station; `StationManagers` read the reservations at their station (`ReadStationReservation`,
   `permit(ManagerOfItsStation)`); support cancels for a driver (`CancelForADriver`, `permit(NotStartedYet)`,
   `deny(OnAnUltraCharger)`), the rules combined by deny-overrides (`RulesOfTheService`); scenario `GuardedByRules`.
+- **What a caller is besides who** (ABAC, access 0.3.0, NIST SP 800-162): a caller carries attributes
+  (`request.caller.attributes`, the prelude's `CallerAttributes`: a text, a number, a flag or texts by name), which a
+  guard compares with the resource's (a record it finds) and the moment's (the clock). They come from the provider's
+  claims its settings name (`ProviderWay.attributes`), then from each add-on of libs/access's extension point
+  `SubjectAttributes` the product chooses (what it keeps of its people: the example's `LimitOfAnAgent`, an agent's limit
+  that `AboveTheirLimit` compares with a reservation's price); the admission gives them before the guards (ADR
+  `AttributesOfTheCaller`). Name an attribute by a decision of the product (`CallerWords`), never by a text in the rule.
+- **The root account** (access 0.3.0): a product administered through its API is given its first administrator by its
+  deployment. `RootAccount.prepare()` makes the account of the person the product decides (`RootSettings`: the person,
+  the role, the name of the secret), with the password the deployment is given as a secret (`DeploymentSecrets`:
+  `SecretsInTheEnvironment` where it runs, `SecretsInMemory` with `SecretsKept` in scenarios), then grants the role;
+  nothing without the secret; ready once made; an account of that name without the role stops the deployment, left to
+  the operators. A password is never drawn and printed: a CI's log would keep it (ADR `RootMadeAtDeployment`). The
+  person changes it through the product (`Accounts.change`); `Accounts.holds` says whether a person holds a role. The
+  example's `PrepareRoot` runs at each deployment (`OnThisMachine`), its `Administrators` grant roles by `POST /roles`,
+  anyone signed in changes their password (`POST /accounts/password`); scenario `AdministeredThroughTheApi`.
 - Next: engines that decide elsewhere (a server of OpenFGA, a decision point of XACML), each one more strategy, when a
   product needs one. A strategy hidden in a body is refused since g155 (section 5, "Every branch is classed").
 - A webhook is called by another system that identifies itself: an audience of its own that carries an identity, never

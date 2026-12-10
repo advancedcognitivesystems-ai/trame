@@ -7,10 +7,10 @@ import { CancelReservation } from "./api"
 import {
   HttpPayment, KeptAsTables, RecordRepositories, ScenarioDatabase, LocalDatabase, ProductionDatabase, FirstReservationsOutsideProduction,
   EmptyInProduction, ProviderApi, SimulatedProvider, ScenarioClock, RealClock, HttpServerChoice, SignedInWithAccounts, HashedByNode,
-  CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine, RulesOfTheService,
+  CallerOfEachRequest, ScenarioCaller, SessionsByTheMachine, RulesOfTheService, AttributesOfOurPeople,
 } from "./infra"
 import { JudgedOurWay } from "./judgment"
-import { CommandsOnThisMachine, PullRequestsOpened } from "./sdlc"
+import { CommandsOnThisMachine, PullRequestsOpened, RootOfTheService, RootInTheScenarios, SecretsWhereItRuns } from "./sdlc"
 import { DescribedOnce } from "#data/principles"
 import { HarderNeverSofter } from "#judgment/hardening"
 import { ToolingAsPorts } from "#std/tooling"
@@ -177,4 +177,21 @@ export const RuledBeforeTheBody = adr({
   },
   serves: [CancelWithoutStress],
   appliedBy: [RulesOfTheService],
+})
+
+/**
+ * The service is administered through its API
+ * Its first administrator is the root account its deployment makes; an agent's limit is an attribute of who calls,
+ * which a rule compares with the reservation's price (C7, the end).
+ */
+export const AdministeredThroughItsApi = adr({
+  owner: "karim",
+  context: "Granting a role took an operator at the machine, and support's agents could cancel any reservation not started, whatever it cost.",
+  consequences: "The deployment makes the root account from a secret it is given; administrators grant roles through the API; each agent carries the limit the operators set, which the rule AboveTheirLimit compares with the reservation's price.",
+  rejected: {
+    "A console of the service's own": "a second way in, which nothing in the graph would guard",
+    "A role per limit": "a rule could not compare a price with a role",
+  },
+  serves: [CancelWithoutStress],
+  appliedBy: [RootOfTheService, SecretsWhereItRuns, RootInTheScenarios, AttributesOfOurPeople],
 })

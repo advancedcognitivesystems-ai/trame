@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:45, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:49, never the way not written), had (src/code/accounts-as-records.ts:49, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:53, never the way not written) | [Accounts as records](#AccountsAsRecords) | to be assigned |  |
+| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:46, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:50, never the way not written), had (src/code/accounts-as-records.ts:50, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:54, never the way not written) | [Accounts as records](#AccountsAsRecords) | to be assigned |  |
 | warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name \|\| salt === undefined \|\| hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written) | [Scrypt in Node.js](#ScryptPasswords) | to be assigned |  |
 
 ## Standards
@@ -17,7 +17,7 @@
 
 ### Scrypt, as OWASP says
 
-`ScryptParameters` · `src/accounts.ts:69`
+`ScryptParameters` · `src/accounts.ts:71`
 
 The function that hashes a password slowly with memory (RFC 7914), and the parameters OWASP's Password Storage Cheat Sheet gives as its minimum: the cost, the block size, the parallelization; a salt drawn for each password, and the length of what is derived; how the four are written with the hash.
 
@@ -42,7 +42,7 @@ Source: RFC 7914 (The scrypt Password-Based Key Derivation Function); OWASP Pass
 
 ### A session's token
 
-`TokenSize` · `src/accounts.ts:126`
+`TokenSize` · `src/accounts.ts:128`
 
 How many bytes of chance a token holds, as OWASP's Session Management Cheat Sheet asks at least (64 bits of entropy; 256 here), written in base64url (RFC 4648, § 5).
 
@@ -57,15 +57,61 @@ Source: OWASP Session Management Cheat Sheet (session ID entropy); RFC 4648, § 
 - Serves: [Callers known](product.md#CallersKnown)
 - Used by: [Tokens drawn by Node.js](#RandomTokens)
 
+## Vocabulary
+
+<a id="RootStates"></a>
+
+### What preparing the root account did
+
+`RootStates` · `src/accounts.ts:274`
+
+Made it, found it ready (its person holds the role), could not (its secret not given), or left it (an account of that name holds no such role: someone took the name, or the role was taken back).
+
+| Word | Meaning |
+|---|---|
+| `made` | The account made, its person holding the role |
+| `ready` | Its person holds the role already |
+| `missing` | Its secret was not given: nothing made |
+| `taken` | An account of that name holds no such role: left to the operators |
+
+- Owner: trame
+- Serves: [Callers known](product.md#CallersKnown)
+- Used by: [The root account](#RootAccount), [The root account made at a deployment](scenarios.md#RootAccountPrepared)
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+
+## Architecture decision
+
+<a id="RootMadeAtDeployment"></a>
+
+### The root account is made at a deployment
+
+`RootMadeAtDeployment` · `src/accounts.ts:330` · status: **held**
+
+A product's first administrator is the person it decides, made by its deployment with a password given as a secret.
+
+Context: A product administered through its own API needs a first administrator: nobody can grant the role to the first, and a console of its own would be a second way in.
+
+Consequences: A deployment prepares the root account: the person the product decides, their first password a secret the deployment is given (read where it runs, never in the graph, never printed), holding the role that administers it; nothing when they hold it; an account of that name without the role is left to the operators. The person changes their password through the product.
+
+| Rejected | Why |
+|---|---|
+| A password drawn and printed once | what a deployment prints is kept where it ran: a CI's log would hold it |
+| A console of the product | a second way in, which nothing in the graph would guard |
+| The first account to sign up | whoever reaches the product first would administer it |
+
+- Decided by: trame
+- Serves: [Callers known](product.md#CallersKnown)
+- Applied by: [The first administrator](#RootSettings), [The secrets of a deployment](#DeploymentSecrets), [Secrets in the environment](#SecretsInTheEnvironment), [The secrets a scenario gives](#SecretsKept), [Secrets in memory](#SecretsInMemory), [What preparing the root account did](#RootStates), [The root account](#RootAccount)
+
 ## Ports
 
 <a id="Accounts"></a>
 
 ### The accounts a product keeps
 
-`Accounts` · `src/accounts.ts:179`
+`Accounts` · `src/accounts.ts:187`
 
-An account made (refused when the person has one), a session opened by the right password (nothing otherwise, the same whatever was wrong), closed by its token; a role granted to a person, or taken back.
+An account made (refused when the person has one), a session opened by the right password (nothing otherwise, the same whatever was wrong), closed by its token; a role granted to a person, or taken back; whether a person holds a role; a password changed by whoever gives the one it replaces (refused otherwise).
 
 | Method | What it may do |
 |---|---|
@@ -74,6 +120,8 @@ An account made (refused when the person has one), a session opened by the right
 | `close` | write |
 | `grant` | read, write |
 | `revoke` | read, write |
+| `holds` | read |
+| `change` | read, write, random, asynchronous |
 
 | Environment | Answered by | Chosen by |
 |---|---|---|
@@ -109,16 +157,78 @@ An account made (refused when the person has one), a session opened by the right
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
+Decides 2 branches of the code:
+
+- [The root account](#RootAccount), `src/code/root-account.ts:25`, Rule, `await accounts.holds(person, role)`
+- [The root account](#RootAccount), `src/code/root-account.ts:28`, Rule, `!(await accounts.create(person, password))`
+
 - Owner: trame
 - Effects: asynchronous, random, read, time, write
 - Implemented by: [Accounts as records](#AccountsAsRecords)
-- Used by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople), [Rules that guard a call](scenarios.md#GuardsDecideTheCall)
+- Used by: [The root account](#RootAccount), [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople), [Rules that guard a call](scenarios.md#GuardsDecideTheCall), [The root account made at a deployment](scenarios.md#RootAccountPrepared)
+
+<a id="DeploymentSecrets"></a>
+
+### The secrets of a deployment
+
+`DeploymentSecrets` · `src/accounts.ts:258`
+
+What the place a product is deployed to gives it and the graph never holds: a password, by the name the product decides.
+
+| Method | What it may do |
+|---|---|
+| `read` | read |
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
+| [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
+| [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/data/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
+| [A provider](scenarios.md#ProviderTest) | none | — |
+| [Test](scenarios.md#Test) | [Secrets in memory](#SecretsInMemory) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/std/docs/taken.md#Local) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+Decides 2 branches of the code:
+
+- [The root account](#RootAccount), `src/code/root-account.ts:27`, Rule, `password === undefined`
+- [The root account](#RootAccount), `src/code/root-account.ts:28`, Rule, `!(await accounts.create(person, password))`
+
+- Owner: trame
+- Effects: read
+- Used by: [The root account](#RootAccount)
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+- Implemented by: [Secrets in memory](#SecretsInMemory), [Secrets in the environment](#SecretsInTheEnvironment)
 
 <a id="Passwords"></a>
 
 ### Passwords
 
-`Passwords` · `src/accounts.ts:97`
+`Passwords` · `src/accounts.ts:99`
 
 Hashes a password as it is kept, and checks a password given against what was kept, in a time that does not tell how far they agree.
 
@@ -166,11 +276,111 @@ Hashes a password as it is kept, and checks a password given against what was ke
 - Used by: [Accounts as records](#AccountsAsRecords)
 - Implemented by: [Scrypt in Node.js](#ScryptPasswords)
 
+<a id="RootSettings"></a>
+
+### The first administrator
+
+`RootSettings` · `src/accounts.ts:246`
+
+The settings of the root account: a product answers them with its own decisions.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
+| [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
+| [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/data/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
+| [A provider](scenarios.md#ProviderTest) | none | — |
+| [Test](scenarios.md#Test) | [The scenarios' first administrator](scenarios.md#ScenarioRoot) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/std/docs/taken.md#Local) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+Decides 3 branches of the code:
+
+- [The root account](#RootAccount), `src/code/root-account.ts:25`, Rule, `await accounts.holds(person, role)`
+- [The root account](#RootAccount), `src/code/root-account.ts:27`, Rule, `password === undefined`
+- [The root account](#RootAccount), `src/code/root-account.ts:28`, Rule, `!(await accounts.create(person, password))`
+
+- Owner: trame
+- Used by: [The root account](#RootAccount)
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+- Implemented by: [The scenarios' first administrator](scenarios.md#ScenarioRoot)
+
+<a id="SecretsKept"></a>
+
+### The secrets a scenario gives
+
+`SecretsKept` · `src/accounts.ts:300`
+
+What a scenario gives a deployment, by name.
+
+| Environment | Answered by | Chosen by |
+|---|---|---|
+| [Browser](../.trame/ci/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/ci/docs/taken.md#Local) | none | — |
+| [Served](../.trame/commands/docs/scenarios.md#Served) | none | — |
+| [Test](../.trame/commands/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/commands/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/commands/docs/taken.md#Local) | none | — |
+| [PostgreSQL's statements](../.trame/data/docs/scenarios.md#PostgresStatementsOnly) | none | — |
+| [Seeded tables](../.trame/data/docs/scenarios.md#SeededTables) | none | — |
+| [Test](../.trame/data/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/data/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/data/docs/taken.md#Local) | none | — |
+| [Test](../.trame/documents/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/documents/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/documents/docs/taken.md#Local) | none | — |
+| [Strict](../.trame/judgment/docs/scenarios.md#Strict) | none | — |
+| [Test](../.trame/judgment/docs/scenarios.md#Test) | none | — |
+| [Browser](../.trame/judgment/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
+| [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
+| [First applicable](scenarios.md#FirstOne) | none | — |
+| [Permit overrides](scenarios.md#PermitFirst) | none | — |
+| [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
+| [A provider](scenarios.md#ProviderTest) | none | — |
+| [Test](scenarios.md#Test) | [Secrets in memory](#SecretsInMemory) | [The scenarios' settings](scenarios.md#ScenarioSettings) |
+| [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
+| [Test](../.trame/std/docs/scenarios.md#Test) | none | — |
+| [Merged when it holds](../.trame/std/docs/scenarios.md#WhenItHolds) | none | — |
+| [Browser](../.trame/std/docs/taken.md#Browser) | none | — |
+| [Local](../.trame/std/docs/taken.md#Local) | none | — |
+| [Browser](taken.md#Browser) | none | — |
+| [Local](taken.md#Local) | none | — |
+
+- Owner: trame
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+- Implemented by: [Secrets in memory](#SecretsInMemory)
+- Used by: [The root account made at a deployment](scenarios.md#RootAccountPrepared)
+
 <a id="SessionSettings"></a>
 
 ### How a product's sessions are
 
-`SessionSettings` · `src/accounts.ts:157`
+`SessionSettings` · `src/accounts.ts:159`
 
 The settings of the accounts a product keeps: a product answers them with its own decisions.
 
@@ -216,7 +426,7 @@ The settings of the accounts a product keeps: a product answers them with its ow
 
 ### The tokens of sessions
 
-`SessionTokens` · `src/accounts.ts:119`
+`SessionTokens` · `src/accounts.ts:121`
 
 Draws a token nobody can foresee, and gives the digest it is kept under: a token stolen from the table opens nothing.
 
@@ -270,15 +480,15 @@ Draws a token nobody can foresee, and gives the digest it is kept under: a token
 
 ### Accounts as records
 
-`AccountsAsRecords` · `src/accounts.ts:189` · status: **held**
+`AccountsAsRecords` · `src/accounts.ts:200` · status: **held**
 
 The accounts, sessions and roles of a product kept as its records: a password hashed before it is kept, a session kept by the digest of its token until the time the product decides.
 
-7 branches:
+8 branches:
 
-- Data: 7
+- Data: 8
 
-The scenarios run 3 of the 7 branches they measure each way.
+The scenarios run 4 of the 8 branches they measure each way.
 
 - Owner: trame
 - Parameters: `records` ← [Records](../.trame/data/docs/records.md#Records) · `accounts` ← [An account](#Account) · `sessions` ← [A session](#Session) · `holders` ← [The roles a person holds](#Holder) · `passwords` ← [Passwords](#Passwords) · `tokens` ← [The tokens of sessions](#SessionTokens) · `clock` ← [The clock](../.trame/std/docs/running.md#TheClock) · `settings` ← [How a product's sessions are](#SessionSettings) · `time` ← [Time](../.trame/std/docs/measures.md#Time)
@@ -286,14 +496,14 @@ The scenarios run 3 of the 7 branches they measure each way.
 - Effects: asynchronous, random, read, time, write
 - Serves: [Callers known](product.md#CallersKnown)
 - Implements: [The accounts a product keeps](#Accounts)
-- Verified by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople)
+- Verified by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople), [The root account made at a deployment](scenarios.md#RootAccountPrepared)
 - Chosen by: [Accounts on a database in memory](scenarios.md#AccountsInMemory)
 
 <a id="BySession"></a>
 
 ### Identified by a session
 
-`BySession` · `src/accounts.ts:203` · status: **held**
+`BySession` · `src/accounts.ts:214` · status: **held**
 
 A request is a person's when it carries the token of a session of theirs not yet ended: the person, and the roles they hold; nothing otherwise.
 
@@ -312,13 +522,52 @@ The scenarios run 3 of the 3 branches they measure each way.
 - Verified by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople)
 - Chosen by: [Accounts on a database in memory](scenarios.md#AccountsInMemory)
 
+<a id="RootAccount"></a>
+
+### The root account
+
+`RootAccount` · `src/accounts.ts:320` · status: **held**
+
+Made at a deployment when the person the product decides has no account: their account opened with the password the deployment is given as a secret, then granted the role that administers the product. Ready when they hold it already; nothing made when the secret was not given, nor when an account of that name holds no such role.
+
+3 branches:
+
+- Rule: 3
+
+The scenarios run 3 of the 3 branches they measure each way.
+
+- Owner: trame
+- Parameters: `accounts` ← [The accounts a product keeps](#Accounts) · `settings` ← [The first administrator](#RootSettings) · `secrets` ← [The secrets of a deployment](#DeploymentSecrets) · `states` ← [What preparing the root account did](#RootStates)
+- Body: `./code/root-account.ts` (typescript)
+- Effects: asynchronous, random, read, write
+- Serves: [Callers known](product.md#CallersKnown)
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+- Verified by: [The root account made at a deployment](scenarios.md#RootAccountPrepared)
+- Used by: [The root account made at a deployment](scenarios.md#RootAccountPrepared)
+
+<a id="SecretsInMemory"></a>
+
+### Secrets in memory
+
+`SecretsInMemory` · `src/accounts.ts:306` · status: **held**
+
+A deployment's secrets as a scenario gives them: nothing until it does.
+
+- Owner: trame
+- Body: inline, in the declaration
+- Serves: [Callers known](product.md#CallersKnown)
+- Implements: [The secrets of a deployment](#DeploymentSecrets), [The secrets a scenario gives](#SecretsKept)
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+- Verified by: [The root account made at a deployment](scenarios.md#RootAccountPrepared)
+- Chosen by: [The scenarios' settings](scenarios.md#ScenarioSettings)
+
 ## Implementations
 
 <a id="RandomTokens"></a>
 
 ### Tokens drawn by Node.js
 
-`RandomTokens` · `src/accounts.ts:141` · status: **held**
+`RandomTokens` · `src/accounts.ts:143` · status: **held**
 
 Node.js's random source for the token, SHA-256 for its digest, in hexadecimal.
 
@@ -333,7 +582,7 @@ Node.js's random source for the token, SHA-256 for its digest, in hexadecimal.
 
 ### Scrypt in Node.js
 
-`ScryptPasswords` · `src/accounts.ts:103` · status: **held**
+`ScryptPasswords` · `src/accounts.ts:105` · status: **held**
 
 Node.js's scrypt with OWASP's parameters, a salt drawn by its random source, the hashes compared in constant time.
 
@@ -350,13 +599,26 @@ The scenarios run 0 of the 3 branches they measure each way.
 - Verified by: [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople)
 - Chosen by: [Hashed and drawn for real](scenarios.md#HashedForReal)
 
+<a id="SecretsInTheEnvironment"></a>
+
+### Secrets in the environment
+
+`SecretsInTheEnvironment` · `src/accounts.ts:264`
+
+A secret is a variable of the environment the deployment runs in, as a CI or a host gives it.
+
+- Owner: trame
+- Body: `./code/secrets-in-the-environment.ts` (typescript)
+- Implements: [The secrets of a deployment](#DeploymentSecrets)
+- Applies: [The root account is made at a deployment](#RootMadeAtDeployment)
+
 ## Entities
 
 <a id="Account"></a>
 
 ### An account
 
-`Account` · `src/accounts.ts:29` · status: **held**
+`Account` · `src/accounts.ts:31` · status: **held**
 
 A person known to the product, by the name they sign in with, and their password as scrypt hashed it (its parameters and salt written with it): never the password as typed.
 
@@ -378,7 +640,7 @@ Version `a1b9917e`; never deployed.
 
 ### The roles a person holds
 
-`Holder` · `src/accounts.ts:55` · status: **held**
+`Holder` · `src/accounts.ts:57` · status: **held**
 
 The words of the product's vocabulary of roles a person holds, granted while the product runs: none, any audience that admits a role refuses them.
 
@@ -400,7 +662,7 @@ Version `54a2234f`; never deployed.
 
 ### A session
 
-`Session` · `src/accounts.ts:42` · status: **held**
+`Session` · `src/accounts.ts:44` · status: **held**
 
 Opened by a person's password: found by the digest of its token (the token itself is given once, to whoever signed in), the person it is, the instant it ends (ISO 8601).
 

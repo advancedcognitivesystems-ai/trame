@@ -9877,7 +9877,7 @@
       "fields": {
         "owner": "trame",
         "value": {
-          "scenarios": 8
+          "scenarios": 9
         }
       }
     },
@@ -9954,6 +9954,10 @@
             {
               "effect": "deny",
               "rule": "rules.OnAnUltraCharger"
+            },
+            {
+              "effect": "deny",
+              "rule": "rules.AboveTheirLimit"
             }
           ]
         }

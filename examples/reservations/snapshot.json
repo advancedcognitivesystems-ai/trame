@@ -2,9 +2,45 @@
   "at": "2026-10-30",
   "nodes": [
     {
+      "id": "access.AdministrationRoles",
+      "kind": "vocabulary",
+      "title": "The role that administers the service",
+      "fields": {
+        "owner": "karim",
+        "words": {
+          "admin": "Administers the service: grants its roles through its API"
+        }
+      }
+    },
+    {
+      "id": "access.Administrators",
+      "kind": "audience",
+      "title": "Administrators",
+      "fields": {
+        "owner": "karim",
+        "carries": [
+          "person"
+        ],
+        "admits": [
+          "admin"
+        ]
+      }
+    },
+    {
       "id": "access.Drivers",
       "kind": "audience",
       "title": "Drivers",
+      "fields": {
+        "owner": "karim",
+        "carries": [
+          "person"
+        ]
+      }
+    },
+    {
+      "id": "access.PeopleSignedIn",
+      "kind": "audience",
+      "title": "People signed in",
       "fields": {
         "owner": "karim",
         "carries": [
@@ -70,6 +106,10 @@
           {
             "effect": "deny",
             "rule": "rules.OnAnUltraCharger"
+          },
+          {
+            "effect": "deny",
+            "rule": "rules.AboveTheirLimit"
           }
         ],
         "deps": {
@@ -119,6 +159,27 @@
       }
     },
     {
+      "id": "api.ChangePassword",
+      "kind": "entry",
+      "title": "Change one's password",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/accounts/password"
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "values": "std/algebra.ValueTypes",
+          "http": "std/web.Http",
+          "messages": "messages.AdministrationMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "api.FreeCancellationEnd",
       "kind": "function",
       "title": "End of free cancellation",
@@ -131,6 +192,28 @@
         },
         "body": "(function)",
         "synchronous": true
+      }
+    },
+    {
+      "id": "api.GrantByAnAdministrator",
+      "kind": "entry",
+      "title": "Grant a role",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "http",
+          "method": "POST",
+          "path": "/roles"
+        },
+        "deps": {
+          "accounts": "access/accounts.Accounts",
+          "roles": "access.Roles",
+          "values": "std/algebra.ValueTypes",
+          "http": "std/web.Http",
+          "messages": "messages.AccessMessages"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -631,6 +714,26 @@
       }
     },
     {
+      "id": "data.AgentLimit",
+      "kind": "entity",
+      "title": "A support agent's limit",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "fields": {
+          "person": {
+            "type": "text"
+          },
+          "most": {
+            "type": "number",
+            "quantity": "cancellation.SwissFrancs"
+          }
+        },
+        "key": "person",
+        "keptAs": "agent_limits"
+      }
+    },
+    {
       "id": "data.Chargers",
       "kind": "vocabulary",
       "title": "Chargers",
@@ -762,6 +865,15 @@
           "active": "Reserved, and not cancelled",
           "cancelled": "Cancelled, its refund recorded"
         }
+      }
+    },
+    {
+      "id": "infra.AttributesOfOurPeople",
+      "kind": "binding",
+      "title": "Who calls carries their limit",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
       }
     },
     {
@@ -1371,6 +1483,24 @@
       }
     },
     {
+      "id": "messages.AdministrationChecks",
+      "kind": "catalog",
+      "title": "Checks of the administration",
+      "fields": {
+        "owner": "lea",
+        "messages": "(function)"
+      }
+    },
+    {
+      "id": "messages.AdministrationMessages",
+      "kind": "catalog",
+      "title": "Messages of the administration",
+      "fields": {
+        "owner": "karim",
+        "messages": "(function)"
+      }
+    },
+    {
       "id": "messages.ApiMessages",
       "kind": "catalog",
       "title": "Messages of the API",
@@ -1445,6 +1575,21 @@
         "owner": "karim",
         "handle": "reservations",
         "sort": "team"
+      }
+    },
+    {
+      "id": "principles.AdministeredThroughItsApi",
+      "kind": "adr",
+      "title": "The service is administered through its API",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim",
+        "context": "Granting a role took an operator at the machine, and support's agents could cancel any reservation not started, whatever it cost.",
+        "consequences": "The deployment makes the root account from a secret it is given; administrators grant roles through the API; each agent carries the limit the operators set, which the rule AboveTheirLimit compares with the reservation's price.",
+        "rejected": {
+          "A console of the service's own": "a second way in, which nothing in the graph would guard",
+          "A role per limit": "a rule could not compare a price with a role"
+        }
       }
     },
     {
@@ -1601,6 +1746,47 @@
       }
     },
     {
+      "id": "rules.AboveTheirLimit",
+      "kind": "function",
+      "title": "Above their limit",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "reservations": "architecture.ReservationReading",
+          "words": "rules.CallerWords",
+          "values": "std/algebra.ValueTypes"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "rules.CallerWords",
+      "kind": "decision",
+      "title": "The words of who calls",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "limit": "limit"
+        }
+      }
+    },
+    {
+      "id": "rules.LimitOfAnAgent",
+      "kind": "function",
+      "title": "An agent's limit, carried",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "records": "data/records.Records",
+          "limits": "data.AgentLimit",
+          "words": "rules.CallerWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "rules.ManagerOfItsStation",
       "kind": "function",
       "title": "A manager of its station",
@@ -1715,6 +1901,33 @@
       }
     },
     {
+      "id": "scenarios.AdministeredThroughTheApi",
+      "kind": "scenario",
+      "title": "Administered through the API",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "prepare": "sdlc.PrepareRoot",
+          "secrets": "access/accounts.SecretsKept",
+          "first": "sdlc.FirstAdministrator",
+          "sample": "scenarios.ScenarioRoot",
+          "accounts": "scenarios.ScenarioAccounts",
+          "signUp": "api.SignUp",
+          "signIn": "api.SignIn",
+          "grant": "api.GrantByAnAdministrator",
+          "change": "api.ChangePassword",
+          "admission": "access/admission.CallerAdmission",
+          "administrators": "access.Administrators",
+          "signedIn": "access.PeopleSignedIn",
+          "exit": "std/system.ExitStatus",
+          "http": "std/web.Http",
+          "says": "messages.AdministrationChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.ComplianceScenario",
       "kind": "scenario",
       "title": "Every reservation is refunded according to the rule",
@@ -1752,6 +1965,10 @@
           "managerOf": "rules.ManagerOfItsStation",
           "notStarted": "rules.NotStartedYet",
           "ultra": "rules.OnAnUltraCharger",
+          "above": "rules.AboveTheirLimit",
+          "setLimit": "sdlc.SetLimit",
+          "limit": "scenarios.ScenarioLimit",
+          "administration": "messages.AdministrationChecks",
           "kept": "data.KeptReservation",
           "accounts": "scenarios.ScenarioAccounts",
           "given": "scenarios.ScenarioRelations",
@@ -1833,6 +2050,17 @@
       }
     },
     {
+      "id": "scenarios.ScenarioLimit",
+      "kind": "decision",
+      "title": "An agent's limit, in the scenarios",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "agent": 25
+        }
+      }
+    },
+    {
       "id": "scenarios.ScenarioRelations",
       "kind": "decision",
       "title": "The scenarios' relations",
@@ -1858,6 +2086,19 @@
               "user": "station:lausanne"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "scenarios.ScenarioRoot",
+      "kind": "decision",
+      "title": "The root account of the scenarios",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "granted": "dan",
+          "driver": "erin",
+          "next": "the root account's own sentence"
         }
       }
     },
@@ -1963,6 +2204,22 @@
         "owner": "karim",
         "params": {
           "by": "all"
+        }
+      }
+    },
+    {
+      "id": "sdlc.FirstAdministrator",
+      "kind": "decision",
+      "title": "The service's first administrator",
+      "fields": {
+        "owner": "karim",
+        "value": {
+          "person": "operations",
+          "role": "admin",
+          "secret": "RESERVATIONS_ROOT_PASSWORD"
+        },
+        "rejected": {
+          "A person's own name": "the account outlives whoever first runs the service: they change its password, then grant the role to the others"
         }
       }
     },
@@ -2154,6 +2411,19 @@
       }
     },
     {
+      "id": "sdlc.OurRoot",
+      "kind": "function",
+      "title": "The service's root account",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "deps": {
+          "first": "sdlc.FirstAdministrator"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "sdlc.OurWayOfMerging",
       "kind": "binding",
       "title": "Merged once it holds, unless people decided",
@@ -2168,6 +2438,26 @@
       "title": "The packages are safe",
       "fields": {
         "owner": "karim"
+      }
+    },
+    {
+      "id": "sdlc.PrepareRoot",
+      "kind": "entry",
+      "title": "Prepare the root account",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "command",
+          "name": "prepare-root"
+        },
+        "deps": {
+          "root": "access/accounts.RootAccount",
+          "first": "sdlc.FirstAdministrator",
+          "say": "messages.AdministrationMessages",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -2189,6 +2479,7 @@
           "sessions": "access/accounts.Session",
           "holders": "access/accounts.Holder",
           "relationships": "access/relations.Relationship",
+          "limits": "data.AgentLimit",
           "say": "messages.ApiMessages",
           "exit": "std/system.ExitStatus"
         },
@@ -2329,6 +2620,24 @@
       }
     },
     {
+      "id": "sdlc.RootInTheScenarios",
+      "kind": "binding",
+      "title": "The root account, in the scenarios",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
+      }
+    },
+    {
+      "id": "sdlc.RootOfTheService",
+      "kind": "binding",
+      "title": "The root account, where the service is deployed",
+      "status": "held",
+      "fields": {
+        "owner": "karim"
+      }
+    },
+    {
       "id": "sdlc.RulesHeld",
       "kind": "obligation",
       "title": "The rules hold",
@@ -2344,6 +2653,47 @@
       "fields": {
         "owner": "karim",
         "target": "repository"
+      }
+    },
+    {
+      "id": "sdlc.SecretsWhereItRuns",
+      "kind": "binding",
+      "title": "Secrets where the service is deployed",
+      "status": "unknown",
+      "fields": {
+        "owner": "karim"
+      }
+    },
+    {
+      "id": "sdlc.SetLimit",
+      "kind": "entry",
+      "title": "Set an agent's limit",
+      "status": "held",
+      "fields": {
+        "owner": "karim",
+        "trigger": {
+          "type": "command",
+          "name": "set-limit",
+          "help": "Sets how much a support agent may cancel for a driver",
+          "arguments": [
+            {
+              "name": "person",
+              "meaning": "The agent, as they signed up"
+            },
+            {
+              "name": "amount",
+              "meaning": "The most, in francs"
+            }
+          ]
+        },
+        "deps": {
+          "records": "data/records.Records",
+          "limits": "data.AgentLimit",
+          "values": "std/algebra.ValueTypes",
+          "say": "messages.AdministrationMessages",
+          "exit": "std/system.ExitStatus"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -2437,7 +2787,22 @@
   ],
   "edges": [
     {
+      "from": "access.AdministrationRoles",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "access.Administrators",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
       "from": "access.Drivers",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "access.PeopleSignedIn",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
     },
@@ -2567,6 +2932,26 @@
       "kind": "deps"
     },
     {
+      "from": "api.ChangePassword",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "access.PeopleSignedIn",
+      "kind": "for"
+    },
+    {
+      "from": "api.ChangePassword",
+      "to": "messages.AdministrationMessages",
+      "kind": "deps"
+    },
+    {
       "from": "api.FreeCancellationEnd",
       "to": "cancellation.Refund",
       "kind": "serves"
@@ -2574,6 +2959,31 @@
     {
       "from": "api.FreeCancellationEnd",
       "to": "cancellation.FreeCancellationPeriod",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "architecture.ReservationsApi",
+      "kind": "in"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "access.Administrators",
+      "kind": "for"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "access.Roles",
+      "kind": "deps"
+    },
+    {
+      "from": "api.GrantByAnAdministrator",
+      "to": "messages.AccessMessages",
       "kind": "deps"
     },
     {
@@ -2792,6 +3202,11 @@
       "kind": "accepts"
     },
     {
+      "from": "data.AgentLimit",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
       "from": "data.Chargers",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -2810,6 +3225,26 @@
       "from": "data.ReservationStatuses",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "rules.LimitOfAnAgent",
+      "kind": "chooses"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "infra.AttributesOfOurPeople",
+      "to": "infra.Production",
+      "kind": "environments"
     },
     {
       "from": "infra.CallerOfEachRequest",
@@ -3227,6 +3662,16 @@
       "kind": "language"
     },
     {
+      "from": "messages.AdministrationChecks",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
+      "from": "messages.AdministrationMessages",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
       "from": "messages.ApiMessages",
       "to": "messages.Language",
       "kind": "language"
@@ -3270,6 +3715,31 @@
       "from": "people.ServiceTeam",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "sdlc.RootOfTheService",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "sdlc.SecretsWhereItRuns",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "sdlc.RootInTheScenarios",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.AdministeredThroughItsApi",
+      "to": "infra.AttributesOfOurPeople",
+      "kind": "appliedBy"
     },
     {
       "from": "principles.JudgedHarder",
@@ -3452,6 +3922,36 @@
       "kind": "appliedBy"
     },
     {
+      "from": "rules.AboveTheirLimit",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.AboveTheirLimit",
+      "to": "architecture.ReservationReading",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.AboveTheirLimit",
+      "to": "rules.CallerWords",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "data.AgentLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "rules.LimitOfAnAgent",
+      "to": "rules.CallerWords",
+      "kind": "deps"
+    },
+    {
       "from": "rules.ManagerOfItsStation",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -3489,6 +3989,86 @@
     {
       "from": "rules.OurModel",
       "to": "rules.ReservationsModel",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.PrepareRoot",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.OurRoot",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.GrantByAnAdministrator",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.ChangePassword",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "infra.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.PrepareRoot",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "sdlc.FirstAdministrator",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "scenarios.ScenarioRoot",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "scenarios.ScenarioAccounts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.SignUp",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.SignIn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.GrantByAnAdministrator",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "api.ChangePassword",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access.Administrators",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "access.PeopleSignedIn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "messages.AdministrationChecks",
       "kind": "deps"
     },
     {
@@ -3558,7 +4138,22 @@
     },
     {
       "from": "scenarios.GuardedByRules",
+      "to": "rules.AboveTheirLimit",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.LimitOfAnAgent",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
       "to": "sdlc.Relate",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.SetLimit",
       "kind": "verifies"
     },
     {
@@ -3624,6 +4219,26 @@
     {
       "from": "scenarios.GuardedByRules",
       "to": "rules.OnAnUltraCharger",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "rules.AboveTheirLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "sdlc.SetLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "scenarios.ScenarioLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "messages.AdministrationChecks",
       "kind": "deps"
     },
     {
@@ -4043,6 +4658,11 @@
     },
     {
       "from": "sdlc.OnThisMachine",
+      "to": "sdlc.PrepareRoot",
+      "kind": "deploys"
+    },
+    {
+      "from": "sdlc.OnThisMachine",
       "to": "infra.Local",
       "kind": "environment"
     },
@@ -4062,6 +4682,16 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.OurRoot",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.OurRoot",
+      "to": "sdlc.FirstAdministrator",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.OurWayOfMerging",
       "to": "infra.Local",
       "kind": "environments"
@@ -4070,6 +4700,26 @@
       "from": "sdlc.PackagesSafe",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "sdlc.ReservationsSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "sdlc.FirstAdministrator",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PrepareRoot",
+      "to": "messages.AdministrationMessages",
+      "kind": "deps"
     },
     {
       "from": "sdlc.PrepareStorage",
@@ -4089,6 +4739,11 @@
     {
       "from": "sdlc.PrepareStorage",
       "to": "data.KeptRefund",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.PrepareStorage",
+      "to": "data.AgentLimit",
       "kind": "deps"
     },
     {
@@ -4207,6 +4862,31 @@
       "kind": "environments"
     },
     {
+      "from": "sdlc.RootInTheScenarios",
+      "to": "sdlc.OurRoot",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.RootInTheScenarios",
+      "to": "infra.Test",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "sdlc.OurRoot",
+      "kind": "chooses"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.RootOfTheService",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
       "from": "sdlc.RulesHeld",
       "to": "cancellation.CancelWithoutStress",
       "kind": "serves"
@@ -4215,6 +4895,36 @@
       "from": "sdlc.RunnersWritten",
       "to": "sdlc.PullRequestWorkflow",
       "kind": "ships"
+    },
+    {
+      "from": "sdlc.SecretsWhereItRuns",
+      "to": "infra.Local",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.SecretsWhereItRuns",
+      "to": "infra.Production",
+      "kind": "environments"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "cancellation.CancelWithoutStress",
+      "kind": "serves"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "sdlc.ReservationsSdlc",
+      "kind": "in"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "data.AgentLimit",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SetLimit",
+      "to": "messages.AdministrationMessages",
+      "kind": "deps"
     },
     {
       "from": "taken.CommandsTaken",
@@ -4252,6 +4962,11 @@
       "kind": "uses"
     },
     {
+      "from": "api.CancelForADriver",
+      "to": "rules.AboveTheirLimit",
+      "kind": "uses"
+    },
+    {
       "from": "api.ReadStationReservation",
       "to": "rules.ManagerOfItsStation",
       "kind": "uses"
@@ -4259,6 +4974,11 @@
     {
       "from": "cancellation.RefundCriteria",
       "to": "cancellation.FreeCancellationPeriod",
+      "kind": "uses"
+    },
+    {
+      "from": "data.AgentLimit",
+      "to": "cancellation.SwissFrancs",
       "kind": "uses"
     },
     {

@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 30 October 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **14 architecture decisions, 5 held by the nodes that apply them**
+> **15 architecture decisions, 5 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -18,6 +18,7 @@
 | [The service's SDLC runs with std's tooling and commands](principles.md#SdlcWithStd) | **unknown** | [Commands on this machine](sdlc.md#CommandsOnThisMachine), [Pull requests opened by the library](sdlc.md#PullRequestsOpened) |
 | [Who calls is known before the body](principles.md#KnownBeforeTheBody) | **unknown** | [The caller of each request, kept by Node](infra.md#CallerOfEachRequest), [Passwords hashed and tokens drawn by Node](infra.md#HashedByNode), [The caller kept in memory in the scenarios](infra.md#ScenarioCaller), [Sessions end by the machine's clock in production](infra.md#SessionsByTheMachine), [Drivers sign in with an account the service keeps](infra.md#SignedInWithAccounts) |
 | [What a caller may do to a reservation is ruled before the body](principles.md#RuledBeforeTheBody) | **held** | [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService) |
+| [The service is administered through its API](principles.md#AdministeredThroughItsApi) | **unknown** | [Who calls carries their limit](infra.md#AttributesOfOurPeople), [The root account, in the scenarios](sdlc.md#RootInTheScenarios), [The root account, where the service is deployed](sdlc.md#RootOfTheService), [Secrets where the service is deployed](sdlc.md#SecretsWhereItRuns) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **unknown** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
 
@@ -259,13 +260,34 @@ Consequences: The entry points name their guards (a rule and its effect, in orde
 - Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
 - Applied by: [The rules combine as deny-overrides, on relations kept here](infra.md#RulesOfTheService)
 
+<a id="AdministeredThroughItsApi"></a>
+
+### The service is administered through its API
+
+`AdministeredThroughItsApi` · `src/principles.ts:187` · status: **unknown** · published
+
+Its first administrator is the root account its deployment makes; an agent's limit is an attribute of who calls, which a rule compares with the reservation's price (C7, the end).
+
+Context: Granting a role took an operator at the machine, and support's agents could cancel any reservation not started, whatever it cost.
+
+Consequences: The deployment makes the root account from a secret it is given; administrators grant roles through the API; each agent carries the limit the operators set, which the rule AboveTheirLimit compares with the reservation's price.
+
+| Rejected | Why |
+|---|---|
+| A console of the service's own | a second way in, which nothing in the graph would guard |
+| A role per limit | a rule could not compare a price with a role |
+
+- Decided by: karim
+- Serves: [Cancel without stress](cancellation.md#CancelWithoutStress)
+- Applied by: [The root account, where the service is deployed](sdlc.md#RootOfTheService), [Secrets where the service is deployed](sdlc.md#SecretsWhereItRuns), [The root account, in the scenarios](sdlc.md#RootInTheScenarios), [Who calls carries their limit](infra.md#AttributesOfOurPeople)
+
 ## Reservations · SDLC
 
 <a id="MergedByPeopleWhenTheyDecided"></a>
 
 ### What people decided is merged by a person
 
-`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:327` · status: **held** · published
+`MergedByPeopleWhenTheyDecided` · `src/sdlc.ts:428` · status: **held** · published
 
 A pull request that changes a lock waits for a person; any other is merged by GitHub once it holds.
 

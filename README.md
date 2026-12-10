@@ -364,6 +364,15 @@ records in Zanzibar's notation, checked here by libs/access; a server of OpenFGA
 a product needs it. The example's station managers read the reservations at their station; support cancels for a
 driver a reservation not started yet, never one on an ultra charger.
 
+**What a caller is, and who administers** (C7, the end, access 0.3.0). A caller carries attributes besides who they are
+(NIST's attribute-based access control): the claims a provider's settings name, then what each add-on of libs/access's
+`SubjectAttributes` gives from the product's records; a guard compares them with the resource's and the moment's. The
+example's support agents each carry the limit the operators set them, and never cancel a reservation that costs more.
+A product administered through its own API gets its first administrator from its deployment: the account of the person
+it decides, opened with a password the deployment is given as a secret, never in the graph nor printed (a CI's log
+would keep it), granted the role that administers it; that person then changes the password and grants roles through
+the API. The example's deployment prepares its root account; its administrators grant roles by `POST /roles`.
+
 Poselia's graph is written by layers: its product (goals; the requirements "The breath of a moment", "A hold counts
 in breaths" and "The language of the app", each with acceptance criteria; an assumption), its principles (five ADRs),
 its architecture (a browser component, the ports of its content and its screen), its content and its first page. The

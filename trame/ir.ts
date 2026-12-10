@@ -641,11 +641,20 @@ export interface Admitted {
   readonly guards?: readonly { readonly effect: GuardEffect; readonly rule: string }[]
 }
 
-/** Who calls, once admitted (since g153): what identifies them, and the roles they hold. */
+/** A value of one of a caller's attributes (C7, access 0.3.0): a text, a number, a flag, or texts. */
+export type CallerAttribute = string | number | boolean | readonly string[]
+/** A caller's attributes, by name. */
+export type CallerAttributes = Readonly<Record<string, CallerAttribute>>
+
+/**
+ * Who calls, once admitted (since g153): what identifies them, the roles they hold, and their attributes (C7, access
+ * 0.3.0), which the rules that guard a call read.
+ */
 export interface Caller {
   readonly person?: string
   readonly tenant?: string
   readonly roles: readonly string[]
+  readonly attributes?: CallerAttributes
 }
 export const OwnedField = { ownedBy: "ownedBy" } as const
 

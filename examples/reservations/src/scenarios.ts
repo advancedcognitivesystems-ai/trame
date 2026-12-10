@@ -15,16 +15,16 @@ import { Conforms } from "#data/documents"
 import { ReadReservation, CancelReservation, FreeCancellationEnd, LeadTime } from "./api"
 import { PrepareStorage } from "./sdlc"
 import { Http } from "#std/web"
-import { ScenarioChecks, AccessChecks, RuleChecks } from "./messages"
-import { ReadAnyReservation, SignUp, SignIn, ReadStationReservation, CancelForADriver } from "./api"
-import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, OurModel } from "./rules"
+import { ScenarioChecks, AccessChecks, RuleChecks, AdministrationChecks } from "./messages"
+import { ReadAnyReservation, SignUp, SignIn, ReadStationReservation, CancelForADriver, GrantByAnAdministrator, ChangePassword } from "./api"
+import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, OurModel, AboveTheirLimit, LimitOfAnAgent } from "./rules"
 import { RelationsHere } from "#access/relations"
 import { DenyOverrides } from "#access/combining"
 import { GuardEffect } from "#trame/kernel"
-import { GrantRole, Relate } from "./sdlc"
-import { Drivers, SupportAgents, StationManagers } from "./access"
+import { GrantRole, Relate, SetLimit, PrepareRoot, FirstAdministrator, OurRoot } from "./sdlc"
+import { Drivers, SupportAgents, StationManagers, Administrators, PeopleSignedIn } from "./access"
 import { CallerAdmission, AdmittedByRoles } from "#access/admission"
-import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens } from "#access/accounts"
+import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, RootAccount, SecretsKept, SecretsInMemory } from "#access/accounts"
 import { BearerToken } from "#access/identification"
 import { CallerInMemory } from "#std/access"
 import { OurSessions } from "./infra"
@@ -210,18 +210,29 @@ export const ScenarioRelations = decision<{ manager: string; agent: string; link
 })
 
 /**
+ * An agent's limit, in the scenarios
+ * The most the agent of the scenarios may cancel for a driver, in francs (C7, the end).
+ */
+export const ScenarioLimit = decision<{ agent: number }>({ owner: "karim", value: { agent: 25 } })
+
+/**
  * What guards a reservation
  * The operators relate a manager to their station and two reservations to theirs: the manager reads the one at their
- * station, not the other (403). An agent granted support cancels for a driver a reservation not started yet, never one on
- * an ultra charger: the rule that denies wins, as deny-overrides says (403).
+ * station, not the other (403). An agent granted support, their limit set at 25 francs, cancels for a driver a
+ * reservation not started yet, never one on an ultra charger nor one that costs more: the rule that denies wins, as
+ * deny-overrides says (403).
  */
 export const GuardedByRules = scenario({
   owner: "karim",
-  verifies: [ReadStationReservation, CancelForADriver, ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, Relate, RelationsHere, DenyOverrides, OurModel],
+  verifies: [
+    ReadStationReservation, CancelForADriver, ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, AboveTheirLimit, LimitOfAnAgent, Relate, SetLimit,
+    RelationsHere, DenyOverrides, OurModel,
+  ],
   env: Test,
   deps: {
     signUp: SignUp, signIn: SignIn, grant: GrantRole, relate: Relate, admission: CallerAdmission, managers: StationManagers, support: SupportAgents,
     readAtStation: ReadStationReservation, cancelFor: CancelForADriver, managerOf: ManagerOfItsStation, notStarted: NotStartedYet, ultra: OnAnUltraCharger,
+    above: AboveTheirLimit, setLimit: SetLimit, limit: ScenarioLimit, administration: AdministrationChecks,
     kept: KeptReservation, accounts: ScenarioAccounts, given: ScenarioRelations, http: Http, says: RuleChecks,
   },
   body: (d) => async (check) => {
@@ -241,10 +252,68 @@ export const GuardedByRules = scenario({
     check(says.managerReadsTheirStation(), atTheirs.status === http.ok && atAnother.status === http.forbidden)
     await d.grant({ params: {}, body: { args: [], arguments: { person: given.agent, role: d.accounts.role } } })
     const agent = await tokenOf(given.agent)
-    const cancelling = [{ effect: GuardEffect.permit, rule: d.notStarted }, { effect: GuardEffect.deny, rule: d.ultra }]
+    const cancelling = [{ effect: GuardEffect.permit, rule: d.notStarted }, { effect: GuardEffect.deny, rule: d.ultra }, { effect: GuardEffect.deny, rule: d.above }]
+    const withoutALimit = await d.admission.admit(bearing(agent, r1.id), d.support, d.cancelFor, cancelling)
+    check(d.administration.noLimitNoCancel(), withoutALimit.status === http.forbidden)
+    await d.setLimit({ params: {}, body: { args: [], arguments: { person: given.agent, amount: String(d.limit.agent) } } })
     const cancelled = await d.admission.admit(bearing(agent, r1.id), d.support, d.cancelFor, cancelling)
     check(says.supportCancelsBeforeTheStart(), cancelled.status === http.ok)
     const onUltra = await d.admission.admit(bearing(agent, r3.id), d.support, d.cancelFor, cancelling)
     check(says.neverAnUltraCharger(), onUltra.status === http.forbidden)
+    const tooDear = await d.admission.admit(bearing(agent, r2.id), d.support, d.cancelFor, cancelling)
+    check(d.administration.onlyUpToTheirLimit(), tooDear.status === http.forbidden)
+  },
+})
+
+/**
+ * The root account of the scenarios
+ * Who an administrator grants a role, who tries to without being one, and the password the root account changes to.
+ */
+export const ScenarioRoot = decision<{ granted: string; driver: string; next: string }>({
+  owner: "karim",
+  value: { granted: "dan", driver: "erin", next: "the root account's own sentence" },
+})
+
+/**
+ * Administered through the API
+ * Deployed without its secret, the service makes no root account; given it, the root account is made and signs in
+ * with it, grants a person a role through the API (a driver cannot, 403), changes its password and signs in with the
+ * new one only; deployed again, it is found ready.
+ */
+export const AdministeredThroughTheApi = scenario({
+  owner: "karim",
+  verifies: [PrepareRoot, OurRoot, RootAccount, SecretsInMemory, GrantByAnAdministrator, ChangePassword],
+  env: Test,
+  deps: {
+    prepare: PrepareRoot, secrets: SecretsKept, first: FirstAdministrator, sample: ScenarioRoot, accounts: ScenarioAccounts, signUp: SignUp, signIn: SignIn,
+    grant: GrantByAnAdministrator, change: ChangePassword, admission: CallerAdmission, administrators: Administrators, signedIn: PeopleSignedIn,
+    exit: ExitStatus, http: Http, says: AdministrationChecks,
+  },
+  body: (d) => async (check) => {
+    const { http, says, first, sample, exit } = d
+    const deployed = async () => (await d.prepare({ params: {}, body: { args: [] } })).status
+    const signedIn = async (person: string, password: string) => (await d.signIn({ params: {}, body: { person, password } })).body as { token?: string }
+    check(says.rootMissing(), (await deployed()) === exit.success && (await signedIn(first.person, d.accounts.password)).token === undefined)
+    d.secrets.give(first.secret, d.accounts.password)
+    const made = await deployed()
+    const root = (await signedIn(first.person, d.accounts.password)).token
+    check(says.rootMade(), made === exit.success && root !== undefined)
+    if (root === undefined) return
+    const bearing = (token: string, body: unknown) => ({ params: {}, body, headers: { [http.authorization]: http.bearer + token } })
+    const granted = await d.admission.admit(bearing(root, { person: sample.granted, role: d.accounts.role }), d.administrators, d.grant)
+    check(says.administratorGrants(), granted.status === http.ok)
+    const unknown = await d.admission.admit(bearing(root, { person: sample.granted, role: sample.next }), d.administrators, d.grant)
+    check(says.unknownRoleRefused(), unknown.status === http.badRequest)
+    const driver = { params: {}, body: { person: sample.driver, password: d.accounts.password } }
+    await d.signUp(driver)
+    const driverToken = (await signedIn(sample.driver, d.accounts.password)).token ?? String()
+    const refused = await d.admission.admit(bearing(driverToken, { person: sample.driver, role: d.accounts.role }), d.administrators, d.grant)
+    check(says.driverCannotGrant(), refused.status === http.forbidden)
+    const wrong = await d.admission.admit(bearing(root, { password: d.accounts.wrong, next: sample.next }), d.signedIn, d.change)
+    check(says.wrongPasswordChangesNothing(), wrong.status === http.forbidden)
+    const changed = await d.admission.admit(bearing(root, { password: d.accounts.password, next: sample.next }), d.signedIn, d.change)
+    check(says.passwordChanged(), changed.status === http.ok && (await signedIn(first.person, sample.next)).token !== undefined &&
+      (await signedIn(first.person, d.accounts.password)).token === undefined)
+    check(says.rootReady(), (await deployed()) === exit.success)
   },
 })

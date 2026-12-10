@@ -241,6 +241,12 @@
     "messages.AccessMessages": {
       "messages": "c9a12ca3"
     },
+    "messages.AdministrationChecks": {
+      "messages": "21b978ff"
+    },
+    "messages.AdministrationMessages": {
+      "messages": "dda709a8"
+    },
     "messages.ApiMessages": {
       "messages": "a887d548"
     },
@@ -280,6 +286,12 @@
       "sort": "f2fcefca",
       "identities": "6a09e667",
       "members": "a03edb89"
+    },
+    "principles.AdministeredThroughItsApi": {
+      "statement": "ade3f148",
+      "context": "2b85dcb4",
+      "consequences": "be135bd7",
+      "rejected": "db7d8b23"
     },
     "principles.JudgedHarder": {
       "statement": "b7558c3f",
@@ -347,6 +359,19 @@
       "consequences": "6a09e667",
       "rejected": "6afea932"
     },
+    "rules.AboveTheirLimit": {
+      "constants": "6a09e667"
+    },
+    "rules.CallerWords": {
+      "statement": "54a67176",
+      "value": "07bbcdeb",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
+    "rules.LimitOfAnAgent": {
+      "constants": "6a09e667"
+    },
     "rules.ManagerOfItsStation": {
       "constants": "6a09e667"
     },
@@ -380,9 +405,23 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "scenarios.ScenarioLimit": {
+      "statement": "6c8019e2",
+      "value": "b97ff905",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
     "scenarios.ScenarioRelations": {
       "statement": "6c9f143f",
       "value": "2b22061e",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
+    "scenarios.ScenarioRoot": {
+      "statement": "4b07a62c",
+      "value": "a159238b",
       "review": "6a09e667",
       "range": "6a09e667",
       "rejected": "6a09e667"
@@ -393,6 +432,13 @@
       "review": "6a09e667",
       "range": "6a09e667",
       "rejected": "6a09e667"
+    },
+    "sdlc.FirstAdministrator": {
+      "statement": "1b42d2e8",
+      "value": "a11b5ec7",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "0b8d7a19"
     },
     "sdlc.HowWeMerge": {
       "statement": "af9f0cf9",
@@ -413,6 +459,9 @@
       "delegations": "d9e202e6"
     },
     "sdlc.OurPullRequests": {
+      "constants": "6a09e667"
+    },
+    "sdlc.OurRoot": {
       "constants": "6a09e667"
     },
     "sdlc.PullRequestsOnGitHub": {
