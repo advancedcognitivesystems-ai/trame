@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 9 December 2026, and what they own.*
+*What each person must decide, settle or watch on 10 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 86 |
+| trame | 0 | 0 | 6 | 86 |
 
 <a id="trame"></a>
 
@@ -12,9 +12,12 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 8 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `adoption-stale` | What it adopts has changed since it was adopted on 30 November 2026: to adopt again (trame evidence scenarios.PlayedOnARealGraph adopted --by trame), or to decide otherwise | [A command is played on a real graph](scenarios.md#PlayedOnARealGraph) | trame |  |
+| warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | trame |  |
 | warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](sdlc.md#RunnersWritten) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](sdlc.md#TheLibrary) | trame |  |
 
 ### Owns
 
@@ -92,30 +95,17 @@
 | [Its code verified](sdlc.md#CodeVerified) | Obligation |  |
 | [Its decisions applied](sdlc.md#DecisionsApplied) | Obligation |  |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | Architecture decision | **held** |
-| [The next version](sdlc.md#NextVersion) | Shipment | **held** |
+| [The next version](sdlc.md#NextVersion) | Shipment | **unknown** |
 | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | Technical choice | **held** |
 | [Its packages safe](sdlc.md#PackagesSafe) | Obligation |  |
 | [How a pull request is checked on GitHub](sdlc.md#PullRequestsOnGitHub) | Decision |  |
 | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | Artefact | **unknown** |
 | [Its requirements held](sdlc.md#RequirementsServed) | Obligation |  |
 | [The files that run it elsewhere](sdlc.md#RunnersWritten) | Shipment | **unknown** |
-| [The commands of every project](sdlc.md#TheLibrary) | Artefact | **held** |
+| [The commands of every project](sdlc.md#TheLibrary) | Artefact | **unknown** |
 | [How a version is made](sdlc.md#VersionMode) | Policy |  |
 | [Browser](taken.md#Browser) | Environment |  |
 | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | Technical choice | **held** |
 | [Local](taken.md#Local) | Environment |  |
 | [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) | Technical choice | **held** |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 12 branches the scenarios do not run each way: play the case that takes the way left: (n.result as { derived?: { node: string }[] } \| undefined)?.derived (src/code/comparison.ts:53, never run), e.from === n.id (src/code/comparison.ts:54, never run), n.diagnostics (src/code/comparison.ts:60, never the way at line 60), b.diagnostics (src/code/comparison.ts:61, never the way at line 61), x.fields \|\| x.result (src/code/comparison.ts:80, never the way not written), !hasIssue.has(key(i)) (src/code/comparison.ts:86, never the way at line 86), i.node === undefined (src/code/comparison.ts:89, never run), touched.has(s) (src/code/comparison.ts:93, never run), o.get(s) (src/code/comparison.ts:93, never run), nodes.get(id)?.title (src/code/comparison.ts:101, never the way at line 101), i.node === undefined (src/code/comparison.ts:103, never run), nodes.get(id)?.title (src/code/comparison.ts:117, never run) | [Two builds compared](commands.md#BuildComparison) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: answer?.refused !== undefined (src/code/coverage.ts:20, never the way at line 20), b.asked (src/code/coverage.ts:21, never run) | [Coverage](commands.md#Coverage) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/dev.ts:20, never the way at line 20), asked === undefined \|\| asked === true (src/code/dev.ts:22, never the way at line 22), url === service.events (src/code/dev.ts:113, never the way not written) | [Dev](commands.md#Dev) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:11, never the way at line 11), given?.file (src/code/export.ts:15, never the way not written) | [Export](commands.md#Export) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:26, never run), historyOnly (src/code/payload.ts:27, never the way at line 27) | [Payload](commands.md#Payload) | to be assigned |  |
-| warning | `branch-untested` | 11 branches the scenarios do not run each way: play the case that takes the way left: next.nodes.find((n) => n.ref === ref)?.title ?? prev.nodes.find((n) => n.ref === ref)?.title (src/code/differences.ts:19, never the way at line 19), !before.has(r) (src/code/differences.ts:25, never the way at line 25), r in prev.state.statuses && old !== s (src/code/differences.ts:30, never the way at line 31), old (src/code/differences.ts:32, never run), s (src/code/differences.ts:33, never run), !oldIssues.has(i.key) (src/code/differences.ts:40, never the way at line 40), i.owner (src/code/differences.ts:40, never run), !newIssues.has(i.key) (src/code/differences.ts:43, never the way at line 43), !o (src/code/differences.ts:49, never run), o.outcome !== r.outcome \|\| o.applied.join() !== r.applied.join() (src/code/differences.ts:50, never run), r.outcome === ResolutionOutcome.contested (src/code/differences.ts:53, never run) | [What the last change changed](commands.md#PayloadDifferences) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body?.arguments (src/code/view.ts:10, never the way at line 10), view (src/code/view.ts:12, never the way at line 12) | [View](commands.md#View) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: a.refused (src/code/view-refused.ts:15, never the way at line 18, 19, never the way not written), a.view (src/code/view-refused.ts:18, never run), a.asked (src/code/view-refused.ts:18, never run) | [Why a view gives no document, said](commands.md#ViewRefused) | to be assigned |  |

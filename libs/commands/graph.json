@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "nodes": [
     {
       "id": "commands.Build",
@@ -44,9 +44,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 12 branches the scenarios do not run each way: play the case that takes the way left: (n.result as { derived?: { node: string }[] } | undefined)?.derived (src/code/comparison.ts:53, never run), e.from === n.id (src/code/comparison.ts:54, never run), n.diagnostics (src/code/comparison.ts:60, never the way at line 60), b.diagnostics (src/code/comparison.ts:61, never the way at line 61), x.fields || x.result (src/code/comparison.ts:80, never the way not written), !hasIssue.has(key(i)) (src/code/comparison.ts:86, never the way at line 86), i.node === undefined (src/code/comparison.ts:89, never run), touched.has(s) (src/code/comparison.ts:93, never run), o.get(s) (src/code/comparison.ts:93, never run), nodes.get(id)?.title (src/code/comparison.ts:101, never the way at line 101), i.node === undefined (src/code/comparison.ts:103, never run), nodes.get(id)?.title (src/code/comparison.ts:117, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Commands",
@@ -109,9 +107,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: answer?.refused !== undefined (src/code/coverage.ts:20, never the way at line 20), b.asked (src/code/coverage.ts:21, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Dev",
@@ -166,9 +162,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/dev.ts:20, never the way at line 20), asked === undefined || asked === true (src/code/dev.ts:22, never the way at line 22), url === service.events (src/code/dev.ts:113, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.DevDebounce",
@@ -235,9 +229,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:11, never the way at line 11), given?.file (src/code/export.ts:15, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Payload",
@@ -275,9 +267,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:26, never run), historyOnly (src/code/payload.ts:27, never the way at line 27)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.PayloadDifferences",
@@ -296,9 +286,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 11 branches the scenarios do not run each way: play the case that takes the way left: next.nodes.find((n) => n.ref === ref)?.title ?? prev.nodes.find((n) => n.ref === ref)?.title (src/code/differences.ts:19, never the way at line 19), !before.has(r) (src/code/differences.ts:25, never the way at line 25), r in prev.state.statuses && old !== s (src/code/differences.ts:30, never the way at line 31), old (src/code/differences.ts:32, never run), s (src/code/differences.ts:33, never run), !oldIssues.has(i.key) (src/code/differences.ts:40, never the way at line 40), i.owner (src/code/differences.ts:40, never run), !newIssues.has(i.key) (src/code/differences.ts:43, never the way at line 43), !o (src/code/differences.ts:49, never run), o.outcome !== r.outcome || o.applied.join() !== r.applied.join() (src/code/differences.ts:50, never run), r.outcome === ResolutionOutcome.contested (src/code/differences.ts:53, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Plan",
@@ -403,9 +391,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body?.arguments (src/code/view.ts:10, never the way at line 10), view (src/code/view.ts:12, never the way at line 12)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ViewRefused",
@@ -424,9 +410,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: a.refused (src/code/view-refused.ts:15, never the way at line 18, 19, never the way not written), a.view (src/code/view-refused.ts:18, never run), a.asked (src/code/view-refused.ts:18, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.WordsLanguage",
@@ -814,10 +798,10 @@
         "deps": {
           "coverage": "commands.Coverage",
           "owner": "scenarios.SmallOwner",
+          "sample": "scenarios.PageSample",
           "say": "commands.CommandWords",
           "exit": "std/system.ExitStatus",
-          "checks": "scenarios.ScenarioWords",
-          "counts": "std/algebra.Counts"
+          "checks": "scenarios.ScenarioWords"
         },
         "body": "(function)"
       },
@@ -827,7 +811,7 @@
           "status": "passed"
         },
         {
-          "name": "With --by, the small project is measured in a process of its own: no node of its code a scenario verifies; compiled for a scenario, it is recorded nowhere",
+          "name": "With --by, the small project is measured, then recorded as the project at hand records it: in a scenario, nowhere, which the command says",
           "status": "passed"
         }
       ],
@@ -1406,7 +1390,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:73",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1568,7 +1552,9 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The commands of every project is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1678,7 +1664,7 @@
       "kind": "artifact",
       "title": "The commands of every project",
       "source": "src/sdlc.ts:26",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1686,9 +1672,11 @@
       },
       "result": {
         "path": "src",
-        "code": "03b517ff"
+        "code": "e8303cb6"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",
@@ -2619,7 +2607,7 @@
     },
     {
       "from": "scenarios.CoverageOfTheSmallProject",
-      "to": "std/engine.ProjectCompiledHere",
+      "to": "scenarios.TheSmallProjectServed",
       "kind": "verifies"
     },
     {
@@ -2629,7 +2617,7 @@
     },
     {
       "from": "scenarios.CoverageOfTheSmallProject",
-      "to": "scenarios.Test",
+      "to": "scenarios.Served",
       "kind": "env"
     },
     {
@@ -2640,6 +2628,11 @@
     {
       "from": "scenarios.CoverageOfTheSmallProject",
       "to": "scenarios.SmallOwner",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.PageSample",
       "kind": "deps"
     },
     {
@@ -2655,11 +2648,6 @@
     {
       "from": "scenarios.CoverageOfTheSmallProject",
       "to": "scenarios.ScenarioWords",
-      "kind": "deps"
-    },
-    {
-      "from": "scenarios.CoverageOfTheSmallProject",
-      "to": "std/algebra.Counts",
       "kind": "deps"
     },
     {
@@ -3874,5 +3862,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "8 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

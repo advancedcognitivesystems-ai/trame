@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Commands · Commands
 
@@ -603,10 +603,10 @@ Scenario · `BuildWritesTheDocuments` · **held**
 Scenario · `CoverageOfTheSmallProject` · **held**
 
 - Owner: trame
-- Parameters: { coverage: commands.Coverage, owner: scenarios.SmallOwner, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords, counts: std/algebra.Counts }
-- Verifies: Coverage, Which project the scenarios compile
-- In: Test
-- Depends on: Coverage, Who owns the small project, What the commands say, What the scenarios check
+- Parameters: { coverage: commands.Coverage, owner: scenarios.SmallOwner, sample: scenarios.PageSample, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords }
+- Verifies: Coverage, The small project, served, Which project the scenarios compile
+- In: Served
+- Depends on: Coverage, Who owns the small project, The small project's page, What the commands say, What the scenarios check
 
 ### trame dev serves the page
 
@@ -728,7 +728,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **held**
+Artefact · `TheLibrary` · **unknown**
 
 - Owner: trame
 - Path: src
@@ -736,7 +736,7 @@ Artefact · `TheLibrary` · **held**
 
 ### The next version
 
-Shipment · `NextVersion` · **held**
+Shipment · `NextVersion` · **unknown**
 
 - Owner: trame
 - Target: version

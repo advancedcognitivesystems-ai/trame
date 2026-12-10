@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -1114,7 +1114,7 @@
       "kind": "scenario",
       "title": "A component run",
       "source": "src/command-scenarios.ts:632",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1130,14 +1130,15 @@
       },
       "result": [
         {
-          "name": "run",
-          "status": "error",
-          "error": "In test, /home/claude/trame/examples/reservations/out/local/reservations-api.ts was started, and the scenario did not say what it answers"
+          "name": "trame run runs the program it assembled",
+          "status": "passed"
+        },
+        {
+          "name": "It exits with the program's status, 3",
+          "status": "passed"
         }
       ],
-      "diagnostics": [
-        "error: Scenario failed (run): In test, /home/claude/trame/examples/reservations/out/local/reservations-api.ts was started, and the scenario did not say what it answers"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.DeclarationsPublished",
@@ -1467,7 +1468,7 @@
       "kind": "scenario",
       "title": "A command of a library the project chooses",
       "source": "src/command-scenarios.ts:1183",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1485,14 +1486,15 @@
       },
       "result": [
         {
-          "name": "run",
-          "status": "error",
-          "error": "In test, /home/claude/trame/examples/reservations/out/local/library-commands.ts was started, and the scenario did not say what it answers"
+          "name": "trame pull-request runs the library's command the example chose: its component assembled with that command alone, its program run in the engine's process with the rest of the line",
+          "status": "passed"
+        },
+        {
+          "name": "trame help lists pull-request, with the library's component that runs it",
+          "status": "passed"
         }
       ],
-      "diagnostics": [
-        "error: Scenario failed (run): In test, /home/claude/trame/examples/reservations/out/local/library-commands.ts was started, and the scenario did not say what it answers"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.LibraryReleased",
@@ -1815,7 +1817,7 @@
       "kind": "scenario",
       "title": "A command of the project",
       "source": "src/command-scenarios.ts:995",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1836,21 +1838,42 @@
       },
       "result": [
         {
-          "name": "run",
-          "status": "error",
-          "error": "In test, /home/claude/trame/examples/reservations/out/local/reservations-sdlc.ts was started, and the scenario did not say what it answers"
+          "name": "trame prepare-storage runs the example's command: its component assembled, its program run in the engine's process with the rest of the line",
+          "status": "passed"
+        },
+        {
+          "name": "trame help lists prepare-storage, with the component that runs it",
+          "status": "passed"
+        },
+        {
+          "name": "Were prepare-storage also a command of the engine, the project's would run instead, the engine's not",
+          "status": "passed"
+        },
+        {
+          "name": "trame audit, which the example does not replace: the dispatch answers no status, nothing runs, and the engine's answers",
+          "status": "passed"
+        },
+        {
+          "name": "trame summary, named like no command of the project, prints the view",
+          "status": "passed"
+        },
+        {
+          "name": "Were prepare-storage a command the engine keeps, the project's would never run: an error of the graph",
+          "status": "passed"
+        },
+        {
+          "name": "Were prepare-storage also the name of a view, the project's command would be asked first: only a command the engine keeps hides it",
+          "status": "passed"
         }
       ],
-      "diagnostics": [
-        "error: Scenario failed (run): In test, /home/claude/trame/examples/reservations/out/local/reservations-sdlc.ts was started, and the scenario did not say what it answers"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ProjectRepaired",
       "kind": "scenario",
       "title": "A project repaired",
       "source": "src/command-scenarios.ts:481",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1873,14 +1896,19 @@
       },
       "result": [
         {
-          "name": "run",
-          "status": "error",
-          "error": "In test, trame was started, and the scenario did not say what it answers"
+          "name": "It takes the libraries' compositions already: init writes nothing of what it takes",
+          "status": "passed"
+        },
+        {
+          "name": "In the example, which has its configuration and its goals, trame init writes only what it lacks: the guide for agents, the skill, the file that points to them",
+          "status": "passed"
+        },
+        {
+          "name": "Run a second time there, it writes nothing",
+          "status": "passed"
         }
       ],
-      "diagnostics": [
-        "error: Scenario failed (run): In test, trame was started, and the scenario did not say what it answers"
-      ]
+      "diagnostics": []
     },
     {
       "id": "command-scenarios.ProjectSamples",
@@ -2416,7 +2444,7 @@
       "kind": "function",
       "title": "The add-ons of a command the engine keeps",
       "source": "src/commands.ts:62",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -2648,7 +2676,7 @@
       "kind": "entry",
       "title": "A command of the project, or a view",
       "source": "src/commands.ts:513",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2865,7 +2893,7 @@
       "kind": "entry",
       "title": "Help",
       "source": "src/commands.ts:556",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2896,7 +2924,7 @@
       "kind": "entry",
       "title": "Start a project",
       "source": "src/commands.ts:470",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -3056,7 +3084,7 @@
       "kind": "function",
       "title": "The project's commands",
       "source": "src/commands.ts:50",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -3278,7 +3306,7 @@
       "kind": "function",
       "title": "Render a view",
       "source": "src/commands.ts:95",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -3301,7 +3329,7 @@
       "kind": "entry",
       "title": "Run a component",
       "source": "src/commands.ts:499",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -3377,7 +3405,7 @@
       "kind": "function",
       "title": "What a project takes, written",
       "source": "src/commands.ts:452",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -7747,7 +7775,7 @@
       "kind": "adr",
       "title": "Who acts is declared",
       "source": "src/principles.ts:473",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "An owner, a role's people and the evidence given were texts nobody checked: a typo made a new person, a team (trame) was no one in particular, and nothing could say that Claude acts for ghalaax, or a runner for whoever started it (C4).",
@@ -8146,7 +8174,7 @@
       "kind": "adr",
       "title": "A package is used by its name",
       "source": "src/principles.ts:397",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.",
@@ -8233,7 +8261,7 @@
       "kind": "adr",
       "title": "A version ships through the graph",
       "source": "src/principles.ts:454",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -12585,7 +12613,7 @@
       "kind": "shipment",
       "title": "Into the main branch",
       "source": "src/sdlc.ts:420",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -13391,10 +13419,6 @@
         "warning: To ship: The engine is unknown",
         "warning: To ship: The machine has what Trame needs is unknown",
         "warning: To ship: trame plan runs in the engine is unknown",
-        "warning: To ship: A project repaired is violated",
-        "warning: To ship: A command of a library the project chooses is violated",
-        "warning: To ship: A command of the project is violated",
-        "warning: To ship: A component run is violated",
         "warning: To ship: The candidate runs on the machine is unknown"
       ]
     },
@@ -13590,7 +13614,7 @@
       "kind": "shipment",
       "title": "The next generation",
       "source": "src/sdlc.ts:393",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -14403,15 +14427,9 @@
       "diagnostics": [
         "warning: To ship: The candidate engine is unknown",
         "warning: To ship: The graph page is unknown",
-        "warning: To ship: A package is used by its name is violated",
-        "warning: To ship: Who acts is declared is violated",
         "warning: To ship: The candidate plays the laws is unknown",
         "warning: To ship: The candidate runs on the machine is unknown",
-        "warning: To ship: The graph page opens is unknown",
-        "warning: To ship: A command of a library the project chooses is violated",
-        "warning: To ship: A command of the project is violated",
-        "warning: To ship: A project repaired is violated",
-        "warning: To ship: A component run is violated"
+        "warning: To ship: The graph page opens is unknown"
       ]
     },
     {

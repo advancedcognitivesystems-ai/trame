@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09",
+  "at": "2026-12-10",
   "nodes": [
     {
       "id": "commands.Build",
@@ -703,10 +703,10 @@
         "deps": {
           "coverage": "commands.Coverage",
           "owner": "scenarios.SmallOwner",
+          "sample": "scenarios.PageSample",
           "say": "commands.CommandWords",
           "exit": "std/system.ExitStatus",
-          "checks": "scenarios.ScenarioWords",
-          "counts": "std/algebra.Counts"
+          "checks": "scenarios.ScenarioWords"
         },
         "body": "(function)"
       }
@@ -1133,7 +1133,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1218,7 +1218,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1659,12 +1659,17 @@
     },
     {
       "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.TheSmallProjectServed",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
       "to": "scenarios.TheSmallProject",
       "kind": "verifies"
     },
     {
       "from": "scenarios.CoverageOfTheSmallProject",
-      "to": "scenarios.Test",
+      "to": "scenarios.Served",
       "kind": "env"
     },
     {
@@ -1675,6 +1680,11 @@
     {
       "from": "scenarios.CoverageOfTheSmallProject",
       "to": "scenarios.SmallOwner",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.CoverageOfTheSmallProject",
+      "to": "scenarios.PageSample",
       "kind": "deps"
     },
     {

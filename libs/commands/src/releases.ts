@@ -161,3 +161,16 @@ export const R0_8_0 = release({
   language: "shared",
   serves: [WrittenOnce],
 })
+
+/**
+ * Version 0.8.1
+ */
+export const R0_8_1 = release({
+  owner: "trame",
+  version: "0.8.1",
+  date: "2026-12-10",
+  what: "trame coverage's scenario starts no process: the small project, served, measures nothing and records nowhere, as an engine playing the library's scenarios in memory needs",
+  fingerprint: "9144aef1d8a9dd3e",
+  language: "shared",
+  serves: [WrittenOnce],
+})

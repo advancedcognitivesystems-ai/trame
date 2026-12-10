@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -530,7 +530,7 @@ Scenario · `ComponentAssembled` · **held**
 
 ### A component run
 
-Scenario · `ComponentRun` · **violated**
+Scenario · `ComponentRun` · **held**
 
 - Owner: trame
 - Parameters: { run: commands.Run, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, line: conventions.TrameCommands, samples: command-scenarios.AssemblySamples, data: command-scenarios.RunSamples, messages: messages.ScenarioMessages }
@@ -630,7 +630,7 @@ Scenario · `LawsTested` · **held**
 
 ### A command of a library the project chooses
 
-Scenario · `LibraryCommandRun` · **violated**
+Scenario · `LibraryCommandRun` · **held**
 
 - Owner: trame
 - Parameters: { byName: commands.CommandOrView, help: commands.Help, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.ProjectSamples, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
@@ -720,7 +720,7 @@ Scenario · `ProgramsGivenThePerson` · **held**
 
 ### A command of the project
 
-Scenario · `ProjectCommandRun` · **violated**
+Scenario · `ProjectCommandRun` · **held**
 
 - Owner: trame
 - Parameters: { byName: commands.CommandOrView, help: commands.Help, commands: commands.ProjectCommands, preparation: commands.Preparation, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.ProjectSamples, texts: std/algebra.Texts, said: messages.CommandMessages, messages: messages.ScenarioMessages }
@@ -730,7 +730,7 @@ Scenario · `ProjectCommandRun` · **violated**
 
 ### A project repaired
 
-Scenario · `ProjectRepaired` · **violated**
+Scenario · `ProjectRepaired` · **held**
 
 - Owner: trame
 - Parameters: { init: commands.Init, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, start: conventions.ProjectStart, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, messages: messages.ScenarioMessages, what: conventions.WhatAProjectTakes, layout: conventions.Layout, language: std/languages.TypeScript }
@@ -823,7 +823,7 @@ Architecture decision · `MeasureAsEvidence` · **held**
 
 ### The add-ons of a command the engine keeps
 
-Function · `AddOns` · **violated**
+Function · `AddOns` · **held**
 
 - Owner: trame
 - Parameters: { wiring: engine.Wiring, counts: std/algebra.Counts, messages: messages.CommandMessages }
@@ -886,7 +886,7 @@ Function · `Preparation` · **held**
 
 ### The project's commands
 
-Function · `ProjectCommands` · **violated**
+Function · `ProjectCommands` · **held**
 
 - Owner: trame
 - Parameters: { wiring: engine.Wiring, counts: std/algebra.Counts, messages: messages.CommandMessages }
@@ -912,7 +912,7 @@ Function · `ReferencesModule` · **held**
 
 ### Render a view
 
-Function · `RenderView` · **violated**
+Function · `RenderView` · **held**
 
 - Owner: trame
 - Parameters: { preparation: commands.Preparation, views: engine.Views, formats: std/tooling.AnswerFormats, refused: commands/commands.ViewRefused, terminal: architecture.Terminal, lineWords: std/tooling.LineWords }
@@ -921,7 +921,7 @@ Function · `RenderView` · **violated**
 
 ### What a project takes, written
 
-Function · `Taking` · **violated**
+Function · `Taking` · **held**
 
 - Owner: trame
 - Parameters: { what: conventions.WhatAProjectTakes, start: conventions.ProjectStart, layout: conventions.Layout, project: engine.Project, references: commands.ReferencesModule, refs: std/engine.ReferenceSyntax, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, block: std/typescript.ObjectBlock, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, list: std/typescript.InlineArray, messages: messages.CommandMessages, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes }
@@ -974,7 +974,7 @@ Entry point · `Audit` · **held**
 
 ### A command of the project, or a view
 
-Entry point · `CommandOrView` · **violated**
+Entry point · `CommandOrView` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
@@ -1018,7 +1018,7 @@ Entry point · `Examples` · **held**
 
 ### Help
 
-Entry point · `Help` · **violated**
+Entry point · `Help` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: help }
@@ -1029,7 +1029,7 @@ Entry point · `Help` · **violated**
 
 ### Start a project
 
-Entry point · `Init` · **violated**
+Entry point · `Init` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: init }
@@ -1095,7 +1095,7 @@ Entry point · `Release` · **held**
 
 ### Run a component
 
-Entry point · `Run` · **violated**
+Entry point · `Run` · **held**
 
 - Owner: trame
 - Trigger: { type: command, name: run }
@@ -2905,7 +2905,7 @@ Technical choice · `TsxRuns` · **held**
 
 ### Who acts is declared
 
-Architecture decision · `ActorsDeclared` · **violated**
+Architecture decision · `ActorsDeclared` · **held**
 
 - Decided by: trame
 - Context: An owner, a role's people and the evidence given were texts nobody checked: a typo made a new person, a team (trame) was no one in particular, and nothing could say that Claude acts for ghalaax, or a runner for whoever started it (C4).
@@ -3164,7 +3164,7 @@ Architecture decision · `OneWayToRead` · **held**
 
 ### A package is used by its name
 
-Architecture decision · `PackagesByName` · **violated**
+Architecture decision · `PackagesByName` · **held**
 
 - Decided by: trame
 - Context: Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.
@@ -3219,7 +3219,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **violated**
+Architecture decision · `ShippedThroughTheGraph` · **unknown**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -6377,7 +6377,7 @@ Check · `RepositoryRead` · **unknown**
 
 ### Into the main branch
 
-Shipment · `IntoMain` · **violated**
+Shipment · `IntoMain` · **unknown**
 
 - Owner: trame
 - Target: main
@@ -6388,7 +6388,7 @@ Shipment · `IntoMain` · **violated**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **violated**
+Shipment · `NextGeneration` · **unknown**
 
 - Owner: trame
 - Target: generation

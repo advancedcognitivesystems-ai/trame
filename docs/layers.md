@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 9 December 2026, ordered by distance to the goals.*
+*The graph in force on 10 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -66,7 +66,7 @@ flowchart TB
     n52["Bodies the reader is given<br/><small>Decision</small>"]:::neutral
     n53["The command line<br/><small>Scenario</small>"]:::held
     n54["A component assembled<br/><small>Scenario</small>"]:::held
-    n55["A component run<br/><small>Scenario</small>"]:::violated
+    n55["A component run<br/><small>Scenario</small>"]:::held
     n56["Declarations published<br/><small>Scenario</small>"]:::held
     n57["The doctor<br/><small>Scenario</small>"]:::held
     n58["The engine's API<br/><small>Scenario</small>"]:::held
@@ -76,7 +76,7 @@ flowchart TB
     n62["The examples of a project, met<br/><small>Scenario</small>"]:::held
     n63["A library carries kinds<br/><small>Scenario</small>"]:::held
     n64["The laws, tested by their command<br/><small>Scenario</small>"]:::held
-    n65["A command of a library the project chooses<br/><small>Scenario</small>"]:::violated
+    n65["A command of a library the project chooses<br/><small>Scenario</small>"]:::held
     n66["A library released<br/><small>Scenario</small>"]:::held
     n67["The manifest written<br/><small>Scenario</small>"]:::held
     n68["Measured on demand<br/><small>Scenario</small>"]:::held
@@ -87,8 +87,8 @@ flowchart TB
     n73["The page delivered<br/><small>Scenario</small>"]:::held
     n74["Who a program is given, in the scenarios<br/><small>Decision</small>"]:::neutral
     n75["A program given the person who ships<br/><small>Scenario</small>"]:::held
-    n76["A command of the project<br/><small>Scenario</small>"]:::violated
-    n77["A project repaired<br/><small>Scenario</small>"]:::violated
+    n76["A command of the project<br/><small>Scenario</small>"]:::held
+    n77["A project repaired<br/><small>Scenario</small>"]:::held
     n78["What the scenarios ask of those projects<br/><small>Decision</small>"]:::neutral
     n79["A project started<br/><small>Scenario</small>"]:::held
     n80["A published value changed<br/><small>Scenario</small>"]:::held
@@ -104,36 +104,36 @@ flowchart TB
     n90["Views asked of the example<br/><small>Decision</small>"]:::neutral
   end
   subgraph commands["Trame · Commands"]
-    n91["The add-ons of a command the engine keeps<br/><small>Function</small>"]:::violated
+    n91["The add-ons of a command the engine keeps<br/><small>Function</small>"]:::held
     n92["Advance<br/><small>Entry point</small>"]:::held
     n93["Amend<br/><small>Entry point</small>"]:::held
     n94["An amendment prepared<br/><small>Function</small>"]:::held
     n95["Assemble a component<br/><small>Entry point</small>"]:::held
     n96["Assembler<br/><small>Function</small>"]:::held
     n97["Audit the packages<br/><small>Entry point</small>"]:::held
-    n98["A command of the project, or a view<br/><small>Entry point</small>"]:::violated
+    n98["A command of the project, or a view<br/><small>Entry point</small>"]:::held
     n99["Deliver<br/><small>Entry point</small>"]:::held
     n100["Ask the machine<br/><small>Entry point</small>"]:::held
     n101["Evidence brought back<br/><small>Function</small>"]:::held
     n102["Evidence given<br/><small>Function</small>"]:::held
     n103["Rewriting an example<br/><small>Function</small>"]:::held
     n104["Examples<br/><small>Entry point</small>"]:::held
-    n105["Help<br/><small>Entry point</small>"]:::violated
-    n106["Start a project<br/><small>Entry point</small>"]:::violated
+    n105["Help<br/><small>Entry point</small>"]:::held
+    n106["Start a project<br/><small>Entry point</small>"]:::held
     n107["Measure what the scenarios run<br/><small>Entry point</small>"]:::held
     n108["What the scenarios run is measured on demand, and kept as evidence<br/><small>Architecture decision</small>"]:::held
     n109["Preparation<br/><small>Function</small>"]:::held
-    n110["The project's commands<br/><small>Function</small>"]:::violated
+    n110["The project's commands<br/><small>Function</small>"]:::held
     n111["The project's page<br/><small>Function</small>"]:::held
     n112["Publish<br/><small>Entry point</small>"]:::held
     n113["Record evidence<br/><small>Entry point</small>"]:::held
     n114["A module of references<br/><small>Function</small>"]:::held
     n115["Fill the registry<br/><small>Entry point</small>"]:::held
     n116["Release a version<br/><small>Entry point</small>"]:::held
-    n117["Render a view<br/><small>Function</small>"]:::violated
-    n118["Run a component<br/><small>Entry point</small>"]:::violated
+    n117["Render a view<br/><small>Function</small>"]:::held
+    n118["Run a component<br/><small>Entry point</small>"]:::held
     n119["Ship<br/><small>Entry point</small>"]:::held
-    n120["What a project takes, written<br/><small>Function</small>"]:::violated
+    n120["What a project takes, written<br/><small>Function</small>"]:::held
     n121["Test the laws<br/><small>Entry point</small>"]:::held
     n122["Upgrade<br/><small>Entry point</small>"]:::held
     n123["Write the manifest<br/><small>Entry point</small>"]:::held
@@ -363,7 +363,7 @@ flowchart TB
     n321["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::held
   end
   subgraph principles["Trame · Principles"]
-    n322["Who acts is declared<br/><small>Architecture decision</small>"]:::violated
+    n322["Who acts is declared<br/><small>Architecture decision</small>"]:::held
     n323["An amendment sits beside the value it changes<br/><small>Architecture decision</small>"]:::held
     n324["A change to a node is a claim<br/><small>Architecture decision</small>"]:::held
     n325["Trame runs the commands libraries offer<br/><small>Architecture decision</small>"]:::unknown
@@ -387,12 +387,12 @@ flowchart TB
     n343["A literal in a kind or a view is an error<br/><small>Architecture decision</small>"]:::held
     n344["One output for each reader<br/><small>Architecture decision</small>"]:::held
     n345["The traversal API is the only way to read the graph<br/><small>Architecture decision</small>"]:::held
-    n346["A package is used by its name<br/><small>Architecture decision</small>"]:::violated
+    n346["A package is used by its name<br/><small>Architecture decision</small>"]:::held
     n347["What a command does is played in memory first<br/><small>Architecture decision</small>"]:::held
     n348["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
     n349["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::unknown
     n350["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n351["A version ships through the graph<br/><small>Architecture decision</small>"]:::violated
+    n351["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
     n352["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
     n353["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
     n354["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
@@ -640,7 +640,7 @@ flowchart TB
     n586["What the scenario of the graph page shows<br/><small>Decision</small>"]:::neutral
     n587["What the graph page is asked<br/><small>Function</small>"]:::held
     n588["How a generation advances<br/><small>Decision</small>"]:::neutral
-    n589["Into the main branch<br/><small>Shipment</small>"]:::violated
+    n589["Into the main branch<br/><small>Shipment</small>"]:::unknown
     n590["The language serves what it says<br/><small>Obligation</small>"]:::neutral
     n591["The machine has what Trame needs<br/><small>Check</small>"]:::unknown
     n592["How the repository merges into main<br/><small>Decision</small>"]:::neutral
@@ -649,7 +649,7 @@ flowchart TB
     n595["Trame's maintainers<br/><small>Role</small>"]:::neutral
     n596["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
     n597["How a change merges<br/><small>Policy</small>"]:::neutral
-    n598["The next generation<br/><small>Shipment</small>"]:::violated
+    n598["The next generation<br/><small>Shipment</small>"]:::unknown
     n599["One site, made from the graphs<br/><small>Architecture decision</small>"]:::unknown
     n600["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
     n601["Open the graph page<br/><small>Entry point</small>"]:::held

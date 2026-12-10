@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 9 December 2026, ordered by distance to the goals.*
+*The graph in force on 10 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -89,14 +89,14 @@ flowchart TB
     n69["Its code verified<br/><small>Obligation</small>"]:::neutral
     n70["Its decisions applied<br/><small>Obligation</small>"]:::neutral
     n71["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n72["The next version<br/><small>Shipment</small>"]:::held
+    n72["The next version<br/><small>Shipment</small>"]:::unknown
     n73["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n74["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n75["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
     n76["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
     n77["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n78["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n79["The commands of every project<br/><small>Artefact</small>"]:::held
+    n79["The commands of every project<br/><small>Artefact</small>"]:::unknown
     n80["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Commands · What it takes"]
@@ -181,10 +181,12 @@ flowchart TB
   n39 -->|In| n62
   n39 -->|Serves| n25
   n40 -->|Verifies| n4
+  n40 -->|Verifies| n64
   n40 -->|Verifies| n63
-  n40 -->|In| n62
+  n40 -->|In| n57
   n40 -->|Depends on| n4
   n40 -->|Depends on| n59
+  n40 -->|Depends on| n48
   n40 -->|Depends on| n3
   n40 -->|Depends on| n56
   n41 -->|Verifies| n5
