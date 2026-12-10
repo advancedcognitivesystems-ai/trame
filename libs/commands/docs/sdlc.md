@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The pull requests' workflow](#PullRequestWorkflow) | trame |  |
-| warning | `shipment-awaits` | To ship: The pull requests' workflow is unknown | [The files that run it elsewhere](#RunnersWritten) | trame |  |
+| warning | `shipment-awaits` | To ship: The commands of every project is unknown | [The next version](#NextVersion) | trame |  |
+| warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The commands of every project](#TheLibrary) | trame |  |
 
 ## Decision
 
@@ -88,14 +88,14 @@ Context:
 
 ### The pull requests' workflow
 
-`PullRequestWorkflow` · `src/sdlc.ts:122` · status: **unknown**
+`PullRequestWorkflow` · `src/sdlc.ts:122` · status: **held**
 
 The workflow that checks a pull request on GitHub, written from the pipeline of the shipment it runs: it prepares the machine as the plan says, keeps GitHub from merging what people decided, then runs trame ship.
 
 - Path: `../../.github/workflows/commands-pull-request.yml`
 - Media type: `application/yaml`
 
-Built 8 December 2026 by claude, fingerprint `9d496930b1e2038943f3bdfbf4fc4647cb99986db5559f0b381df034a208de0c`.
+Built 10 December 2026 by claude, fingerprint `9d496930b1e2038943f3bdfbf4fc4647cb99986db5559f0b381df034a208de0c`.
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 26 November 2026, fingerprint `d7d014ce389398f6670d00b63264ad38f705db36b9581570644fa72da0043e9f`.
 
@@ -119,6 +119,8 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 7 December 2026, f
 
 Shipped by [The files that run it elsewhere](#RunnersWritten) 8 December 2026, fingerprint `9d496930b1e2038943f3bdfbf4fc4647cb99986db5559f0b381df034a208de0c`.
 
+Shipped by [The files that run it elsewhere](#RunnersWritten) 10 December 2026, fingerprint `9d496930b1e2038943f3bdfbf4fc4647cb99986db5559f0b381df034a208de0c`.
+
 - Owner: trame
 - Produced by: [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow)
 - Runs elsewhere: [The next version](#NextVersion)
@@ -129,7 +131,7 @@ Shipped by [The files that run it elsewhere](#RunnersWritten) 8 December 2026, f
 
 ### The commands of every project
 
-`TheLibrary` · `src/sdlc.ts:26` · status: **held**
+`TheLibrary` · `src/sdlc.ts:26` · status: **unknown**
 
 The library as its people write it: what a version freezes, and what projects import at that version.
 
@@ -173,7 +175,7 @@ Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `67ceb
 
 ### The next version
 
-`NextVersion` · `src/sdlc.ts:73` · status: **held**
+`NextVersion` · `src/sdlc.ts:73` · status: **unknown**
 
 A version of the commands, for the projects that import it: shipped by trame release, which freezes and publishes it once it holds.
 
@@ -181,7 +183,7 @@ A version of the commands, for the projects that import it: shipped by trame rel
 
 | Obligation | Status | Why |
 |---|---|---|
-| [The commands of every project](#TheLibrary) | **held** | shipped |
+| [The commands of every project](#TheLibrary) | **unknown** | shipped |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | **held** | [Its code verified](#CodeVerified), for [Build](commands.md#Build) |
 | [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild) | **held** | [Its code verified](#CodeVerified), for [Two builds compared](commands.md#BuildComparison) |
 | [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges) | **held** | [Its code verified](#CodeVerified), for [Two builds compared](commands.md#BuildComparison) |
@@ -208,7 +210,7 @@ Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion
 
 ### The files that run it elsewhere
 
-`RunnersWritten` · `src/sdlc.ts:136` · status: **unknown**
+`RunnersWritten` · `src/sdlc.ts:136` · status: **held**
 
 The workflow that checks each pull request, written by trame ship from the graph and kept in the repository where GitHub finds it; shipped again when the pipeline it runs changes.
 
@@ -216,9 +218,9 @@ The workflow that checks each pull request, written by trame ship from the graph
 
 | Obligation | Status | Why |
 |---|---|---|
-| [The pull requests' workflow](#PullRequestWorkflow) | **unknown** | shipped |
+| [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 8 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-08-36ea1463.json`.
+Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-10-f7a4ba36.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)
