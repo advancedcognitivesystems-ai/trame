@@ -202,7 +202,7 @@ export const Machine = pkg({
  * at the version it uses, by its path in the repository.
  */
 export const GenericCommands = pkg({
-  owner: "trame", packageName: "commands", version: "0.7.0", joins: "library", from: "path", at: "libs/commands/releases/0.7.0",
+  owner: "trame", packageName: "commands", version: "0.8.0", joins: "library", from: "path", at: "libs/commands/releases/0.8.0",
   serves: [SingleSource],
 })
 

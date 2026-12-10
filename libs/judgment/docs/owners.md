@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 8 December 2026, and what they own.*
+*What each person must decide, settle or watch on 9 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 88 |
+| trame | 0 | 0 | 5 | 88 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 1 node of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node never reaches what it must not](rules.md#NeverReaches) | trame |  |
 | warning | `rules-look-alike` | Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so | [A node reaches what it must](rules.md#Reaches) | trame |  |
 | warning | `shipment-awaits` | To ship: The judgment is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
@@ -115,4 +116,3 @@
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
 | warning | `not-connected-to-root` | Connected to no root (goal, architecture rule) | [What the platform may do](effects.md#PlatformEffects) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: Array.isArray(v) (src/code/seals/attribution.ts:10, never the way at line 10) | [Attribution](seals.md#Attribution) | to be assigned |  |

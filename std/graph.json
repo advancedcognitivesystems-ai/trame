@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "nodes": [
     {
       "id": "access.Anyone",
@@ -558,9 +558,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: x.weight <= zero (src/code/algorithms/seeded-draws.ts:44, never the way at line 44)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "algorithms.Sha256",
@@ -614,9 +612,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: run === undefined (src/code/commands/bring-back.ts:12, never the way at line 12), answer.records (src/code/commands/bring-back.ts:29, never the way at line 29), answer.dossiers (src/code/commands/bring-back.ts:30, never the way at line 30)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.BringingBackSettings",
@@ -713,9 +709,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: (req as CommandRequest).body?.options (src/code/commands/make-site.ts:11, never the way at line 11), (await run(g.dir, exporting, [engine.export, path(back(g.dir), page(g.at))])) !== exit.success (src/code/commands/make-site.ts:25, never the way at line 26), (await run(a.dir, shipping, [engine.ship, a.shipment, ...person])) !== exit.success (src/code/commands/make-site.ts:33, never the way at line 33), !files.exists(file) (src/code/commands/make-site.ts:35, never the way at line 35)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.MergePullRequest",
@@ -745,9 +739,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: named !== undefined && !Number.isInteger(named) (src/code/commands/merge-pull-request.ts:15, never the way at line 15), number === undefined (src/code/commands/merge-pull-request.ts:17, never the way at line 17), !read (src/code/commands/merge-pull-request.ts:19, never the way at line 19), runs === undefined (src/code/commands/merge-pull-request.ts:24, never the way at line 24), (await pulls.files(repository, number)) (src/code/commands/merge-pull-request.ts:32, never the way at line 32), !(await pulls.merge(repository, number, method)) (src/code/commands/merge-pull-request.ts:36, never the way at line 36), branch === read.head (src/code/commands/merge-pull-request.ts:38, never the way not written), (await branches.update(read.base)) (src/code/commands/merge-pull-request.ts:38, never the way at line 38)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.OpenPullRequest",
@@ -777,9 +769,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios do not run each way: play the case that takes the way left: !title (src/code/commands/open-pull-request.ts:11, never the way at line 11), changed === undefined (src/code/commands/open-pull-request.ts:18, never the way at line 18), description (src/code/commands/open-pull-request.ts:32, never the way not written), !made (src/code/commands/open-pull-request.ts:33, never the way at line 33), (await pulls.mergeOnceItHolds(repository, made.number, method)) (src/code/commands/open-pull-request.ts:38, never the way at line 38)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Propagate",
@@ -808,9 +798,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: at === undefined (src/code/commands/propagate.ts:14, never the way at line 14), !person (src/code/commands/propagate.ts:15, never the way at line 15), files.exists(described(p)) (src/code/commands/propagate.ts:20, never the way at line 20), text (src/code/commands/propagate.ts:23, never the way at line 23), (JSON.parse(text) as { libraries?: Record<string, unknown> }).libraries (src/code/commands/propagate.ts:23, never the way at line 23), needs.get(p.name) (src/code/commands/propagate.ts:28, never the way at line 28), (await run(p, writing, [engine.ship, p.runners, engine.by, person])) !== exit.success (src/code/commands/propagate.ts:54, never the way at line 54), (await run(p, building, [engine.build], p.day ? { [engine.today]: p.day } : undefined)) !== exit.success (src/code/commands/propagate.ts:57, never the way at line 58)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.PropagationSettings",
@@ -3686,10 +3674,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "157",
+        "version": "158",
         "joins": "language",
         "from": "path",
-        "at": "../generations/g157"
+        "at": "../generations/g158"
       },
       "diagnostics": []
     },
@@ -6008,9 +5996,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:766, never the way at line 766), known.get(number)?.head (src/repository.ts:766, never the way at line 766), !read?.open (src/repository.ts:769, never the way at line 769)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "repository.PullRequestsKept",
@@ -6080,9 +6066,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:423, never the way at line 423)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "repository.RepositoryKept",
@@ -6355,9 +6339,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: !handler (src/code/running/server-in-memory.ts:37, never the way at line 37), chunk !== undefined (src/code/running/server-in-memory.ts:54, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "running.ServerKept",
@@ -7892,6 +7874,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "commands/scenarios.CoverageOfTheSmallProject",
+            "via": "engine.ProjectCompiledHere",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "commands/scenarios.PayloadOfTheSmallProject",
             "via": "engine.ProjectCompiledHere",
             "obligation": "sdlc.FunctionsVerified"
@@ -8429,7 +8416,7 @@
       },
       "result": {
         "path": "src",
-        "code": "b9600fd6"
+        "code": "ca101dcb"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8783,9 +8770,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
-        "at": "../libs/commands/releases/0.7.0"
+        "at": "../libs/commands/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -9032,9 +9019,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: only !== undefined && counts.isEmpty(more) (src/code/tooling/answers-in-json.ts:21, never the way at line 21)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.BrowserInMemory",
@@ -9049,9 +9034,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: pages.get(path) (src/tooling.ts:479, never the way at line 479), page.elements[selector]?.count (src/tooling.ts:482, never the way at line 482)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.BrowserScripted",
@@ -9096,9 +9079,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 6 branches the scenarios do not run each way: play the case that takes the way left: trigger.type === TriggerType.command (src/code/tooling/command-line.ts:20, never the way at line 20), declared?.options (src/code/tooling/command-line.ts:21, never the way at line 21), option.takes (src/code/tooling/command-line.ts:44, never the way at line 44), rest.shift() (src/code/tooling/command-line.ts:44, never the way at line 44), option.takes && value !== true (src/code/tooling/command-line.ts:51, never the way not written), declared?.arguments (src/code/tooling/command-line.ts:53, never the way at line 53)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.CommandLines",
@@ -9123,9 +9104,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(body) (src/code/tooling/command-lines.ts:28, never the way not written), r.trigger.type !== TriggerType.command (src/code/tooling/command-lines.ts:30, never the way at line 30), (req.body as { args?: readonly string[] } | undefined)?.args (src/code/tooling/command-lines.ts:33, never the way at line 33), !isDocuments(answer.body) (src/code/tooling/command-lines.ts:38, never the way at line 38), values.isText(asked) (src/code/tooling/command-lines.ts:42, never the way at line 42)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.CommandsInTheEngine",
@@ -9187,9 +9166,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: files.get(path) (src/tooling.ts:252, never the way at line 252), files.get(from) (src/tooling.ts:254, never the way at line 254), files.get(path) (src/tooling.ts:255, never the way at line 255)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "tooling.FilesKept",
@@ -16442,6 +16419,11 @@
     },
     {
       "from": "taken.CommandsTaken",
+      "to": "commands/commands.Coverage",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
       "to": "tooling.CommandsInTheEngine",
       "kind": "chooses"
     },
@@ -17449,5 +17431,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "17 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

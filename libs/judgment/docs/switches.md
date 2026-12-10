@@ -1,6 +1,6 @@
 # Switches
 
-*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 8 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
+*Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 9 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
 > **29 branches in 12 bodies; 0 strategies hidden**
 
@@ -32,4 +32,4 @@ What the body receives, or what a port answers with it: the product's data
 | [A node reaches what it must](rules.md#Reaches) | 1 | 0 |
 | [Effects a node may not have](rules.md#WithoutEffects) | 3 | 0 |
 | [Words of a vocabulary](rules.md#WordsOf) | 6 | 0 |
-| [Attribution](seals.md#Attribution) | 2 | 1 |
+| [Attribution](seals.md#Attribution) | 2 | 0 |

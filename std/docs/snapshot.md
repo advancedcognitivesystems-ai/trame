@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Standard library · Access
 
@@ -899,10 +899,10 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 157
+- Version: 158
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../generations/g157
+- Its path: ../generations/g158
 - Serves: Ports of the platform, realized once
 
 ### The people of the repository
@@ -2938,9 +2938,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.7.0
+- Its path: ../libs/commands/releases/0.8.0
 - Serves: Ports of the platform, realized once
 
 ### documents

@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 8 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Machine · Questions
 
@@ -91,9 +91,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 157
+- Version: 158
 - How it joins the graph: language
-- Its path: ../../generations/g157
+- Its path: ../../generations/g158
 - Serves: The machine is asked once
 
 ### The people of the repository
@@ -248,9 +248,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
-- Its path: ../commands/releases/0.7.0
+- Its path: ../commands/releases/0.8.0
 - Serves: The machine is asked once
 
 ### documents

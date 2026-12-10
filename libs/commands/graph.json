@@ -738,6 +738,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_8_0",
+      "kind": "release",
+      "title": "Version 0.8.0",
+      "source": "src/releases.ts:155",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.0",
+        "date": "2026-12-09",
+        "what": "trame coverage: what the scenarios run, measured by the engine in a process of its own and recorded as evidence every build reads (on g158)",
+        "fingerprint": "35b17b6fa85cf347",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
@@ -1391,7 +1406,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:73",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1553,9 +1568,7 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The commands of every project is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1665,7 +1678,7 @@
       "kind": "artifact",
       "title": "The commands of every project",
       "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1675,9 +1688,7 @@
         "path": "src",
         "code": "03b517ff"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2513,6 +2524,11 @@
     },
     {
       "from": "releases.R0_7_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_0",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },

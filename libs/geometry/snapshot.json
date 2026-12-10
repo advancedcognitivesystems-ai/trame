@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08",
+  "at": "2026-12-09",
   "nodes": [
     {
       "id": "angles.Angle",
@@ -56,7 +56,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "157",
+        "version": "158",
         "joins": "language",
         "from": "registry"
       }
@@ -192,7 +192,7 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "commands",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "registry"
       }

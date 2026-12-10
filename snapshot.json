@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-30",
+  "at": "2026-12-09",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -911,7 +911,7 @@
       "id": "command-scenarios.ComponentRun",
       "kind": "scenario",
       "title": "A component run",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1117,7 +1117,7 @@
       "id": "command-scenarios.LibraryCommandRun",
       "kind": "scenario",
       "title": "A command of a library the project chooses",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1350,7 +1350,7 @@
       "id": "command-scenarios.ProjectCommandRun",
       "kind": "scenario",
       "title": "A command of the project",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1374,7 +1374,7 @@
       "id": "command-scenarios.ProjectRepaired",
       "kind": "scenario",
       "title": "A project repaired",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1777,7 +1777,7 @@
       "id": "commands.AddOns",
       "kind": "function",
       "title": "The add-ons of a command the engine keeps",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -1995,7 +1995,7 @@
       "id": "commands.CommandOrView",
       "kind": "entry",
       "title": "A command of the project, or a view",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2198,7 +2198,7 @@
       "id": "commands.Help",
       "kind": "entry",
       "title": "Help",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2227,7 +2227,7 @@
       "id": "commands.Init",
       "kind": "entry",
       "title": "Start a project",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2379,7 +2379,7 @@
       "id": "commands.ProjectCommands",
       "kind": "function",
       "title": "The project's commands",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -2587,7 +2587,7 @@
       "id": "commands.RenderView",
       "kind": "function",
       "title": "Render a view",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -2608,7 +2608,7 @@
       "id": "commands.Run",
       "kind": "entry",
       "title": "Run a component",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "trigger": {
@@ -2680,7 +2680,7 @@
       "id": "commands.Taking",
       "kind": "function",
       "title": "What a project takes, written",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5135,7 +5135,7 @@
       "id": "packages.BashGrammar",
       "kind": "package",
       "title": "Grammar of Bash",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -5207,10 +5207,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.7.0"
+        "at": "libs/commands/releases/0.8.0"
       }
     },
     {
@@ -5426,7 +5426,7 @@
       "id": "packages.YamlGrammar",
       "kind": "package",
       "title": "Grammar of YAML",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -6304,7 +6304,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -6382,7 +6382,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6398,7 +6398,7 @@
       "id": "principles.ActorsDeclared",
       "kind": "adr",
       "title": "Who acts is declared",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "An owner, a role's people and the evidence given were texts nobody checked: a typo made a new person, a team (trame) was no one in particular, and nothing could say that Claude acts for ghalaax, or a runner for whoever started it (C4).",
@@ -6740,7 +6740,7 @@
       "id": "principles.PackagesByName",
       "kind": "adr",
       "title": "A package is used by its name",
-      "status": "held",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.",
@@ -6814,7 +6814,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -8018,6 +8018,21 @@
         "fingerprint": "b5f60386c6ed6b94",
         "language": "shared",
         "archive": "9cd4ba24e3080334",
+        "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G158",
+      "kind": "release",
+      "title": "Generation 158",
+      "fields": {
+        "owner": "trame",
+        "version": "g158",
+        "date": "2026-12-09",
+        "what": "A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one",
+        "fingerprint": "fba7bdbdd023c482",
+        "language": "shared",
+        "archive": "81bee72845596f1c",
         "differences": "differences.diff"
       }
     },
@@ -9820,10 +9835,7 @@
       "title": "Expected differences on the example",
       "fields": {
         "owner": "trame",
-        "value": {
-          "graph.json": "g158: a build measures nothing; the example's code awaits a measure (coverage-awaited) where g157 measured it at each build",
-          "snapshot.json": "g158: the same, in the snapshot"
-        }
+        "value": {}
       }
     },
     {
@@ -10427,7 +10439,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "status": "unknown",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -10469,6 +10481,7 @@
             "commands",
             "documents",
             "judgment",
+            "access",
             "reservations",
             "poselia"
           ],
@@ -10477,7 +10490,7 @@
           "method": "merge",
           "autoMerge": true,
           "deletesMerged": true,
-          "pages": false
+          "pages": true
         },
         "rejected": {
           "Squashed": "a branch would merge as one commit, and the generations it advances are each a commit",
@@ -10539,7 +10552,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "violated",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -10875,6 +10888,11 @@
             "runners": "RunnersWritten"
           },
           {
+            "name": "access",
+            "dir": "libs/access",
+            "runners": "RunnersWritten"
+          },
+          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -11078,6 +11096,7 @@
             "libs/judgment",
             "libs/commands",
             "libs/documents",
+            "libs/access",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -20628,6 +20647,16 @@
     {
       "from": "releases.G157",
       "to": "releases.G156",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G158",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G158",
+      "to": "releases.G157",
       "kind": "assembledBy"
     },
     {

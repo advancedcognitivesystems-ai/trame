@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -530,7 +530,7 @@ Scenario · `ComponentAssembled` · **held**
 
 ### A component run
 
-Scenario · `ComponentRun` · **held**
+Scenario · `ComponentRun` · **violated**
 
 - Owner: trame
 - Parameters: { run: commands.Run, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, line: conventions.TrameCommands, samples: command-scenarios.AssemblySamples, data: command-scenarios.RunSamples, messages: messages.ScenarioMessages }
@@ -630,7 +630,7 @@ Scenario · `LawsTested` · **held**
 
 ### A command of a library the project chooses
 
-Scenario · `LibraryCommandRun` · **held**
+Scenario · `LibraryCommandRun` · **violated**
 
 - Owner: trame
 - Parameters: { byName: commands.CommandOrView, help: commands.Help, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.ProjectSamples, texts: std/algebra.Texts, messages: messages.ScenarioMessages }
@@ -720,7 +720,7 @@ Scenario · `ProgramsGivenThePerson` · **held**
 
 ### A command of the project
 
-Scenario · `ProjectCommandRun` · **held**
+Scenario · `ProjectCommandRun` · **violated**
 
 - Owner: trame
 - Parameters: { byName: commands.CommandOrView, help: commands.Help, commands: commands.ProjectCommands, preparation: commands.Preparation, processLog: architecture.ProcessLog, terminalLog: architecture.TerminalLog, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, samples: command-scenarios.ProjectSamples, texts: std/algebra.Texts, said: messages.CommandMessages, messages: messages.ScenarioMessages }
@@ -730,7 +730,7 @@ Scenario · `ProjectCommandRun` · **held**
 
 ### A project repaired
 
-Scenario · `ProjectRepaired` · **held**
+Scenario · `ProjectRepaired` · **violated**
 
 - Owner: trame
 - Parameters: { init: commands.Init, processLog: architecture.ProcessLog, writeLog: architecture.WriteLog, currentProcess: architecture.Process, paths: architecture.Paths, start: conventions.ProjectStart, samples: command-scenarios.ProjectSamples, line: conventions.TrameCommands, exitStatus: std/system.ExitStatus, texts: std/algebra.Texts, messages: messages.ScenarioMessages, what: conventions.WhatAProjectTakes, layout: conventions.Layout, language: std/languages.TypeScript }
@@ -823,7 +823,7 @@ Architecture decision · `MeasureAsEvidence` · **held**
 
 ### The add-ons of a command the engine keeps
 
-Function · `AddOns` · **held**
+Function · `AddOns` · **violated**
 
 - Owner: trame
 - Parameters: { wiring: engine.Wiring, counts: std/algebra.Counts, messages: messages.CommandMessages }
@@ -886,7 +886,7 @@ Function · `Preparation` · **held**
 
 ### The project's commands
 
-Function · `ProjectCommands` · **held**
+Function · `ProjectCommands` · **violated**
 
 - Owner: trame
 - Parameters: { wiring: engine.Wiring, counts: std/algebra.Counts, messages: messages.CommandMessages }
@@ -912,7 +912,7 @@ Function · `ReferencesModule` · **held**
 
 ### Render a view
 
-Function · `RenderView` · **held**
+Function · `RenderView` · **violated**
 
 - Owner: trame
 - Parameters: { preparation: commands.Preparation, views: engine.Views, formats: std/tooling.AnswerFormats, refused: commands/commands.ViewRefused, terminal: architecture.Terminal, lineWords: std/tooling.LineWords }
@@ -921,7 +921,7 @@ Function · `RenderView` · **held**
 
 ### What a project takes, written
 
-Function · `Taking` · **held**
+Function · `Taking` · **violated**
 
 - Owner: trame
 - Parameters: { what: conventions.WhatAProjectTakes, start: conventions.ProjectStart, layout: conventions.Layout, project: engine.Project, references: commands.ReferencesModule, refs: std/engine.ReferenceSyntax, specifiers: std/system.NodeModuleSpecifiers, reading: architecture.FileReading, paths: architecture.Paths, encodings: std/system.NodeEncodings, file: std/text.TextFile, json: std/text.JsonFormatting, language: std/languages.TypeScript, syntax: std/typescript.TypeScriptSyntax, title: std/typescript.ModuleTitle, doc: std/typescript.DocBlock, exported: std/typescript.ExportDeclaration, constant: std/typescript.ConstDeclaration, call: std/typescript.Call, object: std/typescript.ObjectLiteral, block: std/typescript.ObjectBlock, property: std/typescript.Property, text: std/typescript.StringLiteral, imports: std/typescript.NamedImport, list: std/typescript.InlineArray, messages: messages.CommandMessages, texts: std/algebra.Texts, counts: std/algebra.Counts, values: std/algebra.ValueTypes }
@@ -974,7 +974,7 @@ Entry point · `Audit` · **held**
 
 ### A command of the project, or a view
 
-Entry point · `CommandOrView` · **held**
+Entry point · `CommandOrView` · **violated**
 
 - Owner: trame
 - Trigger: { type: command, name: * }
@@ -1018,7 +1018,7 @@ Entry point · `Examples` · **held**
 
 ### Help
 
-Entry point · `Help` · **held**
+Entry point · `Help` · **violated**
 
 - Owner: trame
 - Trigger: { type: command, name: help }
@@ -1029,7 +1029,7 @@ Entry point · `Help` · **held**
 
 ### Start a project
 
-Entry point · `Init` · **held**
+Entry point · `Init` · **violated**
 
 - Owner: trame
 - Trigger: { type: command, name: init }
@@ -1095,7 +1095,7 @@ Entry point · `Release` · **held**
 
 ### Run a component
 
-Entry point · `Run` · **held**
+Entry point · `Run` · **violated**
 
 - Owner: trame
 - Trigger: { type: command, name: run }
@@ -2139,7 +2139,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **unknown**
+Package · `BashGrammar` · **held**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -2197,10 +2197,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.7.0
+- Version: 0.8.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.7.0
+- Its path: libs/commands/releases/0.8.0
 - Serves: A single source of truth
 
 ### Grammar of HCL
@@ -2327,7 +2327,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **unknown**
+Package · `YamlGrammar` · **held**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2713,7 +2713,7 @@ Implementation · `V8Coverage` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **unknown**
+Implementation · `WebTreeSitter` · **held**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2880,7 +2880,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **unknown**
+Technical choice · `TreeSitterReads` · **held**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -2905,7 +2905,7 @@ Technical choice · `TsxRuns` · **held**
 
 ### Who acts is declared
 
-Architecture decision · `ActorsDeclared` · **held**
+Architecture decision · `ActorsDeclared` · **violated**
 
 - Decided by: trame
 - Context: An owner, a role's people and the evidence given were texts nobody checked: a typo made a new person, a team (trame) was no one in particular, and nothing could say that Claude acts for ghalaax, or a runner for whoever started it (C4).
@@ -3164,7 +3164,7 @@ Architecture decision · `OneWayToRead` · **held**
 
 ### A package is used by its name
 
-Architecture decision · `PackagesByName` · **held**
+Architecture decision · `PackagesByName` · **violated**
 
 - Decided by: trame
 - Context: Projects lived inside Trame's repository and reached its language by relative paths (../../kinds, ../../../trame/kernel): none could move out, a release had to write its imports again, and nothing in a project said which generation's language it was written in.
@@ -3219,7 +3219,7 @@ Architecture decision · `SdlcWithStdTooling` · **unknown**
 
 ### A version ships through the graph
 
-Architecture decision · `ShippedThroughTheGraph` · **unknown**
+Architecture decision · `ShippedThroughTheGraph` · **violated**
 
 - Decided by: trame
 - Context: Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.
@@ -4293,6 +4293,21 @@ Release · `G157`
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
 - Assembled by: Generation 156
+
+### Generation 158
+
+Release · `G158`
+
+- Released by: trame
+- Version: g158
+- Released on: 2026-12-09
+- What changes: A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one
+- Fingerprint: fba7bdbdd023c482
+- Language: shared
+- Language archived: 81bee72845596f1c
+- Accepted differences: differences.diff
+- Releases: Trame on the command line
+- Assembled by: Generation 157
 
 ### Generation 16
 
@@ -5708,7 +5723,7 @@ Decision · `ExampleShape`
 Decision · `ExpectedDifferences`
 
 - Decided by: trame
-- Value: { graph.json: g158: a build measures nothing; the example's code awaits a measure (coverage-awaited) where g157 measured it at each build, snapshot.json: g158: the same, in the snapshot }
+- Value: {  }
 
 ### The names the sample add-ons give, and the order a choice gives them in: the second first.
 
@@ -5929,7 +5944,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: false }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on
@@ -5953,7 +5968,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -5968,7 +5983,7 @@ Decision · `RepositoryScenarioData`
 Decision · `SiteOnGitHub`
 
 - Decided by: trame
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, examples/reservations, apps/poselia }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, examples/reservations, apps/poselia }
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
 
 ### What the repository's site holds
@@ -6362,7 +6377,7 @@ Check · `RepositoryRead` · **unknown**
 
 ### Into the main branch
 
-Shipment · `IntoMain` · **unknown**
+Shipment · `IntoMain` · **violated**
 
 - Owner: trame
 - Target: main
@@ -6373,7 +6388,7 @@ Shipment · `IntoMain` · **unknown**
 
 ### The next generation
 
-Shipment · `NextGeneration` · **unknown**
+Shipment · `NextGeneration` · **violated**
 
 - Owner: trame
 - Target: generation

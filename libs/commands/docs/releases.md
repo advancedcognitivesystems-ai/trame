@@ -181,3 +181,19 @@ trame dev records the evidence the page gives, through the engine's API (g146), 
 
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
+<a id="R0_8_0"></a>
+
+### Version 0.8.0
+
+`R0_8_0` · `src/releases.ts:155`
+
+trame coverage: what the scenarios run, measured by the engine in a process of its own and recorded as evidence every build reads (on g158)
+
+- Version: `0.8.0`
+- Released on: 9 December 2026
+- Fingerprint: `35b17b6fa85cf347`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)

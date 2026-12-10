@@ -1,0 +1,388 @@
+{
+  "shipment": "sdlc.RunnersWritten",
+  "title": "The files that run it elsewhere",
+  "target": "repository",
+  "at": "2026-12-09",
+  "by": "claude",
+  "signature": "attribution",
+  "artifacts": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "path": "../../.github/workflows/machine-pull-request.yml",
+      "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-25",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "204500887a4c33c3",
+          "seal": "f398a69cfec198244fffab1a4a7aef79c045d8515a11a809b0905c988d42aef8"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-25",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "139ae96304b269873fcec29337515cbeb950a15b06ec09bcb59baeccc3ad5664"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-26",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "203a6308a3ce37b3",
+          "seal": "2be178f196738f1f447e08ddc69c59e0807a68cab51a671971c1045ffdcf5efa"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-26",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "ac422f0fb24b090de42808f8e1d5fcaa63f74260b787256a10fa872ba61b60ab"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-27",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "cbca529b66a70907",
+          "seal": "061c26b8075610a674a9214d5a9c87ad4c397e7ba96f71408df8eda98dd774d0"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-27",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "5a99dd2c0fef73ee1c0537ee66629759a274d517f0a5061d1d8a4553fc8c8d19"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-28",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "889a0a7d9666a004",
+          "seal": "2f5219b694a51b5f92291907cc488c6f57869d2d30df1a227852f8c97e770971"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-28",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "37be7bf8ca85bb5989b285d0c234fa1efaa908dab771a4d3a0f3b727d2312ca5"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-29",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "38ce4883eb1505f5",
+          "seal": "48fb0583a30236ceb53a93644bf9b45517abc685cb059462ae5774d06ddbfaba"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-29",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "40720271754b516e1ef23add62241e9a85b9c352259e10bbe04b4e1dae44576b"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-30",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "315b166e5b271d61",
+          "seal": "58c601fec77479d8a3a0ab5acb4d3cf7d9b130857616fd364a40d2fa37d40d98"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-11-30",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "ed936cf47d94f833ebf6c0b8fb1a0724f102b8062151fd3eabbfc9caa0e44d88"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-01",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "4a5f2cbf",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "315b166e5b271d61",
+          "seal": "0f2dae3309cf01bcb49c328b21d46a15f3b63f798f52d43f541e1f69354ee092"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-01",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "ad2cd843",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "f205db31d37d1b1f",
+          "seal": "f2e88b9636a4569beb3fd8771efd82c3c09aad327d54fa41852d0b88d970d71e"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-01",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "2977cad25b75125d05385aa36402fad76fc46a017fc55ebaeaac07f3fa355b59"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-04",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "ad2cd843",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "09e292b699f6f01b",
+          "seal": "a2989ced99b76724e6d94c1c3d8233c837c9ece60490b675db8ac41c0750fb61"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-04",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "dbaa8f52fe54de26ce450d5f8e4d878b9268e7d12e5b929dc6b7af8a5d01ad95"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "ad2cd843",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "f1ba55a6a7764ee4",
+          "seal": "43a993fe2c03ab8afb2a371f740e750ef25d4e7fac299587b6825084c6c63651"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "code": "48b5215a",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "5fa6810d9b275d36",
+          "seal": "9a3c2ac7eb5a69578b3afcc5c632cdb06ed0b6cb689b164980128970f0ff8178"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "7529bd26370dcbad059df854256eecc4e2bbda31226e4308bde7796ff0c07170",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "cce2fa0308df8c8161ce483ed65b747776e78e0940b1c257f182ee1069aa0fa0"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "7c819b3f",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "5fa6810d9b275d36",
+          "seal": "8b8048fe5e141402c8cbff1b28a7a1d3a41bca68fb2928f3301a4892b7f946e4"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "901ca212",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "93863e8e1b2b8aa1",
+          "seal": "4eee72a3928a11c3a0c6bd32906b5ee731e243faf35b4b431322fd3a9597e3f7"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "a7c8b768",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "548454c1d85a933f",
+          "seal": "cacb6c184d577b458544fc603f5eece3ccaefbde06d70d44048cbbb7cb7423e7"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-05",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "f1e480a055211a7983b0b98bf40f3dd4251c3d15611df47a750fa80021ec0143"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-06",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "a7c8b768",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "27a4802504e6fd81",
+          "seal": "ff4ae33cd7572e5fb2dbd7b280c0f8950b811e10726a69b40f12c53c50941b56"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-06",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "f5b2d51f45df2398fda65fcb0941effb3f62ff913cd2660fa89cf9a6b3dd98b7"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-07",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "a7c8b768",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "9a44993dd72679f7",
+          "seal": "3137d6376ba329b38cb724260f934a049dcbf7f434b33bb0cb0cbd9ae30af636"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-07",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "7bcc766fa492a1eaf83cc3e588b261aa3791ea6b79041b1934b0698f8649979e"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-08",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "113de07c",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "da367cc012199e59",
+          "seal": "71300d1a06ec500eaaba71a7325a29b313fb765b518db3dcdf78e97b90fbba9a"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-08",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "562bc9b1cb8c816a1b03e9a99a3c56f5927b8fb048447d8cf34410b7ae15a317"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-09",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "62a62b835bd608dd11316007f81155f34069549e251def2adca174a1ade74c22",
+          "code": "113de07c",
+          "by": "claude",
+          "signature": "attribution",
+          "engine": "e7cdb10ad078e8f1",
+          "seal": "b9dac50e8d82eb3c0379c6487baa10ef23b1e960232d2164a5d4b64c59a7f93c"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

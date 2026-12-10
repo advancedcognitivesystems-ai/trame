@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -178,9 +178,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "157",
+        "version": "158",
         "joins": "language",
-        "at": "../../generations/g157"
+        "at": "../../generations/g158"
       },
       "diagnostics": []
     },
@@ -422,7 +422,7 @@
       },
       "result": {
         "path": "src",
-        "code": "bf75c90d"
+        "code": "99cae7b4"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -456,9 +456,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "joins": "library",
-        "at": "../commands/releases/0.7.0"
+        "at": "../commands/releases/0.8.0"
       },
       "diagnostics": []
     },
@@ -806,6 +806,11 @@
     {
       "from": "taken.CommandsTaken",
       "to": "commands/commands.Dev",
+      "kind": "chooses"
+    },
+    {
+      "from": "taken.CommandsTaken",
+      "to": "commands/commands.Coverage",
       "kind": "chooses"
     },
     {

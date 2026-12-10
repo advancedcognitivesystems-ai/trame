@@ -404,6 +404,18 @@ Release · `R0_7_0`
 - Language: shared
 - Serves: Commands every project runs, written once
 
+### Version 0.8.0
+
+Release · `R0_8_0`
+
+- Released by: trame
+- Version: 0.8.0
+- Released on: 2026-12-09
+- What changes: trame coverage: what the scenarios run, measured by the engine in a process of its own and recorded as evidence every build reads (on g158)
+- Fingerprint: 35b17b6fa85cf347
+- Language: shared
+- Serves: Commands every project runs, written once
+
 ## Commands · Scenarios
 
 ### The small project's page
@@ -716,7 +728,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -724,7 +736,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

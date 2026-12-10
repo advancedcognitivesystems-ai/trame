@@ -11,7 +11,7 @@ import { RunsElsewhere } from "./product"
  * repository.
  */
 export const Language = pkg({
-  owner: "trame", packageName: "trame", version: "157", joins: "language", from: "path", at: "../generations/g157",
+  owner: "trame", packageName: "trame", version: "158", joins: "language", from: "path", at: "../generations/g158",
   serves: [RunsElsewhere],
 })
 

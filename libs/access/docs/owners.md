@@ -1,10 +1,10 @@
 # Owners
 
-*What each person must decide, settle or watch on 8 December 2026, and what they own.*
+*What each person must decide, settle or watch on 9 December 2026, and what they own.*
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 106 |
+| trame | 0 | 0 | 4 | 106 |
 
 <a id="trame"></a>
 
@@ -12,6 +12,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
+| warning | `coverage-awaited` | 12 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it | evidence | trame |  |
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](admission.md#Guarding) | trame |  |
 | warning | `shipment-awaits` | To ship: The library of access is unknown | [The next version](sdlc.md#NextVersion) | trame |  |
 | warning | `artifact-stale` | Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again | [The library of access](sdlc.md#TheLibrary) | trame |  |
@@ -126,15 +127,3 @@
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | Architecture decision | **held** |
 | [What the admission says](words.md#AccessWords) | Message catalog |  |
 | [The language of the library's words](words.md#WordsLanguage) | Decision |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:45, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:49, never the way not written), had (src/code/accounts-as-records.ts:49, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:53, never the way not written) | [Accounts as records](accounts.md#AccountsAsRecords) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name \|\| salt === undefined \|\| hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:56, never the way at line 56), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:63, never the way at line 63) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64) | [Deny overrides](combining.md#DenyOverrides) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) \|\| (errorP && (errorD \|\| denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88) | [Permit overrides](combining.md#PermitOverrides) | to be assigned |  |
-| warning | `branch-untested` | 7 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:16, never the way at line 16), !header \|\| !claims \|\| header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:29, never the way at line 29), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:35, never the way at line 35), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:35, never run), (starts !== undefined && starts > now) \|\| !values.isText(person) (src/code/by-provider.ts:41, never the way at line 41), settings.roles === undefined (src/code/by-provider.ts:42, never the way at line 42), Array.isArray(roles) (src/code/by-provider.ts:43, never the way at line 43) | [Identified by the provider](provider.md#ByProvider) | to be assigned |  |
-| warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset \|\| !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written) | [Relations checked here](relations.md#RelationsHere) | to be assigned |  |
