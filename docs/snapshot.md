@@ -2197,10 +2197,10 @@ Package · `GenericCommands`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.0
+- Version: 0.8.1
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/commands/releases/0.8.0
+- Its path: libs/commands/releases/0.8.1
 - Serves: A single source of truth
 
 ### Grammar of HCL

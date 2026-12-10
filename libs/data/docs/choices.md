@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 9 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 10 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **7 technical choices for 33 ports, in 5 environments**
 

@@ -48,10 +48,10 @@ An amendment written by trame amend or from the page is recorded where the proje
 | [Test](#Test) | [Amendments in place](platform.md#InPlaceSources) | [Amendments go in the sources](platform.md#AmendmentsInPlace) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -88,10 +88,10 @@ Gathers the page's program and what it imports into a single module for the brow
 | [Test](#Test) | [esbuild](platform.md#Esbuild) | [esbuild bundles the page's program](platform.md#EsbuildBundles) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -130,10 +130,10 @@ Decides 1 branch of the code:
 | [Test](#Test) | [Stopped clock](platform.md#StoppedClock) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -175,10 +175,10 @@ A piece of work (a scenario played) run alone and measured: how many times the c
 | [Test](#Test) | [V8's coverage](platform.md#V8Coverage) | [What the scenarios run is measured by V8](platform.md#MeasuredByV8) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -234,10 +234,10 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](#Test) | [Command line](platform.md#NodeCommandLine) | [NodePlatform](platform.md#NodePlatform) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -272,10 +272,10 @@ Exposes Trame's commands: reads the arguments, calls the command, exits with its
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -380,10 +380,10 @@ Copies, links, removes and compares files and directories: what an advance does 
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -424,10 +424,10 @@ Decides 3 branches of the code:
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -462,10 +462,10 @@ Decides 3 branches of the code:
 | [Test](#Test) | [SHA-256 hashes](platform.md#NodeHashing) | [NodePlatform](platform.md#NodePlatform) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -506,10 +506,10 @@ What a computation found, kept under its key while the process runs. Asked again
 | [Test](#Test) | [Results kept in the process](platform.md#ResultsInTheProcess) | [NodePlatform](platform.md#NodePlatform) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -549,10 +549,10 @@ What a run found (a scenario played), kept under the fingerprint of what it ran:
 | [Test](#Test) | [The runs of a project](engine.md#ProjectRuns) | [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -614,10 +614,10 @@ Runs a module of the graph, of a kind or of a view, and reads what it exports.
 | [Test](#Test) | [tsx loader](platform.md#TsxLoader) | [tsx runs TypeScript](platform.md#TsxRuns) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -654,10 +654,10 @@ Installs the packages a project's manifest names and keeps its lockfile with the
 | [Test](#Test) | [No installer in test](platform.md#NoInstallsInTest) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -694,10 +694,10 @@ What the registry says of the packages a project installs: their known vulnerabi
 | [Test](#Test) | [No registry in test](platform.md#NoReportsInTest) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -734,10 +734,10 @@ Computations on file paths, without touching the files.
 | [Test](#Test) | [Node paths](platform.md#NodePaths) | [NodePlatform](platform.md#NodePlatform) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -851,10 +851,10 @@ The registry of nodes and kinds, and the tooling of frozen programs: what the la
 | [Test](#Test) | [Trame's prelude](platform.md#TramePrelude) | [The engine's own files sit beside its code](platform.md#EngineFilesBesideCode) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -957,10 +957,10 @@ The current directory, the environment, and starting other processes.
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1002,10 +1002,10 @@ In a scenario: where the next commands run, what the programs started answer, an
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1041,10 +1041,10 @@ Runs another engine (a frozen generation, a candidate) and reads what it prints.
 | [Test](#Test) | [Example process](platform.md#ExampleProcess) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1085,10 +1085,10 @@ The runs of a project under their keys: in the process (the scenarios of the sce
 | [Test](#Test) | [Runs kept in the process](platform.md#RunsInTheProcess) | [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1129,10 +1129,10 @@ Parses a text with a tree-sitter grammar, and gives back what queries catch in i
 | [Test](#Test) | [tree-sitter in WebAssembly](platform.md#WebTreeSitter) | [tree-sitter reads the bodies](platform.md#TreeSitterReads) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1178,10 +1178,10 @@ The arguments, the outputs, the exit code.
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1222,10 +1222,10 @@ What the engine printed, when the terminal is simulated.
 | [Test](#Test) | [Terminal in memory](platform.md#MemoryTerminal) | [Scenarios run in memory](platform.md#InMemoryScenarios) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1261,10 +1261,10 @@ Reads the code of the graph and checks it.
 | [Test](#Test) | [TypeScript compiler](platform.md#RealTypeScript) | [The TypeScript compiler reads the declarations](platform.md#CompilerReadsDeclarations) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |
@@ -1307,10 +1307,10 @@ What the engine wrote, when writing is simulated.
 | [Test](#Test) | [Files in memory, over the disk](platform.md#MemoryFiles) | [Scenarios write in memory, over the disk](platform.md#FilesInMemoryOverTheDisk) |
 | [Browser](../ci/releases/0.13.0/docs/taken.md#Browser) | none | — |
 | [Local](../ci/releases/0.13.0/docs/taken.md#Local) | none | — |
-| [Served](../libs/commands/releases/0.8.0/docs/scenarios.md#Served) | none | — |
-| [Test](../libs/commands/releases/0.8.0/docs/scenarios.md#Test) | none | — |
-| [Browser](../libs/commands/releases/0.8.0/docs/taken.md#Browser) | none | — |
-| [Local](../libs/commands/releases/0.8.0/docs/taken.md#Local) | none | — |
+| [Served](../libs/commands/releases/0.8.1/docs/scenarios.md#Served) | none | — |
+| [Test](../libs/commands/releases/0.8.1/docs/scenarios.md#Test) | none | — |
+| [Browser](../libs/commands/releases/0.8.1/docs/taken.md#Browser) | none | — |
+| [Local](../libs/commands/releases/0.8.1/docs/taken.md#Local) | none | — |
 | [Test](../libs/documents/releases/0.7.0/docs/scenarios.md#Test) | none | — |
 | [Browser](../libs/documents/releases/0.7.0/docs/taken.md#Browser) | none | — |
 | [Local](../libs/documents/releases/0.7.0/docs/taken.md#Local) | none | — |

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-09",
+  "at": "2026-12-10",
   "nodes": [
     {
       "id": "machine.GitInstalled",
@@ -347,9 +347,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.0",
+        "version": "0.8.1",
         "joins": "library",
-        "at": "../commands/releases/0.8.0"
+        "at": "../commands/releases/0.8.1"
       }
     },
     {

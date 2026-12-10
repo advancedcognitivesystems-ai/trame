@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "nodes": [
     {
       "id": "github.GitHubActions",
@@ -1666,7 +1666,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e7f088ba"
+        "code": "4f7af3a0"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1869,9 +1869,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.0",
+        "version": "0.8.1",
         "joins": "library",
-        "at": "../libs/commands/releases/0.8.0"
+        "at": "../libs/commands/releases/0.8.1"
       },
       "diagnostics": []
     },

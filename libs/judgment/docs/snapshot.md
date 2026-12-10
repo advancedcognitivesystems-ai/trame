@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Judgment · Effects
 
@@ -238,9 +238,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.0
+- Version: 0.8.1
 - How it joins the graph: library
-- Its path: ../commands/releases/0.8.0
+- Its path: ../commands/releases/0.8.1
 - Serves: Versions that hold
 
 ### The library of continuous integration

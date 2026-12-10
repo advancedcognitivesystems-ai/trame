@@ -5207,10 +5207,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.0",
+        "version": "0.8.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.8.0"
+        "at": "libs/commands/releases/0.8.1"
       }
     },
     {

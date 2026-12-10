@@ -416,6 +416,18 @@ Release · `R0_8_0`
 - Language: shared
 - Serves: Commands every project runs, written once
 
+### Version 0.8.1
+
+Release · `R0_8_1`
+
+- Released by: trame
+- Version: 0.8.1
+- Released on: 2026-12-10
+- What changes: trame coverage's scenario starts no process: the small project, served, measures nothing and records nowhere, as an engine playing the library's scenarios in memory needs
+- Fingerprint: 9144aef1d8a9dd3e
+- Language: shared
+- Serves: Commands every project runs, written once
+
 ## Commands · Scenarios
 
 ### The small project's page
@@ -728,7 +740,7 @@ Artefact · `PullRequestWorkflow` · **unknown**
 
 ### The commands of every project
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -736,7 +748,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

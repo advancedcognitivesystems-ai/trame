@@ -87,7 +87,7 @@ Consequences: A command a library offers changes with a release of the library; 
 - Decided by: trame
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce)
-- Adopts: [A library offers commands, a project chooses them](../std/releases/0.45.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.8.0/docs/compositions.md#CommandsTakenWhole)
+- Adopts: [A library offers commands, a project chooses them](../std/releases/0.45.0/docs/commands.md#CommandsOfALibrary), [The commands, taken whole](../libs/commands/releases/0.8.1/docs/compositions.md#CommandsTakenWhole)
 
 <a id="DataAsDatasets"></a>
 

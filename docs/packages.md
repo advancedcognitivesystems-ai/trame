@@ -172,14 +172,14 @@ Bundles the page's program into one module.
 The commands written once on std's ports of the engine (plan, so far), which Trame runs in place of the engine's own, at the version it uses, by its path in the repository.
 
 - Name: `commands`
-- Version: `0.8.0`
+- Version: `0.8.1`
 - Installed: Not installed in the project: its lockfile lists no commands
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `libs/commands/releases/0.8.0`
+- Its path: `libs/commands/releases/0.8.1`
 
 - Owner: trame
 - Serves: [A single source of truth](product.md#SingleSource)

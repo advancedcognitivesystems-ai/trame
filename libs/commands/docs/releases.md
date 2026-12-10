@@ -197,3 +197,19 @@ trame coverage: what the scenarios run, measured by the engine in a process of i
 
 - Released by: trame
 - Serves: [Commands every project runs, written once](product.md#WrittenOnce)
+
+<a id="R0_8_1"></a>
+
+### Version 0.8.1
+
+`R0_8_1` · `src/releases.ts:168`
+
+trame coverage's scenario starts no process: the small project, served, measures nothing and records nowhere, as an engine playing the library's scenarios in memory needs
+
+- Version: `0.8.1`
+- Released on: 10 December 2026
+- Fingerprint: `9144aef1d8a9dd3e`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [Commands every project runs, written once](product.md#WrittenOnce)

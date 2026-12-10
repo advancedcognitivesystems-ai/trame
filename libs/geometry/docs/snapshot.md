@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Geometry · Angles
 
@@ -182,7 +182,7 @@ Package · `commandsLibrary`
 
 - Owner: ghalaax
 - Name: commands
-- Version: 0.8.0
+- Version: 0.8.1
 - How it joins the graph: library
 - Where it comes from: registry
 - Serves: Geometry written once

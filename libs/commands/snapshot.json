@@ -661,6 +661,19 @@
       }
     },
     {
+      "id": "releases.R0_8_1",
+      "kind": "release",
+      "title": "Version 0.8.1",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.1",
+        "date": "2026-12-10",
+        "what": "trame coverage's scenario starts no process: the small project, served, measures nothing and records nowhere, as an engine playing the library's scenarios in memory needs",
+        "fingerprint": "9144aef1d8a9dd3e",
+        "language": "shared"
+      }
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
@@ -1133,7 +1146,7 @@
       "id": "sdlc.NextVersion",
       "kind": "shipment",
       "title": "The next version",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1218,7 +1231,7 @@
       "id": "sdlc.TheLibrary",
       "kind": "artifact",
       "title": "The commands of every project",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1609,6 +1622,11 @@
     },
     {
       "from": "releases.R0_8_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_1",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },

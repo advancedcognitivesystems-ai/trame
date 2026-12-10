@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 9 December 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 10 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Continuous integration · GitHub Actions
 
@@ -621,9 +621,9 @@ Package · `commandsLibrary`
 
 - Owner: trame
 - Name: commands
-- Version: 0.8.0
+- Version: 0.8.1
 - How it joins the graph: library
-- Its path: ../libs/commands/releases/0.8.0
+- Its path: ../libs/commands/releases/0.8.1
 - Serves: A shipment runs elsewhere as it runs here
 
 ### documents

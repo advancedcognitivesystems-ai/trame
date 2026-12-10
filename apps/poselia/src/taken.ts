@@ -13,7 +13,7 @@ import { Browser } from "./architecture"
  * commands
  * A library the project builds on, at the version the language's home uses.
  */
-export const commandsLibrary = pkg({ owner: "ghalaax", packageName: "commands", version: "0.8.0", joins: "library", at: "../../libs/commands/releases/0.8.0", serves: [PractiseGuided] })
+export const commandsLibrary = pkg({ owner: "ghalaax", packageName: "commands", version: "0.8.1", joins: "library", at: "../../libs/commands/releases/0.8.1", serves: [PractiseGuided] })
 
 /**
  * documents

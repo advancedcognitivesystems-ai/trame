@@ -6428,10 +6428,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "commands",
-        "version": "0.8.0",
+        "version": "0.8.1",
         "joins": "library",
         "from": "path",
-        "at": "libs/commands/releases/0.8.0"
+        "at": "libs/commands/releases/0.8.1"
       },
       "diagnostics": []
     },
@@ -14683,7 +14683,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "614c2fa0"
+        "code": "bd049bdf"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -15423,7 +15423,7 @@
       },
       "result": {
         "path": "src",
-        "code": "5eb822e7"
+        "code": "41e83121"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

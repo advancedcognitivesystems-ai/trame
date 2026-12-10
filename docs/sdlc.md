@@ -786,18 +786,18 @@ The commands every project runs (plan, build, snapshot, view, payload, export, d
 
 In [Local](architecture.md#Local):
 
-Takes [The commands on a machine](../libs/commands/releases/0.8.0/docs/compositions.md#CommandsOnAMachine), and what it chooses:
+Takes [The commands on a machine](../libs/commands/releases/0.8.1/docs/compositions.md#CommandsOnAMachine), and what it chooses:
 
 | Port | Answered by | Which is |
 |---|---|---|
-| the command build | [Build](../libs/commands/releases/0.8.0/docs/commands.md#Build) | a command of a library |
-| the command coverage | [Coverage](../libs/commands/releases/0.8.0/docs/commands.md#Coverage) | a command of a library |
-| the command dev | [Dev](../libs/commands/releases/0.8.0/docs/commands.md#Dev) | a command of a library |
-| the command export | [Export](../libs/commands/releases/0.8.0/docs/commands.md#Export) | a command of a library |
-| the command payload | [Payload](../libs/commands/releases/0.8.0/docs/commands.md#Payload) | a command of a library |
-| the command plan | [Plan](../libs/commands/releases/0.8.0/docs/commands.md#Plan) | a command of a library |
-| the command snapshot | [Snapshot](../libs/commands/releases/0.8.0/docs/commands.md#Snapshot) | a command of a library |
-| the command view | [View](../libs/commands/releases/0.8.0/docs/commands.md#View) | a command of a library |
+| the command build | [Build](../libs/commands/releases/0.8.1/docs/commands.md#Build) | a command of a library |
+| the command coverage | [Coverage](../libs/commands/releases/0.8.1/docs/commands.md#Coverage) | a command of a library |
+| the command dev | [Dev](../libs/commands/releases/0.8.1/docs/commands.md#Dev) | a command of a library |
+| the command export | [Export](../libs/commands/releases/0.8.1/docs/commands.md#Export) | a command of a library |
+| the command payload | [Payload](../libs/commands/releases/0.8.1/docs/commands.md#Payload) | a command of a library |
+| the command plan | [Plan](../libs/commands/releases/0.8.1/docs/commands.md#Plan) | a command of a library |
+| the command snapshot | [Snapshot](../libs/commands/releases/0.8.1/docs/commands.md#Snapshot) | a command of a library |
+| the command view | [View](../libs/commands/releases/0.8.1/docs/commands.md#View) | a command of a library |
 | [The language of the documents](../libs/documents/releases/0.7.0/docs/language.md#DocumentLanguage) | [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage) | a function |
 | [Packing the graph](../libs/documents/releases/0.7.0/docs/page.md#GraphPacking) | [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64) | an implementation |
 | [The page's style sheets](../libs/documents/releases/0.7.0/docs/page.md#PageSheets) | [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary) | an implementation |
@@ -824,8 +824,8 @@ Context: The engine's commands reached its modules directly: a project could nei
 Consequences: Chosen for Local only: the dispatch asks for no environment. The engine's own commands stay until the generation that removes them.
 
 - Decided by: trame
-- Chooses: [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Markdown writer](../libs/documents/releases/0.7.0/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../libs/documents/releases/0.7.0/docs/rendering.md#MermaidDiagrams), [Plain text writer](../libs/documents/releases/0.7.0/docs/rendering.md#PlainTextSyntax), [Figures as text](../libs/documents/releases/0.7.0/docs/rendering.md#TextFigures), [HTML writer](../libs/documents/releases/0.7.0/docs/rendering.md#HtmlSyntax), [Figures in SVG](../libs/documents/releases/0.7.0/docs/rendering.md#SvgFigures), [Documents at a terminal](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.45.0/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64), [Plan](../libs/commands/releases/0.8.0/docs/commands.md#Plan), [Build](../libs/commands/releases/0.8.0/docs/commands.md#Build), [Snapshot](../libs/commands/releases/0.8.0/docs/commands.md#Snapshot), [View](../libs/commands/releases/0.8.0/docs/commands.md#View), [Payload](../libs/commands/releases/0.8.0/docs/commands.md#Payload), [Export](../libs/commands/releases/0.8.0/docs/commands.md#Export), [Dev](../libs/commands/releases/0.8.0/docs/commands.md#Dev), [Coverage](../libs/commands/releases/0.8.0/docs/commands.md#Coverage), [Commands run in the engine](../std/releases/0.45.0/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../std/releases/0.45.0/docs/engine.md#ProjectInTheEngine), [The machine's files](../std/releases/0.45.0/docs/tooling.md#MachineFiles), [The machine's clock](../std/releases/0.45.0/docs/running.md#MachineClock), [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers), [A server of Node.js](../std/releases/0.45.0/docs/running.md#NodeHttpServing), [The standard output](../std/releases/0.45.0/docs/running.md#StandardOutput), [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine)
-- Takes: [The commands on a machine](../libs/commands/releases/0.8.0/docs/compositions.md#CommandsOnAMachine)
+- Chooses: [In the language decided](../libs/documents/releases/0.7.0/docs/language.md#InTheDecidedLanguage), [Markdown writer](../libs/documents/releases/0.7.0/docs/rendering.md#MarkdownSyntax), [Mermaid diagrams](../libs/documents/releases/0.7.0/docs/rendering.md#MermaidDiagrams), [Plain text writer](../libs/documents/releases/0.7.0/docs/rendering.md#PlainTextSyntax), [Figures as text](../libs/documents/releases/0.7.0/docs/rendering.md#TextFigures), [HTML writer](../libs/documents/releases/0.7.0/docs/rendering.md#HtmlSyntax), [Figures in SVG](../libs/documents/releases/0.7.0/docs/rendering.md#SvgFigures), [Documents at a terminal](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersAtATerminal), [Documents in Markdown](../libs/documents/releases/0.7.0/docs/rendering.md#AnswersInMarkdown), [Documents in JSON](../std/releases/0.45.0/docs/tooling.md#AnswersInJson), [Style sheets beside the library](../libs/documents/releases/0.7.0/docs/page.md#SheetsBesideTheLibrary), [gzip, in base64](../libs/documents/releases/0.7.0/docs/page.md#GzipInBase64), [Plan](../libs/commands/releases/0.8.1/docs/commands.md#Plan), [Build](../libs/commands/releases/0.8.1/docs/commands.md#Build), [Snapshot](../libs/commands/releases/0.8.1/docs/commands.md#Snapshot), [View](../libs/commands/releases/0.8.1/docs/commands.md#View), [Payload](../libs/commands/releases/0.8.1/docs/commands.md#Payload), [Export](../libs/commands/releases/0.8.1/docs/commands.md#Export), [Dev](../libs/commands/releases/0.8.1/docs/commands.md#Dev), [Coverage](../libs/commands/releases/0.8.1/docs/commands.md#Coverage), [Commands run in the engine](../std/releases/0.45.0/docs/tooling.md#CommandsInTheEngine), [The project the engine prepared](../std/releases/0.45.0/docs/engine.md#ProjectInTheEngine), [The machine's files](../std/releases/0.45.0/docs/tooling.md#MachineFiles), [The machine's clock](../std/releases/0.45.0/docs/running.md#MachineClock), [The machine's timers](../std/releases/0.45.0/docs/running.md#MachineTimers), [A server of Node.js](../std/releases/0.45.0/docs/running.md#NodeHttpServing), [The standard output](../std/releases/0.45.0/docs/running.md#StandardOutput), [Read by the engine](../std/releases/0.45.0/docs/engine.md#ReadByTheEngine)
+- Takes: [The commands on a machine](../libs/commands/releases/0.8.1/docs/compositions.md#CommandsOnAMachine)
 - In: [Local](architecture.md#Local)
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applies: [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries), [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame)
@@ -1447,7 +1447,7 @@ Shipped by [The next generation](#NextGeneration) 8 December 2026, fingerprint `
 Shipped by [The next generation](#NextGeneration) 9 December 2026, fingerprint `41e3d388fa90f3b98c18fe28a764d549b58df920e29173c01eb2aad0de1be578`.
 
 - Owner: trame
-- Produced by: [Export](../libs/commands/releases/0.8.0/docs/commands.md#Export)
+- Produced by: [Export](../libs/commands/releases/0.8.1/docs/commands.md#Export)
 - Carries: [The page in a browser](../libs/documents/releases/0.7.0/docs/browser.md#PageApp)
 - Checked by: [The graph page opens](#GraphPageOpens)
 - Shipped by: [The next generation](#NextGeneration)
@@ -1642,7 +1642,7 @@ The library's plan, run by the engine that ships, on the project it prepared: wh
 Passed 8 December 2026 by claude.
 
 - Owner: trame
-- Run by: [Plan](../libs/commands/releases/0.8.0/docs/commands.md#Plan)
+- Run by: [Plan](../libs/commands/releases/0.8.1/docs/commands.md#Plan)
 - Signed by: [Trame's maintainers](#Maintainers)
 - Verifies: [The project the engine prepared](../std/releases/0.45.0/docs/engine.md#ProjectInTheEngine)
 - Required by: [Into the main branch](#IntoMain)

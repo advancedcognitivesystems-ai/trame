@@ -737,6 +737,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_8_1",
+      "kind": "release",
+      "title": "Version 0.8.1",
+      "source": "src/releases.ts:168",
+      "fields": {
+        "owner": "trame",
+        "version": "0.8.1",
+        "date": "2026-12-10",
+        "what": "trame coverage's scenario starts no process: the small project, served, measures nothing and records nowhere, as an engine playing the library's scenarios in memory needs",
+        "fingerprint": "9144aef1d8a9dd3e",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
@@ -1390,7 +1405,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:73",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1552,9 +1567,7 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The commands of every project is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1664,7 +1677,7 @@
       "kind": "artifact",
       "title": "The commands of every project",
       "source": "src/sdlc.ts:26",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1674,9 +1687,7 @@
         "path": "src",
         "code": "e8303cb6"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2517,6 +2528,11 @@
     },
     {
       "from": "releases.R0_8_0",
+      "to": "product.WrittenOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_8_1",
       "to": "product.WrittenOnce",
       "kind": "serves"
     },
