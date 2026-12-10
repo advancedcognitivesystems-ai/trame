@@ -2376,3 +2376,18 @@ export const G159 = release({
   archive: "81bee72845596f1c",
   assembledBy: G158,
 })
+
+/**
+ * Generation 160
+ */
+export const G160 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g160",
+  date: "2026-12-10",
+  what: "A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run",
+  fingerprint: "5facbee554138ff9",
+  language: "shared",
+  archive: "81bee72845596f1c",
+  assembledBy: G159,
+})

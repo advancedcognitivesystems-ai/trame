@@ -546,7 +546,7 @@ const pageHistory = {"days":7}
 // "Payload" · function
 const payloadBuilder = await body_payloadBuilder({ layout, candidateDates, history: pageHistory, iso: iso8601, clock: frozen.limited(systemClock, ["now"]), machine: machineOutputs, views, language, texts, values: valueTypes, counts, sequences })
 // "The engine started again" · function
-const relaunched = await body_relaunched({ encodings: nodeEncodings, events: nodeEvents, currentProcess: frozen.limited(nodeProcess, ["relaunch"]), texts })
+const relaunched = await body_relaunched({ encodings: nodeEncodings, events: nodeEvents, currentProcess: frozen.limited(nodeProcess, ["relaunch","restart"]), texts })
 // "Date bundle" · function
 const dateBundle = await body_dateBundle({ line: trameCommands, relaunch: relaunched, clock: frozen.limited(systemClock, ["now"]), exitStatus, messages: outputMessages })
 // "A measure in a fresh process" · function
