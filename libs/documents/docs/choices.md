@@ -196,7 +196,7 @@ Consequences: The browser's globals appear only in these implementations.
 
 ### The scenarios' language
 
-`InTheScenariosLanguage` · `src/scenarios.ts:35` · status: **held**
+`InTheScenariosLanguage` · `src/scenarios.ts:38` · status: **held**
 
 In the library's scenarios, the documents are written in the language the library decided, as in every project.
 
@@ -219,7 +219,7 @@ Context: The documents speak the views' language, which the library decides: its
 
 ### Files in Markdown
 
-`FilesInMarkdown` · `src/scenarios.ts:113` · status: **held**
+`FilesInMarkdown` · `src/scenarios.ts:123` · status: **held**
 
 In the library's scenarios, the documents written as files are in Markdown, as a project chooses them.
 
@@ -242,7 +242,7 @@ Context: The scenarios play the syntax of files the library offers.
 
 ### Figures in Mermaid
 
-`FiguresInMermaid` · `src/scenarios.ts:126` · status: **held**
+`FiguresInMermaid` · `src/scenarios.ts:136` · status: **held**
 
 In the library's scenarios, the figures of the files are Mermaid diagrams.
 
@@ -265,7 +265,7 @@ Context: The scenarios play the figures of files the library offers.
 
 ### The terminal in text
 
-`TerminalInText` · `src/scenarios.ts:139` · status: **held**
+`TerminalInText` · `src/scenarios.ts:149` · status: **held**
 
 In the library's scenarios, what a terminal prints is plain text.
 
@@ -288,7 +288,7 @@ Context: The scenarios play the syntax of the terminal the library offers.
 
 ### Figures at a terminal, as text
 
-`TerminalFiguresAsText` · `src/scenarios.ts:152` · status: **held**
+`TerminalFiguresAsText` · `src/scenarios.ts:162` · status: **held**
 
 In the library's scenarios, a figure printed at a terminal is drawn in lines of text.
 
@@ -311,7 +311,7 @@ Context: The scenarios play the figures of the terminal the library offers.
 
 ### Read by the engine
 
-`LanguagesRead` · `src/scenarios.ts:165` · status: **held**
+`LanguagesRead` · `src/scenarios.ts:175` · status: **held**
 
 Where the library's build evaluates, the HTML its syntax elements write is read back by the engine that builds it.
 
@@ -334,7 +334,7 @@ Context: Reading a language is the engine's: the grammar and its reader are the 
 
 ### The formats of the answers
 
-`FormatsOfTheAnswers` · `src/scenarios.ts:350` · status: **held**
+`FormatsOfTheAnswers` · `src/scenarios.ts:360` · status: **held**
 
 In the library's scenarios, the documents a command answers are printed as text first, written in Markdown on demand.
 
@@ -358,7 +358,7 @@ Context: The scenarios play the formats of std's answers the library offers, in 
 
 ### The page in HTML
 
-`PageInHtml` · `src/scenarios.ts:385` · status: **held**
+`PageInHtml` · `src/scenarios.ts:395` · status: **held**
 
 In the library's scenarios, a document in the page is written in HTML, as a project chooses it.
 
@@ -381,7 +381,7 @@ Context: The scenarios play the syntax of the page the library offers.
 
 ### The page's figures in SVG
 
-`PageFiguresDrawn` · `src/scenarios.ts:398` · status: **held**
+`PageFiguresDrawn` · `src/scenarios.ts:408` · status: **held**
 
 In the library's scenarios, a figure in the page is drawn in SVG.
 
@@ -404,7 +404,7 @@ Context: The scenarios play the figures of the page the library offers.
 
 ### Style sheets read beside the library
 
-`SheetsRead` · `src/scenarios.ts:411` · status: **held**
+`SheetsRead` · `src/scenarios.ts:421` · status: **held**
 
 In the library's scenarios, the page's style sheets are read where the library's sources keep them.
 

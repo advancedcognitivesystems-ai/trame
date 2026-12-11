@@ -65,7 +65,7 @@ A graph is drawn layer under layer, each node a box: its title on two lines at m
 | explored | 40 |
 
 - Decided by: trame
-- Used by: [Arrowheads of the figures](page.md#FigureMarkers), [Figures in SVG](rendering.md#SvgFigures)
+- Used by: [Arrowheads of the figures](page.md#FigureMarkers), [Figures in SVG](rendering.md#SvgFigures), [What a view may leave out, rendered](scenarios.md#VariantsRendered)
 
 <a id="LegendDrawing"></a>
 

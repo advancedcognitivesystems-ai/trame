@@ -84,7 +84,7 @@ Decides 17 branches of the code:
 - [Show the graph](browser.md#ShowGraph), `src/code/page/show.ts:716`, Decided, `id && n`
 
 - Decided by: trame
-- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph)
+- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [What a view may leave out, rendered](scenarios.md#VariantsRendered)
 
 <a id="FigureMarkup"></a>
 

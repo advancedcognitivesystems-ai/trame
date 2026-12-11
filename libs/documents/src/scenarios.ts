@@ -20,7 +20,10 @@ import {
 import { Page, PageScripts, PageWords, SheetsBesideTheLibrary, type EarlierPlace } from "./page"
 import { ExplorerFigures } from "./browser"
 import { Doctype, EscapedText } from "./html"
-import { SampleDocuments } from "./samples"
+import { SampleDocuments, VariantDocument } from "./samples"
+import { GraphDrawing } from "./appearance"
+import { ExplorerMarkup } from "./markup"
+import { Counts } from "#std/algebra"
 
 /**
  * Test
@@ -81,6 +84,10 @@ export const ScenarioWords = catalog({
     pageHosted: () => "A page a host shows has no skeleton: no DOCTYPE, its title and its scripts all the same",
     mapDrawn: () => "A large graph is explored from the map of its layers",
     focusDrawn: (title: string) => `${title}, in focus, is drawn with its neighbours`,
+    variantsRendered: () => "A document that leaves out what a view may leave out is written as a file, at a terminal and in the page",
+    variantsExplored: () => "Its graphs are explored from their map, a node in focus along a trail, a node nobody draws in focus, and a graph too large is not drawn whole",
+    unitsWritten: () => "A value that is no number is written as it is; one without units in its own; a unit with its words, in them",
+    pageWithoutEarlier: () => "A page with no place for its earlier days links to none",
   }),
 })
 
@@ -101,6 +108,9 @@ export const LanguageWritten = scenario({
     check(checks.punctuationGiven(), JSON.stringify(punctuation) === JSON.stringify(language.punctuation))
     check(checks.numbersWritten(),
       units.format(x.number) === x.written && units.inUnits(x.whole, x.units, {}) === x.inLarger && units.inUnits(x.notWhole, x.units, {}) === x.inSmaller)
+    const worded = Object.fromEntries(x.units.map(([name]) => [name, (n: string) => n + name]))
+    check(checks.unitsWritten(), units.format(x.long) === x.long && units.inUnits(x.whole, [], {}) === units.format(x.whole) &&
+      units.inUnits(x.whole, x.units, worded) !== x.inLarger)
   },
 })
 
@@ -473,6 +483,9 @@ export const ThePageIsMade = scenario({
     check(checks.pageMade(), standalone.startsWith(doctype()) && pieces(standalone))
     const hosted = await page.pageHtml({ ...asked, fragment: true })
     check(checks.pageHosted(), !hosted.includes(doctype()) && pieces(hosted))
+    const { earlier, ...nowhere } = asked
+    const alone = await page.pageHtml(nowhere)
+    check(checks.pageWithoutEarlier(), earlier.every((place) => !alone.includes(place.url)))
   },
 })
 
@@ -512,4 +525,47 @@ export const HowTheScenariosRender = adr({
   serves: [RenderedOnce],
   adopts: [EngineAsAProvider],
   appliedBy: [InTheScenariosLanguage, FilesInMarkdown, FiguresInMermaid, TerminalInText, TerminalFiguresAsText, LanguagesRead, FormatsOfTheAnswers, PageInHtml, PageFiguresDrawn, SheetsRead],
+})
+
+/**
+ * What a view may leave out, rendered
+ * The document that leaves out what a view may leave out, written as a file among the samples, printed at a terminal
+ * and shown in the page; its graphs explored from their map, along a trail, in focus on a node nobody draws; a graph of
+ * more nodes than the page draws whole.
+ */
+export const VariantsRendered = scenario({
+  owner: "trame",
+  verifies: [Common, Rendering, FileRendering, TerminalRendering, PageRendering, MarkdownSyntax, PlainTextSyntax, HtmlSyntax, MermaidDiagrams, TextFigures, SvgFigures, ExplorerFigures],
+  env: Test,
+  deps: {
+    files: FileRendering, terminal: TerminalRendering, page: PageRendering, common: Common, explorer: ExplorerFigures, variant: VariantDocument,
+    samples: SampleDocuments, drawing: GraphDrawing, markup: ExplorerMarkup, words: PageWords, escape: EscapedText, counts: Counts, checks: ScenarioWords,
+  },
+  body: ({ files, terminal, page, common, explorer, variant, samples, drawing, markup, words, escape, counts, checks }) => async (check) => {
+    const all = [...samples, variant]
+    const context = { locate: common.locate(all), files: new Map(all.map((d) => [d.id, d.file])) }
+    const written = [files.render(variant, context), terminal.render(variant), page.render(variant)]
+    // Each piece of a sentence and each resolution, in plain text as the page's labels say them.
+    const said = variant.blocks.flatMap((b) =>
+      b.type === BlockType.para ? [common.inlinesText(b.content)] : b.type === BlockType.checks && b.title ? [common.inlinesText(b.title)]
+        : b.type === BlockType.resolution ? [common.inlinesText(common.resolutionInlines(b))] : [])
+    check(checks.variantsRendered(), written.every((w) => w.includes(variant.title)) && said.every((t) => counts.any([...t])))
+    const graphs = variant.blocks.flatMap((b) => (b.type === BlockType.figure && b.figure.type === FigureType.graph ? [b.figure] : []))
+    const drawn = graphs.flatMap((f) => {
+      const [first, second] = f.nodes
+      if (!first || !second) return []
+      return [
+        explorer.draw(variant.id, { f, trail: [], all: new Set([first.layer, second.layer]) }),
+        explorer.draw(variant.id, { f, focus: second.ref, trail: [first.ref], all: new Set() }),
+        explorer.draw(variant.id, { f, focus: variant.id, trail: [first.ref], all: new Set() }),
+        explorer.draw(variant.id, { f, box: String(first.layer) + markup.joints.box + first.module, trail: [], all: new Set([first.layer]) }),
+      ]
+    })
+    const [tree] = graphs
+    const [first] = tree?.nodes ?? []
+    const many = first ? Array.from({ length: counts.next(drawing.explored) }, (_, i) => ({ ...first, ref: first.ref + i, title: first.title + i })) : []
+    const large = tree ? page.render({ ...variant, blocks: [{ type: BlockType.figure, figure: { ...tree, nodes: many, edges: [] } }] }) : String()
+    check(checks.variantsExplored(), counts.any(drawn) && drawn.every((d) => counts.any([...d])) && drawn.some((d) => d.includes(escape(words.mapLabel()))) &&
+      large.includes(variant.title))
+  },
 })
