@@ -43,6 +43,10 @@
       "constants": "6a09e667",
       "examples": "6a09e667"
     },
+    "body.BodyAtAtItsLimits": {
+      "statement": "7eff1d48",
+      "criteria": "a2f5c89c"
+    },
     "body.BodyAtCriteria": {
       "statement": "b40b36d9",
       "criteria": "4c1f1196"
@@ -69,6 +73,10 @@
       "body": "d223c11f",
       "constants": "6a09e667",
       "examples": "6a09e667"
+    },
+    "body.FootOnItsWayAtItsLimits": {
+      "statement": "75a5a72e",
+      "criteria": "9131cfc4"
     },
     "body.FootOnItsWayCriteria": {
       "statement": "a9cc2d1f",
@@ -144,6 +152,10 @@
       "constants": "6a09e667",
       "examples": "6a09e667"
     },
+    "body.PlantedLegAtItsLimits": {
+      "statement": "11a0a70f",
+      "criteria": "41231c25"
+    },
     "body.PlantedLegCriteria": {
       "statement": "fb4bebce",
       "criteria": "04386ffb"
@@ -164,6 +176,10 @@
     "body.RestsOnWhatItNamesCriteria": {
       "statement": "9b7e245c",
       "criteria": "5eebb4d5"
+    },
+    "body.RestsOnWhatItNamesUnsided": {
+      "statement": "2a735bb1",
+      "criteria": "00920d37"
     },
     "body.SideNames": {
       "statement": "bc7fa17d",
@@ -205,6 +221,10 @@
       "constants": "6a09e667",
       "examples": "6a09e667"
     },
+    "body.SteppingLegAtItsLimits": {
+      "statement": "9314ee5a",
+      "criteria": "e1414842"
+    },
     "body.SteppingLegCriteria": {
       "statement": "5db05aeb",
       "criteria": "29643968"
@@ -241,6 +261,10 @@
       "body": "18ece1f6",
       "constants": "6a09e667",
       "examples": "6a09e667"
+    },
+    "body.TwoBonesAtItsLimits": {
+      "statement": "7f789185",
+      "criteria": "48df7d7c"
     },
     "body.TwoBonesCriteria": {
       "statement": "0d3adb64",
@@ -419,6 +443,10 @@
       "statement": "d0b7ee97",
       "criteria": "69f9d27c"
     },
+    "marks.MarkOnBodyLines": {
+      "statement": "e171b193",
+      "criteria": "4adf9969"
+    },
     "marks.MarksOn": {
       "constants": "6a09e667"
     },
@@ -570,6 +598,10 @@
       "statement": "d93228f6",
       "criteria": "5a434fbc"
     },
+    "product.ChosenLanguageWithoutLanguages": {
+      "statement": "92597e80",
+      "criteria": "f8a3576f"
+    },
     "product.DefaultBreath": {
       "statement": "03e1f4c7",
       "value": "acac5a73",
@@ -586,6 +618,9 @@
     },
     "product.PractiseGuided": {
       "statement": "5b56bdd4"
+    },
+    "scenarios.DecidedOtherwiseChecks": {
+      "messages": "7f218259"
     },
     "scenarios.EdgeCases": {
       "statement": "d723e758",
@@ -816,6 +851,10 @@
     "settings.MeasuredBreathCriteria": {
       "statement": "f8ed6d97",
       "criteria": "5354e8d2"
+    },
+    "settings.MeasuredBreathUneven": {
+      "statement": "ae152d12",
+      "criteria": "43403f03"
     },
     "settings.PersonBreath": {
       "constants": "6a09e667"

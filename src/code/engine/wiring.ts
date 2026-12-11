@@ -288,9 +288,15 @@ const body = (deps: Deps) => {
     }
   }
 
-  /** Wires named dependencies in a fresh session (what a scenario does). */
-  async function wireDeps(host: WireHost, deps: { name: string; node: AnyNode }[], env: AnyNode | undefined): Promise<Record<string, unknown>> {
+  /**
+   * Wires named dependencies in a fresh session (what a scenario does): each decision given takes there the value given,
+   * whatever depends on it receiving that one (a scenario that decides for itself, since g164).
+   */
+  async function wireDeps(
+    host: WireHost, deps: { name: string; node: AnyNode }[], env: AnyNode | undefined, given: readonly { node: AnyNode; value: unknown }[] = [],
+  ): Promise<Record<string, unknown>> {
     const session = new Session(host, env)
+    for (const x of given) session.values.set(x.node, x.value)
     const out: Record<string, unknown> = {}
     for (const d of deps) out[d.name] = await session.wire(d.node)
     return out

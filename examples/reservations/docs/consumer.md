@@ -46,6 +46,8 @@ Whatever the product decides about late fees, a reservation cancelled at least t
 
 - Rule: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: karim
 - Parameters: `notice` ← [Notice for a full refund](#FullRefundNotice)
 - Refines: [Cancel without stress](cancellation.md#CancelWithoutStress)

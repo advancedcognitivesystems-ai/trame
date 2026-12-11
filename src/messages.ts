@@ -100,11 +100,11 @@ export const CompilerMessages = catalog({
     dependencyNeverUsed: (name: string) => `The graph passes it "${name}", which it never uses: remove the dependency, or use it`,
     /** Branches the scenarios run one way only, or never (since g156): what the way left does is code nobody ran. */
     branchUntested: (places: { condition: string; where: string; left: string }[]) =>
-      `${plural(places.length, { one: "branch", other: "branches" })} the scenarios do not run each way: play the case that takes the way left: ${places.map((p) => `${p.condition} (${p.where}, ${p.left})`).join(", ")}`,
+      `${plural(places.length, { one: "branch", other: "branches" })} the scenarios and the rules' cases do not run each way: play the case that takes the way left: ${places.map((p) => `${p.condition} (${p.where}, ${p.left})`).join(", ")}`,
     branchNeverRun: () => "never run",
     /** Code a scenario verifies that no measure speaks of as it is (since g158): trame coverage measures it. */
     coverageAwaited: (nodes: number) =>
-      `${plural(nodes, { one: "node", other: "nodes" })} of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it`,
+      `${plural(nodes, { one: "node", other: "nodes" })} of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it`,
     branchWaysLeft: (lines: number[], unwritten: boolean) =>
       [...(lines.length ? [`never the way at line ${lines.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", "),
     /** Branches that compare the word of a decision (since g155): strategies hidden in the body. */

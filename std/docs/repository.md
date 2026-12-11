@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:767, never the way at line 767), known.get(number)?.head (src/repository.ts:767, never the way at line 767), !read?.open (src/repository.ts:770, never the way at line 770) | [Pull requests kept in memory](#PullRequestsInMemory) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:424, never the way at line 424) | [A repository kept in memory](#RepositoryInMemory) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: changes.get(known.get(number)?.head ?? texts.empty) (src/repository.ts:767, never the way at line 767), known.get(number)?.head (src/repository.ts:767, never the way at line 767), !read?.open (src/repository.ts:770, never the way at line 770) | [Pull requests kept in memory](#PullRequestsInMemory) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: states.get(repository) (src/repository.ts:424, never the way at line 424) | [A repository kept in memory](#RepositoryInMemory) | to be assigned |  |
 
 ## Standards
 

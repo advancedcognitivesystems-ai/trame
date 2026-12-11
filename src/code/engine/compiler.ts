@@ -17,7 +17,7 @@ import type { Api as WiringApi } from "./wiring"
 import type { Api as CyclesApi } from "./cycles"
 import type { Api as DriversApi, LiteralFound, LiteralSource } from "../languages/drivers"
 import { BranchClass, BranchRun, EvidenceSource, ParameterRead, AnyTarget, ArtifactField, ChangeWay, DeclarationPart, DeliveryField, EdgeMode, EdgeName, FieldType, KindHook, KindName, Moment, Origin, PackageField, PublicationState, QuantityEdge, QuantityField, ResolutionKind, ResolutionOutcome, Severity, Stage, HoleCode, JudgmentPort, EnvironmentField, BindingEdge, ActorField, BodyCheck, CheckAnswer, LanguageField, DecisionField } from "../../../trame/kernel"
-import type { AnyNode, AnyKind, BranchRan, Constant, Evidence, HoleSpec, LanguageDescription, MeasuredBranch, MeasuredNode, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo } from "../../../trame/kernel"
+import type { AnyNode, AnyKind, BranchRan, Constant, Evidence, HoleSpec, LanguageDescription, MeasuredBranch, MeasuredNode, Noun, PartPublication, ProvidedBy, Reach, Resolution, StaticInfo, View } from "../../../trame/kernel"
 import type { Driver } from "../languages/drivers"
 import type { AnalysesOfTheEngine, AnsweredByQueries, Captures } from "../../syntax"
 import type { PackageSource } from "#std/tooling"
@@ -1047,7 +1047,7 @@ const body = (deps: Deps) => {
     const state: GraphState = {
       moment: Moment.consolidated, today, nodes, edges, infos, inactive, results, effects, kept, asGiven: opts.asGiven, quantities, reaches,
       capabilities,
-      wire: (deps, env) => wireDeps({ graph: g, root: l.root, today, refused }, deps, env),
+      wire: (deps, env, given) => wireDeps({ graph: g, root: l.root, today, refused }, deps, env, given),
       plan: (entries, env) => plan({ graph: g, root: l.root, today, refused }, entries, env),
       evidence: given, installed: l.installed, versions: l.versions, libraries: new Map(l.libraries.map((lib) => [lib.name, lib.version])), code: l.code,
       publication,
@@ -1372,10 +1372,11 @@ const body = (deps: Deps) => {
     }
     for (const n of nodes) g.status(n)
 
-    // How the scenarios ran each branch of the project's own code that a scenario verifies (since g156): as this
-    // compilation counted it, where the project is measured; elsewhere as the measure recorded of the code as it is says
-    // it (since g158). A way no scenario took, of a branch of a class the project asks it of, warns its owner; code of
-    // such branches that no measure speaks of as it is waits for one, one warning to each owner.
+    // How the scenarios ran each branch of the project's own code that a scenario verifies (since g156), and the cases of
+    // a rule (its criteria, the examples of a rule that constrains another, since g164) ran each branch of the rules they
+    // play: as this compilation counted it, where the project is measured; elsewhere as the measure recorded of the code
+    // as it is says it (since g158). A way nothing took, of a branch of a class the project asks it of, warns its owner;
+    // code of such branches that no measure speaks of as it is waits for one, one warning to each owner.
     const measured: MeasuredNode[] = []
     const awaiting = new Map<string | undefined, AnyNode[]>()
     const nodeOf = new Map(nodes.map((n) => [refOf(n), n]))
@@ -1395,8 +1396,13 @@ const body = (deps: Deps) => {
       return opts.asGiven || last.fingerprint === measuredCode(n, last.scenarios ?? []) ? last.ran ?? [] : undefined
     }
     const placeOf = (r: { line: number; column: number }) => JSON.stringify([r.line, r.column])
+    /** Whether something runs a node of code to check it: a scenario that verifies it, or the cases of a rule it is. */
+    const runToCheck = (v: View) =>
+      g.from(v).in(EdgeName.verifies).where((s) => s.kind === KindName.scenario).exists() || g.from(v).in(EdgeName.accepts).exists()
+      || g.from(v).in(EdgeName.constrains).where((c) => c.kind === KindName.requirement).exists()
+      || (v.kind === KindName.requirement && g.from(v).out(EdgeName.constrains).exists())
     for (const [n, found] of classedBranches) {
-      if (!ownCode(n) || !g.from(g.view(n)).in(EdgeName.verifies).where((v) => v.kind === KindName.scenario).exists()) continue
+      if (!ownCode(n) || !runToCheck(g.view(n))) continue
       // As this compilation counted it: each branch whose places are known, and the scenarios that counted one of them.
       let ran: readonly BranchRan[] | undefined
       if (coverage?.measured) {

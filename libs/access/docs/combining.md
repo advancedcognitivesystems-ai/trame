@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64) | [Deny overrides](#DenyOverrides) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) \|\| (errorP && (errorD \|\| denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88) | [Permit overrides](#PermitOverrides) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64) | [Deny overrides](#DenyOverrides) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) \|\| (errorP && (errorD \|\| denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88) | [Permit overrides](#PermitOverrides) | to be assigned |  |
 
 ## Standard
 

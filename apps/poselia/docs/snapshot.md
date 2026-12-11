@@ -383,6 +383,14 @@ Acceptance criteria · `AngleBetweenCriteria` · **held**
 - Owner: ghalaax
 - Accepts: The angle at a joint
 
+### Criteria of the body between two poses, at its limits
+
+Acceptance criteria · `BodyAtAtItsLimits` · **held**
+
+- Owner: ghalaax
+- Accepts: The body between two poses
+- Depends on: A pose ready to move
+
 ### Criteria of the body between two poses
 
 Acceptance criteria · `BodyAtCriteria` · **held**
@@ -390,6 +398,13 @@ Acceptance criteria · `BodyAtCriteria` · **held**
 - Owner: ghalaax
 - Accepts: The body between two poses
 - Depends on: Measures of the body, A pose ready to move, How a body moves
+
+### Criteria of a foot on its way, at its limits
+
+Acceptance criteria · `FootOnItsWayAtItsLimits` · **held**
+
+- Owner: ghalaax
+- Accepts: A foot on its way
 
 ### Criteria of a foot on its way
 
@@ -427,6 +442,13 @@ Acceptance criteria · `LimbsReachCriteria` · **held**
 - Owner: ghalaax
 - Accepts: Every limb reaches
 
+### Criteria of a leg on its foot, at its limits
+
+Acceptance criteria · `PlantedLegAtItsLimits` · **held**
+
+- Owner: ghalaax
+- Accepts: A leg on its foot
+
 ### Criteria of a leg on its foot
 
 Acceptance criteria · `PlantedLegCriteria` · **held**
@@ -438,6 +460,13 @@ Acceptance criteria · `PlantedLegCriteria` · **held**
 ### Criteria of a pose that rests on what it names
 
 Acceptance criteria · `RestsOnWhatItNamesCriteria` · **held**
+
+- Owner: ghalaax
+- Accepts: A pose rests on what it names
+
+### Criteria of a pose that rests on what it names, for what has no side
+
+Acceptance criteria · `RestsOnWhatItNamesUnsided` · **held**
 
 - Owner: ghalaax
 - Accepts: A pose rests on what it names
@@ -456,6 +485,13 @@ Acceptance criteria · `SpotOnCriteria` · **held**
 - Owner: ghalaax
 - Accepts: Where a spot is
 - Depends on: A pose ready to move, The body between two poses
+
+### Criteria of a leg that steps, at its limits
+
+Acceptance criteria · `SteppingLegAtItsLimits` · **held**
+
+- Owner: ghalaax
+- Accepts: A leg that steps
 
 ### Criteria of a leg that steps
 
@@ -479,6 +515,13 @@ Acceptance criteria · `TrunkOfCriteria` · **held**
 - Owner: ghalaax
 - Accepts: The trunk from its angles
 - Depends on: Measures of the body
+
+### Criteria of a limb that reaches its end, at its limits
+
+Acceptance criteria · `TwoBonesAtItsLimits` · **held**
+
+- Owner: ghalaax
+- Accepts: A limb reaches its end
 
 ### Criteria of a limb that reaches its end
 
@@ -811,6 +854,14 @@ Acceptance criteria · `MarkOnBodyCriteria` · **held**
 - Accepts: A landmark on the body
 - Depends on: A pose ready to move, The body between two poses, The angle at a joint
 
+### Criteria of a landmark on the body, for its lines
+
+Acceptance criteria · `MarkOnBodyLines` · **held**
+
+- Owner: ghalaax
+- Accepts: A landmark on the body
+- Depends on: A pose ready to move, The body between two poses
+
 ### The landmarks of a pose
 
 Function · `MarksOn` · **held**
@@ -876,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 163
+- Version: 164
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g163
+- Its path: ../../generations/g164
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine
@@ -1190,6 +1241,13 @@ Acceptance criteria · `ChosenLanguageCriteria` · **held**
 - Owner: ghalaax
 - Accepts: The language of the app
 
+### Criteria of the language of the app, when nothing is offered
+
+Acceptance criteria · `ChosenLanguageWithoutLanguages` · **held**
+
+- Owner: ghalaax
+- Accepts: The language of the app
+
 ## Poselia · Scenarios
 
 ### Cases at the edges
@@ -1249,6 +1307,13 @@ Function · `RecordedScreen` · **held**
 
 - Owner: ghalaax
 - Implements: Screen, Views shown
+
+### What the scenarios check of the landmarks, decided otherwise
+
+Message catalog · `DecidedOtherwiseChecks`
+
+- Owner: ghalaax
+- Written in: English
 
 ### What the scenarios check at the edges
 
@@ -1333,6 +1398,17 @@ Scenario · `HomeLanguage` · **held**
 - Verifies: Show the home page, The home view, The app's language, Words of the interface, The drawing of a pose, The body of a pose, The content the app carries, The device's languages, given, A screen that records
 - In: Test
 - Depends on: Show the home page, Views shown, Names of the preferences, English, French, Words in English, Words in French, What the scenarios check, Poses, Sequences
+
+### Landmarks where nobody wants them
+
+Scenario · `LandmarksDecidedOtherwise` · **held**
+
+- Owner: ghalaax
+- Parameters: { home: app.ShowHome, shown: architecture.ViewsShown, time: std/platform.TimeTurned, moments: scenarios.HoldMoments, words: language.WordsEn, say: scenarios.DecidedOtherwiseChecks, sequences: std/algebra.Sequences }
+- Verifies: The moment of a practice, Play a practice
+- In: Test
+- Decides for itself: When the landmarks are drawn
+- Depends on: Show the home page, Views shown, Moments of the poses held, Words in English, What the scenarios check of the landmarks, decided otherwise
 
 ### Learning a sequence
 
@@ -1716,7 +1792,7 @@ Artefact · `PageFile` · **unknown**
 
 ### The preview's script
 
-Artefact · `PreviewScript` · **unknown**
+Artefact · `PreviewScript` · **held**
 
 - Owner: ghalaax
 - Path: scripts/ship-preview.sh
@@ -1725,7 +1801,7 @@ Artefact · `PreviewScript` · **unknown**
 
 ### The preview's workflow
 
-Artefact · `PreviewWorkflow` · **unknown**
+Artefact · `PreviewWorkflow` · **held**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-preview.yml
@@ -1737,7 +1813,7 @@ Artefact · `PreviewWorkflow` · **unknown**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **unknown**
+Artefact · `PullRequestWorkflow` · **held**
 
 - Owner: ghalaax
 - Path: ../../.github/workflows/poselia-pull-request.yml
@@ -1860,7 +1936,7 @@ Shipment · `PublicVersion` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **unknown**
+Shipment · `RunnersWritten` · **held**
 
 - Owner: ghalaax
 - Target: repository
@@ -2076,6 +2152,13 @@ Acceptance criteria · `BreathWithinBoundsCriteria` · **held**
 ### Criteria of a breath measured by tapping
 
 Acceptance criteria · `MeasuredBreathCriteria` · **held**
+
+- Owner: ghalaax
+- Accepts: A breath measured by tapping
+
+### Criteria of a breath measured by tapping, with one breath out less
+
+Acceptance criteria · `MeasuredBreathUneven` · **held**
 
 - Owner: ghalaax
 - Accepts: A breath measured by tapping

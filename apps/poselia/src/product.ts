@@ -141,6 +141,15 @@ export const ChosenLanguageCriteria = acceptance({
   },
 })
 
+/** Criteria of the language of the app, when nothing is offered */
+export const ChosenLanguageWithoutLanguages = acceptance({
+  accepts: ChosenLanguage,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    criterion("Nothing offered at all: no language", () => ChosenLanguage([], undefined, ["fr-CH"]) === "")
+  },
+})
+
 // What the design rests on -------------------------------------------------------------------
 
 /**

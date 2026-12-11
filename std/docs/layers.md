@@ -317,10 +317,10 @@ flowchart TB
     n275["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
     n276["Its packages safe<br/><small>Obligation</small>"]:::neutral
     n277["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n278["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n278["The pull requests' workflow<br/><small>Artefact</small>"]:::held
     n279["Its requirements held<br/><small>Obligation</small>"]:::neutral
     n280["Its rules held<br/><small>Obligation</small>"]:::neutral
-    n281["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n281["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
     n282["The standard library<br/><small>Artefact</small>"]:::unknown
     n283["How a version is made<br/><small>Policy</small>"]:::neutral
   end

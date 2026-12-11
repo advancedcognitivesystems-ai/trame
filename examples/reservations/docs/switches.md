@@ -22,7 +22,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
 | [Refund on cancellation](cancellation.md#Refund) | `src/cancellation.ts:91` | a threshold | `leadTime >= period[r.charger]` | [Free cancellation period](cancellation.md#FreeCancellationPeriod) | both ways |
-| [A day ahead, a full refund](consumer.md#FullRefundAhead) | `src/consumer.ts:35` | a threshold | `leadTime < notice` | [Notice for a full refund](consumer.md#FullRefundNotice) | not measured |
+| [A day ahead, a full refund](consumer.md#FullRefundAhead) | `src/consumer.ts:35` | a threshold | `leadTime < notice` | [Notice for a full refund](consumer.md#FullRefundNotice) | both ways |
 | [Real payment provider](infra.md#HttpPayment) | `src/code/http-payment.ts:16` | a truth | `!r.ok` | [Payment provider address](infra.md#ProviderUrl) | not measured |
 | [Above their limit](rules.md#AboveTheirLimit) | `src/rules.ts:141` | a truth | `!values.isNumber(limit)` | [The words of who calls](rules.md#CallerWords) | both ways |
 

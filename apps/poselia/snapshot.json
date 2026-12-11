@@ -373,6 +373,16 @@
       }
     },
     {
+      "id": "body.BodyAtAtItsLimits",
+      "kind": "acceptance",
+      "title": "Criteria of the body between two poses, at its limits",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "body.BodyAtCriteria",
       "kind": "acceptance",
       "title": "Criteria of the body between two poses",
@@ -467,6 +477,16 @@
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "body.FootOnItsWayAtItsLimits",
+      "kind": "acceptance",
+      "title": "Criteria of a foot on its way, at its limits",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
       }
     },
     {
@@ -671,6 +691,16 @@
       }
     },
     {
+      "id": "body.PlantedLegAtItsLimits",
+      "kind": "acceptance",
+      "title": "Criteria of a leg on its foot, at its limits",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "body.PlantedLegCriteria",
       "kind": "acceptance",
       "title": "Criteria of a leg on its foot",
@@ -749,6 +779,16 @@
       "id": "body.RestsOnWhatItNamesCriteria",
       "kind": "acceptance",
       "title": "Criteria of a pose that rests on what it names",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "body.RestsOnWhatItNamesUnsided",
+      "kind": "acceptance",
+      "title": "Criteria of a pose that rests on what it names, for what has no side",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -851,6 +891,16 @@
       }
     },
     {
+      "id": "body.SteppingLegAtItsLimits",
+      "kind": "acceptance",
+      "title": "Criteria of a leg that steps, at its limits",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "body.SteppingLegCriteria",
       "kind": "acceptance",
       "title": "Criteria of a leg that steps",
@@ -937,6 +987,16 @@
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "body.TwoBonesAtItsLimits",
+      "kind": "acceptance",
+      "title": "Criteria of a limb that reaches its end, at its limits",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
       }
     },
     {
@@ -3676,6 +3736,16 @@
       }
     },
     {
+      "id": "marks.MarkOnBodyLines",
+      "kind": "acceptance",
+      "title": "Criteria of a landmark on the body, for its lines",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "marks.MarksOn",
       "kind": "function",
       "title": "The landmarks of a pose",
@@ -3768,10 +3838,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "163",
+        "version": "164",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g163"
+        "at": "../../generations/g164"
       }
     },
     {
@@ -4213,6 +4283,16 @@
       }
     },
     {
+      "id": "product.ChosenLanguageWithoutLanguages",
+      "kind": "acceptance",
+      "title": "Criteria of the language of the app, when nothing is offered",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "product.DefaultBreath",
       "kind": "decision",
       "title": "The breath of someone who has set nothing",
@@ -4324,6 +4404,15 @@
           "say": "scenarios.EdgeChecks"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.DecidedOtherwiseChecks",
+      "kind": "catalog",
+      "title": "What the scenarios check of the landmarks, decided otherwise",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
       }
     },
     {
@@ -4484,6 +4573,31 @@
         "owner": "ghalaax",
         "context": "A scenario reads what the app would show and keeps, the same every time, without a browser.",
         "consequences": "The screen and what records it are chosen together: a scenario reads the views the app showed."
+      }
+    },
+    {
+      "id": "scenarios.LandmarksDecidedOtherwise",
+      "kind": "scenario",
+      "title": "Landmarks where nobody wants them",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "home": "app.ShowHome",
+          "shown": "architecture.ViewsShown",
+          "time": "std/platform.TimeTurned",
+          "moments": "scenarios.HoldMoments",
+          "words": "language.WordsEn",
+          "say": "scenarios.DecidedOtherwiseChecks",
+          "sequences": "std/algebra.Sequences"
+        },
+        "body": "(function)",
+        "values": [
+          {
+            "still": false,
+            "moving": false
+          }
+        ]
       }
     },
     {
@@ -5253,7 +5367,7 @@
       "id": "sdlc.PreviewScript",
       "kind": "artifact",
       "title": "The preview's script",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "scripts/ship-preview.sh",
@@ -5264,7 +5378,7 @@
       "id": "sdlc.PreviewWorkflow",
       "kind": "artifact",
       "title": "The preview's workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-preview.yml",
@@ -5393,7 +5507,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "path": "../../.github/workflows/poselia-pull-request.yml",
@@ -5434,7 +5548,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "ghalaax",
         "target": "repository"
@@ -5753,6 +5867,16 @@
       "id": "settings.MeasuredBreathCriteria",
       "kind": "acceptance",
       "title": "Criteria of a breath measured by tapping",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "criteria": "(function)"
+      }
+    },
+    {
+      "id": "settings.MeasuredBreathUneven",
+      "kind": "acceptance",
+      "title": "Criteria of a breath measured by tapping, with one breath out less",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6596,6 +6720,11 @@
       "kind": "deps"
     },
     {
+      "from": "body.BodyAtAtItsLimits",
+      "to": "body.BodyAt",
+      "kind": "accepts"
+    },
+    {
       "from": "body.BodyAtCriteria",
       "to": "body.BodyAt",
       "kind": "accepts"
@@ -6639,6 +6768,11 @@
       "from": "body.FootOnItsWay",
       "to": "body.FootAngles",
       "kind": "deps"
+    },
+    {
+      "from": "body.FootOnItsWayAtItsLimits",
+      "to": "body.FootOnItsWay",
+      "kind": "accepts"
     },
     {
       "from": "body.FootOnItsWayCriteria",
@@ -6766,6 +6900,11 @@
       "kind": "deps"
     },
     {
+      "from": "body.PlantedLegAtItsLimits",
+      "to": "body.PlantedLeg",
+      "kind": "accepts"
+    },
+    {
       "from": "body.PlantedLegCriteria",
       "to": "body.PlantedLeg",
       "kind": "accepts"
@@ -6812,6 +6951,11 @@
     },
     {
       "from": "body.RestsOnWhatItNamesCriteria",
+      "to": "body.RestsOnWhatItNames",
+      "kind": "accepts"
+    },
+    {
+      "from": "body.RestsOnWhatItNamesUnsided",
       "to": "body.RestsOnWhatItNames",
       "kind": "accepts"
     },
@@ -6874,6 +7018,11 @@
       "from": "body.SteppingLeg",
       "to": "body.TwoBones",
       "kind": "deps"
+    },
+    {
+      "from": "body.SteppingLegAtItsLimits",
+      "to": "body.SteppingLeg",
+      "kind": "accepts"
     },
     {
       "from": "body.SteppingLegCriteria",
@@ -6939,6 +7088,11 @@
       "from": "body.TwoBones",
       "to": "body.LimbSlack",
       "kind": "deps"
+    },
+    {
+      "from": "body.TwoBonesAtItsLimits",
+      "to": "body.TwoBones",
+      "kind": "accepts"
     },
     {
       "from": "body.TwoBonesCriteria",
@@ -7287,6 +7441,11 @@
     },
     {
       "from": "marks.MarkOnBodyCriteria",
+      "to": "marks.MarkOnBody",
+      "kind": "accepts"
+    },
+    {
+      "from": "marks.MarkOnBodyLines",
       "to": "marks.MarkOnBody",
       "kind": "accepts"
     },
@@ -7696,6 +7855,11 @@
       "kind": "accepts"
     },
     {
+      "from": "product.ChosenLanguageWithoutLanguages",
+      "to": "product.ChosenLanguage",
+      "kind": "accepts"
+    },
+    {
       "from": "scenarios.AtTheEdges",
       "to": "app.HomeViewOf",
       "kind": "verifies"
@@ -7999,6 +8163,11 @@
       "from": "scenarios.ComposedStays",
       "to": "scenarios.EdgeChecks",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.DecidedOtherwiseChecks",
+      "to": "language.English",
+      "kind": "language"
     },
     {
       "from": "scenarios.DrawnSequencesMakeSense",
@@ -8324,6 +8493,51 @@
       "from": "scenarios.InMemory",
       "to": "architecture.Test",
       "kind": "environments"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "practice.MomentOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "practice.PlayPractice",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "marks.MarksWhen",
+      "kind": "gives"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "app.ShowHome",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "architecture.ViewsShown",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "scenarios.HoldMoments",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "language.WordsEn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.LandmarksDecidedOtherwise",
+      "to": "scenarios.DecidedOtherwiseChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.LearnTheSequence",
@@ -9491,6 +9705,11 @@
       "kind": "accepts"
     },
     {
+      "from": "settings.MeasuredBreathUneven",
+      "to": "settings.MeasuredBreath",
+      "kind": "accepts"
+    },
+    {
       "from": "settings.PersonBreath",
       "to": "product.BreathSetsThePace",
       "kind": "serves"
@@ -9661,6 +9880,11 @@
       "kind": "appliedBy"
     },
     {
+      "from": "body.BodyAtAtItsLimits",
+      "to": "body.KeyOf",
+      "kind": "uses"
+    },
+    {
       "from": "body.BodyAtCriteria",
       "to": "body.BodyMeasures",
       "kind": "uses"
@@ -9808,6 +10032,16 @@
     {
       "from": "marks.MarkOnBodyCriteria",
       "to": "body.AngleBetween",
+      "kind": "uses"
+    },
+    {
+      "from": "marks.MarkOnBodyLines",
+      "to": "body.KeyOf",
+      "kind": "uses"
+    },
+    {
+      "from": "marks.MarkOnBodyLines",
+      "to": "body.BodyAt",
       "kind": "uses"
     },
     {

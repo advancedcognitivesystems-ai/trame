@@ -345,6 +345,16 @@ export const TwoBonesCriteria = acceptance({
   },
 })
 
+/** Criteria of a limb that reaches its end, at its limits */
+export const TwoBonesAtItsLimits = acceptance({
+  accepts: TwoBones,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    criterion("A target at the joint itself: the limb folds downward", () => TwoBones([0, 1, 0], [0, 1, 0], 0.4, 0.4, [1, 0, 0]).end[1] < 1)
+    criterion("A pole along the limb: the middle joint bends to the right", () => TwoBones([0, 1, 0], [0, 0.5, 0], 0.4, 0.4, [0, -1, 0]).middle[2] > 0)
+  },
+})
+
 /**
  * Legs apart
  * Whether a pose sets the legs apart, one in front and one behind (a lunge), rather than giving both the same place.
@@ -552,6 +562,16 @@ export const PlantedLegCriteria = acceptance({
   },
 })
 
+/** Criteria of a leg on its foot, at its limits */
+export const PlantedLegAtItsLimits = acceptance({
+  accepts: PlantedLeg,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    criterion("A foot straight out to the side of the hip: the knee bends forward all the same",
+      () => PlantedLeg([0, 0.3, 0], { at: [0, 0.3, 0.5], foot: 0, toes: 0 }).knee[0] > 0)
+  },
+})
+
 /**
  * A foot on its way
  * Where a foot is, part of the way between two poses, as the page "Salutation au soleil" moves it: one that moves less
@@ -597,6 +617,18 @@ export const FootOnItsWayCriteria = acceptance({
   },
 })
 
+/** Criteria of a foot on its way, at its limits */
+export const FootOnItsWayAtItsLimits = acceptance({
+  accepts: FootOnItsWay,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    const hip: Vec = [0, 0.9, 0.1]
+    const still: Around<Point.hip> = { joint: Point.hip, from: hip, to: hip, now: hip }
+    criterion("A foot behind the hip and above it comes down behind it, not over the head",
+      () => FootOnItsWay([-0.4, 1.1, 0.1], [0, 0.5, 0.1], still, 0.5)[0] < 0)
+  },
+})
+
 /**
  * A leg that steps
  * A leg whose foot is on its way reaches it as the page "Salutation au soleil" moves it: the ankle raised if the sole
@@ -625,6 +657,16 @@ export const SteppingLegCriteria = acceptance({
     const standing = SteppingLeg([0, 0.93, 0.09], [0, 0.065, 0.06], 0.065)
     criterion("Within reach, the ankle is where the foot is going and the knee bends forward", () => near(standing.ankle[1], 0.065) && standing.knee[1] > standing.ankle[1])
     criterion("A foot going under the floor is kept on it", () => SteppingLeg([0, 0.93, 0.09], [0, -0.1, 0.06], 0.065).ankle[1] >= 0.065 - 1e-6)
+  },
+})
+
+/** Criteria of a leg that steps, at its limits */
+export const SteppingLegAtItsLimits = acceptance({
+  accepts: SteppingLeg,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    criterion("A foot aimed straight out to the side of the hip: the knee bends forward all the same",
+      () => SteppingLeg([0, 0.3, 0], [0, 0.3, 0.5], 0.065).knee[0] > 0)
   },
 })
 
@@ -720,6 +762,22 @@ export const BodyAtCriteria = acceptance({
   },
 })
 
+/** Criteria of the body between two poses, at its limits */
+export const BodyAtAtItsLimits = acceptance({
+  accepts: BodyAt,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    const standing: Shape = {
+      pelvis: [0, 0.93], spine: [90, 90, 90, 90],
+      legs: { at: [0, 0.065, 0.06], foot: 0, toes: 0 }, arms: { at: [0.2, 1.16, 0.035], hand: 80, palm: 1 },
+    }
+    const [along, high] = KeyOf(standing).trunk.shoulderR
+    const out = KeyOf({ ...standing, arms: { at: [along, high, 0.6], hand: 0, palm: 0 } })
+    const b = BodyAt(out, out, 0)
+    criterion("An arm held straight out to the side bends its elbow backward", () => b.R.elbow[0] < b.R.shoulder[0])
+  },
+})
+
 /**
  * The heights of the body's surface
  * The points of the body's surface that may rest on the floor, by name, and their height: the pelvis and the chest at
@@ -811,6 +869,21 @@ export const RestsOnWhatItNamesCriteria = acceptance({
       () => wrong({ ...standing, rests: [BodyRest.hands] }).notTouching.join() === "L wrist,L tip,R wrist,R tip")
     criterion("Standing, naming nothing: the heels, the balls and the toes touch unnamed",
       () => wrong({ ...standing, legs: { at: [0, 0.065, 0.06], foot: 0, toes: 0 } }).unnamed.length === 6)
+  },
+})
+
+/** Criteria of a pose that rests on what it names, for what has no side */
+export const RestsOnWhatItNamesUnsided = acceptance({
+  accepts: RestsOnWhatItNames,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    const standing: Shape = {
+      pelvis: [0, 0.93], spine: [90, 90, 90, 90],
+      legs: { at: [0, 0.065, 0.06], foot: 0, toes: 0, rests: [LegRest.foot] }, arms: { at: [0.2, 1.16, 0.035], hand: 80, palm: 1 },
+    }
+    const wrong = RestsOnWhatItNames({ ...standing, rests: [BodyRest.head] })
+    criterion("Standing, but saying the head rests: the head does not touch, and nothing else is wrong",
+      () => wrong.notTouching.length > 0 && wrong.unnamed.length === 0)
   },
 })
 

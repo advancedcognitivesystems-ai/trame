@@ -125,6 +125,8 @@ The seconds a voice takes to say a text, at the rate voices speak, with the brea
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: ghalaax
 - Parameters: `rate` ← [How fast a voice speaks](#SpeechRate) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)

@@ -261,8 +261,10 @@
     "source": "measured",
     "at": "2026-10-30",
     "by": "claude",
-    "fingerprint": "87a7137d",
+    "fingerprint": "55290506",
     "scenarios": [
+      "cancellation.RefundCriteria",
+      "consumer.FullRefundAhead",
       "scenarios.ComplianceScenario",
       "scenarios.GuardedByRules",
       "scenarios.RepeatedCancellationScenario"
@@ -277,7 +279,29 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1c49c2335ac22da0de233ad31139eb68ec53ddb0e15cc897eebcc476b9ab5021"
+    "seal": "05669073f7d6af3d78e1fdb91e8db34e5098daf3c1f26959f824a05f30f6cdaa"
+  },
+  {
+    "node": "consumer.FullRefundAhead",
+    "source": "measured",
+    "at": "2026-10-30",
+    "by": "claude",
+    "fingerprint": "b46271f1",
+    "scenarios": [
+      "consumer.FullRefundAhead",
+      "consumer.FullRefundAheadCriteria"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 34,
+        "column": 49,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "042ef9de15425d9ff26181c96a2996ad8f1b319f6386384f2884db3b8ef33cf0"
   },
   {
     "node": "infra.SimulatedPayment",

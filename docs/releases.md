@@ -1516,6 +1516,28 @@ Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Ge
 - Released by: trame
 - Releases: [Trame on the command line](architecture.md#TrameCli)
 - Assembled by: [Generation 162](#G162)
+- Assembled: [Generation 164](#G164)
+
+<a id="G164"></a>
+
+### Generation 164
+
+`G164` · `src/releases.ts:2443`
+
+a rule's cases measured, a scenario that decides for itself
+
+Releases [Trame on the command line](architecture.md#TrameCli), assembled by [Generation 163](#G163).
+
+- Version: `g164`
+- Released on: 11 December 2026
+- Fingerprint: `3e5ae527f4ae0460`
+- Language: the repository's, shared
+- Language archived: `b942966070e3c109`
+- Accepted differences: `differences.diff`
+
+- Released by: trame
+- Releases: [Trame on the command line](architecture.md#TrameCli)
+- Assembled by: [Generation 163](#G163)
 
 <a id="G17"></a>
 

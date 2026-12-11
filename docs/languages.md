@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 6 branches the scenarios do not run each way: play the case that takes the way left: file.values (src/code/languages/drivers.ts:92, never the way not written), module.startsWith(modules.local) (src/code/languages/drivers.ts:123, never run), !i.computed (src/code/languages/drivers.ts:130, never run), r.module (src/code/languages/drivers.ts:131, never run), i.computed (src/code/languages/drivers.ts:134, never run), !i.computed && isLocal(i.module) (src/code/languages/drivers.ts:146, never run) | [Drivers](#Drivers) | to be assigned |  |
+| warning | `branch-untested` | 6 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: file.values (src/code/languages/drivers.ts:92, never the way not written), module.startsWith(modules.local) (src/code/languages/drivers.ts:123, never run), !i.computed (src/code/languages/drivers.ts:130, never run), r.module (src/code/languages/drivers.ts:131, never run), i.computed (src/code/languages/drivers.ts:134, never run), !i.computed && isLocal(i.module) (src/code/languages/drivers.ts:146, never run) | [Drivers](#Drivers) | to be assigned |  |
 
 ## Architecture decision
 

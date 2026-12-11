@@ -2,7 +2,7 @@
 
 *The choices that shape the product without being values, in force on 11 December 2026: why each was taken, what was rejected, and the nodes that apply it.*
 
-> **56 architecture decisions, 49 held by the nodes that apply them**
+> **58 architecture decisions, 51 held by the nodes that apply them**
 
 | Decision | Status | Applied by |
 |---|---|---|
@@ -55,6 +55,8 @@
 | [Trame's SDLC runs with std's tooling](principles.md#SdlcWithStdTooling) | **unknown** | [GitHub merges once it holds, asked in a session](sdlc.md#AutoMergeInASession), [GitHub merges once it holds, asked by its command line](sdlc.md#AutoMergeOnTheMachine), [The repository's work on a machine](sdlc.md#RepositoryWorkOnAMachine), [The SDLC on the machine](sdlc.md#SdlcOnTheMachine) |
 | [Trame runs the commands libraries offer](principles.md#CommandsFromLibraries) | **unknown** | [The commands Trame takes from std](sdlc.md#CommandsOfStd), [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce) |
 | [The engine is a provider, for Trame too](principles.md#EngineProvidesForTrame) | **unknown** | [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead) |
+| [A rule's cases are measured](principles.md#RulesCasesMeasured) | **held** | [Compiler](engine.md#Compiler), [Graph](engine.md#GraphApi) |
+| [A scenario decides for itself](principles.md#ScenariosDecideForThemselves) | **held** | [Compiler](engine.md#Compiler), [Graph](engine.md#GraphApi), [Wiring](engine.md#Wiring) |
 | [Kinds and views say what; renderers say how](rendering.md#MeaningThenLook) | **held** | [Rendering does not read the graph](architecture.md#RenderingWithoutGraph), [Common rendering](../libs/documents/releases/0.8.0/docs/rendering.md#Common), [Rendering of the files](../libs/documents/releases/0.8.0/docs/rendering.md#FileRendering), [Rendering in the page](../libs/documents/releases/0.8.0/docs/rendering.md#PageRendering), [Rendering in the terminal](../libs/documents/releases/0.8.0/docs/rendering.md#TerminalRendering) |
 | [Trame's documents, rendered by the library of documents](rendering.md#RenderedByTheLibrary) | **held** | [The formats of a command's documents](rendering.md#AnswersAsChosen), [Documents in Markdown](rendering.md#DocumentsInMarkdown), [Figures in Mermaid](rendering.md#FiguresInMermaid), [The page's figures in SVG](rendering.md#PageFiguresDrawn), [The page in HTML](rendering.md#PageInHtml), [Figures in the terminal, as text](rendering.md#TerminalFiguresAsText), [The terminal in plain text](rendering.md#TerminalInText) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
@@ -1086,6 +1088,49 @@ Consequences: What Trame's commands and std's languages reach of the engine is w
 - Serves: [What is generic is written once](product.md#WrittenOnce)
 - Applied by: [The commands Trame takes from libs/commands](sdlc.md#CommandsWrittenOnce), [std's languages, read by the engine](syntax.md#StdLanguagesRead)
 - Adopts: [The engine is a provider](../std/releases/0.47.0/docs/engine.md#EngineAsAProvider)
+
+<a id="RulesCasesMeasured"></a>
+
+### A rule's cases are measured
+
+`RulesCasesMeasured` · `src/principles.ts:665` · status: **held**
+
+Its acceptance criteria, and the examples of a rule that constrains another, are played inside the measure, as a scenario is: they are the cases of the rule (since g164).
+
+Context: A rule's acceptance criteria and the examples of a rule that constrains another are the cases its owner wrote to play it, but only the scenarios were measured (g156): a way of a rule that only its criteria took was warned as untested, and its limits had to be written again as a scenario.
+
+Consequences: The cases of a rule are played inside a measure of the code they run where the project is measured (the graph's measured), and what they counted is added to what the scenarios counted, under the node that plays them; nothing is kept, since they are played at every build. A rule its cases play is judged as code a scenario verifies: a way of one of its branches nothing took warns its owner.
+
+| Rejected | Why |
+|---|---|
+| The scenarios only | a rule's limits written twice, as its criteria and again as a scenario |
+| Kept as a scenario's run is | criteria are played at every build in no time, and nothing records the rules a criterion calls besides the one it accepts |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [Graph](engine.md#GraphApi), [Compiler](engine.md#Compiler)
+
+<a id="ScenariosDecideForThemselves"></a>
+
+### A scenario decides for itself
+
+`ScenariosDecideForThemselves` · `src/principles.ts:682` · status: **held**
+
+A scenario may give a decision a value of its own, wired in its run only: the way a decided flag is not set to is played (since g164).
+
+Context: A branch on a decided flag or threshold is code too (BranchesTested asks both its ways), but a decision has one value: no scenario could play the way it is not set to, and the code that way stayed code nobody ran.
+
+Consequences: A scenario names the decisions it gives a value of its own, each with that value, typed as the decision's (given, decides). Its run wires them so, in a fresh session, whatever depends on them receiving that value; the project's value is unchanged everywhere else. Its card and the decision's say it.
+
+| Rejected | Why |
+|---|---|
+| The flag passed as data | each caller would read the decision for the node that branches on it, node by node |
+| Decided flags left out of BranchesTested | a flag people decide switches code too (g156) |
+| An amendment in force for a scenario | an amendment changes what people decided, at a date, and is approved by its owner: a scenario's value is a case, not a decision |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [Wiring](engine.md#Wiring), [Graph](engine.md#GraphApi), [Compiler](engine.md#Compiler)
 
 ## Trame · Rendering
 

@@ -161,6 +161,18 @@ export const MeasuredBreathCriteria = acceptance({
   },
 })
 
+/** Criteria of a breath measured by tapping, with one breath out less */
+export const MeasuredBreathUneven = acceptance({
+  accepts: MeasuredBreath,
+  owner: "ghalaax",
+  criteria: (criterion) => {
+    criterion("Four taps: two breaths in, averaged, and one out", () => {
+      const m = MeasuredBreath([0, 4, 10, 15])
+      return m?.inhale === 4.5 && m.exhale === 6
+    })
+  },
+})
+
 /**
  * What the practice says and rings
  * What the person can turn off, each kept on the device under its name: the voice altogether (also from the player),

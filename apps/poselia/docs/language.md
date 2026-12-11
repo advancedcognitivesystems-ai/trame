@@ -17,7 +17,7 @@
 | tag | en |
 
 - Decided by: ghalaax
-- Language of: [Words in English](#WordsEn), [What the scenarios check at the edges](scenarios.md#EdgeChecks), [What the scenarios check](scenarios.md#ScenarioChecks), [What the environment's scenario checks](sdlc.md#EnvironmentChecks), [What the environment's programs say](sdlc.md#EnvironmentWords), [What the scenarios of the SDLC check](sdlc.md#SdlcChecks), [What the scenarios of the SDLC check at the edges](sdlc.md#SdlcEdgeChecks), [What the programs of the SDLC say](sdlc.md#SdlcWords)
+- Language of: [Words in English](#WordsEn), [What the scenarios check of the landmarks, decided otherwise](scenarios.md#DecidedOtherwiseChecks), [What the scenarios check at the edges](scenarios.md#EdgeChecks), [What the scenarios check](scenarios.md#ScenarioChecks), [What the environment's scenario checks](sdlc.md#EnvironmentChecks), [What the environment's programs say](sdlc.md#EnvironmentWords), [What the scenarios of the SDLC check](sdlc.md#SdlcChecks), [What the scenarios of the SDLC check at the edges](sdlc.md#SdlcEdgeChecks), [What the programs of the SDLC say](sdlc.md#SdlcWords)
 - Used by: [The language of the home page](scenarios.md#HomeLanguage), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 
 <a id="French"></a>
@@ -205,7 +205,7 @@ What the interface says, in English.
 - Owner: ghalaax
 - Written in: [English](#English)
 - Translates: [Words in French](#WordsFr)
-- Used by: [A sequence composed](composing.md#ComposedSequence), [Words of the interface](#InterfaceWords), [At the edges](scenarios.md#AtTheEdges), [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
+- Used by: [A sequence composed](composing.md#ComposedSequence), [Words of the interface](#InterfaceWords), [At the edges](scenarios.md#AtTheEdges), [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Landmarks where nobody wants them](scenarios.md#LandmarksDecidedOtherwise), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 
 <a id="WordsFr"></a>
 

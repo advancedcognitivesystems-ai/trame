@@ -38,7 +38,9 @@ binding chooses; a decided value against data is a rule; then the product's data
 port answers, the body's own workings. The view `switches` catalogues them, in that order. What the scenarios run is
 measured too (g156; V8's own count of each block, through Node.js's inspector, since g157): on demand since g158, by
 `trame coverage`, in a process of its own (V8 counting slows all the code it runs), and kept as evidence every build
-reads; a rule, a data branch or a decided flag whose way no scenario takes is warned (`branch-untested`). A node that depends on a realization rather than its port, or a choice without its architecture decision, is an
+reads; a rule, a data branch or a decided flag whose way no scenario takes is warned (`branch-untested`). Since g164 a
+rule's acceptance criteria are measured as its cases, and a scenario may decide a value for itself, in its run only, to
+play the way a decided flag is not set to. A node that depends on a realization rather than its port, or a choice without its architecture decision, is an
 error too (ADR "Every branch is classed by what decides it"; AGENTS.md, section 5e, says how to write such code).
 
 ## Where to read the graph

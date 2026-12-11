@@ -16,7 +16,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 9 branches the scenarios do not run each way: play the case that takes the way left: v === undefined (src/documents.ts:72, never the way at line 72), s.type === types.flag (src/documents.ts:75, never the way at line 75), s.type === types.date (src/documents.ts:76, never the way at line 76), values.isText(v) (src/documents.ts:76, never run), s.type === types.word (src/documents.ts:77, never the way not written), values.isText(v) (src/documents.ts:77, never the way not written), s.words (src/documents.ts:77, never the way at line 77), s.type === types.list (src/documents.ts:78, never run), Array.isArray(v) && s.of !== undefined (src/documents.ts:78, never run)"
+        "warning: 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v === undefined (src/documents.ts:72, never the way at line 72), s.type === types.flag (src/documents.ts:75, never the way at line 75), s.type === types.date (src/documents.ts:76, never the way at line 76), values.isText(v) (src/documents.ts:76, never run), s.type === types.word (src/documents.ts:77, never the way not written), values.isText(v) (src/documents.ts:77, never the way not written), s.words (src/documents.ts:77, never the way at line 77), s.type === types.list (src/documents.ts:78, never run), Array.isArray(v) && s.of !== undefined (src/documents.ts:78, never run)"
       ]
     },
     {
@@ -73,7 +73,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: parsed === null || !values.isObject(parsed) || Array.isArray(parsed) (src/documents.ts:135, never the way at line 135), value === null || !values.isObject(value) || Array.isArray(value) (src/documents.ts:140, never the way at line 140)"
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: parsed === null || !values.isObject(parsed) || Array.isArray(parsed) (src/documents.ts:135, never the way at line 135), value === null || !values.isObject(value) || Array.isArray(value) (src/documents.ts:140, never the way at line 140)"
       ]
     },
     {
@@ -105,7 +105,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: step.op === ops.drop (src/documents.ts:108, never the way at line 110), step.op === ops.add || (step.op === ops.fill && out[step.field] === undefined) (src/documents.ts:110, never run)"
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: step.op === ops.drop (src/documents.ts:108, never the way at line 110), step.op === ops.add || (step.op === ops.fill && out[step.field] === undefined) (src/documents.ts:110, never run)"
       ]
     },
     {
@@ -196,9 +196,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "163",
+        "version": "164",
         "joins": "language",
-        "at": "../../generations/g163"
+        "at": "../../generations/g164"
       },
       "diagnostics": []
     },
@@ -322,7 +322,7 @@
         }
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:22, never the way at line 22), model.key (src/code/tables.ts:27, never the way at line 27), s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:51, never the way at line 51)"
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:22, never the way at line 22), model.key (src/code/tables.ts:27, never the way at line 27), s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:51, never the way at line 51)"
       ]
     },
     {
@@ -383,7 +383,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 20 branches the scenarios do not run each way: play the case that takes the way left: t === model.types.list (src/records.ts:208, never the way at line 208), t === model.types.flag (src/records.ts:209, never the way at line 209), v (src/records.ts:209, never run), values.isNumber(v) || values.isText(v) (src/records.ts:210, never the way at line 210), t === model.types.list && values.isText(v) (src/records.ts:217, never the way at line 217), t === model.types.flag (src/records.ts:218, never the way at line 218), v === counts.one (src/records.ts:218, never run), !owning (src/records.ts:230, never the way at line 230), values.isText(value) (src/records.ts:233, never the way at line 233), there (src/records.ts:248, never the way at line 248), held !== model.version (src/records.ts:252, never the way not written), !migration (src/records.ts:254, never the way at line 254), step.op === model.ops.add (src/records.ts:258, never the way not written), (step.op === model.ops.add || step.op === model.ops.fill) && step.value !== undefined (src/records.ts:259, never the way at line 260), held !== model.version (src/records.ts:264, never the way not written), !theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) }) (src/records.ts:294, never the way not written), conforms(model, value) (src/records.ts:302, never the way not written), !row || !theirs(model, read(model, row)) (src/records.ts:309, never the way not written), owner && owner.value === undefined (src/records.ts:316, never the way at line 316), values.isNumber(n) (src/records.ts:321, never the way at line 321)"
+        "warning: 20 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: t === model.types.list (src/records.ts:208, never the way at line 208), t === model.types.flag (src/records.ts:209, never the way at line 209), v (src/records.ts:209, never run), values.isNumber(v) || values.isText(v) (src/records.ts:210, never the way at line 210), t === model.types.list && values.isText(v) (src/records.ts:217, never the way at line 217), t === model.types.flag (src/records.ts:218, never the way at line 218), v === counts.one (src/records.ts:218, never run), !owning (src/records.ts:230, never the way at line 230), values.isText(value) (src/records.ts:233, never the way at line 233), there (src/records.ts:248, never the way at line 248), held !== model.version (src/records.ts:252, never the way not written), !migration (src/records.ts:254, never the way at line 254), step.op === model.ops.add (src/records.ts:258, never the way not written), (step.op === model.ops.add || step.op === model.ops.fill) && step.value !== undefined (src/records.ts:259, never the way at line 260), held !== model.version (src/records.ts:264, never the way not written), !theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) }) (src/records.ts:294, never the way not written), conforms(model, value) (src/records.ts:302, never the way not written), !row || !theirs(model, read(model, row)) (src/records.ts:309, never the way not written), owner && owner.value === undefined (src/records.ts:316, never the way at line 316), values.isNumber(n) (src/records.ts:321, never the way at line 321)"
       ]
     },
     {
@@ -408,7 +408,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: model.seed (src/records.ts:119, never the way at line 119)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: model.seed (src/records.ts:119, never the way at line 119)"
       ]
     },
     {
@@ -485,7 +485,7 @@
         }
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:22, never the way at line 22), model.key (src/code/tables.ts:27, never the way at line 27), s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:51, never the way at line 51)"
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:22, never the way at line 22), model.key (src/code/tables.ts:27, never the way at line 27), s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:51, never the way at line 51)"
       ]
     },
     {
@@ -1386,7 +1386,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:115",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/data-pull-request.yml",
@@ -1396,9 +1396,7 @@
         "path": "../../.github/workflows/data-pull-request.yml",
         "code": "eee2bbb2"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1415,7 +1413,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:129",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1428,9 +1426,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1445,7 +1441,7 @@
       },
       "result": {
         "path": "src",
-        "code": "0a68db74"
+        "code": "fa2b2da4"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -4235,5 +4231,11 @@
     }
   ],
   "resolutions": [],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

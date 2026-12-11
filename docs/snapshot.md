@@ -3272,6 +3272,17 @@ Architecture decision · `PreludeLayer` · **held**
 - Serves: A specification that runs
 - Applied by: Prelude, The prelude's public API, The frozen API, Laws
 
+### A rule's cases are measured
+
+Architecture decision · `RulesCasesMeasured` · **held**
+
+- Decided by: trame
+- Context: A rule's acceptance criteria and the examples of a rule that constrains another are the cases its owner wrote to play it, but only the scenarios were measured (g156): a way of a rule that only its criteria took was warned as untested, and its limits had to be written again as a scenario.
+- Consequences: The cases of a rule are played inside a measure of the code they run where the project is measured (the graph's measured), and what they counted is added to what the scenarios counted, under the node that plays them; nothing is kept, since they are played at every build. A rule its cases play is judged as code a scenario verifies: a way of one of its branches nothing took warns its owner.
+- Rejected: The scenarios only, a rule's limits written twice, as its criteria and again as a scenario; Kept as a scenario's run is, criteria are played at every build in no time, and nothing records the rules a criterion calls besides the one it accepts
+- Serves: A specification that runs
+- Applied by: Graph, Compiler
+
 ### A run is kept while what it reads is as it was
 
 Architecture decision · `RunsKept` · **held**
@@ -3282,6 +3293,17 @@ Architecture decision · `RunsKept` · **held**
 - Rejected: Playing every scenario at every compilation, the same code on the same files gives the same result; a shipment took thirty-six minutes; A server that keeps them, one more process to start, for what files under the project do
 - Serves: A specification that runs
 - Applied by: A run is kept while what it reads is as it was, On a machine, runs are kept on disk, In the scenarios, runs are kept in the process
+
+### A scenario decides for itself
+
+Architecture decision · `ScenariosDecideForThemselves` · **held**
+
+- Decided by: trame
+- Context: A branch on a decided flag or threshold is code too (BranchesTested asks both its ways), but a decision has one value: no scenario could play the way it is not set to, and the code that way stayed code nobody ran.
+- Consequences: A scenario names the decisions it gives a value of its own, each with that value, typed as the decision's (given, decides). Its run wires them so, in a fresh session, whatever depends on them receiving that value; the project's value is unchanged everywhere else. Its card and the decision's say it.
+- Rejected: The flag passed as data, each caller would read the decision for the node that branches on it, node by node; Decided flags left out of BranchesTested, a flag people decide switches code too (g156); An amendment in force for a scenario, an amendment changes what people decided, at a date, and is approved by its owner: a scenario's value is a case, not a decision
+- Serves: A specification that runs
+- Applied by: Wiring, Graph, Compiler
 
 ### Trame's SDLC runs with std's tooling
 
@@ -4479,6 +4501,21 @@ Release · `G163`
 - Language archived: 21c2da2863f33039
 - Releases: Trame on the command line
 - Assembled by: Generation 162
+
+### Generation 164
+
+Release · `G164`
+
+- Released by: trame
+- Version: g164
+- Released on: 2026-12-11
+- What changes: a rule's cases measured, a scenario that decides for itself
+- Fingerprint: 3e5ae527f4ae0460
+- Language: shared
+- Language archived: b942966070e3c109
+- Accepted differences: differences.diff
+- Releases: Trame on the command line
+- Assembled by: Generation 163
 
 ### Generation 17
 
@@ -6511,7 +6548,7 @@ Artefact · `GraphPage` · **held**
 
 ### The pull requests' workflow
 
-Artefact · `PullRequestWorkflow` · **held**
+Artefact · `PullRequestWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-pull-request.yml
@@ -6528,7 +6565,7 @@ Artefact · `SiteFiles` · **unknown**
 
 ### The site's workflow
 
-Artefact · `SiteWorkflow` · **held**
+Artefact · `SiteWorkflow` · **unknown**
 
 - Owner: trame
 - Path: .github/workflows/trame-site.yml
@@ -6647,7 +6684,7 @@ Shipment · `RepositorySet` · **unknown**
 
 ### The files that run it elsewhere
 
-Shipment · `RunnersWritten` · **held**
+Shipment · `RunnersWritten` · **unknown**
 
 - Owner: trame
 - Target: repository

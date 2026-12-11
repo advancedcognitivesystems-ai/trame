@@ -207,7 +207,7 @@ The scenarios run 0 of the 2 branches they measure each way.
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Part of: [Poselia in a browser](architecture.md#PoseliaApp)
 - For: [Anyone](../.trame/std/docs/access.md#Anyone)
-- Used by: [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [What was composed stays](scenarios.md#ComposedStays), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
+- Used by: [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [What was composed stays](scenarios.md#ComposedStays), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Landmarks where nobody wants them](scenarios.md#LandmarksDecidedOtherwise), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 - Verified by: [What was composed stays](scenarios.md#ComposedStays), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 
 ## Implementation

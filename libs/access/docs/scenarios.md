@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108) | [What the scenarios keep of their people](#ScenarioAttributes) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108) | [What the scenarios keep of their people](#ScenarioAttributes) | to be assigned |  |
 
 ## Decisions
 
