@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 24 of 25 obligations hold.**
+> **The next version does not ship yet: 25 of 26 obligations hold.**
 
 For the target version.
 
@@ -26,20 +26,22 @@ flowchart TB
   n9["The decisions a shipment applies hold<br/><small>Requirement</small>"]:::held
   n10["The artefacts a shipment ships are checked<br/><small>Requirement</small>"]:::held
   n11["Who calls a shipment's programs is identified<br/><small>Requirement</small>"]:::held
-  n12["The artefacts a shipment ships were shipped first by those that precede it<br/><small>Requirement</small>"]:::held
-  n13["What people decided is published<br/><small>Requirement</small>"]:::held
-  n14["The data a shipment carries is reviewed<br/><small>Requirement</small>"]:::held
-  n15["The project's rules hold<br/><small>Requirement</small>"]:::held
-  n16["The packages a shipment uses are safe<br/><small>Requirement</small>"]:::held
-  n17["The product a shipment serves holds<br/><small>Requirement</small>"]:::held
-  n18["The code a shipment ships is verified<br/><small>Requirement</small>"]:::held
-  n19["As many links as asked<br/><small>Requirement</small>"]:::held
-  n20["A node never reaches what it must not<br/><small>Requirement</small>"]:::held
-  n21["A node reaches what it must<br/><small>Requirement</small>"]:::held
-  n22["Effects a node may not have<br/><small>Requirement</small>"]:::held
-  n23["Words of a vocabulary<br/><small>Requirement</small>"]:::held
-  n24["The next version<br/><small>Shipment</small>"]:::unknown
-  n24 -->|Ships| n0
+  n12["Whether a project publishes a part<br/><small>Requirement</small>"]:::held
+  n13["The artefacts a shipment ships were shipped first by those that precede it<br/><small>Requirement</small>"]:::held
+  n14["What people decided is published<br/><small>Requirement</small>"]:::held
+  n15["The data a shipment carries is reviewed<br/><small>Requirement</small>"]:::held
+  n16["The project's rules hold<br/><small>Requirement</small>"]:::held
+  n17["The packages a shipment uses are safe<br/><small>Requirement</small>"]:::held
+  n18["The product a shipment serves holds<br/><small>Requirement</small>"]:::held
+  n19["The code a shipment ships is verified<br/><small>Requirement</small>"]:::held
+  n20["As many links as asked<br/><small>Requirement</small>"]:::held
+  n21["A node never reaches what it must not<br/><small>Requirement</small>"]:::held
+  n22["A node reaches what it must<br/><small>Requirement</small>"]:::held
+  n23["Effects a node may not have<br/><small>Requirement</small>"]:::held
+  n24["Words of a vocabulary<br/><small>Requirement</small>"]:::held
+  n25["The next version<br/><small>Shipment</small>"]:::unknown
+  n14 -->|Depends on| n12
+  n25 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -51,9 +53,9 @@ flowchart TB
 
 |  | Stage | Step | Run by | Why | Status | Latest evidence |
 |---|---|---|---|---|---|---|
-| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 10 December 2026 by claude  |
+| 1 | produce | [The judgment](sdlc.md#TheLibrary) · `src` | — | — | **unknown** | 11 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
-| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 10 December 2026 by claude  |
+| 3 | prove | [The judgment](sdlc.md#TheLibrary) | — | the shipment | **unknown** | 11 December 2026 by claude  |
 | 4 | prove | [Commands are made for each effect](scenarios.md#CommandsMade) | — | [Its code verified](sdlc.md#CodeVerified) via [Commands](effects.md#Commands) | **held** |  |
 | 5 | prove | [Judged as the language says](scenarios.md#JudgedAsTheLanguage) | — | [Its code verified](sdlc.md#CodeVerified) via [As the language says](hardening.md#AsTheLanguageSays) | **held** |  |
 | 6 | prove | [Judged strictly](scenarios.md#JudgedStrictly) | — | [Its code verified](sdlc.md#CodeVerified) via [Every warning an error](hardening.md#EveryWarning) | **held** |  |
@@ -65,19 +67,20 @@ flowchart TB
 | 12 | prove | [The decisions a shipment applies hold](obligations.md#Applied) | — | [Its requirements held](sdlc.md#RequirementsServed) | **held** |  |
 | 13 | prove | [The artefacts a shipment ships are checked](obligations.md#Checked) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
 | 14 | prove | [Who calls a shipment's programs is identified](obligations.md#Identified) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 15 | prove | [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 16 | prove | [What people decided is published](obligations.md#Published) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 17 | prove | [The data a shipment carries is reviewed](obligations.md#Reviewed) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 18 | prove | [The project's rules hold](obligations.md#Ruled) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 19 | prove | [The packages a shipment uses are safe](obligations.md#Safe) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 20 | prove | [The product a shipment serves holds](obligations.md#Served) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 21 | prove | [The code a shipment ships is verified](obligations.md#Verified) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 22 | prove | [As many links as asked](rules.md#Linked) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 23 | prove | [A node never reaches what it must not](rules.md#NeverReaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 24 | prove | [A node reaches what it must](rules.md#Reaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 25 | prove | [Effects a node may not have](rules.md#WithoutEffects) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 26 | prove | [Words of a vocabulary](rules.md#WordsOf) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
-| 27 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 10 December 2026 by claude `evidence/shipments/NextVersion-2026-12-10-41626930.json` |
+| 15 | prove | [Whether a project publishes a part](obligations.md#PartPublished) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 16 | prove | [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 17 | prove | [What people decided is published](obligations.md#Published) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 18 | prove | [The data a shipment carries is reviewed](obligations.md#Reviewed) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 19 | prove | [The project's rules hold](obligations.md#Ruled) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 20 | prove | [The packages a shipment uses are safe](obligations.md#Safe) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 21 | prove | [The product a shipment serves holds](obligations.md#Served) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 22 | prove | [The code a shipment ships is verified](obligations.md#Verified) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 23 | prove | [As many links as asked](rules.md#Linked) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 24 | prove | [A node never reaches what it must not](rules.md#NeverReaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 25 | prove | [A node reaches what it must](rules.md#Reaches) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 26 | prove | [Effects a node may not have](rules.md#WithoutEffects) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 27 | prove | [Words of a vocabulary](rules.md#WordsOf) | — | [Its requirements held](sdlc.md#RequirementsServed) via [The decisions a shipment applies hold](obligations.md#Applied) | **held** |  |
+| 28 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 11 December 2026 by claude `evidence/shipments/NextVersion-2026-12-11-cb829fd8.json` |
 
 `trame ship NextVersion --by <name>`
 
@@ -110,6 +113,6 @@ flowchart TB
 | 1 | produce | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) · `../../.github/workflows/judgment-pull-request.yml` | [A workflow of GitHub Actions](../.trame/ci/docs/github.md#GitHubWorkflow) | — | **held** | 11 December 2026 by claude  |
 | 2 | prove | The foundations | itself | every shipment: no literal in a body, a sound graph | **held** |  |
 | 3 | prove | [The pull requests' workflow](sdlc.md#PullRequestWorkflow) | — | the shipment | **held** | 11 December 2026 by claude  |
-| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 11 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-11-b668e574.json` |
+| 4 | record | [The files that run it elsewhere](sdlc.md#RunnersWritten) | — | — | **held** | 11 December 2026 by claude `evidence/shipments/RunnersWritten-2026-12-11-9616497f.json` |
 
 `trame ship RunnersWritten --by <name>`

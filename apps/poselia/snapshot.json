@@ -3825,10 +3825,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/judgment/releases/0.5.0"
+        "at": "../../libs/judgment/releases/0.6.0"
       }
     },
     {
@@ -3838,10 +3838,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "164",
+        "version": "165",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g164"
+        "at": "../../generations/g165"
       }
     },
     {

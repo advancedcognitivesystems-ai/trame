@@ -4570,10 +4570,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "../../libs/judgment/releases/0.5.0"
+        "at": "../../libs/judgment/releases/0.6.0"
       },
       "diagnostics": []
     },
@@ -4585,10 +4585,10 @@
       "fields": {
         "owner": "ghalaax",
         "packageName": "trame",
-        "version": "164",
+        "version": "165",
         "joins": "language",
         "from": "path",
-        "at": "../../generations/g164"
+        "at": "../../generations/g165"
       },
       "diagnostics": []
     },
@@ -8408,7 +8408,7 @@
       },
       "result": {
         "path": "src",
-        "code": "983edcbc"
+        "code": "bac428ba"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

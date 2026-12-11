@@ -134,6 +134,24 @@ export const HistoryInTheSource = adr({
 })
 
 /**
+ * A project chooses the parts it publishes
+ * What a publication freezes is what a kind says people decide, among the parts the project says it publishes: the
+ * parameters of its obligation that applies Published, by kind (since g165, judgment 0.6.0).
+ */
+export const PublicationChosen = adr({
+  owner: "trame",
+  context: "A product publishes everything its kinds say people decide: each value and each statement is then changed by an approved amendment. Trame, std and the libraries change their catalogs of words, the data of their scenarios and the bodies of their rules at each generation: frozen, every word added to the engine would wait for an approval, while what people decide there (their goals, their ADRs, the statements of their requirements and decisions) would be the same as a product's.",
+  consequences: "The obligation of a project that applies Published says by kind the parts it publishes: every part its kind freezes (true), or those named (a field, or the statement); a kind not named publishes nothing, and without parameters every part is published, as before. The engine reads that choice from the project's own obligations: trame publish freezes those parts, trame.lock holds them still, and any other part changes freely, held by what verifies it. Whether a part is one is judgment's rule PartPublished, which Published applies too.",
+  rejected: {
+    "Everything, as a product publishes": "each word the engine says, each sample of a scenario, each body of a rule would wait for an approval at each generation",
+    "By the way a part changes (stated, cited, chosen)": "a decision's value and a catalog's words change the same way: a project could not publish one and leave the other",
+    "Everything but the modules named": "what a kind is does not follow from the module it is in, and a module moved would change what is published",
+  },
+  serves: [SingleSource],
+  appliedBy: [Compiler, Lock, Publish],
+})
+
+/**
  * A change to a node is a claim
  * An amendment claims values of another node, a repeal claims its removal. When two claims overlap, the kind concerned
  * settles them; if it cannot, the value is contested.

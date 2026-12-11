@@ -85,3 +85,19 @@ The seal of evidence leaves for libs/signatures (C4): a project chooses how its 
 
 - Released by: trame
 - Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)
+
+<a id="R0_6_0"></a>
+
+### Version 0.6.0
+
+`R0_6_0` · `src/releases.ts:77`
+
+A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one
+
+- Version: `0.6.0`
+- Released on: 11 December 2026
+- Fingerprint: `311a800b523f10f5`
+- Language: the repository's, shared
+
+- Released by: trame
+- Serves: [What code may do, said once](product.md#EffectsSaidOnce), [Evidence holds what it says](product.md#EvidenceHolds), [Each project judges as hard as it wants](product.md#JudgedAsAProjectWants), [Rules applied, not written again](product.md#SharedRules), [Versions that hold](product.md#VersionsThatHold)

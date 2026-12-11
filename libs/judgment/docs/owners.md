@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 4 | 84 |
+| trame | 0 | 0 | 4 | 87 |
 
 <a id="trame"></a>
 
@@ -36,6 +36,8 @@
 | [Ways of checking](obligations.md#CheckWays) | Vocabulary |  |
 | [Who calls a shipment's programs is identified](obligations.md#Identified) | Requirement | **held** |
 | [Criteria of who calls](obligations.md#IdentifiedCriteria) | Acceptance criteria | **held** |
+| [Whether a project publishes a part](obligations.md#PartPublished) | Requirement | **held** |
+| [Criteria of the parts a project publishes](obligations.md#PartPublishedCriteria) | Acceptance criteria | **held** |
 | [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded) | Requirement | **held** |
 | [Criteria of the stages](obligations.md#PrecededCriteria) | Acceptance criteria | **held** |
 | [What people decided is published](obligations.md#Published) | Requirement | **held** |
@@ -66,6 +68,7 @@
 | [Version 0.3.0](releases.md#R0_3_0) | Release |  |
 | [Version 0.4.0](releases.md#R0_4_0) | Release |  |
 | [Version 0.5.0](releases.md#R0_5_0) | Release |  |
+| [Version 0.6.0](releases.md#R0_6_0) | Release |  |
 | [Directions](rules.md#Directions) | Vocabulary |  |
 | [As many links as asked](rules.md#Linked) | Requirement | **held** |
 | [Criteria of as many links as asked](rules.md#LinkedCriteria) | Acceptance criteria | **held** |

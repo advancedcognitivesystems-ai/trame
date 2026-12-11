@@ -392,8 +392,13 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   scenario, a binding. A frozen part changed is an error naming how it changes: an amendment for a value, a new node
   that repeals it for a statement; `--migrate "why"` publishes again a form (a statement reworded, a declaration
   published before its parts were), never a value. A project shows it publishes by applying `Published` in the policy
-  of the shipment that merges into main: a part not published yet is then a gap. The example and Poselia publish;
-  Trame, std and the libraries will once the plan is done.
+  of the shipment that merges into main: a part not published yet is then a gap. A project chooses the parts it
+  publishes (g165, judgment 0.6.0, ADR `PublicationChosen`): the obligation that applies `Published` names them by kind
+  (`params: { parts: { [KindName.goal]: true, [KindName.decision]: [DeclarationPart.statement] } }`: every part of a
+  kind, or those named, a field or the statement); a kind not named publishes nothing, and without parameters every
+  part is published. `trame publish` freezes those parts, `trame.lock` holds them still, and any other part changes
+  freely (judgment's rule `PartPublished` says which; the engine reads the choice from the project's own obligations).
+  The example and Poselia publish everything; Trame, std and the libraries will publish their statements.
 - **A value holds at every date** (C5, g106). Only an amendment has an end (`until`); the day after, its target is as
   its declaration and the amendments then in force make it. An amendment that ends over a value nobody decided is an
   error to that value's owner, now; the amendment's owner is warned as its end nears (`LanguageSettings.amendment`). A
@@ -522,7 +527,10 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   scenario took is a warning (`branch-untested`), with the way left (a line, the way not written, never run). Measuring
   is a strategy (ADR `MeasuredByV8OnTheMachine`): V8's coverage through Node.js's inspector (`V8Coverage`, since g157:
   counts taken before and after each scenario, each place found through tsx's source map; judgment 0.4.0 describes the
-  inspector); each take adds to every measure open, so a measure inside another leaves it whole. While V8 counts, no
+  inspector); each take adds to every measure open, so a measure inside another leaves it whole. V8's counting is the
+  process's, and so is its state (g165): every copy of `V8Coverage` (the engine's generation's, the project's) shares
+  it through the prelude's `processWide`; before, Trame's own scenario of the measure turned V8's counting off under
+  the engine's when it closed, and what was measured after it had no counter for its blocks. While V8 counts, no
   code runs optimized (a build took twice as long in g157) and a function compiled before it counts has no counter: since
   g158 a build counts nothing, and **a measure is made on demand** (ADR `MeasureAsEvidence`): `trame coverage --by
   <name>` (libs/commands', which every project takes) asks the engine's API, which starts the engine the project pins

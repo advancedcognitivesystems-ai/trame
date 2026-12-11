@@ -593,6 +593,26 @@
       }
     },
     {
+      "id": "obligations.PartPublished",
+      "kind": "requirement",
+      "title": "Whether a project publishes a part",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.PartPublishedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the parts a project publishes",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
@@ -619,6 +639,9 @@
       "status": "held",
       "fields": {
         "owner": "trame",
+        "deps": {
+          "publishes": "(function)"
+        },
         "body": "(function)"
       }
     },
@@ -782,9 +805,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "164",
+        "version": "165",
         "joins": "language",
-        "at": "../../generations/g164"
+        "at": "../../generations/g165"
       }
     },
     {
@@ -914,6 +937,19 @@
         "date": "2026-12-10",
         "what": "The seal of evidence leaves for libs/signatures (C4): a project chooses how its evidence is sealed",
         "fingerprint": "8188754c060b7ca3",
+        "language": "shared"
+      }
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-11",
+        "what": "A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one",
+        "fingerprint": "311a800b523f10f5",
         "language": "shared"
       }
     },
@@ -1472,6 +1508,16 @@
       "kind": "accepts"
     },
     {
+      "from": "obligations.PartPublished",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PartPublishedCriteria",
+      "to": "obligations.PartPublished",
+      "kind": "accepts"
+    },
+    {
       "from": "obligations.Preceded",
       "to": "product.SharedRules",
       "kind": "refines"
@@ -1485,6 +1531,11 @@
       "from": "obligations.Published",
       "to": "product.SharedRules",
       "kind": "refines"
+    },
+    {
+      "from": "obligations.Published",
+      "to": "obligations.PartPublished",
+      "kind": "deps"
     },
     {
       "from": "obligations.PublishedCriteria",
@@ -1693,6 +1744,31 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

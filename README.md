@@ -1240,8 +1240,12 @@ code for a body, composed with the one in force), a new node that repeals it for
 whose form changes, not its meaning (a statement reworded, a fee typed `Percent` that becomes a `Share`, a declaration
 published before its parts were), is published again by `trame publish --migrate "why"`, which records when, why and
 which in the lock; a migration never publishes a value again. A project says it publishes by applying std's family
-`Published` in the policy of the shipment that merges into main: a part not published yet is then a gap. The example
-publishes 46 declarations, Poselia 150; Trame and its libraries will once the plan is done.
+`Published` in the policy of the shipment that merges into main: a part not published yet is then a gap. Which parts
+it publishes is its choice (g165, judgment 0.6.0): the obligation that applies `Published` names them by kind, every
+part of a kind or those named (a field, or the statement); a kind not named publishes nothing, and without parameters
+every part is. `trame publish` freezes those parts and `trame.lock` holds them still; any other part changes freely.
+The example publishes 46 declarations, Poselia 150, each everything; Trame and its libraries will publish their
+statements, leaving free the words of their engines, the data of their scenarios and the bodies of their rules.
 
 **A change reaches main by a pull request** (D1, g109, ci 0.5.0). The merge into main is a shipment of each project,
 `IntoMain`: it ships the project's version (all its code) and follows a policy, which for the example and Poselia proves

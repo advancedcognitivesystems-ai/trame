@@ -133,7 +133,7 @@ The library as its people write it: what a version freezes, and what projects im
 
 - Path: `src`
 
-Built 10 December 2026 by claude, fingerprint `78240721ce015eb5a56d147b91432c2ad1bb7ce91596b02fdf32d193f280d969`.
+Built 11 December 2026 by claude, fingerprint `93ebf8ab432dd7e7ca8a30618f7f019fbfd98c011f3256b5cd711e4745ad1a9d`.
 
 Shipped by [The next version](#NextVersion) 1 December 2026, fingerprint `9994d5196dae8b8eb5945afc6dc99a874732871471e5414196e44abf6f15435f`.
 
@@ -144,6 +144,8 @@ Shipped by [The next version](#NextVersion) 7 December 2026, fingerprint `f68a4c
 Shipped by [The next version](#NextVersion) 8 December 2026, fingerprint `332a11fe567bdcb005e6e586d08a92a21287d909d9efb12e2ab9ad58b949a62c`.
 
 Shipped by [The next version](#NextVersion) 10 December 2026, fingerprint `78240721ce015eb5a56d147b91432c2ad1bb7ce91596b02fdf32d193f280d969`.
+
+Shipped by [The next version](#NextVersion) 11 December 2026, fingerprint `93ebf8ab432dd7e7ca8a30618f7f019fbfd98c011f3256b5cd711e4745ad1a9d`.
 
 - Owner: trame
 - A version of the project: true
@@ -175,6 +177,7 @@ A version of the judgment, for the projects that import it: shipped by trame rel
 | [The decisions a shipment applies hold](obligations.md#Applied) | **held** | [Its requirements held](#RequirementsServed) |
 | [The artefacts a shipment ships are checked](obligations.md#Checked) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [Who calls a shipment's programs is identified](obligations.md#Identified) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
+| [Whether a project publishes a part](obligations.md#PartPublished) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [What people decided is published](obligations.md#Published) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [The data a shipment carries is reviewed](obligations.md#Reviewed) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
@@ -188,7 +191,7 @@ A version of the judgment, for the projects that import it: shipped by trame rel
 | [Effects a node may not have](rules.md#WithoutEffects) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [Words of a vocabulary](rules.md#WordsOf) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 
-Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-41626930.json`.
+Shipped 11 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-11-cb829fd8.json`.
 
 - Owner: trame
 - Ships: [The judgment](#TheLibrary)
@@ -209,7 +212,7 @@ The workflow that checks each pull request, written by trame ship from the graph
 |---|---|---|
 | [The pull requests' workflow](#PullRequestWorkflow) | **held** | shipped |
 
-Shipped 11 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-11-b668e574.json`.
+Shipped 11 December 2026 by claude; its dossier: `evidence/shipments/RunnersWritten-2026-12-11-9616497f.json`.
 
 - Owner: trame
 - Ships: [The pull requests' workflow](#PullRequestWorkflow)

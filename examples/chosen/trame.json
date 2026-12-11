@@ -1,0 +1,8 @@
+{
+  "title": "Chosen",
+  "libraries": {
+    "judgment": "../../libs/judgment",
+    "std": "../../std"
+  },
+  "engine": "../../generations/g165"
+}

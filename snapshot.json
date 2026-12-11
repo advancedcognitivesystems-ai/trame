@@ -919,6 +919,19 @@
       }
     },
     {
+      "id": "command-scenarios.ChosenSamples",
+      "kind": "decision",
+      "title": "What a project publishes, in a scenario",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "goal": "product.NotesKept",
+          "decision": "product.KeptFor",
+          "actor": "product.Tester"
+        }
+      }
+    },
+    {
       "id": "command-scenarios.CommandLineChooses",
       "kind": "scenario",
       "title": "The command line",
@@ -1378,6 +1391,29 @@
       }
     },
     {
+      "id": "command-scenarios.PartsChosenPublished",
+      "kind": "scenario",
+      "title": "Only the parts a project chooses are published",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "publish": "commands.Publish",
+          "processLog": "architecture.ProcessLog",
+          "writeLog": "architecture.WriteLog",
+          "currentProcess": "architecture.Process",
+          "paths": "architecture.Paths",
+          "layout": "conventions.Layout",
+          "line": "conventions.TrameCommands",
+          "exitStatus": "std/system.ExitStatus",
+          "projects": "command-scenarios.ScenarioProjects",
+          "samples": "command-scenarios.ChosenSamples",
+          "messages": "messages.ScenarioMessages"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "command-scenarios.PersonSamples",
       "kind": "decision",
       "title": "Who a program is given, in the scenarios",
@@ -1676,7 +1712,8 @@
           "library": "ci",
           "application": "apps/poselia",
           "started": "examples/started",
-          "carrier": "examples/kept"
+          "carrier": "examples/kept",
+          "chosen": "examples/chosen"
         }
       }
     },
@@ -3975,7 +4012,8 @@
           "captures": "syntax.Captures",
           "classing": "branches.BranchClassing",
           "code": "branches.BranchesOfCode",
-          "coverage": "architecture.CodeCoverage"
+          "coverage": "architecture.CodeCoverage",
+          "partPublished": "(function)"
         },
         "body": {
           "file": "./code/engine/compiler.ts",
@@ -5368,10 +5406,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.5.0"
+        "at": "libs/judgment/releases/0.6.0"
       }
     },
     {
@@ -5709,7 +5747,7 @@
       "id": "platform.DiskReading",
       "kind": "implementation",
       "title": "System files, for reading",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5722,7 +5760,7 @@
       "id": "platform.DiskTrees",
       "kind": "implementation",
       "title": "Trees on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5740,7 +5778,7 @@
       "id": "platform.DiskWriting",
       "kind": "implementation",
       "title": "System files, for writing",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": {
@@ -5987,7 +6025,7 @@
       "fields": {
         "owner": "trame",
         "context": "The scenarios of a project run in the engine's process, on Node.js, whose inspector counts each block of the code that runs (V8's precise coverage) and whose source maps lead back to the TypeScript as written; the engine's own scenarios compile projects whose own scenarios are measured inside them, and a build of a project and the engine's scenario that compiles it must find the same.",
-        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
+        "consequences": "The engine measures with V8 (MeasuredByV8), on the machine and in its own scenarios. While V8 counts, no code of the process runs optimized (a build took twice as long, g157), and a function compiled before it counts has no counter for its blocks: a process counts from its start only when it is started to measure (since g158, the engine's measure, which trame coverage asks), and elsewhere a measure turns the counting on for itself and off after it. Each take of the counts, which starts them again from none for the whole process, adds what it counted to every measure open, so a measure inside another leaves the outer one whole. What V8 counts is the process's, and so is the state of its counting, shared by every copy of the realization through the prelude (processWide, since g165): the engine that measures Trame loads its generation's copy, Trame's scenario of this measure loads Trame's, and until g165 the second turned V8's counting off under the first when its measure closed, leaving every function compiled after it without a counter for its blocks. Each place is found through tsx's source map. A scenario plays V8's measure on a sample of two ways (CountedEachWay).",
         "rejected": {
           "A process apart with NODE_V8_COVERAGE, converted by c8": "two packages more, every scenario played again at each measure, nothing kept with a run",
           "Counters written into the code as it is read (as Istanbul does)": "the code that runs would no longer be the code written, and every loader would have to do it"
@@ -6086,7 +6124,7 @@
       "id": "platform.NodeMachine",
       "kind": "binding",
       "title": "On a machine, Node.js reads, writes and runs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "What changes the world (files written, processes, the terminal, the clock) is real only on a machine; the scenarios keep it in memory.",
@@ -6127,7 +6165,7 @@
       "id": "platform.NodeProcess",
       "kind": "implementation",
       "title": "Node process",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6148,7 +6186,7 @@
       "id": "platform.NodePrograms",
       "kind": "implementation",
       "title": "Node programs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6166,7 +6204,7 @@
       "id": "platform.NodeTerminal",
       "kind": "implementation",
       "title": "Node terminal",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6213,7 +6251,7 @@
       "id": "platform.NpmInstall",
       "kind": "implementation",
       "title": "npm installs",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6232,7 +6270,7 @@
       "id": "platform.NpmReports",
       "kind": "implementation",
       "title": "npm's reports",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6388,7 +6426,7 @@
       "id": "platform.RunsKeptOnDisk",
       "kind": "binding",
       "title": "On a machine, runs are kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The commands of a shipment and of an advance run as separate processes, each compiling the same graph: what one played, the next can find only on disk.",
@@ -6402,7 +6440,7 @@
       "id": "platform.RunsOnDisk",
       "kind": "implementation",
       "title": "Runs kept on disk",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6440,7 +6478,7 @@
       "id": "platform.SystemClock",
       "kind": "implementation",
       "title": "System clock",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6979,6 +7017,22 @@
       }
     },
     {
+      "id": "principles.PublicationChosen",
+      "kind": "adr",
+      "title": "A project chooses the parts it publishes",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "context": "A product publishes everything its kinds say people decide: each value and each statement is then changed by an approved amendment. Trame, std and the libraries change their catalogs of words, the data of their scenarios and the bodies of their rules at each generation: frozen, every word added to the engine would wait for an approval, while what people decide there (their goals, their ADRs, the statements of their requirements and decisions) would be the same as a product's.",
+        "consequences": "The obligation of a project that applies Published says by kind the parts it publishes: every part its kind freezes (true), or those named (a field, or the statement); a kind not named publishes nothing, and without parameters every part is published, as before. The engine reads that choice from the project's own obligations: trame publish freezes those parts, trame.lock holds them still, and any other part changes freely, held by what verifies it. Whether a part is one is judgment's rule PartPublished, which Published applies too.",
+        "rejected": {
+          "Everything, as a product publishes": "each word the engine says, each sample of a scenario, each body of a rule would wait for an approval at each generation",
+          "By the way a part changes (stated, cited, chosen)": "a decision's value and a catalog's words change the same way: a project could not publish one and leave the other",
+          "Everything but the modules named": "what a kind is does not follow from the module it is in, and a module moved would change what is published"
+        }
+      }
+    },
+    {
       "id": "principles.RulesCasesMeasured",
       "kind": "adr",
       "title": "A rule's cases are measured",
@@ -6997,7 +7051,7 @@
       "id": "principles.RunsKept",
       "kind": "adr",
       "title": "A run is kept while what it reads is as it was",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A build of Trame played its scenarios 2,030 times, a hundred of its hundred and forty seconds; a shipment compiled the same graph a dozen times with the same code (g74).",
@@ -7042,7 +7096,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -8377,6 +8431,20 @@
         "language": "shared",
         "archive": "b942966070e3c109",
         "differences": "differences.diff"
+      }
+    },
+    {
+      "id": "releases.G165",
+      "kind": "release",
+      "title": "Generation 165",
+      "fields": {
+        "owner": "trame",
+        "version": "g165",
+        "date": "2026-12-11",
+        "what": "A project chooses the parts it publishes (the parameters of its obligation that applies Published, judgment 0.6.0), and V8's counting is the process's, shared by every copy of its body",
+        "fingerprint": "1e070bac8b92f476",
+        "language": "shared",
+        "archive": "8bfb7013379fbe61"
       }
     },
     {
@@ -10634,7 +10702,7 @@
       "id": "sdlc.CandidateKeepsTheLaws",
       "kind": "check",
       "title": "The candidate plays the laws",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10643,7 +10711,7 @@
       "id": "sdlc.CandidateRunsOnTheMachine",
       "kind": "check",
       "title": "The candidate runs on the machine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame"
       }
@@ -10694,7 +10762,7 @@
       "id": "sdlc.EngineCandidate",
       "kind": "artifact",
       "title": "The candidate engine",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "out/local/trame-cli.ts"
@@ -10938,7 +11006,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11251,7 +11319,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11428,7 +11496,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11604,7 +11672,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",
@@ -14697,6 +14765,76 @@
     },
     {
       "from": "command-scenarios.PageDelivered",
+      "to": "messages.ScenarioMessages",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "commands.Publish",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "engine.Lock",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "engine.Compiler",
+      "kind": "verifies"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "commands.Publish",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.ProcessLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.WriteLog",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.Process",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "architecture.Paths",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "conventions.Layout",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "conventions.TrameCommands",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "command-scenarios.ScenarioProjects",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
+      "to": "command-scenarios.ChosenSamples",
+      "kind": "deps"
+    },
+    {
+      "from": "command-scenarios.PartsChosenPublished",
       "to": "messages.ScenarioMessages",
       "kind": "deps"
     },
@@ -20466,6 +20604,26 @@
       "kind": "appliedBy"
     },
     {
+      "from": "principles.PublicationChosen",
+      "to": "product.SingleSource",
+      "kind": "serves"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "engine.Compiler",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "engine.Lock",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "principles.PublicationChosen",
+      "to": "commands.Publish",
+      "kind": "appliedBy"
+    },
+    {
       "from": "principles.RulesCasesMeasured",
       "to": "product.ExecutableSpecification",
       "kind": "serves"
@@ -21563,6 +21721,16 @@
     {
       "from": "releases.G164",
       "to": "releases.G163",
+      "kind": "assembledBy"
+    },
+    {
+      "from": "releases.G165",
+      "to": "architecture.TrameCli",
+      "kind": "component"
+    },
+    {
+      "from": "releases.G165",
+      "to": "releases.G164",
       "kind": "assembledBy"
     },
     {

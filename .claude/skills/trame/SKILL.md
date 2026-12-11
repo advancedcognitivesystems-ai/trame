@@ -51,7 +51,9 @@ on a decision's word in a body.
   it is decided. An amendment of a body is composed with it wherever it runs, wired or assembled (g105); a body is
   amended in the code. A publication (g108) freezes what each kind says people decide (values chosen or cited, what is
   stated: a goal, an ADR, a decision's or a requirement's text, a rule); code stays free. A statement changes by a new
-  node that repeals it; `--migrate "why"` republishes a form, never a value.
+  node that repeals it; `--migrate "why"` republishes a form, never a value. A project chooses the parts it publishes
+  (g165): the obligation that applies `Published` names them by kind (`params: { parts: { [KindName.adr]: true,
+  [KindName.decision]: [DeclarationPart.statement] } }`); a kind not named publishes nothing, none named means all.
 - A change reaches main by a pull request (D1, g109): work on a branch, `trame publish` what people decided in it,
   open the pull request; each project's workflow (written by `trame ship RunnersWritten`) runs its `IntoMain` (or a
   library's `NextVersion`) and writes the review in the pull request. `./trame.sh pull-request "Title" --env Local`
@@ -145,7 +147,8 @@ on a decision's word in a body.
   every build reads. A rule, a data branch or a decided flag whose way no scenario takes is warned (`branch-untested`):
   play the case that takes the way left, then measure again; code changed since the last measure awaits one
   (`coverage-awaited`). Since g164 a rule's acceptance criteria count as its cases, and a scenario plays a decided
-  flag's other way by deciding it for itself (`given: [decides(Decision, value)]`, in its run only).
+  flag's other way by deciding it for itself (`given: [decides(Decision, value)]`, in its run only). Since g165 V8's
+  counting is shared by every copy of its realization in a process: measure again after a generation older than g165.
 - A new kind is the last resort: compose the existing kinds first and say what they cannot do; a kind lives in a
   library, never in a product, and comes with an ADR (composing as its rejected option), its laws, its words, an example
   and its documentation. A library carries its kinds and views in `src/kinds` and `src/views` (g104), its words in a

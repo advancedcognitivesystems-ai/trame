@@ -9,7 +9,7 @@ import { VersionsThatHold } from "./product"
  * Trame
  * The language the library is written in, at the generation the repository runs, by its path.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "164", joins: "language", at: "../../generations/g164", serves: [VersionsThatHold] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "165", joins: "language", at: "../../generations/g165", serves: [VersionsThatHold] })
 
 /**
  * std
@@ -22,7 +22,7 @@ export const StandardLibrary = pkg({ owner: "trame", packageName: "std", version
  * The judgment
  * The families of obligations a version of the library proves.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../judgment/releases/0.5.0", serves: [VersionsThatHold] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.0", joins: "library", from: "path", at: "../judgment/releases/0.6.0", serves: [VersionsThatHold] })
 
 /**
  * The library of continuous integration

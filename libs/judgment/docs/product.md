@@ -15,7 +15,7 @@
 The effects code may have are one vocabulary: a port says what each of its methods may do in its words, the table of the platform says what each module and global may do, and a command another system interprets is marked with what it may do.
 
 - Owner: trame
-- Served by: [Commands](effects.md#Commands), [Effects](effects.md#Effects), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
+- Served by: [Commands](effects.md#Commands), [Effects](effects.md#Effects), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [How the library's scenarios run](scenarios.md#HowTheScenariosRun)
 
 <a id="EvidenceHolds"></a>
 
@@ -26,7 +26,7 @@ The effects code may have are one vocabulary: a port says what each of its metho
 A record of evidence is sealed with what it says: one changed after it was recorded is told from one the engine wrote, and is not counted. The versions up to 0.4.0 held the seal; since 0.5.0 it is libs/signatures', a project's choice (C4).
 
 - Owner: trame
-- Served by: [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0)
+- Served by: [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0)
 
 <a id="JudgedAsAProjectWants"></a>
 
@@ -37,7 +37,7 @@ A record of evidence is sealed with what it says: one changed after it was recor
 The language judges every project alike; a project raises what it judges by a way of its own, by the code of a problem, never lowering it, and that way is code played like any other.
 
 - Owner: trame
-- Served by: [As the language says](hardening.md#AsTheLanguageSays), [Every warning an error](hardening.md#EveryWarning), [A project judges harder than the language, never softer](hardening.md#HarderNeverSofter), [Raising](hardening.md#Raising), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [How the library's scenarios run](scenarios.md#HowTheScenariosRun), [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment)
+- Served by: [As the language says](hardening.md#AsTheLanguageSays), [Every warning an error](hardening.md#EveryWarning), [A project judges harder than the language, never softer](hardening.md#HarderNeverSofter), [Raising](hardening.md#Raising), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [How the library's scenarios run](scenarios.md#HowTheScenariosRun), [Judged as the language says](scenarios.md#LanguageJudgment), [Judged strictly](scenarios.md#StrictJudgment)
 
 <a id="SharedRules"></a>
 
@@ -48,8 +48,8 @@ The language judges every project alike; a project raises what it judges by a wa
 The rules a project keeps on its graph (what must reach the product, what must never reach what, which effects a node may not have) are requirements of the library, each with its criteria: a project applies them with its own parameters, and its documents say what each rule asks.
 
 - Owner: trame
-- Refined by: [The decisions a shipment applies hold](obligations.md#Applied), [The artefacts a shipment ships are checked](obligations.md#Checked), [Who calls a shipment's programs is identified](obligations.md#Identified), [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded), [What people decided is published](obligations.md#Published), [The data a shipment carries is reviewed](obligations.md#Reviewed), [The project's rules hold](obligations.md#Ruled), [The packages a shipment uses are safe](obligations.md#Safe), [The product a shipment serves holds](obligations.md#Served), [The code a shipment ships is verified](obligations.md#Verified), [As many links as asked](rules.md#Linked), [A node never reaches what it must not](rules.md#NeverReaches), [A node reaches what it must](rules.md#Reaches), [Effects a node may not have](rules.md#WithoutEffects), [Words of a vocabulary](rules.md#WordsOf)
-- Served by: [Ways of checking](obligations.md#CheckWays), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Directions](rules.md#Directions)
+- Refined by: [The decisions a shipment applies hold](obligations.md#Applied), [The artefacts a shipment ships are checked](obligations.md#Checked), [Who calls a shipment's programs is identified](obligations.md#Identified), [Whether a project publishes a part](obligations.md#PartPublished), [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded), [What people decided is published](obligations.md#Published), [The data a shipment carries is reviewed](obligations.md#Reviewed), [The project's rules hold](obligations.md#Ruled), [The packages a shipment uses are safe](obligations.md#Safe), [The product a shipment serves holds](obligations.md#Served), [The code a shipment ships is verified](obligations.md#Verified), [As many links as asked](rules.md#Linked), [A node never reaches what it must not](rules.md#NeverReaches), [A node reaches what it must](rules.md#Reaches), [Effects a node may not have](rules.md#WithoutEffects), [Words of a vocabulary](rules.md#WordsOf)
+- Served by: [Ways of checking](obligations.md#CheckWays), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [Directions](rules.md#Directions)
 
 <a id="VersionsThatHold"></a>
 
@@ -60,5 +60,5 @@ The rules a project keeps on its graph (what must reach the product, what must n
 A version of the library is released only when what it holds is proven: its code verified, the requirements of its goals held, its decisions applied, its packages safe (C1).
 
 - Owner: trame
-- Served by: [commands](packages.md#commandsLibrary), [The library of continuous integration](packages.md#ContinuousIntegration), [documents](packages.md#documentsLibrary), [Trame](packages.md#Language), [The people of the repository](packages.md#People), [std](packages.md#StandardLibrary), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided), [Taken from the libraries](taken.md#TakenFromTheLibraries)
+- Served by: [commands](packages.md#commandsLibrary), [The library of continuous integration](packages.md#ContinuousIntegration), [documents](packages.md#documentsLibrary), [Trame](packages.md#Language), [The people of the repository](packages.md#People), [std](packages.md#StandardLibrary), [Version 0.1.0](releases.md#R0_1_0), [Version 0.2.0](releases.md#R0_2_0), [Version 0.3.0](releases.md#R0_3_0), [Version 0.4.0](releases.md#R0_4_0), [Version 0.5.0](releases.md#R0_5_0), [Version 0.6.0](releases.md#R0_6_0), [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided), [Taken from the libraries](taken.md#TakenFromTheLibraries)
 - Kept by the rule: [Its code verified](sdlc.md#CodeVerified), [Its decisions applied](sdlc.md#DecisionsApplied), [Its packages safe](sdlc.md#PackagesSafe), [Its requirements held](sdlc.md#RequirementsServed)

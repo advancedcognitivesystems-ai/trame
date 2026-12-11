@@ -101,6 +101,13 @@ Requirement · `Identified` · **held**
 - Owner: trame
 - Refines: Rules applied, not written again
 
+### Whether a project publishes a part
+
+Requirement · `PartPublished` · **held**
+
+- Owner: trame
+- Refines: Rules applied, not written again
+
 ### The artefacts a shipment ships were shipped first by those that precede it
 
 Requirement · `Preceded` · **held**
@@ -113,7 +120,9 @@ Requirement · `Preceded` · **held**
 Requirement · `Published` · **held**
 
 - Owner: trame
+- Parameters: { publishes: (rule) }
 - Refines: Rules applied, not written again
+- Depends on: Whether a project publishes a part
 
 ### The data a shipment carries is reviewed
 
@@ -180,6 +189,13 @@ Acceptance criteria · `IdentifiedCriteria` · **held**
 
 - Owner: trame
 - Accepts: Who calls a shipment's programs is identified
+
+### Criteria of the parts a project publishes
+
+Acceptance criteria · `PartPublishedCriteria` · **held**
+
+- Owner: trame
+- Accepts: Whether a project publishes a part
 
 ### Criteria of the stages
 
@@ -272,9 +288,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 164
+- Version: 165
 - How it joins the graph: language
-- Its path: ../../generations/g164
+- Its path: ../../generations/g165
 - Serves: Versions that hold
 
 ### The people of the repository
@@ -391,6 +407,18 @@ Release · `R0_5_0`
 - Released on: 2026-12-10
 - What changes: The seal of evidence leaves for libs/signatures (C4): a project chooses how its evidence is sealed
 - Fingerprint: 8188754c060b7ca3
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-11
+- What changes: A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one
+- Fingerprint: 311a800b523f10f5
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 

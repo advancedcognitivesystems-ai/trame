@@ -10,7 +10,7 @@ import { WrittenOnce } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: the one whose engine
  * gives the API std's ports of the engine read (g124).
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "164", joins: "language", at: "../../generations/g164", serves: [WrittenOnce] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "165", joins: "language", at: "../../generations/g165", serves: [WrittenOnce] })
 
 /**
  * std
@@ -53,4 +53,4 @@ export const Documents = pkg({
  * The families of obligations the project's versions are judged by, its rules and its ways of judging: the judgment
  * library, which left std at 0.35.0 (P4), at the version the project uses.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../judgment/releases/0.5.0", serves: [WrittenOnce] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.0", joins: "library", from: "path", at: "../judgment/releases/0.6.0", serves: [WrittenOnce] })

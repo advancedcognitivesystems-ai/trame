@@ -99,10 +99,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.5.0
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../judgment/releases/0.5.0
+- Its path: ../judgment/releases/0.6.0
 - Serves: Data described once
 
 ### Trame
@@ -111,9 +111,9 @@ Package · `Language`
 
 - Owner: trame
 - Name: trame
-- Version: 164
+- Version: 165
 - How it joins the graph: language
-- Its path: ../../generations/g164
+- Its path: ../../generations/g165
 - Serves: Data described once
 
 ### The people of the repository

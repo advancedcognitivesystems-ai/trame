@@ -10,7 +10,7 @@ import { CallersKnown } from "./product"
  * The language the library is written in, at the generation the repository runs, by its path: g153, whose programs ask
  * a component's admission before the body of an entry point whose audience carries an identity.
  */
-export const Language = pkg({ owner: "trame", packageName: "trame", version: "164", joins: "language", at: "../../generations/g164", serves: [CallersKnown] })
+export const Language = pkg({ owner: "trame", packageName: "trame", version: "165", joins: "language", at: "../../generations/g165", serves: [CallersKnown] })
 
 /**
  * std
@@ -49,4 +49,4 @@ export const People = pkg({
  * The judgment
  * The families of obligations the project's versions are judged by, its rules and its ways of judging.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../judgment/releases/0.5.0", serves: [CallersKnown] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.0", joins: "library", from: "path", at: "../judgment/releases/0.6.0", serves: [CallersKnown] })

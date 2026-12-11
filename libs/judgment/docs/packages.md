@@ -76,13 +76,13 @@ The documents' renderers and page, which the library takes.
 The language the library is written in, at the generation the repository runs, by its path.
 
 - Name: `trame`
-- Version: `164`
+- Version: `165`
 - Installed: Not installed in the project: its lockfile lists no trame
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `language`
-- Its path: `../../generations/g164`
+- Its path: `../../generations/g165`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

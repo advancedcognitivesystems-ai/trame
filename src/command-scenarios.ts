@@ -3,7 +3,7 @@
 import { AnswerFormats, LongOptions, StandardOptions } from "#std/tooling"
 import { MediaTypes } from "#std/web"
 import type { Bundle, Evidence, Measure as MeasureGiven, Payload, Pipeline } from "../trame/kernel"
-import { ActorField, AmendmentField, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
+import { ActorField, AmendmentField, DeclarationPart, BundleMode, EvidenceSource, HoleCode, KindName, PipelineStage, Severity, ShipmentEdge, Status, TriggerType, ViewName } from "../trame/kernel"
 import { scenario } from "../kinds/scenario"
 import { decision } from "../kinds/decision"
 import { Process, WriteLog, TerminalLog, ProcessLog, Test, Clock, FileReading, FileWriting, FileTrees, Paths, CommandLine, AmendmentPlace } from "./architecture"
@@ -355,9 +355,9 @@ export const PublishedValueChanged = scenario({
  * library's modules loaded already, so its graph would be read empty there); an application, which imports libraries
  * outside its package and ships.
  */
-export const ScenarioProjects = decision<{ library: string; application: string; started: string; carrier: string }>({
+export const ScenarioProjects = decision<{ library: string; application: string; started: string; carrier: string; chosen: string }>({
   owner: "trame",
-  value: { library: "ci", application: "apps/poselia", started: "examples/started", carrier: "examples/kept" },
+  value: { library: "ci", application: "apps/poselia", started: "examples/started", carrier: "examples/kept", chosen: "examples/chosen" },
 })
 
 /**
@@ -414,6 +414,40 @@ export const ProjectSamples = decision<{
     libraryCommand: { name: "pull-request", argument: "A change", component: "The library's commands" },
     started: { title: "Started in memory", owner: "ghalaax" },
     registry: { home: ".", generation: "g93" },
+  },
+})
+
+/**
+ * What a project publishes, in a scenario
+ * The declarations of the sample that chooses its parts: a goal, a decision, the actor who decides.
+ */
+export const ChosenSamples = decision<{ goal: string; decision: string; actor: string }>({
+  owner: "trame",
+  value: { goal: "product.NotesKept", decision: "product.KeptFor", actor: "product.Tester" },
+})
+
+/**
+ * Only the parts a project chooses are published
+ * trame publish, in a project whose obligation that applies Published names the goals whole and a decision's statement
+ * (since g165, judgment 0.6.0): the goal and the decision's statement enter trame.lock; the decision's value and the
+ * actor, of a kind it does not name, do not, and change freely.
+ */
+export const PartsChosenPublished = scenario({
+  owner: "trame",
+  verifies: [Publish, Lock, Compiler],
+  env: Test,
+  deps: {
+    publish: Publish, processLog: ProcessLog, writeLog: WriteLog, currentProcess: Process, paths: Paths, layout: Layout, line: TrameCommands,
+    exitStatus: ExitStatus, projects: ScenarioProjects, samples: ChosenSamples, messages: ScenarioMessages,
+  },
+  body: ({ publish, processLog, writeLog, currentProcess, paths, layout, line, exitStatus, projects, samples, messages }) => async (check) => {
+    processLog.enter(projects.chosen)
+    const r = await publish({ params: { command: line.publish }, body: { args: [] } })
+    const lock = JSON.parse(writeLog.written().get(paths.join(currentProcess.cwd(), layout.lock)) ?? JSON.stringify({ published: {} })) as { published: Record<string, Record<string, string>> }
+    const parts = (ref: string) => JSON.stringify(Object.keys(lock.published[ref] ?? {}))
+    const statement = JSON.stringify([DeclarationPart.statement])
+    check(messages.onlyChosenPartsPublished(), r.status === exitStatus.success && parts(samples.goal) === statement && parts(samples.decision) === statement &&
+      lock.published[samples.actor] === undefined)
   },
 })
 

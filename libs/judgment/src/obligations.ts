@@ -3,7 +3,7 @@
 import { requirement } from "#trame/kinds/requirement"
 import { acceptance } from "#trame/kinds/acceptance"
 import { vocabulary, type WordOf } from "#trame/kinds/vocabulary"
-import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, EntryEdge, AudienceField, PublicationState, FieldType, ComponentDep } from "#trame/kernel"
+import { KindName, EdgeName, CheckEdge, CheckField, ReviewEdge, ShipmentEdge, EntryEdge, AudienceField, PublicationState, FieldType, ComponentDep, DeclarationPart } from "#trame/kernel"
 import type { GraphSketch, SketchNode, ObligationReach, ObligationFinding } from "#trame/kernel"
 import { Counts } from "#std/algebra"
 import { SharedRules } from "./product"
@@ -193,18 +193,47 @@ export const Identified = requirement({
 })
 
 /**
+ * The parts a project publishes
+ * By kind, the parts of its declarations a project publishes (judgment 0.6.0): every part its kind freezes (true), or
+ * those named (a field, or the statement: its title and description). A kind not named publishes nothing; without a
+ * choice, every part is published. The engine reads a project's choice from the obligations that apply Published: what
+ * trame publish freezes, and what trame.lock holds still.
+ */
+export type PublishedParts = Readonly<Record<string, true | readonly string[]>>
+
+/**
+ * Whether a project publishes a part
+ * A part of a declaration of a kind, by the parts the project publishes: all of them without a choice; those of a kind
+ * it names, all or those listed; none of a kind it does not name.
+ */
+export const PartPublished = requirement({
+  owner: "trame",
+  refines: [SharedRules],
+  body: () => (parts: PublishedParts | undefined, kind: string, part: string): boolean => {
+    if (parts === undefined) return true
+    const chosen = parts[kind]
+    return Array.isArray(chosen) ? chosen.includes(part) : chosen !== undefined
+  },
+})
+
+/**
  * What people decided is published
  * Each part of a declaration the shipment reaches that a publication freezes (what its kind says people decide: a value
- * chosen or cited, a statement) is in trame.lock as it is (D1). A declaration with a part not published yet is a gap:
- * trame publish freezes it, in the pull request that brings it. A part changed after it was published is an error of the
+ * chosen or cited, a statement), among those the project publishes (its parameters, since judgment 0.6.0: every part
+ * without them), is in trame.lock as it is (D1). A declaration with such a part not published yet is a gap: trame
+ * publish freezes it, in the pull request that brings it. A part changed after it was published is an error of the
  * graph already: an amendment changes a value, a new node that repeals it a statement.
  */
 export const Published = requirement({
   owner: "trame",
   refines: [SharedRules],
-  body: () => (sketch: GraphSketch, reach: ObligationReach): ObligationFinding => ({
+  deps: { publishes: PartPublished },
+  body: ({ publishes }) => (sketch: GraphSketch, reach: ObligationReach, p?: { parts?: PublishedParts }): ObligationFinding => ({
     obliged: [],
-    gaps: reach.reached.filter((r) => (sketch.nodes.find((n) => n.ref === r)?.publication ?? []).some((p) => p.state === PublicationState.unpublished)),
+    gaps: reach.reached.filter((r) => {
+      const node = sketch.nodes.find((n) => n.ref === r)
+      return (node?.publication ?? []).some((x) => x.state === PublicationState.unpublished && publishes(p?.parts, node!.kind, x.part))
+    }),
   }),
 })
 
@@ -305,6 +334,27 @@ export const PublishedCriteria = acceptance({
       Published(decided, { shipped: [], reached: ["Cap"] }).gaps.length === 0)
     criterion("Code, which a publication does not freeze, is no gap", () => Published(decided, { shipped: [], reached: ["Cancel"] }).gaps.length === 0)
     criterion("A declaration not reached is no gap", () => Published(decided, { shipped: [], reached: [] }).gaps.length === 0)
+    criterion("A part of a kind the project does not publish is no gap", () =>
+      Published(decided, { shipped: [], reached: ["Period"] }, { parts: { [KindName.goal]: true } }).gaps.length === 0)
+    criterion("A part the project publishes of its kind, every part or by its name, is a gap until published", () =>
+      Published(decided, { shipped: [], reached: ["Period"] }, { parts: { [KindName.decision]: true } }).gaps.join(" ") === "Period" &&
+      Published(decided, { shipped: [], reached: ["Period"] }, { parts: { [KindName.decision]: ["value"] } }).gaps.join(" ") === "Period")
+    criterion("A part of its kind it does not name is no gap", () =>
+      Published(decided, { shipped: [], reached: ["Period"] }, { parts: { [KindName.decision]: [DeclarationPart.statement] } }).gaps.length === 0)
+  },
+})
+
+/** Criteria of the parts a project publishes */
+export const PartPublishedCriteria = acceptance({
+  accepts: PartPublished,
+  owner: "trame",
+  criteria: (criterion) => {
+    criterion("Without a choice, every part is published", () => PartPublished(undefined, KindName.decision, "value"))
+    criterion("A kind named with true publishes every part", () => PartPublished({ [KindName.adr]: true }, KindName.adr, "context"))
+    criterion("A kind named with its parts publishes those and no other", () =>
+      PartPublished({ [KindName.decision]: [DeclarationPart.statement] }, KindName.decision, DeclarationPart.statement) &&
+      !PartPublished({ [KindName.decision]: [DeclarationPart.statement] }, KindName.decision, "value"))
+    criterion("A kind not named publishes nothing", () => !PartPublished({ [KindName.adr]: true }, KindName.catalog, "messages"))
   },
 })
 

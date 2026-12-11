@@ -915,10 +915,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.5.0
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: ../../libs/judgment/releases/0.5.0
+- Its path: ../../libs/judgment/releases/0.6.0
 - Serves: Practise yoga on one's own, guided
 
 ### Trame
@@ -927,10 +927,10 @@ Package · `Language`
 
 - Owner: ghalaax
 - Name: trame
-- Version: 164
+- Version: 165
 - How it joins the graph: language
 - Where it comes from: path
-- Its path: ../../generations/g164
+- Its path: ../../generations/g165
 - Serves: Practise yoga on one's own, guided
 
 ### The questions of the machine

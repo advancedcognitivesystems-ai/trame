@@ -567,7 +567,7 @@
       "id": "obligations.AppliedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:366",
+      "source": "src/obligations.ts:416",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -606,7 +606,7 @@
       "id": "obligations.CheckedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:385",
+      "source": "src/obligations.ts:435",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -658,7 +658,7 @@
       "id": "obligations.IdentifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of who calls",
-      "source": "src/obligations.ts:272",
+      "source": "src/obligations.ts:301",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -689,10 +689,52 @@
       "diagnostics": []
     },
     {
+      "id": "obligations.PartPublished",
+      "kind": "requirement",
+      "title": "Whether a project publishes a part",
+      "source": "src/obligations.ts:209",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "obligations.PartPublishedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the parts a project publishes",
+      "source": "src/obligations.ts:348",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      },
+      "result": [
+        {
+          "name": "Without a choice, every part is published",
+          "status": "passed"
+        },
+        {
+          "name": "A kind named with true publishes every part",
+          "status": "passed"
+        },
+        {
+          "name": "A kind named with its parts publishes those and no other",
+          "status": "passed"
+        },
+        {
+          "name": "A kind not named publishes nothing",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
-      "source": "src/obligations.ts:218",
+      "source": "src/obligations.ts:247",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -704,7 +746,7 @@
       "id": "obligations.PrecededCriteria",
       "kind": "acceptance",
       "title": "Criteria of the stages",
-      "source": "src/obligations.ts:312",
+      "source": "src/obligations.ts:362",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -730,10 +772,13 @@
       "id": "obligations.Published",
       "kind": "requirement",
       "title": "What people decided is published",
-      "source": "src/obligations.ts:202",
+      "source": "src/obligations.ts:227",
       "status": "held",
       "fields": {
         "owner": "trame",
+        "deps": {
+          "publishes": "(function)"
+        },
         "body": "(function)"
       },
       "diagnostics": []
@@ -742,7 +787,7 @@
       "id": "obligations.PublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of what is published",
-      "source": "src/obligations.ts:298",
+      "source": "src/obligations.ts:327",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -763,6 +808,18 @@
         },
         {
           "name": "A declaration not reached is no gap",
+          "status": "passed"
+        },
+        {
+          "name": "A part of a kind the project does not publish is no gap",
+          "status": "passed"
+        },
+        {
+          "name": "A part the project publishes of its kind, every part or by its name, is a gap until published",
+          "status": "passed"
+        },
+        {
+          "name": "A part of its kind it does not name is no gap",
           "status": "passed"
         }
       ],
@@ -787,7 +844,7 @@
       "id": "obligations.ReviewedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:375",
+      "source": "src/obligations.ts:425",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -821,7 +878,7 @@
       "id": "obligations.RuledCriteria",
       "kind": "acceptance",
       "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:399",
+      "source": "src/obligations.ts:449",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -851,7 +908,7 @@
       "id": "obligations.SafeCriteria",
       "kind": "acceptance",
       "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:408",
+      "source": "src/obligations.ts:458",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -881,7 +938,7 @@
       "id": "obligations.ServedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the product served",
-      "source": "src/obligations.ts:351",
+      "source": "src/obligations.ts:401",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -922,7 +979,7 @@
       "id": "obligations.VerifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:326",
+      "source": "src/obligations.ts:376",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1003,9 +1060,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "164",
+        "version": "165",
         "joins": "language",
-        "at": "../../generations/g164"
+        "at": "../../generations/g165"
       },
       "diagnostics": []
     },
@@ -1159,6 +1216,21 @@
         "date": "2026-12-10",
         "what": "The seal of evidence leaves for libs/signatures (C4): a project chooses how its evidence is sealed",
         "fingerprint": "8188754c060b7ca3",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "source": "src/releases.ts:77",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-11",
+        "what": "A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one",
+        "fingerprint": "311a800b523f10f5",
         "language": "shared"
       },
       "diagnostics": []
@@ -1652,6 +1724,11 @@
             "obligation": "sdlc.RequirementsServed"
           },
           {
+            "node": "obligations.PartPublished",
+            "via": "obligations.Applied",
+            "obligation": "sdlc.RequirementsServed"
+          },
+          {
             "node": "obligations.Preceded",
             "via": "obligations.Applied",
             "obligation": "sdlc.RequirementsServed"
@@ -1731,6 +1808,8 @@
           "obligations.CheckWays",
           "obligations.Identified",
           "obligations.IdentifiedCriteria",
+          "obligations.PartPublished",
+          "obligations.PartPublishedCriteria",
           "obligations.Preceded",
           "obligations.PrecededCriteria",
           "obligations.Published",
@@ -1912,7 +1991,7 @@
       },
       "result": {
         "path": "src",
-        "code": "faf6a758"
+        "code": "d7b28f6a"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2106,6 +2185,16 @@
       "kind": "accepts"
     },
     {
+      "from": "obligations.PartPublished",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PartPublishedCriteria",
+      "to": "obligations.PartPublished",
+      "kind": "accepts"
+    },
+    {
       "from": "obligations.Preceded",
       "to": "product.SharedRules",
       "kind": "refines"
@@ -2119,6 +2208,11 @@
       "from": "obligations.Published",
       "to": "product.SharedRules",
       "kind": "refines"
+    },
+    {
+      "from": "obligations.Published",
+      "to": "obligations.PartPublished",
+      "kind": "deps"
     },
     {
       "from": "obligations.PublishedCriteria",
@@ -2337,6 +2431,31 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },
