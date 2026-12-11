@@ -2,7 +2,7 @@
   {
     "node": "browser.ExplorerFigures",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "f753e297",
     "scenarios": [
@@ -347,12 +347,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b96223e19af077caff57c917f7a957add82eda26ada5db9091a68a7fb963338a"
+    "seal": "ace7e6f5f09150ef348cdbd41084a325ee5d9cd47f462ab93956db26bc902d1a"
   },
   {
     "node": "language.Units",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "8ca0edee",
     "scenarios": [
@@ -396,12 +396,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3a8936948369ab766761bfebc117d5f7530933268cd4ffe23c34953faeb5800e"
+    "seal": "8db817550562ef5c5f5fd6b12cfcb05e1d0219baa909072e0a553c21d9af77e1"
   },
   {
     "node": "page.Page",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "127c7f5a",
     "scenarios": [
@@ -450,12 +450,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9432e387aa8d27b76b40742efc33a8a6ef7cb10db510950f4295bfec86cbd113"
+    "seal": "069932d6a2b915d56406636b3ee73a64f337d726e6cabec59997ea4901f71e3b"
   },
   {
     "node": "rendering.Common",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "1b8b2db9",
     "scenarios": [
@@ -761,12 +761,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ffdb93c4493c4a322da6e0709ef256cebd2f988af47e7790a0a4400bf13c9fb1"
+    "seal": "64e5a0fe1f8ce5e293e4ed5a63fc2bd3cff0e7b6214d336494460a5289822ff5"
   },
   {
     "node": "rendering.HtmlSyntax",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "ba41ccc7",
     "scenarios": [
@@ -998,12 +998,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "59238e1bd8f9996976736b22657b21a967b68826f4b1a2b1614461303214bf6c"
+    "seal": "fb7c29ae825ac8a84ae333814032cb889e8aaafb1c17017b7e811cba5b004139"
   },
   {
     "node": "rendering.MarkdownSyntax",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "1ea205d8",
     "scenarios": [
@@ -1172,12 +1172,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2e5985e22ada134a3f44496430c1bff4bc678b9a427cd8f75db68efee50a0f19"
+    "seal": "480ee67c98773d53c107ea2a22fb354f0ec26aa2ed89bc52dcc2fc25be0d4a53"
   },
   {
     "node": "rendering.MermaidDiagrams",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "4215afed",
     "scenarios": [
@@ -1291,12 +1291,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5463afead9fde57cd3158742072dd6f55a9f16bf46d7dcf92e49b305d79061bb"
+    "seal": "4019479d4bccfd4dec1c113020491c5b352543ab40b8eb1352def5cf0f004d06"
   },
   {
     "node": "rendering.PlainTextSyntax",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "f3a0801b",
     "scenarios": [
@@ -1376,12 +1376,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4da6efc31a2e98f43b4630e93c72508416e6234d42346aa7feef600ddb5493c0"
+    "seal": "83c22f17af10a3c0d520256ae8b0d721f61e4a68f23612aa12d97aa54ac45997"
   },
   {
     "node": "rendering.Rendering",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "05a012ab",
     "scenarios": [
@@ -1496,12 +1496,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3e2125b1caea2def98cf00a691118812742756ec87d7762354254b950a2abd6b"
+    "seal": "32874cca95edc97b4d6ee3f9e68ab9a61f4d54acc159dd6b4a50b1969c264f1e"
   },
   {
     "node": "rendering.SvgFigures",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "c21d92d6",
     "scenarios": [
@@ -1887,12 +1887,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "eef25f19f9ee4a3975c8eb0e0f25f262b4c01e4826bb877dd0a33b98950c35dc"
+    "seal": "44e6496e3918e24f58be21dc9701c67cdcef592c2925ec1a305da46e21ab3582"
   },
   {
     "node": "rendering.TextFigures",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "52e22955",
     "scenarios": [
@@ -2004,6 +2004,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5c9eefa56fadfa65634dcebf59387584410abd152df47c380eb642b816e108ec"
+    "seal": "62088723bc771fcac0b252c31a47db3435deb3e1ea367280e1a7735d182bd26a"
   }
 ]

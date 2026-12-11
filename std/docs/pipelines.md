@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 43 of 44 obligations hold.**
+> **The next version does not ship yet: 44 of 45 obligations hold.**
 
 For the target version.
 
@@ -56,9 +56,10 @@ flowchart TB
   n39["Running, in memory<br/><small>Scenario</small>"]:::held
   n40["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
   n41["The tooling, in memory<br/><small>Scenario</small>"]:::held
-  n42["Playwright<br/><small>Package</small>"]:::held
-  n43["The next version<br/><small>Shipment</small>"]:::unknown
-  n43 -->|Ships| n0
+  n42["Documents without a format<br/><small>Scenario</small>"]:::held
+  n43["Playwright<br/><small>Package</small>"]:::held
+  n44["The next version<br/><small>Shipment</small>"]:::unknown
+  n44 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -114,8 +115,9 @@ flowchart TB
 | 42 | prove | [Running, in memory](scenarios.md#RunningInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A clock stopped](running.md#ClockStopped) | **held** |  |
 | 43 | prove | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Documents in JSON](tooling.md#AnswersInJson) | **held** |  |
 | 44 | prove | [The tooling, in memory](scenarios.md#ToolingInMemory) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A browser kept in memory](tooling.md#BrowserInMemory) | **held** |  |
-| 45 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
-| 46 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 11 December 2026 by claude `evidence/shipments/NextVersion-2026-12-11-73d98835.json` |
+| 45 | prove | [Documents without a format](scenarios.md#NoFormatChosen) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A command's line, read](tooling.md#CommandLineRead) | **held** |  |
+| 46 | prove | [Playwright](tooling.md#PlaywrightPackage) | — | [Its packages safe](sdlc.md#PackagesSafe) via [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) | **held** | 1 December 2026 by   |
+| 47 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 11 December 2026 by claude `evidence/shipments/NextVersion-2026-12-11-73d98835.json` |
 
 `trame ship NextVersion --by <name>`
 

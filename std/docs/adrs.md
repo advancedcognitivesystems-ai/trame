@@ -183,7 +183,7 @@ Consequences: The port Merging answers whether a person merges a pull request, g
 
 ### A repository is set by its project's graph
 
-`RepositoryThroughItsApi` · `src/repository.ts:791` · status: **held**
+`RepositoryThroughItsApi` · `src/repository.ts:828` · status: **held**
 
 The settings of a repository are a decision of the project's graph, applied through a port of the library and read back: realized once for a machine (GitHub's command line) and once in memory. So are its deployment environments (std 0.38.0): who approves a job that deploys there, and from which branch.
 
@@ -204,7 +204,7 @@ Consequences: A project decides its settings (RepositorySettings) and applies th
 
 ### What a run kept comes back by a pull request
 
-`RunsBroughtBack` · `src/repository.ts:930` · status: **held**
+`RunsBroughtBack` · `src/repository.ts:967` · status: **held**
 
 The evidence a stage records on GitHub is kept there by its workflow and attested by GitHub; a command brings it back into the project, refused while a file is not attested for the repository, and the project's evidence reaches main by a pull request, as any change (D2).
 
@@ -225,7 +225,7 @@ Consequences: The workflow keeps the evidence as an artefact and has GitHub atte
 
 ### A page carries its day; its history is where the repository keeps it
 
-`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:995` · status: **held**
+`HistoryWhereTheRepositoryKeepsIt` · `src/repository.ts:1032` · status: **held**
 
 An exported page carries the day it was exported; its earlier days and versions are read where the project's repository keeps them, which the page links to (std 0.46.0).
 
@@ -271,7 +271,7 @@ Consequences: A library's command that keeps running is played in memory like an
 
 ### How the library's scenarios run
 
-`HowTheScenariosRun` · `src/scenarios.ts:896` · status: **held**
+`HowTheScenariosRun` · `src/scenarios.ts:1125` · status: **held**
 
 Every port the library's code touches is played in memory, by the realizations the library offers for that (they keep their port's promise, as a project's scenarios need); a command's settings are the scenario's own; the library judges as the language says (a way the judgment library offers, since 1 December); its languages are read by the engine that builds it, whose grammars no library carries.
 
@@ -292,7 +292,7 @@ Consequences: A project that judges harder chooses EveryWarning or one of its ow
 
 ### Every way of merging is played
 
-`EachWayOfMergingPlayed` · `src/scenarios.ts:1006` · status: **held**
+`EachWayOfMergingPlayed` · `src/scenarios.ts:1235` · status: **held**
 
 One environment chooses one way: the others are played in environments of the library's own.
 
@@ -356,7 +356,7 @@ Consequences: The project takes each composition whole in its environments; what
 
 ### The SDLC's tooling is realized once
 
-`ToolingAsPorts` · `src/tooling.ts:581` · status: **held**
+`ToolingAsPorts` · `src/tooling.ts:586` · status: **held**
 
 The files of a project and a headless browser are ports of the library, each realized for a machine and in memory: every project's checks and deployments use them, and play them in scenarios, rather than calling the machine itself.
 

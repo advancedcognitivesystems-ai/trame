@@ -35,7 +35,8 @@ import { ExitStatus, Posix } from "./system"
 import { RepositoryApi, RepositoryKept, RepositoryInMemory, RepositoryCompared, EnvironmentCompared } from "./repository"
 import { AsTheLanguageSays } from "#judgment/hardening"
 import { TheCaller, CallerInMemory } from "./access"
-import type { EnvironmentSettings, RepositorySettings, RepositoryState } from "./repository"
+import type { EnvironmentSettings, EnvironmentState, RepositorySettings, RepositoryState } from "./repository"
+import { PullRequests } from "./repository"
 
 // What the library offers to scenarios is code like the rest: its realizations kept in memory are played here, against
 // the contract of their ports, and its draws against what they promise. Its realizations on a device or a machine are
@@ -160,6 +161,43 @@ export const ScenarioChecks = catalog({
     propagatedInOrder: () => "Each project is carried after the libraries it imports and the projects it reads, built at its day when it has one",
     runnersWhenMoved: () => "Its files that run elsewhere are written again only where the upgrade moved a reference",
     propagationStops: () => "A step that fails stops the propagation there, saying where",
+    bringBackUsage: () => "Without a run named, nothing is brought back, and the library says how to name one",
+    siteFileMissing: () => "An app whose delivery wrote no file stops the site, saying which file",
+    siteShipStops: () => "An app its project cannot ship to the site stops it there",
+    siteExportStops: () => "A graph that cannot be exported stops the site before any app",
+    propagateUsage: () => "Without a person to carry the versions for, nothing is carried, and the library says how to name them",
+    withoutDescriptions: () => "A project without a configuration, or whose configuration names no library, imports nothing: it is carried by what it reads alone",
+    propagationStopsWriting: () => "Files that run elsewhere that cannot be written again stop the propagation there",
+    propagationStopsBuilding: () => "A build that fails stops the propagation there",
+    pullRequestUsage: () => "Without a title, no pull request is opened, and the library says how to give one",
+    pullRequestDescribed: () => "What a pull request changes, when given, opens its description",
+    notPushed: () => "A branch git cannot push opens nothing",
+    changesUnread: () => "A branch whose changes cannot be read opens nothing",
+    openRefused: () => "A pull request GitHub refuses to open is said refused",
+    mergeOnceItHoldsRefused: () => "When GitHub refuses to merge it once it holds, the pull request found is still given, and the refusal said",
+    mergeUsage: () => "A pull request named otherwise than by its number is refused, saying how to name it",
+    noPullRequest: () => "A branch without a pull request has nothing to merge",
+    pullRequestUnknown: () => "A number GitHub does not know is said unread",
+    checksUnread: () => "A pull request whose checks cannot be read is not merged",
+    filesUnread: () => "A pull request whose files cannot be read is merged as one that changes nothing people decided",
+    mergeRefused: () => "A merge GitHub refuses is said refused, and nothing is merged",
+    mergedFromElsewhere: () => "Merged by its number from another branch, the base is not checked out",
+    baseNotUpdated: () => "When the base cannot be checked out after the merge, it is said",
+    pullRequestsUnknown: () => "The files of a pull request nobody opened, or of one whose files nobody said, are none",
+    repositoryUnknown: () => "A repository nobody set is read as unprotected, with nothing set",
+    repositoryRefused: () => "Settings GitHub refuses are not applied, and the refusal is answered",
+    environmentRefused: () => "An environment GitHub refuses to set is not set, and the refusal is answered",
+    environmentKept: () => "An environment GitHub keeps otherwise is read back as GitHub keeps it, whatever was asked",
+    filesMissing: () => "A file never written reads empty, is copied empty, and is fingerprinted as an empty text",
+    pageUnscripted: () => "A page the scenario wrote nothing for shows nothing and raises no error; a selector a page lacks finds nothing",
+    noServer: () => "A request before any server listens is refused",
+    servedWithoutLastChunk: () => "An answer ended without a last chunk gives what was written before",
+    lineWithoutDeclaration: () => "A line of a command that declares nothing, or of another trigger, is read with no argument nor option of its own",
+    lineSwitches: () => "An option that takes no value is true when named; one that takes a value, named last, is true too",
+    routeKept: () => "A route triggered otherwise than by a command is kept as it is",
+    answersAsTheyAre: () => "An answer that holds no documents is given back as it is; a request without its line reads an empty one",
+    severalDocuments: () => "Several documents are written in JSON as their list",
+    formatNone: () => "Where no format is chosen, documents are refused, saying so",
   }),
 })
 
@@ -175,12 +213,18 @@ export const ScenarioData = decision<{
   preference: { name: string; value: string; unset: string }
   sentence: { text: string; language: string }
   turned: number[]
-  file: { path: string; text: string; copy: string }
-  page: { path: string; selector: string; count: number; text: string; error: string; language: string }
-  repository: { name: string; settings: RepositorySettings; left: RepositoryState; differs: string[] }
-  environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[] }
-  pullRequest: { way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string }
-  propagation: { settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string } }
+  file: { path: string; text: string; copy: string; missing: string }
+  page: { path: string; selector: string; count: number; text: string; error: string; language: string; unscripted: string; lacking: string }
+  repository: { name: string; settings: RepositorySettings; left: RepositoryState; differs: string[]; other: string; refusal: string }
+  environment: { settings: EnvironmentSettings; other: EnvironmentSettings; differs: string[]; kept: EnvironmentState }
+  pullRequest: {
+    way: PullRequestWay; branch: string; title: string; free: string[]; decided: string[]; open: PullRequestOpen; elsewhere: string; check: string
+    description: string; notANumber: string; unknown: number; unopened: string
+  }
+  propagation: {
+    settings: Propagation; by: string; person: string; described: Record<string, string>; order: string[]; moves: { dir: string; path: string; to: string }
+    bare: { path: string; text: string; dir: string }
+  }
   callers: { person: string; other: string }
   site: { settings: SiteWay; by: string; person: string; page: string; app: string; exports: { dir: string; page: string }[]; served: string }
   bringing: { way: BringingBackWay; run: string; unread: string; empty: string; doubted: string; unattested: string; refused: string; kept: RunKept[]; answers: BroughtAnswer[]; refusal: string }
@@ -191,22 +235,27 @@ export const ScenarioData = decision<{
   owner: "trame",
   value: {
     seeds: [1, 2], text: "a seed", draws: 200, bounds: { lo: 1, hi: 6 },
-    weighted: [{ item: "light", weight: 1 }, { item: "heavy", weight: 3 }, { item: "never", weight: 0 }], never: "never",
+    weighted: [{ item: "never", weight: 0 }, { item: "light", weight: 1 }, { item: "heavy", weight: 3 }], never: "never",
     preference: { name: "voice", value: "off", unset: "pace" },
     sentence: { text: "Breathe in", language: "en" },
     turned: [0.5, 0.25],
-    file: { path: "dist/page.html", text: "<p>a page</p>", copy: "public/index.html" },
-    page: { path: "dist/page.html", selector: ".poses li", count: 12, text: "Mountain", error: "The page broke", language: "fr" },
+    file: { path: "dist/page.html", text: "<p>a page</p>", copy: "public/index.html", missing: "dist/none.html" },
+    page: {
+      path: "dist/page.html", selector: ".poses li", count: 12, text: "Mountain", error: "The page broke", language: "fr", unscripted: "dist/other.html",
+      lacking: ".sequences li",
+    },
     repository: {
       name: "owner/project",
       settings: { branch: "main", checks: ["project", "library"], upToDate: false, approvals: 1, method: "merge", autoMerge: true, deletesMerged: true, pages: true },
       left: { methods: ["merge", "squash"], autoMerge: false, deletesMerged: true, protected: false, checks: ["library"], upToDate: false },
       differs: ["methods", "autoMerge", "protected", "approvals", "checks"],
+      other: "owner/other", refusal: "Must have admin rights to Repository.",
     },
     environment: {
       settings: { name: "public", reviewers: ["someone"], branch: "main" },
       other: { name: "public", reviewers: ["someone", "else"], branch: "release" },
       differs: ["reviewers", "branches"],
+      kept: { reviewers: [], branches: [] },
     },
     pullRequest: {
       way: {
@@ -216,6 +265,7 @@ export const ScenarioData = decision<{
       branch: "work", title: "A change",
       free: ["src/product.ts", "apps/app/src/app.ts"], decided: ["apps/app/trame.lock", "apps/app/src/app.ts"],
       open: { number: 7, url: "https://github.com/owner/project/pull/7" }, elsewhere: "more-work", check: "project",
+      description: "Why it changes", notANumber: "seven", unknown: 99, unopened: "unopened",
     },
     propagation: {
       settings: {
@@ -238,6 +288,7 @@ export const ScenarioData = decision<{
       },
       order: ["app", "lib", "example", "project"],
       moves: { dir: "apps/app", path: "apps/app/trame.json", to: "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}" },
+      bare: { path: "examples/example/trame.json", text: "{}", dir: "examples/example" },
     },
     callers: { person: "ada", other: "grace" },
     site: {
@@ -258,7 +309,7 @@ export const ScenarioData = decision<{
         { artefact: "preview-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }, { path: "shipments/Preview.json", text: "{}", attested: true }] },
         { artefact: "public-evidence", files: [{ path: "sdlc.json", text: "{\"records\":[]}", attested: true }] },
       ],
-      answers: [{ records: 2, dossiers: 1 }, { records: 1, dossiers: 0 }],
+      answers: [{ records: 2, dossiers: 1 }, {}],
       refusal: "a seal is broken",
     },
     sheet: { written: ":root { --ink: black; } p { color: var(--ink); }", cut: "p { color: var(--ink" },
@@ -337,7 +388,7 @@ export const ScenarioSettings = binding({
  * A pull request opened
  * A branch that changes nothing people decided is pushed, its pull request opened and GitHub asked to merge it once it
  * holds; one that changes a project's lock is opened, and left to a person; one whose pull request is open finds it; on
- * the base itself, nothing happens.
+ * the base itself, nothing happens. Without a title, with changes nobody can read, or when GitHub refuses, it says so.
  */
 export const PullRequestOpened = scenario({
   owner: "trame",
@@ -348,14 +399,17 @@ export const PullRequestOpened = scenario({
     exit: ExitStatus,
   },
   body: ({ open, branches, pulls, data, say, checks, counts, exit }) => async (check) => {
-    const { way, branch, title, free, decided, open: existing, elsewhere } = data.pullRequest
+    const { way, branch, title, free, decided, open: existing, elsewhere, description, unopened } = data.pullRequest
     const asked = { params: { command: title }, body: { args: [title] } }
     const said = (answered: { body?: unknown }) => (answered.body ?? []) as readonly string[]
+    const untitled = await open({ params: { command: title }, body: { args: [] } })
+    check(checks.pullRequestUsage(), untitled.status === exit.failure && said(untitled).includes(say.pullRequestUsage()))
     branches.set(branch, free)
-    const merging = await open(asked)
+    const merging = await open({ params: { command: title }, body: { args: [title, description] } })
     const [first] = pulls.opened()
     check(checks.pullRequestMerging(), merging.status === exit.success && first?.asked.head === branch && first.asked.base === way.base &&
       counts.single(pulls.merging()) && branches.pushed().includes(branch) && said(merging).includes(say.mergesOnceItHolds(way.method)))
+    check(checks.pullRequestDescribed(), first?.asked.body.includes(description) === true)
     branches.set(elsewhere, decided)
     const left = await open(asked)
     const [, second] = pulls.opened()
@@ -368,6 +422,23 @@ export const PullRequestOpened = scenario({
     branches.set(way.base, free)
     const none = await open(asked)
     check(checks.pullRequestOnTheBase(), none.status === exit.failure && said(none).includes(say.onTheBase(way.base)))
+    branches.set(unopened, free)
+    branches.refusing(true)
+    const unpushed = await open(asked)
+    branches.refusing(false)
+    check(checks.notPushed(), unpushed.status === exit.failure && said(unpushed).includes(say.notPushed(unopened)) && !branches.pushed().includes(unopened))
+    branches.set(unopened, undefined)
+    const unread = await open(asked)
+    check(checks.changesUnread(), unread.status === exit.failure && said(unread).includes(say.changesUnread(way.base)))
+    branches.set(unopened, free)
+    pulls.refusing(true)
+    const opened = pulls.opened().length
+    const refused = await open(asked)
+    check(checks.openRefused(), refused.status === exit.failure && said(refused).includes(say.openRefused()) && pulls.opened().length === opened)
+    branches.set(branch, free)
+    const kept = await open(asked)
+    check(checks.mergeOnceItHoldsRefused(), kept.status === exit.success && said(kept).includes(say.mergeRefused()) && counts.single(pulls.merging()))
+    pulls.refusing(false)
   },
 })
 
@@ -375,19 +446,29 @@ export const PullRequestOpened = scenario({
  * A pull request merged once it holds
  * The pull request of the branch checked out waits while no check ran, one runs or one failed; once its checks passed
  * it is merged by the method decided, saying that it changes a project's lock, and the base is checked out; merged, it
- * is not merged again.
+ * is not merged again. A number misread, a branch without a pull request, a number GitHub does not know, checks or files
+ * nobody can read, a merge GitHub refuses, a pull request merged from another branch and a base that cannot be checked
+ * out are each said.
  */
 export const MergedOnceItHolds = scenario({
   owner: "trame",
   verifies: [MergePullRequest, OpenPullRequest, BranchesInMemory, PullRequestsInMemory, ScenarioPullRequests],
   env: Test,
   deps: {
-    open: OpenPullRequest, merge: MergePullRequest, branches: BranchesKept, pulls: PullRequestsKept, data: ScenarioData, say: CommandWords,
-    checks: ScenarioChecks, counts: Counts, exit: ExitStatus,
+    open: OpenPullRequest, merge: MergePullRequest, branches: BranchesKept, pulls: PullRequestsKept, requests: PullRequests, data: ScenarioData,
+    say: CommandWords, checks: ScenarioChecks, counts: Counts, exit: ExitStatus,
   },
-  body: ({ open, merge, branches, pulls, data, say, checks, counts, exit }) => async (check) => {
-    const { way, branch, title, decided, check: name } = data.pullRequest
+  body: ({ open, merge, branches, pulls, requests, data, say, checks, counts, exit }) => async (check) => {
+    const { way, branch, title, decided, free, check: name, notANumber, unknown, unopened, elsewhere } = data.pullRequest
     const said = (answered: { body?: unknown }) => (answered.body ?? []) as readonly string[]
+    const numbered = (args: string[]) => ({ params: { command: name }, body: { args } })
+    const misread = await merge(numbered([notANumber]))
+    check(checks.mergeUsage(), misread.status === exit.failure && said(misread).includes(say.mergeUsage()))
+    branches.set(unopened, [])
+    const nothing = await merge(numbered([]))
+    check(checks.noPullRequest(), nothing.status === exit.failure && said(nothing).includes(say.noPullRequest(unopened)))
+    const unknownSaid = await merge(numbered([String(unknown)]))
+    check(checks.pullRequestUnknown(), unknownSaid.status === exit.failure && said(unknownSaid).includes(say.pullRequestUnread(unknown)))
     branches.set(branch, decided)
     pulls.changes(branch, decided)
     await open({ params: { command: title }, body: { args: [title] } })
@@ -395,6 +476,9 @@ export const MergedOnceItHolds = scenario({
     const number = pulls.opened().length
     const asked = { params: { command: name }, body: { args: [] } }
     const none = await merge(asked)
+    pulls.ran(branch, undefined)
+    const unread = await merge(asked)
+    check(checks.checksUnread(), unread.status === exit.failure && said(unread).includes(say.checksUnread(number)))
     pulls.ran(branch, [{ name }])
     const running = await merge(asked)
     pulls.ran(branch, [{ name, passed: false }])
@@ -402,6 +486,10 @@ export const MergedOnceItHolds = scenario({
     check(checks.mergeWaitsForChecks(), [none, running, failed].every((r) => r.status === exit.failure) && counts.isEmpty(pulls.merged()) &&
       said(none).includes(say.noCheck(number)) && said(running).includes(say.checksRunning(number, [name])) && said(failed).includes(say.checksFailed(number, [name])))
     pulls.ran(branch, [{ name, passed: true }])
+    pulls.refusing(true)
+    const refused = await merge(asked)
+    check(checks.mergeRefused(), refused.status === exit.failure && said(refused).includes(say.mergeRefusedNow(number)) && counts.isEmpty(pulls.merged()))
+    pulls.refusing(false)
     const merged = await merge(asked)
     const locks = decided.filter((path) => path.endsWith(way.lock))
     check(checks.mergedOnceItHolds(), merged.status === exit.success && opened?.asked.head === branch && counts.single(pulls.merged()) &&
@@ -409,6 +497,25 @@ export const MergedOnceItHolds = scenario({
       branches.checkedOut() === way.base)
     const again = await merge({ params: { command: name }, body: { args: [String(number)] } })
     check(checks.mergedOnce(), again.status === exit.failure && said(again).includes(say.notOpen(number)) && counts.single(pulls.merged()))
+    branches.set(elsewhere, decided)
+    await open({ params: { command: title }, body: { args: [title] } })
+    const second = pulls.opened().length
+    pulls.ran(elsewhere, [{ name, passed: true }])
+    pulls.changes(elsewhere, undefined)
+    branches.set(branch, free)
+    const fromElsewhere = await merge(numbered([String(second)]))
+    check(checks.filesUnread(), fromElsewhere.status === exit.success && !said(fromElsewhere).includes(say.mergingDecided(locks)))
+    check(checks.mergedFromElsewhere(), JSON.stringify(said(fromElsewhere)) === JSON.stringify([say.merged(second, way.method)]) && branches.checkedOut() === branch)
+    branches.set(unopened, free)
+    await open({ params: { command: title }, body: { args: [title] } })
+    const third = pulls.opened().length
+    pulls.ran(unopened, [{ name, passed: true }])
+    branches.refusing(true)
+    const stuck = await merge(asked)
+    branches.refusing(false)
+    check(checks.baseNotUpdated(), stuck.status === exit.success && said(stuck).includes(say.baseNotUpdated(way.base)) && branches.checkedOut() === unopened)
+    check(checks.pullRequestsUnknown(), counts.isEmpty((await requests.files(way.repository, unknown)) ?? [unopened]) &&
+      counts.isEmpty((await requests.files(way.repository, third)) ?? [unopened]))
   },
 })
 
@@ -460,6 +567,8 @@ export const RunsBroughtBackWhenAttested = scenario({
   body: ({ bring, runs, evidence, data, say, checks, counts, texts, exit, posix }) => async (check) => {
     const { way, run, unread, empty, doubted, unattested, refused, kept, answers, refusal } = data.bringing
     const asked = (id: string) => ({ params: { command: run }, body: { args: [id], arguments: { run: id } } })
+    const usage = await bring({ params: { command: run }, body: { args: [] } })
+    check(checks.bringBackUsage(), usage.status === exit.failure && JSON.stringify(usage.body) === JSON.stringify([say.bringBackUsage()]))
     const unreadSaid = await bring(asked(unread))
     runs.keep(way.repository, empty, [])
     const emptySaid = await bring(asked(empty))
@@ -514,24 +623,37 @@ export const SiteMadeFromItsProjects = scenario({
   },
   body: ({ make, files, kept, runs, data, say, checks, exit }) => async (check) => {
     const { settings, by, person, page, exports, served, app } = data.site
-    const { engine, apps } = settings
+    const { engine, apps, graphs } = settings
     const [only] = apps
-    if (!only) return
-    files.write(app, page)
+    const [, library] = graphs
+    if (!only || !library) return
     const asked = (options: Readonly<Record<string, string>>) => ({ params: {}, body: { args: [], options } })
+    const bare = await make({ params: {} })
     const nobody = await make(asked({}))
-    check(checks.siteNeedsAPerson(), nobody.status === exit.failure && JSON.stringify(nobody.body) === JSON.stringify([say.siteUsage(engine.by)]))
+    check(checks.siteNeedsAPerson(), [bare, nobody].every((r) => r.status === exit.failure && JSON.stringify(r.body) === JSON.stringify([say.siteUsage(engine.by)])))
+    const fileless = await make(asked({ by }))
+    check(checks.siteFileMissing(), fileless.status === exit.failure && JSON.stringify(fileless.body) === JSON.stringify([say.appMissing(app)]))
+    files.write(app, page)
+    const before = runs.runs().length
     const made = await make(asked({ by, for: person }))
-    const ran = runs.runs()
+    const ran = runs.runs().slice(before)
     const exported = ran.filter((r) => r.args.includes(engine.export)).map((r) => ({ dir: r.dir, page: r.args.find((a) => a !== engine.export) }))
     const shipped = ran.find((r) => r.args.includes(engine.ship))
     const delivered = ran.findIndex((r) => r.args.includes(engine.deliver))
     check(checks.siteMade(), made.status === exit.success && JSON.stringify(exported) === JSON.stringify(exports) &&
       delivered >= ran.findIndex((r) => r.args.includes(engine.export)) && shipped?.dir === only.dir &&
       JSON.stringify(shipped?.args) === JSON.stringify([engine.ship, only.shipment, engine.by, by, engine.for, person]) && kept.written().get(served) === page)
+    runs.failIn(only.dir, engine.ship)
+    const unshipped = await make(asked({ by }))
+    check(checks.siteShipStops(), unshipped.status === exit.failure &&
+      JSON.stringify(unshipped.body) === JSON.stringify([say.siteStopped(say.shippingApp(only.dir, only.shipment))]))
     runs.failIn(only.dir)
     const stopped = await make(asked({ by }))
     check(checks.siteStops(), stopped.status === exit.failure && JSON.stringify(stopped.body) === JSON.stringify([say.siteStopped(say.deliveringApp(only.dir))]))
+    runs.failIn(library.dir)
+    const exporting = runs.runs().length
+    const unexported = await make(asked({ by }))
+    check(checks.siteExportStops(), unexported.status === exit.failure && !runs.runs().slice(exporting).some((r) => r.args.includes(engine.deliver)))
   },
 })
 
@@ -550,14 +672,26 @@ export const PropagatedInOrder = scenario({
     sequences: Sequences, exit: ExitStatus,
   },
   body: ({ propagate, files, runs, data, say, checks, counts, sequences, exit }) => async (check) => {
-    const { settings, by, person, described, order, moves } = data.propagation
+    const { settings, by, person, described, order, moves, bare } = data.propagation
     const { engine, projects } = settings
+    const nameOf = (dir: string) => projects.find((p) => p.dir === dir)?.name
+    const usage = [say.propagateUsage(engine.by)]
+    const nobody = await propagate({ params: { command: by }, body: { args: [] } })
+    const nameless = await propagate({ params: { command: by }, body: { args: [by] } })
+    check(checks.propagateUsage(), [nobody, nameless].every((r) => r.status === exit.failure && JSON.stringify(r.body) === JSON.stringify(usage)))
+    const asked = { params: { command: by }, body: { args: [by, person] } }
+    files.write(bare.path, bare.text)
+    runs.failIn(bare.dir)
+    const unread = await propagate(asked)
+    const first = nameOf(bare.dir) ?? bare.dir
+    check(checks.withoutDescriptions(), unread.status === exit.failure && counts.single(runs.runs()) &&
+      JSON.stringify(unread.body) === JSON.stringify([say.propagationStopped(first, say.upgrading(first))]))
+    runs.succeedIn(bare.dir)
     for (const [path, text] of Object.entries(described)) files.write(path, text)
     runs.writeIn(moves.dir, moves.path, moves.to)
-    const asked = { params: { command: by }, body: { args: [by, person] } }
+    const start = runs.runs().length
     const done = await propagate(asked)
-    const ran = runs.runs()
-    const nameOf = (dir: string) => projects.find((p) => p.dir === dir)?.name
+    const ran = runs.runs().slice(start)
     const carried = [...new Set(ran.map((r) => nameOf(r.dir)))]
     const [dated] = projects.filter((p) => p.day !== undefined)
     const built = ran.filter((r) => r.args.includes(engine.build))
@@ -572,6 +706,17 @@ export const PropagatedInOrder = scenario({
     const moved = nameOf(moves.dir) ?? moves.dir
     check(checks.propagationStops(), stopped.status === exit.failure && last?.dir === moves.dir &&
       JSON.stringify(stopped.body) === JSON.stringify([say.propagationStopped(moved, say.upgrading(moved))]))
+    const app = projects.find((p) => p.dir === moves.dir)
+    files.write(moves.path, described[moves.path] ?? moves.to)
+    runs.writeIn(moves.dir, moves.path, moves.to)
+    runs.failIn(moves.dir, engine.ship)
+    const unwritten = await propagate(asked)
+    check(checks.propagationStopsWriting(), unwritten.status === exit.failure &&
+      JSON.stringify(unwritten.body) === JSON.stringify([say.propagationStopped(moved, say.writingRunners(moved, app?.runners ?? moved))]))
+    runs.failIn(moves.dir, engine.build)
+    const unbuilt = await propagate(asked)
+    check(checks.propagationStopsBuilding(), unbuilt.status === exit.failure &&
+      JSON.stringify(unbuilt.body) === JSON.stringify([say.propagationStopped(moved, say.building(moved, app?.day))]))
   },
 })
 
@@ -579,6 +724,7 @@ export const PropagatedInOrder = scenario({
  * A repository kept in memory
  * A repository left by hand is read back as it was, and compared with the settings: what differs is said, part by part.
  * The settings applied are kept for the scenario, and the repository read back holds them all, its pages when asked.
+ * A repository nobody set is read as unprotected; settings refused are not applied.
  */
 export const RepositoryInMemoryKeeps = scenario({
   owner: "trame",
@@ -596,21 +742,28 @@ export const RepositoryInMemoryKeeps = scenario({
     const [applied] = kept.applied()
     check(checks.repositoryApplied(), failed === undefined && after !== undefined && after.pages === settings.pages &&
       counts.isEmpty(compared(settings, after)) && applied?.repository === name && counts.single(kept.applied()))
+    const nobody = await repository.read(data.repository.other, settings.branch, false)
+    check(checks.repositoryUnknown(), nobody !== undefined && !nobody.protected && counts.isEmpty(nobody.methods) && counts.isEmpty(nobody.checks))
+    kept.refusing(data.repository.refusal)
+    const refused = await repository.apply(name, settings)
+    kept.refusing(undefined)
+    check(checks.repositoryRefused(), refused === data.repository.refusal && counts.single(kept.applied()))
   },
 })
 
 /**
  * An environment kept in memory
  * An environment nobody set is missing; set, it is read back as set and holds its settings; set otherwise (another
- * reviewer, another branch), it differs from them in both.
+ * reviewer, another branch), it differs from them in both. Refused, nothing is set; kept otherwise by GitHub, it is read
+ * back as kept.
  */
 export const EnvironmentInMemoryKeeps = scenario({
   owner: "trame",
   verifies: [RepositoryInMemory, EnvironmentCompared],
   env: Test,
-  deps: { repository: RepositoryApi, compared: EnvironmentCompared, data: ScenarioData, checks: ScenarioChecks, counts: Counts },
-  body: ({ repository, compared, data, checks, counts }) => async (check) => {
-    const { name } = data.repository
+  deps: { repository: RepositoryApi, kept: RepositoryKept, compared: EnvironmentCompared, data: ScenarioData, checks: ScenarioChecks, counts: Counts },
+  body: ({ repository, kept, compared, data, checks, counts }) => async (check) => {
+    const { name, refusal } = data.repository
     const { settings, other, differs } = data.environment
     const [missing] = compared(settings, await repository.readEnvironment(name, settings.name))
     check(checks.environmentMissing(), missing !== undefined && counts.single(compared(settings, undefined)))
@@ -619,6 +772,14 @@ export const EnvironmentInMemoryKeeps = scenario({
     await repository.environment(name, other)
     const found = compared(settings, await repository.readEnvironment(name, settings.name)).map((d) => d.part)
     check(checks.environmentDiffers(), JSON.stringify(found) === JSON.stringify(differs))
+    kept.refusing(refusal)
+    const refused = await repository.environment(name, settings)
+    kept.refusing(undefined)
+    const still = compared(settings, await repository.readEnvironment(name, settings.name)).map((d) => d.part)
+    check(checks.environmentRefused(), refused === refusal && JSON.stringify(still) === JSON.stringify(differs))
+    kept.keeps(name, settings.name, data.environment.kept)
+    await repository.environment(name, settings)
+    check(checks.environmentKept(), JSON.stringify(await repository.readEnvironment(name, settings.name)) === JSON.stringify(data.environment.kept))
   },
 })
 
@@ -693,8 +854,10 @@ export const ToolingInMemory = scenario({
   owner: "trame",
   verifies: [FilesInMemory, BrowserInMemory],
   env: Test,
-  deps: { files: Files, kept: FilesKept, browser: HeadlessBrowser, script: BrowserScripted, data: ScenarioData, checks: ScenarioChecks },
-  body: ({ files, kept, browser, script, data, checks }) => async (check) => {
+  deps: {
+    files: Files, kept: FilesKept, browser: HeadlessBrowser, script: BrowserScripted, data: ScenarioData, checks: ScenarioChecks, texts: Texts, counts: Counts,
+  },
+  body: ({ files, kept, browser, script, data, checks, texts, counts }) => async (check) => {
     const { file, page } = data
     files.write(file.path, file.text)
     files.copy(file.path, file.copy)
@@ -707,6 +870,13 @@ export const ToolingInMemory = scenario({
     check(checks.pageShown(), (await shown.count(page.selector)) === page.count && (await shown.text(page.selector)) === page.text &&
       shown.errors().includes(page.error) && script.clicks().includes(page.selector) &&
       script.choices().some((c) => c.selector === page.selector && c.value === page.text))
+    files.copy(file.missing, page.unscripted)
+    files.write(file.copy, texts.empty)
+    check(checks.filesMissing(), files.read(file.missing) === texts.empty && files.read(page.unscripted) === texts.empty &&
+      files.fingerprint(file.missing) === files.fingerprint(file.copy))
+    const other = await browser.open(page.unscripted, page.language)
+    check(checks.pageUnscripted(), (await other.count(page.selector)) === counts.zero && counts.isEmpty(other.errors()) &&
+      (await shown.count(page.lacking)) === counts.zero)
   },
 })
 
@@ -748,9 +918,23 @@ export const RunningInMemory = scenario({
   body: ({ clock, instant, serving, server, waiting, printing, printed, events, texts, data, checks }) => async (check) => {
     check(checks.clockStopped(), clock.now().toISOString() === instant && clock.now().getTime() === new Date(instant).getTime())
     const { served } = data
-    type Request = { on(event: string, f: (chunk?: string) => void): void }
-    type Response = { writeHead(status: number, headers: Record<string, string>): void; end(text?: string): void }
+    let refused = false
+    try {
+      server.request(served.path)
+    } catch {
+      refused = true
+    }
+    check(checks.noServer(), refused)
+    type Request = { method?: string; on(event: string, f: (chunk?: string) => void): void }
+    type Response = { writeHead(status: number, headers: Record<string, string>): void; write(chunk: string): void; end(text?: string): void }
     const started = serving.createServer(((req: Request, res: Response) => {
+      // Asked without a text, it writes its own, then ends without a last chunk.
+      if (req.method === undefined) {
+        res.writeHead(served.status, { [served.header]: served.media })
+        res.write(served.text)
+        res.end()
+        return
+      }
       const chunks: string[] = []
       req.on(events.data, (chunk) => void chunks.push(String(chunk)))
       req.on(events.end, () => {
@@ -763,6 +947,9 @@ export const RunningInMemory = scenario({
     const posted = server.request(served.path, served.text)
     await posted.ended()
     check(checks.servedPosted(), posted.status === served.status && posted.headers[served.header] === served.media && posted.body() === served.text)
+    const got = server.request(served.path)
+    await got.ended()
+    check(checks.servedWithoutLastChunk(), got.status === served.status && got.body() === served.text)
     const calls: string[] = []
     const kept = waiting.setTimeout(() => void calls.push(served.text), served.wait)
     const dropped = waiting.setTimeout(() => void calls.push(served.path), served.wait)
@@ -818,19 +1005,21 @@ export const HistoryOnGitHubPlayed = scenario({
 
 /**
  * A command's line, in the scenarios
- * A command that declares an argument and an option, the lines a person might type for it, and the document it answers.
+ * A command that declares an argument and two options (one that takes a value, one that does not), the lines a person
+ * might type for it, and the document it answers; a command that declares nothing, and a route of HTTP.
  */
 export const ScenarioCommand = decision<{
   trigger: Trigger; document: Document
-  lines: { full: string[]; bare: string[]; lacking: string[]; unknown: string[]; formatted: string[]; elsewhere: string[] }
-  read: { argument: string; given: string; option: string; value: string }
+  lines: { full: string[]; bare: string[]; lacking: string[]; unknown: string[]; formatted: string[]; elsewhere: string[]; switched: string[]; cut: string[] }
+  read: { argument: string; given: string; option: string; value: string; switch: string }
+  others: { plain: Trigger; routed: Trigger }
 }>({
   owner: "trame",
   value: {
     trigger: {
       type: "command", name: "show", help: "Shows a node",
       arguments: [{ name: "node", meaning: "the node shown" }, { name: "depth", meaning: "how far", optional: true }],
-      options: [{ name: "lang", meaning: "the language", takes: "a tag" }],
+      options: [{ name: "lang", meaning: "the language", takes: "a tag" }, { name: "all", meaning: "every node" }],
     },
     document: { id: "show", view: "show", group: "summary", title: "A node", blocks: [{ type: "para", content: ["Shown."] }] },
     lines: {
@@ -840,16 +1029,21 @@ export const ScenarioCommand = decision<{
       unknown: ["Fast", "--colour"],
       formatted: ["Fast", "--format", "json"],
       elsewhere: ["Fast", "--format", "pdf"],
+      switched: ["Fast", "--all"],
+      cut: ["Fast", "--lang"],
     },
-    read: { argument: "node", given: "Fast", option: "lang", value: "fr" },
+    read: { argument: "node", given: "Fast", option: "lang", value: "fr", switch: "all" },
+    others: { plain: { type: "command", name: "plain" }, routed: { type: "http", method: "GET", path: "/show" } },
   },
 })
 
 /**
  * A command's line read, its answer written
- * The sample command, its lines read by what it declares (its argument and option by name, std's format apart), refused
+ * The sample command, its lines read by what it declares (its argument and options by name, std's format apart), refused
  * when it lacks its argument or names an option nobody declares; the document it answers written in JSON, by default
- * and when the line names it, and refused in a format nobody chose.
+ * and when the line names it, several as their list, and refused in a format nobody chose. A command that declares
+ * nothing, and a route of HTTP, are read with nothing of their own; a route of HTTP is kept as it is, and an answer
+ * that is no documents given back as it is.
  */
 export const LinesReadAnswersWritten = scenario({
   owner: "trame",
@@ -857,18 +1051,22 @@ export const LinesReadAnswersWritten = scenario({
   env: Test,
   deps: {
     lines: CommandLines, read: CommandLineRead, sample: ScenarioCommand, json: JsonFormatting, long: LongOptions, standard: StandardOptions,
-    exit: ExitStatus, say: LineWords, checks: ScenarioChecks,
+    exit: ExitStatus, say: LineWords, checks: ScenarioChecks, counts: Counts,
   },
-  body: ({ lines, read, sample, json, long, standard, exit, say, checks }) => async (check) => {
-    const { trigger, document, lines: typed, read: expected } = sample
+  body: ({ lines, read, sample, json, long, standard, exit, say, checks, counts }) => async (check) => {
+    const { trigger, document, lines: typed, read: expected, others } = sample
     const got = read(trigger, typed.full)
     check(checks.lineReadByName(),
       got.arguments[expected.argument] === expected.given && got.options[expected.option] === expected.value &&
       read(trigger, typed.formatted).standard[standard.format.name] !== undefined && !read(trigger, typed.formatted).args.includes(long.prefix + standard.format.name))
+    const own = (l: { arguments: object; options: object; unknown?: string }) => counts.isEmpty(Object.keys(l.arguments)) && counts.isEmpty(Object.keys(l.options)) && l.unknown === undefined
+    check(checks.lineWithoutDeclaration(), own(read(others.plain, typed.full)) && own(read(others.routed, typed.full)))
+    check(checks.lineSwitches(), read(trigger, typed.switched).options[expected.switch] === true && read(trigger, typed.cut).options[expected.option] === true)
     let seen: unknown
+    let answered = [document]
     const route = lines.route({ trigger, name: document.id, handler: async (req) => {
       seen = req.body
-      return { status: exit.success, body: { documents: [document] } }
+      return { status: exit.success, body: { documents: answered } }
     } })
     const call = (args: string[]) => route.handler({ params: {}, body: { args } })
     const lacking = await call(typed.lacking)
@@ -883,6 +1081,37 @@ export const LinesReadAnswersWritten = scenario({
     check(checks.answerWritten(),
       JSON.stringify(bare.body) === written && JSON.stringify(formatted.body) === written && seen !== undefined &&
       elsewhere.status === exit.failure)
+    answered = [document, document]
+    const several = await call(typed.bare)
+    check(checks.severalDocuments(), JSON.stringify(several.body) === JSON.stringify([JSON.stringify(answered, undefined, json.indentation)]))
+    const routed = { trigger: others.routed, name: document.id, handler: async () => ({ status: exit.success, body: undefined }) }
+    check(checks.routeKept(), lines.route(routed) === routed)
+    const nothing = await lines.route({ ...routed, trigger }).handler({ params: {}, body: { args: typed.bare } })
+    const lineless = await route.handler({ params: {} })
+    check(checks.answersAsTheyAre(), nothing.status === exit.success && nothing.body === undefined && lineless.status === exit.failure)
+  },
+})
+
+/**
+ * Without formats
+ * Where the scenarios play a project that chose no format for its commands' answers.
+ */
+export const WithoutFormats = environment({ owner: "trame" })
+
+/**
+ * Documents without a format
+ * Where no format is chosen, a command's documents are refused, saying so.
+ */
+export const NoFormatChosen = scenario({
+  owner: "trame",
+  verifies: [CommandLines, CommandLineRead],
+  env: WithoutFormats,
+  deps: { lines: CommandLines, sample: ScenarioCommand, exit: ExitStatus, say: LineWords, checks: ScenarioChecks },
+  body: ({ lines, sample, exit, say, checks }) => async (check) => {
+    const { trigger, document, lines: typed } = sample
+    const route = lines.route({ trigger, name: document.id, handler: async () => ({ status: exit.success, body: { documents: [document] } }) })
+    const refused = await route.handler({ params: {}, body: { args: typed.bare } })
+    check(checks.formatNone(), refused.status === exit.failure && JSON.stringify(refused.body) === JSON.stringify([say.formatNone()]))
   },
 })
 

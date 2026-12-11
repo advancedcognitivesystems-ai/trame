@@ -386,6 +386,10 @@ export interface RepositoryScript {
   set(repository: string, state: RepositoryState): void
   /** The settings applied, in their order. */
   applied(): readonly { repository: string; settings: RepositorySettings }[]
+  /** What GitHub answers from now on the calls that change a repository or an environment: a refusal, or nothing to take them again. */
+  refusing(refusal: string | undefined): void
+  /** The environment as GitHub leaves it each time it is set from now on, whatever is asked: someone's rule that changes it. */
+  keeps(repository: string, name: string, state: EnvironmentState): void
 }
 
 /**
@@ -399,7 +403,8 @@ export const RepositoryKept = port<RepositoryScript>({ owner: "trame", declaredE
  * In a scenario, applying settings keeps them and makes the repository so: one method, the automatic merge and the
  * deletion of merged branches as said, the branch protected, the approvals and the checks as said, up to date as said,
  * the pages as said; reading gives back what the repository is, protected by nothing until something was applied or
- * set, its pages only when asked; an environment set is read back as set, none before.
+ * set, its pages only when asked; an environment set is read back as set (or as the scenario says GitHub keeps it),
+ * none before. While the scenario says GitHub refuses, nothing is applied nor set, and the refusal is answered.
  */
 export const RepositoryInMemory = fn({
   owner: "trame", implements: [RepositoryApi, RepositoryKept], serves: [RealizedOnce],
@@ -408,13 +413,18 @@ export const RepositoryInMemory = fn({
     const applied: { repository: string; settings: RepositorySettings }[] = []
     const none: RepositoryState = { methods: [], autoMerge: false, deletesMerged: false, protected: false, checks: [], upToDate: false }
     const environments = new Map<string, EnvironmentState>()
+    const kept = new Map<string, EnvironmentState>()
+    let refusal: string | undefined
     return {
       environment: async (repository: string, settings: EnvironmentSettings) => {
-        environments.set(repository + settings.name, { reviewers: settings.reviewers, branches: [settings.branch] })
+        if (refusal !== undefined) return refusal
+        const key = repository + settings.name
+        environments.set(key, kept.get(key) ?? { reviewers: settings.reviewers, branches: [settings.branch] })
         return undefined
       },
       readEnvironment: async (repository: string, name: string) => environments.get(repository + name),
       apply: async (repository: string, settings: RepositorySettings) => {
+        if (refusal !== undefined) return refusal
         applied.push({ repository, settings })
         const { method, autoMerge, deletesMerged, approvals, checks, upToDate, pages } = settings
         states.set(repository, { methods: [method], autoMerge, deletesMerged, protected: true, approvals, checks, upToDate, pages })
@@ -426,6 +436,8 @@ export const RepositoryInMemory = fn({
       },
       set: (repository: string, state: RepositoryState) => void states.set(repository, state),
       applied: () => applied,
+      refusing: (refused: string | undefined) => void (refusal = refused),
+      keeps: (repository: string, name: string, state: EnvironmentState) => void kept.set(repository + name, state),
     }
   },
 })
@@ -503,8 +515,10 @@ export const GitCliBranches = implementation({
 
 /** What a scenario does with the branches kept in memory: sets them, reads what was pushed. */
 export interface BranchesScript {
-  /** The branch checked out, and the files it changes against any other. */
-  set(current: string | undefined, changed: readonly string[]): void
+  /** The branch checked out, and the files it changes against any other: nothing when they cannot be read. */
+  set(current: string | undefined, changed: readonly string[] | undefined): void
+  /** Whether git refuses from now on to push and to check out: a remote out of reach. */
+  refusing(refused: boolean): void
   /** The branches pushed, in their order. */
   pushed(): readonly string[]
   /** The branch checked out now. */
@@ -516,20 +530,31 @@ export const BranchesKept = port<BranchesScript>({ owner: "trame", declaredEffec
 
 /**
  * Branches kept in memory
- * In a scenario, the branch checked out and what it changes are as the scenario sets them; a push is kept.
+ * In a scenario, the branch checked out and what it changes are as the scenario sets them; a push is kept, and pushing
+ * or checking out is refused while the scenario says git refuses them.
  */
 export const BranchesInMemory = fn({
   owner: "trame", implements: [Branches, BranchesKept], serves: [RealizedOnce],
   body: () => {
     let current: string | undefined
-    let changed: readonly string[] = []
+    let changed: readonly string[] | undefined = []
+    let refused = false
     const pushed: string[] = []
     return {
       current: async () => current,
-      push: async (branch: string) => (pushed.push(branch), true),
+      push: async (branch: string) => {
+        if (refused) return false
+        pushed.push(branch)
+        return true
+      },
       changed: async () => changed,
-      update: async (branch: string) => ((current = branch), true),
-      set: (branch: string | undefined, files: readonly string[]) => void ((current = branch), (changed = files)),
+      update: async (branch: string) => {
+        if (refused) return false
+        current = branch
+        return true
+      },
+      set: (branch: string | undefined, files: readonly string[] | undefined) => void ((current = branch), (changed = files)),
+      refusing: (refusing: boolean) => void (refused = refusing),
       pushed: () => pushed,
       checkedOut: () => current,
     }
@@ -718,10 +743,12 @@ export interface PullRequestsScript {
   opened(): readonly { repository: string; asked: PullRequestAsked }[]
   /** Those GitHub was asked to merge once they hold, with the method. */
   merging(): readonly { repository: string; number: number; method: MergeMethod }[]
-  /** The checks run on the last commit of a branch (in memory, a branch's last commit is named as the branch). */
-  ran(branch: string, runs: readonly CheckRun[]): void
-  /** The files a branch's pull request changes. */
-  changes(branch: string, files: readonly string[]): void
+  /** The checks run on the last commit of a branch (in memory, a branch's last commit is named as the branch); nothing when they cannot be read. */
+  ran(branch: string, runs: readonly CheckRun[] | undefined): void
+  /** The files a branch's pull request changes; nothing when they cannot be read. */
+  changes(branch: string, files: readonly string[] | undefined): void
+  /** Whether GitHub refuses from now on to open, to merge, and to merge once it holds: a token without the right. */
+  refusing(refused: boolean): void
   /** Those merged, with the method. */
   merged(): readonly { repository: string; number: number; method: MergeMethod }[]
 }
@@ -734,7 +761,7 @@ export const PullRequestsKept = port<PullRequestsScript>({ owner: "trame", decla
  * In a scenario, a pull request opened is numbered after those opened before it, its address the path of its call;
  * one open from a branch is found; a merge asked, or made, is kept. A branch's last commit is named as the branch, and
  * the checks run on it are those the scenario says; a pull request changes the files its branch changes, as the
- * scenario says them too.
+ * scenario says them too. While the scenario says GitHub refuses, nothing is opened nor merged.
  */
 export const PullRequestsInMemory = fn({
   owner: "trame", implements: [PullRequests, PullRequestsKept], serves: [RealizedOnce],
@@ -745,8 +772,9 @@ export const PullRequestsInMemory = fn({
     const opened: { repository: string; asked: PullRequestAsked }[] = []
     const merging: { repository: string; number: number; method: MergeMethod }[] = []
     const merged: { repository: string; number: number; method: MergeMethod }[] = []
-    const runs = new Map<string, readonly CheckRun[]>()
-    const changes = new Map<string, readonly string[]>()
+    const runs = new Map<string, readonly CheckRun[] | undefined>()
+    const changes = new Map<string, readonly string[] | undefined>()
+    let refused = false
     const key = (repository: string, branch: string) => texts.concat([repository, api.owner, branch])
     const keep = (repository: string, head: string, base: string, made: PullRequestOpen) => {
       open.set(key(repository, head), made)
@@ -755,19 +783,27 @@ export const PullRequestsInMemory = fn({
     return {
       find: async (repository: string, branch: string) => open.get(key(repository, branch)),
       open: async (repository: string, asked: PullRequestAsked) => {
+        if (refused) return undefined
         opened.push({ repository, asked })
         const number = opened.length
         const made = { number, url: texts.concat([repos.repos, repository, api.pulls, repos.separator, String(number)]) }
         keep(repository, asked.head, asked.base, made)
         return made
       },
-      mergeOnceItHolds: async (repository: string, number: number, method: MergeMethod) => (merging.push({ repository, number, method }), true),
+      mergeOnceItHolds: async (repository: string, number: number, method: MergeMethod) => {
+        if (refused) return false
+        merging.push({ repository, number, method })
+        return true
+      },
       read: async (_repository: string, number: number) => known.get(number),
-      checks: async (_repository: string, commit: string) => runs.get(commit) ?? [],
-      files: async (_repository: string, number: number) => changes.get(known.get(number)?.head ?? texts.empty) ?? [],
+      checks: async (_repository: string, commit: string) => (runs.has(commit) ? runs.get(commit) : []),
+      files: async (_repository: string, number: number) => {
+        const head = known.get(number)?.head
+        return head !== undefined && changes.has(head) ? changes.get(head) : []
+      },
       merge: async (repository: string, number: number, method: MergeMethod) => {
         const read = known.get(number)
-        if (!read?.open) return false
+        if (refused || !read?.open) return false
         merged.push({ repository, number, method })
         known.set(number, { ...read, open: false })
         return true
@@ -775,8 +811,9 @@ export const PullRequestsInMemory = fn({
       openFrom: (repository: string, branch: string, made: PullRequestOpen) => keep(repository, branch, texts.empty, made),
       opened: () => opened,
       merging: () => merging,
-      ran: (branch: string, checked: readonly CheckRun[]) => void runs.set(branch, checked),
-      changes: (branch: string, files: readonly string[]) => void changes.set(branch, files),
+      ran: (branch: string, checked: readonly CheckRun[] | undefined) => void runs.set(branch, checked),
+      changes: (branch: string, files: readonly string[] | undefined) => void changes.set(branch, files),
+      refusing: (refusing: boolean) => void (refused = refusing),
       merged: () => merged,
     }
   },

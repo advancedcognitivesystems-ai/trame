@@ -79,6 +79,7 @@ What a scenario sets of the project's evidence kept in memory, and reads of it.
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -113,6 +114,7 @@ The reader of the languages bodies are written in (tree-sitter): it loads a lang
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Read by the engine](#ReadByTheEngine) | [Read by the engine that builds](scenarios.md#ReadInTheEngine) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [Read by the engine](#ReadByTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 
@@ -153,6 +155,7 @@ What the engine records of the project a command runs for: so far, what a run el
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | [Evidence kept in memory](#EvidenceInMemory) | [In memory](scenarios.md#InMemory) |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -188,6 +191,7 @@ Which project a scenario compiles, and at which day: a project of the library's 
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | none | — |
 
@@ -222,6 +226,7 @@ The project a command runs for, compiled at the day its command line says: what 
 | [Merged by a person](scenarios.md#MergingByAPerson) | none | — |
 | [Test](scenarios.md#Test) | none | — |
 | [Merged when it holds](scenarios.md#WhenItHolds) | none | — |
+| [Without formats](scenarios.md#WithoutFormats) | none | — |
 | [Browser](taken.md#Browser) | none | — |
 | [Local](taken.md#Local) | [The project the engine prepared](#ProjectInTheEngine) | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 

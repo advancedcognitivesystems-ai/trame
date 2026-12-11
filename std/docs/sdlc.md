@@ -301,6 +301,7 @@ A version of the standard library, for the projects that import it: shipped by t
 | [Running, in memory](scenarios.md#RunningInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A clock stopped](running.md#ClockStopped) |
 | [A command's line read, its answer written](scenarios.md#LinesReadAnswersWritten) | **held** | [Its functions verified](#FunctionsVerified), for [Documents in JSON](tooling.md#AnswersInJson) |
 | [The tooling, in memory](scenarios.md#ToolingInMemory) | **held** | [Its functions verified](#FunctionsVerified), for [A browser kept in memory](tooling.md#BrowserInMemory) |
+| [Documents without a format](scenarios.md#NoFormatChosen) | **held** | [Its functions verified](#FunctionsVerified), for [A command's line, read](tooling.md#CommandLineRead) |
 | [Playwright](tooling.md#PlaywrightPackage) | **held** | [Its packages safe](#PackagesSafe), for [Chromium, driven by Playwright](tooling.md#PlaywrightBrowser) |
 
 Shipped 11 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-11-73d98835.json`.

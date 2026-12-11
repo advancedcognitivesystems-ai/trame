@@ -5378,6 +5378,7 @@
         "owner": "trame",
         "deps": {
           "repository": "repository.RepositoryApi",
+          "kept": "repository.RepositoryKept",
           "compared": "repository.EnvironmentCompared",
           "data": "scenarios.ScenarioData",
           "checks": "scenarios.ScenarioChecks",
@@ -5491,7 +5492,8 @@
           "standard": "tooling.StandardOptions",
           "exit": "system.ExitStatus",
           "say": "tooling.LineWords",
-          "checks": "scenarios.ScenarioChecks"
+          "checks": "scenarios.ScenarioChecks",
+          "counts": "algebra.Counts"
         },
         "body": "(function)"
       }
@@ -5523,6 +5525,7 @@
           "merge": "commands.MergePullRequest",
           "branches": "repository.BranchesKept",
           "pulls": "repository.PullRequestsKept",
+          "requests": "repository.PullRequests",
           "data": "scenarios.ScenarioData",
           "say": "commands.CommandWords",
           "checks": "scenarios.ScenarioChecks",
@@ -5624,6 +5627,23 @@
             }
           }
         }
+      }
+    },
+    {
+      "id": "scenarios.NoFormatChosen",
+      "kind": "scenario",
+      "title": "Documents without a format",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "lines": "tooling.CommandLines",
+          "sample": "scenarios.ScenarioCommand",
+          "exit": "system.ExitStatus",
+          "say": "tooling.LineWords",
+          "checks": "scenarios.ScenarioChecks"
+        },
+        "body": "(function)"
       }
     },
     {
@@ -5789,6 +5809,10 @@
                 "name": "lang",
                 "meaning": "the language",
                 "takes": "a tag"
+              },
+              {
+                "name": "all",
+                "meaning": "every node"
               }
             ]
           },
@@ -5832,13 +5856,33 @@
               "Fast",
               "--format",
               "pdf"
+            ],
+            "switched": [
+              "Fast",
+              "--all"
+            ],
+            "cut": [
+              "Fast",
+              "--lang"
             ]
           },
           "read": {
             "argument": "node",
             "given": "Fast",
             "option": "lang",
-            "value": "fr"
+            "value": "fr",
+            "switch": "all"
+          },
+          "others": {
+            "plain": {
+              "type": "command",
+              "name": "plain"
+            },
+            "routed": {
+              "type": "http",
+              "method": "GET",
+              "path": "/show"
+            }
           }
         }
       }
@@ -5862,16 +5906,16 @@
           },
           "weighted": [
             {
+              "item": "never",
+              "weight": 0
+            },
+            {
               "item": "light",
               "weight": 1
             },
             {
               "item": "heavy",
               "weight": 3
-            },
-            {
-              "item": "never",
-              "weight": 0
             }
           ],
           "never": "never",
@@ -5891,7 +5935,8 @@
           "file": {
             "path": "dist/page.html",
             "text": "<p>a page</p>",
-            "copy": "public/index.html"
+            "copy": "public/index.html",
+            "missing": "dist/none.html"
           },
           "page": {
             "path": "dist/page.html",
@@ -5899,7 +5944,9 @@
             "count": 12,
             "text": "Mountain",
             "error": "The page broke",
-            "language": "fr"
+            "language": "fr",
+            "unscripted": "dist/other.html",
+            "lacking": ".sequences li"
           },
           "repository": {
             "name": "owner/project",
@@ -5935,7 +5982,9 @@
               "protected",
               "approvals",
               "checks"
-            ]
+            ],
+            "other": "owner/other",
+            "refusal": "Must have admin rights to Repository."
           },
           "environment": {
             "settings": {
@@ -5956,7 +6005,11 @@
             "differs": [
               "reviewers",
               "branches"
-            ]
+            ],
+            "kept": {
+              "reviewers": [],
+              "branches": []
+            }
           },
           "pullRequest": {
             "way": {
@@ -5990,7 +6043,11 @@
               "url": "https://github.com/owner/project/pull/7"
             },
             "elsewhere": "more-work",
-            "check": "project"
+            "check": "project",
+            "description": "Why it changes",
+            "notANumber": "seven",
+            "unknown": 99,
+            "unopened": "unopened"
           },
           "propagation": {
             "settings": {
@@ -6051,6 +6108,11 @@
               "dir": "apps/app",
               "path": "apps/app/trame.json",
               "to": "{\"libraries\":{\"lib\":{\"path\":\"../../libs/lib\",\"version\":\"0.2.0\"}}}"
+            },
+            "bare": {
+              "path": "examples/example/trame.json",
+              "text": "{}",
+              "dir": "examples/example"
             }
           },
           "callers": {
@@ -6145,10 +6207,7 @@
                 "records": 2,
                 "dossiers": 1
               },
-              {
-                "records": 1,
-                "dossiers": 0
-              }
+              {}
             ],
             "refusal": "a seal is broken"
           },
@@ -6292,7 +6351,9 @@
           "browser": "tooling.HeadlessBrowser",
           "script": "tooling.BrowserScripted",
           "data": "scenarios.ScenarioData",
-          "checks": "scenarios.ScenarioChecks"
+          "checks": "scenarios.ScenarioChecks",
+          "texts": "algebra.Texts",
+          "counts": "algebra.Counts"
         },
         "body": "(function)"
       }
@@ -6320,6 +6381,14 @@
       "kind": "binding",
       "title": "Merged when it holds, where it is played",
       "status": "held",
+      "fields": {
+        "owner": "trame"
+      }
+    },
+    {
+      "id": "scenarios.WithoutFormats",
+      "kind": "environment",
+      "title": "Without formats",
       "fields": {
         "owner": "trame"
       }
@@ -7474,6 +7543,7 @@
         "owner": "trame",
         "declaredEffects": {
           "failIn": [],
+          "succeedIn": [],
           "writeIn": [
             "write"
           ],
@@ -12690,6 +12760,11 @@
     },
     {
       "from": "scenarios.EnvironmentInMemoryKeeps",
+      "to": "repository.RepositoryKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EnvironmentInMemoryKeeps",
       "to": "repository.EnvironmentCompared",
       "kind": "deps"
     },
@@ -13044,6 +13119,11 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.LinesReadAnswersWritten",
+      "to": "algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.MergedByAPersonPlayed",
       "to": "repository.MergedByAPerson",
       "kind": "verifies"
@@ -13116,6 +13196,11 @@
     {
       "from": "scenarios.MergedOnceItHolds",
       "to": "repository.PullRequestsKept",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.MergedOnceItHolds",
+      "to": "repository.PullRequests",
       "kind": "deps"
     },
     {
@@ -13197,6 +13282,46 @@
       "from": "scenarios.MergingChecks",
       "to": "scenarios.ScenarioLanguage",
       "kind": "language"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.CommandLines",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.CommandLineRead",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "scenarios.WithoutFormats",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.CommandLines",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "scenarios.ScenarioCommand",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "tooling.LineWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.NoFormatChosen",
+      "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.PropagatedInOrder",
@@ -13776,6 +13901,16 @@
     {
       "from": "scenarios.ToolingInMemory",
       "to": "scenarios.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ToolingInMemory",
+      "to": "algebra.Texts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ToolingInMemory",
+      "to": "algebra.Counts",
       "kind": "deps"
     },
     {

@@ -316,8 +316,10 @@ export const NodeProgramRuns = implementation({
 
 /** What a scenario does with the programs run in memory: makes one fail, or write a file, reads those run. */
 export interface ProgramRunsScript {
-  /** The programs run in this directory fail from now on. */
-  failIn(dir: string): void
+  /** The programs run in this directory fail from now on: only those whose arguments hold this word, when one is given. */
+  failIn(dir: string, word?: string): void
+  /** The programs run in this directory succeed again. */
+  succeedIn(dir: string): void
   /** The next program run in this directory writes this file: an upgrade that moves a reference, say. */
   writeIn(dir: string, path: string, content: string): void
   /** The programs run, in their order. */
@@ -325,28 +327,31 @@ export interface ProgramRunsScript {
 }
 
 /** The programs a scenario keeps: the file it says a program writes is written when that program runs. */
-export const ProgramRunsKept = port<ProgramRunsScript>({ owner: "trame", declaredEffects: { failIn: [], writeIn: ["write"], runs: [] } })
+export const ProgramRunsKept = port<ProgramRunsScript>({ owner: "trame", declaredEffects: { failIn: [], succeedIn: [], writeIn: ["write"], runs: [] } })
 
 /**
  * Programs run in memory
  * In a scenario, a program run is kept, writes the file the scenario said it would, and succeeds unless the scenario
- * made those of its directory fail.
+ * made those of its directory fail, or those of its directory that hold a word.
  */
 export const ProgramRunsInMemory = fn({
   owner: "trame", implements: [ProgramRuns, ProgramRunsKept], serves: [RealizedOnce],
   deps: { exit: ExitStatus, files: Files },
   body: ({ exit, files }) => {
     const runs: ProgramRun[] = []
-    const failing = new Set<string>()
+    // The directories whose programs fail, each with the word those programs hold, or none for all of them.
+    const failing = new Map<string, string | undefined>()
     const writes = new Map<string, { path: string; content: string }>()
     return {
       run: async (run: ProgramRun) => {
         runs.push(run)
         const written = writes.get(run.dir)
         if (written) files.write(written.path, written.content), writes.delete(run.dir)
-        return failing.has(run.dir) ? exit.failure : exit.success
+        const word = failing.get(run.dir)
+        return failing.has(run.dir) && (word === undefined || run.args.includes(word)) ? exit.failure : exit.success
       },
-      failIn: (dir: string) => void failing.add(dir),
+      failIn: (dir: string, word?: string) => void failing.set(dir, word),
+      succeedIn: (dir: string) => void failing.delete(dir),
       writeIn: (dir: string, path: string, content: string) => void writes.set(dir, { path, content }),
       runs: () => runs,
     }
