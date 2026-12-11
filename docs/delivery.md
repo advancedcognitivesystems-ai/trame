@@ -66,6 +66,8 @@ What a bundler is given so that it leads the names of packages as the engine lea
 
 - Data: 1
 
+The scenarios run 1 of the 1 branch they measure each way.
+
 - Owner: trame
 - Parameters: `loader` ← [Module loader](architecture.md#ModuleLoader) · `leading` ← [How a bundle is led](#BundlerLeading)
 - Body: `./code/delivery/names-led.ts` (typescript)
