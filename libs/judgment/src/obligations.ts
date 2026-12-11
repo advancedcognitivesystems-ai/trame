@@ -255,14 +255,16 @@ const node = (graph: GraphSketch, ref: string) => graph.nodes.filter((n) => n.re
 const publicVersion: ObligationReach = { shipped: ["Page", "Api"], reached: ["Page", "Api"] }
 
 // Two entry points reached: one for drivers (who carry a person), one for anyone; a third, for drivers too, not reached.
-// A fourth, for support's agents (who carry a person too), is part of a component that asks an admission.
+// A fourth, for support's agents (who carry a person too), is part of a component that asks an admission; a fifth, for
+// drivers, of a component that says nothing of what it depends on.
 const callers: GraphSketch = {
   nodes: [["Read", "entry"], ["Cancel", "entry"], ["Admin", "entry"], ["Help", "entry"], ["Api", "component"], ["Drivers", "audience"], ["Anyone", "audience"],
-    ["Support", "audience"]].map(([ref, kind]): SketchNode => ({
+    ["Support", "audience"], ["Ping", "entry"], ["Bare", "component"]].map(([ref, kind]): SketchNode => ({
     ref, kind, module: "m", title: ref, effects: [], field: (path) =>
       (ref !== "Anyone" && path === AudienceField.carries ? ["person"] : ref === "Api" && path === FieldType.deps ? { exposure: "Http", admission: "Admission" } : undefined),
   })),
-  edges: [["Read", "for", "Drivers"], ["Cancel", "for", "Anyone"], ["Admin", "for", "Drivers"], ["Help", "for", "Support"], ["Help", "in", "Api"]]
+  edges: [["Read", "for", "Drivers"], ["Cancel", "for", "Anyone"], ["Admin", "for", "Drivers"], ["Help", "for", "Support"], ["Help", "in", "Api"], ["Ping", "for", "Drivers"],
+    ["Ping", "in", "Bare"]]
     .map(([from, name, to]) => ({ from, to, name })),
 }
 
@@ -278,6 +280,8 @@ export const IdentifiedCriteria = acceptance({
       Identified(callers, { shipped: [], reached: ["Read", "Admin"] }).gaps.join(" ") === "Drivers")
     criterion("An audience reached through an entry point whose component asks an admission is no gap", () =>
       Identified(callers, { shipped: [], reached: ["Help", "Cancel"] }).gaps.length === 0)
+    criterion("One reached through an entry point whose component depends on nothing it says is a gap; what is not an entry point names no audience", () =>
+      Identified(callers, { shipped: [], reached: ["Ping", "Api", "Drivers"] }).gaps.join(" ") === "Drivers")
   },
 })
 
@@ -350,6 +354,11 @@ export const ServedCriteria = acceptance({
   criteria: (criterion) => {
     criterion("Served goes up to the goals and down to every requirement of them", () => refs(Served(fixture, shipping)) === "Ask Other Sub")
     criterion("Code that serves nothing obliges nothing", () => refs(Served(fixture, { shipped: [], reached: ["Words"] })) === "")
+    criterion("A requirement met twice, going up or down, is to prove once", () => {
+      const diamond = sketch([["S", "entry"], ["A", "requirement"], ["B", "requirement"], ["G", "goal"]],
+        [["S", "serves", "A"], ["S", "serves", "B"], ["B", "refines", "A"], ["A", "refines", "G"], ["B", "refines", "G"]])
+      return refs(Served(diamond, { shipped: [], reached: ["S"] })) === "A B"
+    })
   },
 })
 
@@ -379,6 +388,10 @@ export const CheckedCriteria = acceptance({
   criteria: (criterion) => {
     criterion("Checked by programs takes the checks a program runs", () => refs(Checked(fixture, shipping, { by: "programs" })) === "Opens")
     criterion("Checked by all takes the checks by hand too", () => refs(Checked(fixture, shipping, { by: "all" })) === "Opens Phone")
+    criterion("What is on an artefact without being a check is not to prove", () => {
+      const noted = sketch([["Page", "artifact"], ["Opens", "check"], ["Note", "review"]], [["Opens", "on", "Page"], ["Note", "on", "Page"]])
+      return refs(Checked(noted, shipping, { by: "all" })) === "Opens"
+    })
   },
 })
 
