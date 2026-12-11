@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: values.isNumber(v) (src/language.ts:145, never the way at line 145), !chosen (src/language.ts:157, never the way at line 157), values.isFunction(write) (src/language.ts:160, never the way at line 160) | [Values with their units](#Units) | to be assigned |  |
+| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isNumber(v) (src/language.ts:145, never the way at line 145), !chosen (src/language.ts:157, never the way at line 157), values.isFunction(write) (src/language.ts:160, never the way at line 160) | [Values with their units](#Units) | to be assigned |  |
 
 ## Decisions
 

@@ -8,8 +8,8 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](#HoldPhases) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving \|\| !playing (src/code/moment-of.ts:95, never the way at line 95) | [The moment of a practice](#MomentOf) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: order.at(k) (src/practice.ts:141, never the way at line 141) | [A hold of whole breaths](#HoldPhases) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving \|\| !playing (src/code/moment-of.ts:95, never the way at line 95) | [The moment of a practice](#MomentOf) | to be assigned |  |
 
 ## Requirements
 

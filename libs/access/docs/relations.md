@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset \|\| !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written) | [Relations checked here](#RelationsHere) | to be assigned |  |
+| warning | `branch-untested` | 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset \|\| !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written) | [Relations checked here](#RelationsHere) | to be assigned |  |
 
 ## Standards
 

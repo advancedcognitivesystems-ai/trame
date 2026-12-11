@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: shape.dashed (src/marks.ts:79, never the way at line 79) | [A landmark on the body](#MarkOnBody) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: shape.dashed (src/marks.ts:79, never the way at line 79) | [A landmark on the body](#MarkOnBody) | to be assigned |  |
 
 ## Requirement
 

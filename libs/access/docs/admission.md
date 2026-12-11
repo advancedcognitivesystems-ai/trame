@@ -8,7 +8,7 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70) | [Admitted by identity and roles](#AdmittedByRoles) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70) | [Admitted by identity and roles](#AdmittedByRoles) | to be assigned |  |
 | warning | `port-unrealized` | No realization, in any environment | [A rule that guards a call](#Guarding) | trame |  |
 
 ## Architecture decisions

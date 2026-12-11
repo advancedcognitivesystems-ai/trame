@@ -110,7 +110,7 @@
         }
       },
       "diagnostics": [
-        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:46, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:50, never the way not written), had (src/code/accounts-as-records.ts:50, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:54, never the way not written)"
+        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:46, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:50, never the way not written), had (src/code/accounts-as-records.ts:50, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:54, never the way not written)"
       ]
     },
     {
@@ -362,7 +362,7 @@
         }
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name || salt === undefined || hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written)"
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name || salt === undefined || hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written)"
       ]
     },
     {
@@ -517,7 +517,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70)"
+        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70)"
       ]
     },
     {
@@ -662,7 +662,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64)"
       ]
     },
     {
@@ -709,7 +709,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) || (errorP && (errorD || denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88)"
+        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) || (errorP && (errorD || denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88)"
       ]
     },
     {
@@ -851,9 +851,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "163",
+        "version": "164",
         "joins": "language",
-        "at": "../../generations/g163"
+        "at": "../../generations/g164"
       },
       "diagnostics": []
     },
@@ -921,7 +921,7 @@
         }
       },
       "diagnostics": [
-        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:17, never the way at line 17), !header || !claims || header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:30, never the way at line 30), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:36, never the way at line 36), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:36, never run), (starts !== undefined && starts > now) || !values.isText(person) (src/code/by-provider.ts:42, never the way at line 42), settings.roles === undefined (src/code/by-provider.ts:43, never the way at line 43), settings.attributes (src/code/by-provider.ts:47, never the way at line 47), Array.isArray(roles) (src/code/by-provider.ts:51, never the way at line 51)"
+        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:17, never the way at line 17), !header || !claims || header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:30, never the way at line 30), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:36, never the way at line 36), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:36, never run), (starts !== undefined && starts > now) || !values.isText(person) (src/code/by-provider.ts:42, never the way at line 42), settings.roles === undefined (src/code/by-provider.ts:43, never the way at line 43), settings.attributes (src/code/by-provider.ts:47, never the way at line 47), Array.isArray(roles) (src/code/by-provider.ts:51, never the way at line 51)"
       ]
     },
     {
@@ -1171,7 +1171,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 8 branches the scenarios do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset || !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written)"
+        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset || !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written)"
       ]
     },
     {
@@ -2186,7 +2186,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108)"
       ]
     },
     {
@@ -2620,7 +2620,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:116",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/access-pull-request.yml",
@@ -2630,9 +2630,7 @@
         "path": "../../.github/workflows/access-pull-request.yml",
         "code": "189d3ea8"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -2649,7 +2647,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:130",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -2662,9 +2660,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -2679,7 +2675,7 @@
       },
       "result": {
         "path": "src",
-        "code": "e68cbe70"
+        "code": "975d6921"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

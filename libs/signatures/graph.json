@@ -249,9 +249,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "163",
+        "version": "164",
         "joins": "language",
-        "at": "../../generations/g163"
+        "at": "../../generations/g164"
       },
       "diagnostics": []
     },
@@ -1009,7 +1009,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:119",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/signatures-pull-request.yml",
@@ -1019,9 +1019,7 @@
         "path": "../../.github/workflows/signatures-pull-request.yml",
         "code": "57a28bea"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1038,7 +1036,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:133",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1051,9 +1049,7 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The pull requests' workflow is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1068,7 +1064,7 @@
       },
       "result": {
         "path": "src",
-        "code": "338581c5"
+        "code": "9816a094"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1456,7 +1452,7 @@
         }
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !key || !signer.keys.includes(key.public) (src/code/ssh-signatures.ts:14, never the way not written)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: !key || !signer.keys.includes(key.public) (src/code/ssh-signatures.ts:14, never the way not written)"
       ]
     },
     {
