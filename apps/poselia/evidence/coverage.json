@@ -2,68 +2,49 @@
   {
     "node": "app.HomeViewOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "81320acb",
+    "fingerprint": "2d860240",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 5,
+    "value": 0,
     "ran": [
       {
-        "line": 30,
-        "column": 35,
-        "run": "one-way",
-        "left": [
-          31
-        ]
+        "line": 50,
+        "column": 25,
+        "run": "both",
+        "left": []
       },
       {
-        "line": 37,
-        "column": 54,
-        "run": "one-way",
-        "left": [
-          38
-        ]
+        "line": 52,
+        "column": 63,
+        "run": "both",
+        "left": []
       },
       {
         "line": 53,
-        "column": 25,
-        "run": "one-way",
-        "left": [
-          54
-        ]
-      },
-      {
-        "line": 55,
-        "column": 63,
-        "run": "one-way",
-        "left": [
-          56
-        ]
-      },
-      {
-        "line": 56,
         "column": 23,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "4050e5f62abf80b2ff52f9107fa68b6bb639438c716d25be1b6e2f2fb8ddfeb6"
+    "seal": "f6a77ae5b135b9093722e82d186f73a54b4aa556993a30007c069eab979ea5cd"
   },
   {
     "node": "app.ShowHome",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "ffbdaec0",
+    "fingerprint": "4a4c5203",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.LearnTheSequence",
@@ -88,16 +69,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2ec67a444c67c08a3f0bbdc37d6925c960b999d4db1e42ae1a3c701028498239"
+    "seal": "f86b3d884bbc58839f57b340b31f27652c3184133f80db0f17a3a39ac86fbf7e"
   },
   {
     "node": "body.BodyAt",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c39cc6b2",
+    "fingerprint": "45bc3925",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
@@ -165,14 +148,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6059678a8d26a1fcda17e73bca6ebf8c80767041b4559ca13938921038b232e6"
+    "seal": "e5adf92b729b083f5eb8b6564df3f8b30f10818fe73d788a51a79a649716ab42"
   },
   {
     "node": "body.FootOnItsWay",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "bac33c68",
+    "fingerprint": "839e152b",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
@@ -204,16 +187,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8031afbbf8948765909f8f47acd02321ce78bfb0128f662ce147b903a74c81c8"
+    "seal": "9b67de43eb829d7dce47c16b869b08c62d939b32722feae3de6e7bcf6b9d2cec"
   },
   {
     "node": "body.HandOnItsWay",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "8114fb1f",
+    "fingerprint": "7242def8",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
@@ -243,16 +228,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c6f1060eac2395e58048f22284fc11bbb71621f6e94ab2aedbe6b6ea1c395704"
+    "seal": "348e9aa8ce5841239dbb7d0250a353159248228abc9acb9c47326d066e7b18e2"
   },
   {
     "node": "body.KeyOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4fb33a42",
+    "fingerprint": "5b14def5",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
@@ -330,40 +317,41 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a1d72ad4924e4f19670ae151f1bbc06acd014c26e0a00ac78be6395f4e3d01ef"
+    "seal": "8ffb6385586723a6313f71979da6ffd01e8d416400e1cd049e62ef722c75795a"
   },
   {
     "node": "body.MatSpace",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "91a5ebbc",
+    "fingerprint": "4d847146",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 66,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          67
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "bbba55a13c009aa5768fe8be637ab967d5f7a2a2c8f25c2813497f89e6844d04"
+    "seal": "f36cd9246abc56573d6d946474ce86e7d6a4913f5665529251ff8d76aeaf4e9b"
   },
   {
     "node": "body.PlantedLeg",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a9b9e3ef",
+    "fingerprint": "b9436f08",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
@@ -383,14 +371,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9f2133c4e7e8fa6e35d8ee548151034022e7702759a2f65544111f75183144ec"
+    "seal": "67fb502d08053b0cd878e23e0f0a054aa913714e15316faa38b567f1621c5fc8"
   },
   {
     "node": "body.SteppingLeg",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "946aafe2",
+    "fingerprint": "722ed821",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
@@ -408,16 +396,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d780b605f69a8061c2ee5ac7e736b73c64b6549818cd666e08eb50725e84ecf3"
+    "seal": "8451cf4620c4bf73f51787372e6af03aa8e2662ae67b104b69aae441961d9f63"
   },
   {
     "node": "body.TwoBones",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "78e8c8cb",
+    "fingerprint": "f4e7ceac",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
@@ -445,15 +435,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b721dbd03bf32b4dd5d4c9a580049e74269a30da0cbd7c334fca6ddaef3daa2e"
+    "seal": "d2e0e7a157090b5392549864468c1d96b1e5d12f1ea10d4972d3a1960c9af889"
   },
   {
     "node": "composing.BreathOfMove",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "7545f013",
+    "fingerprint": "a30efca1",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
     ],
@@ -467,15 +458,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4b0f1900029d1849342f0464ef907976eedb96932c994aef73d9c0d51d083a12"
+    "seal": "3826ea8e77bb7a96b2a18ce89366451570e5b122e331a901fd64eab25bb2e566"
   },
   {
     "node": "composing.ComposedSequence",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "941b1b61",
+    "fingerprint": "9d92f4d3",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
     ],
@@ -495,42 +487,32 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3ea4b63eea6848d68eaab8c39c1b89fc3ff06785612e6c790e374f97bbaa8372"
+    "seal": "da675af5227f22e8a6211cf14c0b67b57a93d22683e4ec324090c6fca32eccbd"
   },
   {
     "node": "composing.ComposerViewOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "69ba04a3",
+    "fingerprint": "7f9b0cdb",
     "scenarios": [
+      "scenarios.AtTheEdges",
+      "scenarios.ComposedStays",
       "scenarios.HoldThePoses"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
-      {
-        "line": 26,
-        "column": 35,
-        "run": "one-way",
-        "left": [
-          27
-        ]
-      },
       {
         "line": 30,
         "column": 21,
-        "run": "one-way",
-        "left": [
-          32
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 33,
         "column": 14,
-        "run": "one-way",
-        "left": [
-          34
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 37,
@@ -546,41 +528,26 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bca8c5bcb8e27ff2041119aa0b42c186ec6f5b9986d21a3d6f2aeb6ce15ab864"
+    "seal": "4189b1ced17d6d4c1b9582fd834c24bacb612c39c09d58190ddec7d1d581b8ff"
   },
   {
     "node": "composing.DrawnSequence",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "7500201c",
+    "fingerprint": "19aa22d8",
     "scenarios": [
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
-      {
-        "line": 34,
-        "column": 22,
-        "run": "one-way",
-        "left": [
-          35
-        ]
-      },
       {
         "line": 35,
         "column": 12,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 36,
-        "column": 36,
-        "run": "one-way",
-        "left": [
-          37
-        ]
       },
       {
         "line": 43,
@@ -602,23 +569,15 @@
       },
       {
         "line": 53,
-        "column": 17,
+        "column": 15,
         "run": "both",
         "left": []
       },
       {
         "line": 53,
-        "column": 70,
+        "column": 68,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 55,
-        "column": 10,
-        "run": "one-way",
-        "left": [
-          56
-        ]
       },
       {
         "line": 57,
@@ -642,68 +601,45 @@
       }
     ],
     "signature": "attribution",
-    "seal": "69e5cfcc593e1f5a429e441873d4841d4f8051b5b719be42ac8d547761130fbd"
+    "seal": "7434afdea5a799ba5cb8e9871c8ae227969f4ef4baddc691dcd32ede80683ba9"
   },
   {
     "node": "composing.ShowComposer",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d871cc37",
+    "fingerprint": "d3e20a8c",
     "scenarios": [
+      "scenarios.ComposedStays",
       "scenarios.HoldThePoses"
     ],
-    "value": 5,
+    "value": 0,
     "ran": [
       {
-        "line": 28,
-        "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "line": 27,
+        "column": 14,
+        "run": "both",
+        "left": []
       },
       {
-        "line": 29,
-        "column": 26,
-        "run": "one-way",
-        "left": [
-          30
-        ]
-      },
-      {
-        "line": 56,
-        "column": 19,
-        "run": "one-way",
-        "left": [
-          57
-        ]
-      },
-      {
-        "line": 60,
-        "column": 15,
-        "run": "one-way",
-        "left": [
-          61
-        ]
-      },
-      {
-        "line": 68,
+        "line": 74,
         "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "b0f326c2e73b2aebf043b995edea8ed368c7fd2500881b37fb59df1e717901ac"
+    "seal": "e984340b06dfa594498be0fe32d96d6664a208011da11a04a9e2e15f65f0d693"
   },
   {
     "node": "content.LeadingLegOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "541ad228",
+    "fingerprint": "3056f336",
     "scenarios": [
+      "scenarios.AtTheEdges",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
     ],
@@ -717,15 +653,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f0f4821847c733cabc4489dbeb07d1dd4ca192e318d53711c5b4d01d0ac896b3"
+    "seal": "f0199f9f90d088a974e90d345614e9821e6e368f9a42d54ef565571bc19a879f"
   },
   {
     "node": "content.MakesSense",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "2cf62ec0",
+    "fingerprint": "844e8ade",
     "scenarios": [
+      "scenarios.AtTheEdges",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses"
     ],
@@ -751,16 +689,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c89b95224b2ddc3a2900e5aab7fe32a300088c7bf8c1fdcea01cc79f9b0cd7f5"
+    "seal": "a430ba55ba70fab81d3dc150c10866155b92dbeebdc0ce6534af1796402b42d9"
   },
   {
     "node": "language.InterfaceWords",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "385a1a3d",
+    "fingerprint": "16ee01af",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
       "scenarios.HomeLanguage",
@@ -771,23 +711,50 @@
     "value": 0,
     "ran": [
       {
-        "line": 220,
-        "column": 24,
-        "run": "one-way",
-        "left": [
-          221
-        ]
+        "line": 221,
+        "column": 32,
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "b3e0b7d57d3b80a53ee9a7ad89b25aa035ae1ce052a55c07ed7807f121d227cc"
+    "seal": "9a79744d9799e7873102a378974dbfaf347e0a79cef8a9d3399bbb1581fd65a3"
+  },
+  {
+    "node": "language.TextInTheLanguage",
+    "source": "measured",
+    "at": "2026-12-11",
+    "by": "claude",
+    "fingerprint": "1dae63fd",
+    "scenarios": [
+      "scenarios.AtTheEdges",
+      "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
+      "scenarios.DrawnSequencesMakeSense",
+      "scenarios.HoldThePoses",
+      "scenarios.HomeLanguage",
+      "scenarios.LearnTheSequence",
+      "scenarios.PersonSettings",
+      "scenarios.PracticeFollowsTheBreath"
+    ],
+    "value": 0,
+    "ran": [
+      {
+        "line": 235,
+        "column": 59,
+        "run": "both",
+        "left": []
+      }
+    ],
+    "signature": "attribution",
+    "seal": "345c0af0e611d54032c686d460a3c3dba50a8d06d8999cd3a8c9407e521b5a77"
   },
   {
     "node": "marks.MarkOnBody",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "159e1bfe",
+    "fingerprint": "80ea3856",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses",
@@ -837,7 +804,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "52091343e870f8ea05c0d16b28fbc639b88a0b9af83811dfc689cecc009a321d"
+    "seal": "fa0355c60596462cddbae160ccfd3c96897c47bc4e84810c7f1f991c2692add3"
   },
   {
     "node": "marks.MarksOn",
@@ -869,10 +836,11 @@
   {
     "node": "practice.HoldPhases",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "eb08158c",
+    "fingerprint": "24ea16cd",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
@@ -904,15 +872,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ba0dbec3809ea74528dd4e34e5ec8c057189502c78d5579942dd10602dec138d"
+    "seal": "bd536ee523d71bbfb0bd2936fbffb98b123f3377820a79b024d17c2079201d95"
   },
   {
     "node": "practice.MomentOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c8455a44",
+    "fingerprint": "d82275d0",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
@@ -920,21 +889,13 @@
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 4,
+    "value": 2,
     "ran": [
       {
-        "line": 38,
+        "line": 39,
         "column": 8,
         "run": "both",
         "left": []
-      },
-      {
-        "line": 55,
-        "column": 36,
-        "run": "one-way",
-        "left": [
-          56
-        ]
       },
       {
         "line": 62,
@@ -969,10 +930,8 @@
       {
         "line": 88,
         "column": 16,
-        "run": "one-way",
-        "left": [
-          89
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 89,
@@ -1010,14 +969,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "92e3248441176fadfed31d23dd2dfbd7b7e97024fef984376504661fa7694446"
+    "seal": "d6557f5ef295c46460ecfe6554ece9b686887823e116e874d19361898a42e878"
   },
   {
     "node": "practice.PlayPractice",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "9af8135b",
+    "fingerprint": "763dbc18",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses",
@@ -1025,16 +984,8 @@
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
-      {
-        "line": 38,
-        "column": 35,
-        "run": "one-way",
-        "left": [
-          39
-        ]
-      },
       {
         "line": 47,
         "column": 10,
@@ -1148,15 +1099,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8d41fd2ccb289c35f00f851248e538e25cac65ae3b15681dc84439fcdb02fe27"
+    "seal": "58c699d7bfba85bffd239437075573e899ed6e8423fec629fad280080a986369"
   },
   {
     "node": "practice.PracticeOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "777644fd",
+    "fingerprint": "d717411c",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.DrawnSequencesMakeSense",
       "scenarios.HoldThePoses",
@@ -1164,15 +1116,13 @@
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 24,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          25
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 34,
@@ -1188,14 +1138,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "481bc59d76d5d129769754bd4d7e1196d49b4f54b1953eef81bc7d0dd8a8dfec"
+    "seal": "7787652351e48717b212e9f7f6c2a0830799a16821f843db2705b2c766d1d2ac"
   },
   {
     "node": "sdlc.EnvironmentDecided",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "56d4f714",
+    "fingerprint": "869dddb4",
     "scenarios": [
       "sdlc.SettingThePublicEnvironment"
     ],
@@ -1211,18 +1161,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "83dd532b43a5e3fdd58e373af50ef499c93073ba5073d25d81414e2d7a3dbd6f"
+    "seal": "0afbbbf65900689dd6804b3790abcdba5aa36348d82c7dc7500166dfa0e32c56"
   },
   {
     "node": "sdlc.OpenThePage",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d9434080",
+    "fingerprint": "c829a298",
     "scenarios": [
       "sdlc.OpeningThePage"
     ],
-    "value": 4,
+    "value": 0,
     "ran": [
       {
         "line": 8,
@@ -1233,33 +1183,26 @@
       {
         "line": 14,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          15
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 15,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          16
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 16,
         "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 20,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          21
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 21,
@@ -1275,12 +1218,12 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9b0ac6ca139ca56d5a0fb8ff48370bac2db89a2d282b691fccc44e06535b6ab0"
+    "seal": "9b75c5ec2fd2180a3d299e69f1d04da7cca9bed51e13d2de82713e08de6df0df"
   },
   {
     "node": "sdlc.PlaceThePage",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
     "fingerprint": "69d1c8a4",
     "scenarios": [
@@ -1296,37 +1239,35 @@
       }
     ],
     "signature": "attribution",
-    "seal": "889dfc2eec7135be8b59bcc96b69319ebf3e3225afe01d94e5b20e6b3f324952"
+    "seal": "7ab7740907deb09e18b3f122110f22e548cf4036c9ff9cb44ffb6b24f80402d2"
   },
   {
     "node": "sdlc.ReadThePublicEnvironment",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "9828b169",
+    "fingerprint": "d725e889",
     "scenarios": [
       "sdlc.SettingThePublicEnvironment"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 332,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          333
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "04a7571bc253fa8fe0f1603ff2d99c123d280f5ad4d49135c664e4d638517560"
+    "seal": "1d9de0c826d861fcf8a9d97de8a5ed7be5b3b3e034e8d5a92d12e2d53679038b"
   },
   {
     "node": "sdlc.SetThePublicEnvironment",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "b94dd36c",
+    "fingerprint": "9ce792ac",
     "scenarios": [
       "sdlc.SettingThePublicEnvironment"
     ],
@@ -1350,14 +1291,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fbb071c9bbf26ae8d792ea8b6de767fc610fc0b0e12d338f43576316cfea4bf7"
+    "seal": "265887c8b27a3a0c3cafb74cb90e123fd5c133d1c3892f55f7da4e6a9f61d0f5"
   },
   {
     "node": "settings.AdjustedBreath",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "5fa829aa",
+    "fingerprint": "e87600a4",
     "scenarios": [
       "scenarios.PersonSettings"
     ],
@@ -1373,14 +1314,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e608777a96b913c02402263cf5baf8dcddc21a421901de9e16eec96120d18b10"
+    "seal": "1edc97aebe245d1f33a75aaff7280829c7aba74294160ab904afd5e0ed8c867f"
   },
   {
     "node": "settings.MeasuredBreath",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "e1cfe41e",
+    "fingerprint": "c0264af0",
     "scenarios": [
       "scenarios.PersonSettings"
     ],
@@ -1414,16 +1355,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "da6da6d38f6927f1a5152cadce7f033690ff4e2716f189a670f8d1204388accb"
+    "seal": "2aa074e640ac46b311ba0dddbfd117644f72a6a02a0aab9a476b2a440e1dd5d7"
   },
   {
     "node": "settings.PersonBreath",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a76a6f7c",
+    "fingerprint": "a4f30f68",
     "scenarios": [
       "scenarios.BodyStaysOnTheFloor",
+      "scenarios.ComposedStays",
       "scenarios.HoldThePoses",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
@@ -1439,37 +1381,36 @@
       }
     ],
     "signature": "attribution",
-    "seal": "984813ddaf9eb5239171507d8db47d3bfbb8b99ee7c71e68b73983f0cc9b9967"
+    "seal": "88cdd3555a4cd6fb03f9ffac44c85b365dcbf0e9791bdeabbb35de8a0a06906e"
   },
   {
     "node": "settings.SettingsViewOf",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "776c1fbd",
+    "fingerprint": "e8cc5602",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.PersonSettings"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 36,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          37
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "87c1983f9fa9e70ccc94d08fe430a106dfebf855442980a33810d61f6d7d41ce"
+    "seal": "451dfb186375c706e22fc40d6667d2c2adbcf47131e3bd6a509c70392a7146b5"
   },
   {
     "node": "settings.ShowSettings",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "47438dc1",
+    "fingerprint": "542dacaf",
     "scenarios": [
       "scenarios.PersonSettings"
     ],
@@ -1495,30 +1436,29 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8c8be99a4a3bf371a84a1b4654cd6df0e97670f6f25e54e728ccf9245d83084f"
+    "seal": "0ba3e798efde0e34056e957631ccd68d657ddb6d6fb4c30675b66a6482f62a69"
   },
   {
     "node": "settings.VoiceChoice",
     "source": "measured",
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "452a8c82",
+    "fingerprint": "56002eeb",
     "scenarios": [
+      "scenarios.AtTheEdges",
       "scenarios.BodyStaysOnTheFloor",
       "scenarios.HoldThePoses",
       "scenarios.LearnTheSequence",
       "scenarios.PersonSettings",
       "scenarios.PracticeFollowsTheBreath"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 206,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          207
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 212,
@@ -1534,6 +1474,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "eb41f2782e164ccf5d32818c2e03bacb5d783b0713d9aafad470bd86b80c5b4f"
+    "seal": "60ea37fd0d52ee946fb8873d73624e4be05cad863578b372a8c536b6b33ef895"
   }
 ]

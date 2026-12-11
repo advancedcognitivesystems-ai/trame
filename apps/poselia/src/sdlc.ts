@@ -879,6 +879,18 @@ export const SdlcChecks = catalog({
 })
 
 /**
+ * What the scenarios of the SDLC check at the edges
+ */
+export const SdlcEdgeChecks = catalog({
+  owner: "ghalaax",
+  language: English,
+  messages: () => ({
+    pageShowsNothing: () => "A page that shows nothing fails, saying in each language that its poses, sequences and player are missing, and plays nothing",
+    readOnceSet: () => "Set, the environment read again holds what Poselia decides",
+  }),
+})
+
+/**
  * The page is opened as a person would
  * In memory, without the page delivered, the check fails and says where it should be; once it is written, the browser
  * shows a page with its poses, sequences, player and landmarks: the check passes and says so; the same page raising an
@@ -890,9 +902,9 @@ export const OpeningThePage = scenario({
   env: Test,
   deps: {
     open: OpenThePage, script: BrowserScripted, files: Files, page: PageFile, selectors: PageSelectors, exit: ExitStatus, say: SdlcWords, offered: Languages,
-    data: SdlcScenarioData, checks: SdlcChecks, counts: Counts,
+    data: SdlcScenarioData, checks: SdlcChecks, edges: SdlcEdgeChecks, counts: Counts,
   },
-  body: ({ open, script, files, page, selectors, exit, say, offered, data, checks, counts }) => async (check) => {
+  body: ({ open, script, files, page, selectors, exit, say, offered, data, checks, edges, counts }) => async (check) => {
     const missing = await open({ params: {} })
     check(checks.pageMissing(), missing.status === exit.failure && JSON.stringify(missing.body) === JSON.stringify([say.missing(page.path)]))
     files.write(page.path, data.page)
@@ -907,6 +919,12 @@ export const OpeningThePage = scenario({
     const found = failed.body as string[]
     check(checks.pageFails(),
       failed.status === exit.failure && offered.every((l) => found.includes(say.noLandmarks(l)) && found.includes(say.pageError(l, data.error))))
+    script.show(page.path, { elements: {}, errors: [] })
+    const clicked = script.clicks().length
+    const empty = await open({ params: {} })
+    const said = empty.body as string[]
+    check(edges.pageShowsNothing(), empty.status === exit.failure && script.clicks().length === clicked && offered.every((l) =>
+      [say.noPoses(l), say.noSequence(l), say.noPlayer(l), say.noLandmarks(l)].every((m) => said.includes(m))))
   },
 })
 
@@ -921,14 +939,16 @@ export const SettingThePublicEnvironment = scenario({
   env: Test,
   deps: {
     read: ReadThePublicEnvironment, set: SetThePublicEnvironment, decided: EnvironmentDecided, environment: PublicEnvironment, exit: ExitStatus,
-    say: EnvironmentWords, checks: EnvironmentChecks, counts: Counts,
+    say: EnvironmentWords, checks: EnvironmentChecks, edges: SdlcEdgeChecks, counts: Counts,
   },
-  body: ({ read, set, decided, environment, exit, say, checks, counts }) => async (check) => {
+  body: ({ read, set, decided, environment, exit, say, checks, edges, counts }) => async (check) => {
     const before = await read({ params: {} })
     check(checks.missing(), before.status === exit.success && JSON.stringify(before.body) !== JSON.stringify([say.holds(environment.name)]))
     const done = await set({ params: {} })
     check(checks.set(), done.status === exit.success && counts.any(decided().reviewers) &&
       JSON.stringify(done.body) === JSON.stringify([say.holds(environment.name)]))
+    const after = await read({ params: {} })
+    check(edges.readOnceSet(), after.status === exit.success && JSON.stringify(after.body) === JSON.stringify([say.holds(environment.name)]))
   },
 })
 

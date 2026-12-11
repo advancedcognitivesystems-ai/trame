@@ -5,7 +5,7 @@ import { catalog } from "#trame/kinds/catalog"
 import { fn } from "#trame/kinds/function"
 import { PreferencesStore, DeviceLanguages } from "#std/platform"
 import { InTheirLanguage, ChosenLanguage } from "./product"
-import { Languages } from "./content"
+import { Languages, type Localized } from "./content"
 
 // The language of the app is chosen when it runs: the person's choice kept on the device, or the device's, or the first
 // offered (requirement "The language of the app"). The words of the interface are catalogs, one per language, each
@@ -210,7 +210,8 @@ export const WordsEn = catalog({
 
 /**
  * Words of the interface
- * The catalog of the language the app speaks now: each catalog under the tag of its language.
+ * The catalog of the language the app speaks now, or of another by its tag: each catalog under the tag of its language,
+ * French's for a language without one.
  */
 export const InterfaceWords = fn({
   owner: "ghalaax",
@@ -218,6 +219,19 @@ export const InterfaceWords = fn({
   deps: { fr: WordsFr, en: WordsEn, language: AppLanguage },
   body: ({ fr, en, language }) => {
     const byTag: Record<string, typeof fr> = { fr, en }
-    return { now: () => byTag[language.current()] ?? fr }
+    const of = (tag: string) => byTag[tag] ?? fr
+    return { now: () => of(language.current()), of }
   },
+})
+
+/**
+ * A text in the app's language
+ * A text of the content in the language the app speaks now; the app's name where the content has none in that
+ * language, which the reviews of each language keep from happening.
+ */
+export const TextInTheLanguage = fn({
+  owner: "ghalaax",
+  serves: [InTheirLanguage],
+  deps: { words: InterfaceWords, language: AppLanguage },
+  body: ({ words, language }) => (t: Localized): string => t[language.current()] ?? words.now().appName(),
 })

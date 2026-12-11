@@ -12,7 +12,7 @@ import { KeyOf, BodyAt, SidesOf, type Keyframe } from "./body"
 import { MarksOn, MarksWhen } from "./marks"
 import { Screen, Bowl } from "./architecture"
 import { CuePlaceholders, Spoken } from "./content"
-import { AppLanguage, InterfaceWords } from "./language"
+import { AppLanguage, InterfaceWords, TextInTheLanguage } from "./language"
 import { VoiceChoice, MarksChoice } from "./settings"
 import { StageViews } from "./stage"
 
@@ -249,7 +249,7 @@ export const MomentOf = fn({
   serves: [PractiseGuided, BreathSetsThePace],
   deps: {
     at: MomentAt, eased: Eased, lungs: LungsFull, bodyAt: BodyAt, marksOn: MarksOn, sides: SidesOf, when: MarksWhen,
-    words: InterfaceWords, language: AppLanguage, placeholders: CuePlaceholders, counts: Counts, texts: Texts,
+    words: InterfaceWords, language: AppLanguage, inLanguage: TextInTheLanguage, placeholders: CuePlaceholders, counts: Counts, texts: Texts,
   },
   body: code.file<typeof import("./code/moment-of").default>("./code/moment-of.ts"),
 })
@@ -268,7 +268,8 @@ export const PlayPractice = fn({
   serves: [PractiseGuided],
   deps: {
     screen: Screen, frames: AnimationFrames, voice: SpeechVoice, awake: ScreenAwake, bowl: Bowl, choice: VoiceChoice, marking: MarksChoice,
-    practiceOf: PracticeOf, momentOf: MomentOf, words: InterfaceWords, language: AppLanguage, counts: Counts, stageViews: StageViews,
+    practiceOf: PracticeOf, momentOf: MomentOf, words: InterfaceWords, language: AppLanguage, text: TextInTheLanguage, counts: Counts,
+    stageViews: StageViews,
   },
   body: code.file<typeof import("./code/play-practice").default>("./code/play-practice.ts"),
 })

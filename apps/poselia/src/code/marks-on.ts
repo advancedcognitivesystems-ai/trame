@@ -13,15 +13,13 @@ type Words = ProvidedBy<typeof WordsFr>
 export interface Deps {
   draw: (mark: Mark, body: Body, sides: Sides) => MarkDrawing
   words: { now(): Words }
-  language: { current(): string }
+  text: (t: Localized) => string
   counts: { next(n: number): number }
 }
 
-const body = ({ draw, words, language, counts }: Deps) =>
+const body = ({ draw, words, text, counts }: Deps) =>
   (marks: readonly Mark[], on: Body, sides: Sides): { stage: StageMarks; list: { number: string; text: string }[] } => {
     const w = words.now()
-    const tag = language.current()
-    const text = (t: Localized) => t[tag] ?? w.appName()
     const drawn = marks.map((m) => draw(m, on, sides))
     return {
       stage: {

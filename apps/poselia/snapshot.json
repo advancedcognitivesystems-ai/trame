@@ -88,9 +88,8 @@
         "deps": {
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "offered": "content.Languages",
-          "fr": "language.WordsFr",
-          "en": "language.WordsEn",
           "placeholders": "content.CuePlaceholders",
           "counts": "std/algebra.Counts",
           "draw": "drawing.FigureDrawing",
@@ -1033,6 +1032,7 @@
         "deps": {
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "draw": "drawing.FigureDrawing",
           "pose": "drawing.PoseBody",
           "sense": "(function)",
@@ -3596,6 +3596,20 @@
       }
     },
     {
+      "id": "language.TextInTheLanguage",
+      "kind": "function",
+      "title": "A text in the app's language",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "words": "language.InterfaceWords",
+          "language": "language.AppLanguage"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "language.WordsEn",
       "kind": "catalog",
       "title": "Words in English",
@@ -3671,7 +3685,7 @@
         "deps": {
           "draw": "(function)",
           "words": "language.InterfaceWords",
-          "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -3949,6 +3963,7 @@
           "when": "marks.MarksWhen",
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "inLanguage": "language.TextInTheLanguage",
           "placeholders": "content.CuePlaceholders",
           "counts": "std/algebra.Counts",
           "texts": "std/algebra.Texts"
@@ -4003,6 +4018,7 @@
           "momentOf": "practice.MomentOf",
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "counts": "std/algebra.Counts",
           "stageViews": "stage.StageViews"
         },
@@ -4240,6 +4256,39 @@
       }
     },
     {
+      "id": "scenarios.AtTheEdges",
+      "kind": "scenario",
+      "title": "At the edges",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "homeOf": "app.HomeViewOf",
+          "text": "language.TextInTheLanguage",
+          "interfaceWords": "language.InterfaceWords",
+          "g": "body.MatSpace",
+          "composerOf": "composing.ComposerViewOf",
+          "practiceOf": "practice.PracticeOf",
+          "momentOf": "practice.MomentOf",
+          "composed": "composing.ComposedSequence",
+          "choice": "settings.VoiceChoice",
+          "settingsOf": "settings.SettingsViewOf",
+          "sense": "(function)",
+          "poses": "content.Poses",
+          "rows": "content.Sequences",
+          "defaults": "composing.HoldingDefaults",
+          "cases": "scenarios.EdgeCases",
+          "placeholders": "content.CuePlaceholders",
+          "french": "language.French",
+          "words": "language.WordsEn",
+          "wordsFr": "language.WordsFr",
+          "say": "scenarios.EdgeChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.BodyStaysOnTheFloor",
       "kind": "scenario",
       "title": "The body stays on the floor",
@@ -4257,6 +4306,22 @@
           "words": "language.WordsEn",
           "say": "scenarios.ScenarioChecks",
           "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.ComposedStays",
+      "kind": "scenario",
+      "title": "What was composed stays",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "home": "app.ShowHome",
+          "shown": "architecture.ViewsShown",
+          "moments": "scenarios.HoldMoments",
+          "say": "scenarios.EdgeChecks"
         },
         "body": "(function)"
       }
@@ -4283,6 +4348,31 @@
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.EdgeCases",
+      "kind": "decision",
+      "title": "Cases at the edges",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "noBreath": {
+            "inhale": 0,
+            "holdTop": 0,
+            "exhale": 0,
+            "holdBottom": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "scenarios.EdgeChecks",
+      "kind": "catalog",
+      "title": "What the scenarios check at the edges",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
       }
     },
     {
@@ -4883,6 +4973,7 @@
           "offered": "content.Languages",
           "data": "sdlc.SdlcScenarioData",
           "checks": "sdlc.SdlcChecks",
+          "edges": "sdlc.SdlcEdgeChecks",
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
@@ -5373,6 +5464,15 @@
       }
     },
     {
+      "id": "sdlc.SdlcEdgeChecks",
+      "kind": "catalog",
+      "title": "What the scenarios of the SDLC check at the edges",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
+      }
+    },
+    {
       "id": "sdlc.SdlcInMemory",
       "kind": "binding",
       "title": "The SDLC in memory",
@@ -5477,6 +5577,7 @@
           "exit": "std/system.ExitStatus",
           "say": "sdlc.EnvironmentWords",
           "checks": "sdlc.EnvironmentChecks",
+          "edges": "sdlc.SdlcEdgeChecks",
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
@@ -6261,17 +6362,12 @@
     },
     {
       "from": "app.HomeViewOf",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "app.HomeViewOf",
       "to": "content.Languages",
-      "kind": "deps"
-    },
-    {
-      "from": "app.HomeViewOf",
-      "to": "language.WordsFr",
-      "kind": "deps"
-    },
-    {
-      "from": "app.HomeViewOf",
-      "to": "language.WordsEn",
       "kind": "deps"
     },
     {
@@ -6921,6 +7017,11 @@
     },
     {
       "from": "composing.ComposerViewOf",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "composing.ComposerViewOf",
       "to": "drawing.FigureDrawing",
       "kind": "deps"
     },
@@ -7125,6 +7226,21 @@
       "kind": "deps"
     },
     {
+      "from": "language.TextInTheLanguage",
+      "to": "product.InTheirLanguage",
+      "kind": "serves"
+    },
+    {
+      "from": "language.TextInTheLanguage",
+      "to": "language.InterfaceWords",
+      "kind": "deps"
+    },
+    {
+      "from": "language.TextInTheLanguage",
+      "to": "language.AppLanguage",
+      "kind": "deps"
+    },
+    {
       "from": "language.WordsEn",
       "to": "language.English",
       "kind": "language"
@@ -7191,7 +7307,7 @@
     },
     {
       "from": "marks.MarksOn",
-      "to": "language.AppLanguage",
+      "to": "language.TextInTheLanguage",
       "kind": "deps"
     },
     {
@@ -7351,6 +7467,11 @@
     },
     {
       "from": "practice.MomentOf",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "practice.MomentOf",
       "to": "content.CuePlaceholders",
       "kind": "deps"
     },
@@ -7397,6 +7518,11 @@
     {
       "from": "practice.PlayPractice",
       "to": "language.AppLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "practice.PlayPractice",
+      "to": "language.TextInTheLanguage",
       "kind": "deps"
     },
     {
@@ -7570,6 +7696,161 @@
       "kind": "accepts"
     },
     {
+      "from": "scenarios.AtTheEdges",
+      "to": "app.HomeViewOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.TextInTheLanguage",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.InterfaceWords",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposerViewOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.PracticeOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.MomentOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposedSequence",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.VoiceChoice",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.SettingsViewOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "body.MatSpace",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "app.HomeViewOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.InterfaceWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "body.MatSpace",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposerViewOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.PracticeOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.MomentOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposedSequence",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.VoiceChoice",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.SettingsViewOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.MakesSense",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.Poses",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.Sequences",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.HoldingDefaults",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "scenarios.EdgeCases",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.CuePlaceholders",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.French",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.WordsEn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.WordsFr",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "scenarios.EdgeChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.BodyStaysOnTheFloor",
       "to": "practice.PracticeOf",
       "kind": "verifies"
@@ -7685,6 +7966,41 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.ComposedStays",
+      "to": "composing.ShowComposer",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "app.ShowHome",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "app.ShowHome",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "architecture.ViewsShown",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "scenarios.HoldMoments",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "scenarios.EdgeChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.DrawnSequencesMakeSense",
       "to": "composing.DrawnSequence",
       "kind": "verifies"
@@ -7778,6 +8094,11 @@
       "from": "scenarios.DrawnSequencesMakeSense",
       "to": "scenarios.ScenarioChecks",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.EdgeChecks",
+      "to": "language.English",
+      "kind": "language"
     },
     {
       "from": "scenarios.GivenLanguages",
@@ -8485,6 +8806,11 @@
       "kind": "deps"
     },
     {
+      "from": "sdlc.OpeningThePage",
+      "to": "sdlc.SdlcEdgeChecks",
+      "kind": "deps"
+    },
+    {
       "from": "sdlc.OpenThePage",
       "to": "product.PractiseGuided",
       "kind": "serves"
@@ -8895,6 +9221,11 @@
       "kind": "language"
     },
     {
+      "from": "sdlc.SdlcEdgeChecks",
+      "to": "language.English",
+      "kind": "language"
+    },
+    {
       "from": "sdlc.SdlcInMemory",
       "to": "architecture.Test",
       "kind": "environments"
@@ -9062,6 +9393,11 @@
     {
       "from": "sdlc.SettingThePublicEnvironment",
       "to": "sdlc.EnvironmentChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.SdlcEdgeChecks",
       "kind": "deps"
     },
     {

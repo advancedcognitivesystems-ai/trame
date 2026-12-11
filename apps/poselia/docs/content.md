@@ -85,7 +85,7 @@ The scenarios run 3 of the 3 branches they measure each way.
 - Owner: ghalaax
 - Parameters: `ways` ← [The ways between levels](#LevelWays) · `counts` ← [Counts](../.trame/std/docs/algebra.md#Counts) · `seq` ← [Sequences](../.trame/std/docs/algebra.md#Sequences)
 - Refines: [Practise yoga on one's own, guided](product.md#PractiseGuided)
-- Used by: [The composer](composing.md#ComposerViewOf), [A sequence drawn by lot](composing.md#DrawnSequence), [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense)
+- Used by: [The composer](composing.md#ComposerViewOf), [A sequence drawn by lot](composing.md#DrawnSequence), [At the edges](scenarios.md#AtTheEdges), [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense)
 - Verified by: [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense)
 - Used by: [Sequences](#Sequences)
 
@@ -155,7 +155,7 @@ Where a cue says the leg that leads this round: the app puts its name there, in 
 | leg | {leg} |
 
 - Decided by: ghalaax
-- Used by: [The home view](app.md#HomeViewOf), [The moment of a practice](practice.md#MomentOf)
+- Used by: [The home view](app.md#HomeViewOf), [The moment of a practice](practice.md#MomentOf), [At the edges](scenarios.md#AtTheEdges)
 - Used by: [Sequences](#Sequences)
 
 <a id="Languages"></a>
@@ -171,9 +171,8 @@ The languages the content is written in: each text of a row holds each of them.
 | 0 | fr |
 | 1 | en |
 
-Decides 6 branches of the code:
+Decides 5 branches of the code:
 
-- [The home view](app.md#HomeViewOf), `src/code/home-view.ts:38`, Decided, `catalogs[l]`
 - [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:15`, Rule, `await none(selectors.poses)`
 - [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:16`, Rule, `await none(selectors.sequences)`
 - [Open the page](sdlc.md#OpenThePage), `src/code/open-the-page.ts:17`, Rule, `!(await none(selectors.play))`
@@ -204,9 +203,8 @@ From each level, the levels a body reaches in one movement, one foot stepping at
 | kneeling | dog, allFours |
 | allFours | plank, dog, kneeling |
 
-Decides 3 branches of the code:
+Decides 2 branches of the code:
 
-- [A sequence drawn by lot](composing.md#DrawnSequence), `src/code/drawn-sequence.ts:35`, Rule, `ways[l]`
 - [A sequence drawn by lot](composing.md#DrawnSequence), `src/code/drawn-sequence.ts:36`, Rule, `distance.has(m)`
 - [A sequence that makes sense](#MakesSense), `src/content.ts:129`, Rule, `i > zero && before !== undefined && l !== before && !ways[before].includes(l)`
 
@@ -263,7 +261,7 @@ The poses of the sun salutation in twelve steps (eight poses, some of them twice
 - Languages offered: [Languages offered](#Languages)
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Depends on: [A pose rests on what it names](body.md#RestsOnWhatItNames), [Every limb reaches](body.md#LimbsReach), [How long words take to say](#Spoken), [The breath of someone who has set nothing](product.md#DefaultBreath)
-- Used by: [The content the app carries](app.md#CarriedContent), [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence)
+- Used by: [The content the app carries](app.md#CarriedContent), [At the edges](scenarios.md#AtTheEdges), [Sequences drawn by lot](scenarios.md#DrawnSequencesMakeSense), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence)
 - Applies: [The content is data, behind a port](principles.md#ContentAsData)
 - Reviewed by: [The content, reviewed](sdlc.md#ContentReviewed)
 
@@ -285,5 +283,5 @@ The sequences of poses, with the breath of each step and what to do: first the s
 - Languages offered: [Languages offered](#Languages)
 - Serves: [Practise yoga on one's own, guided](product.md#PractiseGuided)
 - Depends on: [Placeholders of a cue](#CuePlaceholders), [The breath of a moment](product.md#BreathOf), [How long words take to say](#Spoken), [Legs apart](body.md#LegsApart), [A sequence that makes sense](#MakesSense)
-- Used by: [The content the app carries](app.md#CarriedContent), [The language of the home page](scenarios.md#HomeLanguage)
+- Used by: [The content the app carries](app.md#CarriedContent), [At the edges](scenarios.md#AtTheEdges), [The language of the home page](scenarios.md#HomeLanguage)
 - Reviewed by: [The content, reviewed](sdlc.md#ContentReviewed)

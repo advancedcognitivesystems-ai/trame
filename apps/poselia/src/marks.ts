@@ -9,7 +9,7 @@ import { Counts } from "#std/algebra"
 import { PractiseGuided } from "./product"
 import { KeyOf, BodyAt, SpotOn, AngleBetween, MatSpace, SpotPlaces, Point, Which, type Body, type Vec, type Sides, type Shape, type Spot } from "./body"
 import { Drawn, type Mark } from "./content"
-import { InterfaceWords, AppLanguage } from "./language"
+import { InterfaceWords, TextInTheLanguage } from "./language"
 
 // The landmarks of a pose, as the page "Salutation au soleil" draws them on the mannequin: a few numbered words tied to
 // the body, the lines that show an alignment, the plumb line under a knee, the dots where the body rests, the arrows
@@ -139,6 +139,6 @@ export const MarkOnBodyCriteria = acceptance({
 export const MarksOn = fn({
   owner: "ghalaax",
   serves: [PractiseGuided],
-  deps: { draw: MarkOnBody, words: InterfaceWords, language: AppLanguage, counts: Counts },
+  deps: { draw: MarkOnBody, words: InterfaceWords, text: TextInTheLanguage, counts: Counts },
   body: code.file<typeof import("./code/marks-on").default>("./code/marks-on.ts"),
 })

@@ -40,7 +40,7 @@ What a pose asks, and how a sequence goes, is reviewed by people who practise an
 Every word the app shows or says is in the language the person chose, among those offered.
 
 - Owner: ghalaax
-- Served by: [The home view](app.md#HomeViewOf), [The app's language](language.md#AppLanguage), [Words of the interface](language.md#InterfaceWords), [The person's language, among those offered](principles.md#LanguageOffered)
+- Served by: [The home view](app.md#HomeViewOf), [The app's language](language.md#AppLanguage), [Words of the interface](language.md#InterfaceWords), [A text in the app's language](language.md#TextInTheLanguage), [The person's language, among those offered](principles.md#LanguageOffered)
 - Refined by: [The language of the app](#ChosenLanguage)
 
 <a id="PractiseGuided"></a>

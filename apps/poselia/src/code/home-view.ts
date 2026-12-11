@@ -12,30 +12,27 @@ import type { Counts } from "#std/algebra"
 type Words = ProvidedBy<typeof WordsFr>
 
 export interface Deps {
-  words: { now(): Words }
+  words: { now(): Words; of(tag: string): Words }
   language: { current(): string }
+  text: (t: Localized) => string
   offered: readonly string[]
-  fr: Words
-  en: Words
   placeholders: { leg: string }
   counts: ProvidedBy<typeof Counts>
   draw: (body: Body) => Drawing
   pose: (shape: Shape, leading?: Leg, stance?: Stance) => Body
 }
 
-const body = ({ words, language, offered, fr, en, placeholders, counts, draw, pose: bodyOf }: Deps) => {
-  const catalogs: Record<string, Words> = { fr, en }
-  return (poses: readonly Pose[], sequences: readonly Sequence[]): HomeView => {
+const body = ({ words, language, text, offered, placeholders, counts, draw, pose: bodyOf }: Deps) =>
+  (poses: readonly Pose[], sequences: readonly Sequence[]): HomeView => {
     const tag = language.current()
     const w = words.now()
-    const text = (t: Localized) => t[tag] ?? w.appName()
     return {
       language: tag,
       title: w.appName(),
       line: w.line(),
       languageLabel: w.language(),
       settings: w.settings(),
-      languages: offered.map((l) => ({ tag: l, name: (catalogs[l] ?? w).languageName(), current: l === tag })),
+      languages: offered.map((l) => ({ tag: l, name: words.of(l).languageName(), current: l === tag })),
       posesTitle: w.poses(),
       poses: poses.map((p) => ({ name: text(p.name), sanskrit: p.sanskrit, drawing: draw(bodyOf(p.shape)) })),
       sequencesTitle: w.sequences(),
@@ -64,7 +61,6 @@ const body = ({ words, language, offered, fr, en, placeholders, counts, draw, po
       compose: w.compose(),
     }
   }
-}
 
 export type Api = ReturnType<typeof body>
 export default body

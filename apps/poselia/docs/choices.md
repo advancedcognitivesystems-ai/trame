@@ -130,7 +130,7 @@ Context: An app on the mat works offline; the content is small enough to travel 
 
 ### The app in memory
 
-`InMemory` · `src/scenarios.ts:109` · status: **held**
+`InMemory` · `src/scenarios.ts:110` · status: **held**
 
 In the scenarios, the screen records, the person's choices are kept while the app runs, the device's languages are given, time moves only when the scenario turns it, the voice writes down what it says, the bowl counts its strikes and the screen only says whether it is kept awake.
 

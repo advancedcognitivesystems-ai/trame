@@ -17,7 +17,7 @@ import { Counts, Texts } from "#std/algebra"
 import { PractiseGuided, InTheirLanguage } from "./product"
 import { Browser, Test, PoseliaApp, Screen, ContentSource, Stage } from "./architecture"
 import { Poses, Sequences, Languages, CuePlaceholders } from "./content"
-import { French, AppLanguage, InterfaceWords, WordsFr, WordsEn } from "./language"
+import { French, AppLanguage, InterfaceWords, TextInTheLanguage } from "./language"
 import { FigureDrawing, PoseBody, DrawingParts } from "./drawing"
 import { PlayPractice, PlayerNames, MomentOf } from "./practice"
 import { ShowSettings, PersonBreath, SettingsViewOf, SettingsNames } from "./settings"
@@ -37,7 +37,7 @@ export const HomeViewOf = fn({
   owner: "ghalaax",
   serves: [PractiseGuided, InTheirLanguage],
   deps: {
-    words: InterfaceWords, language: AppLanguage, offered: Languages, fr: WordsFr, en: WordsEn, placeholders: CuePlaceholders, counts: Counts,
+    words: InterfaceWords, language: AppLanguage, text: TextInTheLanguage, offered: Languages, placeholders: CuePlaceholders, counts: Counts,
     draw: FigureDrawing, pose: PoseBody,
   },
   body: code.file<typeof import("./code/home-view").default>("./code/home-view.ts"),

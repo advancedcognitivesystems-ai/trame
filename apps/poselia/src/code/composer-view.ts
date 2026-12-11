@@ -13,6 +13,7 @@ type Words = ProvidedBy<typeof WordsFr>
 export interface Deps {
   words: { now(): Words }
   language: { current(): string }
+  text: (t: Localized) => string
   draw: (body: Body) => Drawing
   pose: (shape: Shape, leading?: Leg, stance?: Stance) => Body
   sense: (steps: readonly { id: string; level: Level }[]) => { begins: boolean; ends: boolean; jumps: number[]; backAndForth: number[]; repeats: number[] }
@@ -20,11 +21,10 @@ export interface Deps {
   counts: { zero: number; previous(n: number): number; isEmpty(xs: readonly unknown[]): boolean }
 }
 
-const body = ({ words, language, draw, pose: bodyOf, sense, leading, counts }: Deps) =>
+const body = ({ words, language, text, draw, pose: bodyOf, sense, leading, counts }: Deps) =>
   (state: { poses: readonly Pose[]; chosen: readonly Pose[]; count: number; breaths: number }): ComposerView => {
     const w = words.now()
     const tag = language.current()
-    const text = (t: Localized) => t[tag] ?? w.appName()
     const { poses, chosen } = state
     const name = (i: number) => text(chosen[i].name)
     const judged = sense(chosen)
