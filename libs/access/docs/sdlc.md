@@ -162,12 +162,14 @@ A version of the library of access, for the projects that import it: shipped by 
 | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | **held** | [Its functions verified](#FunctionsVerified), for [Accounts as records](accounts.md#AccountsAsRecords) |
 | [The root account made at a deployment](scenarios.md#RootAccountPrepared) | **held** | [Its functions verified](#FunctionsVerified), for [Accounts as records](accounts.md#AccountsAsRecords) |
 | [Rules that guard a call](scenarios.md#GuardsDecideTheCall) | **held** | [Its functions verified](#FunctionsVerified), for [Admitted by identity and roles](admission.md#AdmittedByRoles) |
+| [A provider identifies its people alone](scenarios.md#ProviderGivesThePersonAlone) | **held** | [Its functions verified](#FunctionsVerified), for [Admitted by identity and roles](admission.md#AdmittedByRoles) |
 | [A provider identifies its people](scenarios.md#ProviderIdentifiesItsPeople) | **held** | [Its functions verified](#FunctionsVerified), for [Admitted by identity and roles](admission.md#AdmittedByRoles) |
 | [Deny overrides, played](scenarios.md#CombinedDenyOverrides) | **held** | [Its functions verified](#FunctionsVerified), for [Deny overrides](combining.md#DenyOverrides) |
 | [Deny unless permit, played](scenarios.md#CombinedDenyUnlessPermit) | **held** | [Its functions verified](#FunctionsVerified), for [Deny unless permit](combining.md#DenyUnlessPermit) |
 | [First applicable, played](scenarios.md#CombinedFirstApplicable) | **held** | [Its functions verified](#FunctionsVerified), for [First applicable](combining.md#FirstApplicable) |
 | [Permit overrides, played](scenarios.md#CombinedPermitOverrides) | **held** | [Its functions verified](#FunctionsVerified), for [Permit overrides](combining.md#PermitOverrides) |
 | [Permit unless deny, played](scenarios.md#CombinedPermitUnlessDeny) | **held** | [Its functions verified](#FunctionsVerified), for [Permit unless deny](combining.md#PermitUnlessDeny) |
+| [Relations of a model read from its JSON](scenarios.md#ModelWithoutItsParts) | **held** | [Its functions verified](#FunctionsVerified), for [Relations checked here](relations.md#RelationsHere) |
 | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | **held** | [Its functions verified](#FunctionsVerified), for [Relations checked here](relations.md#RelationsHere) |
 
 Shipped 10 December 2026 by claude; its dossier: `evidence/shipments/NextVersion-2026-12-10-28715f9c.json`.

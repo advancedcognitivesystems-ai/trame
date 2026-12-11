@@ -40,9 +40,11 @@ Identifies the caller of a request: a person (or a tenant), and the roles they h
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](scenarios.md#ModelFromJson) | [Identified by a session](accounts.md#BySession) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
 | [Permit overrides](scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | [Identified by the provider](provider.md#ByProvider) | [Signatures checked for real](scenarios.md#SignaturesForReal) |
+| [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | [Identified by the provider](provider.md#ByProvider) | [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [Test](scenarios.md#Test) | [Identified by a session](accounts.md#BySession) | [Accounts on a database in memory](scenarios.md#AccountsInMemory) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |

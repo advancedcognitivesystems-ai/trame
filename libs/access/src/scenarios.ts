@@ -24,6 +24,7 @@ import { ByProvider, ProviderKeys, ProviderSettings, type ProviderWay } from "./
 import { CallerAdmission, AdmittedByRoles } from "./admission"
 import { Combining, Xacml, DenyOverrides, PermitOverrides, FirstApplicable, DenyUnlessPermit, PermitUnlessDeny } from "./combining"
 import { Relations, RelationsHere, RelationsModel, type AuthorizationModel } from "./relations"
+import { Passwords } from "./accounts"
 import { Counts } from "#std/algebra"
 import { BearerToken } from "./identification"
 import { WordsLanguage, AccessWords } from "./words"
@@ -47,6 +48,18 @@ export const Test = environment({ owner: "trame", evaluates: true })
 export const ProviderTest = environment({ owner: "trame" })
 
 /**
+ * A provider trusted for its people alone
+ * Where a provider's tokens are played without the claims of roles and attributes.
+ */
+export const ProviderUnroled = environment({ owner: "trame" })
+
+/**
+ * A model read from its JSON
+ * Where the relations follow a model a product read from its JSON, parts of which are missing.
+ */
+export const ModelFromJson = environment({ owner: "trame" })
+
+/**
  * Judged as the language says
  * Where the library's build evaluates, it raises nothing.
  */
@@ -63,7 +76,7 @@ export const LanguageJudgment = binding({
 export const AccountsInMemory = binding({
   owner: "trame",
   chooses: [RecordsInSql, SqliteTables, StartEmpty, ClockStopped, CallerInMemory, AccountsAsRecords, BySession, AdmittedByRoles, DenyOverrides, RelationsHere],
-  environments: [Test],
+  environments: [Test, ModelFromJson],
   follows: [Strategy],
   serves: [CallersKnown],
   context: "What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory.",
@@ -76,7 +89,7 @@ export const AccountsInMemory = binding({
 export const HashedForReal = binding({
   owner: "trame",
   chooses: [SqliteInMemory, ScryptPasswords, RandomTokens],
-  environments: [Test],
+  environments: [Test, ModelFromJson],
   follows: [Adapter],
   serves: [CallersKnown],
   context: "A double of the hashing would agree with the scenarios whatever Node.js does: the passwords are hashed and the tokens drawn for real.",
@@ -89,12 +102,14 @@ export const HashedForReal = binding({
 export const AccessData = decision<{
   person: string; password: string; wrong: string; role: string; other: string; lasts: Quantity<typeof Time>; attributes: CallerAttributes
   root: { person: string; role: string; secret: string; password: string; next: string }
+  stranger: string; foreign: string; corrupted: string; unknownToken: string
 }>({
   owner: "trame",
   value: {
     person: "ada", password: "correct horse battery staple", wrong: "correct horse", role: "support", other: "operator", lasts: h(8),
     attributes: { limit: 25 },
     root: { person: "root", role: "admin", secret: "ACCESS_ROOT_PASSWORD", password: "a first password, given once", next: "the root's own password" },
+    stranger: "grace", foreign: "bcrypt$12$x$y", corrupted: "scrypt$3$8$1$00$00", unknownToken: "a token nobody drew",
   },
 })
 
@@ -132,21 +147,34 @@ export const ScenarioSessions = fn({
  * A provider's sample
  * The provider the scenarios trust (its issuer, the product's client, the claim of roles, the claims carried as
  * attributes), its public key, and tokens it signed once (again for access 0.3.0, with a department and a level): one
- * valid until 2030, one for another client, one ended in January 2026, one whose signature was changed.
+ * valid until 2030, one for another client, one ended in January 2026, one whose signature was changed. With a key of
+ * its own (sample-2, access 0.4.0): one for several clients whose roles are no list and whose department is no text,
+ * one not valid before 2029, one for nobody, one for no client; and tokens nobody signed: one of no algorithm, one whose
+ * claims are no JSON, one whose header is no object. The same provider, trusted without roles nor attributes.
  */
 export const ProviderSample = decision<{
   provider: ProviderWay; jwks: JsonWebKey[]; valid: string; otherAudience: string; expired: string; forged: string; person: string; role: string
   attributes: CallerAttributes
+  audiences: string; notYet: string; nobody: string; forNobody: string; unsigned: string; unread: string; notAnObject: string
+  bare: ProviderWay
 }>({
   owner: "trame",
   value: {
     provider: { issuer: "https://id.example.org", audience: "reservations", roles: "roles", attributes: ["department", "level", "groups"] },
-    jwks: [{"kty": "RSA", "n": "xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ", "e": "AQAB", "kid": "sample-1", "use": "sig", "alg": "RS256"}],
+    jwks: [{"kty": "RSA", "n": "xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ", "e": "AQAB", "kid": "sample-1", "use": "sig", "alg": "RS256"}, {"kty": "RSA", "n": "o-e_0T79Z9iYYgmL5XJzYnOKkbUfiax2azdcs72YQEJZ0VEfb_F5zwg7IRE5o3L0TCADksHU1K66Xq85zSO6qgTtgmCoGohKvhlYhITiSqx-69x9Fz0NYmgzCQLZPjflljhHQS1tjCueXT6i-QQnnvSwvOjkkAyT12430Jt1IrnPAo90FiqRxjVdTVjZeKBwQ0oiGgTbX7peaIq-WuyK39soeqVHV2-7MeWsQfrMl1TkwVtAkf2y0N_naG8As1Toos0Gp4bHnN7XomUOxhuIbhfRouh0r-dffGw9xl93WutRb5s6PcEy79uES2YmJas0DXoRWzzSMKr4YfjfnDysJw", "e": "AQAB", "kid": "sample-2", "use": "sig", "alg": "RS256"}],
     valid: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
     otherAudience: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ",
     expired: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw",
     forged: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
     person: "ada", role: "support", attributes: { department: "geneva", level: 2 },
+    audiences: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6WyJhbm90aGVyLWNsaWVudCIsInJlc2VydmF0aW9ucyJdLCJyb2xlcyI6InN1cHBvcnQiLCJkZXBhcnRtZW50Ijp7ImNpdHkiOiJnZW5ldmEifX0.m84ypGtzsCa_92KquDucoTZNkWESayiwtV3Ay9kYHtrUwzfhdF2j7MSRNsVJXb3vvQ1js26SvpeP1tGgslFfpz5I9hbW8DOQ011NlBMFDzci5No_iFQZqQY0zJBsta87kQ2MiTrA_0VvedUUJqYLgjVgD3HccGptkA_3SXJ-G6HzlgGPh07kBttJVW6mkY-YKrmkxpn7hUMgo5V9pL8js0CeC6UG1WNQ-1h8ndxJ5ToH2Zz8DLuD9riQZfBSocf8jmHGZIjx070OcvGNWMJNIfkl0H7ua2yPBd5YOfoFVpZWAhoUj5XtWetvd4RiIYbyGcKObIN1avt46jckadbytA",
+    notYet: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyIsIm5iZiI6MTg5MzAwMDAwMH0.E_VEkviqDuMzVBtxQZzg9oA7g-zVRwCB3aTmEZxpIYEOuHmGjbIeSiTFG--da3CcWNanl6hkWU5A5j0cgfFE-RD-8KAy8IeesP9JjYbPQaXtz2U-iKKx2lAJjpatopA7_pppUow0tq048rDxb9SAJnovLgorCUAwc3Xld7eZ2CZPrV_R051_48_d0mGrcvQuDSsahLbxQCPndqm-FQJCRc0YwKgPStvftxRv925JFkZIzVRuzz2xM3iNo2OzZR5PsAMRXapa4QS6-nNHv0kos3Z6nECZIAu0At9nZNu6caR0ZqdW8iDYXkVO7TP50CaLPH04-2M8uexvvvJO3lU4Aw",
+    nobody: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.TIEdUch8SenEexUqN5AJDoBb8cp_0X3IybXK-EFzG7kD_XU4_EKqAbfR3yh-MbpMJQi36xn0DH9Sn-e0IlAQXV-zh5Bqqq0vVqj-464Oxdb1AC_eu0U-BznfIovdlaOBIz0xTXb0fUgoDGWz8vuxqHZa-xhJ08aXgdKh3-i2PLCiEygBBXfRHUz6c9Pd7rFCZtlCU5FUBG2yZ0CiOrMTDiM8lf7qgaL-yWRjj2Mhm3m4LwhwXpEnNgT-6v3l3i9uq2QcLgivjdqSn4-fxjKGVgmKAvVcDSF7fxOOjh9BYuu-em7U5GMj1qR1vPZFtiqLJSN3PEX2erTmHguaRrJHlw",
+    forNobody: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.MCmlUj-j9YZDuia9GSahSY4iF96WKhCibZ2QVD0PuGzcNyxhToykRZFzYzrfZVVXfH3yRJQlH9KHNf0MQAzjpf-1oFu-m9dBWI0CELkKSr2MUYY3pVyI1Zk-P4zg9OyO87YaMxcyawGiGQnwJy0vplKHF-6-g-bBJRIX59I8KNytXOqpFdenpGKybloKVL5bL3AR_mN1RVPh32FwieFsjmZWIQHYDtDe-4t6Fln-AjxGdpSdQyzLVmdTn6FGrL3fxB-OJYNiFas2QdN6qcNfPYZeF1FUE9BaZChhFABPFDQoLiJ4Zyvx85DAkUZJOnRDLr-BovHbtL_gQmQ29pfByw",
+    unsigned: "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyJ9.x",
+    unread: "e30.bm90IGpzb24.x",
+    notAnObject: "MQ.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyJ9.x",
+    bare: { issuer: "https://id.example.org", audience: "reservations" },
   },
 })
 
@@ -159,6 +187,24 @@ export const ScenarioProvider = fn({
   deps: { sample: ProviderSample },
   body: ({ sample }) => sample.provider,
 })
+
+/**
+ * The provider of the scenarios, for its people alone
+ * Trusted without the claims of roles and attributes.
+ */
+export const BareProvider = fn({
+  owner: "trame", implements: [ProviderSettings], serves: [CallersKnown],
+  deps: { sample: ProviderSample },
+  body: ({ sample }) => sample.bare,
+})
+
+/**
+ * Each way of trusting the provider where it is played
+ * The sample's settings where its tokens are played; the same provider without roles nor attributes, apart.
+ */
+export const ProviderAsSampled = binding({ owner: "trame", chooses: [ScenarioProvider], environments: [ProviderTest], follows: [Strategy], serves: [CallersKnown] })
+/** The provider for its people alone, where it is played */
+export const ProviderForItsPeople = binding({ owner: "trame", chooses: [BareProvider], environments: [ProviderUnroled], follows: [Strategy], serves: [CallersKnown] })
 
 /**
  * The provider's keys, in memory
@@ -176,8 +222,8 @@ export const KeysInMemory = fn({
  */
 export const ProviderInMemory = binding({
   owner: "trame",
-  chooses: [KeysInMemory, ScenarioProvider, ClockStopped, CallerInMemory, AdmittedByRoles, DenyOverrides],
-  environments: [ProviderTest],
+  chooses: [KeysInMemory, ClockStopped, CallerInMemory, AdmittedByRoles, DenyOverrides],
+  environments: [ProviderTest, ProviderUnroled],
   follows: [Strategy],
   serves: [CallersKnown],
   context: "A provider's tokens are checked as a product checks them: only its keys are given.",
@@ -190,7 +236,7 @@ export const ProviderInMemory = binding({
 export const SignaturesForReal = binding({
   owner: "trame",
   chooses: [ByProvider],
-  environments: [ProviderTest],
+  environments: [ProviderTest, ProviderUnroled],
   follows: [Adapter],
   serves: [CallersKnown],
   context: "A double of the verification would agree with the scenarios whatever Node.js does: the signatures are checked for real.",
@@ -200,7 +246,7 @@ export const SignaturesForReal = binding({
  * The model of the scenarios
  * People, teams of them, stations managed by people or by a team's members, reservations at a station: their managers
  * are the station's; their viewers are their managers, or whoever a reservation names; their readers, the viewers it
- * does not block; those who may change one, both a manager and a viewer.
+ * does not block; those who may change one, both a manager and a viewer. A probe whose relation follows itself.
  */
 export const SampleModel = decision<AuthorizationModel>({
   owner: "trame",
@@ -208,6 +254,7 @@ export const SampleModel = decision<AuthorizationModel>({
     schema_version: "1.1",
     type_definitions: [
       { type: "person" },
+      { type: "probe", relations: { loop: { computedUserset: { relation: "loop" } } } },
       { type: "team", relations: { member: { this: {} } } },
       { type: "station", relations: { manager: { this: {} } } },
       {
@@ -233,6 +280,32 @@ export const ScenarioModel = fn({
   deps: { model: SampleModel },
   body: ({ model }) => ({ model }),
 })
+
+/**
+ * A model as a product might read it
+ * The JSON of a model whose relations lack their parts: one made of nothing, a union without children, a relation
+ * through a related object without the relation that names them, a difference without its base.
+ */
+export const BrokenModel = decision<{ json: string; user: string; object: string; relations: string[] }>({
+  owner: "trame",
+  value: {
+    json: "{\"schema_version\":\"1.1\",\"type_definitions\":[{\"type\":\"probe\",\"relations\":{\"nothing\":{},\"childless\":{\"union\":{}},\"tupleless\":{\"tupleToUserset\":{\"computedUserset\":{\"relation\":\"nothing\"}}},\"baseless\":{\"difference\":{\"subtract\":{\"this\":{}}}}}}]}",
+    user: "person:ada", object: "probe:one", relations: ["nothing", "childless", "tupleless", "baseless"],
+  },
+})
+
+/**
+ * The model read from its JSON
+ * A model a product read from its JSON, as the scenarios give it.
+ */
+export const ModelOfItsJson = fn({
+  owner: "trame", implements: [RelationsModel], serves: [CallersKnown],
+  deps: { broken: BrokenModel },
+  body: ({ broken }) => ({ model: JSON.parse(broken.json) }),
+})
+
+/** The model read from its JSON, where it is played */
+export const ModelReadFromJson = binding({ owner: "trame", chooses: [ModelOfItsJson], environments: [ModelFromJson], follows: [Strategy], serves: [CallersKnown] })
 
 /**
  * The scenarios' settings
@@ -283,6 +356,18 @@ export const AccessChecks = catalog({
     relatedThrough: () => "A relation holds through the objects another relation names (a reservation's manager, its station's)",
     madeOfParts: () => "A union holds by one part, an intersection by each, a difference by its base without what it takes away",
     linkRemoved: () => "A link removed relates nobody any more",
+    rolesKeptOnce: () => "A role granted again, or taken back from someone who does not hold it, changes nothing",
+    unknownSessionClosed: () => "Closing a session nobody opened changes nothing",
+    strangerWithoutAttributes: () => "Someone the add-on keeps nothing of carries no attributes",
+    foreignHashes: () => "A password kept by another algorithm verifies nothing; one kept with parameters scrypt refuses fails",
+    identityMissing: () => "An audience that carries an identity the caller lacks is refused before the body (403)",
+    denyFails: () => "A denying rule that fails refuses the call too (403)",
+    providerSeveralClients: () => "A token for several clients, the product among them, runs the body: roles that are no list give none, a claim neither a text nor a number is left",
+    providerRefusesMore: () => "A token not yet valid, for nobody, for no client, of no algorithm, or that cannot be read, identifies nobody (401)",
+    providerBare: () => "A provider trusted without roles nor attributes gives the person alone",
+    relationUndefined: () => "A relation no type defines relates nobody; a link written twice is kept once",
+    relationTooDeep: () => "A relation that follows itself past the depth allowed fails rather than answer",
+    modelWithoutParts: () => "Relations whose parts are missing, read from a model's JSON, relate nobody",
   }),
 })
 
@@ -302,9 +387,9 @@ export const AccountsIdentifyTheirPeople = scenario({
   owner: "trame",
   verifies: [AccountsAsRecords, BySession, BearerToken, ScryptPasswords, RandomTokens, AdmittedByRoles, ScenarioSessions, ScenarioAttributes],
   env: Test,
-  deps: { accounts: Accounts, admission: CallerAdmission, scope: TheCaller, data: AccessData, http: Http, checks: AccessChecks },
-  body: ({ accounts, admission, scope, data, http, checks }) => async (check) => {
-    const { person, password, wrong, role, other } = data
+  deps: { accounts: Accounts, admission: CallerAdmission, scope: TheCaller, passwords: Passwords, data: AccessData, http: Http, checks: AccessChecks },
+  body: ({ accounts, admission, scope, passwords, data, http, checks }) => async (check) => {
+    const { person, password, wrong, role, other, stranger } = data
     const witness = (): Witness => {
       const ran: { caller?: Caller; scoped?: string }[] = []
       return {
@@ -329,26 +414,43 @@ export const AccountsIdentifyTheirPeople = scenario({
       scope.current() === undefined)
     check(checks.attributesGiven(), JSON.stringify(ran?.caller?.attributes) === JSON.stringify(data.attributes))
     const lacking = await admission.admit(bearing(opened.token), asked([other]), witness().handler)
+    await accounts.grant(person, role)
+    await accounts.grant(person, other)
+    await accounts.revoke(person, other)
+    await accounts.revoke(person, other)
+    check(checks.rolesKeptOnce(), (await accounts.holds(person, role)) && !(await accounts.holds(person, other)))
     await accounts.revoke(person, role)
     const revoked = await admission.admit(bearing(opened.token), asked([role]), witness().handler)
     check(checks.roleRefused(), lacking.status === http.forbidden && revoked.status === http.forbidden)
     await accounts.close(opened.token)
     const closed = await admission.admit(bearing(opened.token), asked([]), witness().handler)
     check(checks.sessionClosed(), closed.status === http.unauthorized)
+    await accounts.close(data.unknownToken)
+    check(checks.unknownSessionClosed(), (await accounts.open(person, password)) !== undefined)
+    await accounts.create(stranger, password)
+    const theirs = await accounts.open(stranger, password)
+    const seen = witness()
+    if (theirs) await admission.admit(bearing(theirs.token), asked([]), seen.handler)
+    const [strangerRan] = seen.ran()
+    check(checks.strangerWithoutAttributes(), strangerRan?.caller?.person === stranger && JSON.stringify(strangerRan.caller.attributes) === JSON.stringify({}))
+    const failed = await passwords.verify(password, data.corrupted).then(() => false, () => true)
+    check(checks.foreignHashes(), !(await passwords.verify(password, data.foreign)) && failed)
   },
 })
 
 /**
  * A provider identifies its people
  * A token the provider signed for the product, not ended, runs the body for its person and the roles its claim gives;
- * one for another client, one ended, one whose signature was changed, and none at all, are refused (401).
+ * one for another client, one ended, one whose signature was changed, and none at all, are refused (401). One for several
+ * clients is admitted, its roles and attributes as far as they can be read; one not yet valid, for nobody, for no
+ * client, of no algorithm, or that cannot be read, is refused.
  */
 export const ProviderIdentifiesItsPeople = scenario({
   owner: "trame",
   verifies: [ByProvider, BearerToken, KeysInMemory, ScenarioProvider, AdmittedByRoles],
   env: ProviderTest,
-  deps: { admission: CallerAdmission, sample: ProviderSample, http: Http, checks: AccessChecks },
-  body: ({ admission, sample, http, checks }) => async (check) => {
+  deps: { admission: CallerAdmission, sample: ProviderSample, http: Http, checks: AccessChecks, counts: Counts },
+  body: ({ admission, sample, http, checks, counts }) => async (check) => {
     const asked: Admitted = { carries: [Identity.person], admits: [sample.role], everyOwner: false }
     let caller: Caller | undefined
     const handler = async (request: Request): Promise<Response> => ((caller = request.caller), { status: http.ok, body: request.caller?.person })
@@ -359,6 +461,37 @@ export const ProviderIdentifiesItsPeople = scenario({
     const refused = await Promise.all([sample.otherAudience, sample.expired, sample.forged].map((t) => admission.admit(bearing(t), asked, handler)))
     const none = await admission.admit({ params: {} }, asked, handler)
     check(checks.providerRefuses(), [...refused, none].every((r) => r.status === http.unauthorized))
+    const anyRole: Admitted = { ...asked, admits: [] }
+    let other: Caller | undefined
+    const noting = async (request: Request): Promise<Response> => ((other = request.caller), { status: http.ok, body: request.caller?.person })
+    const several = await admission.admit(bearing(sample.audiences), anyRole, noting)
+    const seen = (): Caller | undefined => other
+    const admitted = seen()
+    check(checks.providerSeveralClients(), several.status === http.ok && admitted?.person === sample.person && counts.isEmpty(admitted.roles) &&
+      JSON.stringify(admitted.attributes) === JSON.stringify({}))
+    const more = [sample.notYet, sample.nobody, sample.forNobody, sample.unsigned, sample.unread, sample.notAnObject]
+    const refusedMore = await Promise.all(more.map((t) => admission.admit(bearing(t), anyRole, handler)))
+    check(checks.providerRefusesMore(), refusedMore.every((r) => r.status === http.unauthorized))
+  },
+})
+
+/**
+ * A provider identifies its people alone
+ * Trusted without the claims of roles and attributes, a token the provider signed gives its person, without roles nor
+ * attributes.
+ */
+export const ProviderGivesThePersonAlone = scenario({
+  owner: "trame",
+  verifies: [ByProvider, BareProvider, AdmittedByRoles],
+  env: ProviderUnroled,
+  deps: { admission: CallerAdmission, sample: ProviderSample, http: Http, checks: AccessChecks, counts: Counts },
+  body: ({ admission, sample, http, checks, counts }) => async (check) => {
+    let caller: Caller | undefined
+    const handler = async (request: Request): Promise<Response> => ((caller = request.caller), { status: http.ok, body: request.caller?.person })
+    const request: Request = { params: {}, headers: { [http.authorization]: http.bearer + sample.valid } }
+    const answered = await admission.admit(request, { carries: [Identity.person], admits: [], everyOwner: false }, handler)
+    check(checks.providerBare(), answered.status === http.ok && caller?.person === sample.person && counts.isEmpty(caller.roles) &&
+      JSON.stringify(caller.attributes) === JSON.stringify({}))
   },
 })
 
@@ -373,7 +506,10 @@ export const PlayedAsAProductRuns = adr({
   consequences: "The scenarios run the real hashing, tokens and signatures; a provider's tokens are a sample it signed once, the scenarios sign nothing.",
   rejected: { "Doubles of the hashing and the signatures": "they would agree with the scenarios, whatever Node.js does" },
   serves: [CallersKnown],
-  appliedBy: [AccountsInMemory, HashedForReal, ProviderInMemory, SignaturesForReal, ScenarioSettings, LanguageJudgment, AttributesOfTheScenarios],
+  appliedBy: [
+    AccountsInMemory, HashedForReal, ProviderInMemory, SignaturesForReal, ScenarioSettings, LanguageJudgment, AttributesOfTheScenarios, ProviderAsSampled,
+    ProviderForItsPeople, ModelReadFromJson,
+  ],
 })
 
 /**
@@ -406,7 +542,8 @@ export const RootAccountPrepared = scenario({
 
 /**
  * Rules that guard a call
- * A person signed in, then admitted with guards: a rule that applies, one that does not, one that fails.
+ * A person signed in, then admitted with guards: a rule that applies, one that does not, one that fails, permitting or
+ * denying; and admitted for an audience that carries an identity they lack.
  */
 export const GuardsDecideTheCall = scenario({
   owner: "trame",
@@ -434,6 +571,9 @@ export const GuardsDecideTheCall = scenario({
       status([{ effect: GuardEffect.permit, rule: fails }]),
     ])
     check(checks.permittedRuns(), permitted === http.ok && refused.every((s) => s === http.forbidden))
+    check(checks.denyFails(), (await status([{ effect: GuardEffect.deny, rule: fails }])) === http.forbidden)
+    const tenant: Admitted = { carries: [Identity.person, Identity.tenant], admits: [], everyOwner: false }
+    check(checks.identityMissing(), (await admission.admit(request, tenant, ran)).status === http.forbidden)
   },
 })
 
@@ -447,6 +587,7 @@ export const RelationSamples = decision<{
   through: { user: string; relation: string; object: string; holds: boolean }[]
   parts: { user: string; relation: string; object: string; holds: boolean }[]
   removed: { object: string; relation: string; user: string }
+  undefinedRelation: string; loop: { user: string; relation: string; object: string }
 }>({
   owner: "trame",
   value: {
@@ -474,15 +615,18 @@ export const RelationSamples = decision<{
       { user: "person:dan", relation: "reader", object: "reservation:R1", holds: false },
       { user: "person:carol", relation: "editor", object: "reservation:R1", holds: true },
       { user: "person:erin", relation: "editor", object: "reservation:R1", holds: false },
+      { user: "person:frank", relation: "reader", object: "reservation:R1", holds: false },
     ],
     removed: { object: "station:geneva", relation: "manager", user: "person:carol" },
+    undefinedRelation: "owner", loop: { user: "person:carol", relation: "loop", object: "probe:one" },
   },
 })
 
 /**
  * Relations follow the model
  * Links written, then checked: directly and through a set of users, through a related object, by the parts a union, an
- * intersection and a difference are made of; a link removed relates nobody any more.
+ * intersection and a difference are made of; a link removed relates nobody any more, even one written twice; a relation
+ * no type defines relates nobody, and one that follows itself fails past the depth allowed.
  */
 export const RelationsFollowTheModel = scenario({
   owner: "trame",
@@ -501,6 +645,32 @@ export const RelationsFollowTheModel = scenario({
     const { object, relation, user } = samples.removed
     await relations.remove(object, relation, user)
     check(checks.linkRemoved(), !(await relations.check(user, relation, object)))
+    const [, team] = samples.links
+    const [, throughTeam] = samples.direct
+    if (team) {
+      await relations.write(team.object, team.relation, team.user)
+      await relations.remove(team.object, team.relation, team.user)
+    }
+    check(checks.relationUndefined(), !(await relations.check(user, samples.undefinedRelation, object)) &&
+      throughTeam !== undefined && !(await relations.check(throughTeam.user, throughTeam.relation, throughTeam.object)))
+    const { loop } = samples
+    const tooDeep = await relations.check(loop.user, loop.relation, loop.object).then(() => false, (e: unknown) => e instanceof RangeError)
+    check(checks.relationTooDeep(), tooDeep)
+  },
+})
+
+/**
+ * Relations of a model read from its JSON
+ * Where a product read its model from its JSON, relations whose parts are missing relate nobody.
+ */
+export const ModelWithoutItsParts = scenario({
+  owner: "trame",
+  verifies: [RelationsHere, ModelOfItsJson],
+  env: ModelFromJson,
+  deps: { relations: Relations, broken: BrokenModel, checks: AccessChecks },
+  body: ({ relations, broken, checks }) => async (check) => {
+    const held = await Promise.all(broken.relations.map((r) => relations.check(broken.user, r, broken.object)))
+    check(checks.modelWithoutParts(), held.every((h) => !h))
   },
 })
 
@@ -511,13 +681,16 @@ export const RelationsFollowTheModel = scenario({
 export const CombiningSamples = decision<{ sequences: string[][]; expected: Record<"denyOverrides" | "permitOverrides" | "firstApplicable" | "denyUnlessPermit" | "permitUnlessDeny", string[]> }>({
   owner: "trame",
   value: {
-    sequences: [["Permit", "Deny"], ["NotApplicable", "Permit"], ["Indeterminate{D}", "Permit"], ["Indeterminate{P}", "NotApplicable"], []],
+    sequences: [
+      ["Permit", "Deny"], ["NotApplicable", "Permit"], ["Indeterminate{D}", "Permit"], ["Indeterminate{P}", "NotApplicable"], [],
+      ["Indeterminate{D}"], ["Deny"], ["Indeterminate{DP}"], ["Indeterminate{P}", "Deny"],
+    ],
     expected: {
-      denyOverrides: ["Deny", "Permit", "Indeterminate{DP}", "Indeterminate{P}", "NotApplicable"],
-      permitOverrides: ["Permit", "Permit", "Permit", "Indeterminate{P}", "NotApplicable"],
-      firstApplicable: ["Permit", "Permit", "Indeterminate{D}", "Indeterminate{P}", "NotApplicable"],
-      denyUnlessPermit: ["Permit", "Permit", "Permit", "Deny", "Deny"],
-      permitUnlessDeny: ["Deny", "Permit", "Permit", "Permit", "Permit"],
+      denyOverrides: ["Deny", "Permit", "Indeterminate{DP}", "Indeterminate{P}", "NotApplicable", "Indeterminate{D}", "Deny", "Indeterminate{DP}", "Deny"],
+      permitOverrides: ["Permit", "Permit", "Permit", "Indeterminate{P}", "NotApplicable", "Indeterminate{D}", "Deny", "Indeterminate{DP}", "Indeterminate{DP}"],
+      firstApplicable: ["Permit", "Permit", "Indeterminate{D}", "Indeterminate{P}", "NotApplicable", "Indeterminate{D}", "Deny", "Indeterminate{DP}", "Indeterminate{P}"],
+      denyUnlessPermit: ["Permit", "Permit", "Permit", "Deny", "Deny", "Deny", "Deny", "Deny", "Deny"],
+      permitUnlessDeny: ["Deny", "Permit", "Permit", "Permit", "Permit", "Permit", "Deny", "Permit", "Deny"],
     },
   },
 })
