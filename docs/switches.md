@@ -144,7 +144,7 @@ A decided value against what the body receives or is answered: a rule of the pro
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:25` | a truth | `!reading.existsSync(at)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | one way |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:29` | a truth | `!reading.existsSync(file)` | [Project layout](conventions.md#Layout), [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
 | [Packages from the local registry](platform.md#LocalRegistry) | `src/code/platform/local-registry.ts:36` | a truth | `reading.existsSync(dir)` | [Paths](architecture.md#Paths), [Where the local registry is](platform.md#LocalRegistryPlace), [File reading](architecture.md#FileReading) | both ways |
-| [Files in memory, over the disk](platform.md#MemoryFiles) | `src/code/platform/memory-files.ts:67` | a presence | `sequences.head(relative(dir, f).split(sep))` | [Paths](architecture.md#Paths) | both ways |
+| [Files in memory, over the disk](platform.md#MemoryFiles) | `src/code/platform/memory-files.ts:67` | a presence | `sequences.head(relative(dir, f).split(sep))` | [Paths](architecture.md#Paths) | one way |
 | [Command line](platform.md#NodeCommandLine) | `src/code/platform/command-line.ts:20` | a truth | `own && (kept.includes(name) \|\| !fallback)` | [The commands the engine keeps](conventions.md#KeptCommands), [Terminal](architecture.md#Terminal) | one way |
 | [Node programs](platform.md#NodePrograms) | `src/code/platform/programs.ts:20` | a presence | `status` | [Runner of TypeScript](platform.md#TypeScriptRunner) | not measured |
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:34` | a truth | `!existsSync(join(up, layout.configuration))` | [Project layout](conventions.md#Layout) | not measured |
@@ -195,7 +195,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Advance](commands.md#Advance) | 31 | 4 |
 | [Amend](commands.md#Amend) | 7 | 0 |
 | [An amendment prepared](commands.md#Amending) | 20 | 5 |
-| [Assembler](commands.md#Assembler) | 17 | 13 |
+| [Assembler](commands.md#Assembler) | 17 | 12 |
 | [Audit the packages](commands.md#Audit) | 13 | 10 |
 | [A command of the project, or a view](commands.md#CommandOrView) | 16 | 10 |
 | [Deliver](commands.md#Deliver) | 10 | 2 |
@@ -221,13 +221,13 @@ What the body receives, or what a port answers with it: the product's data
 | [Ship](commands.md#Ship) | 60 | 32 |
 | [What a project takes, written](commands.md#Taking) | 22 | 11 |
 | [Test the laws](commands.md#TestKinds) | 3 | 0 |
-| [Upgrade](commands.md#Upgrade) | 11 | 3 |
+| [Upgrade](commands.md#Upgrade) | 11 | 2 |
 | [Write the manifest](commands.md#WriteManifest) | 18 | 3 |
 | [The names a bundle is led by](delivery.md#NamesLed) | 1 | 1 |
 | [Visible text](documents.md#VisibleText) | 2 | 2 |
 | [Assembly](engine.md#Assembly) | 47 | 37 |
 | [Compilation API](engine.md#CompilationApi) | 96 | 63 |
-| [Compiler](engine.md#Compiler) | 220 | 169 |
+| [Compiler](engine.md#Compiler) | 220 | 171 |
 | [Cycles](engine.md#Cycles) | 3 | 3 |
 | [Date bundle](engine.md#DateBundle) | 4 | 0 |
 | [The fingerprint of an engine](engine.md#EngineFingerprint) | 8 | 3 |
@@ -243,7 +243,7 @@ What the body receives, or what a port answers with it: the product's data
 | [The runs of a project](engine.md#ProjectRuns) | 5 | 5 |
 | [References](engine.md#References) | 8 | 7 |
 | [A shipment's pipeline](engine.md#ShipmentPipeline) | 17 | 17 |
-| [Static reading](engine.md#StaticAnalysis) | 233 | 204 |
+| [Static reading](engine.md#StaticAnalysis) | 233 | 202 |
 | [Views](engine.md#Views) | 9 | 5 |
 | [Watching a project](engine.md#Watching) | 2 | 0 |
 | [Wiring](engine.md#Wiring) | 39 | 32 |
@@ -287,7 +287,7 @@ What the body receives, or what a port answers with it: the product's data
 | [Syntax reader](syntax.md#SyntaxReader) | 50 | 46 |
 | [Checks of a Terraform module](terraform.md#TerraformChecks) | 23 | 15 |
 | [Terraform writer](terraform.md#TerraformWriter) | 3 | 0 |
-| [TypeScript writer](typescript.md#TypeScriptWriter) | 32 | 26 |
+| [TypeScript writer](typescript.md#TypeScriptWriter) | 32 | 29 |
 
 <a id="decided"></a>
 
@@ -304,7 +304,7 @@ A decided value alone: a flag, a threshold
 | [Runs kept on disk](platform.md#RunsOnDisk) | `src/code/platform/runs-on-disk.ts:45` | a presence | `engine === undefined` | [Where the engine's own files are](platform.md#EngineFiles) | not measured |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:20` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
 | [tsx loader](platform.md#TsxLoader) | `src/code/platform/tsx-loader.ts:21` | a presence | `after === undefined` | [The language's names](conventions.md#LanguageNames) | both ways |
-| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:854` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
+| [How a version is carried across Trame's repository](sdlc.md#OurPropagation) | `src/sdlc.ts:854` | a truth | `scenarios` | [The repository's projects](sdlc.md#RepositoryProjects) | never |
 | [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:719` | an equality | `p.name === parts.root` | [What the repository's site holds](sdlc.md#SiteParts), [The repository's projects](sdlc.md#RepositoryProjects) | both ways |
 | [How Trame's site is made](sdlc.md#OurSite) | `src/sdlc.ts:720` | a presence | `projects.find((p) => p.name === a.project)?.dir` | [The repository's projects](sdlc.md#RepositoryProjects) | one way |
 
