@@ -206,6 +206,7 @@ A version of the library of data, for the projects that import it: shipped by tr
 | [What people decided is merged by a person](#MergedByPeopleWhenTheyDecided) | **held** | [Its decisions applied](#DecisionsApplied), for [Merged once it holds, unless people decided](#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [Its decisions applied](#DecisionsApplied), for [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) |
 | [Documents kept in the preferences](scenarios.md#DocumentsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
+| [Every kind of field](scenarios.md#EveryKindKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [Records kept in SQL](scenarios.md#RecordsKept) | **held** | [Its functions verified](#FunctionsVerified), for [A value of the description it is of](documents.md#Conforms) |
 | [PostgreSQL's statements](scenarios.md#PostgresStatements) | **held** | [Its functions verified](#FunctionsVerified), for [PostgreSQL's tables](records.md#PostgresTables) |
 | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | **held** | [Its functions verified](#FunctionsVerified), for [Records in SQL](records.md#RecordsInSql) |

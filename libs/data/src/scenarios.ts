@@ -12,7 +12,7 @@ import { SymbolsLanguage } from "#std/measures"
 import { Counts } from "#std/algebra"
 import { Strategy, Adapter } from "#std/patterns"
 import type { Model } from "./kinds/entity"
-import { Book, Loan } from "./shelves"
+import { Book, Loan, Catalogued } from "./shelves"
 import { Documents, DocumentsInPreferences, DocumentForm, Migrate, Conforms } from "./documents"
 import {
   Records, RecordsInSql, SqliteTables, PostgresTables, SqliteInMemory, StartEmpty, SeedOfTheEntity, SqlDatabase, TableDialect, VersionsTable,
@@ -118,6 +118,20 @@ export const DataChecks = catalog({
     removed: () => "A record removed is found by nothing, and read with the others no more",
     everyOwnersRecords: () => "Within a scope that reaches every owner's records, and outside any scope, each record is found and counted",
     postgresWrites: () => "PostgreSQL's statements name their parameters by position, type a number as double precision, and ask the information schema whether a table exists",
+    everyKindConforms: () => "A value with a reference, a date, a list of texts, a flag and no note keeps its description",
+    everyKindRefused: () => "A date that is no text or no calendar date, a list that is no list, a flag that is no flag, a word that is no text, is refused",
+    describedBadly: () => "A field described without its words, a list without what it holds, or a type nobody knows, keeps nothing",
+    documentsUnread: () => "Preferences that hold no document, or a document whose value is no object, are nothing",
+    migratedFilled: () => "A field added takes its value; one filled takes it only where it has none",
+    everyKindKept: () => "A record of every kind of field is found as it was inserted: its list, its flag either way",
+    writtenWrong: () => "A record written with a value of no kind it keeps is found by nothing",
+    tableBeforeVersions: () => "A table made before versions were kept is read as the first version, and left as it is when that is the version",
+    versionUnknown: () => "A table of a version nothing migrates from is not made ready",
+    callerWithoutIdentity: () => "Within the scope of a caller without the identity an entity is owned by, nothing of it is found nor counted",
+    ownChanged: () => "Within their scope, a person changes and removes their own records",
+    ownedByNothing: () => "An entity that names no field its records are owned by is anyone's",
+    seededWithNothing: () => "An entity that declares no seed starts empty, even where tables are seeded",
+    postgresReferences: () => "PostgreSQL's tables name what a reference refers to, and a record of an entity without a key is found by nothing it has",
   }),
 })
 
@@ -140,7 +154,7 @@ export const DataGiven = decision<{
     fields: Record<string, { type: string; of?: { type: string } }>
     key: string
     row: unknown[]
-    steps: { op: string; field: string; from?: string }[]
+    steps: { op: string; field: string; from?: string; value?: unknown }[]
     other: { title: string; pages: number; shelf: "reading" | "read" }
     pages: number
     count: number
@@ -153,6 +167,18 @@ export const DataGiven = decision<{
   loans: { reader: string; other: string; mine: string; theirs: string; another: string }
   /** What PostgreSQL's tables write for the book: its table, a book found, updated, a column added, whether it exists. */
   postgres: { create: string; find: string; update: string; add: string; exists: string; field: string }
+  /** A book catalogued, the same not shown, and wrong in each field; a date that is none; a book written wrong. */
+  catalogued: {
+    entry: { book: string; since: string; tags: string[]; shown: boolean }
+    hidden: string
+    wrong: Record<string, unknown>[]
+    badly: { word: string; list: string; unknown: string }
+  }
+  /** What a device keeps that is no document; a version that fills and adds. */
+  preferences: { kept: string[]; values: unknown[] }
+  filled: { version: string; value: Record<string, unknown>; steps: { op: string; field: string; value?: unknown }[]; result: Record<string, unknown> }
+  /** Tables of a book made before versions were kept, and of a version nothing migrates from. */
+  tables: { before: string; unknown: string; version: string; nobody: string }
 }>({
   owner: "trame",
   value: {
@@ -169,7 +195,7 @@ export const DataGiven = decision<{
       fields: { heading: { type: "text" }, pages: { type: "number" }, shelf: { type: "text" }, mood: { type: "text" } },
       key: "heading",
       row: ["Middlemarch", 880, "reading", "patient"],
-      steps: [{ op: "rename", field: "title", from: "heading" }, { op: "drop", field: "mood" }, { op: "add", field: "lent" }],
+      steps: [{ op: "rename", field: "title", from: "heading" }, { op: "drop", field: "mood" }, { op: "add", field: "lent" }, { op: "fill", field: "pages", value: 1 }],
       other: { title: "Persuasion", pages: 249, shelf: "read" },
       pages: 250,
       count: 2,
@@ -186,6 +212,23 @@ export const DataGiven = decision<{
       exists: "SELECT table_name FROM information_schema.tables WHERE table_name = $1",
       field: "pages",
     },
+    catalogued: {
+      entry: { book: "Middlemarch", since: "2026-10-30", tags: ["novel", "english"], shown: true },
+      hidden: "Persuasion",
+      wrong: [
+        { book: "Middlemarch", since: 30, tags: [], shown: true }, { book: "Middlemarch", since: "the thirtieth", tags: [], shown: true },
+        { book: "Middlemarch", since: "2026-10-30", tags: "novel", shown: true }, { book: "Middlemarch", since: "2026-10-30", tags: [], shown: "yes" },
+      ],
+      badly: { word: "shelf", list: "tags", unknown: "anything" },
+    },
+    preferences: { kept: ["null", "[1]"], values: [null, [1]] },
+    filled: {
+      version: "a version without pages",
+      value: { title: "Middlemarch", shelf: "read" },
+      steps: [{ op: "add", field: "lent", value: false }, { op: "fill", field: "pages", value: 1 }, { op: "fill", field: "shelf", value: "reading" }],
+      result: { title: "Middlemarch", shelf: "read", pages: 1, lent: false },
+    },
+    tables: { before: "books_before", unknown: "books_unknown", version: "a version nobody deployed", nobody: "a caller without a person" },
   },
 })
 
@@ -286,14 +329,18 @@ export const PostgresStatements = scenario({
   owner: "trame",
   verifies: [PostgresTables],
   env: PostgresStatementsOnly,
-  deps: { postgres: TableDialect, book: Book, given: DataGiven, checks: DataChecks },
-  body: ({ postgres, book, given, checks }) => async (check) => {
+  deps: { postgres: TableDialect, book: Book, catalogued: Catalogued, given: DataGiven, checks: DataChecks },
+  body: ({ postgres, book, catalogued, given, checks }) => async (check) => {
     const { names } = book
     const written = [
       postgres.create(book), postgres.find(book), postgres.update(book, [given.postgres.field]), postgres.addColumn(book, names.lent), postgres.exists(book),
     ]
     const expected = [given.postgres.create, given.postgres.find, given.postgres.update, given.postgres.add, given.postgres.exists]
     check(checks.postgresWrites(), written.join() === expected.join())
+    const asText = { ...catalogued, fields: { ...catalogued.fields, book: { type: catalogued.types.text } } } as unknown as typeof catalogued
+    const keyless = { ...book, key: undefined } as unknown as typeof book
+    check(checks.postgresReferences(), postgres.create(catalogued) !== postgres.create(asText) &&
+      postgres.addColumn(catalogued, catalogued.names.book) !== postgres.addColumn(asText, catalogued.names.book) && postgres.find(keyless) !== postgres.find(book))
   },
 })
 
@@ -306,11 +353,12 @@ export const RecordsSeeded = scenario({
   owner: "trame",
   verifies: [SeedOfTheEntity],
   env: SeededTables,
-  deps: { records: Records, book: Book, checks: DataChecks },
-  body: ({ records, book, checks }) => async (check) => {
+  deps: { records: Records, book: Book, catalogued: Catalogued, checks: DataChecks, counts: Counts },
+  body: ({ records, book, catalogued, checks, counts }) => async (check) => {
     const seed = book.seed ?? []
     const found = await Promise.all(seed.map((b) => records.find(book, b.title)))
     check(checks.seeded(), (await records.count(book)) === seed.length && found.every((f, i) => f?.title === seed[i]?.title))
+    check(checks.seededWithNothing(), (await records.count(catalogued)) === counts.zero)
   },
 })
 
@@ -364,6 +412,17 @@ export const RecordsKeptToTheirOwner = scenario({
     const everyOwner = await scope.within(as(true), async () => ({ others: await records.find(loans, theirs), count: await records.count(loans) }))
     const outside = await records.find(loans, theirs)
     check(checks.everyOwnersRecords(), everyOwner.others?.reader === other && outside?.reader === other && everyOwner.count === (await records.count(loans)))
+    const nobody = await scope.within({ caller: { roles: [] }, everyOwner: false }, async () => ({ found: await records.find(loans, mine), count: await records.count(loans) }))
+    check(checks.callerWithoutIdentity(), nobody.found === undefined && nobody.count === counts.zero)
+    const anyone = { ...loans, ownedBy: {} } as unknown as typeof loans
+    const changed = await scope.within(as(false), async () => {
+      await records.update(loans, mine, { reader })
+      const kept = await records.find(loans, mine)
+      await records.remove(loans, mine)
+      return { kept, gone: (await records.find(loans, mine)) === undefined, anyones: await records.find(anyone, theirs) }
+    })
+    check(checks.ownChanged(), changed.kept?.reader === reader && changed.gone)
+    check(checks.ownedByNothing(), changed.anyones?.reader === other)
   },
 })
 
@@ -387,5 +446,66 @@ export const RecordsReadByFields = scenario({
     await records.remove(books, removed)
     const left = await records.where(books, { shelf: given.book.shelf })
     check(checks.removed(), (await records.find(books, removed)) === undefined && left.length === onTheShelf.length - counts.one)
+  },
+})
+
+/**
+ * Every kind of field
+ * A value with a field of each kind keeps its description, and is refused by each when it does not; a field described
+ * badly keeps nothing; preferences that hold no document are nothing; a version that adds and fills is migrated; a
+ * record of every kind is kept as it was, and one written wrong is found by nothing; a table made before versions were
+ * kept is read as the first version, and one of a version nothing migrates from is not made ready (data 0.9.0).
+ */
+export const EveryKindKept = scenario({
+  owner: "trame",
+  verifies: [Conforms, Migrate, DocumentsInPreferences, RecordsInSql, SqliteTables],
+  env: Test,
+  deps: {
+    conforms: Conforms, documents: Documents, preferences: PreferencesStore, form: DocumentForm, records: Records, database: SqlDatabase,
+    dialect: TableDialect, versions: VersionsTable, catalogued: Catalogued, book: Book, given: DataGiven, checks: DataChecks, counts: Counts,
+  },
+  body: ({ conforms, documents, preferences, form, records, database, dialect, versions, catalogued, book, given, checks, counts }) => async (check) => {
+    const sorted = (v: unknown) => JSON.stringify(Object.entries(v ?? {}).sort(([a], [b]) => a.localeCompare(b)))
+    const same = (a: unknown, b: unknown) => sorted(a) === sorted(b)
+    const { entry, hidden, wrong, badly } = given.catalogued
+    check(checks.everyKindConforms(), conforms(catalogued, entry))
+    check(checks.everyKindRefused(), wrong.every((w) => !conforms(catalogued, w)) && !conforms(book, { ...given.book, shelf: given.book.pages }))
+    const described = (field: string, stored: object) => ({ ...book, fields: { [field]: stored } }) as unknown as Model
+    check(checks.describedBadly(), !conforms(described(badly.word, { type: book.types.word }), { [badly.word]: given.book.shelf }) &&
+      !conforms(described(badly.list, { type: book.types.list }), { [badly.list]: [] }) &&
+      !conforms(described(badly.unknown, { type: badly.unknown }), { [badly.unknown]: given.book.title }))
+    const { kept, values: notValues } = given.preferences
+    const unread = [
+      ...kept.map((k) => (preferences.set(book.name, k), documents.read(book))),
+      ...notValues.map((v) => (preferences.set(book.name, JSON.stringify({ [form.version]: book.version, [form.value]: v })), documents.read(book))),
+    ]
+    check(checks.documentsUnread(), unread.every((u) => u === undefined))
+    const { filled } = given
+    const adding = { ...book, migrations: [{ from: filled.version, steps: filled.steps }] } as unknown as typeof book
+    preferences.set(book.name, JSON.stringify({ [form.version]: filled.version, [form.value]: filled.value }))
+    check(checks.migratedFilled(), same(documents.read(adding), filled.result))
+    // What a book catalogued refers to is there first: SQLite holds a reference to its table.
+    await records.insert(book, given.book)
+    await records.insert(book, { ...given.book, title: hidden })
+    await records.insert(catalogued, entry)
+    await records.insert(catalogued, { ...entry, book: hidden, shown: false })
+    const found = await records.find(catalogued, entry.book)
+    const notShown = await records.find(catalogued, hidden)
+    check(checks.everyKindKept(), same(found, entry) && notShown?.shown === false && JSON.stringify(notShown.tags) === JSON.stringify(entry.tags))
+    const wronglyKept = given.loans.another
+    await records.insert(book, { ...given.book, title: wronglyKept, pages: entry } as never)
+    check(checks.writtenWrong(), (await records.find(book, wronglyKept)) === undefined &&
+      !(await records.where(book, { shelf: given.book.shelf })).some((b) => b.title === wronglyKept))
+    const asText = { ...catalogued, fields: { ...catalogued.fields, book: { type: catalogued.types.text } } } as unknown as typeof catalogued
+    const keyless = { ...book, key: undefined } as unknown as typeof book
+    const before = { ...book, name: given.tables.before } as typeof book
+    await database.write(dialect.create(before))
+    await records.prepare(before)
+    const [kept0] = await database.read<Record<string, unknown>>(dialect.versions.read(), before.name)
+    check(checks.tableBeforeVersions(), kept0 === undefined && (await records.count(before)) === counts.zero &&
+      dialect.addColumn(catalogued, catalogued.names.book) !== dialect.addColumn(asText, catalogued.names.book) && dialect.find(keyless) !== dialect.find(book))
+    const unknown = { ...book, name: given.tables.unknown } as typeof book
+    await database.write(dialect.versions.write(), unknown.name, given.tables.version)
+    check(checks.versionUnknown(), await records.prepare(unknown).then(() => false, () => true) && versions.name !== unknown.name)
   },
 })

@@ -668,6 +668,11 @@
               {
                 "op": "add",
                 "field": "lent"
+              },
+              {
+                "op": "fill",
+                "field": "pages",
+                "value": 1
               }
             ],
             "other": {
@@ -709,6 +714,97 @@
             "add": "ALTER TABLE books ADD COLUMN lent INTEGER",
             "exists": "SELECT table_name FROM information_schema.tables WHERE table_name = $1",
             "field": "pages"
+          },
+          "catalogued": {
+            "entry": {
+              "book": "Middlemarch",
+              "since": "2026-10-30",
+              "tags": [
+                "novel",
+                "english"
+              ],
+              "shown": true
+            },
+            "hidden": "Persuasion",
+            "wrong": [
+              {
+                "book": "Middlemarch",
+                "since": 30,
+                "tags": [],
+                "shown": true
+              },
+              {
+                "book": "Middlemarch",
+                "since": "the thirtieth",
+                "tags": [],
+                "shown": true
+              },
+              {
+                "book": "Middlemarch",
+                "since": "2026-10-30",
+                "tags": "novel",
+                "shown": true
+              },
+              {
+                "book": "Middlemarch",
+                "since": "2026-10-30",
+                "tags": [],
+                "shown": "yes"
+              }
+            ],
+            "badly": {
+              "word": "shelf",
+              "list": "tags",
+              "unknown": "anything"
+            }
+          },
+          "preferences": {
+            "kept": [
+              "null",
+              "[1]"
+            ],
+            "values": [
+              null,
+              [
+                1
+              ]
+            ]
+          },
+          "filled": {
+            "version": "a version without pages",
+            "value": {
+              "title": "Middlemarch",
+              "shelf": "read"
+            },
+            "steps": [
+              {
+                "op": "add",
+                "field": "lent",
+                "value": false
+              },
+              {
+                "op": "fill",
+                "field": "pages",
+                "value": 1
+              },
+              {
+                "op": "fill",
+                "field": "shelf",
+                "value": "reading"
+              }
+            ],
+            "result": {
+              "title": "Middlemarch",
+              "shelf": "read",
+              "pages": 1,
+              "lent": false
+            }
+          },
+          "tables": {
+            "before": "books_before",
+            "unknown": "books_unknown",
+            "version": "a version nobody deployed",
+            "nobody": "a caller without a person"
           }
         }
       }
@@ -727,6 +823,31 @@
           "form": "documents.DocumentForm",
           "given": "scenarios.DataGiven",
           "checks": "scenarios.DataChecks"
+        },
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "scenarios.EveryKindKept",
+      "kind": "scenario",
+      "title": "Every kind of field",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "conforms": "documents.Conforms",
+          "documents": "documents.Documents",
+          "preferences": "std/platform.PreferencesStore",
+          "form": "documents.DocumentForm",
+          "records": "records.Records",
+          "database": "records.SqlDatabase",
+          "dialect": "records.TableDialect",
+          "versions": "records.VersionsTable",
+          "catalogued": "shelves.Catalogued",
+          "book": "shelves.Book",
+          "given": "scenarios.DataGiven",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
         },
         "body": "(function)"
       }
@@ -776,6 +897,7 @@
         "deps": {
           "postgres": "records.TableDialect",
           "book": "shelves.Book",
+          "catalogued": "shelves.Catalogued",
           "given": "scenarios.DataGiven",
           "checks": "scenarios.DataChecks"
         },
@@ -855,7 +977,9 @@
         "deps": {
           "records": "records.Records",
           "book": "shelves.Book",
-          "checks": "scenarios.DataChecks"
+          "catalogued": "shelves.Catalogued",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
         },
         "body": "(function)"
       }
@@ -1072,6 +1196,41 @@
             "shelf": "reading"
           }
         ]
+      }
+    },
+    {
+      "id": "shelves.Catalogued",
+      "kind": "entity",
+      "title": "A book catalogued",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "book": {
+            "type": "reference",
+            "entity": "shelves.Book"
+          },
+          "since": {
+            "type": "date"
+          },
+          "tags": {
+            "type": "list",
+            "of": {
+              "type": "text"
+            }
+          },
+          "shown": {
+            "type": "flag"
+          },
+          "note": {
+            "type": "optional",
+            "of": {
+              "type": "text"
+            }
+          }
+        },
+        "key": "book",
+        "keptAs": "catalogued"
       }
     },
     {
@@ -2391,6 +2550,91 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Conforms",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Migrate",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.DocumentsInPreferences",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.RecordsInSql",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.SqliteTables",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Conforms",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Documents",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.DocumentForm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.SqlDatabase",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.TableDialect",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.VersionsTable",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "shelves.Catalogued",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "shelves.Book",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "scenarios.DataGiven",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "scenarios.DataChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.InMemory",
       "to": "documents.DocumentsInPreferences",
       "kind": "chooses"
@@ -2478,6 +2722,11 @@
     {
       "from": "scenarios.PostgresStatements",
       "to": "shelves.Book",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PostgresStatements",
+      "to": "shelves.Catalogued",
       "kind": "deps"
     },
     {
@@ -2647,6 +2896,11 @@
     },
     {
       "from": "scenarios.RecordsSeeded",
+      "to": "shelves.Catalogued",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsSeeded",
       "to": "scenarios.DataChecks",
       "kind": "deps"
     },
@@ -2777,6 +3031,11 @@
     },
     {
       "from": "shelves.Book",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "shelves.Catalogued",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },
@@ -3038,6 +3297,11 @@
     {
       "from": "shelves.Book",
       "to": "shelves.Shelves",
+      "kind": "uses"
+    },
+    {
+      "from": "shelves.Catalogued",
+      "to": "shelves.Book",
       "kind": "uses"
     }
   ],

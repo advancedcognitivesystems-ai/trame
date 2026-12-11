@@ -28,6 +28,19 @@ export const Book = entity({
 })
 
 /**
+ * A book catalogued
+ * An entity of the library's scenarios that holds a field of each kind: the book it is (a reference), since when, its
+ * tags, whether it is shown, a note it may have (data 0.9.0).
+ */
+export const Catalogued = entity({
+  owner: "trame",
+  keptAs: "catalogued",
+  key: "book",
+  fields: { book: stored.reference(Book), since: stored.date(), tags: stored.list(stored.text()), shown: stored.flag(), note: stored.optional(stored.text()) },
+  serves: [DataDescribedOnce],
+})
+
+/**
  * A loan
  * An entity of the library's scenarios whose records are someone's: a book lent, and the reader it was lent to, who
  * owns the loan (data 0.7.0).
