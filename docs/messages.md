@@ -503,7 +503,7 @@ What the compiler, the wiring and the assembly say: diagnostics on the graph, re
     dependencyNeverUsed: (name: string) => `The graph passes it "${name}", which it never uses: remove the dependency, or use it`,
     /** Branches the scenarios run one way only, or never (since g156): what the way left does is code nobody ran. */
     branchUntested: (places: { condition: string; where: string; left: string }[]) =>
-      `${plural(places.length, { one: "branch", other: "branches" })} the scenarios do not run each way: play the case that takes the way left: ${places.map((p) => `${p.condition} (${p.where}, ${p.left})`).join(", ")}`,
+      `${plural(places.length, { one: "branch", other: "branches" })} the scenarios and the rules' cases do not run each way: play the case that takes the way left: ${places.map((p) => `${p.condition} (${p.where}, ${p.left})`).join(", ")}`,
     branchNeverRun: () => "never run",
     /** Code a scenario verifies that no measure speaks of as it is (since g158): trame coverage measures it. */
     coverageAwaited: (nodes: number) =>

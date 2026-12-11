@@ -290,7 +290,10 @@ export const KindLaws = scenario({
  */
 export const ExpectedDifferences = decision<Record<string, string>>({
   owner: "trame",
-  value: {},
+  value: {
+    "graph.json": "g164: the rules the example's criteria play are judged as code a scenario verifies, and await a measure",
+    "snapshot.json": "g164: the rules the example's criteria play are judged as code a scenario verifies, and await a measure",
+  },
 })
 
 /**

@@ -249,6 +249,7 @@ export const EdgeName = {
   deps: "deps", uses: "uses", refines: "refines", overlaps: "overlaps", partOf: "in",
   serves: "serves", implements: "implements", environments: "environments", standard: "standard", language: "language", packages: "packages",
   delivers: "delivers", environment: "environment", styles: "styles", applies: "applies", verifies: "verifies", appliedBy: "appliedBy",
+  accepts: "accepts", constrains: "constrains",
 } as const
 
 /**
@@ -646,6 +647,12 @@ export interface EdgeInfo {
   param?: string
 }
 
+/** A value a decision takes in one wiring only: what a scenario decides for itself (since g164). */
+export interface GivenValue {
+  node: View
+  value: unknown
+}
+
 /** What a kind receives when a node is wired. */
 export interface WireContext {
   /** The environment the node is wired for (test, production…). */
@@ -669,8 +676,11 @@ export interface Graph {
   edges(v: View, dir: Direction): EdgeInfo[]
   /** During evaluation: reports that an undecided value blocks something (a criterion, a scenario: its noun). */
   blocked(hole: Hole, what: Noun, of: View): void
-  /** Consolidated graph: wires these dependencies in an environment, in a fresh session. */
-  wire(deps: { name: string; node: View }[], env: View | undefined): Promise<Record<string, unknown>>
+  /**
+   * Consolidated graph: wires these dependencies in an environment, in a fresh session; each decision given takes there
+   * the value given (a scenario that decides for itself, since g164).
+   */
+  wire(deps: { name: string; node: View }[], env: View | undefined, given?: readonly GivenValue[]): Promise<Record<string, unknown>>
   /** Consolidated graph: the wiring plan of these nodes in an environment, without running anything. */
   plan(entries: View[], env: View | undefined): WirePlan
   /** The version of a package installed in the project, as its lockfile says; absent from an engine that does not read it. */
@@ -699,6 +709,12 @@ export interface Graph {
    * with its run (since g156). Absent from an engine before g156.
    */
   played?<T>(parts: readonly unknown[], compute: () => Promise<T>, keep: (result: T) => boolean): Promise<T>
+  /**
+   * The cases of a rule played (its criteria, the examples of a rule that constrains another): inside a measure of the
+   * code they run where the project is measured, what they counted added to what the scenarios counted, and never kept;
+   * the parts say the code they run (since g164). Absent from an engine before g164.
+   */
+  measured?<T>(parts: readonly unknown[], compute: () => T): Promise<T>
   /**
    * The parts of a node of the project a publication freezes, each where it stands against trame.lock (since g108):
    * none for a node whose kind freezes nothing, a library's node, or an engine before g108.

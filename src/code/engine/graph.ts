@@ -73,13 +73,14 @@ export interface GraphState {
   /**
    * What measures the code a scenario runs, the places it counts (each by its key: its file from the root, its line,
    * its column), what the scenarios counted there so far, and whether anything measured (since g156); the places each
-   * scenario counted (since g158). Only where the project is measured (since g158: the engine's measure).
+   * scenario counted (since g158), and each node that played a rule's cases (since g164). Only where the project is
+   * measured (since g158: the engine's measure).
    */
   coverage?: {
     measure: CodeCoverage; places: readonly CodePlace[]; keys: readonly string[]; counted: Map<string, number>; measured: boolean
     byScenario: Map<AnyNode, ReadonlySet<string>>
   }
-  /** The node being evaluated, while it is (since g158): a scenario played is told apart by it. */
+  /** The node being evaluated, while it is (since g158): a scenario played is told apart by it, a rule's cases too (g164). */
   evaluating?: AnyNode
   /** The fingerprint each scenario's run is kept under, once played (since g158): what a measure of it holds for. */
   runKeys?: Map<AnyNode, string>
@@ -101,7 +102,7 @@ export interface GraphState {
    */
   capabilities?: Map<AnyNode, Record<string, string[]>>
   /** Consolidated graph: wires dependencies in an environment. */
-  wire?: (deps: { name: string; node: AnyNode }[], env: AnyNode | undefined) => Promise<Record<string, unknown>>
+  wire?: (deps: { name: string; node: AnyNode }[], env: AnyNode | undefined, given?: readonly { node: AnyNode; value: unknown }[]) => Promise<Record<string, unknown>>
   plan?: (entries: AnyNode[], env: AnyNode | undefined) => { steps: { name: string; node: AnyNode; how: WireMode; deps: { param: string; name: string }[]; via: AnyNode[] }[]; errors: string[] }
 }
 
@@ -513,9 +514,28 @@ const body = (deps: Deps) => {
         if (scenario !== undefined) coverage.byScenario.set(scenario, new Set(Object.keys(run.counted ?? {})))
         return run.result
       },
-      wire: (deps, env) => {
+      // A rule's cases played inside a measure of the code they run, where the project is measured (since g164): what
+      // they counted is added to what the scenarios counted, under the node that plays them; nothing is kept.
+      measured: async <T>(parts: readonly unknown[], compute: () => T): Promise<T> => {
+        const cases = st.evaluating
+        if (cases !== undefined) st.runKeys?.set(cases, deps.fingerprints.of(parts))
+        const coverage = st.coverage
+        if (!coverage) return compute()
+        const m = await coverage.measure.measured(async () => compute(), coverage.places)
+        const counted = new Set<string>()
+        m.counts?.forEach((n, i) => {
+          const key = coverage.keys[i]
+          if (n <= zero || key === undefined) return
+          coverage.counted.set(key, (coverage.counted.get(key) ?? zero) + n)
+          counted.add(key)
+        })
+        if (m.counts !== undefined) coverage.measured = true
+        if (cases !== undefined) coverage.byScenario.set(cases, counted)
+        return m.result
+      },
+      wire: (deps, env, given) => {
         if (!st.wire) return Promise.reject(new Error(messages.wiringNeedsConsolidatedGraph()))
-        return st.wire(deps.map((d) => ({ name: d.name, node: d.node.node })), env?.node)
+        return st.wire(deps.map((d) => ({ name: d.name, node: d.node.node })), env?.node, given?.map((x) => ({ node: x.node.node, value: x.value })))
       },
       plan: (entries, env) => {
         if (!st.plan) return { steps: [], errors: [messages.planNeedsConsolidatedGraph()] }

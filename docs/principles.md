@@ -237,7 +237,7 @@ Consequences: A record that no longer holds its seal, or holds a key its signer 
 
 ### Generations: frozen engines
 
-`GenerationLayer` · `src/principles.ts:348` · status: **held**
+`GenerationLayer` · `src/principles.ts:348` · status: **violated**
 
 generations/ holds the engines that were accepted: each one assembled by the one before from the graph of its time, with a copy of that graph, never edited. Only g0 was written by hand.
 
@@ -274,7 +274,7 @@ Consequences: The static reading takes titles, lines, references and type errors
 
 ### The graph: the description of a product
 
-`GraphLayer` · `src/principles.ts:322` · status: **held**
+`GraphLayer` · `src/principles.ts:322` · status: **violated**
 
 src/ holds a product's graph, written by an LLM together with the people who decide. The build protects it: holes, overlaps, criteria, scenarios.
 
@@ -290,7 +290,7 @@ Consequences: Every build checks the whole graph and says what is undecided, con
 
 ### The source carries the history
 
-`HistoryInTheSource` · `src/principles.ts:127` · status: **held**
+`HistoryInTheSource` · `src/principles.ts:127` · status: **violated**
 
 A published declaration is never erased: it is amended or repealed, and the graph in force at any date is rebuilt from the source alone.
 
@@ -310,7 +310,7 @@ Consequences: trame publish freezes in trame.lock, part by part, what the kind o
 
 ### A key is made of its parts
 
-`KeysOfParts` · `src/principles.ts:246` · status: **held**
+`KeysOfParts` · `src/principles.ts:246` · status: **violated**
 
 What tells two things apart (an issue, an overlap, a body) is the JSON of its parts, never texts joined with a separator.
 
@@ -330,7 +330,7 @@ Consequences: A record that needs a part carries it (an overlap carries its targ
 
 ### A library is a Trame project, imported by path
 
-`LibrariesAreProjects` · `src/principles.ts:361` · status: **held**
+`LibrariesAreProjects` · `src/principles.ts:361` · status: **violated**
 
 What is generic (structures, standards, design patterns, ports of the platform) lives in libraries: Trame projects with their own graph, documents and laws, which other projects import by name and path.
 
@@ -459,7 +459,7 @@ Consequences: Since g53 a file of the language that writes a literal is an error
 
 ### One output for each reader
 
-`OneOutputPerReader` · `src/principles.ts:182` · status: **held**
+`OneOutputPerReader` · `src/principles.ts:182` · status: **violated**
 
 Compiling gives documents and a page for people, a consolidated snapshot without history for agents, and assembled programs for machines.
 
@@ -475,7 +475,7 @@ Consequences: One source, several outputs, each from the same compilation: the d
 
 ### The traversal API is the only way to read the graph
 
-`OneWayToRead` · `src/principles.ts:113` · status: **held**
+`OneWayToRead` · `src/principles.ts:113` · status: **violated**
 
 Kinds, views and rules read the graph through the queries and the views of nodes the compiler builds; nothing else reaches the raw data.
 
@@ -554,11 +554,32 @@ Consequences: The graph describes the prelude as a port; a body imports only its
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [Prelude](architecture.md#Prelude), [The prelude's public API](conventions.md#PreludeApi), [The frozen API](conventions.md#FrozenApi), [Laws](engine.md#Laws)
 
+<a id="RulesCasesMeasured"></a>
+
+### A rule's cases are measured
+
+`RulesCasesMeasured` · `src/principles.ts:665` · status: **held**
+
+Its acceptance criteria, and the examples of a rule that constrains another, are played inside the measure, as a scenario is: they are the cases of the rule (since g164).
+
+Context: A rule's acceptance criteria and the examples of a rule that constrains another are the cases its owner wrote to play it, but only the scenarios were measured (g156): a way of a rule that only its criteria took was warned as untested, and its limits had to be written again as a scenario.
+
+Consequences: The cases of a rule are played inside a measure of the code they run where the project is measured (the graph's measured), and what they counted is added to what the scenarios counted, under the node that plays them; nothing is kept, since they are played at every build. A rule its cases play is judged as code a scenario verifies: a way of one of its branches nothing took warns its owner.
+
+| Rejected | Why |
+|---|---|
+| The scenarios only | a rule's limits written twice, as its criteria and again as a scenario |
+| Kept as a scenario's run is | criteria are played at every build in no time, and nothing records the rules a criterion calls besides the one it accepts |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [Graph](engine.md#GraphApi), [Compiler](engine.md#Compiler)
+
 <a id="RunsKept"></a>
 
 ### A run is kept while what it reads is as it was
 
-`RunsKept` · `src/principles.ts:536` · status: **held**
+`RunsKept` · `src/principles.ts:536` · status: **unknown**
 
 A scenario played, the reading of TypeScript, the examples of a syntax element are given back while the code they wire and the files their project reads are as they were: on disk on a machine, where commands run as separate processes, in the process in the scenarios, which leave nothing behind.
 
@@ -574,6 +595,28 @@ Consequences: A build after a change to one body plays again only the scenarios 
 - Decided by: trame
 - Serves: [A specification that runs](product.md#ExecutableSpecification)
 - Applied by: [A run is kept while what it reads is as it was](platform.md#RunsByWhatTheyRead), [On a machine, runs are kept on disk](platform.md#RunsKeptOnDisk), [In the scenarios, runs are kept in the process](platform.md#RunsKeptInTheProcess)
+
+<a id="ScenariosDecideForThemselves"></a>
+
+### A scenario decides for itself
+
+`ScenariosDecideForThemselves` · `src/principles.ts:682` · status: **held**
+
+A scenario may give a decision a value of its own, wired in its run only: the way a decided flag is not set to is played (since g164).
+
+Context: A branch on a decided flag or threshold is code too (BranchesTested asks both its ways), but a decision has one value: no scenario could play the way it is not set to, and the code that way stayed code nobody ran.
+
+Consequences: A scenario names the decisions it gives a value of its own, each with that value, typed as the decision's (given, decides). Its run wires them so, in a fresh session, whatever depends on them receiving that value; the project's value is unchanged everywhere else. Its card and the decision's say it.
+
+| Rejected | Why |
+|---|---|
+| The flag passed as data | each caller would read the decision for the node that branches on it, node by node |
+| Decided flags left out of BranchesTested | a flag people decide switches code too (g156) |
+| An amendment in force for a scenario | an amendment changes what people decided, at a date, and is approved by its owner: a scenario's value is a case, not a decision |
+
+- Decided by: trame
+- Serves: [A specification that runs](product.md#ExecutableSpecification)
+- Applied by: [Wiring](engine.md#Wiring), [Graph](engine.md#GraphApi), [Compiler](engine.md#Compiler)
 
 <a id="SdlcWithStdTooling"></a>
 
@@ -600,7 +643,7 @@ Consequences: A session of Claude Code merges through its proxy (AutoMergeInASes
 
 ### A version ships through the graph
 
-`ShippedThroughTheGraph` · `src/principles.ts:457` · status: **held**
+`ShippedThroughTheGraph` · `src/principles.ts:457` · status: **violated**
 
 What makes a version available is declared in the project's graph: the artefacts it produces and what produces them (kind artifact), the checks a scenario in memory cannot make, run by a program of the SDLC or made by hand and signed by a role (kind check), the reviews and the role that gives them (kinds review and role), and the shipment that requires them and the programs that deploy it (kind shipment). trame ship and trame evidence record what was found, attributed to a person and tied to the fingerprint of what was seen; the next build reads it.
 
@@ -622,7 +665,7 @@ Consequences: A shipment holds when each obligation holds; trame ship builds its
 
 ### A technology is chosen in one node
 
-`TechnologyInOneNode` · `src/principles.ts:275` · status: **unknown**
+`TechnologyInOneNode` · `src/principles.ts:275` · status: **violated**
 
 What answers a port in an environment is said by a technical choice (a binding), never by the realization itself nor by the code that uses the port. A realization that touches nothing is a function; one that touches the platform is an implementation. The choice names the patterns it follows, and its shape is checked against them.
 
@@ -644,7 +687,7 @@ Consequences: A binding chooses the realizations of one or more ports in some en
 
 ### Trame builds Trame
 
-`TrameBuildsTrame` · `src/principles.ts:260` · status: **held**
+`TrameBuildsTrame` · `src/principles.ts:260` · status: **violated**
 
 The engine is a graph like any product's, and only a frozen generation compiled from that graph assembles the next one.
 
@@ -723,7 +766,7 @@ Consequences: One of the laws of the kinds: the first version of the service lev
 
 ### Kinds and views: the vocabulary, as reviewed files
 
-`VocabularyLayer` · `src/principles.ts:309` · status: **held**
+`VocabularyLayer` · `src/principles.ts:309` · status: **violated**
 
 kinds/ and views/ say what a node can be and which questions are asked of the graph. An LLM proposes them, a person reviews them; typing and the laws protect them.
 
