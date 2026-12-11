@@ -4,11 +4,12 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f753e297",
+    "fingerprint": "8f76cbdc",
     "scenarios": [
-      "scenarios.TheExplorerDraws"
+      "scenarios.TheExplorerDraws",
+      "scenarios.VariantsRendered"
     ],
-    "value": 34,
+    "value": 10,
     "ran": [
       {
         "line": 75,
@@ -31,10 +32,8 @@
       {
         "line": 101,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          103
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 106,
@@ -46,16 +45,14 @@
       {
         "line": 107,
         "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 121,
         "column": 21,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 121,
@@ -68,18 +65,14 @@
       {
         "line": 121,
         "column": 81,
-        "run": "one-way",
-        "left": [
-          122
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 122,
         "column": 42,
-        "run": "one-way",
-        "left": [
-          123
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 141,
@@ -90,82 +83,63 @@
       {
         "line": 142,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          144
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 171,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          172
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 171,
         "column": 57,
-        "run": "never",
-        "left": [
-          172
-        ],
+        "run": "one-way",
+        "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 175,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          176
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 176,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          177
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 191,
         "column": 22,
-        "run": "one-way",
-        "left": [
-          192
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 193,
         "column": 21,
-        "run": "one-way",
-        "left": [
-          194
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 218,
         "column": 48,
-        "run": "one-way",
-        "left": [
-          219
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 227,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          229
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 240,
         "column": 12,
-        "run": "never",
+        "run": "one-way",
         "left": [
-          241,
           241
         ]
       },
@@ -180,10 +154,8 @@
       {
         "line": 253,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          254
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 254,
@@ -196,17 +168,14 @@
       {
         "line": 256,
         "column": 19,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 260,
         "column": 49,
-        "run": "one-way",
-        "left": [
-          261
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 266,
@@ -219,58 +188,44 @@
       {
         "line": 271,
         "column": 47,
-        "run": "one-way",
-        "left": [
-          272
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 276,
         "column": 63,
-        "run": "one-way",
-        "left": [
-          277
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 294,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          295
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 298,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          299
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 299,
         "column": 30,
-        "run": "one-way",
-        "left": [
-          300
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 300,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          301
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 301,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          302
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 302,
@@ -283,16 +238,14 @@
       {
         "line": 303,
         "column": 16,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 304,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 315,
@@ -347,30 +300,29 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ace7e6f5f09150ef348cdbd41084a325ee5d9cd47f462ab93956db26bc902d1a"
+    "seal": "fd9783d3cc545bbad79ee1cbdc3aea2711c771e14084a107d47451e1bc09fb52"
   },
   {
     "node": "language.Units",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "8ca0edee",
+    "fingerprint": "99ade96d",
     "scenarios": [
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
       "commands/scenarios.SnapshotTaken",
-      "scenarios.LanguageWritten"
+      "scenarios.LanguageWritten",
+      "scenarios.VariantsRendered"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 144,
         "column": 39,
-        "run": "one-way",
-        "left": [
-          145
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 153,
@@ -381,35 +333,31 @@
       {
         "line": 156,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          157
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 159,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          160
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "8db817550562ef5c5f5fd6b12cfcb05e1d0219baa909072e0a553c21d9af77e1"
+    "seal": "3996ac7ca00a6cd53c025a3ab217269f4d0bb83037cd939e65f4623e8ace02a1"
   },
   {
     "node": "page.Page",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "127c7f5a",
+    "fingerprint": "1eddc0e2",
     "scenarios": [
       "commands/scenarios.DevServesThePage",
       "commands/scenarios.PageExported",
       "scenarios.ThePageIsMade"
     ],
-    "value": 3,
+    "value": 2,
     "ran": [
       {
         "line": 79,
@@ -443,21 +391,19 @@
       {
         "line": 102,
         "column": 52,
-        "run": "one-way",
-        "left": [
-          103
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "069932d6a2b915d56406636b3ee73a64f337d726e6cabec59997ea4901f71e3b"
+    "seal": "df872607fd2672378145d388eb6baacb22c971a29ae1427784e53ff40ee1fc7b"
   },
   {
     "node": "rendering.Common",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1b8b2db9",
+    "fingerprint": "3e2e3f1b",
     "scenarios": [
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.PageExported",
@@ -466,9 +412,10 @@
       "scenarios.AnswersWritten",
       "scenarios.DocumentsInThePage",
       "scenarios.DocumentsRendered",
-      "scenarios.TheExplorerDraws"
+      "scenarios.TheExplorerDraws",
+      "scenarios.VariantsRendered"
     ],
-    "value": 26,
+    "value": 9,
     "ran": [
       {
         "line": 38,
@@ -481,18 +428,14 @@
       {
         "line": 48,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          49
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 49,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          50
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 50,
@@ -503,10 +446,8 @@
       {
         "line": 51,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          53
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 55,
@@ -517,10 +458,8 @@
       {
         "line": 56,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          57
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 57,
@@ -543,27 +482,20 @@
       {
         "line": 64,
         "column": 23,
-        "run": "one-way",
-        "left": [
-          65
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 65,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          66
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 65,
         "column": 23,
-        "run": "never",
-        "left": [
-          66,
-          66
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 67,
@@ -586,138 +518,101 @@
       {
         "line": 75,
         "column": 43,
-        "run": "one-way",
-        "left": [
-          76
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 75,
         "column": 77,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 81,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          82
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 82,
         "column": 12,
         "run": "one-way",
-        "left": [
-          84,
-          85,
-          86,
-          87,
-          88,
-          90,
-          91,
-          92
-        ],
+        "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 111,
         "column": 6,
-        "run": "never",
-        "left": [
-          112,
-          112
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 111,
         "column": 73,
-        "run": "never",
-        "left": [
-          112,
-          112
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 111,
         "column": 97,
-        "run": "never",
-        "left": [
-          112,
-          112
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 117,
         "column": 57,
-        "run": "never",
+        "run": "one-way",
         "left": [
-          118,
           118
         ]
       },
       {
         "line": 120,
         "column": 8,
-        "run": "never",
-        "left": [
-          122
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 121,
         "column": 30,
-        "run": "never",
+        "run": "one-way",
         "left": [
-          122,
           122
         ]
       },
       {
         "line": 126,
         "column": 20,
-        "run": "never",
+        "run": "one-way",
         "left": [
-          128,
           129
         ]
       },
       {
         "line": 129,
         "column": 19,
-        "run": "never",
-        "left": [
-          130
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 130,
         "column": 20,
-        "run": "never",
+        "run": "one-way",
         "left": [
-          131,
           131
         ]
       },
       {
         "line": 137,
         "column": 17,
-        "run": "one-way",
-        "left": [
-          138
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 138,
         "column": 18,
-        "run": "one-way",
-        "left": [
-          139
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 154,
@@ -761,37 +656,33 @@
       }
     ],
     "signature": "attribution",
-    "seal": "64e5a0fe1f8ce5e293e4ed5a63fc2bd3cff0e7b6214d336494460a5289822ff5"
+    "seal": "7854f7be28ef502c1d64725ffc96e22a56dab36828d088888cbc84b11978e8a4"
   },
   {
     "node": "rendering.HtmlSyntax",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "ba41ccc7",
+    "fingerprint": "c7d7c207",
     "scenarios": [
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
-      "scenarios.DocumentsInThePage"
+      "scenarios.DocumentsInThePage",
+      "scenarios.VariantsRendered"
     ],
-    "value": 17,
+    "value": 0,
     "ran": [
       {
         "line": 68,
         "column": 4,
-        "run": "one-way",
-        "left": [
-          69
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 68,
         "column": 78,
-        "run": "never",
-        "left": [
-          69,
-          69
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 73,
@@ -802,10 +693,8 @@
       {
         "line": 73,
         "column": 63,
-        "run": "one-way",
-        "left": [
-          74
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 84,
@@ -822,10 +711,8 @@
       {
         "line": 93,
         "column": 7,
-        "run": "one-way",
-        "left": [
-          94
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 95,
@@ -860,26 +747,20 @@
       {
         "line": 107,
         "column": 84,
-        "run": "one-way",
-        "left": [
-          108
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 108,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          109
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 117,
         "column": 56,
-        "run": "one-way",
-        "left": [
-          118
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 120,
@@ -890,10 +771,8 @@
       {
         "line": 121,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          122
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 124,
@@ -916,73 +795,56 @@
       {
         "line": 135,
         "column": 115,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 146,
         "column": 40,
-        "run": "one-way",
-        "left": [
-          147
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 148,
         "column": 80,
-        "run": "one-way",
-        "left": [
-          149
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 151,
         "column": 79,
-        "run": "one-way",
-        "left": [
-          152
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 151,
         "column": 109,
-        "run": "one-way",
-        "left": [
-          152
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 152,
         "column": 44,
-        "run": "one-way",
-        "left": [
-          153
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 154,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          155
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 155,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          157
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 161,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          162
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 167,
@@ -998,23 +860,24 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fb7c29ae825ac8a84ae333814032cb889e8aaafb1c17017b7e811cba5b004139"
+    "seal": "980c1f05c4d332a61d7a8e06857fd3fc93f69a22e9d2ad2b8bb8856218af0718"
   },
   {
     "node": "rendering.MarkdownSyntax",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1ea205d8",
+    "fingerprint": "860c6591",
     "scenarios": [
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
       "commands/scenarios.SnapshotTaken",
       "scenarios.AnswersWritten",
-      "scenarios.DocumentsRendered"
+      "scenarios.DocumentsRendered",
+      "scenarios.VariantsRendered"
     ],
-    "value": 13,
+    "value": 1,
     "ran": [
       {
         "line": 54,
@@ -1025,18 +888,14 @@
       {
         "line": 55,
         "column": 35,
-        "run": "one-way",
-        "left": [
-          56
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 56,
         "column": 38,
-        "run": "one-way",
-        "left": [
-          57
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 65,
@@ -1047,9 +906,8 @@
       {
         "line": 73,
         "column": 6,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 75,
@@ -1086,41 +944,32 @@
       {
         "line": 87,
         "column": 61,
-        "run": "one-way",
-        "left": [
-          88
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 88,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          89
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 98,
         "column": 44,
-        "run": "one-way",
-        "left": [
-          99
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 102,
         "column": 24,
-        "run": "one-way",
-        "left": [
-          103
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 105,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 106,
@@ -1131,32 +980,26 @@
       {
         "line": 107,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          108
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 109,
         "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 110,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          111
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 113,
         "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 120,
@@ -1172,22 +1015,23 @@
       }
     ],
     "signature": "attribution",
-    "seal": "480ee67c98773d53c107ea2a22fb354f0ec26aa2ed89bc52dcc2fc25be0d4a53"
+    "seal": "d16a488617a06e029899f92b5d3264727ee8c54b93b5e1a527b5c168d3e0dbaa"
   },
   {
     "node": "rendering.MermaidDiagrams",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4215afed",
+    "fingerprint": "2f91bd64",
     "scenarios": [
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
       "scenarios.AnswersWritten",
-      "scenarios.DocumentsRendered"
+      "scenarios.DocumentsRendered",
+      "scenarios.VariantsRendered"
     ],
-    "value": 11,
+    "value": 3,
     "ran": [
       {
         "line": 51,
@@ -1198,43 +1042,33 @@
       {
         "line": 55,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          57
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 58,
         "column": 12,
-        "run": "never",
-        "left": [
-          59
-        ],
+        "run": "one-way",
+        "left": [],
         "unwrittenLeft": true
       },
       {
         "line": 65,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          66
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 67,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          68
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 68,
         "column": 21,
-        "run": "one-way",
-        "left": [
-          69
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 69,
@@ -1247,18 +1081,14 @@
       {
         "line": 71,
         "column": 57,
-        "run": "one-way",
-        "left": [
-          72
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 77,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          78
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 87,
@@ -1270,18 +1100,14 @@
       {
         "line": 92,
         "column": 70,
-        "run": "one-way",
-        "left": [
-          93
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 92,
         "column": 88,
-        "run": "one-way",
-        "left": [
-          93
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 101,
@@ -1291,30 +1117,29 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4019479d4bccfd4dec1c113020491c5b352543ab40b8eb1352def5cf0f004d06"
+    "seal": "72e553ccdc5a2925777182c2df89ebf85a6ff21dffe592eee2f8d43998fddc50"
   },
   {
     "node": "rendering.PlainTextSyntax",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f3a0801b",
+    "fingerprint": "ba5dac52",
     "scenarios": [
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
       "scenarios.AnswersWritten",
-      "scenarios.DocumentsRendered"
+      "scenarios.DocumentsRendered",
+      "scenarios.VariantsRendered"
     ],
-    "value": 6,
+    "value": 0,
     "ran": [
       {
         "line": 65,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          66
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 66,
@@ -1325,18 +1150,14 @@
       {
         "line": 88,
         "column": 31,
-        "run": "one-way",
-        "left": [
-          89
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 91,
         "column": 26,
-        "run": "one-way",
-        "left": [
-          92
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 96,
@@ -1347,26 +1168,20 @@
       {
         "line": 97,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          98
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 99,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          100
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 102,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          103
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 110,
@@ -1376,14 +1191,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "83c22f17af10a3c0d520256ae8b0d721f61e4a68f23612aa12d97aa54ac45997"
+    "seal": "d002dc34cf6a07ec32c476b5ea026f30027973bedd6ca6eafef7506d8fef6700"
   },
   {
     "node": "rendering.Rendering",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "05a012ab",
+    "fingerprint": "8826d854",
     "scenarios": [
       "commands/scenarios.BuildWritesTheDocuments",
       "commands/scenarios.PageExported",
@@ -1391,9 +1206,10 @@
       "commands/scenarios.SnapshotTaken",
       "scenarios.AnswersWritten",
       "scenarios.DocumentsInThePage",
-      "scenarios.DocumentsRendered"
+      "scenarios.DocumentsRendered",
+      "scenarios.VariantsRendered"
     ],
-    "value": 5,
+    "value": 3,
     "ran": [
       {
         "line": 34,
@@ -1437,26 +1253,22 @@
       {
         "line": 61,
         "column": 20,
-        "run": "one-way",
-        "left": [
-          62
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 71,
         "column": 14,
         "run": "one-way",
         "left": [
-          96,
           103
         ]
       },
       {
         "line": 78,
         "column": 26,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 79,
@@ -1496,20 +1308,21 @@
       }
     ],
     "signature": "attribution",
-    "seal": "32874cca95edc97b4d6ee3f9e68ab9a61f4d54acc159dd6b4a50b1969c264f1e"
+    "seal": "b17c616eeb33c5690c2dcbd148850a785bf6965282899508e16f5def7ec6af1c"
   },
   {
     "node": "rendering.SvgFigures",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c21d92d6",
+    "fingerprint": "6b2b04b6",
     "scenarios": [
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
-      "scenarios.DocumentsInThePage"
+      "scenarios.DocumentsInThePage",
+      "scenarios.VariantsRendered"
     ],
-    "value": 30,
+    "value": 4,
     "ran": [
       {
         "line": 81,
@@ -1527,9 +1340,8 @@
       {
         "line": 87,
         "column": 8,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 101,
@@ -1579,26 +1391,20 @@
       {
         "line": 132,
         "column": 4,
-        "run": "one-way",
-        "left": [
-          133
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 133,
         "column": 8,
-        "run": "one-way",
-        "left": [
-          134
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 134,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          135
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 135,
@@ -1611,18 +1417,14 @@
       {
         "line": 146,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          147
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 149,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          158
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 151,
@@ -1639,34 +1441,26 @@
       {
         "line": 163,
         "column": 20,
-        "run": "one-way",
-        "left": [
-          164
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 164,
         "column": 100,
-        "run": "one-way",
-        "left": [
-          165
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 164,
         "column": 126,
-        "run": "one-way",
-        "left": [
-          165
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 166,
         "column": 42,
-        "run": "one-way",
-        "left": [
-          167
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 167,
@@ -1683,10 +1477,8 @@
       {
         "line": 173,
         "column": 49,
-        "run": "one-way",
-        "left": [
-          174
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 173,
@@ -1703,18 +1495,14 @@
       {
         "line": 175,
         "column": 98,
-        "run": "one-way",
-        "left": [
-          176
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 175,
         "column": 123,
-        "run": "one-way",
-        "left": [
-          176
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 175,
@@ -1731,10 +1519,8 @@
       {
         "line": 204,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          205
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 215,
@@ -1745,64 +1531,50 @@
       {
         "line": 215,
         "column": 17,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 216,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          217
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 217,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          218
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 218,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          219
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 219,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          220
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 219,
         "column": 17,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 220,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          221
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 221,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          222
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 222,
@@ -1819,65 +1591,50 @@
       {
         "line": 251,
         "column": 21,
-        "run": "one-way",
-        "left": [
-          252
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 252,
         "column": 21,
-        "run": "one-way",
-        "left": [
-          253
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 253,
         "column": 22,
-        "run": "one-way",
-        "left": [
-          254
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 253,
         "column": 84,
-        "run": "one-way",
-        "left": [
-          254
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 255,
         "column": 43,
-        "run": "one-way",
-        "left": [
-          256
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 259,
         "column": 50,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 263,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          266
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 291,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          293
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 294,
@@ -1887,21 +1644,22 @@
       }
     ],
     "signature": "attribution",
-    "seal": "44e6496e3918e24f58be21dc9701c67cdcef592c2925ec1a305da46e21ab3582"
+    "seal": "a0baa270b93b01a241f81b8d12617bf95f8b404d05676568e944249004229dcb"
   },
   {
     "node": "rendering.TextFigures",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "52e22955",
+    "fingerprint": "ac57f11c",
     "scenarios": [
       "commands/scenarios.PageExported",
       "commands/scenarios.PayloadOfTheSmallProject",
       "scenarios.AnswersWritten",
-      "scenarios.DocumentsRendered"
+      "scenarios.DocumentsRendered",
+      "scenarios.VariantsRendered"
     ],
-    "value": 6,
+    "value": 2,
     "ran": [
       {
         "line": 43,
@@ -1912,23 +1670,20 @@
       {
         "line": 47,
         "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 48,
         "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 50,
         "column": 40,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 57,
@@ -1951,10 +1706,8 @@
       {
         "line": 64,
         "column": 20,
-        "run": "one-way",
-        "left": [
-          65
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 64,
@@ -2004,6 +1757,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "62088723bc771fcac0b252c31a47db3435deb3e1ea367280e1a7735d182bd26a"
+    "seal": "69e8cc05949907f652c4552a99043ee53337ba3437c1345c7f63785c5165fef4"
   }
 ]

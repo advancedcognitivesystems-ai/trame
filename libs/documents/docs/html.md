@@ -239,7 +239,7 @@ Section: 13.1.4 Character references · `https://html.spec.whatwg.org/multipage/
 - Read as: { before: <p title=", after: "></p> }
 - Defined by: [HTML](../.trame/std/docs/html.md#Html)
 - Read in: [HTML markup](../.trame/std/docs/languages.md#HtmlMarkup)
-- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [HTML writer](rendering.md#HtmlSyntax), [Figures in SVG](rendering.md#SvgFigures), [The explorer of a large graph](scenarios.md#TheExplorerDraws)
+- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [HTML writer](rendering.md#HtmlSyntax), [Figures in SVG](rendering.md#SvgFigures), [The explorer of a large graph](scenarios.md#TheExplorerDraws), [What a view may leave out, rendered](scenarios.md#VariantsRendered)
 
 <a id="HtmlAttributes"></a>
 

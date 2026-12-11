@@ -191,6 +191,7 @@ A version of the renderers, for the projects that import it: shipped by trame re
 |---|---|---|
 | [The renderers of documents](#TheLibrary) | **unknown** | shipped |
 | [The explorer of a large graph](scenarios.md#TheExplorerDraws) | **held** | [Its code verified](#CodeVerified), for [Explorer of a graph](browser.md#ExplorerFigures) |
+| [What a view may leave out, rendered](scenarios.md#VariantsRendered) | **held** | [Its code verified](#CodeVerified), for [Explorer of a graph](browser.md#ExplorerFigures) |
 | [The language of the documents, written](scenarios.md#LanguageWritten) | **held** | [Its code verified](#CodeVerified), for [Dates](language.md#Dates) |
 | [A page exported](../.trame/commands/docs/scenarios.md#PageExported) | **held** | [Its code verified](#CodeVerified), for [gzip, in base64](page.md#GzipInBase64) |
 | [A page made](scenarios.md#ThePageIsMade) | **held** | [Its code verified](#CodeVerified), for [Page](page.md#Page) |

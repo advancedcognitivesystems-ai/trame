@@ -3489,6 +3489,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "documents/scenarios.VariantsRendered",
+            "via": "documents/rendering.Common",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "documents/scenarios.AnswersWritten",
             "via": "documents/rendering.AnswersAtATerminal",
             "obligation": "sdlc.CodeVerified"

@@ -39,7 +39,7 @@ flowchart TB
 
 ## On this machine
 
-> **On this machine does not ship yet: 37 of 39 obligations hold.**
+> **On this machine does not ship yet: 38 of 40 obligations hold.**
 
 For the target local; its programs are assembled for [Local](infra.md#Local).
 
@@ -70,46 +70,47 @@ flowchart TB
   n22["Documents without a format<br/><small>Scenario</small>"]:::held
   n23["The language of the documents, written<br/><small>Scenario</small>"]:::held
   n24["The documents, rendered<br/><small>Scenario</small>"]:::held
-  n25["Answers written in their formats<br/><small>Scenario</small>"]:::held
-  n26["The storage is prepared<br/><small>Scenario</small>"]:::held
-  n27["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
-  n28["Relations follow the model<br/><small>Scenario</small>"]:::held
-  n29["An account<br/><small>Entity</small>"]:::held
-  n30["The roles a person holds<br/><small>Entity</small>"]:::held
-  n31["A session<br/><small>Entity</small>"]:::held
-  n32["A relationship<br/><small>Entity</small>"]:::held
-  n33["A support agent's limit<br/><small>Entity</small>"]:::held
-  n34["The refund of a cancelled reservation<br/><small>Entity</small>"]:::held
-  n35["A reservation<br/><small>Entity</small>"]:::held
-  n36["A read writes nothing<br/><small>Architecture rule</small>"]:::held
-  n37["Every call to a third party is verified<br/><small>Architecture rule</small>"]:::held
-  n38["Utilities do not touch the world<br/><small>Architecture rule</small>"]:::held
-  n39["Prepare the root account<br/><small>Entry point</small>"]:::held
-  n40["Prepare the storage<br/><small>Entry point</small>"]:::held
-  n41["On this machine<br/><small>Shipment</small>"]:::unknown
-  n20 -->|Verifies| n39
-  n20 -->|Depends on| n39
-  n18 -->|Depends on| n35
-  n13 -->|Depends on| n35
-  n10 -->|Depends on| n35
-  n17 -->|Depends on| n35
-  n4 -->|Depends on| n35
-  n26 -->|Verifies| n40
-  n26 -->|Depends on| n40
-  n26 -->|Depends on| n35
-  n26 -->|Depends on| n34
+  n25["What a view may leave out, rendered<br/><small>Scenario</small>"]:::held
+  n26["Answers written in their formats<br/><small>Scenario</small>"]:::held
+  n27["The storage is prepared<br/><small>Scenario</small>"]:::held
+  n28["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
+  n29["Relations follow the model<br/><small>Scenario</small>"]:::held
+  n30["An account<br/><small>Entity</small>"]:::held
+  n31["The roles a person holds<br/><small>Entity</small>"]:::held
+  n32["A session<br/><small>Entity</small>"]:::held
+  n33["A relationship<br/><small>Entity</small>"]:::held
+  n34["A support agent's limit<br/><small>Entity</small>"]:::held
+  n35["The refund of a cancelled reservation<br/><small>Entity</small>"]:::held
+  n36["A reservation<br/><small>Entity</small>"]:::held
+  n37["A read writes nothing<br/><small>Architecture rule</small>"]:::held
+  n38["Every call to a third party is verified<br/><small>Architecture rule</small>"]:::held
+  n39["Utilities do not touch the world<br/><small>Architecture rule</small>"]:::held
+  n40["Prepare the root account<br/><small>Entry point</small>"]:::held
+  n41["Prepare the storage<br/><small>Entry point</small>"]:::held
+  n42["On this machine<br/><small>Shipment</small>"]:::unknown
+  n20 -->|Verifies| n40
+  n20 -->|Depends on| n40
+  n18 -->|Depends on| n36
+  n13 -->|Depends on| n36
+  n10 -->|Depends on| n36
+  n17 -->|Depends on| n36
+  n4 -->|Depends on| n36
+  n27 -->|Verifies| n41
+  n27 -->|Depends on| n41
+  n27 -->|Depends on| n36
+  n27 -->|Depends on| n35
   n0 -->|Produced by| n1
-  n41 -->|Ships| n0
-  n41 -->|Deployed by| n40
-  n41 -->|Deployed by| n39
-  n40 -->|Depends on| n35
-  n40 -->|Depends on| n34
-  n40 -->|Depends on| n29
-  n40 -->|Depends on| n31
-  n40 -->|Depends on| n30
-  n40 -->|Depends on| n32
-  n40 -->|Depends on| n33
-  n34 -.->|Depends on| n35
+  n42 -->|Ships| n0
+  n42 -->|Deployed by| n41
+  n42 -->|Deployed by| n40
+  n41 -->|Depends on| n36
+  n41 -->|Depends on| n35
+  n41 -->|Depends on| n30
+  n41 -->|Depends on| n32
+  n41 -->|Depends on| n31
+  n41 -->|Depends on| n33
+  n41 -->|Depends on| n34
+  n35 -.->|Depends on| n36
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -147,23 +148,24 @@ flowchart TB
 | 24 | prove | [Documents without a format](../../../std/docs/scenarios.md#NoFormatChosen) | — | [The code is verified](sdlc.md#CodeVerified) via [A command's line, read](../../../std/docs/tooling.md#CommandLineRead) | **held** |  |
 | 25 | prove | [The language of the documents, written](../../../libs/documents/docs/scenarios.md#LanguageWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | **held** |  |
 | 26 | prove | [The documents, rendered](../../../libs/documents/docs/scenarios.md#DocumentsRendered) | — | [The code is verified](sdlc.md#CodeVerified) via [Common rendering](../../../libs/documents/docs/rendering.md#Common) | **held** |  |
-| 27 | prove | [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) | **held** |  |
-| 28 | prove | [The storage is prepared](scenarios.md#StoragePrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Prepare the storage](sdlc.md#PrepareStorage) | **held** |  |
-| 29 | prove | [Relations of a model read from its JSON](../../../libs/access/docs/scenarios.md#ModelWithoutItsParts) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
-| 30 | prove | [Relations follow the model](../../../libs/access/docs/scenarios.md#RelationsFollowTheModel) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
-| 31 | prove | [An account](../../../libs/access/docs/accounts.md#Account) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 32 | prove | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 33 | prove | [A session](../../../libs/access/docs/accounts.md#Session) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 34 | prove | [A relationship](../../../libs/access/docs/relations.md#Relationship) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 35 | prove | [A support agent's limit](data.md#AgentLimit) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 36 | prove | [The refund of a cancelled reservation](data.md#KeptRefund) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 37 | prove | [A reservation](data.md#KeptReservation) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 38 | prove | [A read writes nothing](architecture.md#ReadWithoutWrite) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 39 | prove | [Every call to a third party is verified](architecture.md#ThirdPartiesVerified) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 40 | prove | [Utilities do not touch the world](architecture.md#UtilitiesWithoutWorld) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 41 | deploy | [Prepare the root account](sdlc.md#PrepareRoot) | itself | — | **held** |  |
-| 42 | deploy | [Prepare the storage](sdlc.md#PrepareStorage) | itself | — | **held** |  |
-| 43 | record | [On this machine](sdlc.md#OnThisMachine) | — | — | **unknown** |  |
+| 27 | prove | [What a view may leave out, rendered](../../../libs/documents/docs/scenarios.md#VariantsRendered) | — | [The code is verified](sdlc.md#CodeVerified) via [Common rendering](../../../libs/documents/docs/rendering.md#Common) | **held** |  |
+| 28 | prove | [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) | **held** |  |
+| 29 | prove | [The storage is prepared](scenarios.md#StoragePrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Prepare the storage](sdlc.md#PrepareStorage) | **held** |  |
+| 30 | prove | [Relations of a model read from its JSON](../../../libs/access/docs/scenarios.md#ModelWithoutItsParts) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
+| 31 | prove | [Relations follow the model](../../../libs/access/docs/scenarios.md#RelationsFollowTheModel) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
+| 32 | prove | [An account](../../../libs/access/docs/accounts.md#Account) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 33 | prove | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 34 | prove | [A session](../../../libs/access/docs/accounts.md#Session) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 35 | prove | [A relationship](../../../libs/access/docs/relations.md#Relationship) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 36 | prove | [A support agent's limit](data.md#AgentLimit) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 37 | prove | [The refund of a cancelled reservation](data.md#KeptRefund) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 38 | prove | [A reservation](data.md#KeptReservation) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 39 | prove | [A read writes nothing](architecture.md#ReadWithoutWrite) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 40 | prove | [Every call to a third party is verified](architecture.md#ThirdPartiesVerified) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 41 | prove | [Utilities do not touch the world](architecture.md#UtilitiesWithoutWorld) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 42 | deploy | [Prepare the root account](sdlc.md#PrepareRoot) | itself | — | **held** |  |
+| 43 | deploy | [Prepare the storage](sdlc.md#PrepareStorage) | itself | — | **held** |  |
+| 44 | record | [On this machine](sdlc.md#OnThisMachine) | — | — | **unknown** |  |
 
 `trame ship OnThisMachine --by <name>`
 

@@ -47,18 +47,18 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 6 |
+| [Explorer of a graph](browser.md#ExplorerFigures) | 40 | 30 |
 | [Show the graph](browser.md#ShowGraph) | 68 | 0 |
-| [Values with their units](language.md#Units) | 3 | 0 |
-| [Page](page.md#Page) | 3 | 1 |
-| [Common rendering](rendering.md#Common) | 37 | 11 |
-| [HTML writer](rendering.md#HtmlSyntax) | 30 | 13 |
-| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 9 |
-| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 2 |
-| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 3 |
-| [The renderer](rendering.md#Rendering) | 15 | 10 |
-| [Figures in SVG](rendering.md#SvgFigures) | 45 | 15 |
-| [Figures as text](rendering.md#TextFigures) | 15 | 9 |
+| [Values with their units](language.md#Units) | 3 | 3 |
+| [Page](page.md#Page) | 3 | 2 |
+| [Common rendering](rendering.md#Common) | 37 | 28 |
+| [HTML writer](rendering.md#HtmlSyntax) | 30 | 30 |
+| [Markdown writer](rendering.md#MarkdownSyntax) | 22 | 21 |
+| [Mermaid diagrams](rendering.md#MermaidDiagrams) | 13 | 10 |
+| [Plain text writer](rendering.md#PlainTextSyntax) | 9 | 9 |
+| [The renderer](rendering.md#Rendering) | 15 | 12 |
+| [Figures in SVG](rendering.md#SvgFigures) | 45 | 41 |
+| [Figures as text](rendering.md#TextFigures) | 15 | 13 |
 
 <a id="decided"></a>
 
@@ -95,7 +95,7 @@ Nothing the graph passes: the body's constants and its own values
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Explorer of a graph](browser.md#ExplorerFigures) | 4 | 1 |
+| [Explorer of a graph](browser.md#ExplorerFigures) | 4 | 2 |
 | [Show the graph](browser.md#ShowGraph) | 80 | 0 |
 | [Page](page.md#Page) | 1 | 0 |
-| [Figures in SVG](rendering.md#SvgFigures) | 7 | 3 |
+| [Figures in SVG](rendering.md#SvgFigures) | 7 | 7 |

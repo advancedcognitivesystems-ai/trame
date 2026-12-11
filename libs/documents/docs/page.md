@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of a narrow screen](#NarrowScreenStyle) | trame |  |
 | warning | `check-unanswered` | Its language, css, leaves unanswered what every body owes: imports, effects, parameters, gives, types, text-as-code, branches | [Style sheet of the page](#PageStyle) | trame |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:84, never the way at line 84), missing.length (src/code/page/page.ts:98, never the way at line 98), o.earlier (src/code/page/page.ts:103, never the way at line 103) | [Page](#Page) | to be assigned |  |
+| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: r.errors.length (src/code/page/page.ts:84, never the way at line 84), missing.length (src/code/page/page.ts:98, never the way at line 98) | [Page](#Page) | to be assigned |  |
 
 ## Vocabulary
 
@@ -803,7 +803,7 @@ The page put together: its shell, its theme and the style of a standalone docume
 - Data: 3
 - Own workings: 1
 
-The scenarios run 1 of the 5 branches they measure each way.
+The scenarios run 2 of the 5 branches they measure each way.
 
 - Owner: trame
 - Parameters: `standalone` ← [Style of the standalone document](#StandaloneStyle) · `file` ← [Text file](../.trame/std/docs/text.md#TextFile) · `palette` ← [Palette](appearance.md#Palette) · `typography` ← [Typography](appearance.md#Typography) · `narrowScreen` ← [Narrow screen](appearance.md#NarrowScreen) · `spacing` ← [Spacing](appearance.md#Spacing) · `radii` ← [Radii](appearance.md#Radii) · `typeScale` ← [Type scale](appearance.md#TypeScale) · `opacities` ← [Opacities](appearance.md#Opacities) · `strokes` ← [Strokes](appearance.md#Strokes) · `motion` ← [Motion](appearance.md#Motion) · `pageLayout` ← [Page layout](appearance.md#PageLayout) · `sheets` ← [The page's style sheets](#PageSheets) · `shell` ← [Shell](#Shell) · `theme` ← [Theme](#Theme) · `statusStyle` ← [Colours of a status](#StatusStyle) · `narrow` ← [Rules of a narrow screen](#NarrowScreenRule) · `fonts` ← [Fonts](#FontLinks) · `scripts` ← [Scripts of the page](#PageScripts) · `document` ← [Document of the page](#PageDocument) · `rule` ← [Rule](html.md#CssRule) · `declaration` ← [Declaration](html.md#CssDeclaration) · `words` ← [Words of the page](#PageWords) · `language` ← [The language of the documents](language.md#DocumentLanguage) · `reading` ← [Reading a language](../.trame/std/docs/engine.md#LanguageReading) · `markup` ← [HTML markup](../.trame/std/docs/languages.md#HtmlMarkup) · `css` ← [CSS style sheets](../.trame/std/docs/languages.md#CssStyleSheets) · `gnu` ← [Positions in a file](../.trame/std/docs/text.md#GnuPositions)
@@ -860,7 +860,7 @@ The messages are written in `./code/page/words.ts`.
 - Owner: trame
 - Parameters: `language` ← [The language of the library's words](language.md#WordsLanguage)
 - Written in: [The language of the library's words](language.md#WordsLanguage)
-- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [Page](#Page), [Figures in SVG](rendering.md#SvgFigures), [The explorer of a large graph](scenarios.md#TheExplorerDraws), [A page made](scenarios.md#ThePageIsMade)
+- Used by: [Explorer of a graph](browser.md#ExplorerFigures), [Show the graph](browser.md#ShowGraph), [trame dev serves the page](../.trame/commands/docs/scenarios.md#DevServesThePage), [A page exported](../.trame/commands/docs/scenarios.md#PageExported), [Page](#Page), [Figures in SVG](rendering.md#SvgFigures), [The explorer of a large graph](scenarios.md#TheExplorerDraws), [A page made](scenarios.md#ThePageIsMade), [What a view may leave out, rendered](scenarios.md#VariantsRendered)
 
 ## Implementations
 

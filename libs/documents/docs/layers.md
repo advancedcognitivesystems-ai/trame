@@ -221,65 +221,67 @@ flowchart TB
   end
   subgraph samples["Documents · Samples"]
     n189["The documents the scenarios render<br/><small>Decision</small>"]:::neutral
+    n190["What a view may leave out<br/><small>Decision</small>"]:::neutral
   end
   subgraph scenarios["Documents · Scenarios"]
-    n190["Answers written in their formats<br/><small>Scenario</small>"]:::held
-    n191["The documents in the page<br/><small>Scenario</small>"]:::held
-    n192["The documents, rendered<br/><small>Scenario</small>"]:::held
-    n193["What the scenarios read and expect<br/><small>Decision</small>"]:::neutral
-    n194["What the scenarios expect<br/><small>Decision</small>"]:::neutral
-    n195["What the page expects<br/><small>Decision</small>"]:::neutral
-    n196["Figures in Mermaid<br/><small>Technical choice</small>"]:::held
-    n197["Files in Markdown<br/><small>Technical choice</small>"]:::held
-    n198["The formats of the answers<br/><small>Technical choice</small>"]:::held
-    n199["The scenarios render as a project does<br/><small>Architecture decision</small>"]:::held
-    n200["The scenarios' language<br/><small>Technical choice</small>"]:::held
-    n201["Read by the engine<br/><small>Technical choice</small>"]:::held
-    n202["The language of the documents, written<br/><small>Scenario</small>"]:::held
-    n203["A page asked for<br/><small>Decision</small>"]:::neutral
-    n204["The page's figures in SVG<br/><small>Technical choice</small>"]:::held
-    n205["The page in HTML<br/><small>Technical choice</small>"]:::held
-    n206["What the scenarios check<br/><small>Message catalog</small>"]:::neutral
-    n207["Style sheets read beside the library<br/><small>Technical choice</small>"]:::held
-    n208["Figures at a terminal, as text<br/><small>Technical choice</small>"]:::held
-    n209["The terminal in text<br/><small>Technical choice</small>"]:::held
-    n210["Test<br/><small>Environment</small>"]:::neutral
-    n211["The explorer of a large graph<br/><small>Scenario</small>"]:::held
-    n212["A page made<br/><small>Scenario</small>"]:::held
+    n191["Answers written in their formats<br/><small>Scenario</small>"]:::held
+    n192["The documents in the page<br/><small>Scenario</small>"]:::held
+    n193["The documents, rendered<br/><small>Scenario</small>"]:::held
+    n194["What the scenarios read and expect<br/><small>Decision</small>"]:::neutral
+    n195["What the scenarios expect<br/><small>Decision</small>"]:::neutral
+    n196["What the page expects<br/><small>Decision</small>"]:::neutral
+    n197["Figures in Mermaid<br/><small>Technical choice</small>"]:::held
+    n198["Files in Markdown<br/><small>Technical choice</small>"]:::held
+    n199["The formats of the answers<br/><small>Technical choice</small>"]:::held
+    n200["The scenarios render as a project does<br/><small>Architecture decision</small>"]:::held
+    n201["The scenarios' language<br/><small>Technical choice</small>"]:::held
+    n202["Read by the engine<br/><small>Technical choice</small>"]:::held
+    n203["The language of the documents, written<br/><small>Scenario</small>"]:::held
+    n204["A page asked for<br/><small>Decision</small>"]:::neutral
+    n205["The page's figures in SVG<br/><small>Technical choice</small>"]:::held
+    n206["The page in HTML<br/><small>Technical choice</small>"]:::held
+    n207["What the scenarios check<br/><small>Message catalog</small>"]:::neutral
+    n208["Style sheets read beside the library<br/><small>Technical choice</small>"]:::held
+    n209["Figures at a terminal, as text<br/><small>Technical choice</small>"]:::held
+    n210["The terminal in text<br/><small>Technical choice</small>"]:::held
+    n211["Test<br/><small>Environment</small>"]:::neutral
+    n212["The explorer of a large graph<br/><small>Scenario</small>"]:::held
+    n213["A page made<br/><small>Scenario</small>"]:::held
+    n214["What a view may leave out, rendered<br/><small>Scenario</small>"]:::held
   end
   subgraph sdlc["Documents · SDLC"]
-    n213["Its code verified<br/><small>Obligation</small>"]:::neutral
-    n214["Its decisions applied<br/><small>Obligation</small>"]:::neutral
-    n215["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n216["The next version<br/><small>Shipment</small>"]:::unknown
-    n217["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n218["Its packages safe<br/><small>Obligation</small>"]:::neutral
-    n219["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n220["The pull requests' workflow<br/><small>Artefact</small>"]:::held
-    n221["Its requirements held<br/><small>Obligation</small>"]:::neutral
-    n222["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
-    n223["The renderers of documents<br/><small>Artefact</small>"]:::unknown
-    n224["How a version is made<br/><small>Policy</small>"]:::neutral
+    n215["Its code verified<br/><small>Obligation</small>"]:::neutral
+    n216["Its decisions applied<br/><small>Obligation</small>"]:::neutral
+    n217["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n218["The next version<br/><small>Shipment</small>"]:::unknown
+    n219["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n220["Its packages safe<br/><small>Obligation</small>"]:::neutral
+    n221["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n222["The pull requests' workflow<br/><small>Artefact</small>"]:::held
+    n223["Its requirements held<br/><small>Obligation</small>"]:::neutral
+    n224["The files that run it elsewhere<br/><small>Shipment</small>"]:::held
+    n225["The renderers of documents<br/><small>Artefact</small>"]:::unknown
+    n226["How a version is made<br/><small>Policy</small>"]:::neutral
   end
   subgraph taken["Documents · What it takes"]
-    n225["Browser<br/><small>Environment</small>"]:::neutral
-    n226["commands<br/><small>Package</small>"]:::neutral
-    n227["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
-    n228["Local<br/><small>Environment</small>"]:::neutral
-    n229["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
-    n230["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
+    n227["Browser<br/><small>Environment</small>"]:::neutral
+    n228["commands<br/><small>Package</small>"]:::neutral
+    n229["What the libraries offer, taken: CommandsOnAMachine<br/><small>Technical choice</small>"]:::held
+    n230["Local<br/><small>Environment</small>"]:::neutral
+    n231["What the libraries offer, taken: ThePageInABrowser<br/><small>Technical choice</small>"]:::held
+    n232["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   end
   subgraph text["Documents · Terminal text"]
-    n231["Box drawing<br/><small>Standard</small>"]:::neutral
-    n232["Code lines<br/><small>Syntax element</small>"]:::held
-    n233["Columns<br/><small>Syntax element</small>"]:::held
-    n234["Item line<br/><small>Syntax element</small>"]:::held
-    n235["Padded cell<br/><small>Syntax element</small>"]:::held
-    n236["Path step<br/><small>Syntax element</small>"]:::held
-    n237["Columns in the terminal<br/><small>Decision</small>"]:::neutral
-    n238["Lines of the terminal<br/><small>Syntax element</small>"]:::held
-    n239["Terminal text<br/><small>Decision</small>"]:::neutral
-    n240["Tree branch<br/><small>Syntax element</small>"]:::held
+    n233["Box drawing<br/><small>Standard</small>"]:::neutral
+    n234["Code lines<br/><small>Syntax element</small>"]:::held
+    n235["Columns<br/><small>Syntax element</small>"]:::held
+    n236["Item line<br/><small>Syntax element</small>"]:::held
+    n237["Padded cell<br/><small>Syntax element</small>"]:::held
+    n238["Path step<br/><small>Syntax element</small>"]:::held
+    n239["Columns in the terminal<br/><small>Decision</small>"]:::neutral
+    n240["Lines of the terminal<br/><small>Syntax element</small>"]:::held
+    n241["Terminal text<br/><small>Decision</small>"]:::neutral
+    n242["Tree branch<br/><small>Syntax element</small>"]:::held
   end
   n14 -->|Implements| n23
   n14 -->|Depends on| n148
@@ -741,14 +743,14 @@ flowchart TB
   n179 -->|Serves| n149
   n179 -->|Implements| n186
   n179 -->|Depends on| n184
+  n179 -->|Depends on| n241
   n179 -->|Depends on| n239
-  n179 -->|Depends on| n237
   n179 -->|Depends on| n65
+  n179 -->|Depends on| n237
   n179 -->|Depends on| n235
-  n179 -->|Depends on| n233
+  n179 -->|Depends on| n236
   n179 -->|Depends on| n234
-  n179 -->|Depends on| n232
-  n179 -->|Depends on| n238
+  n179 -->|Depends on| n240
   n179 -->|Depends on| n181
   n180 -->|Serves| n149
   n180 -->|Depends on| n166
@@ -778,175 +780,200 @@ flowchart TB
   n187 -->|Serves| n149
   n187 -->|Implements| n184
   n187 -->|Depends on| n166
-  n187 -->|Depends on| n237
+  n187 -->|Depends on| n239
   n187 -->|Depends on| n65
+  n187 -->|Depends on| n237
   n187 -->|Depends on| n235
-  n187 -->|Depends on| n233
-  n187 -->|Depends on| n240
-  n187 -->|Depends on| n236
+  n187 -->|Depends on| n242
+  n187 -->|Depends on| n238
   n187 -->|Depends on| n59
   n187 -->|Depends on| n181
-  n190 -->|Verifies| n164
-  n190 -->|Verifies| n165
-  n190 -->|In| n210
-  n190 -->|Depends on| n166
-  n190 -->|Depends on| n189
-  n190 -->|Depends on| n194
-  n190 -->|Depends on| n206
-  n191 -->|Verifies| n177
-  n191 -->|Verifies| n171
-  n191 -->|Verifies| n183
-  n191 -->|In| n210
-  n191 -->|Depends on| n177
+  n191 -->|Verifies| n164
+  n191 -->|Verifies| n165
+  n191 -->|In| n211
+  n191 -->|Depends on| n166
   n191 -->|Depends on| n189
   n191 -->|Depends on| n195
-  n191 -->|Depends on| n206
-  n192 -->|Verifies| n166
-  n192 -->|Verifies| n180
-  n192 -->|Verifies| n169
-  n192 -->|Verifies| n185
-  n192 -->|Verifies| n172
-  n192 -->|Verifies| n179
-  n192 -->|Verifies| n173
-  n192 -->|Verifies| n187
-  n192 -->|In| n210
-  n192 -->|Depends on| n169
-  n192 -->|Depends on| n185
-  n192 -->|Depends on| n166
+  n191 -->|Depends on| n207
+  n192 -->|Verifies| n177
+  n192 -->|Verifies| n171
+  n192 -->|Verifies| n183
+  n192 -->|In| n211
+  n192 -->|Depends on| n177
   n192 -->|Depends on| n189
-  n192 -->|Depends on| n194
-  n192 -->|Depends on| n206
-  n196 -->|Chooses| n173
-  n196 -->|In| n210
-  n196 -->|Serves| n149
-  n197 -->|Chooses| n172
-  n197 -->|In| n210
+  n192 -->|Depends on| n196
+  n192 -->|Depends on| n207
+  n193 -->|Verifies| n166
+  n193 -->|Verifies| n180
+  n193 -->|Verifies| n169
+  n193 -->|Verifies| n185
+  n193 -->|Verifies| n172
+  n193 -->|Verifies| n179
+  n193 -->|Verifies| n173
+  n193 -->|Verifies| n187
+  n193 -->|In| n211
+  n193 -->|Depends on| n169
+  n193 -->|Depends on| n185
+  n193 -->|Depends on| n166
+  n193 -->|Depends on| n189
+  n193 -->|Depends on| n195
+  n193 -->|Depends on| n207
+  n197 -->|Chooses| n173
+  n197 -->|In| n211
   n197 -->|Serves| n149
-  n198 -->|Chooses| n164
-  n198 -->|Chooses| n165
-  n198 -->|In| n210
+  n198 -->|Chooses| n172
+  n198 -->|In| n211
   n198 -->|Serves| n149
+  n199 -->|Chooses| n164
+  n199 -->|Chooses| n165
+  n199 -->|In| n211
   n199 -->|Serves| n149
-  n199 -->|Applied by| n200
-  n199 -->|Applied by| n197
-  n199 -->|Applied by| n196
-  n199 -->|Applied by| n209
-  n199 -->|Applied by| n208
-  n199 -->|Applied by| n201
-  n199 -->|Applied by| n198
-  n199 -->|Applied by| n205
-  n199 -->|Applied by| n204
-  n199 -->|Applied by| n207
-  n200 -->|Chooses| n62
-  n200 -->|In| n210
   n200 -->|Serves| n149
-  n201 -->|In| n210
+  n200 -->|Applied by| n201
+  n200 -->|Applied by| n198
+  n200 -->|Applied by| n197
+  n200 -->|Applied by| n210
+  n200 -->|Applied by| n209
+  n200 -->|Applied by| n202
+  n200 -->|Applied by| n199
+  n200 -->|Applied by| n206
+  n200 -->|Applied by| n205
+  n200 -->|Applied by| n208
+  n201 -->|Chooses| n62
+  n201 -->|In| n211
   n201 -->|Serves| n149
-  n202 -->|Verifies| n59
-  n202 -->|Verifies| n63
-  n202 -->|Verifies| n65
-  n202 -->|Verifies| n67
-  n202 -->|Verifies| n62
-  n202 -->|In| n210
-  n202 -->|Depends on| n59
-  n202 -->|Depends on| n63
-  n202 -->|Depends on| n65
-  n202 -->|Depends on| n67
-  n202 -->|Depends on| n61
-  n202 -->|Depends on| n193
-  n202 -->|Depends on| n206
-  n204 -->|Chooses| n183
-  n204 -->|In| n210
-  n204 -->|Serves| n150
-  n205 -->|Chooses| n171
-  n205 -->|In| n210
+  n202 -->|In| n211
+  n202 -->|Serves| n149
+  n203 -->|Verifies| n59
+  n203 -->|Verifies| n63
+  n203 -->|Verifies| n65
+  n203 -->|Verifies| n67
+  n203 -->|Verifies| n62
+  n203 -->|In| n211
+  n203 -->|Depends on| n59
+  n203 -->|Depends on| n63
+  n203 -->|Depends on| n65
+  n203 -->|Depends on| n67
+  n203 -->|Depends on| n61
+  n203 -->|Depends on| n194
+  n203 -->|Depends on| n207
+  n205 -->|Chooses| n183
+  n205 -->|In| n211
   n205 -->|Serves| n150
-  n206 -->|Written in| n68
-  n207 -->|Chooses| n141
-  n207 -->|In| n210
-  n207 -->|Serves| n150
-  n208 -->|Chooses| n187
-  n208 -->|In| n210
-  n208 -->|Serves| n149
-  n209 -->|Chooses| n179
-  n209 -->|In| n210
+  n206 -->|Chooses| n171
+  n206 -->|In| n211
+  n206 -->|Serves| n150
+  n207 -->|Written in| n68
+  n208 -->|Chooses| n141
+  n208 -->|In| n211
+  n208 -->|Serves| n150
+  n209 -->|Chooses| n187
+  n209 -->|In| n211
   n209 -->|Serves| n149
-  n211 -->|Verifies| n21
-  n211 -->|In| n210
-  n211 -->|Depends on| n21
-  n211 -->|Depends on| n189
-  n211 -->|Depends on| n138
-  n211 -->|Depends on| n44
-  n211 -->|Depends on| n206
-  n212 -->|Verifies| n131
-  n212 -->|Verifies| n141
-  n212 -->|In| n210
-  n212 -->|Depends on| n131
-  n212 -->|Depends on| n203
-  n212 -->|Depends on| n134
-  n212 -->|Depends on| n43
+  n210 -->|Chooses| n179
+  n210 -->|In| n211
+  n210 -->|Serves| n149
+  n212 -->|Verifies| n21
+  n212 -->|In| n211
+  n212 -->|Depends on| n21
+  n212 -->|Depends on| n189
   n212 -->|Depends on| n138
-  n212 -->|Depends on| n206
-  n213 -->|Serves| n149
-  n214 -->|Serves| n149
+  n212 -->|Depends on| n44
+  n212 -->|Depends on| n207
+  n213 -->|Verifies| n131
+  n213 -->|Verifies| n141
+  n213 -->|In| n211
+  n213 -->|Depends on| n131
+  n213 -->|Depends on| n204
+  n213 -->|Depends on| n134
+  n213 -->|Depends on| n43
+  n213 -->|Depends on| n138
+  n213 -->|Depends on| n207
+  n214 -->|Verifies| n166
+  n214 -->|Verifies| n180
+  n214 -->|Verifies| n169
+  n214 -->|Verifies| n185
+  n214 -->|Verifies| n177
+  n214 -->|Verifies| n172
+  n214 -->|Verifies| n179
+  n214 -->|Verifies| n171
+  n214 -->|Verifies| n173
+  n214 -->|Verifies| n187
+  n214 -->|Verifies| n183
+  n214 -->|Verifies| n21
+  n214 -->|In| n211
+  n214 -->|Depends on| n169
+  n214 -->|Depends on| n185
+  n214 -->|Depends on| n177
+  n214 -->|Depends on| n166
+  n214 -->|Depends on| n21
+  n214 -->|Depends on| n190
+  n214 -->|Depends on| n189
+  n214 -->|Depends on| n1
+  n214 -->|Depends on| n92
+  n214 -->|Depends on| n138
+  n214 -->|Depends on| n44
+  n214 -->|Depends on| n207
   n215 -->|Serves| n149
-  n215 -->|Applied by| n217
-  n216 -->|Ships| n223
-  n216 -->|Follows the policy| n224
-  n217 -->|In| n228
-  n218 -->|Serves| n149
-  n220 -->|Runs elsewhere| n216
-  n220 -->|Its writer's settings| n219
-  n221 -->|Serves| n149
-  n222 -->|Ships| n220
-  n224 -->|Its obligations| n213
-  n224 -->|Its obligations| n221
-  n224 -->|Its obligations| n214
-  n224 -->|Its obligations| n218
-  n226 -->|Serves| n149
-  n227 -->|Chooses| n62
-  n227 -->|Chooses| n172
-  n227 -->|Chooses| n173
-  n227 -->|Chooses| n179
-  n227 -->|Chooses| n187
-  n227 -->|Chooses| n171
-  n227 -->|Chooses| n183
-  n227 -->|Chooses| n164
-  n227 -->|Chooses| n165
-  n227 -->|Chooses| n141
-  n227 -->|Chooses| n123
-  n227 -->|In| n228
+  n216 -->|Serves| n149
+  n217 -->|Serves| n149
+  n217 -->|Applied by| n219
+  n218 -->|Ships| n225
+  n218 -->|Follows the policy| n226
+  n219 -->|In| n230
+  n220 -->|Serves| n149
+  n222 -->|Runs elsewhere| n218
+  n222 -->|Its writer's settings| n221
+  n223 -->|Serves| n149
+  n224 -->|Ships| n222
+  n226 -->|Its obligations| n215
+  n226 -->|Its obligations| n223
+  n226 -->|Its obligations| n216
+  n226 -->|Its obligations| n220
+  n228 -->|Serves| n149
   n229 -->|Chooses| n62
-  n229 -->|Chooses| n19
-  n229 -->|Chooses| n18
-  n229 -->|Chooses| n17
-  n229 -->|Chooses| n14
-  n229 -->|Chooses| n16
-  n229 -->|Chooses| n15
-  n229 -->|Takes| n34
-  n229 -->|In| n225
-  n230 -->|Serves| n149
-  n230 -->|Applied by| n227
-  n230 -->|Applied by| n229
-  n232 -->|Defined by| n239
-  n232 -->|Depends on| n239
-  n233 -->|Defined by| n239
-  n233 -->|Depends on| n239
-  n233 -->|Depends on| n235
-  n233 -->|Depends on| n237
-  n234 -->|Defined by| n239
-  n234 -->|Depends on| n239
-  n235 -->|Defined by| n239
-  n235 -->|Depends on| n239
+  n229 -->|Chooses| n172
+  n229 -->|Chooses| n173
+  n229 -->|Chooses| n179
+  n229 -->|Chooses| n187
+  n229 -->|Chooses| n171
+  n229 -->|Chooses| n183
+  n229 -->|Chooses| n164
+  n229 -->|Chooses| n165
+  n229 -->|Chooses| n141
+  n229 -->|Chooses| n123
+  n229 -->|In| n230
+  n231 -->|Chooses| n62
+  n231 -->|Chooses| n19
+  n231 -->|Chooses| n18
+  n231 -->|Chooses| n17
+  n231 -->|Chooses| n14
+  n231 -->|Chooses| n16
+  n231 -->|Chooses| n15
+  n231 -->|Takes| n34
+  n231 -->|In| n227
+  n232 -->|Serves| n149
+  n232 -->|Applied by| n229
+  n232 -->|Applied by| n231
+  n234 -->|Defined by| n241
+  n234 -->|Depends on| n241
+  n235 -->|Defined by| n241
+  n235 -->|Depends on| n241
   n235 -->|Depends on| n237
-  n236 -->|Defined by| n239
-  n236 -->|Depends on| n239
-  n236 -->|Depends on| n231
-  n238 -->|Defined by| n239
-  n238 -->|Depends on| n239
-  n240 -->|Defined by| n239
-  n240 -->|Depends on| n239
-  n240 -->|Depends on| n231
+  n235 -->|Depends on| n239
+  n236 -->|Defined by| n241
+  n236 -->|Depends on| n241
+  n237 -->|Defined by| n241
+  n237 -->|Depends on| n241
+  n237 -->|Depends on| n239
+  n238 -->|Defined by| n241
+  n238 -->|Depends on| n241
+  n238 -->|Depends on| n233
+  n240 -->|Defined by| n241
+  n240 -->|Depends on| n241
+  n242 -->|Defined by| n241
+  n242 -->|Depends on| n241
+  n242 -->|Depends on| n233
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
