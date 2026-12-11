@@ -87,9 +87,11 @@ Tells whether a reservation is already cancelled, and records a cancellation wit
 |---|---|---|
 | [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](../../../libs/access/docs/scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](../../../libs/access/docs/scenarios.md#ProviderUnroled) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
@@ -139,9 +141,11 @@ The current time.
 |---|---|---|
 | [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](../../../libs/access/docs/scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](../../../libs/access/docs/scenarios.md#ProviderUnroled) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
@@ -191,9 +195,11 @@ Serves entry points on a port.
 |---|---|---|
 | [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](../../../libs/access/docs/scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](../../../libs/access/docs/scenarios.md#ProviderUnroled) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
@@ -243,9 +249,11 @@ Refunds a driver. One call per idempotency key.
 |---|---|---|
 | [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](../../../libs/access/docs/scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](../../../libs/access/docs/scenarios.md#ProviderUnroled) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
@@ -295,9 +303,11 @@ The calls made to the provider. It exists only where the provider is simulated.
 |---|---|---|
 | [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](../../../libs/access/docs/scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](../../../libs/access/docs/scenarios.md#ProviderUnroled) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |
@@ -346,9 +356,11 @@ Finds a reservation by its identifier.
 |---|---|---|
 | [Deny unless permit](../../../libs/access/docs/scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](../../../libs/access/docs/scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](../../../libs/access/docs/scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](../../../libs/access/docs/scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](../../../libs/access/docs/scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](../../../libs/access/docs/scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](../../../libs/access/docs/scenarios.md#ProviderUnroled) | none | — |
 | [Test](../../../libs/access/docs/scenarios.md#Test) | none | — |
 | [Browser](../../../libs/access/docs/taken.md#Browser) | none | — |
 | [Local](../../../libs/access/docs/taken.md#Local) | none | — |

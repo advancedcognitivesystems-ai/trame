@@ -189,6 +189,7 @@ A version of the commands, for the projects that import it: shipped by trame rel
 |---|---|---|
 | [The commands of every project](#TheLibrary) | **unknown** | shipped |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | **held** | [Its code verified](#CodeVerified), for [Build](commands.md#Build) |
+| [Compared and differed by hand](scenarios.md#ComparedByHand) | **held** | [Its code verified](#CodeVerified), for [Two builds compared](commands.md#BuildComparison) |
 | [After a build, nothing changes](scenarios.md#PlanAfterTheSameBuild) | **held** | [Its code verified](#CodeVerified), for [Two builds compared](commands.md#BuildComparison) |
 | [A plan says what a build would change](scenarios.md#PlanSaysWhatChanges) | **held** | [Its code verified](#CodeVerified), for [Two builds compared](commands.md#BuildComparison) |
 | [What the scenarios run, measured](scenarios.md#CoverageOfTheSmallProject) | **held** | [Its code verified](#CodeVerified), for [Coverage](commands.md#Coverage) |

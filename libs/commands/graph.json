@@ -44,9 +44,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 12 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (n.result as { derived?: { node: string }[] } | undefined)?.derived (src/code/comparison.ts:53, never run), e.from === n.id (src/code/comparison.ts:54, never run), n.diagnostics (src/code/comparison.ts:60, never the way at line 60), b.diagnostics (src/code/comparison.ts:61, never the way at line 61), x.fields || x.result (src/code/comparison.ts:80, never the way not written), !hasIssue.has(key(i)) (src/code/comparison.ts:86, never the way at line 86), i.node === undefined (src/code/comparison.ts:89, never run), touched.has(s) (src/code/comparison.ts:93, never run), o.get(s) (src/code/comparison.ts:93, never run), nodes.get(id)?.title (src/code/comparison.ts:101, never the way at line 101), i.node === undefined (src/code/comparison.ts:103, never run), nodes.get(id)?.title (src/code/comparison.ts:117, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Commands",
@@ -167,9 +165,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/dev.ts:20, never the way at line 20), asked === undefined || asked === true (src/code/dev.ts:22, never the way at line 22), url === service.events (src/code/dev.ts:113, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.DevDebounce",
@@ -239,9 +235,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:12, never the way at line 12), given?.file (src/code/export.ts:16, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ExportedForItsDay",
@@ -318,9 +312,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 11 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: next.nodes.find((n) => n.ref === ref)?.title ?? prev.nodes.find((n) => n.ref === ref)?.title (src/code/differences.ts:19, never the way at line 19), !before.has(r) (src/code/differences.ts:25, never the way at line 25), r in prev.state.statuses && old !== s (src/code/differences.ts:30, never the way at line 31), old (src/code/differences.ts:32, never run), s (src/code/differences.ts:33, never run), !oldIssues.has(i.key) (src/code/differences.ts:40, never the way at line 40), i.owner (src/code/differences.ts:40, never run), !newIssues.has(i.key) (src/code/differences.ts:43, never the way at line 43), !o (src/code/differences.ts:49, never run), o.outcome !== r.outcome || o.applied.join() !== r.applied.join() (src/code/differences.ts:50, never run), r.outcome === ResolutionOutcome.contested (src/code/differences.ts:53, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.Plan",
@@ -445,9 +437,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body?.arguments (src/code/view.ts:10, never the way at line 10), view (src/code/view.ts:12, never the way at line 12)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.ViewRefused",
@@ -466,9 +456,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: a.refused (src/code/view-refused.ts:15, never the way at line 18, 19, never the way not written), a.view (src/code/view-refused.ts:18, never run), a.asked (src/code/view-refused.ts:18, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "commands.WordsLanguage",
@@ -828,7 +816,7 @@
       "id": "scenarios.BuildWritesTheDocuments",
       "kind": "scenario",
       "title": "A build writes the documents and the graph",
-      "source": "src/scenarios.ts:488",
+      "source": "src/scenarios.ts:570",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -861,6 +849,40 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ComparedByHand",
+      "kind": "scenario",
+      "title": "Compared and differed by hand",
+      "source": "src/scenarios.ts:676",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "comparison": "commands.BuildComparison",
+          "differences": "commands.PayloadDifferences",
+          "refused": "commands.ViewRefused",
+          "written": "scenarios.HandWritten",
+          "counts": "std/algebra.Counts",
+          "checks": "scenarios.ScenarioWords"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Two builds compared: a node added without a title named by its reference, a node changed in its fields, issues resolved on the graph and on a node kept but not on a node removed, and each shipment whose obligations are touched, one of them removed",
+          "status": "passed"
+        },
+        {
+          "name": "Two payloads differ in their statuses (to and from none), the issues raised (with or without an owner) and resolved, and the overlaps new or settled otherwise, titled as either knows them",
+          "status": "passed"
+        },
+        {
+          "name": "A node, a module or a view that does not apply is refused in the commands' words, even without what was asked",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "Compiled by the engine that plays them",
@@ -879,7 +901,7 @@
       "id": "scenarios.CoverageOfTheSmallProject",
       "kind": "scenario",
       "title": "What the scenarios run, measured",
-      "source": "src/scenarios.ts:576",
+      "source": "src/scenarios.ts:659",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -909,7 +931,7 @@
       "id": "scenarios.DevServesThePage",
       "kind": "scenario",
       "title": "trame dev serves the page",
-      "source": "src/scenarios.ts:436",
+      "source": "src/scenarios.ts:515",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -925,7 +947,9 @@
           "http": "std/web.Http",
           "exit": "std/system.ExitStatus",
           "counts": "std/algebra.Counts",
-          "checks": "scenarios.ScenarioWords"
+          "checks": "scenarios.ScenarioWords",
+          "written": "scenarios.HandWritten",
+          "devPort": "commands.DevPort"
         },
         "body": "(function)"
       },
@@ -949,6 +973,10 @@
         {
           "name": "trame dev says where it listens, what it watches, and when it compiled",
           "status": "passed"
+        },
+        {
+          "name": "trame dev without its line listens on its own port, and answers nothing it does not serve",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -957,7 +985,7 @@
       "id": "scenarios.DocumentsAsFiles",
       "kind": "binding",
       "title": "Files in Markdown, the terminal in text",
-      "source": "src/scenarios.ts:224",
+      "source": "src/scenarios.ts:230",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -969,7 +997,7 @@
       "id": "scenarios.DocumentsLanguage",
       "kind": "binding",
       "title": "In the language libs/documents decided",
-      "source": "src/scenarios.ts:250",
+      "source": "src/scenarios.ts:256",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -981,7 +1009,7 @@
       "id": "scenarios.FiguresOfTheDocuments",
       "kind": "binding",
       "title": "Figures in Mermaid and in text",
-      "source": "src/scenarios.ts:237",
+      "source": "src/scenarios.ts:243",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -990,10 +1018,315 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.HandWritten",
+      "kind": "decision",
+      "title": "Builds and payloads written by hand",
+      "source": "src/scenarios.ts:422",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "before": {
+            "generated": "2026-11-25",
+            "nodes": [
+              {
+                "id": "m.Ship",
+                "kind": "shipment",
+                "title": "Ship",
+                "status": "held",
+                "result": {
+                  "derived": [
+                    {
+                      "node": "m.Code"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "m.Old",
+                "kind": "shipment",
+                "status": "held"
+              },
+              {
+                "id": "m.Code",
+                "kind": "function",
+                "title": "Code",
+                "status": "held",
+                "fields": {
+                  "a": 1
+                }
+              },
+              {
+                "id": "m.Gone",
+                "kind": "function",
+                "title": "Gone",
+                "status": "held",
+                "diagnostics": [
+                  "a gap"
+                ]
+              },
+              {
+                "id": "m.Kept",
+                "kind": "function",
+                "title": "Kept",
+                "status": "held",
+                "diagnostics": [
+                  "an old issue"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "from": "m.Ship",
+                "to": "m.Code",
+                "kind": "ships"
+              },
+              {
+                "from": "m.Code",
+                "to": "m.Kept",
+                "kind": "deps"
+              }
+            ],
+            "diagnostics": [
+              {
+                "severity": "warning",
+                "what": "a graph's issue"
+              }
+            ]
+          },
+          "now": {
+            "generated": "2026-11-26",
+            "nodes": [
+              {
+                "id": "m.Ship",
+                "kind": "shipment",
+                "title": "Ship",
+                "status": "held",
+                "result": {
+                  "derived": [
+                    {
+                      "node": "m.Code"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "m.Code",
+                "kind": "function",
+                "title": "Code",
+                "status": "held",
+                "fields": {
+                  "a": 2
+                }
+              },
+              {
+                "id": "m.Kept",
+                "kind": "function",
+                "title": "Kept",
+                "status": "held"
+              },
+              {
+                "id": "m.New",
+                "kind": "function",
+                "status": "held"
+              }
+            ],
+            "edges": [
+              {
+                "from": "m.Ship",
+                "to": "m.Code",
+                "kind": "ships"
+              },
+              {
+                "from": "m.Code",
+                "to": "m.Kept",
+                "kind": "deps"
+              }
+            ]
+          },
+          "prev": {
+            "nodes": [
+              {
+                "ref": "m.A",
+                "title": "A"
+              },
+              {
+                "ref": "m.B",
+                "title": "B"
+              }
+            ],
+            "state": {
+              "statuses": {
+                "m.A": "held",
+                "m.B": null,
+                "m.C": "held"
+              },
+              "issues": [
+                {
+                  "key": "k1",
+                  "severity": "warning",
+                  "what": "resolved"
+                },
+                {
+                  "key": "k4",
+                  "severity": "warning",
+                  "what": "stays"
+                }
+              ],
+              "resolutions": [
+                {
+                  "key": "r1",
+                  "target": "m.A",
+                  "paths": [
+                    "value"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                },
+                {
+                  "key": "r2",
+                  "target": "m.A",
+                  "paths": [
+                    "until"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                },
+                {
+                  "key": "r4",
+                  "target": "m.A",
+                  "paths": [
+                    "from"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                }
+              ]
+            }
+          },
+          "next": {
+            "nodes": [
+              {
+                "ref": "m.A",
+                "title": "A"
+              },
+              {
+                "ref": "m.C",
+                "title": "C"
+              }
+            ],
+            "state": {
+              "statuses": {
+                "m.A": null,
+                "m.B": "held",
+                "m.C": "held",
+                "m.D": "held"
+              },
+              "issues": [
+                {
+                  "key": "k2",
+                  "severity": "error",
+                  "what": "raised",
+                  "owner": "ada"
+                },
+                {
+                  "key": "k3",
+                  "severity": "warning",
+                  "what": "raised too"
+                },
+                {
+                  "key": "k4",
+                  "severity": "warning",
+                  "what": "stays"
+                }
+              ],
+              "resolutions": [
+                {
+                  "key": "r1",
+                  "target": "m.A",
+                  "paths": [
+                    "value"
+                  ],
+                  "outcome": "contested",
+                  "applied": []
+                },
+                {
+                  "key": "r2",
+                  "target": "m.A",
+                  "paths": [
+                    "until"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                },
+                {
+                  "key": "r3",
+                  "target": "m.Z",
+                  "paths": [
+                    "value"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.Y"
+                  ]
+                },
+                {
+                  "key": "r4",
+                  "target": "m.A",
+                  "paths": [
+                    "from"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.Y"
+                  ]
+                }
+              ]
+            }
+          },
+          "items": 10,
+          "refusals": [
+            {
+              "refused": "unknown node",
+              "asked": "m.Nothing",
+              "known": []
+            },
+            {
+              "refused": "not applicable",
+              "known": []
+            },
+            {
+              "refused": "not applicable",
+              "view": "impact",
+              "asked": "m.A",
+              "known": []
+            },
+            {
+              "refused": "unknown module",
+              "asked": "nowhere",
+              "known": [
+                "m"
+              ]
+            }
+          ],
+          "file": "elsewhere.html",
+          "unknownPath": "/nothing-served-here"
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.HistoryOfTheSmallProject",
       "kind": "binding",
       "title": "The small project's history, on GitHub",
-      "source": "src/scenarios.ts:348",
+      "source": "src/scenarios.ts:354",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1005,7 +1338,7 @@
       "id": "scenarios.PageAsAProjectMakesIt",
       "kind": "binding",
       "title": "The page, as a project makes it",
-      "source": "src/scenarios.ts:268",
+      "source": "src/scenarios.ts:274",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1017,7 +1350,7 @@
       "id": "scenarios.PageExported",
       "kind": "scenario",
       "title": "A page exported",
-      "source": "src/scenarios.ts:415",
+      "source": "src/scenarios.ts:487",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1029,13 +1362,18 @@
           "sample": "scenarios.PageSample",
           "say": "commands.CommandWords",
           "exit": "std/system.ExitStatus",
-          "checks": "scenarios.ScenarioWords"
+          "checks": "scenarios.ScenarioWords",
+          "written": "scenarios.HandWritten"
         },
         "body": "(function)"
       },
       "result": [
         {
           "name": "An export writes the page, titled by the project, the graph at its day packed in it, a link to where its earlier days are read, and says the day",
+          "status": "passed"
+        },
+        {
+          "name": "A page exported without its line goes where the layout says, and where its line says with one",
           "status": "passed"
         }
       ],
@@ -1045,7 +1383,7 @@
       "id": "scenarios.PageFilesAsOnAMachine",
       "kind": "binding",
       "title": "The page's files and its reading, as on a machine",
-      "source": "src/scenarios.ts:282",
+      "source": "src/scenarios.ts:288",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1057,7 +1395,7 @@
       "id": "scenarios.PageSample",
       "kind": "decision",
       "title": "The small project's page",
-      "source": "src/scenarios.ts:309",
+      "source": "src/scenarios.ts:315",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1085,7 +1423,7 @@
       "id": "scenarios.PayloadOfTheSmallProject",
       "kind": "scenario",
       "title": "A payload of the graph",
-      "source": "src/scenarios.ts:388",
+      "source": "src/scenarios.ts:394",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1119,7 +1457,7 @@
       "id": "scenarios.PlanAfterTheSameBuild",
       "kind": "scenario",
       "title": "After a build, nothing changes",
-      "source": "src/scenarios.ts:183",
+      "source": "src/scenarios.ts:189",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1146,7 +1484,7 @@
       "id": "scenarios.PlanSaysWhatChanges",
       "kind": "scenario",
       "title": "A plan says what a build would change",
-      "source": "src/scenarios.ts:136",
+      "source": "src/scenarios.ts:142",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1178,7 +1516,7 @@
       "id": "scenarios.PlanWithoutABuild",
       "kind": "scenario",
       "title": "Without a build, a plan says so",
-      "source": "src/scenarios.ts:168",
+      "source": "src/scenarios.ts:174",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1203,7 +1541,7 @@
       "id": "scenarios.PlayedOnARealGraph",
       "kind": "adr",
       "title": "A command is played on a real graph",
-      "source": "src/scenarios.ts:207",
+      "source": "src/scenarios.ts:213",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1236,7 +1574,7 @@
       "id": "scenarios.ScenarioViews",
       "kind": "decision",
       "title": "Views the scenarios ask for",
-      "source": "src/scenarios.ts:536",
+      "source": "src/scenarios.ts:618",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1270,7 +1608,7 @@
       "id": "scenarios.ServedFromTheSmallProject",
       "kind": "binding",
       "title": "The small project, served",
-      "source": "src/scenarios.ts:373",
+      "source": "src/scenarios.ts:379",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1307,7 +1645,7 @@
       "id": "scenarios.SmallProjectOnGitHub",
       "kind": "function",
       "title": "Where the small project is on GitHub",
-      "source": "src/scenarios.ts:337",
+      "source": "src/scenarios.ts:343",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1322,7 +1660,7 @@
       "id": "scenarios.SnapshotTaken",
       "kind": "scenario",
       "title": "A snapshot writes the graph in force",
-      "source": "src/scenarios.ts:514",
+      "source": "src/scenarios.ts:596",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1375,7 +1713,7 @@
       "id": "scenarios.TheSmallProjectPlaced",
       "kind": "binding",
       "title": "Where the small project is, on GitHub",
-      "source": "src/scenarios.ts:361",
+      "source": "src/scenarios.ts:367",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1386,7 +1724,7 @@
       "id": "scenarios.TheSmallProjectServed",
       "kind": "implementation",
       "title": "The small project, served",
-      "source": "src/scenarios.ts:327",
+      "source": "src/scenarios.ts:333",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1406,7 +1744,7 @@
       "id": "scenarios.ViewAnswersItsDocument",
       "kind": "scenario",
       "title": "A view answers its document",
-      "source": "src/scenarios.ts:543",
+      "source": "src/scenarios.ts:625",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1428,6 +1766,10 @@
         {
           "name": "A view the engine cannot give (no view of that name, a view of a node without its node) says why, in the commands' words",
           "status": "passed"
+        },
+        {
+          "name": "A view asked without its line is refused",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -1436,7 +1778,7 @@
       "id": "scenarios.WaitingOnTheMachine",
       "kind": "binding",
       "title": "Waiting as a person would",
-      "source": "src/scenarios.ts:295",
+      "source": "src/scenarios.ts:301",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1448,7 +1790,7 @@
       "id": "scenarios.WrittenAsAProjectDoes",
       "kind": "adr",
       "title": "A command writes documents as a project does",
-      "source": "src/scenarios.ts:470",
+      "source": "src/scenarios.ts:552",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1533,6 +1875,11 @@
           {
             "node": "scenarios.BuildWritesTheDocuments",
             "via": "commands.Build",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "scenarios.ComparedByHand",
+            "via": "commands.BuildComparison",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -1644,12 +1991,14 @@
           "packages.StandardLibrary",
           "product.WrittenOnce",
           "scenarios.BuildWritesTheDocuments",
+          "scenarios.ComparedByHand",
           "scenarios.CompiledByTheEngine",
           "scenarios.CoverageOfTheSmallProject",
           "scenarios.DevServesThePage",
           "scenarios.DocumentsAsFiles",
           "scenarios.DocumentsLanguage",
           "scenarios.FiguresOfTheDocuments",
+          "scenarios.HandWritten",
           "scenarios.HistoryOfTheSmallProject",
           "scenarios.PageAsAProjectMakesIt",
           "scenarios.PageExported",
@@ -1811,7 +2160,7 @@
       },
       "result": {
         "path": "src",
-        "code": "fee7b3f9"
+        "code": "f1905048"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -2780,6 +3129,56 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.BuildComparison",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.PayloadDifferences",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.ViewRefused",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.BuildComparison",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.PayloadDifferences",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.ViewRefused",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "scenarios.HandWritten",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "scenarios.ScenarioWords",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.CompiledByTheEngine",
       "to": "std/engine.ProjectCompiledHere",
       "kind": "chooses"
@@ -2952,6 +3351,16 @@
     {
       "from": "scenarios.DevServesThePage",
       "to": "scenarios.ScenarioWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DevServesThePage",
+      "to": "scenarios.HandWritten",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DevServesThePage",
+      "to": "commands.DevPort",
       "kind": "deps"
     },
     {
@@ -3197,6 +3606,11 @@
     {
       "from": "scenarios.PageExported",
       "to": "scenarios.ScenarioWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PageExported",
+      "to": "scenarios.HandWritten",
       "kind": "deps"
     },
     {

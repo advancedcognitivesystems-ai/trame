@@ -60,8 +60,6 @@ Triggered by `POST /support/reservations/:id/cancellation`
 
 - Data: 2
 
-The scenarios run 2 of the 2 branches they measure each way.
-
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `cancellations` ← [Cancellation records](architecture.md#Cancellations) · `payment` ← [Payment provider](architecture.md#Payment) · `leadTime` ← [Lead time of a cancellation](#LeadTime) · `refund` ← [Refund on cancellation](cancellation.md#Refund) · `key` ← [Key of a cancellation's refund](architecture.md#CancellationKey) · `clock` ← [Clock](architecture.md#Clock) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/cancel-reservation.ts` (typescript)
@@ -86,8 +84,6 @@ Triggered by `POST /reservations/:id/cancellation`
 2 branches:
 
 - Data: 2
-
-The scenarios run 2 of the 2 branches they measure each way.
 
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `cancellations` ← [Cancellation records](architecture.md#Cancellations) · `payment` ← [Payment provider](architecture.md#Payment) · `leadTime` ← [Lead time of a cancellation](#LeadTime) · `refund` ← [Refund on cancellation](cancellation.md#Refund) · `key` ← [Key of a cancellation's refund](architecture.md#CancellationKey) · `clock` ← [Clock](architecture.md#Clock) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
@@ -114,8 +110,6 @@ Triggered by `POST /accounts/password`
 
 - Data: 3
 
-The scenarios run 3 of the 3 branches they measure each way.
-
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the administration](messages.md#AdministrationMessages)
 - Body: inline, in the declaration
@@ -139,8 +133,6 @@ Triggered by `POST /roles`
 2 branches:
 
 - Data: 2
-
-The scenarios run 2 of the 2 branches they measure each way.
 
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `roles` ← [Roles](access.md#Roles) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)
@@ -166,8 +158,6 @@ Triggered by `GET /support/reservations/:id`
 
 - Data: 1
 
-The scenarios run 1 of the 1 branch they measure each way.
-
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/read-reservation.ts` (typescript)
@@ -191,8 +181,6 @@ Triggered by `GET /reservations/:id`
 1 branch:
 
 - Data: 1
-
-The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
@@ -222,8 +210,6 @@ Triggered by `GET /stations/reservations/:id`
 
 - Data: 1
 
-The scenarios run 1 of the 1 branch they measure each way.
-
 - Owner: karim
 - Parameters: `reservations` ← [Reservation reading](architecture.md#ReservationReading) · `freeCancellationEnd` ← [End of free cancellation](#FreeCancellationEnd) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of the API](messages.md#ApiMessages)
 - Body: `./code/read-reservation.ts` (typescript)
@@ -249,8 +235,6 @@ Triggered by `POST /sessions`
 
 - Data: 3
 
-The scenarios run 3 of the 3 branches they measure each way.
-
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)
 - Body: inline, in the declaration
@@ -274,8 +258,6 @@ Triggered by `POST /accounts`
 3 branches:
 
 - Data: 3
-
-The scenarios run 3 of the 3 branches they measure each way.
 
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `http` ← [HTTP](../../../std/docs/web.md#Http) · `messages` ← [Messages of access](messages.md#AccessMessages)

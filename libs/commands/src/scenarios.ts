@@ -23,7 +23,7 @@ import { MarkdownSyntax, MermaidDiagrams, PlainTextSyntax, TextFigures, HtmlSynt
 import { SheetsBesideTheLibrary, GzipInBase64, DevService, PageWords } from "#documents/page"
 import { InTheDecidedLanguage } from "#documents/language"
 import { WrittenOnce } from "./product"
-import { Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday, Coverage, RenderedPayload } from "./commands"
+import { DevPort, Plan, BuildComparison, CommandWords, WordsLanguage, Build as BuildCommand, Snapshot, View, ViewRefused, Payload, Export, Dev, PayloadDifferences, SameAsToday, Coverage, RenderedPayload } from "./commands"
 import type { Payload as Compiled, Bundle } from "#trame/kernel"
 import { TerminalText } from "#documents/text"
 import type { Build } from "./code/comparison"
@@ -125,6 +125,12 @@ export const ScenarioWords = catalog({
     devAmends: () => "An amendment the page posts is answered as the engine prepares it",
     devGivesEvidence: () => "Evidence the page gives is answered as the engine records it",
     devSays: () => "trame dev says where it listens, what it watches, and when it compiled",
+    comparedByHand: () => "Two builds compared: a node added without a title named by its reference, a node changed in its fields, issues resolved on the graph and on a node kept but not on a node removed, and each shipment whose obligations are touched, one of them removed",
+    differedByHand: () => "Two payloads differ in their statuses (to and from none), the issues raised (with or without an owner) and resolved, and the overlaps new or settled otherwise, titled as either knows them",
+    refusalsSaid: () => "A node, a module or a view that does not apply is refused in the commands' words, even without what was asked",
+    withoutTheirLine: () => "A view asked without its line is refused",
+    exportedWithoutItsLine: () => "A page exported without its line goes where the layout says, and where its line says with one",
+    devWithoutItsLine: () => "trame dev without its line listens on its own port, and answers nothing it does not serve",
   }),
 })
 
@@ -408,6 +414,72 @@ export const PayloadOfTheSmallProject = scenario({
 })
 
 /**
+ * Builds and payloads written by hand
+ * Two builds as graph.json writes them, and two payloads' nodes and state, written so that what changes between them
+ * is each kind of change a plan and the page say (BuildComparison and PayloadDifferences are pure: what they read is
+ * the shape the engine gives, which the other scenarios play on a real graph).
+ */
+export const HandWritten = decision<{ before: Build; now: Build; prev: unknown; next: unknown; items: number; refusals: unknown[]; file: string; unknownPath: string }>({
+  owner: "trame",
+  value: {
+    before: {
+      generated: "2026-11-25",
+      nodes: [
+        { id: "m.Ship", kind: "shipment", title: "Ship", status: "held", result: { derived: [{ node: "m.Code" }] } },
+        { id: "m.Old", kind: "shipment", status: "held" },
+        { id: "m.Code", kind: "function", title: "Code", status: "held", fields: { a: 1 } },
+        { id: "m.Gone", kind: "function", title: "Gone", status: "held", diagnostics: ["a gap"] },
+        { id: "m.Kept", kind: "function", title: "Kept", status: "held", diagnostics: ["an old issue"] },
+      ],
+      edges: [{ from: "m.Ship", to: "m.Code", kind: "ships" }, { from: "m.Code", to: "m.Kept", kind: "deps" }],
+      diagnostics: [{ severity: "warning", what: "a graph's issue" }],
+    },
+    now: {
+      generated: "2026-11-26",
+      nodes: [
+        { id: "m.Ship", kind: "shipment", title: "Ship", status: "held", result: { derived: [{ node: "m.Code" }] } },
+        { id: "m.Code", kind: "function", title: "Code", status: "held", fields: { a: 2 } },
+        { id: "m.Kept", kind: "function", title: "Kept", status: "held" },
+        { id: "m.New", kind: "function", status: "held" },
+      ],
+      edges: [{ from: "m.Ship", to: "m.Code", kind: "ships" }, { from: "m.Code", to: "m.Kept", kind: "deps" }],
+    },
+    prev: {
+      nodes: [{ ref: "m.A", title: "A" }, { ref: "m.B", title: "B" }],
+      state: {
+        statuses: { "m.A": "held", "m.B": null, "m.C": "held" },
+        issues: [{ key: "k1", severity: "warning", what: "resolved" }, { key: "k4", severity: "warning", what: "stays" }],
+        resolutions: [
+          { key: "r1", target: "m.A", paths: ["value"], outcome: "applied", applied: ["m.X"] },
+          { key: "r2", target: "m.A", paths: ["until"], outcome: "applied", applied: ["m.X"] },
+          { key: "r4", target: "m.A", paths: ["from"], outcome: "applied", applied: ["m.X"] },
+        ],
+      },
+    },
+    next: {
+      nodes: [{ ref: "m.A", title: "A" }, { ref: "m.C", title: "C" }],
+      state: {
+        statuses: { "m.A": null, "m.B": "held", "m.C": "held", "m.D": "held" },
+        issues: [{ key: "k2", severity: "error", what: "raised", owner: "ada" }, { key: "k3", severity: "warning", what: "raised too" }, { key: "k4", severity: "warning", what: "stays" }],
+        resolutions: [
+          { key: "r1", target: "m.A", paths: ["value"], outcome: "contested", applied: [] },
+          { key: "r2", target: "m.A", paths: ["until"], outcome: "applied", applied: ["m.X"] },
+          { key: "r3", target: "m.Z", paths: ["value"], outcome: "applied", applied: ["m.Y"] },
+          { key: "r4", target: "m.A", paths: ["from"], outcome: "applied", applied: ["m.Y"] },
+        ],
+      },
+    },
+    items: 10,
+    refusals: [
+      { refused: "unknown node", asked: "m.Nothing", known: [] }, { refused: "not applicable", known: [] },
+      { refused: "not applicable", view: "impact", asked: "m.A", known: [] }, { refused: "unknown module", asked: "nowhere", known: ["m"] },
+    ],
+    file: "elsewhere.html",
+    unknownPath: "/nothing-served-here",
+  },
+})
+
+/**
  * A page exported
  * The small project exported: the page written where the layout says, titled by the project, carrying its graph at its
  * day, packed, and a link to the place its earlier days are read at; the command says the day and where it went.
@@ -416,14 +488,21 @@ export const PageExported = scenario({
   owner: "trame",
   verifies: [Export, RenderedPayload, TheSmallProjectServed, TheSmallProject, SmallProjectOnGitHub, HistoryOnGitHub, SheetsBesideTheLibrary, GzipInBase64, ReadByTheEngine],
   env: Served,
-  deps: { exported: Export, project: TheProject, kept: FilesKept, words: PageWords, sample: PageSample, say: CommandWords, exit: ExitStatus, checks: ScenarioWords },
-  body: ({ exported, project, kept, words, sample, say, exit, checks }) => async (check) => {
+  deps: {
+    exported: Export, project: TheProject, kept: FilesKept, words: PageWords, sample: PageSample, say: CommandWords, exit: ExitStatus, checks: ScenarioWords,
+    written: HandWritten,
+  },
+  body: ({ exported, project, kept, words, sample, say, exit, checks, written: byHand }) => async (check) => {
     const r = await exported({ params: { command: String() }, body: { args: [] } })
     const { page } = project.layout()
     const compiled = await project.compiled()
     const written = kept.written().get(page) ?? String()
     check(checks.pageExported(), r.status === exit.success && written.includes(words.pageTitle(compiled.title)) && written.includes(sample.history) &&
       JSON.stringify(r.body) === JSON.stringify([say.exported(compiled.today, page)]))
+    const bare = await exported({ params: {} })
+    const elsewhere = await exported({ params: {}, body: { args: [byHand.file], arguments: { file: byHand.file } } })
+    check(checks.exportedWithoutItsLine(), bare.status === exit.success && JSON.stringify(bare.body) === JSON.stringify([say.exported(compiled.today, page)]) &&
+      elsewhere.status === exit.success && kept.written().has(byHand.file))
   },
 })
 
@@ -439,9 +518,9 @@ export const DevServesThePage = scenario({
   env: Served,
   deps: {
     dev: Dev, project: TheProject, server: ServerKept, printed: LinesKept, service: DevService, sample: PageSample, words: PageWords, say: CommandWords,
-    http: Http, exit: ExitStatus, counts: Counts, checks: ScenarioWords,
+    http: Http, exit: ExitStatus, counts: Counts, checks: ScenarioWords, written: HandWritten, devPort: DevPort,
   },
-  body: ({ dev, project, server, printed, service, sample, words, say, http, exit, counts, checks }) => async (check) => {
+  body: ({ dev, project, server, printed, service, sample, words, say, http, exit, counts, checks, written, devPort }) => async (check) => {
     const r = await dev({ params: { command: String() }, body: { args: [], options: { port: sample.port } } })
     const compiled = await project.compiled()
     const [path] = service.page
@@ -459,6 +538,9 @@ export const DevServesThePage = scenario({
     check(checks.devGivesEvidence(), (JSON.parse(given.body()) as { refused?: string }).refused === sample.unrecorded)
     const lines = printed.lines()
     check(checks.devSays(), lines.some((l) => l.includes(say.startup())) && lines.some((l) => l.includes(String(sample.port))) && lines.some((l) => sample.watched.every((w) => l.includes(w))))
+    const bare = await dev({ params: {} })
+    const unserved = server.request(written.unknownPath)
+    check(checks.devWithoutItsLine(), bare.status === exit.success && server.ports().includes(devPort) && unserved.status !== http.ok)
   },
 })
 
@@ -564,6 +646,7 @@ export const ViewAnswersItsDocument = scenario({
     check(checks.viewSaysWhyNot(),
       unknown.status === exit.failure && JSON.stringify(unknown.body) === await saidFor(views.unknown) &&
       lacking.status === exit.failure && JSON.stringify(lacking.body) === await saidFor(ViewName.impact))
+    check(checks.withoutTheirLine(), (await view({ params: {} })).status === exit.failure)
   },
 })
 
@@ -583,5 +666,31 @@ export const CoverageOfTheSmallProject = scenario({
     check(checks.coverageNeedsBy(), refused.status === exit.failure && JSON.stringify(refused.body) === JSON.stringify([say.coverageNeedsBy()]))
     const measured = await coverage({ params: { command: String() }, body: { args: [], options: { by: owner } } })
     check(checks.coverageMeasured(), measured.status === exit.failure && JSON.stringify(measured.body) === JSON.stringify([sample.unrecorded]))
+  },
+})
+
+/**
+ * Compared and differed by hand
+ * The builds and payloads written by hand compared: every kind of change said; every refusal of a view said.
+ */
+export const ComparedByHand = scenario({
+  owner: "trame",
+  verifies: [BuildComparison, PayloadDifferences, ViewRefused],
+  env: Test,
+  deps: { comparison: BuildComparison, differences: PayloadDifferences, refused: ViewRefused, written: HandWritten, counts: Counts, checks: ScenarioWords },
+  body: ({ comparison, differences, refused, written, counts, checks }) => async (check) => {
+    const { before, now } = written
+    const plan = comparison.compare(before, now)
+    const said = comparison.lines(plan, before, now)
+    const shipped = comparison.shipments(plan, before, now)
+    const [added] = plan.added
+    check(checks.comparedByHand(), added !== undefined && said.some((l) => l.includes(added)) && counts.single(plan.changed) &&
+      plan.resolved.length === counts.next(counts.one) && plan.removed.length === counts.next(counts.one) && shipped.length === counts.next(counts.one) &&
+      said.length === plan.added.length + plan.removed.length + plan.statuses.length + plan.changed.length + plan.raised.length + plan.resolved.length)
+    const changes = differences.diffPayloads(written.prev as Compiled, written.next as Compiled)
+    const [list] = changes?.blocks ?? []
+    check(checks.differedByHand(), (list as { items?: unknown[] } | undefined)?.items?.length === written.items && changes?.id === DocumentName.changes)
+    const lines = written.refusals.map((r) => refused(r as Parameters<typeof refused>[0]))
+    check(checks.refusalsSaid(), new Set(lines).size === written.refusals.length && lines.every((l) => counts.any([...l])))
   },
 })

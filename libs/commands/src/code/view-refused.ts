@@ -11,13 +11,17 @@ export interface Deps {
   texts: ProvidedBy<typeof Texts>
 }
 
-const body = ({ say, texts: { empty } }: Deps) => (a: Extract<ViewAnswer, { refused: ViewRefusal }>): string => {
-  switch (a.refused) {
-    case ViewRefusal.unknownView: return say.unknownView(a.asked, a.known)
-    case ViewRefusal.unknownNode: return say.unknownNode(a.asked)
-    case ViewRefusal.notApplicable: return say.viewDoesNotApply(a.view ?? empty, a.asked ?? empty)
-    case ViewRefusal.unknownModule: return say.unknownModule(a.asked, a.known)
+type Refused = Extract<ViewAnswer, { refused: ViewRefusal }>
+
+const body = ({ say, texts: { empty } }: Deps) => {
+  // Each reason, in its words.
+  const said: Record<ViewRefusal, (a: Refused) => string> = {
+    [ViewRefusal.unknownView]: (a) => say.unknownView(a.asked, a.known),
+    [ViewRefusal.unknownNode]: (a) => say.unknownNode(a.asked),
+    [ViewRefusal.notApplicable]: (a) => say.viewDoesNotApply(a.view ?? empty, a.asked ?? empty),
+    [ViewRefusal.unknownModule]: (a) => say.unknownModule(a.asked, a.known),
   }
+  return (a: Refused): string => said[a.refused](a)
 }
 
 export default body

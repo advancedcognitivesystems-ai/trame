@@ -2,13 +2,13 @@
 
 *Every branch of the product's code (each if, conditional expression, switch, logical operator outside a condition and catch), classed by what decides it, as of 11 December 2026. A word of a decision compared is a way of doing chosen inside a body: a strategy hidden there, refused until it is a strategy of a port that a binding chooses. The others are catalogued, the classes the product's scenarios must run both ways first.*
 
-> **70 branches in 12 bodies; 0 strategies hidden**
+> **68 branches in 12 bodies; 0 strategies hidden**
 
 | Class | What decides it | Branches |
 |---|---|---|
 | Word of a decision | A decided value compared with a word: a way of doing chosen inside the body, refused | 0 |
 | Rule | A decided value against what the body receives or is answered: a rule of the product | 0 |
-| Data | What the body receives, or what a port answers with it: the product's data | 49 |
+| Data | What the body receives, or what a port answers with it: the product's data | 47 |
 | Decided | A decided value alone: a flag, a threshold | 0 |
 | Answer | What a port answers alone, or a failure caught | 8 |
 | Own workings | Nothing the graph passes: the body's constants and its own values | 13 |
@@ -21,14 +21,14 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Two builds compared](commands.md#BuildComparison) | 14 | 2 |
+| [Two builds compared](commands.md#BuildComparison) | 13 | 13 |
 | [Coverage](commands.md#Coverage) | 4 | 3 |
-| [Dev](commands.md#Dev) | 7 | 4 |
-| [Export](commands.md#Export) | 2 | 0 |
+| [Dev](commands.md#Dev) | 7 | 7 |
+| [Export](commands.md#Export) | 2 | 2 |
 | [Payload](commands.md#Payload) | 4 | 2 |
-| [What the last change changed](commands.md#PayloadDifferences) | 12 | 1 |
-| [View](commands.md#View) | 3 | 1 |
-| [Why a view gives no document, said](commands.md#ViewRefused) | 3 | 0 |
+| [What the last change changed](commands.md#PayloadDifferences) | 12 | 12 |
+| [View](commands.md#View) | 3 | 3 |
+| [Why a view gives no document, said](commands.md#ViewRefused) | 2 | 2 |
 
 <a id="answer"></a>
 

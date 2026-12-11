@@ -88,9 +88,9 @@ const body = ({ say }: Deps) => {
       ...added, ...removed, ...statuses.map((x) => x.node), ...changed.map((x) => x.node),
       ...[...raised, ...resolved].flatMap((i) => (i.node === undefined ? [] : [i.node])),
     ])
+    // A shipment touched itself, or one of whose obligations is, in either build.
     const owing = [obliged(before), obliged(now)]
-    const shipments = [...new Set(owing.flatMap((o) => [...o.keys()]))]
-      .filter((s) => touched.has(s) || owing.some((o) => [...(o.get(s) ?? [])].some((node) => touched.has(node))))
+    const shipments = [...new Set(owing.flatMap((o) => [...o].filter(([s, nodes]) => touched.has(s) || [...nodes].some((node) => touched.has(node))).map(([s]) => s)))]
       .sort()
     return { since: before.generated, added, removed, statuses, changed, raised, resolved, shipments }
   }

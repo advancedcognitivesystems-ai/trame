@@ -21,10 +21,10 @@ A decided value against what the body receives or is answered: a rule of the pro
 
 | Node | Place | Test | Condition | Decided by | Run by the scenarios |
 |---|---|---|---|---|---|
-| [Refund on cancellation](cancellation.md#Refund) | `src/cancellation.ts:91` | a threshold | `leadTime >= period[r.charger]` | [Free cancellation period](cancellation.md#FreeCancellationPeriod) | both ways |
+| [Refund on cancellation](cancellation.md#Refund) | `src/cancellation.ts:91` | a threshold | `leadTime >= period[r.charger]` | [Free cancellation period](cancellation.md#FreeCancellationPeriod) | not measured |
 | [A day ahead, a full refund](consumer.md#FullRefundAhead) | `src/consumer.ts:35` | a threshold | `leadTime < notice` | [Notice for a full refund](consumer.md#FullRefundNotice) | both ways |
 | [Real payment provider](infra.md#HttpPayment) | `src/code/http-payment.ts:16` | a truth | `!r.ok` | [Payment provider address](infra.md#ProviderUrl) | not measured |
-| [Above their limit](rules.md#AboveTheirLimit) | `src/rules.ts:141` | a truth | `!values.isNumber(limit)` | [The words of who calls](rules.md#CallerWords) | both ways |
+| [Above their limit](rules.md#AboveTheirLimit) | `src/rules.ts:141` | a truth | `!values.isNumber(limit)` | [The words of who calls](rules.md#CallerWords) | not measured |
 
 <a id="business"></a>
 
@@ -34,23 +34,23 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Cancel for a driver](api.md#CancelForADriver) | 2 | 2 |
-| [Cancel a reservation](api.md#CancelReservation) | 2 | 2 |
-| [Change one's password](api.md#ChangePassword) | 3 | 3 |
-| [Grant a role](api.md#GrantByAnAdministrator) | 2 | 2 |
-| [Read any reservation](api.md#ReadAnyReservation) | 1 | 1 |
-| [Read a reservation](api.md#ReadReservation) | 1 | 1 |
-| [Read a reservation at one's station](api.md#ReadStationReservation) | 1 | 1 |
-| [Sign in](api.md#SignIn) | 3 | 3 |
-| [Sign up](api.md#SignUp) | 3 | 3 |
+| [Cancel for a driver](api.md#CancelForADriver) | 2 | 0 |
+| [Cancel a reservation](api.md#CancelReservation) | 2 | 0 |
+| [Change one's password](api.md#ChangePassword) | 3 | 0 |
+| [Grant a role](api.md#GrantByAnAdministrator) | 2 | 0 |
+| [Read any reservation](api.md#ReadAnyReservation) | 1 | 0 |
+| [Read a reservation](api.md#ReadReservation) | 1 | 0 |
+| [Read a reservation at one's station](api.md#ReadStationReservation) | 1 | 0 |
+| [Sign in](api.md#SignIn) | 3 | 0 |
+| [Sign up](api.md#SignUp) | 3 | 0 |
 | [Node HTTP server](infra.md#NodeServer) | 10 | 0 |
-| [Simulated payment provider](infra.md#SimulatedPayment) | 1 | 1 |
-| [An agent's limit, carried](rules.md#LimitOfAnAgent) | 2 | 2 |
-| [A manager of its station](rules.md#ManagerOfItsStation) | 1 | 1 |
-| [Not started yet](rules.md#NotStartedYet) | 1 | 1 |
-| [Grant a role](sdlc.md#GrantRole) | 2 | 2 |
-| [Relate](sdlc.md#Relate) | 2 | 2 |
-| [Set an agent's limit](sdlc.md#SetLimit) | 3 | 3 |
+| [Simulated payment provider](infra.md#SimulatedPayment) | 1 | 0 |
+| [An agent's limit, carried](rules.md#LimitOfAnAgent) | 2 | 0 |
+| [A manager of its station](rules.md#ManagerOfItsStation) | 1 | 0 |
+| [Not started yet](rules.md#NotStartedYet) | 1 | 0 |
+| [Grant a role](sdlc.md#GrantRole) | 2 | 0 |
+| [Relate](sdlc.md#Relate) | 2 | 0 |
+| [Set an agent's limit](sdlc.md#SetLimit) | 3 | 0 |
 
 <a id="answer"></a>
 

@@ -742,6 +742,24 @@
       }
     },
     {
+      "id": "scenarios.ComparedByHand",
+      "kind": "scenario",
+      "title": "Compared and differed by hand",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "comparison": "commands.BuildComparison",
+          "differences": "commands.PayloadDifferences",
+          "refused": "commands.ViewRefused",
+          "written": "scenarios.HandWritten",
+          "counts": "std/algebra.Counts",
+          "checks": "scenarios.ScenarioWords"
+        },
+        "body": "(function)"
+      }
+    },
+    {
       "id": "scenarios.CompiledByTheEngine",
       "kind": "binding",
       "title": "Compiled by the engine that plays them",
@@ -791,7 +809,9 @@
           "http": "std/web.Http",
           "exit": "std/system.ExitStatus",
           "counts": "std/algebra.Counts",
-          "checks": "scenarios.ScenarioWords"
+          "checks": "scenarios.ScenarioWords",
+          "written": "scenarios.HandWritten",
+          "devPort": "commands.DevPort"
         },
         "body": "(function)"
       }
@@ -824,6 +844,309 @@
       "fields": {
         "owner": "trame",
         "context": "Each syntax reaches its figures through a port of its own, chosen apart."
+      }
+    },
+    {
+      "id": "scenarios.HandWritten",
+      "kind": "decision",
+      "title": "Builds and payloads written by hand",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "before": {
+            "generated": "2026-11-25",
+            "nodes": [
+              {
+                "id": "m.Ship",
+                "kind": "shipment",
+                "title": "Ship",
+                "status": "held",
+                "result": {
+                  "derived": [
+                    {
+                      "node": "m.Code"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "m.Old",
+                "kind": "shipment",
+                "status": "held"
+              },
+              {
+                "id": "m.Code",
+                "kind": "function",
+                "title": "Code",
+                "status": "held",
+                "fields": {
+                  "a": 1
+                }
+              },
+              {
+                "id": "m.Gone",
+                "kind": "function",
+                "title": "Gone",
+                "status": "held",
+                "diagnostics": [
+                  "a gap"
+                ]
+              },
+              {
+                "id": "m.Kept",
+                "kind": "function",
+                "title": "Kept",
+                "status": "held",
+                "diagnostics": [
+                  "an old issue"
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "from": "m.Ship",
+                "to": "m.Code",
+                "kind": "ships"
+              },
+              {
+                "from": "m.Code",
+                "to": "m.Kept",
+                "kind": "deps"
+              }
+            ],
+            "diagnostics": [
+              {
+                "severity": "warning",
+                "what": "a graph's issue"
+              }
+            ]
+          },
+          "now": {
+            "generated": "2026-11-26",
+            "nodes": [
+              {
+                "id": "m.Ship",
+                "kind": "shipment",
+                "title": "Ship",
+                "status": "held",
+                "result": {
+                  "derived": [
+                    {
+                      "node": "m.Code"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "m.Code",
+                "kind": "function",
+                "title": "Code",
+                "status": "held",
+                "fields": {
+                  "a": 2
+                }
+              },
+              {
+                "id": "m.Kept",
+                "kind": "function",
+                "title": "Kept",
+                "status": "held"
+              },
+              {
+                "id": "m.New",
+                "kind": "function",
+                "status": "held"
+              }
+            ],
+            "edges": [
+              {
+                "from": "m.Ship",
+                "to": "m.Code",
+                "kind": "ships"
+              },
+              {
+                "from": "m.Code",
+                "to": "m.Kept",
+                "kind": "deps"
+              }
+            ]
+          },
+          "prev": {
+            "nodes": [
+              {
+                "ref": "m.A",
+                "title": "A"
+              },
+              {
+                "ref": "m.B",
+                "title": "B"
+              }
+            ],
+            "state": {
+              "statuses": {
+                "m.A": "held",
+                "m.B": null,
+                "m.C": "held"
+              },
+              "issues": [
+                {
+                  "key": "k1",
+                  "severity": "warning",
+                  "what": "resolved"
+                },
+                {
+                  "key": "k4",
+                  "severity": "warning",
+                  "what": "stays"
+                }
+              ],
+              "resolutions": [
+                {
+                  "key": "r1",
+                  "target": "m.A",
+                  "paths": [
+                    "value"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                },
+                {
+                  "key": "r2",
+                  "target": "m.A",
+                  "paths": [
+                    "until"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                },
+                {
+                  "key": "r4",
+                  "target": "m.A",
+                  "paths": [
+                    "from"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                }
+              ]
+            }
+          },
+          "next": {
+            "nodes": [
+              {
+                "ref": "m.A",
+                "title": "A"
+              },
+              {
+                "ref": "m.C",
+                "title": "C"
+              }
+            ],
+            "state": {
+              "statuses": {
+                "m.A": null,
+                "m.B": "held",
+                "m.C": "held",
+                "m.D": "held"
+              },
+              "issues": [
+                {
+                  "key": "k2",
+                  "severity": "error",
+                  "what": "raised",
+                  "owner": "ada"
+                },
+                {
+                  "key": "k3",
+                  "severity": "warning",
+                  "what": "raised too"
+                },
+                {
+                  "key": "k4",
+                  "severity": "warning",
+                  "what": "stays"
+                }
+              ],
+              "resolutions": [
+                {
+                  "key": "r1",
+                  "target": "m.A",
+                  "paths": [
+                    "value"
+                  ],
+                  "outcome": "contested",
+                  "applied": []
+                },
+                {
+                  "key": "r2",
+                  "target": "m.A",
+                  "paths": [
+                    "until"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.X"
+                  ]
+                },
+                {
+                  "key": "r3",
+                  "target": "m.Z",
+                  "paths": [
+                    "value"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.Y"
+                  ]
+                },
+                {
+                  "key": "r4",
+                  "target": "m.A",
+                  "paths": [
+                    "from"
+                  ],
+                  "outcome": "applied",
+                  "applied": [
+                    "m.Y"
+                  ]
+                }
+              ]
+            }
+          },
+          "items": 10,
+          "refusals": [
+            {
+              "refused": "unknown node",
+              "asked": "m.Nothing",
+              "known": []
+            },
+            {
+              "refused": "not applicable",
+              "known": []
+            },
+            {
+              "refused": "not applicable",
+              "view": "impact",
+              "asked": "m.A",
+              "known": []
+            },
+            {
+              "refused": "unknown module",
+              "asked": "nowhere",
+              "known": [
+                "m"
+              ]
+            }
+          ],
+          "file": "elsewhere.html",
+          "unknownPath": "/nothing-served-here"
+        }
       }
     },
     {
@@ -861,7 +1184,8 @@
           "sample": "scenarios.PageSample",
           "say": "commands.CommandWords",
           "exit": "std/system.ExitStatus",
-          "checks": "scenarios.ScenarioWords"
+          "checks": "scenarios.ScenarioWords",
+          "written": "scenarios.HandWritten"
         },
         "body": "(function)"
       }
@@ -1783,6 +2107,51 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.BuildComparison",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.PayloadDifferences",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.ViewRefused",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.BuildComparison",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.PayloadDifferences",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "commands.ViewRefused",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "scenarios.HandWritten",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComparedByHand",
+      "to": "scenarios.ScenarioWords",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.CompiledByTheEngine",
       "to": "scenarios.Test",
       "kind": "environments"
@@ -1875,6 +2244,16 @@
     {
       "from": "scenarios.DevServesThePage",
       "to": "scenarios.ScenarioWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DevServesThePage",
+      "to": "scenarios.HandWritten",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.DevServesThePage",
+      "to": "commands.DevPort",
       "kind": "deps"
     },
     {
@@ -1995,6 +2374,11 @@
     {
       "from": "scenarios.PageExported",
       "to": "scenarios.ScenarioWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PageExported",
+      "to": "scenarios.HandWritten",
       "kind": "deps"
     },
     {
