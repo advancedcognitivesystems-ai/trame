@@ -1,6 +1,6 @@
 # Snapshot
 
-*The exact state expected on 30 October 2026, without history: the values in force, without the amendments that produced them.*
+*The exact state expected on 11 December 2026, without history: the values in force, without the amendments that produced them.*
 
 ## Trame · Architecture
 
@@ -332,7 +332,7 @@ Function · `TwoWays` · **held**
 
 ### Trame's page, assembled
 
-Architecture decision · `OurPageAssembled` · **unknown**
+Architecture decision · `OurPageAssembled` · **held**
 
 - Decided by: trame
 - Context: The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.
@@ -343,7 +343,7 @@ Architecture decision · `OurPageAssembled` · **unknown**
 
 ### The browser runs the page
 
-Technical choice · `TheBrowserRunsThePage` · **unknown**
+Technical choice · `TheBrowserRunsThePage` · **held**
 
 - Decided by: trame
 - Context: The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere.
@@ -2165,7 +2165,7 @@ Function · `VersionOrder` · **held**
 
 ### Grammar of Bash
 
-Package · `BashGrammar` · **unknown**
+Package · `BashGrammar` · **held**
 
 - Owner: trame
 - Name: tree-sitter-bash
@@ -2353,6 +2353,17 @@ Package · `TypeScriptPackage` · **held**
 - Because: TypeScript 7 is the compiler rewritten in Go: its package no longer gives the JavaScript API the engine reads the declarations with (a program, its type checker, its comments), only an unstable one
 - What it may do: read
 
+### TypeScript 7
+
+Package · `TypeScriptSevenPackage` · **held**
+
+- Owner: trame
+- Name: typescript
+- Version: 7.1.1-rc
+- Installed as: typescript7
+- In the registry: https://www.npmjs.com/package/typescript
+- What it may do: read, process
+
 ### web-tree-sitter
 
 Package · `WebTreeSitterPackage` · **held**
@@ -2365,7 +2376,7 @@ Package · `WebTreeSitterPackage` · **held**
 
 ### Grammar of YAML
 
-Package · `YamlGrammar` · **unknown**
+Package · `YamlGrammar` · **held**
 
 - Owner: trame
 - Name: @tree-sitter-grammars/tree-sitter-yaml
@@ -2532,9 +2543,19 @@ Function · `StoppedClock` · **held**
 - Implements: Clock
 - Depends on: Day of the scenarios, Time of the scenarios
 
+### Checked by TypeScript 7
+
+Implementation · `CheckedByTypeScriptSeven` · **held**
+
+- Owner: trame
+- Parameters: { configuration: std/languages.TypeScriptConfiguration, positions: engine.Positions, file: std/text.TextFile, paths: architecture.Paths }
+- Implements: Type checking
+- Uses: TypeScript 7, Types of Node.js
+- Depends on: Positions, Paths
+
 ### Checked by TypeScript 6
 
-Implementation · `CheckedByTypeScriptSix` · **unknown**
+Implementation · `CheckedByTypeScriptSix`
 
 - Owner: trame
 - Parameters: { ts: architecture.TypeScriptCompiler, positions: engine.Positions, file: std/text.TextFile }
@@ -2760,7 +2781,7 @@ Implementation · `V8Coverage` · **held**
 
 ### tree-sitter in WebAssembly
 
-Implementation · `WebTreeSitter` · **unknown**
+Implementation · `WebTreeSitter` · **held**
 
 - Owner: trame
 - Parameters: { messages: messages.PlatformMessages }
@@ -2782,12 +2803,12 @@ Technical choice · `AmendmentsInPlace` · **held**
 
 ### The TypeScript compiler reads the declarations
 
-Technical choice · `CompilerReadsDeclarations` · **unknown**
+Technical choice · `CompilerReadsDeclarations` · **held**
 
 - Decided by: trame
 - Context: The static analysis needs what only types say: the type argument of a decision, the documentation comment of a declaration, the module a reference points to.
 - Rejected: tree-sitter alone, it sees the syntax, not the types
-- Chooses: TypeScript compiler, Checked by TypeScript 6
+- Chooses: TypeScript compiler
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -2927,7 +2948,7 @@ Technical choice · `RunsKeptOnDisk` · **unknown**
 
 ### tree-sitter reads the bodies
 
-Technical choice · `TreeSitterReads` · **unknown**
+Technical choice · `TreeSitterReads` · **held**
 
 - Decided by: trame
 - Context: Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.
@@ -2945,6 +2966,15 @@ Technical choice · `TsxRuns` · **held**
 - Consequences: The processes the engine starts import the same runner (the decision TypeScriptRunner).
 - Rejected: Compiling with tsc first, one more step, and each generation would keep JavaScript beside its sources; ts-node, slower to start than tsx, which already runs the engine
 - Chooses: tsx loader
+- In: Local, Test
+- Serves: A technology is changed in one node
+
+### Types checked by TypeScript 7
+
+Technical choice · `TypesCheckedOutsideTheEngine` · **held**
+
+- Decided by: trame
+- Chooses: Checked by TypeScript 7
 - In: Local, Test
 - Serves: A technology is changed in one node
 
@@ -3297,6 +3327,17 @@ Architecture decision · `TrameBuildsTrame` · **held**
 - Serves: A specification that runs
 - Applied by: Advance, Accept a candidate, The described engine compiles the example, The graph as before, The laws of the kinds hold
 
+### Types checked by TypeScript 7
+
+Architecture decision · `TypesCheckedByTypeScriptSeven` · **held**
+
+- Decided by: trame
+- Context: Checking the types of Trame's graph took five seconds of TypeScript 6 at each build that changed its code, in the engine's process, which also reads the declarations. TypeScript 7 checks it in under a second, but in a process of its own: each question asked of its checker crosses to it (0.07 ms, against 0.015 ms in the engine's process), and the static reading asks its questions one by one.
+- Consequences: The check is a port of its own (TypeChecking): TypeScript 6's strategy in the engine's process, TypeScript 7's in a process of its own, chosen in Local and Test. The reading stays with TypeScript 6 until it asks its questions together. TypeScript 7 is installed beside TypeScript 6 under a name of its own (typescript7, at its release candidate); it reads the engine's options and files as the project's configuration, which trame manifest writes into tsconfig.json for the editors.
+- Rejected: Everything through TypeScript 7, behind a facade, the reading asks thousands of questions one by one: what the check saves, the crossings would spend; TypeScript 6 for the check, five seconds at each build that changes code; Waiting for TypeScript 7.1's release, its candidate checks Trame's projects as TypeScript 6 does, today; The project's own tsconfig.json, read from the disk, a project compiled in a scenario has none, and a file an editor changed would loosen what the engine checks
+- Serves: A technology is changed in one node
+- Applied by: Type checking, Checked by TypeScript 6, Checked by TypeScript 7, Types checked by TypeScript 7, TypeScript 7
+
 ### An undecided value blocks; it does not crash
 
 Architecture decision · `UndecidedBlocks` · **held**
@@ -3465,7 +3506,7 @@ Release · `G100`
 - Released on: 2026-11-03
 - What changes: C1: trame upgrade moves each package of Trame a project references to the newest version its origin holds, and a reference behind is warned; the manifest keeps the lockfile with what it names (port PackageInstalls, npm first)
 - Fingerprint: 0230ee2457e71187
-- Language: shared
+- Language: own
 - Language archived: edf977f48addb616
 - Releases: Trame on the command line
 - Assembled by: Generation 99
@@ -3479,7 +3520,7 @@ Release · `G101`
 - Released on: 2026-11-04
 - What changes: A library ships its versions through its own graph: trame release ships the version first and freezes nothing while it does not hold (C1)
 - Fingerprint: 61ccef44eb3a4fe9
-- Language: shared
+- Language: own
 - Language archived: 9e3693eedd0bd609
 - Releases: Trame on the command line
 - Assembled by: Generation 100
@@ -3493,7 +3534,7 @@ Release · `G102`
 - Released on: 2026-11-04
 - What changes: Trame on std 0.16.0; the records of a library's releases are not part of what a version holds
 - Fingerprint: 0331f6a9b921c466
-- Language: shared
+- Language: own
 - Language archived: 549bac6ef9c0c701
 - Releases: Trame on the command line
 - Assembled by: Generation 101
@@ -3507,7 +3548,7 @@ Release · `G103`
 - Released on: 2026-11-08
 - What changes: Stages: a shipment waits for those that precede it to ship first the same file, promoted rather than built again (C2)
 - Fingerprint: 587be81cb34e0f66
-- Language: shared
+- Language: own
 - Language archived: a0de014b518441e2
 - Releases: Trame on the command line
 - Assembled by: Generation 102
@@ -3521,7 +3562,7 @@ Release · `G104`
 - Released on: 2026-11-09
 - What changes: A library carries kinds; what a review judges of a row; a deployment keeps what an entity's description is (C3a, C3b)
 - Fingerprint: 89930b21acc7f015
-- Language: shared
+- Language: own
 - Language archived: 9638f5eb088605da
 - Releases: Trame on the command line
 - Assembled by: Generation 103
@@ -3535,7 +3576,7 @@ Release · `G105`
 - Released on: 2026-11-10
 - What changes: an amended body runs amended, assembled too; only a deployment keeps a description; a version's code holds the kinds it writes
 - Fingerprint: b287b518746a2b3f
-- Language: shared
+- Language: own
 - Language archived: 09556b41ea46b0ac
 - Releases: Trame on the command line
 - Assembled by: Generation 104
@@ -3549,7 +3590,7 @@ Release · `G106`
 - Released on: 2026-11-12
 - What changes: a program switches at the dates its graph changes, each period built at startup; an amendment's end is announced
 - Fingerprint: 27c84c5508a06037
-- Language: shared
+- Language: own
 - Language archived: 905de57a97b7019b
 - Releases: Trame on the command line
 - Assembled by: Generation 105
@@ -3563,7 +3604,7 @@ Release · `G107`
 - Released on: 2026-11-18
 - What changes: C6: every entry point says its audience (kind audience, edge for); the reach is derived from the trigger; an audience that does not carry the identity the data it reaches is owned by, or the system called by a person, is an error; the family Identified; a version holds only its own project's nodes
 - Fingerprint: 365787978eff400e
-- Language: shared
+- Language: own
 - Language archived: 8a10289d172e9505
 - Releases: Trame on the command line
 - Assembled by: Generation 106
@@ -3577,7 +3618,7 @@ Release · `G108`
 - Released on: 2026-11-18
 - What changes: D1: a publication freezes, part by part, what the kind of each declaration says people decide (chosen, cited, stated), its code left free; a migration publishes again a form, never a value
 - Fingerprint: 900fc84c2df0bdb5
-- Language: shared
+- Language: own
 - Language archived: f57520d042348d7c
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -3592,7 +3633,7 @@ Release · `G109`
 - Released on: 2026-11-19
 - What changes: D1: the run plan carries the review of a branch, written in Markdown, which a place that reviews a pull request writes against the lock of the branch it merges into
 - Fingerprint: 1044691fc5b09d47
-- Language: shared
+- Language: own
 - Language archived: 48b53a6cd95905bc
 - Releases: Trame on the command line
 - Assembled by: Generation 108
@@ -3619,7 +3660,7 @@ Release · `G110`
 - Released on: 2026-11-19
 - What changes: D1: the run plan says the nodes a file written comes from (the artefact, the decision of its settings, the file that declares them)
 - Fingerprint: ea7f70d71823986b
-- Language: shared
+- Language: own
 - Language archived: b86153ccec9980c7
 - Releases: Trame on the command line
 - Assembled by: Generation 109
@@ -3633,7 +3674,7 @@ Release · `G111`
 - Released on: 2026-11-20
 - What changes: C4, the codes: every problem the language and the engine raise has its code (HoleCode, a vocabulary of the prelude), carried by the holes, the diagnostics and the issues, shown in the documents and the terminal; a law plays that every hole has one
 - Fingerprint: 1d80bb2f140d4091
-- Language: shared
+- Language: own
 - Language archived: 7d8c76a685022809
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -3648,7 +3689,7 @@ Release · `G112`
 - Released on: 2026-11-20
 - What changes: C4, the judgment: a project judges harder than the language, never softer; the engine asks the realization of std's Hardening a binding of the project chooses where its build evaluates (JudgedHarder), keeps the harder severity with the one the language gave, and says when a way would lower one, answers no severity or fails
 - Fingerprint: 46bcf9ff280e1d8a
-- Language: shared
+- Language: own
 - Language archived: 3dbc458ad3bb8f3f
 - Releases: Trame on the command line
 - Assembled by: Generation 111
@@ -3662,7 +3703,7 @@ Release · `G113`
 - Released on: 2026-11-20
 - What changes: C4, the actors: the language holds the kind actor (a person, a team, an agent, a machine; its handle, a team's members, its identities); the compiler checks each owner of the project's nodes against the actors the graph declares, a role its people; trame init declares whoever starts a project
 - Fingerprint: a60ba2b9a14b062d
-- Language: shared
+- Language: own
 - Language archived: b0ead947077d2a4b
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -3677,7 +3718,7 @@ Release · `G114`
 - Released on: 2026-11-21
 - What changes: A project's own name leads to its own sources (in the engine and the manifest): a library it imports may name it, as team names the ci that writes its workflow, so ci imports team instead of declaring the same actors again
 - Fingerprint: f9147dfc45d61df4
-- Language: shared
+- Language: own
 - Language archived: b0ead947077d2a4b
 - Releases: Trame on the command line
 - Assembled by: Generation 113
@@ -3691,7 +3732,7 @@ Release · `G115`
 - Released on: 2026-11-21
 - What changes: C4, on behalf of someone: a role says who may act for one of its people until a day (delegations); trame evidence and trame ship take --for, the evidence theirs and the agent named with it, sealed (through)
 - Fingerprint: b020b81cbbc519f2
-- Language: shared
+- Language: own
 - Language archived: 90ba5b1d790e9acb
 - Releases: Trame on the command line
 - Assembled by: Generation 114
@@ -3705,7 +3746,7 @@ Release · `G116`
 - Released on: 2026-11-21
 - What changes: E3, part 1: trame <name> runs a command of the project (an entry point of a component std's ProgramCommands exposes, assembled for its environment); a name the engine or a view already answers is an error (command-hidden); trame help
 - Fingerprint: 74156ba66627e032
-- Language: shared
+- Language: own
 - Language archived: 448ee554dabc9b98
 - Releases: Trame on the command line
 - Assembled by: Generation 115
@@ -3719,7 +3760,7 @@ Release · `G117`
 - Released on: 2026-11-22
 - What changes: E3, part 2a: a project runs the commands of a library it chooses by a binding (its component assembled for the choice's environment with only those commands); std's pull-request and propagate, taken by Trame and the example
 - Fingerprint: 347b98a909d2510c
-- Language: shared
+- Language: own
 - Language archived: 1f89c7a53ffc47e7
 - Releases: Trame on the command line
 - Assembled by: Generation 116
@@ -3733,7 +3774,7 @@ Release · `G118`
 - Released on: 2026-11-22
 - What changes: E3, part 2b: trame examples [--accept]; the step the next generation deploys is named promote (trame advance becomes Trame's own command); after an upgrade moved the pin, the manifest runs on the engine the project pins now, through the launcher
 - Fingerprint: 182c7edba5fb4066
-- Language: shared
+- Language: own
 - Language archived: 317984c94a100587
 - Releases: Trame on the command line
 - Assembled by: Generation 117
@@ -3747,7 +3788,7 @@ Release · `G119`
 - Released on: 2026-11-24
 - What changes: Commands run in the engine: a program whose exposure is std's CommandsInTheEngine is imported in the engine's process with the engine's modules; a command of the project replaces the engine's of the same name, only init, doctor, help and manifest are kept (E3, part 3)
 - Fingerprint: 9a33b5635b7ae610
-- Language: shared
+- Language: own
 - Language archived: d93ba19ab02eaa48
 - Releases: Trame on the command line
 - Assembled by: Generation 118
@@ -3774,7 +3815,7 @@ Release · `G120`
 - Released on: 2026-11-25
 - What changes: Extension points: a port every realization of one choice answers, in order; trame doctor asks the project's add-ons, trame init repairs a project already there and calls its add-ons (E3, part 3)
 - Fingerprint: 5c1c57f2bb2e666a
-- Language: shared
+- Language: own
 - Language archived: 0b29fd7d79d778bf
 - Releases: Trame on the command line
 - Assembled by: Generation 119
@@ -3788,7 +3829,7 @@ Release · `G121`
 - Released on: 2026-11-25
 - What changes: The language types a realization of an extension point by its one contract (Realizes, RealizedBy): published with the generation, for the projects run from the registry (E3, part 3)
 - Fingerprint: ff10868da2067157
-- Language: shared
+- Language: own
 - Language archived: 896211f06bdb0fd1
 - Releases: Trame on the command line
 - Assembled by: Generation 120
@@ -3802,7 +3843,7 @@ Release · `G122`
 - Released on: 2026-11-25
 - What changes: A check runs a command the engine keeps and verifies the project's add-ons to it; trame doctor's questions are add-ons of the engine's own extension point (E3, part 3)
 - Fingerprint: d5cd96fe091a0108
-- Language: shared
+- Language: own
 - Language archived: 0118572b49b3ed10
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -3817,7 +3858,7 @@ Release · `G123`
 - Released on: 2026-11-25
 - What changes: The engine reads std 0.26.0's table of the platform: Node's versions described, for the questions of the machine (E3, part 3)
 - Fingerprint: 49458fb9c60cfe88
-- Language: shared
+- Language: own
 - Language archived: 0118572b49b3ed10
 - Releases: Trame on the command line
 - Assembled by: Generation 122
@@ -3831,7 +3872,7 @@ Release · `G124`
 - Released on: 2026-11-26
 - What changes: the engine gives its API: the project as the dispatch prepared it, another compiled at a date; it runs while it compiles and while a command runs
 - Fingerprint: 0112be07f77af87b
-- Language: shared
+- Language: own
 - Language archived: 7bde1a1bb4e93030
 - Releases: Trame on the command line
 - Assembled by: Generation 123
@@ -3845,7 +3886,7 @@ Release · `G125`
 - Released on: 2026-11-26
 - What changes: the engine's API names a project by its package and a path in it, refuses a directory that is no project, and keeps nothing beside a project it compiles for a scenario
 - Fingerprint: 302c35a5994d05a6
-- Language: shared
+- Language: own
 - Language archived: 83cab083efe384d2
 - Releases: Trame on the command line
 - Assembled by: Generation 124
@@ -3859,7 +3900,7 @@ Release · `G126`
 - Released on: 2026-11-26
 - What changes: a project that lies in the sources of another keeps its runs beside that other: nothing is written into sources
 - Fingerprint: df7157abba49e884
-- Language: shared
+- Language: own
 - Language archived: 83cab083efe384d2
 - Releases: Trame on the command line
 - Assembled by: Generation 125
@@ -3873,7 +3914,7 @@ Release · `G127`
 - Released on: 2026-11-26
 - What changes: trame ship assembles a library's component for a check, by its reference, with the commands the project chose of it
 - Fingerprint: 40a6114196329fb9
-- Language: shared
+- Language: own
 - Language archived: 83cab083efe384d2
 - Releases: Trame on the command line
 - Assembled by: Generation 126
@@ -3887,7 +3928,7 @@ Release · `G128`
 - Released on: 2026-11-26
 - What changes: the engine's API gives its reader of languages; a language's reader may be a port
 - Fingerprint: 137d864134b2044b
-- Language: shared
+- Language: own
 - Language archived: 059fee84b1865ef7
 - Releases: Trame on the command line
 - Assembled by: Generation 127
@@ -3901,7 +3942,7 @@ Release · `G129`
 - Released on: 2026-11-26
 - What changes: std's languages read by the engine, the documents' language from libs/documents; a project compiled through the API gives the views back
 - Fingerprint: 73e039b544e87476
-- Language: shared
+- Language: own
 - Language archived: 33f89a045e47daa4
 - Releases: Trame on the command line
 - Assembled by: Generation 128
@@ -3928,7 +3969,7 @@ Release · `G130`
 - Released on: 2026-11-27
 - What changes: Every choice backed by an architecture decision of its project (choice-unbacked), which may adopt a library's; the engine's plan and amend compare builds with libs/commands' comparison, the copy gone
 - Fingerprint: 15cd22e74cfcf32d
-- Language: shared
+- Language: own
 - Language archived: 59658b2c5f486d08
 - Releases: Trame on the command line
 - Assembled by: Generation 129
@@ -3942,7 +3983,7 @@ Release · `G131`
 - Released on: 2026-11-27
 - What changes: The renderers come from libs/documents 0.2.0 (one renderer given a syntax, Markdown with Mermaid, the terminal's text, their words and format decisions, the palette); the page gives the library's renderer its syntax; Trame's reference syntax is std's
 - Fingerprint: c7a44d11238f242f
-- Language: shared
+- Language: own
 - Language archived: 59658b2c5f486d08
 - Releases: Trame on the command line
 - Assembled by: Generation 130
@@ -3956,7 +3997,7 @@ Release · `G132`
 - Released on: 2026-11-27
 - What changes: The engine's API gives a compiled project's documents (the views' documents with where each card is) and one view's document or why there is none; the engine's view answers through it
 - Fingerprint: c8ae3abb70c8704d
-- Language: shared
+- Language: own
 - Language archived: c4eba3cff58c1b7b
 - Releases: Trame on the command line
 - Assembled by: Generation 131
@@ -3970,7 +4011,7 @@ Release · `G133`
 - Released on: 2026-11-27
 - What changes: A component that names no environment is offered to other projects: the project that declares it has nowhere to assemble it, and the engine's command of that name answers there
 - Fingerprint: 03060a6259d03b8e
-- Language: shared
+- Language: own
 - Language archived: c4eba3cff58c1b7b
 - Releases: Trame on the command line
 - Assembled by: Generation 132
@@ -3984,7 +4025,7 @@ Release · `G134`
 - Released on: 2026-11-27
 - What changes: A project's command named like a command of the engine it does not keep is asked before a view of that name: libs/commands' snapshot replaces the engine's
 - Fingerprint: a6aa5835fd172aa0
-- Language: shared
+- Language: own
 - Language archived: c4eba3cff58c1b7b
 - Releases: Trame on the command line
 - Assembled by: Generation 133
@@ -3998,7 +4039,7 @@ Release · `G135`
 - Released on: 2026-11-28
 - What changes: trame help <command> presents what a project's command reads on its line; the engine's view writes with the formats chosen on std's AnswerFormats and says a refusal in libs/commands' words; --format is std's option of every command; --at leaves the line forwarded to a project's command
 - Fingerprint: 841d450c9bc4ca2f
-- Language: shared
+- Language: own
 - Language archived: 5c959e9d1badf723
 - Releases: Trame on the command line
 - Assembled by: Generation 134
@@ -4012,7 +4053,7 @@ Release · `G136`
 - Released on: 2026-11-28
 - What changes: The engine's API gives what a page and its commands need: a text read back (readText), a project's documents without those of each node, its payload, the dates a page offers, the project at another date, its title, compiled at each date in a fresh process, watched, amended; the page's program bundled
 - Fingerprint: d3bef5611a8c90e5
-- Language: shared
+- Language: own
 - Language archived: df24f8b6168b2e25
 - Releases: Trame on the command line
 - Assembled by: Generation 135
@@ -4026,7 +4067,7 @@ Release · `G137`
 - Released on: 2026-11-28
 - What changes: The page is libs/documents' (documents 0.5.0): the engine wires the library's page, bundles the program it assembles for Browser from the library's component, makes a page with the engine running; payload, export and dev are libs/commands' (0.5.0), which Trame takes; the engine's own use the library's pieces and std's server and timers; the API says what a project's watch follows and the engine's name; a component whose exposure no environment of its project realizes is offered
 - Fingerprint: 693b28fe1d81a5b9
-- Language: shared
+- Language: own
 - Language archived: f9f3c0209197cb7e
 - Releases: Trame on the command line
 - Assembled by: Generation 136
@@ -4040,7 +4081,7 @@ Release · `G138`
 - Released on: 2026-11-29
 - What changes: TypeScript is std's (std 0.34.0): the language and its syntax elements, which the engine's writer composes its programs with; the page's scripts read back again (documents 0.5.2)
 - Fingerprint: 1cb6f74526bd7f10
-- Language: shared
+- Language: own
 - Language archived: f9f3c0209197cb7e
 - Releases: Trame on the command line
 - Assembled by: Generation 137
@@ -4054,7 +4095,7 @@ Release · `G139`
 - Released on: 2026-11-29
 - What changes: Compositions taken whole: init writes what a project takes; a command dispatched despite errors out of its reach, asked before a view of its name; the page assembled by each project
 - Fingerprint: 65a071ec122ba4b6
-- Language: shared
+- Language: own
 - Language archived: 74f7f96426e79144
 - Releases: Trame on the command line
 - Assembled by: Generation 138
@@ -4082,7 +4123,7 @@ Release · `G140`
 - Released on: 2026-11-29
 - What changes: The engine keeps none of plan, build, snapshot, view, payload, export and dev: every project runs libs/commands'
 - Fingerprint: 9fc8f53a75fb7780
-- Language: shared
+- Language: own
 - Language archived: 74f7f96426e79144
 - Releases: Trame on the command line
 - Assembled by: Generation 139
@@ -4096,7 +4137,7 @@ Release · `G141`
 - Released on: 2026-11-30
 - What changes: An adoption is its owner's evidence, tied to what it adopts; a generation records the libraries it was made with
 - Fingerprint: e89876dc34ea7ce4
-- Language: shared
+- Language: own
 - Language archived: cbbda95ca5e115af
 - Releases: Trame on the command line
 - Assembled by: Generation 140
@@ -4110,7 +4151,7 @@ Release · `G142`
 - Released on: 2026-11-30
 - What changes: One of the team that owns a decision adopts it, a library's team too; no generation freezes a page's program, each project assembles its own
 - Fingerprint: 0122c331c02e4802
-- Language: shared
+- Language: own
 - Language archived: cbbda95ca5e115af
 - Releases: Trame on the command line
 - Assembled by: Generation 141
@@ -4124,7 +4165,7 @@ Release · `G143`
 - Released on: 2026-12-01
 - What changes: The engine reads the judgment library (P4): obligations, rules, effects and the seal from #judgment; Hardening found wherever the project's graph holds it; trame help lines its meanings up
 - Fingerprint: a47d1536f620800b
-- Language: shared
+- Language: own
 - Language archived: a77025c524957559
 - Releases: Trame on the command line
 - Assembled by: Generation 142
@@ -4138,7 +4179,7 @@ Release · `G144`
 - Released on: 2026-12-01
 - What changes: A body's contract (P4): each language says how its driver answers the checks every body owes, the engine keeps what it can and warns on each body for the rest; Terraform's called modules, resources and variable types checked; a dependency passed and never used warned; the grammars of Bash and YAML
 - Fingerprint: 941b6da88c5cb0aa
-- Language: shared
+- Language: own
 - Language archived: c26fd2dff0531a1e
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -4153,7 +4194,7 @@ Release · `G145`
 - Released on: 2026-12-01
 - What changes: trame ship reads back what a writer writes in the language it names (YAML, Bash: std's since 0.36.0) before writing it; Trame on std 0.36.1 and ci 0.9.0
 - Fingerprint: ea41695685b31e27
-- Language: shared
+- Language: own
 - Language archived: c26fd2dff0531a1e
 - Releases: Trame on the command line
 - Assembled by: Generation 144
@@ -4167,7 +4208,7 @@ Release · `G146`
 - Released on: 2026-12-04
 - What changes: The engine's API records evidence a person gives from the page, as trame evidence does; each card says what evidence it takes
 - Fingerprint: 91d9f0f2472f8805
-- Language: shared
+- Language: own
 - Language archived: ea8ac455a5f06264
 - Releases: Trame on the command line
 - Assembled by: Generation 145
@@ -4181,7 +4222,7 @@ Release · `G147`
 - Released on: 2026-12-05
 - What changes: The run plan prepares the machine for what a check that runs trame doctor verifies: Playwright's browser, for the question that asks it
 - Fingerprint: 666e55baecb8f8ef
-- Language: shared
+- Language: own
 - Language archived: ea8ac455a5f06264
 - Releases: Trame on the command line
 - Assembled by: Generation 146
@@ -4195,7 +4236,7 @@ Release · `G148`
 - Released on: 2026-12-05
 - What changes: An artefact written by a writer runs stages after its shipment (thenRuns), each with its own plan; the plan says the option for whom; trame ship checks a delegation of the role for a check it records for someone
 - Fingerprint: 43d6599415f11596
-- Language: shared
+- Language: own
 - Language archived: a4d3a00a3ace66b9
 - Releases: Trame on the command line
 - Assembled by: Generation 147
@@ -4209,7 +4250,7 @@ Release · `G149`
 - Released on: 2026-12-05
 - What changes: The engine's API brings back what a run elsewhere kept: the files of its evidence, the records not held yet, sealed as they were, and the dossiers
 - Fingerprint: 6d84ab871951099e
-- Language: shared
+- Language: own
 - Language archived: 01254cf04a5f24ec
 - Releases: Trame on the command line
 - Assembled by: Generation 148
@@ -4236,7 +4277,7 @@ Release · `G150`
 - Released on: 2026-12-05
 - What changes: trame ship gives a program it runs the person who ships, and whom for, when its line declares --by and --for
 - Fingerprint: 28179197376e6311
-- Language: shared
+- Language: own
 - Language archived: 01254cf04a5f24ec
 - Releases: Trame on the command line
 - Assembled by: Generation 149
@@ -4250,7 +4291,7 @@ Release · `G151`
 - Released on: 2026-12-05
 - What changes: the page's program is found in the library that offers it, as its own graph names it
 - Fingerprint: 8ae303b26796fc27
-- Language: shared
+- Language: own
 - Language archived: 01254cf04a5f24ec
 - Releases: Trame on the command line
 - Assembled by: Generation 150
@@ -4264,7 +4305,7 @@ Release · `G152`
 - Released on: 2026-12-06
 - What changes: a record the project already holds, sealed or from before seals, is left as it is before a record brought back is checked against its seal
 - Fingerprint: cdf91a9f32eb3974
-- Language: shared
+- Language: own
 - Language archived: 01254cf04a5f24ec
 - Releases: Trame on the command line
 - Assembled by: Generation 151
@@ -4278,7 +4319,7 @@ Release · `G153`
 - Released on: 2026-12-06
 - What changes: an audience admits roles; the program asks a component's admission before the body of an entry point whose audience carries an identity, and gives the body the caller (C7)
 - Fingerprint: 5bc1afc069bc481e
-- Language: shared
+- Language: own
 - Language archived: 956ce63cc2ddaed6
 - Releases: Trame on the command line
 - Assembled by: Generation 152
@@ -4292,7 +4333,7 @@ Release · `G154`
 - Released on: 2026-12-07
 - What changes: An entry point's guards: its rules, in their order, each with its effect, built with the program and handed to the admission before the body (C7, part 2)
 - Fingerprint: a6f8d1fa14e81725
-- Language: shared
+- Language: own
 - Language archived: 83b3407bcb9afc0c
 - Releases: Trame on the command line
 - Assembled by: Generation 153
@@ -4306,7 +4347,7 @@ Release · `G155`
 - Released on: 2026-12-08
 - What changes: Every branch of a body classed by what decides it (the check of branches): the word of a decision compared is a strategy hidden in the body, refused (strategy-hidden); a realization reached directly and a choice without its ADR are errors; the view switches catalogues the branches
 - Fingerprint: 1362f55ab2e3364e
-- Language: shared
+- Language: own
 - Language archived: eecd797856b2bdf2
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -4321,7 +4362,7 @@ Release · `G156`
 - Released on: 2026-12-08
 - What changes: What the scenarios run is measured: each branch records where it is reached and where its ways start, a scenario is played inside a measure of the code it runs, and a branch of a rule, data or a decided flag a way of which no scenario took is warned (branch-untested); the platform's table describes Node.js's inspector
 - Fingerprint: 4d1c27ce176b3bea
-- Language: shared
+- Language: own
 - Language archived: 9cd4ba24e3080334
 - Releases: Trame on the command line
 - Assembled by: Generation 155
@@ -4335,7 +4376,7 @@ Release · `G157`
 - Released on: 2026-12-08
 - What changes: V8 measures what the scenarios run: Node.js's inspector counts each block of code, each place found through tsx's source map, measures nesting whole; a rule, a data branch or a decided flag that the scenarios run one way only is warned
 - Fingerprint: b5f60386c6ed6b94
-- Language: shared
+- Language: own
 - Language archived: 9cd4ba24e3080334
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -4350,7 +4391,7 @@ Release · `G158`
 - Released on: 2026-12-09
 - What changes: A build measures nothing: the engine's measure, in a process of its own, says what the scenarios run; recorded as sealed evidence, every build reads it while it speaks of the code as it is, and code no measure speaks of awaits one
 - Fingerprint: fba7bdbdd023c482
-- Language: shared
+- Language: own
 - Language archived: 81bee72845596f1c
 - Accepted differences: differences.diff
 - Releases: Trame on the command line
@@ -4365,7 +4406,7 @@ Release · `G159`
 - Released on: 2026-12-10
 - What changes: A generation ships with what its scenarios run measured: NextGeneration requires CoverageMeasured, and trame ship gives a check's program in the engine the acts a command of the project has, so the measure is recorded
 - Fingerprint: e93aa520e95b30cf
-- Language: shared
+- Language: own
 - Language archived: 81bee72845596f1c
 - Releases: Trame on the command line
 - Assembled by: Generation 158
@@ -4392,7 +4433,7 @@ Release · `G160`
 - Released on: 2026-12-10
 - What changes: A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run
 - Fingerprint: 5facbee554138ff9
-- Language: shared
+- Language: own
 - Language archived: 81bee72845596f1c
 - Releases: Trame on the command line
 - Assembled by: Generation 159
@@ -4410,6 +4451,20 @@ Release · `G161`
 - Language archived: 15f948633a56e165
 - Releases: Trame on the command line
 - Assembled by: Generation 160
+
+### Generation 162
+
+Release · `G162`
+
+- Released by: trame
+- Version: g162
+- Released on: 2026-12-11
+- What changes: B3: types read by their structure (the prelude's TypeShape, given by the static reading), the type check a strategy of its own (TypeChecking, TypeScript 6 first), a package installed under another name (installedAs), the project's tsconfig.json written by trame manifest
+- Fingerprint: e630f9830cb130f5
+- Language: shared
+- Language archived: 1a01498815abefd4
+- Releases: Trame on the command line
+- Assembled by: Generation 161
 
 ### Generation 17
 
@@ -5624,7 +5679,7 @@ Release · `G96`
 - Released on: 2026-11-03
 - What changes: the engine no longer uses the prelude's units (a number of no quantity is written as it is) and reads the language through its real paths; a release holds no manifest; Trame on std 0.14.0
 - Fingerprint: d4c7b4274e8a52a3
-- Language: shared
+- Language: own
 - Language archived: b4ae1cf9bc47d1f7
 - Releases: Trame on the command line
 - Assembled by: Generation 95
@@ -5638,7 +5693,7 @@ Release · `G97`
 - Released on: 2026-11-03
 - What changes: the language has one form: the prelude's units and the rule written as the function itself are gone; older generations that relied on them run on their archived language
 - Fingerprint: f75cc6f9f159b789
-- Language: shared
+- Language: own
 - Language archived: f4872eb1ea3a5e35
 - Releases: Trame on the command line
 - Assembled by: Generation 96
@@ -5652,7 +5707,7 @@ Release · `G98`
 - Released on: 2026-11-03
 - What changes: the files that run a shipment elsewhere read a project's directories by their real paths, and prepare a package where it is installed
 - Fingerprint: 39230ba992ae1fce
-- Language: shared
+- Language: own
 - Language archived: f4872eb1ea3a5e35
 - Releases: Trame on the command line
 - Assembled by: Generation 97
@@ -5666,7 +5721,7 @@ Release · `G99`
 - Released on: 2026-11-03
 - What changes: each program assembled has a launcher, what Node.js runs: it leads the names of packages as the engine does (the language, each library as the project reads it), then runs the program; a library published once runs as a peer wherever its program runs
 - Fingerprint: 0e54a0035869c5d7
-- Language: shared
+- Language: own
 - Language archived: 20b57a86634eb57a
 - Releases: Trame on the command line
 - Assembled by: Generation 98
@@ -5842,6 +5897,13 @@ Decision · `ReckoningData`
 - Decided by: trame
 - Value: { relation: { a: b, b: c, c: a, d: a }, cycleStarts: a, seeds: kind laws, view laws, draws: 20, bounds: { lo: 1, hi: 6 }, reference: { ref: engine.Compiler, module: engine, identifier: Compiler }, library: { module: std/algebra, name: std, own: algebra }, fingerprinted: { value: { a: 1, b: 2 }, reordered: { b: 2, a: 1 }, changed: { a: 1, b: 3 } }, without: { value: { name: Mountain, marks: { title: Feet, label: 1, 2 }, { title: Crown, label: 3, 4 }, shape: { at: 0, 0, rests: feet } }, paths: marks.label, shape.at, left: { name: Mountain, marks: { title: Feet }, { title: Crown }, shape: { rests: feet } } }, place: { file: src/engine.ts, tsLine: 9, line: 10, written: src/engine.ts:10 } }
 
+### A file with a type error
+
+Decision · `TypedSamples`
+
+- Decided by: trame
+- Value: { dir: ../typed, broken: broken.ts, missing: missing.ts }
+
 ### A sample extension point
 
 Port · `SampleAddOns`
@@ -5997,6 +6059,16 @@ Scenario · `KindLaws` · **held**
 - In: Test
 - Depends on: Laws, Compiler, Process, Clock, Messages of the scenarios
 
+### TypeScript 7 checks as TypeScript 6 does
+
+Scenario · `TypesCheckedAsTypeScriptSixChecks` · **held**
+
+- Owner: trame
+- Parameters: { check: architecture.TypeChecking, six: platform.CheckedByTypeScriptSix, options: engine.TypeScriptOptions, samples: scenarios.TypedSamples, currentProcess: architecture.Process, paths: architecture.Paths, counts: std/algebra.Counts, messages: messages.ScenarioMessages }
+- Verifies: Checked by TypeScript 6, Checked by TypeScript 7
+- In: Test
+- Depends on: Type checking, Checked by TypeScript 6, Options of the static reading, A file with a type error, Process, Paths, Messages of the scenarios
+
 ## Trame · SDLC
 
 ### Who advances, and what changes
@@ -6033,7 +6105,7 @@ Decision · `HowAGenerationAdvances`
 Decision · `MainBranch`
 
 - Decided by: trame
-- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: false }
+- Value: { branch: main, checks: trame, std, ci, data, team, machine, commands, documents, judgment, access, signatures, reservations, poselia, upToDate: false, approvals: 0, method: merge, autoMerge: true, deletesMerged: true, pages: true }
 - Rejected: Squashed, a branch would merge as one commit, and the generations it advances are each a commit; An approval required, the person who opens a pull request with their own account cannot approve it; Up to date with main first, each pull request would merge main into itself again, and run its checks again, whenever another one merged; The check of geometry, geometry runs from the registry of a machine, which a runner of GitHub does not have yet; Pages now, the site that gathers Trame's graph and Poselia's preview is still to be decided
 
 ### The machines Trame runs on
@@ -6057,7 +6129,7 @@ Decision · `PullRequestsOnGitHub`
 Decision · `RepositoryProjects`
 
 - Decided by: trame
-- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
+- Value: { name: trame, dir: ., runners: RunnersWritten, reads: reservations }, { name: std, dir: std, runners: RunnersWritten }, { name: ci, dir: ci, runners: RunnersWritten }, { name: team, dir: libs/team, runners: RunnersWritten }, { name: data, dir: libs/data, runners: RunnersWritten }, { name: machine, dir: libs/machine, runners: RunnersWritten }, { name: judgment, dir: libs/judgment, runners: RunnersWritten }, { name: commands, dir: libs/commands, runners: RunnersWritten }, { name: documents, dir: libs/documents, runners: RunnersWritten }, { name: access, dir: libs/access, runners: RunnersWritten }, { name: signatures, dir: libs/signatures, runners: RunnersWritten }, { name: geometry, dir: libs/geometry }, { name: reservations, dir: examples/reservations, runners: RunnersWritten, scenarios: true }, { name: poselia, dir: apps/poselia, runners: RunnersWritten }
 - Rejected: Found on the disk, by their trame.json, a generation keeps a copy of the example, which is not a project of the repository; In the order they are carried, the order follows from the libraries each one imports; what one reads besides is said
 
 ### The repository left by hand, in the scenario
@@ -6072,7 +6144,7 @@ Decision · `RepositoryScenarioData`
 Decision · `SiteOnGitHub`
 
 - Decided by: trame
-- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, examples/reservations, apps/poselia }
+- Value: { on: { manual: true, branches: main }, runsOn: ubuntu-24.04, node: 22, artefacts: { days: 1 }, runner: github-actions, pages: true, alsoInstalls: std, ci, libs/team, libs/data, libs/machine, libs/judgment, libs/commands, libs/documents, libs/access, libs/signatures, examples/reservations, apps/poselia }
 - Rejected: On a schedule, the site would show main as it was hours before; The site kept as an artefact for days, GitHub serves it once deployed: the artefact is only how it reaches Pages
 
 ### What the repository's site holds
@@ -6417,7 +6489,7 @@ Artefact · `EngineCandidate` · **unknown**
 
 ### The graph page
 
-Artefact · `GraphPage` · **unknown**
+Artefact · `GraphPage` · **held**
 
 - Owner: trame
 - Path: trame-page.html
@@ -6480,14 +6552,14 @@ Check · `CandidateRunsOnTheMachine` · **unknown**
 
 ### What the scenarios run is measured
 
-Check · `CoverageMeasured` · **unknown**
+Check · `CoverageMeasured` · **held**
 
 - Owner: trame
 - Signed by: Trame's maintainers
 
 ### The graph page opens
 
-Check · `GraphPageOpens` · **unknown**
+Check · `GraphPageOpens` · **held**
 
 - Owner: trame
 - Checks: The graph page

@@ -13,7 +13,7 @@ import type {
 import {
   OPEN_KEY, DateRole, FieldType, JsonMark, Openness, RuleState, Severity, Stage, Status, Outcome, Validity, ViewGroup,
   Moment, Origin, ClaimOutcome, ClaimSide, ResolutionOutcome, WireMode, LiteralKind, PipelineStage, ChangeWay,
-  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun, type BranchRan, type TypeShapeKind,
+  PublicationState, type BranchClass, type BranchForm, type BranchTest, type BranchRun, type BranchRan, TypeShapeKind,
 } from "./ir"
 
 export { Hole, patchLeaves, getPath, isFileBody, isNode, isPlain }
@@ -63,8 +63,37 @@ export function unitsOf<Q extends { readonly units: Record<string, number> }>(q:
 
 
 /** The type of the keys of a record, from the text of its TypeScript type: `Tier` for `Record<Tier, Duration>`. */
-export function recordKeyOf(typeText?: string): string | undefined {
-  return typeText ? /^Record<\s*(\w+)/.exec(typeText)?.[1] : undefined
+export function recordKeyOf(shape?: TypeShape): string | undefined {
+  // A record by its structure (B3, since g162): an object written by a name with two arguments, its key and its value,
+  // each member (or what it holds under any key) of the value's shape. Its key is named by its alias, or its primitive.
+  const [key, value] = shape?.alias?.args ?? []
+  if (!shape || shape.kind !== TypeShapeKind.object || !key || !value) return undefined
+  const held = [...Object.values(shape.members ?? {}), ...(shape.index ? [shape.index] : [])]
+  return held.length && held.every((m) => sameShape(m, value)) ? key.alias?.name ?? key.name : undefined
+}
+
+/**
+ * Whether two types have the same structure (B3, since g162), whatever names they are written by: the same kind, the
+ * same primitive, literal or name where reading stopped, the same members (and which may be left out), the same
+ * parameters and answer; a union or an intersection in any order.
+ */
+export function sameShape(a: TypeShape, b: TypeShape): boolean {
+  return canonicalShape(a) === canonicalShape(b)
+}
+
+/** A type's structure as one text, its names aside, a union's and an intersection's parts in order. */
+function canonicalShape(s: TypeShape): string {
+  const parts = (xs: readonly TypeShape[] | undefined) => (xs ?? []).map(canonicalShape)
+  const unordered = s.kind === TypeShapeKind.union || s.kind === TypeShapeKind.intersection
+  return JSON.stringify([
+    s.kind, s.name ?? null,
+    unordered ? parts(s.of).sort() : parts(s.of),
+    Object.keys(s.members ?? {}).sort().map((k) => [k, canonicalShape((s.members ?? {})[k])]),
+    [...(s.optional ?? [])].sort(),
+    s.index ? canonicalShape(s.index) : null,
+    parts(s.params),
+    s.returns ? canonicalShape(s.returns) : null,
+  ])
 }
 
 // Undecided values, removals -------------------------------------------------

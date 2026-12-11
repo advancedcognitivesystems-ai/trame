@@ -1,7 +1,7 @@
 import {
   defineKind, field, optional, edge, optionalEdge, hole, doc, keysOf, edgesOf, Status, Outcome, Hole, KindName, EdgeName, ArtifactField, ChangeWay,
   type AnyNode, type Node, type Provides, type HasDeps, type Provided, type FileBody, type Constant, type Values, type Declares,
-  type Graph, type View, HoleCode,
+  type Graph, type View, HoleCode, sameShape, type TypeShape,
 } from "../trame/kernel"
 import { acceptance } from "./acceptance"
 import { keepsItsRules } from "./dataset"
@@ -177,6 +177,15 @@ function lookAlikes(self: View, g: Graph): View[] {
   const mine = self.decl?.signature
   const applied = (v: View) => g.from(v).in(EdgeName.applies).exists()
   if (!mine || mine.decides || self.library !== undefined || applied(self)) return []
+  // By their structure (B3, since g162), whatever names they are written by, in any order; by their text before.
+  const { counts } = g.lib
+  const alikeShapes = (a: readonly TypeShape[], b: readonly TypeShape[]) => {
+    const rest = [...b]
+    return a.length === b.length && a.every((x) => {
+      const i = rest.findIndex((y) => sameShape(x, y))
+      return i >= counts.zero && !!rest.splice(i, counts.one).length
+    })
+  }
   const sorted = (xs: readonly string[]) => [...xs].sort()
   const alike = (a: readonly string[], b: readonly string[]) => a.length === b.length && sorted(a).join() === sorted(b).join()
   const parents = (v: View) => g.from(v).out(EdgeName.refines).nodes().map((p) => p.ref)
@@ -185,7 +194,9 @@ function lookAlikes(self: View, g: Graph): View[] {
   return g.all(KindName.requirement).nodes().filter((o) => {
     const theirs = o.decl?.signature
     return o.ref !== self.ref && o.library === undefined && theirs !== undefined && !theirs.decides && !applied(o)
-      && theirs.returns === mine.returns && alike(theirs.params, mine.params)
+      && (theirs.shapes && mine.shapes
+        ? sameShape(theirs.shapes.returns, mine.shapes.returns) && alikeShapes(theirs.shapes.params, mine.shapes.params)
+        : theirs.returns === mine.returns && alike(theirs.params, mine.params))
       && parents(o).some((p) => above.includes(p)) && !linked(self, o) && !linked(o, self)
   })
 }

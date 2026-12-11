@@ -4,15 +4,38 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
-    "esModuleInterop": true,
     "noEmit": true,
     "skipLibCheck": true,
     "types": [
       "node"
     ],
     "paths": {
+      "#ci/*": [
+        "./ci/releases/0.13.0/src/*"
+      ],
+      "#commands/*": [
+        "./libs/commands/releases/0.9.0/src/*"
+      ],
+      "#documents/*": [
+        "./libs/documents/releases/0.8.0/src/*"
+      ],
+      "#judgment/*": [
+        "./libs/judgment/releases/0.5.0/src/*"
+      ],
+      "#machine/*": [
+        "./libs/machine/releases/0.1.1/src/*"
+      ],
+      "#signatures/*": [
+        "./libs/signatures/releases/0.2.0/src/*"
+      ],
+      "#std/*": [
+        "./std/releases/0.47.0/src/*"
+      ],
+      "#team/*": [
+        "./libs/team/releases/0.1.0/src/*"
+      ],
       "#trame/kernel": [
-        "./trame/kernel.ts"
+        "./trame/kernel"
       ],
       "#trame/kinds/*": [
         "./kinds/*"
@@ -20,10 +43,10 @@
     }
   },
   "include": [
-    "trame",
+    "src",
     "kinds",
     "views",
     "engine-views",
-    "src"
+    "trame"
   ]
 }

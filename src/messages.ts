@@ -694,6 +694,8 @@ export const ScenarioMessages = catalog({
     const plural = plurals(language.tag)
     return {
     typeScriptAcceptsTheExample: () => "TypeScript accepts the example",
+    typesCheckedAlike: () => "TypeScript 7 finds the error of a file as TypeScript 6 finds it: the same words, the same file, the same line",
+    missingFileSaid: () => "A file that is not there is an error with no line, for TypeScript 7 as for TypeScript 6",
     exampleNodes: (nodes: number, scenarios: number) => `The example has ${plural(nodes, { one: "node", other: "nodes" })}, ${plural(scenarios, { one: "scenario", other: "scenarios" })} among them`,
     noErrorInTheExample: () => "No error in the example",
     exampleScenariosHold: () => "The scenarios of the example hold",

@@ -14,7 +14,7 @@ import { EngineFingerprint, KeptRunsScope, ProjectRuns, Positions } from "./engi
 import { PageLoading } from "#std/platform"
 import { PackageSources, PackageOrigins, type PackageSource } from "#std/tooling"
 import { Http } from "#std/web"
-import { TsxPackage, TypeScriptPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
+import { TsxPackage, TypeScriptPackage, TypeScriptSevenPackage, NodeTypes, WebTreeSitterPackage, TypeScriptGrammar, HtmlGrammar, CssGrammar, BashGrammar, YamlGrammar, EsbuildPackage, NpmLockfile } from "./packages"
 import { ExitStatus, NodeArguments, NodeCli, NodeEvents, Posix, NpmCli, NodeModuleSpecifiers, NodeEncodings, NpmManifest } from "#std/system"
 import { Iso8601 } from "#std/measures"
 import { UnifiedDiff, TextFile } from "#std/text"
@@ -23,7 +23,7 @@ import { Punctuation } from "#documents/language"
 import { PlatformMessages } from "./messages"
 import { Counts, Sequences, Texts, ValueTypes } from "#std/algebra"
 import { TrameCommands, TrameEnvironment, Layout, LanguageNames, KeptCommands } from "./conventions"
-import { TypeScript } from "#std/languages"
+import { TypeScript, TypeScriptConfiguration } from "#std/languages"
 import { Adapter, AbstractFactory, Strategy, Plugin } from "#std/patterns"
 import { ReplaceableTechnology } from "./product"
 
@@ -116,6 +116,20 @@ export const CheckedByTypeScriptSix = implementation({
   owner: "trame", implements: [TypeChecking],
   deps: { ts: TypeScriptCompiler, positions: Positions, file: TextFile },
   body: code.file("./code/platform/checked-by-typescript-six.ts"),
+})
+
+/**
+ * Checked by TypeScript 7
+ * The program the files make, read with the options the engine decides, checked by TypeScript 7 (the compiler rewritten
+ * in Go) in a process of its own: the options and the files given as the project's configuration, served in place of
+ * its tsconfig.json and written nowhere, the project opened, then its errors, each with its first line of text and its
+ * place. A process for each check: what it read is read again at the next.
+ */
+export const CheckedByTypeScriptSeven = implementation({
+  owner: "trame", implements: [TypeChecking],
+  packages: [TypeScriptSevenPackage, NodeTypes],
+  deps: { configuration: TypeScriptConfiguration, positions: Positions, file: TextFile, paths: Paths },
+  body: code.file("./code/platform/checked-by-typescript-seven.ts"),
 })
 
 /**
@@ -534,12 +548,24 @@ export const TsxRuns = binding({
  */
 export const CompilerReadsDeclarations = binding({
   owner: "trame",
-  chooses: [RealTypeScript, CheckedByTypeScriptSix],
+  chooses: [RealTypeScript],
   environments: [Local, Test],
   follows: [Adapter],
   serves: [ReplaceableTechnology],
   context: "The static analysis needs what only types say: the type argument of a decision, the documentation comment of a declaration, the module a reference points to.",
   rejected: { "tree-sitter alone": "it sees the syntax, not the types" },
+})
+
+/**
+ * Types checked by TypeScript 7
+ * The errors of each project's program, as TypeScript 7 finds them in a process of its own (B3).
+ */
+export const TypesCheckedOutsideTheEngine = binding({
+  owner: "trame",
+  chooses: [CheckedByTypeScriptSeven],
+  environments: [Local, Test],
+  follows: [Adapter],
+  serves: [ReplaceableTechnology],
 })
 
 /**

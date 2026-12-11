@@ -143,6 +143,8 @@ interface PackageInput {
   owner: string
   /** Its name in the registry. */
   packageName: string
+  /** The name it is installed under, beside another version of the same package (npm's alias, since g162). */
+  installedAs?: string
   /** The version the project installs, as its lockfile says. */
   version: string
   /** Its page in the registry. */

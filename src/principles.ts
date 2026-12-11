@@ -2,7 +2,7 @@
 
 import { adr } from "../kinds/adr"
 import { ExecutableSpecification, SingleSource, ReplaceableTechnology, WrittenOnce, StrategiesOfTheirDomain } from "./product"
-import { Prelude, TypeScriptCompiler, TrameCli, RenderingWithoutGraph, OnlyCommandsWrite, KnownEffects } from "./architecture"
+import { Prelude, TypeScriptCompiler, TypeChecking, TrameCli, RenderingWithoutGraph, OnlyCommandsWrite, KnownEffects } from "./architecture"
 import { PreludeApi, FrozenApi, DocComment } from "./conventions"
 import { StaticAnalysis, Project, Compiler, Wiring, GraphApi, Laws, Views, CompilationApi, MachineOutputs, Lock, Assembly, PayloadBuilder, References, Fingerprints } from "./engine"
 import { LibraryOfAModule, ReleaseIsSettled, LibraryReleaseNames } from "./libraries"
@@ -18,7 +18,9 @@ import { AcceptCandidate } from "./generations"
 import {
   NodePlatform, NodeMachine, InMemoryScenarios, EsbuildBundles, TreeSitterReads, TsxRuns, CompilerReadsDeclarations, EngineFilesBesideCode, PackagesByOrigin,
   PackagesByTheirOrigin, FilesInMemoryOverTheDisk, RunsByWhatTheyRead, RunsKeptInTheProcess, RunsKeptOnDisk, AmendmentsInPlace,
+  CheckedByTypeScriptSix, CheckedByTypeScriptSeven, TypesCheckedOutsideTheEngine,
 } from "./platform"
+import { TypeScriptSevenPackage } from "./packages"
 import { EngineQuestions } from "./doctor"
 import { DocumentsInOurLanguage } from "./documents"
 import { StdLanguagesRead } from "./syntax"
@@ -541,6 +543,25 @@ export const RunsKept = adr({
   },
   serves: [ExecutableSpecification],
   appliedBy: [RunsByWhatTheyRead, RunsKeptOnDisk, RunsKeptInTheProcess],
+})
+
+/**
+ * Types checked by TypeScript 7
+ * The errors of a project's program are found by TypeScript 7, the compiler rewritten in Go, in a process of its own;
+ * the declarations are still read by TypeScript 6, in the engine's process (B3).
+ */
+export const TypesCheckedByTypeScriptSeven = adr({
+  owner: "trame",
+  context: "Checking the types of Trame's graph took five seconds of TypeScript 6 at each build that changed its code, in the engine's process, which also reads the declarations. TypeScript 7 checks it in under a second, but in a process of its own: each question asked of its checker crosses to it (0.07 ms, against 0.015 ms in the engine's process), and the static reading asks its questions one by one.",
+  consequences: "The check is a port of its own (TypeChecking): TypeScript 6's strategy in the engine's process, TypeScript 7's in a process of its own, chosen in Local and Test. The reading stays with TypeScript 6 until it asks its questions together. TypeScript 7 is installed beside TypeScript 6 under a name of its own (typescript7, at its release candidate); it reads the engine's options and files as the project's configuration, which trame manifest writes into tsconfig.json for the editors.",
+  rejected: {
+    "Everything through TypeScript 7, behind a facade": "the reading asks thousands of questions one by one: what the check saves, the crossings would spend",
+    "TypeScript 6 for the check": "five seconds at each build that changes code",
+    "Waiting for TypeScript 7.1's release": "its candidate checks Trame's projects as TypeScript 6 does, today",
+    "The project's own tsconfig.json, read from the disk": "a project compiled in a scenario has none, and a file an editor changed would loosen what the engine checks",
+  },
+  serves: [ReplaceableTechnology],
+  appliedBy: [TypeChecking, CheckedByTypeScriptSix, CheckedByTypeScriptSeven, TypesCheckedOutsideTheEngine, TypeScriptSevenPackage],
 })
 
 /**
