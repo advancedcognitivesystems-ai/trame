@@ -5368,10 +5368,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "libs/judgment/releases/0.5.0"
+        "at": "libs/judgment/releases/0.6.0"
       }
     },
     {

@@ -34,8 +34,6 @@ A candidate becomes the next generation only if its second assembly builds Trame
 
 - Data: 1
 
-The scenarios run 1 of the 1 branch they measure each way.
-
 - Owner: trame
 - Refines: [A specification that runs](product.md#ExecutableSpecification)
 - Used by: [Advance](commands.md#Advance)

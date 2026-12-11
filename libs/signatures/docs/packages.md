@@ -76,14 +76,14 @@ The documents' renderers and page, which the library takes.
 The families of obligations a version of the library proves.
 
 - Name: `judgment`
-- Version: `0.5.0`
+- Version: `0.6.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: No report yet: trame audit asks the registry
 - Latest version: No report yet: trame audit asks the registry
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../judgment/releases/0.5.0`
+- Its path: `../judgment/releases/0.6.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)

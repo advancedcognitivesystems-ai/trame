@@ -2265,10 +2265,10 @@ Package · `Judgment`
 
 - Owner: trame
 - Name: judgment
-- Version: 0.5.0
+- Version: 0.6.0
 - How it joins the graph: library
 - Where it comes from: path
-- Its path: libs/judgment/releases/0.5.0
+- Its path: libs/judgment/releases/0.6.0
 - Serves: A single source of truth
 
 ### The questions of the machine

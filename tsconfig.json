@@ -20,7 +20,7 @@
         "./libs/documents/releases/0.8.0/src/*"
       ],
       "#judgment/*": [
-        "./libs/judgment/releases/0.5.0/src/*"
+        "./libs/judgment/releases/0.6.0/src/*"
       ],
       "#machine/*": [
         "./libs/machine/releases/0.1.1/src/*"
