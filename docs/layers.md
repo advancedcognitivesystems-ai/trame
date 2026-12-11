@@ -1,6 +1,6 @@
 # Layers
 
-*The graph in force on 30 October 2026, ordered by distance to the goals.*
+*The graph in force on 11 December 2026, ordered by distance to the goals.*
 
 ```mermaid
 flowchart TB
@@ -53,8 +53,8 @@ flowchart TB
     n43["What a dependency brings a branch<br/><small>Decision</small>"]:::neutral
   end
   subgraph browser["Trame · The page in a browser"]
-    n44["Trame's page, assembled<br/><small>Architecture decision</small>"]:::unknown
-    n45["The browser runs the page<br/><small>Technical choice</small>"]:::unknown
+    n44["Trame's page, assembled<br/><small>Architecture decision</small>"]:::held
+    n45["The browser runs the page<br/><small>Technical choice</small>"]:::held
   end
   subgraph command-scenarios["Trame · Scenarios of the commands"]
     n46["An adoption recorded<br/><small>Scenario</small>"]:::held
@@ -280,7 +280,7 @@ flowchart TB
     n244["Words of the views<br/><small>Message catalog</small>"]:::neutral
   end
   subgraph packages["Trame · Packages"]
-    n245["Grammar of Bash<br/><small>Package</small>"]:::unknown
+    n245["Grammar of Bash<br/><small>Package</small>"]:::held
     n246["The library of continuous integration<br/><small>Package</small>"]:::neutral
     n247["Grammar of CSS<br/><small>Package</small>"]:::held
     n248["The renderers of documents<br/><small>Package</small>"]:::neutral
@@ -299,10 +299,10 @@ flowchart TB
     n261["tsx<br/><small>Package</small>"]:::held
     n262["Grammar of TypeScript<br/><small>Package</small>"]:::held
     n263["TypeScript<br/><small>Package</small>"]:::held
-    n264["TypeScript 7<br/><small>Package</small>"]:::unknown
+    n264["TypeScript 7<br/><small>Package</small>"]:::held
     n265["Order of versions<br/><small>Function</small>"]:::held
     n266["web-tree-sitter<br/><small>Package</small>"]:::held
-    n267["Grammar of YAML<br/><small>Package</small>"]:::unknown
+    n267["Grammar of YAML<br/><small>Package</small>"]:::held
   end
   subgraph page["Trame · The page"]
     n268["Bundle of the page<br/><small>Decision</small>"]:::neutral
@@ -312,12 +312,12 @@ flowchart TB
   end
   subgraph platform["Trame · Platform"]
     n272["Amendments go in the sources<br/><small>Technical choice</small>"]:::held
-    n273["Checked by TypeScript 7<br/><small>Implementation</small>"]:::unknown
+    n273["Checked by TypeScript 7<br/><small>Implementation</small>"]:::held
     n274["Checked by TypeScript 6<br/><small>Implementation</small>"]:::neutral
     n275["The TypeScript compiler reads the declarations<br/><small>Technical choice</small>"]:::held
-    n276["System files, for reading<br/><small>Implementation</small>"]:::unknown
-    n277["Trees on disk<br/><small>Implementation</small>"]:::unknown
-    n278["System files, for writing<br/><small>Implementation</small>"]:::unknown
+    n276["System files, for reading<br/><small>Implementation</small>"]:::held
+    n277["Trees on disk<br/><small>Implementation</small>"]:::held
+    n278["System files, for writing<br/><small>Implementation</small>"]:::held
     n279["Each origin its source<br/><small>Technical choice</small>"]:::held
     n280["Where the engine's own files are<br/><small>Decision</small>"]:::neutral
     n281["The engine's own files sit beside its code<br/><small>Technical choice</small>"]:::held
@@ -339,16 +339,16 @@ flowchart TB
     n297["Terminal in memory<br/><small>Function</small>"]:::held
     n298["Command line<br/><small>Implementation</small>"]:::held
     n299["SHA-256 hashes<br/><small>Implementation</small>"]:::held
-    n300["On a machine, Node.js reads, writes and runs<br/><small>Technical choice</small>"]:::unknown
+    n300["On a machine, Node.js reads, writes and runs<br/><small>Technical choice</small>"]:::held
     n301["Node paths<br/><small>Implementation</small>"]:::held
     n302["NodePlatform<br/><small>Technical choice</small>"]:::held
-    n303["Node process<br/><small>Implementation</small>"]:::unknown
-    n304["Node programs<br/><small>Implementation</small>"]:::unknown
-    n305["Node terminal<br/><small>Implementation</small>"]:::unknown
+    n303["Node process<br/><small>Implementation</small>"]:::held
+    n304["Node programs<br/><small>Implementation</small>"]:::held
+    n305["Node terminal<br/><small>Implementation</small>"]:::held
     n306["No installer in test<br/><small>Implementation</small>"]:::held
     n307["No registry in test<br/><small>Function</small>"]:::held
-    n308["npm installs<br/><small>Implementation</small>"]:::unknown
-    n309["npm's reports<br/><small>Implementation</small>"]:::unknown
+    n308["npm installs<br/><small>Implementation</small>"]:::held
+    n309["npm's reports<br/><small>Implementation</small>"]:::held
     n310["The sources of the origins are chosen<br/><small>Architecture decision</small>"]:::held
     n311["The sources of each origin<br/><small>Port</small>"]:::neutral
     n312["Packages by their origin<br/><small>Implementation</small>"]:::held
@@ -358,20 +358,20 @@ flowchart TB
     n316["A run is kept while what it reads is as it was<br/><small>Technical choice</small>"]:::held
     n317["Runs kept in the process<br/><small>Implementation</small>"]:::held
     n318["In the scenarios, runs are kept in the process<br/><small>Technical choice</small>"]:::held
-    n319["On a machine, runs are kept on disk<br/><small>Technical choice</small>"]:::unknown
-    n320["Runs kept on disk<br/><small>Implementation</small>"]:::unknown
+    n319["On a machine, runs are kept on disk<br/><small>Technical choice</small>"]:::held
+    n320["Runs kept on disk<br/><small>Implementation</small>"]:::held
     n321["Stopped clock<br/><small>Function</small>"]:::held
-    n322["System clock<br/><small>Implementation</small>"]:::unknown
+    n322["System clock<br/><small>Implementation</small>"]:::held
     n323["Day of the scenarios<br/><small>Decision</small>"]:::neutral
     n324["Time of the scenarios<br/><small>Decision</small>"]:::neutral
     n325["Trame's prelude<br/><small>Implementation</small>"]:::held
-    n326["tree-sitter reads the bodies<br/><small>Technical choice</small>"]:::unknown
+    n326["tree-sitter reads the bodies<br/><small>Technical choice</small>"]:::held
     n327["tsx loader<br/><small>Implementation</small>"]:::held
     n328["tsx runs TypeScript<br/><small>Technical choice</small>"]:::held
-    n329["Types checked by TypeScript 7<br/><small>Technical choice</small>"]:::unknown
+    n329["Types checked by TypeScript 7<br/><small>Technical choice</small>"]:::held
     n330["Runner of TypeScript<br/><small>Decision</small>"]:::neutral
     n331["V8's coverage<br/><small>Implementation</small>"]:::held
-    n332["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::unknown
+    n332["tree-sitter in WebAssembly<br/><small>Implementation</small>"]:::held
   end
   subgraph principles["Trame · Principles"]
     n333["Who acts is declared<br/><small>Architecture decision</small>"]:::held
@@ -403,13 +403,13 @@ flowchart TB
     n359["The prelude: the runtime of the language<br/><small>Architecture decision</small>"]:::held
     n360["A project chooses the parts it publishes<br/><small>Architecture decision</small>"]:::held
     n361["A rule's cases are measured<br/><small>Architecture decision</small>"]:::held
-    n362["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::unknown
+    n362["A run is kept while what it reads is as it was<br/><small>Architecture decision</small>"]:::held
     n363["A scenario decides for itself<br/><small>Architecture decision</small>"]:::held
     n364["Trame's SDLC runs with std's tooling<br/><small>Architecture decision</small>"]:::unknown
-    n365["A version ships through the graph<br/><small>Architecture decision</small>"]:::unknown
+    n365["A version ships through the graph<br/><small>Architecture decision</small>"]:::held
     n366["A technology is chosen in one node<br/><small>Architecture decision</small>"]:::unknown
     n367["Trame builds Trame<br/><small>Architecture decision</small>"]:::held
-    n368["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::unknown
+    n368["Types checked by TypeScript 7<br/><small>Architecture decision</small>"]:::held
     n369["An undecided value blocks; it does not crash<br/><small>Architecture decision</small>"]:::held
     n370["Without evidence, a status is unknown<br/><small>Architecture decision</small>"]:::held
     n371["Kinds and views: the vocabulary, as reviewed files<br/><small>Architecture decision</small>"]:::held
@@ -504,279 +504,280 @@ flowchart TB
     n456["Generation 162<br/><small>Release</small>"]:::neutral
     n457["Generation 163<br/><small>Release</small>"]:::neutral
     n458["Generation 164<br/><small>Release</small>"]:::neutral
-    n459["Generation 17<br/><small>Release</small>"]:::neutral
-    n460["Generation 18<br/><small>Release</small>"]:::neutral
-    n461["Generation 19<br/><small>Release</small>"]:::neutral
-    n462["Generation 2<br/><small>Release</small>"]:::neutral
-    n463["Generation 20<br/><small>Release</small>"]:::neutral
-    n464["Generation 21<br/><small>Release</small>"]:::neutral
-    n465["Generation 22<br/><small>Release</small>"]:::neutral
-    n466["Generation 23<br/><small>Release</small>"]:::neutral
-    n467["Generation 24<br/><small>Release</small>"]:::neutral
-    n468["Generation 25<br/><small>Release</small>"]:::neutral
-    n469["Generation 26<br/><small>Release</small>"]:::neutral
-    n470["Generation 27<br/><small>Release</small>"]:::neutral
-    n471["Generation 28<br/><small>Release</small>"]:::neutral
-    n472["Generation 29<br/><small>Release</small>"]:::neutral
-    n473["Generation 3<br/><small>Release</small>"]:::neutral
-    n474["Generation 30<br/><small>Release</small>"]:::neutral
-    n475["Generation 31<br/><small>Release</small>"]:::neutral
-    n476["Generation 32<br/><small>Release</small>"]:::neutral
-    n477["Generation 33<br/><small>Release</small>"]:::neutral
-    n478["Generation 34<br/><small>Release</small>"]:::neutral
-    n479["Generation 35<br/><small>Release</small>"]:::neutral
-    n480["Generation 36<br/><small>Release</small>"]:::neutral
-    n481["Generation 37<br/><small>Release</small>"]:::neutral
-    n482["Generation 38<br/><small>Release</small>"]:::neutral
-    n483["Generation 39<br/><small>Release</small>"]:::neutral
-    n484["Generation 4<br/><small>Release</small>"]:::neutral
-    n485["Generation 40<br/><small>Release</small>"]:::neutral
-    n486["Generation 41<br/><small>Release</small>"]:::neutral
-    n487["Generation 42<br/><small>Release</small>"]:::neutral
-    n488["Generation 43<br/><small>Release</small>"]:::neutral
-    n489["Generation 44<br/><small>Release</small>"]:::neutral
-    n490["Generation 45<br/><small>Release</small>"]:::neutral
-    n491["Generation 46<br/><small>Release</small>"]:::neutral
-    n492["Generation 47<br/><small>Release</small>"]:::neutral
-    n493["Generation 48<br/><small>Release</small>"]:::neutral
-    n494["Generation 49<br/><small>Release</small>"]:::neutral
-    n495["Generation 5<br/><small>Release</small>"]:::neutral
-    n496["Generation 50<br/><small>Release</small>"]:::neutral
-    n497["Generation 51<br/><small>Release</small>"]:::neutral
-    n498["Generation 52<br/><small>Release</small>"]:::neutral
-    n499["Generation 53<br/><small>Release</small>"]:::neutral
-    n500["Generation 54<br/><small>Release</small>"]:::neutral
-    n501["Generation 55<br/><small>Release</small>"]:::neutral
-    n502["Generation 56<br/><small>Release</small>"]:::neutral
-    n503["Generation 57<br/><small>Release</small>"]:::neutral
-    n504["Generation 58<br/><small>Release</small>"]:::neutral
-    n505["Generation 59<br/><small>Release</small>"]:::neutral
-    n506["Generation 6<br/><small>Release</small>"]:::neutral
-    n507["Generation 60<br/><small>Release</small>"]:::neutral
-    n508["Generation 61<br/><small>Release</small>"]:::neutral
-    n509["Generation 62<br/><small>Release</small>"]:::neutral
-    n510["Generation 63<br/><small>Release</small>"]:::neutral
-    n511["Generation 64<br/><small>Release</small>"]:::neutral
-    n512["Generation 65<br/><small>Release</small>"]:::neutral
-    n513["Generation 66<br/><small>Release</small>"]:::neutral
-    n514["Generation 67<br/><small>Release</small>"]:::neutral
-    n515["Generation 68<br/><small>Release</small>"]:::neutral
-    n516["Generation 69<br/><small>Release</small>"]:::neutral
-    n517["Generation 7<br/><small>Release</small>"]:::neutral
-    n518["Generation 70<br/><small>Release</small>"]:::neutral
-    n519["Generation 71<br/><small>Release</small>"]:::neutral
-    n520["Generation 72<br/><small>Release</small>"]:::neutral
-    n521["Generation 73<br/><small>Release</small>"]:::neutral
-    n522["Generation 74<br/><small>Release</small>"]:::neutral
-    n523["Generation 75<br/><small>Release</small>"]:::neutral
-    n524["Generation 76<br/><small>Release</small>"]:::neutral
-    n525["Generation 77<br/><small>Release</small>"]:::neutral
-    n526["Generation 78<br/><small>Release</small>"]:::neutral
-    n527["Generation 79<br/><small>Release</small>"]:::neutral
-    n528["Generation 8<br/><small>Release</small>"]:::neutral
-    n529["Generation 80<br/><small>Release</small>"]:::neutral
-    n530["Generation 81<br/><small>Release</small>"]:::neutral
-    n531["Generation 82<br/><small>Release</small>"]:::neutral
-    n532["Generation 83<br/><small>Release</small>"]:::neutral
-    n533["Generation 84<br/><small>Release</small>"]:::neutral
-    n534["Generation 85<br/><small>Release</small>"]:::neutral
-    n535["Generation 86<br/><small>Release</small>"]:::neutral
-    n536["Generation 87<br/><small>Release</small>"]:::neutral
-    n537["Generation 88<br/><small>Release</small>"]:::neutral
-    n538["Generation 89<br/><small>Release</small>"]:::neutral
-    n539["Generation 9<br/><small>Release</small>"]:::neutral
-    n540["Generation 90<br/><small>Release</small>"]:::neutral
-    n541["Generation 91<br/><small>Release</small>"]:::neutral
-    n542["Generation 92<br/><small>Release</small>"]:::neutral
-    n543["Generation 93<br/><small>Release</small>"]:::neutral
-    n544["Generation 94<br/><small>Release</small>"]:::neutral
-    n545["Generation 95<br/><small>Release</small>"]:::neutral
-    n546["Generation 96<br/><small>Release</small>"]:::neutral
-    n547["Generation 97<br/><small>Release</small>"]:::neutral
-    n548["Generation 98<br/><small>Release</small>"]:::neutral
-    n549["Generation 99<br/><small>Release</small>"]:::neutral
+    n459["Generation 165<br/><small>Release</small>"]:::neutral
+    n460["Generation 17<br/><small>Release</small>"]:::neutral
+    n461["Generation 18<br/><small>Release</small>"]:::neutral
+    n462["Generation 19<br/><small>Release</small>"]:::neutral
+    n463["Generation 2<br/><small>Release</small>"]:::neutral
+    n464["Generation 20<br/><small>Release</small>"]:::neutral
+    n465["Generation 21<br/><small>Release</small>"]:::neutral
+    n466["Generation 22<br/><small>Release</small>"]:::neutral
+    n467["Generation 23<br/><small>Release</small>"]:::neutral
+    n468["Generation 24<br/><small>Release</small>"]:::neutral
+    n469["Generation 25<br/><small>Release</small>"]:::neutral
+    n470["Generation 26<br/><small>Release</small>"]:::neutral
+    n471["Generation 27<br/><small>Release</small>"]:::neutral
+    n472["Generation 28<br/><small>Release</small>"]:::neutral
+    n473["Generation 29<br/><small>Release</small>"]:::neutral
+    n474["Generation 3<br/><small>Release</small>"]:::neutral
+    n475["Generation 30<br/><small>Release</small>"]:::neutral
+    n476["Generation 31<br/><small>Release</small>"]:::neutral
+    n477["Generation 32<br/><small>Release</small>"]:::neutral
+    n478["Generation 33<br/><small>Release</small>"]:::neutral
+    n479["Generation 34<br/><small>Release</small>"]:::neutral
+    n480["Generation 35<br/><small>Release</small>"]:::neutral
+    n481["Generation 36<br/><small>Release</small>"]:::neutral
+    n482["Generation 37<br/><small>Release</small>"]:::neutral
+    n483["Generation 38<br/><small>Release</small>"]:::neutral
+    n484["Generation 39<br/><small>Release</small>"]:::neutral
+    n485["Generation 4<br/><small>Release</small>"]:::neutral
+    n486["Generation 40<br/><small>Release</small>"]:::neutral
+    n487["Generation 41<br/><small>Release</small>"]:::neutral
+    n488["Generation 42<br/><small>Release</small>"]:::neutral
+    n489["Generation 43<br/><small>Release</small>"]:::neutral
+    n490["Generation 44<br/><small>Release</small>"]:::neutral
+    n491["Generation 45<br/><small>Release</small>"]:::neutral
+    n492["Generation 46<br/><small>Release</small>"]:::neutral
+    n493["Generation 47<br/><small>Release</small>"]:::neutral
+    n494["Generation 48<br/><small>Release</small>"]:::neutral
+    n495["Generation 49<br/><small>Release</small>"]:::neutral
+    n496["Generation 5<br/><small>Release</small>"]:::neutral
+    n497["Generation 50<br/><small>Release</small>"]:::neutral
+    n498["Generation 51<br/><small>Release</small>"]:::neutral
+    n499["Generation 52<br/><small>Release</small>"]:::neutral
+    n500["Generation 53<br/><small>Release</small>"]:::neutral
+    n501["Generation 54<br/><small>Release</small>"]:::neutral
+    n502["Generation 55<br/><small>Release</small>"]:::neutral
+    n503["Generation 56<br/><small>Release</small>"]:::neutral
+    n504["Generation 57<br/><small>Release</small>"]:::neutral
+    n505["Generation 58<br/><small>Release</small>"]:::neutral
+    n506["Generation 59<br/><small>Release</small>"]:::neutral
+    n507["Generation 6<br/><small>Release</small>"]:::neutral
+    n508["Generation 60<br/><small>Release</small>"]:::neutral
+    n509["Generation 61<br/><small>Release</small>"]:::neutral
+    n510["Generation 62<br/><small>Release</small>"]:::neutral
+    n511["Generation 63<br/><small>Release</small>"]:::neutral
+    n512["Generation 64<br/><small>Release</small>"]:::neutral
+    n513["Generation 65<br/><small>Release</small>"]:::neutral
+    n514["Generation 66<br/><small>Release</small>"]:::neutral
+    n515["Generation 67<br/><small>Release</small>"]:::neutral
+    n516["Generation 68<br/><small>Release</small>"]:::neutral
+    n517["Generation 69<br/><small>Release</small>"]:::neutral
+    n518["Generation 7<br/><small>Release</small>"]:::neutral
+    n519["Generation 70<br/><small>Release</small>"]:::neutral
+    n520["Generation 71<br/><small>Release</small>"]:::neutral
+    n521["Generation 72<br/><small>Release</small>"]:::neutral
+    n522["Generation 73<br/><small>Release</small>"]:::neutral
+    n523["Generation 74<br/><small>Release</small>"]:::neutral
+    n524["Generation 75<br/><small>Release</small>"]:::neutral
+    n525["Generation 76<br/><small>Release</small>"]:::neutral
+    n526["Generation 77<br/><small>Release</small>"]:::neutral
+    n527["Generation 78<br/><small>Release</small>"]:::neutral
+    n528["Generation 79<br/><small>Release</small>"]:::neutral
+    n529["Generation 8<br/><small>Release</small>"]:::neutral
+    n530["Generation 80<br/><small>Release</small>"]:::neutral
+    n531["Generation 81<br/><small>Release</small>"]:::neutral
+    n532["Generation 82<br/><small>Release</small>"]:::neutral
+    n533["Generation 83<br/><small>Release</small>"]:::neutral
+    n534["Generation 84<br/><small>Release</small>"]:::neutral
+    n535["Generation 85<br/><small>Release</small>"]:::neutral
+    n536["Generation 86<br/><small>Release</small>"]:::neutral
+    n537["Generation 87<br/><small>Release</small>"]:::neutral
+    n538["Generation 88<br/><small>Release</small>"]:::neutral
+    n539["Generation 89<br/><small>Release</small>"]:::neutral
+    n540["Generation 9<br/><small>Release</small>"]:::neutral
+    n541["Generation 90<br/><small>Release</small>"]:::neutral
+    n542["Generation 91<br/><small>Release</small>"]:::neutral
+    n543["Generation 92<br/><small>Release</small>"]:::neutral
+    n544["Generation 93<br/><small>Release</small>"]:::neutral
+    n545["Generation 94<br/><small>Release</small>"]:::neutral
+    n546["Generation 95<br/><small>Release</small>"]:::neutral
+    n547["Generation 96<br/><small>Release</small>"]:::neutral
+    n548["Generation 97<br/><small>Release</small>"]:::neutral
+    n549["Generation 98<br/><small>Release</small>"]:::neutral
+    n550["Generation 99<br/><small>Release</small>"]:::neutral
   end
   subgraph rendering["Trame · Rendering"]
-    n550["The formats of a command's documents<br/><small>Technical choice</small>"]:::held
-    n551["Documents in Markdown<br/><small>Technical choice</small>"]:::held
-    n552["Figures in Mermaid<br/><small>Technical choice</small>"]:::held
-    n553["Kinds and views say what; renderers say how<br/><small>Architecture decision</small>"]:::held
-    n554["The page's figures in SVG<br/><small>Technical choice</small>"]:::held
-    n555["The page in HTML<br/><small>Technical choice</small>"]:::held
-    n556["Trame's documents, rendered by the library of documents<br/><small>Architecture decision</small>"]:::held
-    n557["Figures in the terminal, as text<br/><small>Technical choice</small>"]:::held
-    n558["The terminal in plain text<br/><small>Technical choice</small>"]:::held
+    n551["The formats of a command's documents<br/><small>Technical choice</small>"]:::held
+    n552["Documents in Markdown<br/><small>Technical choice</small>"]:::held
+    n553["Figures in Mermaid<br/><small>Technical choice</small>"]:::held
+    n554["Kinds and views say what; renderers say how<br/><small>Architecture decision</small>"]:::held
+    n555["The page's figures in SVG<br/><small>Technical choice</small>"]:::held
+    n556["The page in HTML<br/><small>Technical choice</small>"]:::held
+    n557["Trame's documents, rendered by the library of documents<br/><small>Architecture decision</small>"]:::held
+    n558["Figures in the terminal, as text<br/><small>Technical choice</small>"]:::held
+    n559["The terminal in plain text<br/><small>Technical choice</small>"]:::held
   end
   subgraph scenarios["Trame · Scenarios"]
-    n559["Add-ons, in the order chosen<br/><small>Scenario</small>"]:::held
-    n560["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
-    n561["An entry point for callers to identify, in the example<br/><small>Decision</small>"]:::neutral
-    n562["A body amended runs amended<br/><small>Scenario</small>"]:::held
-    n563["A day an amendment of a body is in force<br/><small>Decision</small>"]:::neutral
-    n564["Each branch classed by what decides it<br/><small>Scenario</small>"]:::held
-    n565["Branches to class<br/><small>Decision</small>"]:::neutral
-    n566["The described engine compiles the example<br/><small>Scenario</small>"]:::held
-    n567["V8 counts each way<br/><small>Scenario</small>"]:::held
-    n568["The documents write in the decided language<br/><small>Scenario</small>"]:::held
-    n569["How the documents write what they show, checked<br/><small>Decision</small>"]:::neutral
-    n570["EngineReckons<br/><small>Scenario</small>"]:::held
-    n571["Shape of the example<br/><small>Decision</small>"]:::neutral
-    n572["C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation<br/><small>Amendment</small>"]:::neutral
-    n573["Expected differences on the example<br/><small>Decision</small>"]:::neutral
-    n574["The names the sample add-ons give, and the order a choice gives them in: the second first.<br/><small>Decision</small>"]:::neutral
-    n575["The first sample add-on<br/><small>Function</small>"]:::held
-    n576["The graph as before<br/><small>Scenario</small>"]:::held
-    n577["An entry point guarded by rules, in the example<br/><small>Decision</small>"]:::neutral
-    n578["C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)<br/><small>Amendment</small>"]:::neutral
-    n579["The rules that guard an entry point are built with it<br/><small>Scenario</small>"]:::held
-    n580["What the scenario of the judgment answers<br/><small>Decision</small>"]:::neutral
-    n581["A project judges harder, never softer<br/><small>Scenario</small>"]:::held
-    n582["The laws of the kinds hold<br/><small>Scenario</small>"]:::held
-    n583["What the engine's reckoning is checked with<br/><small>Decision</small>"]:::neutral
-    n584["A sample extension point<br/><small>Port</small>"]:::neutral
-    n585["The sample add-ons, second first<br/><small>Technical choice</small>"]:::held
-    n586["The second sample add-on<br/><small>Function</small>"]:::held
-    n587["A file with a type error<br/><small>Decision</small>"]:::neutral
-    n588["TypeScript 7 checks as TypeScript 6 does<br/><small>Scenario</small>"]:::held
+    n560["Add-ons, in the order chosen<br/><small>Scenario</small>"]:::held
+    n561["What an audience asks is written before the body<br/><small>Scenario</small>"]:::held
+    n562["An entry point for callers to identify, in the example<br/><small>Decision</small>"]:::neutral
+    n563["A body amended runs amended<br/><small>Scenario</small>"]:::held
+    n564["A day an amendment of a body is in force<br/><small>Decision</small>"]:::neutral
+    n565["Each branch classed by what decides it<br/><small>Scenario</small>"]:::held
+    n566["Branches to class<br/><small>Decision</small>"]:::neutral
+    n567["The described engine compiles the example<br/><small>Scenario</small>"]:::held
+    n568["V8 counts each way<br/><small>Scenario</small>"]:::held
+    n569["The documents write in the decided language<br/><small>Scenario</small>"]:::held
+    n570["How the documents write what they show, checked<br/><small>Decision</small>"]:::neutral
+    n571["EngineReckons<br/><small>Scenario</small>"]:::held
+    n572["Shape of the example<br/><small>Decision</small>"]:::neutral
+    n573["C7: the example plays signing in and being admitted (SignedInDrivers), the rules that guard a reservation<br/><small>Amendment</small>"]:::neutral
+    n574["Expected differences on the example<br/><small>Decision</small>"]:::neutral
+    n575["The names the sample add-ons give, and the order a choice gives them in: the second first.<br/><small>Decision</small>"]:::neutral
+    n576["The first sample add-on<br/><small>Function</small>"]:::held
+    n577["The graph as before<br/><small>Scenario</small>"]:::held
+    n578["An entry point guarded by rules, in the example<br/><small>Decision</small>"]:::neutral
+    n579["C7, the end: the example's support cancels only up to the agent's limit, a third rule that guards (AboveTheirLimit)<br/><small>Amendment</small>"]:::neutral
+    n580["The rules that guard an entry point are built with it<br/><small>Scenario</small>"]:::held
+    n581["What the scenario of the judgment answers<br/><small>Decision</small>"]:::neutral
+    n582["A project judges harder, never softer<br/><small>Scenario</small>"]:::held
+    n583["The laws of the kinds hold<br/><small>Scenario</small>"]:::held
+    n584["What the engine's reckoning is checked with<br/><small>Decision</small>"]:::neutral
+    n585["A sample extension point<br/><small>Port</small>"]:::neutral
+    n586["The sample add-ons, second first<br/><small>Technical choice</small>"]:::held
+    n587["The second sample add-on<br/><small>Function</small>"]:::held
+    n588["A file with a type error<br/><small>Decision</small>"]:::neutral
+    n589["TypeScript 7 checks as TypeScript 6 does<br/><small>Scenario</small>"]:::held
   end
   subgraph sdlc["Trame · SDLC"]
-    n589["Advance<br/><small>Entry point</small>"]:::held
-    n590["A generation advanced in one command<br/><small>Scenario</small>"]:::held
-    n591["Who advances, and what changes<br/><small>Decision</small>"]:::neutral
-    n592["Set the repository's settings<br/><small>Entry point</small>"]:::held
-    n593["The decisions of the architecture hold<br/><small>Obligation</small>"]:::neutral
-    n594["The rules of the architecture hold<br/><small>Obligation</small>"]:::neutral
-    n595["GitHub merges once it holds, asked in a session<br/><small>Technical choice</small>"]:::unknown
-    n596["GitHub merges once it holds, asked by its command line<br/><small>Technical choice</small>"]:::unknown
-    n597["The candidate is checked by programs<br/><small>Obligation</small>"]:::neutral
-    n598["The candidate plays the laws<br/><small>Check</small>"]:::unknown
-    n599["The candidate runs on the machine<br/><small>Check</small>"]:::unknown
-    n600["The commands Trame takes from std<br/><small>Technical choice</small>"]:::held
-    n601["The commands Trame takes from libs/commands<br/><small>Technical choice</small>"]:::unknown
-    n602["What the scenarios run is measured<br/><small>Check</small>"]:::unknown
-    n603["Its callers identified<br/><small>Obligation</small>"]:::neutral
-    n604["The candidate engine<br/><small>Artefact</small>"]:::unknown
-    n605["The packages are safe<br/><small>Obligation</small>"]:::neutral
-    n606["The engine is verified<br/><small>Obligation</small>"]:::neutral
-    n607["How a generation is made<br/><small>Policy</small>"]:::neutral
-    n608["The graph page<br/><small>Artefact</small>"]:::unknown
-    n609["How the graph page is opened<br/><small>Decision</small>"]:::neutral
-    n610["The graph page opens<br/><small>Check</small>"]:::unknown
-    n611["What the scenario of the graph page shows<br/><small>Decision</small>"]:::neutral
-    n612["What the graph page is asked<br/><small>Function</small>"]:::held
-    n613["How a generation advances<br/><small>Decision</small>"]:::neutral
-    n614["Into the main branch<br/><small>Shipment</small>"]:::unknown
-    n615["The keys our people declare are those GitHub publishes<br/><small>Check</small>"]:::unknown
-    n616["The language serves what it says<br/><small>Obligation</small>"]:::neutral
-    n617["The machine has what Trame needs<br/><small>Check</small>"]:::unknown
-    n618["How the repository merges into main<br/><small>Decision</small>"]:::neutral
-    n619["D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)<br/><small>Amendment</small>"]:::neutral
-    n620["C7: libs/access is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
-    n621["C4: libs/signatures is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
-    n622["Trame's maintainers<br/><small>Role</small>"]:::neutral
-    n623["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
-    n624["How a change merges<br/><small>Policy</small>"]:::neutral
-    n625["The next generation<br/><small>Shipment</small>"]:::unknown
-    n626["One site, made from the graphs<br/><small>Architecture decision</small>"]:::unknown
-    n627["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
-    n628["Open the graph page<br/><small>Entry point</small>"]:::held
-    n629["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
-    n630["Trame's history is read on GitHub<br/><small>Scenario</small>"]:::held
-    n631["Trame's history, on GitHub<br/><small>Technical choice</small>"]:::held
-    n632["The machines Trame runs on<br/><small>Decision</small>"]:::neutral
-    n633["What the machine runs, for Trame<br/><small>Function</small>"]:::unknown
-    n634["Trame's page carries its day, and links to its history<br/><small>Architecture decision</small>"]:::held
-    n635["Where Trame is, on the machine<br/><small>Technical choice</small>"]:::held
-    n636["Where Trame is on GitHub<br/><small>Function</small>"]:::held
-    n637["How a version is carried across Trame's repository<br/><small>Function</small>"]:::held
-    n638["How Trame's pull requests are opened<br/><small>Function</small>"]:::held
-    n639["Trame's settings in the scenarios<br/><small>Technical choice</small>"]:::held
-    n640["How Trame's site is made<br/><small>Function</small>"]:::held
-    n641["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
-    n642["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
-    n643["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
-    n644["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
-    n645["Read the repository's settings<br/><small>Entry point</small>"]:::held
-    n646["The repository's projects<br/><small>Decision</small>"]:::neutral
-    n647["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
-    n648["C4: libs/signatures is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
-    n649["The repository is read from GitHub<br/><small>Check</small>"]:::unknown
-    n650["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
-    n651["The repository as decided<br/><small>Shipment</small>"]:::unknown
-    n652["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
-    n653["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
-    n654["The SDLC in memory<br/><small>Technical choice</small>"]:::held
-    n655["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
-    n656["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
-    n657["How the repository is set<br/><small>Policy</small>"]:::neutral
-    n658["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
-    n659["The repository's site<br/><small>Artefact</small>"]:::unknown
-    n660["The way of the site<br/><small>Policy</small>"]:::neutral
-    n661["The site Trame takes from std<br/><small>Technical choice</small>"]:::held
-    n662["When the site is made on GitHub<br/><small>Decision</small>"]:::neutral
-    n663["C7: libs/access is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
-    n664["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
-    n665["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
-    n666["What the repository's site holds<br/><small>Decision</small>"]:::neutral
-    n667["The site's workflow<br/><small>Artefact</small>"]:::unknown
-    n668["The engine<br/><small>Artefact</small>"]:::unknown
-    n669["Trame's repository<br/><small>Decision</small>"]:::neutral
-    n670["Trame's SDLC<br/><small>Component</small>"]:::neutral
-    n671["What the machine must also have<br/><small>Technical choice</small>"]:::unknown
+    n590["Advance<br/><small>Entry point</small>"]:::held
+    n591["A generation advanced in one command<br/><small>Scenario</small>"]:::held
+    n592["Who advances, and what changes<br/><small>Decision</small>"]:::neutral
+    n593["Set the repository's settings<br/><small>Entry point</small>"]:::held
+    n594["The decisions of the architecture hold<br/><small>Obligation</small>"]:::neutral
+    n595["The rules of the architecture hold<br/><small>Obligation</small>"]:::neutral
+    n596["GitHub merges once it holds, asked in a session<br/><small>Technical choice</small>"]:::unknown
+    n597["GitHub merges once it holds, asked by its command line<br/><small>Technical choice</small>"]:::unknown
+    n598["The candidate is checked by programs<br/><small>Obligation</small>"]:::neutral
+    n599["The candidate plays the laws<br/><small>Check</small>"]:::held
+    n600["The candidate runs on the machine<br/><small>Check</small>"]:::held
+    n601["The commands Trame takes from std<br/><small>Technical choice</small>"]:::held
+    n602["The commands Trame takes from libs/commands<br/><small>Technical choice</small>"]:::unknown
+    n603["What the scenarios run is measured<br/><small>Check</small>"]:::held
+    n604["Its callers identified<br/><small>Obligation</small>"]:::neutral
+    n605["The candidate engine<br/><small>Artefact</small>"]:::held
+    n606["The packages are safe<br/><small>Obligation</small>"]:::neutral
+    n607["The engine is verified<br/><small>Obligation</small>"]:::neutral
+    n608["How a generation is made<br/><small>Policy</small>"]:::neutral
+    n609["The graph page<br/><small>Artefact</small>"]:::held
+    n610["How the graph page is opened<br/><small>Decision</small>"]:::neutral
+    n611["The graph page opens<br/><small>Check</small>"]:::held
+    n612["What the scenario of the graph page shows<br/><small>Decision</small>"]:::neutral
+    n613["What the graph page is asked<br/><small>Function</small>"]:::held
+    n614["How a generation advances<br/><small>Decision</small>"]:::neutral
+    n615["Into the main branch<br/><small>Shipment</small>"]:::unknown
+    n616["The keys our people declare are those GitHub publishes<br/><small>Check</small>"]:::unknown
+    n617["The language serves what it says<br/><small>Obligation</small>"]:::neutral
+    n618["The machine has what Trame needs<br/><small>Check</small>"]:::unknown
+    n619["How the repository merges into main<br/><small>Decision</small>"]:::neutral
+    n620["D2, decided on 4 and 5 December: the repository's site is published on GitHub Pages by its workflow (SiteWorkflow)<br/><small>Amendment</small>"]:::neutral
+    n621["C7: libs/access is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
+    n622["C4: libs/signatures is a project of the repository; its check is required on each pull request<br/><small>Amendment</small>"]:::neutral
+    n623["Trame's maintainers<br/><small>Role</small>"]:::neutral
+    n624["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
+    n625["How a change merges<br/><small>Policy</small>"]:::neutral
+    n626["The next generation<br/><small>Shipment</small>"]:::held
+    n627["One site, made from the graphs<br/><small>Architecture decision</small>"]:::unknown
+    n628["The graph page is opened as a person would<br/><small>Scenario</small>"]:::held
+    n629["Open the graph page<br/><small>Entry point</small>"]:::held
+    n630["Trame's settings, as std's commands read them<br/><small>Scenario</small>"]:::held
+    n631["Trame's history is read on GitHub<br/><small>Scenario</small>"]:::held
+    n632["Trame's history, on GitHub<br/><small>Technical choice</small>"]:::held
+    n633["The machines Trame runs on<br/><small>Decision</small>"]:::neutral
+    n634["What the machine runs, for Trame<br/><small>Function</small>"]:::unknown
+    n635["Trame's page carries its day, and links to its history<br/><small>Architecture decision</small>"]:::held
+    n636["Where Trame is, on the machine<br/><small>Technical choice</small>"]:::held
+    n637["Where Trame is on GitHub<br/><small>Function</small>"]:::held
+    n638["How a version is carried across Trame's repository<br/><small>Function</small>"]:::held
+    n639["How Trame's pull requests are opened<br/><small>Function</small>"]:::held
+    n640["Trame's settings in the scenarios<br/><small>Technical choice</small>"]:::held
+    n641["How Trame's site is made<br/><small>Function</small>"]:::held
+    n642["Merged once it holds, unless people decided<br/><small>Technical choice</small>"]:::held
+    n643["trame plan runs in the engine<br/><small>Check</small>"]:::unknown
+    n644["How a pull request is checked on GitHub<br/><small>Decision</small>"]:::neutral
+    n645["The pull requests' workflow<br/><small>Artefact</small>"]:::unknown
+    n646["Read the repository's settings<br/><small>Entry point</small>"]:::held
+    n647["The repository's projects<br/><small>Decision</small>"]:::neutral
+    n648["C7: libs/access is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
+    n649["C4: libs/signatures is a project of the repository, carried after the libraries it imports<br/><small>Amendment</small>"]:::neutral
+    n650["The repository is read from GitHub<br/><small>Check</small>"]:::unknown
+    n651["The repository left by hand, in the scenario<br/><small>Decision</small>"]:::neutral
+    n652["The repository as decided<br/><small>Shipment</small>"]:::unknown
+    n653["The repository's work on a machine<br/><small>Technical choice</small>"]:::unknown
+    n654["The files that run it elsewhere<br/><small>Shipment</small>"]:::unknown
+    n655["The SDLC in memory<br/><small>Technical choice</small>"]:::held
+    n656["The SDLC on the machine<br/><small>Technical choice</small>"]:::unknown
+    n657["What the programs of Trame's SDLC say<br/><small>Message catalog</small>"]:::neutral
+    n658["How the repository is set<br/><small>Policy</small>"]:::neutral
+    n659["The repository is set as the graph decides<br/><small>Scenario</small>"]:::held
+    n660["The repository's site<br/><small>Artefact</small>"]:::unknown
+    n661["The way of the site<br/><small>Policy</small>"]:::neutral
+    n662["The site Trame takes from std<br/><small>Technical choice</small>"]:::held
+    n663["When the site is made on GitHub<br/><small>Decision</small>"]:::neutral
+    n664["C7: libs/access is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
+    n665["C4: libs/signatures is a project of the repository, whose graph the site exports<br/><small>Amendment</small>"]:::neutral
+    n666["The site on GitHub Pages<br/><small>Shipment</small>"]:::unknown
+    n667["What the repository's site holds<br/><small>Decision</small>"]:::neutral
+    n668["The site's workflow<br/><small>Artefact</small>"]:::unknown
+    n669["The engine<br/><small>Artefact</small>"]:::unknown
+    n670["Trame's repository<br/><small>Decision</small>"]:::neutral
+    n671["Trame's SDLC<br/><small>Component</small>"]:::neutral
+    n672["What the machine must also have<br/><small>Technical choice</small>"]:::unknown
   end
   subgraph shipping["Trame · Shipping"]
-    n672["Every way, checked<br/><small>Technical choice</small>"]:::held
-    n673["The key git signs with<br/><small>Technical choice</small>"]:::held
-    n674["A measure recorded<br/><small>Function</small>"]:::held
-    n675["Where measures are kept<br/><small>Decision</small>"]:::neutral
-    n676["No key, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n677["Our keys, read on GitHub<br/><small>Technical choice</small>"]:::unknown
-    n678["Trame's ways of sealing<br/><small>Technical choice</small>"]:::held
-    n679["The fingerprint of a program<br/><small>Decision</small>"]:::neutral
-    n680["Who a program is given<br/><small>Function</small>"]:::held
-    n681["Evidence of the SDLC<br/><small>Function</small>"]:::held
-    n682["The ways of sealing, in the scenarios<br/><small>Technical choice</small>"]:::held
-    n683["The plan of a run elsewhere<br/><small>Function</small>"]:::held
-    n684["Ship only what holds<br/><small>Requirement</small>"]:::held
-    n685["Criteria of shipping only what holds<br/><small>Acceptance criteria</small>"]:::held
-    n686["Where the SDLC's evidence is kept<br/><small>Decision</small>"]:::neutral
+    n673["Every way, checked<br/><small>Technical choice</small>"]:::held
+    n674["The key git signs with<br/><small>Technical choice</small>"]:::held
+    n675["A measure recorded<br/><small>Function</small>"]:::held
+    n676["Where measures are kept<br/><small>Decision</small>"]:::neutral
+    n677["No key, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n678["Our keys, read on GitHub<br/><small>Technical choice</small>"]:::unknown
+    n679["Trame's ways of sealing<br/><small>Technical choice</small>"]:::held
+    n680["The fingerprint of a program<br/><small>Decision</small>"]:::neutral
+    n681["Who a program is given<br/><small>Function</small>"]:::held
+    n682["Evidence of the SDLC<br/><small>Function</small>"]:::held
+    n683["The ways of sealing, in the scenarios<br/><small>Technical choice</small>"]:::held
+    n684["The plan of a run elsewhere<br/><small>Function</small>"]:::held
+    n685["Ship only what holds<br/><small>Requirement</small>"]:::held
+    n686["Criteria of shipping only what holds<br/><small>Acceptance criteria</small>"]:::held
+    n687["Where the SDLC's evidence is kept<br/><small>Decision</small>"]:::neutral
   end
   subgraph standards["Trame · Standards"]
-    n687["The inspector protocol<br/><small>Standard</small>"]:::neutral
-    n688["Source maps<br/><small>Standard</small>"]:::neutral
-    n689["tree-sitter API<br/><small>Standard</small>"]:::neutral
-    n690["TypeScript compiler API<br/><small>Standard</small>"]:::neutral
+    n688["The inspector protocol<br/><small>Standard</small>"]:::neutral
+    n689["Source maps<br/><small>Standard</small>"]:::neutral
+    n690["tree-sitter API<br/><small>Standard</small>"]:::neutral
+    n691["TypeScript compiler API<br/><small>Standard</small>"]:::neutral
   end
   subgraph syntax["Trame · Syntax"]
-    n691["What the engine's analyses answer<br/><small>Decision</small>"]:::neutral
-    n692["What a check answered by a query reads<br/><small>Decision</small>"]:::neutral
-    n693["Checks of a body<br/><small>Function</small>"]:::held
-    n694["Captures<br/><small>Standard</small>"]:::neutral
-    n695["Categories of literals<br/><small>Decision</small>"]:::neutral
-    n696["How a literal is shown<br/><small>Decision</small>"]:::neutral
-    n697["Roles of a literal<br/><small>Message catalog</small>"]:::neutral
-    n698["tree-sitter says what it keeps aside<br/><small>Architecture decision</small>"]:::held
-    n699["Every language is read alike, with tree-sitter<br/><small>Architecture decision</small>"]:::held
-    n700["std's languages, read by the engine<br/><small>Technical choice</small>"]:::held
-    n701["Syntax reader<br/><small>Function</small>"]:::held
+    n692["What the engine's analyses answer<br/><small>Decision</small>"]:::neutral
+    n693["What a check answered by a query reads<br/><small>Decision</small>"]:::neutral
+    n694["Checks of a body<br/><small>Function</small>"]:::held
+    n695["Captures<br/><small>Standard</small>"]:::neutral
+    n696["Categories of literals<br/><small>Decision</small>"]:::neutral
+    n697["How a literal is shown<br/><small>Decision</small>"]:::neutral
+    n698["Roles of a literal<br/><small>Message catalog</small>"]:::neutral
+    n699["tree-sitter says what it keeps aside<br/><small>Architecture decision</small>"]:::held
+    n700["Every language is read alike, with tree-sitter<br/><small>Architecture decision</small>"]:::held
+    n701["std's languages, read by the engine<br/><small>Technical choice</small>"]:::held
+    n702["Syntax reader<br/><small>Function</small>"]:::held
   end
   subgraph terraform["Trame · Terraform"]
-    n702["Attribute<br/><small>Syntax element</small>"]:::held
-    n703["Comment<br/><small>Syntax element</small>"]:::held
-    n704["Text<br/><small>Syntax element</small>"]:::held
-    n705["HCL<br/><small>Standard</small>"]:::neutral
-    n706["Value<br/><small>Syntax element</small>"]:::held
-    n707["Module call<br/><small>Syntax element</small>"]:::held
-    n708["Terraform<br/><small>Language</small>"]:::held
-    n709["Checks of a Terraform module<br/><small>Function</small>"]:::held
-    n710["What Terraform's resources may do<br/><small>Decision</small>"]:::neutral
-    n711["Terraform modules<br/><small>Standard</small>"]:::neutral
-    n712["Terraform's types<br/><small>Standard</small>"]:::neutral
-    n713["Terraform writer<br/><small>Function</small>"]:::held
+    n703["Attribute<br/><small>Syntax element</small>"]:::held
+    n704["Comment<br/><small>Syntax element</small>"]:::held
+    n705["Text<br/><small>Syntax element</small>"]:::held
+    n706["HCL<br/><small>Standard</small>"]:::neutral
+    n707["Value<br/><small>Syntax element</small>"]:::held
+    n708["Module call<br/><small>Syntax element</small>"]:::held
+    n709["Terraform<br/><small>Language</small>"]:::held
+    n710["Checks of a Terraform module<br/><small>Function</small>"]:::held
+    n711["What Terraform's resources may do<br/><small>Decision</small>"]:::neutral
+    n712["Terraform modules<br/><small>Standard</small>"]:::neutral
+    n713["Terraform's types<br/><small>Standard</small>"]:::neutral
+    n714["Terraform writer<br/><small>Function</small>"]:::held
   end
   subgraph typescript["Trame · TypeScript"]
-    n714["Names of a program<br/><small>Decision</small>"]:::neutral
-    n715["TypeScript writer<br/><small>Function</small>"]:::held
+    n715["Names of a program<br/><small>Decision</small>"]:::neutral
+    n716["TypeScript writer<br/><small>Function</small>"]:::held
   end
   n30 -->|Deployed in| n13
   n30 -->|Deployed in| n29
@@ -807,7 +808,7 @@ flowchart TB
   n46 -->|Depends on| n20
   n46 -->|Depends on| n18
   n46 -->|Depends on| n136
-  n46 -->|Depends on| n686
+  n46 -->|Depends on| n687
   n46 -->|Depends on| n47
   n46 -->|Depends on| n140
   n46 -->|Depends on| n242
@@ -844,12 +845,12 @@ flowchart TB
   n50 -->|Depends on| n199
   n50 -->|Depends on| n232
   n50 -->|Depends on| n242
-  n53 -->|Verifies| n701
-  n53 -->|Verifies| n693
+  n53 -->|Verifies| n702
+  n53 -->|Verifies| n694
   n53 -->|Verifies| n332
   n53 -->|In| n29
-  n53 -->|Depends on| n701
-  n53 -->|Depends on| n693
+  n53 -->|Depends on| n702
+  n53 -->|Depends on| n694
   n53 -->|Depends on| n54
   n53 -->|Depends on| n235
   n53 -->|Depends on| n242
@@ -866,8 +867,8 @@ flowchart TB
   n57 -->|Verifies| n99
   n57 -->|Verifies| n100
   n57 -->|Verifies| n164
-  n57 -->|Verifies| n715
-  n57 -->|Verifies| n713
+  n57 -->|Verifies| n716
+  n57 -->|Verifies| n714
   n57 -->|Verifies| n203
   n57 -->|Verifies| n321
   n57 -->|In| n29
@@ -931,10 +932,10 @@ flowchart TB
   n61 -->|Depends on| n136
   n61 -->|Depends on| n242
   n62 -->|Verifies| n105
-  n62 -->|Verifies| n681
+  n62 -->|Verifies| n682
   n62 -->|In| n29
   n62 -->|Depends on| n105
-  n62 -->|Depends on| n681
+  n62 -->|Depends on| n682
   n62 -->|Depends on| n8
   n62 -->|Depends on| n20
   n62 -->|Depends on| n18
@@ -951,7 +952,7 @@ flowchart TB
   n63 -->|Depends on| n20
   n63 -->|Depends on| n18
   n63 -->|Depends on| n136
-  n63 -->|Depends on| n686
+  n63 -->|Depends on| n687
   n63 -->|Depends on| n82
   n63 -->|Depends on| n140
   n63 -->|Depends on| n242
@@ -975,7 +976,7 @@ flowchart TB
   n66 -->|Depends on| n3
   n66 -->|Depends on| n88
   n66 -->|Depends on| n82
-  n66 -->|Depends on| n681
+  n66 -->|Depends on| n682
   n66 -->|Depends on| n8
   n66 -->|Depends on| n242
   n67 -->|Verifies| n127
@@ -1014,7 +1015,7 @@ flowchart TB
   n69 -->|Depends on| n82
   n69 -->|Depends on| n140
   n69 -->|Depends on| n242
-  n69 -->|Depends on| n686
+  n69 -->|Depends on| n687
   n70 -->|Verifies| n129
   n70 -->|Verifies| n312
   n70 -->|Verifies| n290
@@ -1037,7 +1038,7 @@ flowchart TB
   n71 -->|Verifies| n114
   n71 -->|Verifies| n173
   n71 -->|Verifies| n188
-  n71 -->|Verifies| n674
+  n71 -->|Verifies| n675
   n71 -->|Verifies| n115
   n71 -->|Verifies| n166
   n71 -->|In| n29
@@ -1051,7 +1052,7 @@ flowchart TB
   n71 -->|Depends on| n6
   n71 -->|Depends on| n18
   n71 -->|Depends on| n136
-  n71 -->|Depends on| n675
+  n71 -->|Depends on| n676
   n71 -->|Depends on| n140
   n71 -->|Depends on| n72
   n71 -->|Depends on| n242
@@ -1109,9 +1110,9 @@ flowchart TB
   n77 -->|Depends on| n88
   n77 -->|Depends on| n55
   n77 -->|Depends on| n242
-  n79 -->|Verifies| n680
+  n79 -->|Verifies| n681
   n79 -->|In| n29
-  n79 -->|Depends on| n680
+  n79 -->|Depends on| n681
   n79 -->|Depends on| n78
   n79 -->|Depends on| n140
   n79 -->|Depends on| n242
@@ -1191,10 +1192,10 @@ flowchart TB
   n89 -->|Verifies| n125
   n89 -->|Verifies| n119
   n89 -->|Verifies| n106
-  n89 -->|Verifies| n681
+  n89 -->|Verifies| n682
   n89 -->|Verifies| n107
   n89 -->|Verifies| n189
-  n89 -->|Verifies| n683
+  n89 -->|Verifies| n684
   n89 -->|Verifies| n299
   n89 -->|Verifies| n170
   n89 -->|In| n29
@@ -1211,7 +1212,7 @@ flowchart TB
   n89 -->|Depends on| n3
   n89 -->|Depends on| n233
   n89 -->|Depends on| n136
-  n89 -->|Depends on| n686
+  n89 -->|Depends on| n687
   n89 -->|Depends on| n88
   n89 -->|Depends on| n82
   n89 -->|Depends on| n140
@@ -1231,16 +1232,16 @@ flowchart TB
   n90 -->|Depends on| n189
   n90 -->|Depends on| n232
   n90 -->|Depends on| n136
-  n90 -->|Depends on| n686
+  n90 -->|Depends on| n687
   n90 -->|Depends on| n88
   n90 -->|Depends on| n82
   n90 -->|Depends on| n140
   n90 -->|Depends on| n242
-  n91 -->|Verifies| n709
+  n91 -->|Verifies| n710
   n91 -->|In| n29
-  n91 -->|Depends on| n701
-  n91 -->|Depends on| n708
+  n91 -->|Depends on| n702
   n91 -->|Depends on| n709
+  n91 -->|Depends on| n710
   n91 -->|Depends on| n92
   n91 -->|Depends on| n242
   n93 -->|Verifies| n97
@@ -1364,14 +1365,14 @@ flowchart TB
   n104 -->|Depends on| n27
   n104 -->|Depends on| n232
   n104 -->|Depends on| n95
-  n105 -->|Serves| n684
-  n105 -->|Depends on| n681
+  n105 -->|Serves| n685
+  n105 -->|Depends on| n682
   n105 -->|Depends on| n6
   n105 -->|Depends on| n18
   n105 -->|Depends on| n232
-  n106 -->|Serves| n684
+  n106 -->|Serves| n685
   n106 -->|Depends on| n140
-  n106 -->|Depends on| n681
+  n106 -->|Depends on| n682
   n106 -->|Depends on| n232
   n107 -->|Serves| n375
   n107 -->|Depends on| n95
@@ -1424,8 +1425,8 @@ flowchart TB
   n113 -->|Serves| n383
   n113 -->|Applied by| n112
   n113 -->|Applied by| n173
-  n113 -->|Applied by| n674
   n113 -->|Applied by| n675
+  n113 -->|Applied by| n676
   n114 -->|Serves| n375
   n114 -->|Depends on| n140
   n114 -->|Depends on| n166
@@ -1445,7 +1446,7 @@ flowchart TB
   n114 -->|Depends on| n181
   n114 -->|Depends on| n18
   n114 -->|Depends on| n6
-  n114 -->|Depends on| n701
+  n114 -->|Depends on| n702
   n114 -->|Depends on| n183
   n114 -->|Depends on| n168
   n114 -->|Depends on| n173
@@ -1455,8 +1456,8 @@ flowchart TB
   n115 -->|Depends on| n98
   n115 -->|Depends on| n106
   n115 -->|Depends on| n105
-  n115 -->|Depends on| n681
-  n115 -->|Depends on| n674
+  n115 -->|Depends on| n682
+  n115 -->|Depends on| n675
   n115 -->|Depends on| n107
   n115 -->|Depends on| n18
   n116 -->|Serves| n375
@@ -1478,12 +1479,12 @@ flowchart TB
   n118 -->|Depends on| n8
   n118 -->|Depends on| n27
   n118 -->|Depends on| n232
-  n119 -->|Serves| n684
+  n119 -->|Serves| n685
   n119 -->|Part of| n30
   n119 -->|Depends on| n140
   n119 -->|Depends on| n114
   n119 -->|Depends on| n106
-  n119 -->|Depends on| n681
+  n119 -->|Depends on| n682
   n119 -->|Depends on| n107
   n119 -->|Depends on| n8
   n119 -->|Depends on| n18
@@ -1532,20 +1533,20 @@ flowchart TB
   n124 -->|Part of| n30
   n124 -->|Depends on| n99
   n124 -->|Depends on| n20
-  n125 -->|Serves| n684
+  n125 -->|Serves| n685
   n125 -->|Part of| n30
   n125 -->|Depends on| n140
   n125 -->|Depends on| n114
   n125 -->|Depends on| n103
   n125 -->|Depends on| n164
   n125 -->|Depends on| n100
-  n125 -->|Depends on| n681
+  n125 -->|Depends on| n682
   n125 -->|Depends on| n107
-  n125 -->|Depends on| n683
   n125 -->|Depends on| n684
+  n125 -->|Depends on| n685
   n125 -->|Depends on| n2
   n125 -->|Depends on| n146
-  n125 -->|Depends on| n679
+  n125 -->|Depends on| n680
   n125 -->|Depends on| n20
   n125 -->|Depends on| n116
   n125 -->|Depends on| n6
@@ -1555,8 +1556,8 @@ flowchart TB
   n125 -->|Depends on| n170
   n125 -->|Depends on| n232
   n125 -->|Depends on| n117
-  n125 -->|Depends on| n701
-  n125 -->|Depends on| n680
+  n125 -->|Depends on| n702
+  n125 -->|Depends on| n681
   n125 -->|Depends on| n115
   n125 -->|Depends on| n0
   n126 -->|Serves| n382
@@ -1726,9 +1727,9 @@ flowchart TB
   n166 -->|Depends on| n170
   n166 -->|Depends on| n11
   n166 -->|Depends on| n176
+  n166 -->|Depends on| n693
   n166 -->|Depends on| n692
-  n166 -->|Depends on| n691
-  n166 -->|Depends on| n694
+  n166 -->|Depends on| n695
   n166 -->|Depends on| n34
   n166 -->|Depends on| n35
   n166 -->|Depends on| n4
@@ -1816,7 +1817,7 @@ flowchart TB
   n183 -->|Depends on| n193
   n183 -->|Depends on| n238
   n184 -->|Serves| n375
-  n184 -->|Depends on| n690
+  n184 -->|Depends on| n691
   n185 -->|Serves| n375
   n185 -->|Depends on| n136
   n185 -->|Depends on| n6
@@ -1888,13 +1889,13 @@ flowchart TB
   n201 -->|Serves| n375
   n201 -->|Depends on| n202
   n203 -->|Serves| n375
-  n203 -->|Depends on| n701
-  n203 -->|Depends on| n693
-  n203 -->|Depends on| n715
-  n203 -->|Depends on| n708
-  n203 -->|Depends on| n711
-  n203 -->|Depends on| n713
+  n203 -->|Depends on| n702
+  n203 -->|Depends on| n694
+  n203 -->|Depends on| n716
   n203 -->|Depends on| n709
+  n203 -->|Depends on| n712
+  n203 -->|Depends on| n714
+  n203 -->|Depends on| n710
   n203 -->|Depends on| n14
   n203 -->|Depends on| n6
   n203 -->|Depends on| n18
@@ -2139,8 +2140,8 @@ flowchart TB
   n329 -->|In| n29
   n329 -->|Serves| n376
   n331 -->|Implements| n4
-  n331 -->|Depends on| n687
   n331 -->|Depends on| n688
+  n331 -->|Depends on| n689
   n332 -->|Implements| n26
   n332 -->|Uses| n266
   n332 -->|Uses| n262
@@ -2158,8 +2159,8 @@ flowchart TB
   n335 -->|Applied by| n166
   n335 -->|Applied by| n178
   n336 -->|Serves| n385
-  n336 -->|Applied by| n600
   n336 -->|Applied by| n601
+  n336 -->|Applied by| n602
   n337 -->|Serves| n382
   n337 -->|Applied by| n172
   n337 -->|Applied by| n175
@@ -2172,24 +2173,24 @@ flowchart TB
   n339 -->|Applied by| n15
   n339 -->|Applied by| n12
   n340 -->|Serves| n385
-  n340 -->|Applied by| n601
-  n340 -->|Applied by| n700
+  n340 -->|Applied by| n602
+  n340 -->|Applied by| n701
   n341 -->|Serves| n383
   n342 -->|Serves| n382
   n342 -->|Applied by| n166
-  n342 -->|Applied by| n701
+  n342 -->|Applied by| n702
   n343 -->|Serves| n375
-  n343 -->|Applied by| n678
-  n343 -->|Applied by| n682
-  n343 -->|Applied by| n672
+  n343 -->|Applied by| n679
+  n343 -->|Applied by| n683
   n343 -->|Applied by| n673
-  n343 -->|Applied by| n676
+  n343 -->|Applied by| n674
   n343 -->|Applied by| n677
+  n343 -->|Applied by| n678
   n344 -->|Serves| n375
   n344 -->|Applied by| n96
   n344 -->|Applied by| n196
-  n344 -->|Applied by| n576
-  n344 -->|Applied by| n573
+  n344 -->|Applied by| n577
+  n344 -->|Applied by| n574
   n345 -->|Serves| n375
   n345 -->|Applied by| n190
   n345 -->|Applied by| n32
@@ -2222,9 +2223,9 @@ flowchart TB
   n350 -->|Applied by| n228
   n351 -->|Serves| n375
   n351 -->|Applied by| n151
-  n351 -->|Applied by| n671
+  n351 -->|Applied by| n672
   n352 -->|Serves| n382
-  n352 -->|Applied by| n693
+  n352 -->|Applied by| n694
   n352 -->|Applied by| n203
   n352 -->|Applied by| n166
   n352 -->|Applied by| n12
@@ -2235,7 +2236,7 @@ flowchart TB
   n353 -->|Applied by| n185
   n354 -->|Serves| n382
   n354 -->|Applied by| n166
-  n354 -->|Applied by| n701
+  n354 -->|Applied by| n702
   n355 -->|Serves| n382
   n355 -->|Applied by| n181
   n355 -->|Applied by| n164
@@ -2254,9 +2255,9 @@ flowchart TB
   n357 -->|Applied by| n111
   n358 -->|Serves| n375
   n358 -->|Applied by| n286
-  n358 -->|Applied by| n654
-  n358 -->|Applied by| n639
-  n358 -->|Applied by| n585
+  n358 -->|Applied by| n655
+  n358 -->|Applied by| n640
+  n358 -->|Applied by| n586
   n359 -->|Serves| n375
   n359 -->|Applied by| n19
   n359 -->|Applied by| n137
@@ -2278,18 +2279,18 @@ flowchart TB
   n363 -->|Applied by| n175
   n363 -->|Applied by| n166
   n364 -->|Serves| n385
-  n364 -->|Applied by| n655
-  n364 -->|Applied by| n652
+  n364 -->|Applied by| n656
+  n364 -->|Applied by| n653
+  n364 -->|Applied by| n597
   n364 -->|Applied by| n596
-  n364 -->|Applied by| n595
   n365 -->|Serves| n375
   n365 -->|Applied by| n125
   n365 -->|Applied by| n119
-  n365 -->|Applied by| n681
-  n365 -->|Applied by| n686
-  n365 -->|Applied by| n684
-  n365 -->|Applied by| n625
-  n365 -->|Applied by| n598
+  n365 -->|Applied by| n682
+  n365 -->|Applied by| n687
+  n365 -->|Applied by| n685
+  n365 -->|Applied by| n626
+  n365 -->|Applied by| n599
   n366 -->|Serves| n376
   n366 -->|Applied by| n302
   n366 -->|Applied by| n300
@@ -2299,18 +2300,18 @@ flowchart TB
   n366 -->|Applied by| n328
   n366 -->|Applied by| n275
   n366 -->|Applied by| n281
-  n366 -->|Applied by| n551
   n366 -->|Applied by| n552
+  n366 -->|Applied by| n553
+  n366 -->|Applied by| n559
   n366 -->|Applied by| n558
-  n366 -->|Applied by| n557
+  n366 -->|Applied by| n556
   n366 -->|Applied by| n555
-  n366 -->|Applied by| n554
   n367 -->|Serves| n375
   n367 -->|Applied by| n96
   n367 -->|Applied by| n196
-  n367 -->|Applied by| n566
-  n367 -->|Applied by| n576
-  n367 -->|Applied by| n582
+  n367 -->|Applied by| n567
+  n367 -->|Applied by| n577
+  n367 -->|Applied by| n583
   n368 -->|Serves| n376
   n368 -->|Applied by| n31
   n368 -->|Applied by| n274
@@ -2322,14 +2323,14 @@ flowchart TB
   n369 -->|Applied by| n195
   n370 -->|Serves| n375
   n370 -->|Applied by| n178
-  n370 -->|Applied by| n582
+  n370 -->|Applied by| n583
   n371 -->|Serves| n375
   n371 -->|Applied by| n178
   n371 -->|Applied by| n193
   n371 -->|Applied by| n185
   n372 -->|Serves| n382
-  n372 -->|Applied by| n701
-  n372 -->|Applied by| n693
+  n372 -->|Applied by| n702
+  n372 -->|Applied by| n694
   n372 -->|Applied by| n233
   n372 -->|Applied by| n235
   n372 -->|Applied by| n239
@@ -2343,9 +2344,9 @@ flowchart TB
   n381 -->|Accepts| n380
   n386 -->|Releases| n30
   n387 -->|Releases| n30
-  n387 -->|Assembled by| n539
+  n387 -->|Assembled by| n540
   n388 -->|Releases| n30
-  n388 -->|Assembled by| n549
+  n388 -->|Assembled by| n550
   n389 -->|Releases| n30
   n389 -->|Assembled by| n388
   n390 -->|Releases| n30
@@ -2487,17 +2488,17 @@ flowchart TB
   n458 -->|Releases| n30
   n458 -->|Assembled by| n457
   n459 -->|Releases| n30
-  n459 -->|Assembled by| n453
+  n459 -->|Assembled by| n458
   n460 -->|Releases| n30
-  n460 -->|Assembled by| n459
+  n460 -->|Assembled by| n453
   n461 -->|Releases| n30
   n461 -->|Assembled by| n460
   n462 -->|Releases| n30
-  n462 -->|Assembled by| n386
+  n462 -->|Assembled by| n461
   n463 -->|Releases| n30
-  n463 -->|Assembled by| n461
+  n463 -->|Assembled by| n386
   n464 -->|Releases| n30
-  n464 -->|Assembled by| n463
+  n464 -->|Assembled by| n462
   n465 -->|Releases| n30
   n465 -->|Assembled by| n464
   n466 -->|Releases| n30
@@ -2515,11 +2516,11 @@ flowchart TB
   n472 -->|Releases| n30
   n472 -->|Assembled by| n471
   n473 -->|Releases| n30
-  n473 -->|Assembled by| n462
+  n473 -->|Assembled by| n472
   n474 -->|Releases| n30
-  n474 -->|Assembled by| n472
+  n474 -->|Assembled by| n463
   n475 -->|Releases| n30
-  n475 -->|Assembled by| n474
+  n475 -->|Assembled by| n473
   n476 -->|Releases| n30
   n476 -->|Assembled by| n475
   n477 -->|Releases| n30
@@ -2537,11 +2538,11 @@ flowchart TB
   n483 -->|Releases| n30
   n483 -->|Assembled by| n482
   n484 -->|Releases| n30
-  n484 -->|Assembled by| n473
+  n484 -->|Assembled by| n483
   n485 -->|Releases| n30
-  n485 -->|Assembled by| n483
+  n485 -->|Assembled by| n474
   n486 -->|Releases| n30
-  n486 -->|Assembled by| n485
+  n486 -->|Assembled by| n484
   n487 -->|Releases| n30
   n487 -->|Assembled by| n486
   n488 -->|Releases| n30
@@ -2559,11 +2560,11 @@ flowchart TB
   n494 -->|Releases| n30
   n494 -->|Assembled by| n493
   n495 -->|Releases| n30
-  n495 -->|Assembled by| n484
+  n495 -->|Assembled by| n494
   n496 -->|Releases| n30
-  n496 -->|Assembled by| n494
+  n496 -->|Assembled by| n485
   n497 -->|Releases| n30
-  n497 -->|Assembled by| n496
+  n497 -->|Assembled by| n495
   n498 -->|Releases| n30
   n498 -->|Assembled by| n497
   n499 -->|Releases| n30
@@ -2581,11 +2582,11 @@ flowchart TB
   n505 -->|Releases| n30
   n505 -->|Assembled by| n504
   n506 -->|Releases| n30
-  n506 -->|Assembled by| n495
+  n506 -->|Assembled by| n505
   n507 -->|Releases| n30
-  n507 -->|Assembled by| n505
+  n507 -->|Assembled by| n496
   n508 -->|Releases| n30
-  n508 -->|Assembled by| n507
+  n508 -->|Assembled by| n506
   n509 -->|Releases| n30
   n509 -->|Assembled by| n508
   n510 -->|Releases| n30
@@ -2603,11 +2604,11 @@ flowchart TB
   n516 -->|Releases| n30
   n516 -->|Assembled by| n515
   n517 -->|Releases| n30
-  n517 -->|Assembled by| n506
+  n517 -->|Assembled by| n516
   n518 -->|Releases| n30
-  n518 -->|Assembled by| n516
+  n518 -->|Assembled by| n507
   n519 -->|Releases| n30
-  n519 -->|Assembled by| n518
+  n519 -->|Assembled by| n517
   n520 -->|Releases| n30
   n520 -->|Assembled by| n519
   n521 -->|Releases| n30
@@ -2625,11 +2626,11 @@ flowchart TB
   n527 -->|Releases| n30
   n527 -->|Assembled by| n526
   n528 -->|Releases| n30
-  n528 -->|Assembled by| n517
+  n528 -->|Assembled by| n527
   n529 -->|Releases| n30
-  n529 -->|Assembled by| n527
+  n529 -->|Assembled by| n518
   n530 -->|Releases| n30
-  n530 -->|Assembled by| n529
+  n530 -->|Assembled by| n528
   n531 -->|Releases| n30
   n531 -->|Assembled by| n530
   n532 -->|Releases| n30
@@ -2647,11 +2648,11 @@ flowchart TB
   n538 -->|Releases| n30
   n538 -->|Assembled by| n537
   n539 -->|Releases| n30
-  n539 -->|Assembled by| n528
+  n539 -->|Assembled by| n538
   n540 -->|Releases| n30
-  n540 -->|Assembled by| n538
+  n540 -->|Assembled by| n529
   n541 -->|Releases| n30
-  n541 -->|Assembled by| n540
+  n541 -->|Assembled by| n539
   n542 -->|Releases| n30
   n542 -->|Assembled by| n541
   n543 -->|Releases| n30
@@ -2668,524 +2669,522 @@ flowchart TB
   n548 -->|Assembled by| n547
   n549 -->|Releases| n30
   n549 -->|Assembled by| n548
-  n550 -->|In| n29
-  n550 -->|Serves| n376
-  n551 -->|In| n13
+  n550 -->|Releases| n30
+  n550 -->|Assembled by| n549
   n551 -->|In| n29
   n551 -->|Serves| n376
   n552 -->|In| n13
   n552 -->|In| n29
   n552 -->|Serves| n376
-  n553 -->|Serves| n375
-  n553 -->|Applied by| n23
-  n554 -->|In| n13
-  n554 -->|In| n29
-  n554 -->|Serves| n376
+  n553 -->|In| n13
+  n553 -->|In| n29
+  n553 -->|Serves| n376
+  n554 -->|Serves| n375
+  n554 -->|Applied by| n23
   n555 -->|In| n13
   n555 -->|In| n29
   n555 -->|Serves| n376
+  n556 -->|In| n13
+  n556 -->|In| n29
   n556 -->|Serves| n376
-  n556 -->|Applied by| n551
-  n556 -->|Applied by| n552
-  n556 -->|Applied by| n558
-  n556 -->|Applied by| n557
-  n556 -->|Applied by| n555
-  n556 -->|Applied by| n554
-  n556 -->|Applied by| n550
-  n557 -->|In| n13
-  n557 -->|In| n29
   n557 -->|Serves| n376
+  n557 -->|Applied by| n552
+  n557 -->|Applied by| n553
+  n557 -->|Applied by| n559
+  n557 -->|Applied by| n558
+  n557 -->|Applied by| n556
+  n557 -->|Applied by| n555
+  n557 -->|Applied by| n551
   n558 -->|In| n13
   n558 -->|In| n29
   n558 -->|Serves| n376
-  n559 -->|Verifies| n575
-  n559 -->|Verifies| n586
+  n559 -->|In| n13
   n559 -->|In| n29
-  n559 -->|Depends on| n584
-  n559 -->|Depends on| n574
-  n559 -->|Depends on| n242
-  n560 -->|Verifies| n164
-  n560 -->|Verifies| n715
+  n559 -->|Serves| n376
+  n560 -->|Verifies| n576
+  n560 -->|Verifies| n587
   n560 -->|In| n29
-  n560 -->|Depends on| n166
-  n560 -->|Depends on| n20
-  n560 -->|Depends on| n164
-  n560 -->|Depends on| n3
-  n560 -->|Depends on| n561
+  n560 -->|Depends on| n585
+  n560 -->|Depends on| n575
   n560 -->|Depends on| n242
-  n562 -->|Verifies| n166
-  n562 -->|Verifies| n195
-  n562 -->|Verifies| n164
-  n562 -->|Verifies| n715
-  n562 -->|In| n29
-  n562 -->|Depends on| n166
-  n562 -->|Depends on| n20
-  n562 -->|Depends on| n164
-  n562 -->|Depends on| n133
-  n562 -->|Depends on| n563
-  n562 -->|Depends on| n242
-  n564 -->|Verifies| n34
-  n564 -->|Verifies| n166
-  n564 -->|Verifies| n190
-  n564 -->|In| n29
-  n564 -->|Depends on| n34
-  n564 -->|Depends on| n565
-  n564 -->|Depends on| n166
-  n564 -->|Depends on| n20
-  n564 -->|Depends on| n3
-  n564 -->|Depends on| n242
-  n566 -->|Verifies| n166
-  n566 -->|Verifies| n185
-  n566 -->|Verifies| n190
-  n566 -->|Verifies| n195
-  n566 -->|Verifies| n175
-  n566 -->|Verifies| n314
-  n566 -->|Verifies| n327
-  n566 -->|Verifies| n325
-  n566 -->|Verifies| n295
-  n566 -->|Verifies| n301
-  n566 -->|Verifies| n284
-  n566 -->|Verifies| n315
-  n566 -->|In| n29
-  n566 -->|Depends on| n166
-  n566 -->|Depends on| n20
-  n566 -->|Depends on| n3
-  n566 -->|Depends on| n571
-  n566 -->|Depends on| n242
-  n567 -->|Verifies| n331
-  n567 -->|Verifies| n40
+  n561 -->|Verifies| n164
+  n561 -->|Verifies| n716
+  n561 -->|In| n29
+  n561 -->|Depends on| n166
+  n561 -->|Depends on| n20
+  n561 -->|Depends on| n164
+  n561 -->|Depends on| n3
+  n561 -->|Depends on| n562
+  n561 -->|Depends on| n242
+  n563 -->|Verifies| n166
+  n563 -->|Verifies| n195
+  n563 -->|Verifies| n164
+  n563 -->|Verifies| n716
+  n563 -->|In| n29
+  n563 -->|Depends on| n166
+  n563 -->|Depends on| n20
+  n563 -->|Depends on| n164
+  n563 -->|Depends on| n133
+  n563 -->|Depends on| n564
+  n563 -->|Depends on| n242
+  n565 -->|Verifies| n34
+  n565 -->|Verifies| n166
+  n565 -->|Verifies| n190
+  n565 -->|In| n29
+  n565 -->|Depends on| n34
+  n565 -->|Depends on| n566
+  n565 -->|Depends on| n166
+  n565 -->|Depends on| n20
+  n565 -->|Depends on| n3
+  n565 -->|Depends on| n242
+  n567 -->|Verifies| n166
+  n567 -->|Verifies| n185
+  n567 -->|Verifies| n190
+  n567 -->|Verifies| n195
+  n567 -->|Verifies| n175
+  n567 -->|Verifies| n314
+  n567 -->|Verifies| n327
+  n567 -->|Verifies| n325
+  n567 -->|Verifies| n295
+  n567 -->|Verifies| n301
+  n567 -->|Verifies| n284
+  n567 -->|Verifies| n315
   n567 -->|In| n29
-  n567 -->|Depends on| n4
-  n567 -->|Depends on| n40
-  n567 -->|Depends on| n42
+  n567 -->|Depends on| n166
+  n567 -->|Depends on| n20
+  n567 -->|Depends on| n3
+  n567 -->|Depends on| n572
   n567 -->|Depends on| n242
-  n568 -->|Verifies| n163
-  n568 -->|Verifies| n265
+  n568 -->|Verifies| n331
+  n568 -->|Verifies| n40
   n568 -->|In| n29
-  n568 -->|Depends on| n163
-  n568 -->|Depends on| n265
-  n568 -->|Depends on| n569
+  n568 -->|Depends on| n4
+  n568 -->|Depends on| n40
+  n568 -->|Depends on| n42
   n568 -->|Depends on| n242
-  n570 -->|Verifies| n167
-  n570 -->|Verifies| n174
-  n570 -->|Verifies| n172
-  n570 -->|Verifies| n187
-  n570 -->|Verifies| n184
-  n570 -->|In| n29
-  n570 -->|Depends on| n167
-  n570 -->|Depends on| n174
-  n570 -->|Depends on| n172
-  n570 -->|Depends on| n187
-  n570 -->|Depends on| n184
-  n570 -->|Depends on| n583
-  n570 -->|Depends on| n242
-  n572 -->|Amends| n571
-  n575 -->|Implements| n584
-  n575 -->|Depends on| n574
-  n576 -->|Verifies| n114
-  n576 -->|Verifies| n165
-  n576 -->|Verifies| n193
-  n576 -->|Verifies| n181
-  n576 -->|Verifies| n180
-  n576 -->|Verifies| n321
-  n576 -->|In| n29
-  n576 -->|Depends on| n114
-  n576 -->|Depends on| n573
-  n576 -->|Depends on| n136
-  n576 -->|Depends on| n6
-  n576 -->|Depends on| n18
-  n576 -->|Depends on| n20
-  n576 -->|Depends on| n140
-  n576 -->|Depends on| n242
-  n578 -->|Amends| n577
-  n579 -->|Verifies| n164
-  n579 -->|Verifies| n715
-  n579 -->|In| n29
-  n579 -->|Depends on| n166
-  n579 -->|Depends on| n20
-  n579 -->|Depends on| n164
-  n579 -->|Depends on| n3
-  n579 -->|Depends on| n577
-  n579 -->|Depends on| n133
-  n579 -->|Depends on| n242
-  n581 -->|Verifies| n176
-  n581 -->|In| n29
-  n581 -->|Depends on| n176
-  n581 -->|Depends on| n580
-  n581 -->|Depends on| n242
-  n582 -->|Verifies| n178
+  n569 -->|Verifies| n163
+  n569 -->|Verifies| n265
+  n569 -->|In| n29
+  n569 -->|Depends on| n163
+  n569 -->|Depends on| n265
+  n569 -->|Depends on| n570
+  n569 -->|Depends on| n242
+  n571 -->|Verifies| n167
+  n571 -->|Verifies| n174
+  n571 -->|Verifies| n172
+  n571 -->|Verifies| n187
+  n571 -->|Verifies| n184
+  n571 -->|In| n29
+  n571 -->|Depends on| n167
+  n571 -->|Depends on| n174
+  n571 -->|Depends on| n172
+  n571 -->|Depends on| n187
+  n571 -->|Depends on| n184
+  n571 -->|Depends on| n584
+  n571 -->|Depends on| n242
+  n573 -->|Amends| n572
+  n576 -->|Implements| n585
+  n576 -->|Depends on| n575
+  n577 -->|Verifies| n114
+  n577 -->|Verifies| n165
+  n577 -->|Verifies| n193
+  n577 -->|Verifies| n181
+  n577 -->|Verifies| n180
+  n577 -->|Verifies| n321
+  n577 -->|In| n29
+  n577 -->|Depends on| n114
+  n577 -->|Depends on| n574
+  n577 -->|Depends on| n136
+  n577 -->|Depends on| n6
+  n577 -->|Depends on| n18
+  n577 -->|Depends on| n20
+  n577 -->|Depends on| n140
+  n577 -->|Depends on| n242
+  n579 -->|Amends| n578
+  n580 -->|Verifies| n164
+  n580 -->|Verifies| n716
+  n580 -->|In| n29
+  n580 -->|Depends on| n166
+  n580 -->|Depends on| n20
+  n580 -->|Depends on| n164
+  n580 -->|Depends on| n3
+  n580 -->|Depends on| n578
+  n580 -->|Depends on| n133
+  n580 -->|Depends on| n242
+  n582 -->|Verifies| n176
   n582 -->|In| n29
-  n582 -->|Depends on| n178
-  n582 -->|Depends on| n166
-  n582 -->|Depends on| n20
-  n582 -->|Depends on| n3
+  n582 -->|Depends on| n176
+  n582 -->|Depends on| n581
   n582 -->|Depends on| n242
-  n585 -->|Chooses| n586
-  n585 -->|Chooses| n575
-  n585 -->|In| n29
-  n586 -->|Implements| n584
-  n586 -->|Depends on| n574
-  n588 -->|Verifies| n274
-  n588 -->|Verifies| n273
-  n588 -->|In| n29
-  n588 -->|Depends on| n31
-  n588 -->|Depends on| n274
-  n588 -->|Depends on| n192
-  n588 -->|Depends on| n587
-  n588 -->|Depends on| n20
-  n588 -->|Depends on| n18
-  n588 -->|Depends on| n242
-  n589 -->|Serves| n375
-  n589 -->|Part of| n670
+  n583 -->|Verifies| n178
+  n583 -->|In| n29
+  n583 -->|Depends on| n178
+  n583 -->|Depends on| n166
+  n583 -->|Depends on| n20
+  n583 -->|Depends on| n3
+  n583 -->|Depends on| n242
+  n586 -->|Chooses| n587
+  n586 -->|Chooses| n576
+  n586 -->|In| n29
+  n587 -->|Implements| n585
+  n587 -->|Depends on| n575
+  n589 -->|Verifies| n274
+  n589 -->|Verifies| n273
+  n589 -->|In| n29
+  n589 -->|Depends on| n31
+  n589 -->|Depends on| n274
+  n589 -->|Depends on| n192
+  n589 -->|Depends on| n588
   n589 -->|Depends on| n20
-  n589 -->|Depends on| n136
-  n589 -->|Depends on| n140
-  n589 -->|Depends on| n613
-  n589 -->|Depends on| n604
-  n589 -->|Depends on| n714
-  n589 -->|Depends on| n656
-  n590 -->|Verifies| n589
-  n590 -->|In| n29
-  n590 -->|Depends on| n589
-  n590 -->|Depends on| n21
+  n589 -->|Depends on| n18
+  n589 -->|Depends on| n242
+  n590 -->|Serves| n375
+  n590 -->|Part of| n671
+  n590 -->|Depends on| n20
+  n590 -->|Depends on| n136
   n590 -->|Depends on| n140
-  n590 -->|Depends on| n613
-  n590 -->|Depends on| n591
-  n590 -->|Depends on| n714
-  n590 -->|Depends on| n242
-  n592 -->|Serves| n375
-  n592 -->|Part of| n670
-  n592 -->|Depends on| n669
-  n592 -->|Depends on| n618
-  n592 -->|Depends on| n656
+  n590 -->|Depends on| n614
+  n590 -->|Depends on| n605
+  n590 -->|Depends on| n715
+  n590 -->|Depends on| n657
+  n591 -->|Verifies| n590
+  n591 -->|In| n29
+  n591 -->|Depends on| n590
+  n591 -->|Depends on| n21
+  n591 -->|Depends on| n140
+  n591 -->|Depends on| n614
+  n591 -->|Depends on| n592
+  n591 -->|Depends on| n715
+  n591 -->|Depends on| n242
   n593 -->|Serves| n375
+  n593 -->|Part of| n671
+  n593 -->|Depends on| n670
+  n593 -->|Depends on| n619
+  n593 -->|Depends on| n657
   n594 -->|Serves| n375
-  n595 -->|In| n25
-  n596 -->|In| n13
-  n597 -->|Serves| n375
-  n598 -->|Checks| n604
-  n598 -->|Run by| n127
-  n598 -->|Signed by| n622
-  n599 -->|Checks| n604
-  n599 -->|Run by| n104
-  n599 -->|Signed by| n622
-  n599 -->|Verifies| n276
-  n599 -->|Verifies| n278
-  n599 -->|Verifies| n277
-  n599 -->|Verifies| n303
-  n599 -->|Verifies| n304
-  n599 -->|Verifies| n305
-  n599 -->|Verifies| n322
-  n599 -->|Verifies| n309
-  n599 -->|Verifies| n308
-  n599 -->|Verifies| n320
-  n600 -->|Chooses| n638
-  n600 -->|Chooses| n637
-  n600 -->|In| n13
-  n600 -->|In| n25
-  n600 -->|Serves| n375
+  n595 -->|Serves| n375
+  n596 -->|In| n25
+  n597 -->|In| n13
+  n598 -->|Serves| n375
+  n599 -->|Checks| n605
+  n599 -->|Run by| n127
+  n599 -->|Signed by| n623
+  n600 -->|Checks| n605
+  n600 -->|Run by| n104
+  n600 -->|Signed by| n623
+  n600 -->|Verifies| n276
+  n600 -->|Verifies| n278
+  n600 -->|Verifies| n277
+  n600 -->|Verifies| n303
+  n600 -->|Verifies| n304
+  n600 -->|Verifies| n305
+  n600 -->|Verifies| n322
+  n600 -->|Verifies| n309
+  n600 -->|Verifies| n308
+  n600 -->|Verifies| n320
+  n601 -->|Chooses| n639
+  n601 -->|Chooses| n638
   n601 -->|In| n13
+  n601 -->|In| n25
   n601 -->|Serves| n375
-  n602 -->|Signed by| n622
-  n603 -->|Serves| n375
-  n604 -->|Produced by| n30
-  n605 -->|Serves| n375
+  n602 -->|In| n13
+  n602 -->|Serves| n375
+  n603 -->|Signed by| n623
+  n604 -->|Serves| n375
+  n605 -->|Produced by| n30
   n606 -->|Serves| n375
-  n607 -->|Its obligations| n606
-  n607 -->|Its obligations| n616
-  n607 -->|Its obligations| n593
-  n607 -->|Its obligations| n597
-  n607 -->|Its obligations| n594
-  n607 -->|Its obligations| n605
-  n607 -->|Its obligations| n603
-  n610 -->|Checks| n608
-  n610 -->|Run by| n628
-  n610 -->|Signed by| n622
-  n612 -->|Serves| n375
-  n614 -->|Ships| n668
-  n614 -->|Requires| n617
-  n614 -->|Requires| n642
-  n614 -->|Requires| n615
-  n614 -->|Programs assembled for| n13
-  n614 -->|Follows the policy| n624
-  n615 -->|Signed by| n622
-  n616 -->|Serves| n375
-  n617 -->|Signed by| n622
-  n617 -->|Verifies| n633
-  n619 -->|Amends (not in force)| n618
-  n620 -->|Amends (not in force)| n618
-  n621 -->|Amends (not in force)| n618
-  n621 -->|Replaces (not in force)| n620
-  n623 -->|Serves| n375
-  n623 -->|Applied by| n641
-  n624 -->|Its obligations| n606
-  n624 -->|Its obligations| n594
-  n625 -->|Ships| n604
-  n625 -->|Ships| n608
-  n625 -->|Requires| n602
-  n625 -->|Deployed by| n96
-  n625 -->|Programs assembled for| n13
-  n625 -->|Follows the policy| n607
-  n626 -->|Serves| n375
-  n626 -->|Applied by| n640
-  n626 -->|Applied by| n661
-  n626 -->|Applied by| n665
-  n626 -->|Applied by| n667
-  n627 -->|Verifies| n628
-  n627 -->|Verifies| n612
-  n627 -->|In| n29
-  n627 -->|Depends on| n628
-  n627 -->|Depends on| n608
-  n627 -->|Depends on| n612
-  n627 -->|Depends on| n656
-  n627 -->|Depends on| n611
-  n627 -->|Depends on| n242
-  n628 -->|Serves| n375
-  n628 -->|Part of| n670
-  n628 -->|Depends on| n608
-  n628 -->|Depends on| n238
-  n628 -->|Depends on| n612
+  n607 -->|Serves| n375
+  n608 -->|Its obligations| n607
+  n608 -->|Its obligations| n617
+  n608 -->|Its obligations| n594
+  n608 -->|Its obligations| n598
+  n608 -->|Its obligations| n595
+  n608 -->|Its obligations| n606
+  n608 -->|Its obligations| n604
+  n611 -->|Checks| n609
+  n611 -->|Run by| n629
+  n611 -->|Signed by| n623
+  n613 -->|Serves| n375
+  n615 -->|Ships| n669
+  n615 -->|Requires| n618
+  n615 -->|Requires| n643
+  n615 -->|Requires| n616
+  n615 -->|Programs assembled for| n13
+  n615 -->|Follows the policy| n625
+  n616 -->|Signed by| n623
+  n617 -->|Serves| n375
+  n618 -->|Signed by| n623
+  n618 -->|Verifies| n634
+  n620 -->|Amends| n619
+  n621 -->|Amends| n619
+  n622 -->|Amends| n619
+  n622 -->|Replaces| n621
+  n624 -->|Serves| n375
+  n624 -->|Applied by| n642
+  n625 -->|Its obligations| n607
+  n625 -->|Its obligations| n595
+  n626 -->|Ships| n605
+  n626 -->|Ships| n609
+  n626 -->|Requires| n603
+  n626 -->|Deployed by| n96
+  n626 -->|Programs assembled for| n13
+  n626 -->|Follows the policy| n608
+  n627 -->|Serves| n375
+  n627 -->|Applied by| n641
+  n627 -->|Applied by| n662
+  n627 -->|Applied by| n666
+  n627 -->|Applied by| n668
+  n628 -->|Verifies| n629
+  n628 -->|Verifies| n613
+  n628 -->|In| n29
+  n628 -->|Depends on| n629
   n628 -->|Depends on| n609
-  n628 -->|Depends on| n656
-  n629 -->|Verifies| n638
-  n629 -->|Verifies| n637
-  n629 -->|Verifies| n640
-  n629 -->|In| n29
-  n629 -->|Depends on| n659
-  n629 -->|Depends on| n666
-  n629 -->|Depends on| n669
-  n629 -->|Depends on| n618
-  n629 -->|Depends on| n646
-  n629 -->|Depends on| n136
-  n629 -->|Depends on| n140
-  n629 -->|Depends on| n323
-  n629 -->|Depends on| n242
-  n630 -->|Verifies| n636
+  n628 -->|Depends on| n613
+  n628 -->|Depends on| n657
+  n628 -->|Depends on| n612
+  n628 -->|Depends on| n242
+  n629 -->|Serves| n375
+  n629 -->|Part of| n671
+  n629 -->|Depends on| n609
+  n629 -->|Depends on| n238
+  n629 -->|Depends on| n613
+  n629 -->|Depends on| n610
+  n629 -->|Depends on| n657
+  n630 -->|Verifies| n639
+  n630 -->|Verifies| n638
+  n630 -->|Verifies| n641
   n630 -->|In| n29
-  n630 -->|Depends on| n669
-  n630 -->|Depends on| n618
+  n630 -->|Depends on| n660
+  n630 -->|Depends on| n667
+  n630 -->|Depends on| n670
+  n630 -->|Depends on| n619
+  n630 -->|Depends on| n647
   n630 -->|Depends on| n136
+  n630 -->|Depends on| n140
+  n630 -->|Depends on| n323
   n630 -->|Depends on| n242
-  n631 -->|In| n13
+  n631 -->|Verifies| n637
   n631 -->|In| n29
-  n631 -->|Serves| n375
-  n633 -->|Depends on| n632
-  n634 -->|Serves| n375
-  n634 -->|Applied by| n631
-  n634 -->|Applied by| n635
-  n635 -->|Chooses| n636
-  n635 -->|In| n13
+  n631 -->|Depends on| n670
+  n631 -->|Depends on| n619
+  n631 -->|Depends on| n136
+  n631 -->|Depends on| n242
+  n632 -->|In| n13
+  n632 -->|In| n29
+  n632 -->|Serves| n375
+  n634 -->|Depends on| n633
   n635 -->|Serves| n375
+  n635 -->|Applied by| n632
+  n635 -->|Applied by| n636
+  n636 -->|Chooses| n637
+  n636 -->|In| n13
   n636 -->|Serves| n375
-  n636 -->|Depends on| n669
-  n636 -->|Depends on| n618
-  n636 -->|Depends on| n136
   n637 -->|Serves| n375
+  n637 -->|Depends on| n670
+  n637 -->|Depends on| n619
   n637 -->|Depends on| n136
-  n637 -->|Depends on| n138
-  n637 -->|Depends on| n140
-  n637 -->|Depends on| n141
-  n637 -->|Depends on| n323
-  n637 -->|Depends on| n646
   n638 -->|Serves| n375
-  n638 -->|Depends on| n669
-  n638 -->|Depends on| n618
   n638 -->|Depends on| n136
-  n638 -->|Depends on| n646
-  n639 -->|Chooses| n638
-  n639 -->|Chooses| n637
-  n639 -->|Chooses| n640
-  n639 -->|Chooses| n636
-  n639 -->|In| n29
-  n640 -->|Serves| n375
-  n640 -->|Depends on| n659
-  n640 -->|Depends on| n666
-  n640 -->|Depends on| n646
-  n640 -->|Depends on| n136
-  n640 -->|Depends on| n140
-  n641 -->|In| n13
-  n641 -->|In| n25
-  n642 -->|Signed by| n622
-  n644 -->|Runs elsewhere| n614
-  n644 -->|Its writer's settings| n643
-  n645 -->|Serves| n375
-  n645 -->|Part of| n670
-  n645 -->|Depends on| n669
-  n645 -->|Depends on| n618
-  n645 -->|Depends on| n656
-  n647 -->|Amends (not in force)| n646
-  n648 -->|Amends (not in force)| n646
-  n648 -->|Replaces (not in force)| n647
-  n649 -->|Run by| n645
-  n649 -->|Signed by| n622
-  n651 -->|Requires| n649
-  n651 -->|Deployed by| n592
-  n651 -->|Programs assembled for| n13
-  n651 -->|Follows the policy| n657
-  n652 -->|In| n13
-  n652 -->|In| n25
-  n653 -->|Ships| n644
-  n653 -->|Ships| n667
-  n654 -->|In| n29
-  n655 -->|In| n13
-  n655 -->|In| n25
-  n656 -->|Written in| n238
-  n657 -->|Its obligations| n606
-  n657 -->|Its obligations| n594
-  n657 -->|Its obligations| n603
-  n658 -->|Verifies| n645
-  n658 -->|Verifies| n592
-  n658 -->|In| n29
-  n658 -->|Depends on| n645
-  n658 -->|Depends on| n592
-  n658 -->|Depends on| n669
-  n658 -->|Depends on| n618
-  n658 -->|Depends on| n650
-  n658 -->|Depends on| n656
-  n658 -->|Depends on| n242
-  n660 -->|Its obligations| n594
-  n661 -->|Chooses| n640
-  n661 -->|In| n13
-  n661 -->|Serves| n375
-  n663 -->|Amends (not in force)| n662
-  n664 -->|Amends (not in force)| n662
-  n664 -->|Replaces (not in force)| n663
-  n665 -->|Ships| n659
-  n665 -->|Programs assembled for| n13
-  n665 -->|Follows the policy| n660
-  n667 -->|Runs elsewhere| n665
-  n667 -->|Its writer's settings| n662
-  n667 -->|Makes available, once shipped| n659
-  n670 -->|Deployed in| n13
-  n671 -->|Chooses| n633
-  n671 -->|In| n13
-  n671 -->|In| n25
+  n638 -->|Depends on| n138
+  n638 -->|Depends on| n140
+  n638 -->|Depends on| n141
+  n638 -->|Depends on| n323
+  n638 -->|Depends on| n647
+  n639 -->|Serves| n375
+  n639 -->|Depends on| n670
+  n639 -->|Depends on| n619
+  n639 -->|Depends on| n136
+  n639 -->|Depends on| n647
+  n640 -->|Chooses| n639
+  n640 -->|Chooses| n638
+  n640 -->|Chooses| n641
+  n640 -->|Chooses| n637
+  n640 -->|In| n29
+  n641 -->|Serves| n375
+  n641 -->|Depends on| n660
+  n641 -->|Depends on| n667
+  n641 -->|Depends on| n647
+  n641 -->|Depends on| n136
+  n641 -->|Depends on| n140
+  n642 -->|In| n13
+  n642 -->|In| n25
+  n643 -->|Signed by| n623
+  n645 -->|Runs elsewhere| n615
+  n645 -->|Its writer's settings| n644
+  n646 -->|Serves| n375
+  n646 -->|Part of| n671
+  n646 -->|Depends on| n670
+  n646 -->|Depends on| n619
+  n646 -->|Depends on| n657
+  n648 -->|Amends| n647
+  n649 -->|Amends| n647
+  n649 -->|Replaces| n648
+  n650 -->|Run by| n646
+  n650 -->|Signed by| n623
+  n652 -->|Requires| n650
+  n652 -->|Deployed by| n593
+  n652 -->|Programs assembled for| n13
+  n652 -->|Follows the policy| n658
+  n653 -->|In| n13
+  n653 -->|In| n25
+  n654 -->|Ships| n645
+  n654 -->|Ships| n668
+  n655 -->|In| n29
+  n656 -->|In| n13
+  n656 -->|In| n25
+  n657 -->|Written in| n238
+  n658 -->|Its obligations| n607
+  n658 -->|Its obligations| n595
+  n658 -->|Its obligations| n604
+  n659 -->|Verifies| n646
+  n659 -->|Verifies| n593
+  n659 -->|In| n29
+  n659 -->|Depends on| n646
+  n659 -->|Depends on| n593
+  n659 -->|Depends on| n670
+  n659 -->|Depends on| n619
+  n659 -->|Depends on| n651
+  n659 -->|Depends on| n657
+  n659 -->|Depends on| n242
+  n661 -->|Its obligations| n595
+  n662 -->|Chooses| n641
+  n662 -->|In| n13
+  n662 -->|Serves| n375
+  n664 -->|Amends| n663
+  n665 -->|Amends| n663
+  n665 -->|Replaces| n664
+  n666 -->|Ships| n660
+  n666 -->|Programs assembled for| n13
+  n666 -->|Follows the policy| n661
+  n668 -->|Runs elsewhere| n666
+  n668 -->|Its writer's settings| n663
+  n668 -->|Makes available, once shipped| n660
+  n671 -->|Deployed in| n13
+  n672 -->|Chooses| n634
   n672 -->|In| n13
-  n672 -->|In| n29
-  n672 -->|Serves| n375
+  n672 -->|In| n25
   n673 -->|In| n13
+  n673 -->|In| n29
   n673 -->|Serves| n375
+  n674 -->|In| n13
   n674 -->|Serves| n375
-  n674 -->|Depends on| n136
-  n674 -->|Depends on| n675
-  n674 -->|Depends on| n6
-  n674 -->|Depends on| n18
-  n674 -->|Depends on| n232
-  n676 -->|In| n29
-  n676 -->|Serves| n375
-  n677 -->|In| n13
+  n675 -->|Serves| n375
+  n675 -->|Depends on| n136
+  n675 -->|Depends on| n676
+  n675 -->|Depends on| n6
+  n675 -->|Depends on| n18
+  n675 -->|Depends on| n232
+  n677 -->|In| n29
   n677 -->|Serves| n375
   n678 -->|In| n13
   n678 -->|Serves| n375
-  n680 -->|Serves| n375
-  n680 -->|Depends on| n140
+  n679 -->|In| n13
+  n679 -->|Serves| n375
   n681 -->|Serves| n375
-  n681 -->|Depends on| n136
-  n681 -->|Depends on| n686
-  n681 -->|Depends on| n6
-  n681 -->|Depends on| n18
-  n681 -->|Depends on| n9
-  n681 -->|Depends on| n172
-  n682 -->|In| n29
+  n681 -->|Depends on| n140
   n682 -->|Serves| n375
+  n682 -->|Depends on| n136
+  n682 -->|Depends on| n687
+  n682 -->|Depends on| n6
+  n682 -->|Depends on| n18
+  n682 -->|Depends on| n9
+  n682 -->|Depends on| n172
+  n683 -->|In| n29
   n683 -->|Serves| n375
-  n683 -->|Depends on| n140
-  n683 -->|Depends on| n185
-  n683 -->|Depends on| n136
-  n683 -->|Depends on| n6
-  n683 -->|Depends on| n18
-  n684 -->|Refines| n375
-  n685 -->|Accepts| n684
-  n693 -->|Serves| n375
-  n693 -->|Depends on| n137
-  n693 -->|Depends on| n235
-  n697 -->|Written in| n238
-  n698 -->|Serves| n375
-  n698 -->|Applied by| n701
-  n698 -->|Applied by| n26
+  n684 -->|Serves| n375
+  n684 -->|Depends on| n140
+  n684 -->|Depends on| n185
+  n684 -->|Depends on| n136
+  n684 -->|Depends on| n6
+  n684 -->|Depends on| n18
+  n685 -->|Refines| n375
+  n686 -->|Accepts| n685
+  n694 -->|Serves| n375
+  n694 -->|Depends on| n137
+  n694 -->|Depends on| n235
+  n698 -->|Written in| n238
   n699 -->|Serves| n375
-  n699 -->|Applied by| n701
-  n699 -->|Applied by| n693
+  n699 -->|Applied by| n702
   n699 -->|Applied by| n26
-  n700 -->|In| n13
-  n700 -->|In| n29
   n700 -->|Serves| n375
+  n700 -->|Applied by| n702
+  n700 -->|Applied by| n694
+  n700 -->|Applied by| n26
+  n701 -->|In| n13
+  n701 -->|In| n29
   n701 -->|Serves| n375
-  n701 -->|Serves| n382
-  n701 -->|Depends on| n26
-  n701 -->|Depends on| n694
-  n701 -->|Depends on| n697
-  n701 -->|Depends on| n695
-  n701 -->|Depends on| n696
-  n701 -->|Depends on| n689
-  n701 -->|Depends on| n6
-  n701 -->|Depends on| n10
-  n701 -->|Depends on| n24
-  n701 -->|Depends on| n136
-  n701 -->|Depends on| n18
-  n701 -->|Depends on| n9
-  n702 -->|Defined by| n705
-  n702 -->|Read in| n708
-  n702 -->|Depends on| n705
-  n703 -->|Defined by| n705
-  n703 -->|Read in| n708
-  n703 -->|Depends on| n705
-  n704 -->|Defined by| n705
-  n704 -->|Read in| n708
-  n704 -->|Depends on| n705
-  n704 -->|Depends on| n708
-  n706 -->|Defined by| n705
-  n706 -->|Read in| n708
-  n706 -->|Depends on| n705
-  n706 -->|Depends on| n704
-  n707 -->|Defined by| n705
-  n707 -->|Read in| n708
+  n702 -->|Serves| n375
+  n702 -->|Serves| n382
+  n702 -->|Depends on| n26
+  n702 -->|Depends on| n695
+  n702 -->|Depends on| n698
+  n702 -->|Depends on| n696
+  n702 -->|Depends on| n697
+  n702 -->|Depends on| n690
+  n702 -->|Depends on| n6
+  n702 -->|Depends on| n10
+  n702 -->|Depends on| n24
+  n702 -->|Depends on| n136
+  n702 -->|Depends on| n18
+  n702 -->|Depends on| n9
+  n703 -->|Defined by| n706
+  n703 -->|Read in| n709
+  n703 -->|Depends on| n706
+  n704 -->|Defined by| n706
+  n704 -->|Read in| n709
+  n704 -->|Depends on| n706
+  n705 -->|Defined by| n706
+  n705 -->|Read in| n709
+  n705 -->|Depends on| n706
+  n705 -->|Depends on| n709
+  n707 -->|Defined by| n706
+  n707 -->|Read in| n709
+  n707 -->|Depends on| n706
   n707 -->|Depends on| n705
-  n707 -->|Depends on| n711
-  n707 -->|Depends on| n704
-  n708 -->|Defined by| n705
-  n708 -->|Read by| n701
-  n708 -->|Uses| n251
-  n709 -->|Serves| n375
-  n709 -->|Depends on| n712
-  n709 -->|Depends on| n705
-  n709 -->|Depends on| n710
-  n709 -->|Depends on| n235
-  n713 -->|Serves| n375
-  n713 -->|Depends on| n705
-  n713 -->|Depends on| n711
-  n713 -->|Depends on| n136
-  n713 -->|Depends on| n703
-  n713 -->|Depends on| n704
-  n713 -->|Depends on| n706
-  n713 -->|Depends on| n702
-  n713 -->|Depends on| n707
-  n713 -->|Depends on| n18
-  n713 -->|Depends on| n19
-  n713 -->|Depends on| n235
-  n715 -->|Serves| n375
-  n715 -->|Depends on| n133
-  n715 -->|Depends on| n714
-  n715 -->|Depends on| n139
-  n715 -->|Depends on| n141
-  n715 -->|Depends on| n18
-  n715 -->|Depends on| n19
-  n715 -->|Depends on| n235
+  n708 -->|Defined by| n706
+  n708 -->|Read in| n709
+  n708 -->|Depends on| n706
+  n708 -->|Depends on| n712
+  n708 -->|Depends on| n705
+  n709 -->|Defined by| n706
+  n709 -->|Read by| n702
+  n709 -->|Uses| n251
+  n710 -->|Serves| n375
+  n710 -->|Depends on| n713
+  n710 -->|Depends on| n706
+  n710 -->|Depends on| n711
+  n710 -->|Depends on| n235
+  n714 -->|Serves| n375
+  n714 -->|Depends on| n706
+  n714 -->|Depends on| n712
+  n714 -->|Depends on| n136
+  n714 -->|Depends on| n704
+  n714 -->|Depends on| n705
+  n714 -->|Depends on| n707
+  n714 -->|Depends on| n703
+  n714 -->|Depends on| n708
+  n714 -->|Depends on| n18
+  n714 -->|Depends on| n19
+  n714 -->|Depends on| n235
+  n716 -->|Serves| n375
+  n716 -->|Depends on| n133
+  n716 -->|Depends on| n715
+  n716 -->|Depends on| n139
+  n716 -->|Depends on| n141
+  n716 -->|Depends on| n18
+  n716 -->|Depends on| n19
+  n716 -->|Depends on| n235
   n23 -.->|Depends on| n19
-  n692 -.->|Depends on| n694
+  n693 -.->|Depends on| n695
+  n621 -.-|Overlaps| n622
+  n648 -.-|Overlaps| n649
+  n664 -.-|Overlaps| n665
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
   classDef unknown fill:#e9edf0,stroke:#65707c,color:#17202a
   classDef neutral fill:#ffffff,stroke:#5a6672,color:#17202a
-  style n572,n578,n619,n620,n621,n647,n648,n663,n664 stroke-dasharray:4 3
-  style n619 opacity:0.5
-  style n620 opacity:0.5
-  style n621 opacity:0.5
-  style n647 opacity:0.5
-  style n648 opacity:0.5
-  style n663 opacity:0.5
-  style n664 opacity:0.5
+  style n573,n579,n620,n621,n622,n648,n649,n664,n665 stroke-dasharray:4 3
 ```
 
 *Each rank is one edge further from a goal than the rank above it. The nodes connected to no goal are at the very bottom.*

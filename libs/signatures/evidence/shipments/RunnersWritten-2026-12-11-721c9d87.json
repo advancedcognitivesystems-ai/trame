@@ -1,0 +1,74 @@
+{
+  "shipment": "sdlc.RunnersWritten",
+  "title": "The files that run it elsewhere",
+  "target": "repository",
+  "at": "2026-12-11",
+  "by": "claude",
+  "artifacts": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "path": "../../.github/workflows/signatures-pull-request.yml",
+      "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c"
+    }
+  ],
+  "foundations": {
+    "problems": 0
+  },
+  "obligations": [
+    {
+      "node": "sdlc.PullRequestWorkflow",
+      "kind": "artifact",
+      "status": "held",
+      "owner": "trame",
+      "evidence": [
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-10",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+          "code": "57a28bea",
+          "by": "claude",
+          "engine": "0abdc07369f9fbb5",
+          "signature": "attribution",
+          "seal": "f57179bf5ac71ee7b41795c64346f73dd6749ea2e679d47ad3218556e111d49e"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-10",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "6263633c0b5de81ed0d2b49e7830d3b7d753fb92ee601d79873c927ffda389ee"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-11",
+          "source": "shipped",
+          "value": 1,
+          "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+          "subject": "sdlc.RunnersWritten",
+          "by": "claude",
+          "signature": "attribution",
+          "seal": "b7ff4968813020f4d492d4b3c73ba93ddbb30a0a597685ef759d89bc30263aa5"
+        },
+        {
+          "node": "sdlc.PullRequestWorkflow",
+          "at": "2026-12-11",
+          "source": "built",
+          "value": 1,
+          "fingerprint": "234348e08923972a349778cf5dd6727fddaa6d249cc1636378cefd1437aa8c4c",
+          "code": "57a28bea",
+          "by": "claude",
+          "engine": "373b4883f873c104",
+          "signature": "attribution",
+          "seal": "37a576786eb73a3bab273b14fffffbb0a7cb3b8a0c4b1db8375c9c72a6da2d29"
+        }
+      ]
+    }
+  ],
+  "deployed": []
+}

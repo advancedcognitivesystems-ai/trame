@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 11 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **164 releases of 1 component; 160 releases on a language of their own**
+> **165 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 165](releases.md#G165) | 11 December 2026 | A project chooses the parts it publishes (the parameters of its obligation that applies Published, judgment 0.6.0), and V8's counting is the process's, shared by every copy of its body | [Generation 164](releases.md#G164) | shared |
 | [Generation 164](releases.md#G164) | 11 December 2026 | a rule's cases measured, a scenario that decides for itself | [Generation 163](releases.md#G163) | shared |
 | [Generation 163](releases.md#G163) | 11 December 2026 | B3: TypeScript 7.1 checks the types of each project in a process of its own (CheckedByTypeScriptSeven, installed as typescript7), the reading staying with TypeScript 6 | [Generation 162](releases.md#G162) | shared |
 | [Generation 162](releases.md#G162) | 11 December 2026 | B3: types read by their structure (the prelude's TypeShape, given by the static reading), the type check a strategy of its own (TypeChecking, TypeScript 6 first), a package installed under another name (installedAs), the project's tsconfig.json written by trame manifest | [Generation 161](releases.md#G161) | shared |
