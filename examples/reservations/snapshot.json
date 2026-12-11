@@ -1521,6 +1521,15 @@
       }
     },
     {
+      "id": "messages.RefusalChecks",
+      "kind": "catalog",
+      "title": "Checks of what is refused",
+      "fields": {
+        "owner": "lea",
+        "messages": "(function)"
+      }
+    },
+    {
       "id": "messages.RuleChecks",
       "kind": "catalog",
       "title": "Checks of the rules",
@@ -1922,7 +1931,8 @@
           "signedIn": "access.PeopleSignedIn",
           "exit": "std/system.ExitStatus",
           "http": "std/web.Http",
-          "says": "messages.AdministrationChecks"
+          "says": "messages.AdministrationChecks",
+          "refused": "messages.RefusalChecks"
         },
         "body": "(function)"
       }
@@ -1969,11 +1979,16 @@
           "setLimit": "sdlc.SetLimit",
           "limit": "scenarios.ScenarioLimit",
           "administration": "messages.AdministrationChecks",
+          "attributes": "access/attributes.SubjectAttributes",
           "kept": "data.KeptReservation",
           "accounts": "scenarios.ScenarioAccounts",
           "given": "scenarios.ScenarioRelations",
+          "unknown": "scenarios.UnknownReservation",
           "http": "std/web.Http",
-          "says": "messages.RuleChecks"
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "says": "messages.RuleChecks",
+          "refused": "messages.RefusalChecks"
         },
         "body": "(function)"
       }
@@ -2026,12 +2041,16 @@
         "deps": {
           "cancel": "api.CancelReservation",
           "log": "architecture.PaymentLog",
+          "payment": "architecture.Payment",
           "refund": "(function)",
           "kept": "data.KeptReservation",
           "instant": "infra.TestInstant",
+          "unknown": "scenarios.UnknownReservation",
           "http": "std/web.Http",
           "time": "std/measures.Time",
-          "says": "messages.ScenarioChecks"
+          "counts": "std/algebra.Counts",
+          "says": "messages.ScenarioChecks",
+          "refused": "messages.RefusalChecks"
         },
         "body": "(function)"
       }
@@ -2121,7 +2140,8 @@
           "kept": "data.KeptReservation",
           "given": "scenarios.ScenarioAccounts",
           "http": "std/web.Http",
-          "says": "messages.AccessChecks"
+          "says": "messages.AccessChecks",
+          "refusals": "messages.RefusalChecks"
         },
         "body": "(function)"
       }
@@ -3677,6 +3697,11 @@
       "kind": "language"
     },
     {
+      "from": "messages.RefusalChecks",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
       "from": "messages.RuleChecks",
       "to": "messages.Language",
       "kind": "language"
@@ -4072,6 +4097,11 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "messages.RefusalChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ComplianceScenario",
       "to": "api.CancelReservation",
       "kind": "verifies"
@@ -4258,7 +4288,17 @@
     },
     {
       "from": "scenarios.GuardedByRules",
+      "to": "scenarios.UnknownReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
       "to": "messages.RuleChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "messages.RefusalChecks",
       "kind": "deps"
     },
     {
@@ -4368,6 +4408,11 @@
     },
     {
       "from": "scenarios.RepeatedCancellationScenario",
+      "to": "architecture.Payment",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
       "to": "cancellation.Refund",
       "kind": "deps"
     },
@@ -4383,7 +4428,17 @@
     },
     {
       "from": "scenarios.RepeatedCancellationScenario",
+      "to": "scenarios.UnknownReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
       "to": "messages.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
+      "to": "messages.RefusalChecks",
       "kind": "deps"
     },
     {
@@ -4464,6 +4519,11 @@
     {
       "from": "scenarios.SignedInDrivers",
       "to": "messages.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "messages.RefusalChecks",
       "kind": "deps"
     },
     {

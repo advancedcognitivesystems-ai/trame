@@ -143,9 +143,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "api.CancelReservation",
@@ -176,9 +174,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "api.ChangePassword",
@@ -201,9 +197,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:207, never the way at line 207), values.isText(person) && values.isText(password) && values.isText(next) (src/api.ts:209, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "api.FreeCancellationEnd",
@@ -244,9 +238,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:181, never the way at line 181)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "api.LeadTime",
@@ -369,9 +361,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:122, never the way at line 122), values.isText(person) && values.isText(password) (src/api.ts:123, never the way at line 123)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "api.SignUp",
@@ -394,9 +384,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:104, never the way at line 104), !values.isText(person) || !values.isText(password) (src/api.ts:105, never the way at line 105)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "architecture.CancellationKey",
@@ -1721,9 +1709,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !references.has(key) (src/infra.ts:214, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "infra.SimulatedProvider",
@@ -1937,7 +1923,7 @@
       "id": "messages.AdministrationChecks",
       "kind": "catalog",
       "title": "Checks of the administration",
-      "source": "src/messages.ts:132",
+      "source": "src/messages.ts:154",
       "fields": {
         "owner": "lea",
         "messages": "(function)"
@@ -1976,6 +1962,17 @@
         "value": {
           "tag": "en-GB"
         }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "messages.RefusalChecks",
+      "kind": "catalog",
+      "title": "Checks of what is refused",
+      "source": "src/messages.ts:133",
+      "fields": {
+        "owner": "lea",
+        "messages": "(function)"
       },
       "diagnostics": []
     },
@@ -2300,9 +2297,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === undefined (src/rules.ts:123, never the way at line 123)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.ManagerOfItsStation",
@@ -2319,9 +2314,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:76, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.ModelWords",
@@ -2353,9 +2346,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:90, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.OnAnUltraCharger",
@@ -2438,7 +2429,7 @@
       "id": "scenarios.AdministeredThroughTheApi",
       "kind": "scenario",
       "title": "Administered through the API",
-      "source": "src/scenarios.ts:283",
+      "source": "src/scenarios.ts:307",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2457,7 +2448,8 @@
           "signedIn": "access.PeopleSignedIn",
           "exit": "std/system.ExitStatus",
           "http": "std/web.Http",
-          "says": "messages.AdministrationChecks"
+          "says": "messages.AdministrationChecks",
+          "refused": "messages.RefusalChecks"
         },
         "body": "(function)"
       },
@@ -2476,6 +2468,14 @@
         },
         {
           "name": "A role the service does not know is not granted (400)",
+          "status": "passed"
+        },
+        {
+          "name": "A grant that names no person and no role is refused (400)",
+          "status": "passed"
+        },
+        {
+          "name": "A password change that gives neither the password nor the next one changes nothing (403)",
           "status": "passed"
         },
         {
@@ -2501,7 +2501,7 @@
       "id": "scenarios.ComplianceScenario",
       "kind": "scenario",
       "title": "Every reservation is refunded according to the rule",
-      "source": "src/scenarios.ts:94",
+      "source": "src/scenarios.ts:103",
       "status": "held",
       "fields": {
         "owner": "lea",
@@ -2535,7 +2535,7 @@
       "id": "scenarios.GuardedByRules",
       "kind": "scenario",
       "title": "What guards a reservation",
-      "source": "src/scenarios.ts:225",
+      "source": "src/scenarios.ts:236",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2556,11 +2556,16 @@
           "setLimit": "sdlc.SetLimit",
           "limit": "scenarios.ScenarioLimit",
           "administration": "messages.AdministrationChecks",
+          "attributes": "access/attributes.SubjectAttributes",
           "kept": "data.KeptReservation",
           "accounts": "scenarios.ScenarioAccounts",
           "given": "scenarios.ScenarioRelations",
+          "unknown": "scenarios.UnknownReservation",
           "http": "std/web.Http",
-          "says": "messages.RuleChecks"
+          "exit": "std/system.ExitStatus",
+          "counts": "std/algebra.Counts",
+          "says": "messages.RuleChecks",
+          "refused": "messages.RefusalChecks"
         },
         "body": "(function)"
       },
@@ -2584,6 +2589,26 @@
         {
           "name": "Support never cancels one that costs more than the agent's limit, an attribute of who calls (403)",
           "status": "passed"
+        },
+        {
+          "name": "Support cancels nothing for a reservation nobody made: it has not started, since it is not there (403)",
+          "status": "passed"
+        },
+        {
+          "name": "Cancelling a reservation nobody made is refused (404), by the driver as by support",
+          "status": "passed"
+        },
+        {
+          "name": "A caller no person identifies manages no station and carries no limit",
+          "status": "passed"
+        },
+        {
+          "name": "The operators' commands refuse a line without what they need: grant, relate, set-limit",
+          "status": "passed"
+        },
+        {
+          "name": "A limit set again replaces the one before",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -2592,7 +2617,7 @@
       "id": "scenarios.ReadScenario",
       "kind": "scenario",
       "title": "Read a reservation",
-      "source": "src/scenarios.ts:52",
+      "source": "src/scenarios.ts:53",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2627,7 +2652,7 @@
       "id": "scenarios.ReadsNeverWrite",
       "kind": "scenario",
       "title": "A read never writes",
-      "source": "src/scenarios.ts:114",
+      "source": "src/scenarios.ts:123",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2654,19 +2679,23 @@
       "id": "scenarios.RepeatedCancellationScenario",
       "kind": "scenario",
       "title": "Cancelling twice refunds only once",
-      "source": "src/scenarios.ts:72",
+      "source": "src/scenarios.ts:73",
       "status": "held",
       "fields": {
         "owner": "karim",
         "deps": {
           "cancel": "api.CancelReservation",
           "log": "architecture.PaymentLog",
+          "payment": "architecture.Payment",
           "refund": "(function)",
           "kept": "data.KeptReservation",
           "instant": "infra.TestInstant",
+          "unknown": "scenarios.UnknownReservation",
           "http": "std/web.Http",
           "time": "std/measures.Time",
-          "says": "messages.ScenarioChecks"
+          "counts": "std/algebra.Counts",
+          "says": "messages.ScenarioChecks",
+          "refused": "messages.RefusalChecks"
         },
         "body": "(function)"
       },
@@ -2682,6 +2711,14 @@
         {
           "name": "The provider is called only once",
           "status": "passed"
+        },
+        {
+          "name": "Cancelling a reservation nobody made is refused (404), by the driver as by support",
+          "status": "passed"
+        },
+        {
+          "name": "The provider (simulated) given a key it has seen answers the same reference, and is not called again",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -2690,7 +2727,7 @@
       "id": "scenarios.ScenarioAccounts",
       "kind": "decision",
       "title": "The scenarios' accounts",
-      "source": "src/scenarios.ts:42",
+      "source": "src/scenarios.ts:43",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2705,7 +2742,7 @@
       "id": "scenarios.ScenarioLimit",
       "kind": "decision",
       "title": "An agent's limit, in the scenarios",
-      "source": "src/scenarios.ts:216",
+      "source": "src/scenarios.ts:227",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2718,7 +2755,7 @@
       "id": "scenarios.ScenarioRelations",
       "kind": "decision",
       "title": "The scenarios' relations",
-      "source": "src/scenarios.ts:199",
+      "source": "src/scenarios.ts:210",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2749,7 +2786,7 @@
       "id": "scenarios.ScenarioRoot",
       "kind": "decision",
       "title": "The root account of the scenarios",
-      "source": "src/scenarios.ts:272",
+      "source": "src/scenarios.ts:296",
       "fields": {
         "owner": "karim",
         "value": {
@@ -2764,7 +2801,7 @@
       "id": "scenarios.SignedInDrivers",
       "kind": "scenario",
       "title": "Who signs in, and what they may read",
-      "source": "src/scenarios.ts:159",
+      "source": "src/scenarios.ts:168",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2780,13 +2817,22 @@
           "kept": "data.KeptReservation",
           "given": "scenarios.ScenarioAccounts",
           "http": "std/web.Http",
-          "says": "messages.AccessChecks"
+          "says": "messages.AccessChecks",
+          "refusals": "messages.RefusalChecks"
         },
         "body": "(function)"
       },
       "result": [
         {
           "name": "A driver signs up once: a second account for the same person is refused (409)",
+          "status": "passed"
+        },
+        {
+          "name": "Signing up without a person and a password is refused (400)",
+          "status": "passed"
+        },
+        {
+          "name": "Signing in without a person and a password opens nothing (401)",
           "status": "passed"
         },
         {
@@ -2816,7 +2862,7 @@
       "id": "scenarios.StoragePrepared",
       "kind": "scenario",
       "title": "The storage is prepared",
-      "source": "src/scenarios.ts:137",
+      "source": "src/scenarios.ts:146",
       "status": "held",
       "fields": {
         "owner": "karim",
@@ -2843,7 +2889,7 @@
       "id": "scenarios.UnknownReservation",
       "kind": "decision",
       "title": "Unknown reservation",
-      "source": "src/scenarios.ts:36",
+      "source": "src/scenarios.ts:37",
       "fields": {
         "owner": "karim",
         "value": "R404"
@@ -2972,9 +3018,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:227, never the way at line 227), !person || !role || !roles.some((word) => word === role) (src/sdlc.ts:228, never the way at line 228)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.HowWeMerge",
@@ -3122,6 +3166,7 @@
           "messages.AdministrationMessages",
           "messages.ApiMessages",
           "messages.Language",
+          "messages.RefusalChecks",
           "messages.RuleChecks",
           "messages.RuleMessages",
           "messages.ScenarioChecks",
@@ -3975,9 +4020,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:254, never the way at line 254), !object || !relation || !user (src/sdlc.ts:255, never the way at line 255)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.Release",
@@ -4429,9 +4472,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:168, never the way at line 168), !values.isText(person) || !Number.isFinite(most) (src/sdlc.ts:170, never the way at line 170), kept (src/sdlc.ts:172, never the way at line 172)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.TheService",
@@ -4446,7 +4487,7 @@
       },
       "result": {
         "path": "src",
-        "code": "75b0fcf1"
+        "code": "5560f3e7"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -5876,6 +5917,11 @@
       "kind": "language"
     },
     {
+      "from": "messages.RefusalChecks",
+      "to": "messages.Language",
+      "kind": "language"
+    },
+    {
       "from": "messages.RuleChecks",
       "to": "messages.Language",
       "kind": "language"
@@ -6371,6 +6417,11 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.AdministeredThroughTheApi",
+      "to": "messages.RefusalChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ComplianceScenario",
       "to": "api.CancelReservation",
       "kind": "verifies"
@@ -6562,6 +6613,11 @@
     },
     {
       "from": "scenarios.GuardedByRules",
+      "to": "access/attributes.SubjectAttributes",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
       "to": "data.KeptReservation",
       "kind": "deps"
     },
@@ -6577,12 +6633,32 @@
     },
     {
       "from": "scenarios.GuardedByRules",
+      "to": "scenarios.UnknownReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
       "to": "std/web.Http",
       "kind": "deps"
     },
     {
       "from": "scenarios.GuardedByRules",
+      "to": "std/system.ExitStatus",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
       "to": "messages.RuleChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.GuardedByRules",
+      "to": "messages.RefusalChecks",
       "kind": "deps"
     },
     {
@@ -6752,6 +6828,11 @@
     },
     {
       "from": "scenarios.RepeatedCancellationScenario",
+      "to": "architecture.Payment",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
       "to": "cancellation.Refund",
       "kind": "deps"
     },
@@ -6767,6 +6848,11 @@
     },
     {
       "from": "scenarios.RepeatedCancellationScenario",
+      "to": "scenarios.UnknownReservation",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
       "to": "std/web.Http",
       "kind": "deps"
     },
@@ -6777,7 +6863,17 @@
     },
     {
       "from": "scenarios.RepeatedCancellationScenario",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
       "to": "messages.ScenarioChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RepeatedCancellationScenario",
+      "to": "messages.RefusalChecks",
       "kind": "deps"
     },
     {
@@ -6903,6 +6999,11 @@
     {
       "from": "scenarios.SignedInDrivers",
       "to": "messages.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.SignedInDrivers",
+      "to": "messages.RefusalChecks",
       "kind": "deps"
     },
     {

@@ -19,7 +19,7 @@ The language of what the service and its scenarios say: British English.
 | tag | en-GB |
 
 - Decided by: karim
-- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Checks of the administration](#AdministrationChecks), [Messages of the administration](#AdministrationMessages), [Messages of the API](#ApiMessages), [Checks of the rules](#RuleChecks), [Messages of the rules](#RuleMessages), [Checks of the scenarios](#ScenarioChecks)
+- Language of: [How an amount is written](cancellation.md#AmountWords), [What the scenario of the judgment checks](judgment.md#JudgmentChecks), [Checks of who calls](#AccessChecks), [Messages of access](#AccessMessages), [Checks of the administration](#AdministrationChecks), [Messages of the administration](#AdministrationMessages), [Messages of the API](#ApiMessages), [Checks of what is refused](#RefusalChecks), [Checks of the rules](#RuleChecks), [Messages of the rules](#RuleMessages), [Checks of the scenarios](#ScenarioChecks)
 
 ## Message catalogs
 
@@ -80,7 +80,7 @@ What the service answers to who signs up, signs in, or is granted a role (C7).
 
 ### Checks of the administration
 
-`AdministrationChecks` · `src/messages.ts:132` · published
+`AdministrationChecks` · `src/messages.ts:154` · published
 
 What the scenario of the root account and of the administrators checks, as its report says it.
 
@@ -159,6 +159,37 @@ What the service answers when it cannot do what it is asked.
 - Owner: karim
 - Written in: [Language](#Language)
 - Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Read any reservation](api.md#ReadAnyReservation), [Read a reservation](api.md#ReadReservation), [Read a reservation at one's station](api.md#ReadStationReservation), [Real payment provider](infra.md#HttpPayment), [Node HTTP server](infra.md#NodeServer), [Production Postgres database](infra.md#PostgresDatabase), [Prepare the storage](sdlc.md#PrepareStorage)
+
+<a id="RefusalChecks"></a>
+
+### Checks of what is refused
+
+`RefusalChecks` · `src/messages.ts:133` · published
+
+What the scenarios check of the requests and the lines the service refuses, and of the doubles they play on: each branch of the code run both ways (g156).
+
+<details><summary>The messages, in code</summary>
+
+```typescript
+() => ({
+    cancelUnknown: () => "Cancelling a reservation nobody made is refused (404), by the driver as by support",
+    paymentKeySeen: () => "The provider (simulated) given a key it has seen answers the same reference, and is not called again",
+    signUpWithoutCredentials: () => "Signing up without a person and a password is refused (400)",
+    signInWithoutCredentials: () => "Signing in without a person and a password opens nothing (401)",
+    grantWithoutBody: () => "A grant that names no person and no role is refused (400)",
+    changeWithoutBody: () => "A password change that gives neither the password nor the next one changes nothing (403)",
+    unknownNotStarted: () => "Support cancels nothing for a reservation nobody made: it has not started, since it is not there (403)",
+    callerWithoutAPerson: () => "A caller no person identifies manages no station and carries no limit",
+    linesWithoutArguments: () => "The operators' commands refuse a line without what they need: grant, relate, set-limit",
+    limitSetAgain: () => "A limit set again replaces the one before",
+  })
+```
+
+</details>
+
+- Owner: lea
+- Written in: [Language](#Language)
+- Used by: [Administered through the API](scenarios.md#AdministeredThroughTheApi), [What guards a reservation](scenarios.md#GuardedByRules), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario), [Who signs in, and what they may read](scenarios.md#SignedInDrivers)
 
 <a id="RuleChecks"></a>
 

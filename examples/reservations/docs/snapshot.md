@@ -910,6 +910,13 @@ Message catalog · `ApiMessages`
 - Owner: karim
 - Written in: Language
 
+### Checks of what is refused
+
+Message catalog · `RefusalChecks`
+
+- Owner: lea
+- Written in: Language
+
 ### Checks of the rules
 
 Message catalog · `RuleChecks`
@@ -1210,10 +1217,10 @@ Decision · `UnknownReservation`
 Scenario · `AdministeredThroughTheApi` · **held**
 
 - Owner: karim
-- Parameters: { prepare: sdlc.PrepareRoot, secrets: access/accounts.SecretsKept, first: sdlc.FirstAdministrator, sample: scenarios.ScenarioRoot, accounts: scenarios.ScenarioAccounts, signUp: api.SignUp, signIn: api.SignIn, grant: api.GrantByAnAdministrator, change: api.ChangePassword, admission: access/admission.CallerAdmission, administrators: access.Administrators, signedIn: access.PeopleSignedIn, exit: std/system.ExitStatus, http: std/web.Http, says: messages.AdministrationChecks }
+- Parameters: { prepare: sdlc.PrepareRoot, secrets: access/accounts.SecretsKept, first: sdlc.FirstAdministrator, sample: scenarios.ScenarioRoot, accounts: scenarios.ScenarioAccounts, signUp: api.SignUp, signIn: api.SignIn, grant: api.GrantByAnAdministrator, change: api.ChangePassword, admission: access/admission.CallerAdmission, administrators: access.Administrators, signedIn: access.PeopleSignedIn, exit: std/system.ExitStatus, http: std/web.Http, says: messages.AdministrationChecks, refused: messages.RefusalChecks }
 - Verifies: Prepare the root account, The service's root account, Grant a role, Change one's password
 - In: Test
-- Depends on: Prepare the root account, The service's first administrator, The root account of the scenarios, The scenarios' accounts, Sign up, Sign in, Grant a role, Change one's password, Administrators, People signed in, Checks of the administration
+- Depends on: Prepare the root account, The service's first administrator, The root account of the scenarios, The scenarios' accounts, Sign up, Sign in, Grant a role, Change one's password, Administrators, People signed in, Checks of the administration, Checks of what is refused
 
 ### Every reservation is refunded according to the rule
 
@@ -1230,10 +1237,10 @@ Scenario · `ComplianceScenario` · **held**
 Scenario · `GuardedByRules` · **held**
 
 - Owner: karim
-- Parameters: { signUp: api.SignUp, signIn: api.SignIn, grant: sdlc.GrantRole, relate: sdlc.Relate, admission: access/admission.CallerAdmission, managers: access.StationManagers, support: access.SupportAgents, readAtStation: api.ReadStationReservation, cancelFor: api.CancelForADriver, managerOf: rules.ManagerOfItsStation, notStarted: rules.NotStartedYet, ultra: rules.OnAnUltraCharger, above: rules.AboveTheirLimit, setLimit: sdlc.SetLimit, limit: scenarios.ScenarioLimit, administration: messages.AdministrationChecks, kept: data.KeptReservation, accounts: scenarios.ScenarioAccounts, given: scenarios.ScenarioRelations, http: std/web.Http, says: messages.RuleChecks }
+- Parameters: { signUp: api.SignUp, signIn: api.SignIn, grant: sdlc.GrantRole, relate: sdlc.Relate, admission: access/admission.CallerAdmission, managers: access.StationManagers, support: access.SupportAgents, readAtStation: api.ReadStationReservation, cancelFor: api.CancelForADriver, managerOf: rules.ManagerOfItsStation, notStarted: rules.NotStartedYet, ultra: rules.OnAnUltraCharger, above: rules.AboveTheirLimit, setLimit: sdlc.SetLimit, limit: scenarios.ScenarioLimit, administration: messages.AdministrationChecks, attributes: access/attributes.SubjectAttributes, kept: data.KeptReservation, accounts: scenarios.ScenarioAccounts, given: scenarios.ScenarioRelations, unknown: scenarios.UnknownReservation, http: std/web.Http, exit: std/system.ExitStatus, counts: std/algebra.Counts, says: messages.RuleChecks, refused: messages.RefusalChecks }
 - Verifies: Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Above their limit, An agent's limit, carried, Relate, Set an agent's limit, The service's relations follow its model
 - In: Test
-- Depends on: Sign up, Sign in, Grant a role, Relate, Station managers, Support agents, Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Above their limit, Set an agent's limit, An agent's limit, in the scenarios, Checks of the administration, A reservation, The scenarios' accounts, The scenarios' relations, Checks of the rules
+- Depends on: Sign up, Sign in, Grant a role, Relate, Station managers, Support agents, Read a reservation at one's station, Cancel for a driver, A manager of its station, Not started yet, On an ultra charger, Above their limit, Set an agent's limit, An agent's limit, in the scenarios, Checks of the administration, A reservation, The scenarios' accounts, The scenarios' relations, Unknown reservation, Checks of the rules, Checks of what is refused
 
 ### Read a reservation
 
@@ -1259,20 +1266,20 @@ Scenario · `ReadsNeverWrite` · **held**
 Scenario · `RepeatedCancellationScenario` · **held**
 
 - Owner: karim
-- Parameters: { cancel: api.CancelReservation, log: architecture.PaymentLog, refund: (rule), kept: data.KeptReservation, instant: infra.TestInstant, http: std/web.Http, time: std/measures.Time, says: messages.ScenarioChecks }
+- Parameters: { cancel: api.CancelReservation, log: architecture.PaymentLog, payment: architecture.Payment, refund: (rule), kept: data.KeptReservation, instant: infra.TestInstant, unknown: scenarios.UnknownReservation, http: std/web.Http, time: std/measures.Time, counts: std/algebra.Counts, says: messages.ScenarioChecks, refused: messages.RefusalChecks }
 - Verifies: Cancel a reservation, Lead time of a cancellation, Cancellations as records, Simulated payment provider, Stopped clock
 - In: Test
-- Depends on: Cancel a reservation, Payment log, Refund on cancellation, A reservation, Test instant, Checks of the scenarios
+- Depends on: Cancel a reservation, Payment log, Payment provider, Refund on cancellation, A reservation, Test instant, Unknown reservation, Checks of the scenarios, Checks of what is refused
 
 ### Who signs in, and what they may read
 
 Scenario · `SignedInDrivers` · **held**
 
 - Owner: karim
-- Parameters: { signUp: api.SignUp, signIn: api.SignIn, read: api.ReadReservation, readAny: api.ReadAnyReservation, grant: sdlc.GrantRole, admission: access/admission.CallerAdmission, drivers: access.Drivers, support: access.SupportAgents, kept: data.KeptReservation, given: scenarios.ScenarioAccounts, http: std/web.Http, says: messages.AccessChecks }
+- Parameters: { signUp: api.SignUp, signIn: api.SignIn, read: api.ReadReservation, readAny: api.ReadAnyReservation, grant: sdlc.GrantRole, admission: access/admission.CallerAdmission, drivers: access.Drivers, support: access.SupportAgents, kept: data.KeptReservation, given: scenarios.ScenarioAccounts, http: std/web.Http, says: messages.AccessChecks, refusals: messages.RefusalChecks }
 - Verifies: Sign up, Sign in, Read any reservation, Grant a role, The service's sessions
 - In: Test
-- Depends on: Sign up, Sign in, Read a reservation, Read any reservation, Grant a role, Drivers, Support agents, A reservation, The scenarios' accounts, Checks of who calls
+- Depends on: Sign up, Sign in, Read a reservation, Read any reservation, Grant a role, Drivers, Support agents, A reservation, The scenarios' accounts, Checks of who calls, Checks of what is refused
 
 ### The storage is prepared
 
