@@ -1221,6 +1221,21 @@
       "diagnostics": []
     },
     {
+      "id": "releases.R0_6_0",
+      "kind": "release",
+      "title": "Version 0.6.0",
+      "source": "src/releases.ts:77",
+      "fields": {
+        "owner": "trame",
+        "version": "0.6.0",
+        "date": "2026-12-11",
+        "what": "A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one",
+        "fingerprint": "311a800b523f10f5",
+        "language": "shared"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "rules.Directions",
       "kind": "vocabulary",
       "title": "Directions",
@@ -1646,7 +1661,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:69",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -1860,9 +1875,7 @@
           "taken.TakenFromTheLibraries"
         ]
       },
-      "diagnostics": [
-        "warning: To ship: The judgment is unknown"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -1968,7 +1981,7 @@
       "kind": "artifact",
       "title": "The judgment",
       "source": "src/sdlc.ts:27",
-      "status": "unknown",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -1978,9 +1991,7 @@
         "path": "src",
         "code": "cd49fe37"
       },
-      "diagnostics": [
-        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.VersionMode",
@@ -2416,6 +2427,31 @@
     },
     {
       "from": "releases.R0_5_0",
+      "to": "product.VersionsThatHold",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.EffectsSaidOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.EvidenceHolds",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.JudgedAsAProjectWants",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
+      "to": "product.SharedRules",
+      "kind": "serves"
+    },
+    {
+      "from": "releases.R0_6_0",
       "to": "product.VersionsThatHold",
       "kind": "serves"
     },

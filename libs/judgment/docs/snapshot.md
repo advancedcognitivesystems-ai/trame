@@ -410,6 +410,18 @@ Release · `R0_5_0`
 - Language: shared
 - Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
 
+### Version 0.6.0
+
+Release · `R0_6_0`
+
+- Released by: trame
+- Version: 0.6.0
+- Released on: 2026-12-11
+- What changes: A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one
+- Fingerprint: 311a800b523f10f5
+- Language: shared
+- Serves: What code may do, said once, Evidence holds what it says, Each project judges as hard as it wants, Rules applied, not written again, Versions that hold
+
 ## Judgment · Rules
 
 ### As many links as asked
@@ -632,7 +644,7 @@ Artefact · `PullRequestWorkflow` · **held**
 
 ### The judgment
 
-Artefact · `TheLibrary` · **unknown**
+Artefact · `TheLibrary` · **held**
 
 - Owner: trame
 - Path: src
@@ -640,7 +652,7 @@ Artefact · `TheLibrary` · **unknown**
 
 ### The next version
 
-Shipment · `NextVersion` · **unknown**
+Shipment · `NextVersion` · **held**
 
 - Owner: trame
 - Target: version

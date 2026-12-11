@@ -3697,10 +3697,10 @@
       "fields": {
         "owner": "trame",
         "packageName": "judgment",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "joins": "library",
         "from": "path",
-        "at": "../libs/judgment/releases/0.5.0"
+        "at": "../libs/judgment/releases/0.6.0"
       },
       "diagnostics": []
     },
@@ -8210,7 +8210,7 @@
       "kind": "shipment",
       "title": "The next version",
       "source": "src/sdlc.ts:92",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "version"
@@ -8765,7 +8765,9 @@
           "web.WebSpeechApi"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The standard library is unknown"
+      ]
     },
     {
       "id": "sdlc.OurWayOfMerging",
@@ -8881,7 +8883,7 @@
       "kind": "artifact",
       "title": "The standard library",
       "source": "src/sdlc.ts:27",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "src",
@@ -8889,9 +8891,11 @@
       },
       "result": {
         "path": "src",
-        "code": "c94bd0a5"
+        "code": "8e7a1826"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.VersionMode",

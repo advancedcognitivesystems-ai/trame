@@ -36,14 +36,14 @@ The writers of the files that run a shipment elsewhere (GitHub Actions), at the 
 The families of obligations std's own versions are judged by, and the way it judges itself: the judgment library, which left std at 0.35.0 (P4), at the version std's graph reads.
 
 - Name: `judgment`
-- Version: `0.5.0`
+- Version: `0.6.0`
 - Installed: Not installed in the project: its lockfile lists no judgment
 - Vulnerabilities: none known (2026-12-01)
 - Latest version: this one (2026-12-01)
 - What it may do: not said: an implementation that imports it cannot promise anything
 - How it joins the graph: `library`
 - Where it comes from: `path`
-- Its path: `../libs/judgment/releases/0.5.0`
+- Its path: `../libs/judgment/releases/0.6.0`
 
 - Owner: trame
 - Serves: [Versions that hold](product.md#VersionsThatHold)
