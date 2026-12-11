@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11",
+  "at": "2026-10-30",
   "nodes": [
     {
       "id": "architecture.AmendmentPlace",
@@ -673,7 +673,7 @@
       "id": "browser.OurPageAssembled",
       "kind": "adr",
       "title": "Trame's page, assembled",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's program is libs/documents' component, which names no environment: a project assembles it where it chooses the browser's realizations.",
@@ -687,7 +687,7 @@
       "id": "browser.TheBrowserRunsThePage",
       "kind": "binding",
       "title": "The browser runs the page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "The page's script took what it needed from the browser itself, here and there: the graph could not say what the page asks of the browser, nor try it elsewhere."
@@ -2358,7 +2358,7 @@
       "id": "commands.Preparation",
       "kind": "function",
       "title": "Preparation",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -3860,7 +3860,7 @@
       "id": "engine.CompilationApi",
       "kind": "function",
       "title": "Compilation API",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4221,7 +4221,7 @@
       "id": "engine.LawsAreRequirements",
       "kind": "adr",
       "title": "The laws are requirements",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The laws were written in the engine's code only: the graph named them in a catalog of messages, without saying what each one demands, and nothing checked the checks.",
@@ -4236,7 +4236,7 @@
       "id": "engine.Lock",
       "kind": "function",
       "title": "Lock",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4261,7 +4261,7 @@
       "id": "engine.MachineOutputs",
       "kind": "function",
       "title": "Machine outputs",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4486,7 +4486,7 @@
       "id": "engine.TheLanguageReceivesTheGraph",
       "kind": "adr",
       "title": "The language receives the graph's values",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The kinds and the views are the vocabulary nodes are made of, not nodes: the values they wrote (the names of kinds and of fields, zero and the empty text, a comma, the pattern of a date, the file of the lock) belonged to no node, and repeated what the graph already declared.",
@@ -4524,7 +4524,7 @@
       "id": "engine.Views",
       "kind": "function",
       "title": "Views",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -4768,7 +4768,7 @@
       "id": "laws.AnswersWithoutCrashing",
       "kind": "requirement",
       "title": "Answers without crashing",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -4851,7 +4851,7 @@
       "id": "laws.CompleteViewDeclaration",
       "kind": "requirement",
       "title": "Complete declaration of a view",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -4895,7 +4895,7 @@
       "id": "laws.IntermediateFormatOnly",
       "kind": "requirement",
       "title": "Produces only the intermediate format",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -4938,7 +4938,7 @@
       "id": "laws.SameInputSameAnswer",
       "kind": "requirement",
       "title": "Same input, same answer",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5210,7 +5210,7 @@
       "id": "packages.BashGrammar",
       "kind": "package",
       "title": "Grammar of Bash",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "tree-sitter-bash",
@@ -5484,7 +5484,7 @@
       "id": "packages.TypeScriptSevenPackage",
       "kind": "package",
       "title": "TypeScript 7",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "typescript",
@@ -5531,7 +5531,7 @@
       "id": "packages.YamlGrammar",
       "kind": "package",
       "title": "Grammar of YAML",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "packageName": "@tree-sitter-grammars/tree-sitter-yaml",
@@ -5613,7 +5613,7 @@
       "id": "platform.CheckedByTypeScriptSeven",
       "kind": "implementation",
       "title": "Checked by TypeScript 7",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -5811,7 +5811,7 @@
       "id": "platform.InMemoryScenarios",
       "kind": "binding",
       "title": "Scenarios run in memory",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A scenario runs the described engine on the example and reads what it wrote and printed; it must give the same result every day and leave nothing behind.",
@@ -6375,7 +6375,7 @@
       "id": "platform.StoppedClock",
       "kind": "function",
       "title": "Stopped clock",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6445,7 +6445,7 @@
       "id": "platform.TreeSitterReads",
       "kind": "binding",
       "title": "tree-sitter reads the bodies",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Bodies are written in several languages (TypeScript, Terraform, CSS) and read alike, by one reader and the queries of each language.",
@@ -6494,7 +6494,7 @@
       "id": "platform.TypesCheckedOutsideTheEngine",
       "kind": "binding",
       "title": "Types checked by TypeScript 7",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -6532,7 +6532,7 @@
       "id": "platform.WebTreeSitter",
       "kind": "implementation",
       "title": "tree-sitter in WebAssembly",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -6707,7 +6707,7 @@
       "id": "principles.GenerationLayer",
       "kind": "adr",
       "title": "Generations: frozen engines",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A described engine needs an engine to build it; the one that builds it must not change while it does.",
@@ -6733,7 +6733,7 @@
       "id": "principles.GraphLayer",
       "kind": "adr",
       "title": "The graph: the description of a product",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The description changes every day, live, while the people who decide talk with the LLM that writes it.",
@@ -6744,7 +6744,7 @@
       "id": "principles.HistoryInTheSource",
       "kind": "adr",
       "title": "The source carries the history",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "A decision is read by people who took it, people who apply it, and auditors who must know what was in force on a date.",
@@ -6758,7 +6758,7 @@
       "id": "principles.KeysOfParts",
       "kind": "adr",
       "title": "A key is made of its parts",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Keys joined with a bar or a colon needed a separator nobody declared, which a part could contain, and which had to be split again.",
@@ -6772,7 +6772,7 @@
       "id": "principles.LibrariesAreProjects",
       "kind": "adr",
       "title": "A library is a Trame project, imported by path",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Trame's graph held generic nodes every product needs (the structures bodies share, published standards, design patterns); the example copied some of them, and the next product would have copied them again: copies drift, and their issues are counted twice.",
@@ -6865,7 +6865,7 @@
       "id": "principles.OneOutputPerReader",
       "kind": "adr",
       "title": "One output for each reader",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "People read the history and the reasons; an agent that writes code needs the exact expected state; a machine needs a program.",
@@ -6876,7 +6876,7 @@
       "id": "principles.OneWayToRead",
       "kind": "adr",
       "title": "The traversal API is the only way to read the graph",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "Kinds and views are written by an LLM and reviewed by people: what they can read must be small, sorted, finite and read-only.",
@@ -6995,7 +6995,7 @@
       "id": "principles.ShippedThroughTheGraph",
       "kind": "adr",
       "title": "A version ships through the graph",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Two products ship differently (a page placed where it is served, an engine frozen into a generation) and their pipelines lived in scripts and in their authors' heads: nothing said what had been checked, by whom, on which version, nor why a version could go.",
@@ -7011,7 +7011,7 @@
       "id": "principles.TechnologyInOneNode",
       "kind": "adr",
       "title": "A technology is chosen in one node",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Each implementation said which environments it served: the choice of a technology was spread over its realizations, nothing said why, and a test double or a repository over a database port had to be declared as if it touched the platform.",
@@ -7027,7 +7027,7 @@
       "id": "principles.TrameBuildsTrame",
       "kind": "adr",
       "title": "Trame builds Trame",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "An engine that describes products must show that its description is enough to build a product, starting with itself.",
@@ -7041,7 +7041,7 @@
       "id": "principles.TypesCheckedByTypeScriptSeven",
       "kind": "adr",
       "title": "Types checked by TypeScript 7",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "context": "Checking the types of Trame's graph took five seconds of TypeScript 6 at each build that changed its code, in the engine's process, which also reads the declarations. TypeScript 7 checks it in under a second, but in a process of its own: each question asked of its checker crosses to it (0.07 ms, against 0.015 ms in the engine's process), and the static reading asks its questions one by one.",
@@ -7083,7 +7083,7 @@
       "id": "principles.VocabularyLayer",
       "kind": "adr",
       "title": "Kinds and views: the vocabulary, as reviewed files",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "context": "The vocabulary changes less often than a product, and a mistake in it misleads every product that uses it.",
@@ -7233,7 +7233,7 @@
       "id": "product.SeverityOrder",
       "kind": "requirement",
       "title": "Sort problems by severity",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "body": "(function)"
@@ -10103,7 +10103,10 @@
       "title": "Expected differences on the example",
       "fields": {
         "owner": "trame",
-        "value": {}
+        "value": {
+          "graph.json": "g164: the rules the example's criteria play are judged as code a scenario verifies, and await a measure",
+          "snapshot.json": "g164: the rules the example's criteria play are judged as code a scenario verifies, and await a measure"
+        }
       }
     },
     {
@@ -10135,7 +10138,7 @@
       "id": "scenarios.GraphLikeBefore",
       "kind": "scenario",
       "title": "The graph as before",
-      "status": "violated",
+      "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
@@ -10614,7 +10617,7 @@
       "id": "sdlc.CoverageMeasured",
       "kind": "check",
       "title": "What the scenarios run is measured",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10673,7 +10676,7 @@
       "id": "sdlc.GraphPage",
       "kind": "artifact",
       "title": "The graph page",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "trame-page.html",
@@ -10695,7 +10698,7 @@
       "id": "sdlc.GraphPageOpens",
       "kind": "check",
       "title": "The graph page opens",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame"
       }
@@ -10753,7 +10756,7 @@
       "id": "sdlc.IntoMain",
       "kind": "shipment",
       "title": "Into the main branch",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "main"
@@ -10804,8 +10807,6 @@
             "commands",
             "documents",
             "judgment",
-            "access",
-            "signatures",
             "reservations",
             "poselia"
           ],
@@ -10814,7 +10815,7 @@
           "method": "merge",
           "autoMerge": true,
           "deletesMerged": true,
-          "pages": true
+          "pages": false
         },
         "rejected": {
           "Squashed": "a branch would merge as one commit, and the generations it advances are each a commit",
@@ -10876,7 +10877,7 @@
       "id": "sdlc.NextGeneration",
       "kind": "shipment",
       "title": "The next generation",
-      "status": "violated",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "generation"
@@ -11189,7 +11190,7 @@
       "id": "sdlc.PullRequestWorkflow",
       "kind": "artifact",
       "title": "The pull requests' workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-pull-request.yml",
@@ -11278,16 +11279,6 @@
             "runners": "RunnersWritten"
           },
           {
-            "name": "access",
-            "dir": "libs/access",
-            "runners": "RunnersWritten"
-          },
-          {
-            "name": "signatures",
-            "dir": "libs/signatures",
-            "runners": "RunnersWritten"
-          },
-          {
             "name": "geometry",
             "dir": "libs/geometry"
           },
@@ -11366,7 +11357,7 @@
       "id": "sdlc.RunnersWritten",
       "kind": "shipment",
       "title": "The files that run it elsewhere",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -11491,8 +11482,6 @@
             "libs/judgment",
             "libs/commands",
             "libs/documents",
-            "libs/access",
-            "libs/signatures",
             "examples/reservations",
             "apps/poselia"
           ]
@@ -11542,7 +11531,7 @@
       "id": "sdlc.SiteWorkflow",
       "kind": "artifact",
       "title": "The site's workflow",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": ".github/workflows/trame-site.yml",

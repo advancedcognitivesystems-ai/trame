@@ -1,6 +1,6 @@
 # Technical choices
 
-*What answers each port in each environment on 11 December 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
+*What answers each port in each environment on 30 October 2026: a technical choice says what it chooses, where, the patterns it follows, why, and what it rejected. The code that uses a port never names what answers it.*
 
 > **49 technical choices for 79 ports, in 4 environments**
 
@@ -101,7 +101,7 @@
 
 ### The browser runs the page
 
-`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **held**
+`TheBrowserRunsThePage` · `src/browser.ts:18` · status: **unknown**
 
 In the browser, the page loads, writes in its window, keeps the person's place, receives the graph and makes it whole again with what every browser has: libs/documents' composition, taken whole (since documents 0.6.0).
 
@@ -320,7 +320,7 @@ Consequences: Reading and writing are one realization in the scenarios, so that 
 
 ### Scenarios run in memory
 
-`InMemoryScenarios` · `src/platform.ts:437` · status: **violated**
+`InMemoryScenarios` · `src/platform.ts:437` · status: **held**
 
 In the scenarios, what the engine writes is kept in memory over the disk it reads, what it prints is kept, the clock is stopped on the day of the scenarios, the current directory is the example's (or the project a scenario enters), the programs it starts answer what the scenario says, and its server answers the scenario.
 
@@ -464,7 +464,7 @@ Context: The page's program is TypeScript in several modules, the graph's among 
 
 ### tree-sitter reads the bodies
 
-`TreeSitterReads` · `src/platform.ts:515` · status: **held**
+`TreeSitterReads` · `src/platform.ts:515` · status: **unknown**
 
 In [Local](architecture.md#Local), [Test](architecture.md#Test):
 
@@ -544,7 +544,7 @@ Context: The static analysis needs what only types say: the type argument of a d
 
 ### Types checked by TypeScript 7
 
-`TypesCheckedOutsideTheEngine` · `src/platform.ts:563` · status: **held**
+`TypesCheckedOutsideTheEngine` · `src/platform.ts:563` · status: **unknown**
 
 The errors of each project's program, as TypeScript 7 finds them in a process of its own (B3).
 
@@ -908,7 +908,7 @@ Context: --format is an option of every command (std's): the project chooses the
 
 ### The sample add-ons, second first
 
-`SampleAddOnsInOrder` · `src/scenarios.ts:545` · status: **held**
+`SampleAddOnsInOrder` · `src/scenarios.ts:548` · status: **held**
 
 In the scenarios, the sample extension point is answered by both add-ons, in the order this choice gives them.
 

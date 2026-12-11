@@ -104,7 +104,7 @@ export const CompilerMessages = catalog({
     branchNeverRun: () => "never run",
     /** Code a scenario verifies that no measure speaks of as it is (since g158): trame coverage measures it. */
     coverageAwaited: (nodes: number) =>
-      `${plural(nodes, { one: "node", other: "nodes" })} of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it`,
+      `${plural(nodes, { one: "node", other: "nodes" })} of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it`,
     branchWaysLeft: (lines: number[], unwritten: boolean) =>
       [...(lines.length ? [`never the way at line ${lines.join(", ")}`] : []), ...(unwritten ? ["never the way not written"] : [])].join(", "),
     /** Branches that compare the word of a decision (since g155): strategies hidden in the body. */
