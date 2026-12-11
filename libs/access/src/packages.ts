@@ -49,4 +49,4 @@ export const People = pkg({
  * The judgment
  * The families of obligations the project's versions are judged by, its rules and its ways of judging.
  */
-export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.5.0", joins: "library", from: "path", at: "../judgment/releases/0.5.0", serves: [CallersKnown] })
+export const Judgment = pkg({ owner: "trame", packageName: "judgment", version: "0.6.0", joins: "library", from: "path", at: "../judgment/releases/0.6.0", serves: [CallersKnown] })
