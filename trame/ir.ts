@@ -187,6 +187,7 @@ export const HoleCode = {
   // What verifies code.
   scenarioFailed: "scenario-failed",
   verifiesUnrun: "verifies-unrun",
+  givenUnread: "given-unread",
   checkAwaited: "check-awaited",
   checkFailed: "check-failed",
   checkStale: "check-stale",

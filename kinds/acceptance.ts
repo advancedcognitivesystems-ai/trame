@@ -1,4 +1,5 @@
 import { defineKind, field, edge, hole, doc, keysOf, Hole, Outcome, Status, KindName, ChangeWay, type Inline, HoleCode } from "../trame/kernel"
+import { wiredBy } from "./scenario"
 import words from "./words"
 
 const say = words()
@@ -36,10 +37,10 @@ export const acceptance = defineKind({
   statement: ChangeWay.stated,
   changes: { [F.criteria]: ChangeWay.chosen },
 
-  evaluate(self, g): Result[] {
+  async evaluate(self, g): Promise<Result[]> {
     const list: [string, Check][] = []
     self.criteria((name, check) => list.push([name, check]))
-    return list.map(([name, check]): Result => {
+    const play = (): Result[] => list.map(([name, check]): Result => {
       try {
         return { name, status: check() ? Outcome.passed : Outcome.failed }
       } catch (e) {
@@ -51,6 +52,10 @@ export const acceptance = defineKind({
         return { name, status: Outcome.error, error: (e as Error).message }
       }
     })
+    // The cases of the rule, played inside a measure of the code they run where the project is measured (since g164).
+    if (!g.measured) return play()
+    const accepted = g.from(self).out(E.accepts).nodes()
+    return g.measured([self.ref, g.code?.([self, ...wiredBy(g, accepted, undefined)])], play)
   },
 
   status(self, g) {

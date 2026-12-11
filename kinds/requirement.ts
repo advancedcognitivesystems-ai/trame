@@ -5,7 +5,7 @@ import {
 } from "../trame/kernel"
 import { acceptance } from "./acceptance"
 import { keepsItsRules } from "./dataset"
-import { branchesShown } from "./scenario"
+import { branchesShown, wiredBy } from "./scenario"
 import words from "./words"
 
 const say = words()
@@ -64,11 +64,11 @@ const kind = defineKind({
    * A rule that constrains another plays each of its examples on that rule, then itself on the arguments and the answer
    * (A3): kept when it says so, refused when not, waiting when either reads a value nobody decided.
    */
-  evaluate(self, g): Played[] | undefined {
+  async evaluate(self, g): Promise<Played[] | undefined> {
     const constrained = g.lib.sequences.head(g.from(self).out(E.constrains).nodes())
     const examples = self.field(F.examples)
     if (!constrained || !Array.isArray(examples)) return undefined
-    return examples.map((example, i): Played => {
+    const play = (): Played[] => examples.map((example, i): Played => {
       const at = g.lib.counts.next(i)
       try {
         const theirs = ruleOf(constrained)
@@ -86,6 +86,9 @@ const kind = defineKind({
         return { at, status: Outcome.error, error: (e as Error).message }
       }
     })
+    // The cases of the rules, played inside a measure of the code they run where the project is measured (since g164).
+    if (!g.measured) return play()
+    return g.measured([self.ref, g.code?.([self, ...wiredBy(g, [self, constrained], undefined)])], play)
   },
 
   holes: (self, g) => {
