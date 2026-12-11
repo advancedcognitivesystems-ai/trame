@@ -196,9 +196,9 @@
       "fields": {
         "owner": "trame",
         "packageName": "trame",
-        "version": "161",
+        "version": "163",
         "joins": "language",
-        "at": "../../generations/g161"
+        "at": "../../generations/g163"
       },
       "diagnostics": []
     },
@@ -1386,7 +1386,7 @@
       "kind": "artifact",
       "title": "The pull requests' workflow",
       "source": "src/sdlc.ts:115",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "path": "../../.github/workflows/data-pull-request.yml",
@@ -1396,7 +1396,9 @@
         "path": "../../.github/workflows/data-pull-request.yml",
         "code": "eee2bbb2"
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
+      ]
     },
     {
       "id": "sdlc.RequirementsServed",
@@ -1413,7 +1415,7 @@
       "kind": "shipment",
       "title": "The files that run it elsewhere",
       "source": "src/sdlc.ts:129",
-      "status": "held",
+      "status": "unknown",
       "fields": {
         "owner": "trame",
         "target": "repository"
@@ -1426,7 +1428,9 @@
           "sdlc.PullRequestWorkflow"
         ]
       },
-      "diagnostics": []
+      "diagnostics": [
+        "warning: To ship: The pull requests' workflow is unknown"
+      ]
     },
     {
       "id": "sdlc.TheLibrary",
@@ -1441,7 +1445,7 @@
       },
       "result": {
         "path": "src",
-        "code": "de9d01ee"
+        "code": "0a68db74"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

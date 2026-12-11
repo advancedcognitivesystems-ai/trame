@@ -1,8 +1,8 @@
 # Versions
 
-*The releases of the components on 30 October 2026, newest first. A project runs the release its configuration pins.*
+*The releases of the components on 11 December 2026, newest first. A project runs the release its configuration pins.*
 
-> **162 releases of 1 component; 160 releases on a language of their own**
+> **163 releases of 1 component; 160 releases on a language of their own**
 
 ## Trame on the command line
 
@@ -10,6 +10,7 @@ Each release, newest first: what changed, the release that assembled it, and whe
 
 | Release | Released on | What changes | Assembled by | Language |
 |---|---|---|---|---|
+| [Generation 163](releases.md#G163) | 11 December 2026 | B3: TypeScript 7.1 checks the types of each project in a process of its own (CheckedByTypeScriptSeven, installed as typescript7), the reading staying with TypeScript 6 | [Generation 162](releases.md#G162) | shared |
 | [Generation 162](releases.md#G162) | 11 December 2026 | B3: types read by their structure (the prelude's TypeShape, given by the static reading), the type check a strategy of its own (TypeChecking, TypeScript 6 first), a package installed under another name (installedAs), the project's tsconfig.json written by trame manifest | [Generation 161](releases.md#G161) | shared |
 | [Generation 161](releases.md#G161) | 10 December 2026 | Evidence sealed by the ways a project chooses (C4): libs/signatures' extension point Signatures, chosen where the commands run (Trame: SSH signatures with the key git signs with, then attribution), each record checked by the way it names, a signature counted only by a key its signer's actor declares (the actor's new field keys) | [Generation 160](releases.md#G160) | shared |
 | [Generation 160](releases.md#G160) | 10 December 2026 | A measure is made by the engine the project pins, through the launcher: during an advance the generation in place measures the candidate's graph, whose code it does not run | [Generation 159](releases.md#G159) | its own copy |
