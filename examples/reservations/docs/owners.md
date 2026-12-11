@@ -7,7 +7,7 @@
 | The operators | 0 | 0 | 2 | 0 |
 | claude | 0 | 0 | 0 | 1 |
 | karim | 1 | 0 | 20 | 179 |
-| lea | 0 | 0 | 1 | 16 |
+| lea | 0 | 0 | 1 | 17 |
 | trame | 0 | 0 | 3 | 0 |
 
 <a id="The operators"></a>
@@ -276,6 +276,7 @@ Nothing to decide or watch.
 | [What the scenario of the judgment checks](judgment.md#JudgmentChecks) | Message catalog |  |
 | [Checks of who calls](messages.md#AccessChecks) | Message catalog |  |
 | [Checks of the administration](messages.md#AdministrationChecks) | Message catalog |  |
+| [Checks of what is refused](messages.md#RefusalChecks) | Message catalog |  |
 | [Checks of the rules](messages.md#RuleChecks) | Message catalog |  |
 | [Checks of the scenarios](messages.md#ScenarioChecks) | Message catalog |  |
 | [Léa](people.md#Lea) | Actor |  |
@@ -290,21 +291,3 @@ Nothing to decide or watch.
 | warning | `check-unanswered` | Its language, hcl, leaves unanswered what every body owes: gives, text-as-code, branches | [Production Postgres database](infra.md#PostgresDatabase) | trame |  |
 | warning | `shipment-awaits` | To ship: Each caller is kept to their own records is unknown | [A release](sdlc.md#Release) | trame |  |
 | warning | `shipment-awaits` | To ship: A command that keeps running asks the machine through ports is unknown | [A release](sdlc.md#Release) | trame |  |
-
-## unassigned
-
-| Severity | Code | What | Where | Owner | Consequence |
-|---|---|---|---|---|---|
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6) | [Cancel for a driver](api.md#CancelForADriver) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !r (src/code/cancel-reservation.ts:6, never the way at line 6) | [Cancel a reservation](api.md#CancelReservation) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:207, never the way at line 207), values.isText(person) && values.isText(password) && values.isText(next) (src/api.ts:209, never the way not written) | [Change one's password](api.md#ChangePassword) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:181, never the way at line 181) | [Grant a role](api.md#GrantByAnAdministrator) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:122, never the way at line 122), values.isText(person) && values.isText(password) (src/api.ts:123, never the way at line 123) | [Sign in](api.md#SignIn) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: request.body (src/api.ts:104, never the way at line 104), !values.isText(person) \|\| !values.isText(password) (src/api.ts:105, never the way at line 105) | [Sign up](api.md#SignUp) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !references.has(key) (src/infra.ts:214, never the way not written) | [Simulated payment provider](infra.md#SimulatedPayment) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person === undefined (src/rules.ts:123, never the way at line 123) | [An agent's limit, carried](rules.md#LimitOfAnAgent) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: caller.person !== undefined (src/rules.ts:76, never the way not written) | [A manager of its station](rules.md#ManagerOfItsStation) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios do not run each way: play the case that takes the way left: !!r (src/rules.ts:90, never the way not written) | [Not started yet](rules.md#NotStartedYet) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:227, never the way at line 227), !person \|\| !role \|\| !roles.some((word) => word === role) (src/sdlc.ts:228, never the way at line 228) | [Grant a role](sdlc.md#GrantRole) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:254, never the way at line 254), !object \|\| !relation \|\| !user (src/sdlc.ts:255, never the way at line 255) | [Relate](sdlc.md#Relate) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios do not run each way: play the case that takes the way left: (request as CommandRequest).body?.arguments (src/sdlc.ts:168, never the way at line 168), !values.isText(person) \|\| !Number.isFinite(most) (src/sdlc.ts:170, never the way at line 170), kept (src/sdlc.ts:172, never the way at line 172) | [Set an agent's limit](sdlc.md#SetLimit) | to be assigned |  |

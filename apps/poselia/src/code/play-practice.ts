@@ -28,15 +28,15 @@ export interface Deps {
   momentOf: (practice: Practice, seconds: number, playing: boolean, speaking: boolean, marking: boolean) => MomentView
   words: { now(): Words }
   language: { current(): string }
+  text: (t: Localized) => string
   counts: { zero: number }
   stageViews: { views: Record<string, unknown> }
 }
 
-const body = ({ screen, frames, voice, awake, bowl, choice, marking, practiceOf, momentOf, words, language, counts, stageViews }: Deps) =>
+const body = ({ screen, frames, voice, awake, bowl, choice, marking, practiceOf, momentOf, words, language, text, counts, stageViews }: Deps) =>
   (sequence: Sequence, poses: readonly Pose[], back: () => void, person?: BreathPattern, hold?: number): void => {
     const w = words.now()
     const tag = language.current()
-    const text = (t: Localized) => t[tag] ?? w.appName()
     const practice = practiceOf(sequence, poses, person, hold)
     let played = counts.zero
     let running: { stop(): void } | undefined

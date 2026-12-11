@@ -3,7 +3,7 @@
 // sequence is practised, each pose held, when it makes sense; back from the practice, the composer again. What was
 // composed stays while the app runs.
 
-import type { Screen, ComposerView } from "../architecture"
+import type { Screen, ComposerView, ComposerActions } from "../architecture"
 import type { Pose, Sequence } from "../content"
 import type { BreathPattern } from "../product"
 
@@ -21,15 +21,21 @@ const body = ({ screen, view, drawn, composed, defaults, play, counts }: Deps) =
   let seed = counts.one
   let count = defaults.count
   let breaths = defaults.breaths
-  let ids: readonly string[] | undefined
+  // What was composed, kept while the app runs: drawn the first time the composer opens.
+  let kept: readonly string[] | undefined
   return (poses: readonly Pose[], back: () => void, person?: BreathPattern): void => {
+    const draw = () => drawn(poses, count, seed).map((p) => p.id)
+    let ids = kept ?? draw()
     const redraw = () => {
-      ids = drawn(poses, count, seed).map((p) => p.id)
+      ids = draw()
     }
-    if (ids === undefined) redraw()
-    const chosen = () => (ids ?? []).flatMap((id) => poses.filter((p) => p.id === id))
+    const chosen = () => ids.flatMap((id) => poses.filter((p) => p.id === id))
     const state = () => ({ poses, chosen: chosen(), count, breaths })
-    const render = (): void => screen.compose(view(state()), {
+    const render = (): void => {
+      kept = ids
+      screen.compose(view(state()), actions)
+    }
+    const actions: ComposerActions = {
       fewer: () => {
         count = Math.max(defaults.fewest, counts.previous(count))
         redraw()
@@ -54,11 +60,11 @@ const body = ({ screen, view, drawn, composed, defaults, play, counts }: Deps) =
         render()
       },
       add: (id) => {
-        ids = [...(ids ?? []), id]
+        ids = [...ids, id]
         render()
       },
       remove: (index) => {
-        ids = (ids ?? []).filter((_, i) => i !== index)
+        ids = ids.filter((_, i) => i !== index)
         render()
       },
       clear: () => {
@@ -69,7 +75,7 @@ const body = ({ screen, view, drawn, composed, defaults, play, counts }: Deps) =
         if (view(state()).practisable) play(composed(chosen()), poses, render, person, breaths)
       },
       back,
-    })
+    }
     render()
   }
 }

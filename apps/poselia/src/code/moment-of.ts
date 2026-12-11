@@ -25,12 +25,13 @@ export interface Deps {
   when: { still: boolean; moving: boolean }
   words: { now(): Words }
   language: { current(): string }
+  inLanguage: (t: Localized) => string
   placeholders: { leg: string }
   counts: { zero: number; one: number; next(n: number): number }
   texts: { empty: string }
 }
 
-const body = ({ at, eased, lungs, bodyAt, marksOn, sides, when, words, language, placeholders, counts, texts }: Deps) => {
+const body = ({ at, eased, lungs, bodyAt, marksOn, sides, when, words, language, inLanguage, placeholders, counts, texts }: Deps) => {
   const laidOut = new WeakMap<Practice, Part[]>()
   // The landmarks of a pose held, drawn once for each step of a practice, in each language.
   const drawn = new WeakMap<Practice, Map<string, Marks>>()
@@ -52,8 +53,7 @@ const body = ({ at, eased, lungs, bodyAt, marksOn, sides, when, words, language,
   }
   return (practice: Practice, seconds: number, playing: boolean, speaking: boolean, marking: boolean): MomentView => {
     const w = words.now()
-    const tag = language.current()
-    const text = (t: Localized) => (t[tag] ?? w.appName()).split(placeholders.leg).join(w.leg(move.leg))
+    const text = (t: Localized) => inLanguage(t).split(placeholders.leg).join(w.leg(move.leg))
     const parts = partsOf(practice)
     const where = at(parts.map((p) => p.duration), seconds)
     const part = parts[where.index]

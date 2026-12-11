@@ -28,14 +28,14 @@ const body = ({ draws, ways, sense, counts, unseen, newLevel, tries }: Deps) => 
   // The levels a sequence may end at: those of the poses that, alone, end a sequence.
   const ending = [...new Set(poses.filter((p) => sense([p]).ends).map((p) => p.level))]
   const distance = new Map<Level, number>(ending.map((l) => [l, zero]))
-  let frontier = ending
+  let frontier: [Level, number][] = ending.map((l) => [l, zero])
   while (frontier.length > zero) {
-    const further: Level[] = []
-    for (const l of frontier)
-      for (const m of ways[l] ?? []) {
+    const further: [Level, number][] = []
+    for (const [l, d] of frontier)
+      for (const m of ways[l]) {
         if (distance.has(m)) continue
-        distance.set(m, counts.next(distance.get(l) ?? zero))
-        further.push(m)
+        distance.set(m, counts.next(d))
+        further.push([m, counts.next(d)])
       }
     frontier = further
   }
@@ -48,12 +48,12 @@ const body = ({ draws, ways, sense, counts, unseen, newLevel, tries }: Deps) => 
     const after = count - chosen.length - one
     const [previous] = chosen.slice(-one)
     let candidates = poses.filter((p) => (distance.get(p.level) ?? Infinity) <= after && sensible([...chosen, p], after === zero))
-    while (candidates.length > zero) {
-      const pick = draws.weighted(draw, candidates.map((p) => ({
-        item: p,
-        weight: (chosen.some((c) => c.id === p.id) ? one : unseen) * (previous !== undefined && previous.level !== p.level ? newLevel : one),
-      })))
-      if (pick === undefined) return undefined
+    // Drawn one after the other, each taken out once it leads nowhere, until none is left to draw.
+    const next = () => draws.weighted(draw, candidates.map((p) => ({
+      item: p,
+      weight: (chosen.some((c) => c.id === p.id) ? one : unseen) * (previous !== undefined && previous.level !== p.level ? newLevel : one),
+    })))
+    for (let pick = next(); pick !== undefined; pick = next()) {
       const found = search([...chosen, pick])
       if (found) return found
       candidates = candidates.filter((p) => p !== pick)

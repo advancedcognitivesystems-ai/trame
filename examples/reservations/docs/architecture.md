@@ -276,7 +276,7 @@ Refunds a driver. One call per idempotency key.
 
 - Owner: karim
 - Effects: asynchronous, network, read, third-party
-- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation)
+- Used by: [Cancel for a driver](api.md#CancelForADriver), [Cancel a reservation](api.md#CancelReservation), [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario)
 - Implemented by: [Real payment provider](infra.md#HttpPayment), [Simulated payment provider](infra.md#SimulatedPayment)
 
 <a id="PaymentLog"></a>

@@ -34,23 +34,23 @@ What the body receives, or what a port answers with it: the product's data
 
 | Node | Branches | Run both ways |
 |---|---|---|
-| [Cancel for a driver](api.md#CancelForADriver) | 2 | 1 |
-| [Cancel a reservation](api.md#CancelReservation) | 2 | 1 |
-| [Change one's password](api.md#ChangePassword) | 3 | 1 |
-| [Grant a role](api.md#GrantByAnAdministrator) | 2 | 1 |
+| [Cancel for a driver](api.md#CancelForADriver) | 2 | 2 |
+| [Cancel a reservation](api.md#CancelReservation) | 2 | 2 |
+| [Change one's password](api.md#ChangePassword) | 3 | 3 |
+| [Grant a role](api.md#GrantByAnAdministrator) | 2 | 2 |
 | [Read any reservation](api.md#ReadAnyReservation) | 1 | 1 |
 | [Read a reservation](api.md#ReadReservation) | 1 | 1 |
 | [Read a reservation at one's station](api.md#ReadStationReservation) | 1 | 1 |
-| [Sign in](api.md#SignIn) | 3 | 1 |
-| [Sign up](api.md#SignUp) | 3 | 1 |
+| [Sign in](api.md#SignIn) | 3 | 3 |
+| [Sign up](api.md#SignUp) | 3 | 3 |
 | [Node HTTP server](infra.md#NodeServer) | 10 | 0 |
-| [Simulated payment provider](infra.md#SimulatedPayment) | 1 | 0 |
-| [An agent's limit, carried](rules.md#LimitOfAnAgent) | 2 | 1 |
-| [A manager of its station](rules.md#ManagerOfItsStation) | 1 | 0 |
-| [Not started yet](rules.md#NotStartedYet) | 1 | 0 |
-| [Grant a role](sdlc.md#GrantRole) | 2 | 0 |
-| [Relate](sdlc.md#Relate) | 2 | 0 |
-| [Set an agent's limit](sdlc.md#SetLimit) | 3 | 0 |
+| [Simulated payment provider](infra.md#SimulatedPayment) | 1 | 1 |
+| [An agent's limit, carried](rules.md#LimitOfAnAgent) | 2 | 2 |
+| [A manager of its station](rules.md#ManagerOfItsStation) | 1 | 1 |
+| [Not started yet](rules.md#NotStartedYet) | 1 | 1 |
+| [Grant a role](sdlc.md#GrantRole) | 2 | 2 |
+| [Relate](sdlc.md#Relate) | 2 | 2 |
+| [Set an agent's limit](sdlc.md#SetLimit) | 3 | 3 |
 
 <a id="answer"></a>
 

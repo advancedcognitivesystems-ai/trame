@@ -39,9 +39,9 @@ Function · `CarriedContent` · **held**
 Function · `HomeViewOf` · **held**
 
 - Owner: ghalaax
-- Parameters: { words: language.InterfaceWords, language: language.AppLanguage, offered: content.Languages, fr: language.WordsFr, en: language.WordsEn, placeholders: content.CuePlaceholders, counts: std/algebra.Counts, draw: drawing.FigureDrawing, pose: drawing.PoseBody }
+- Parameters: { words: language.InterfaceWords, language: language.AppLanguage, text: language.TextInTheLanguage, offered: content.Languages, placeholders: content.CuePlaceholders, counts: std/algebra.Counts, draw: drawing.FigureDrawing, pose: drawing.PoseBody }
 - Serves: Practise yoga on one's own, guided, In the person's language
-- Depends on: Words of the interface, The app's language, Languages offered, Words in French, Words in English, Placeholders of a cue, The drawing of a pose, The body of a pose
+- Depends on: Words of the interface, The app's language, A text in the app's language, Languages offered, Placeholders of a cue, The drawing of a pose, The body of a pose
 
 ### Style of the page
 
@@ -552,9 +552,9 @@ Function · `ComposedSequence` · **held**
 Function · `ComposerViewOf` · **held**
 
 - Owner: ghalaax
-- Parameters: { words: language.InterfaceWords, language: language.AppLanguage, draw: drawing.FigureDrawing, pose: drawing.PoseBody, sense: (rule), leading: (rule), counts: std/algebra.Counts }
+- Parameters: { words: language.InterfaceWords, language: language.AppLanguage, text: language.TextInTheLanguage, draw: drawing.FigureDrawing, pose: drawing.PoseBody, sense: (rule), leading: (rule), counts: std/algebra.Counts }
 - Serves: Practise yoga on one's own, guided
-- Depends on: Words of the interface, The app's language, The drawing of a pose, The body of a pose, A sequence that makes sense, Where the leading leg goes
+- Depends on: Words of the interface, The app's language, A text in the app's language, The drawing of a pose, The body of a pose, A sequence that makes sense, Where the leading leg goes
 
 ### A sequence drawn by lot
 
@@ -753,6 +753,15 @@ Function · `InterfaceWords` · **held**
 - Serves: In the person's language
 - Depends on: Words in French, Words in English, The app's language
 
+### A text in the app's language
+
+Function · `TextInTheLanguage` · **held**
+
+- Owner: ghalaax
+- Parameters: { words: language.InterfaceWords, language: language.AppLanguage }
+- Serves: In the person's language
+- Depends on: Words of the interface, The app's language
+
 ### Words in English
 
 Message catalog · `WordsEn`
@@ -807,9 +816,9 @@ Acceptance criteria · `MarkOnBodyCriteria` · **held**
 Function · `MarksOn` · **held**
 
 - Owner: ghalaax
-- Parameters: { draw: (rule), words: language.InterfaceWords, language: language.AppLanguage, counts: std/algebra.Counts }
+- Parameters: { draw: (rule), words: language.InterfaceWords, text: language.TextInTheLanguage, counts: std/algebra.Counts }
 - Serves: Practise yoga on one's own, guided
-- Depends on: A landmark on the body, Words of the interface, The app's language
+- Depends on: A landmark on the body, Words of the interface, A text in the app's language
 
 ## Poselia · Packages
 
@@ -1008,18 +1017,18 @@ Acceptance criteria · `MomentAtCriteria` · **held**
 Function · `MomentOf` · **held**
 
 - Owner: ghalaax
-- Parameters: { at: (rule), eased: (rule), lungs: (rule), bodyAt: (rule), marksOn: marks.MarksOn, sides: (rule), when: marks.MarksWhen, words: language.InterfaceWords, language: language.AppLanguage, placeholders: content.CuePlaceholders, counts: std/algebra.Counts, texts: std/algebra.Texts }
+- Parameters: { at: (rule), eased: (rule), lungs: (rule), bodyAt: (rule), marksOn: marks.MarksOn, sides: (rule), when: marks.MarksWhen, words: language.InterfaceWords, language: language.AppLanguage, inLanguage: language.TextInTheLanguage, placeholders: content.CuePlaceholders, counts: std/algebra.Counts, texts: std/algebra.Texts }
 - Serves: Practise yoga on one's own, guided, The breath sets the pace
-- Depends on: Where a practice is, A movement goes as a breath goes, How full the lungs are, The body between two poses, The landmarks of a pose, The legs in front and behind, When the landmarks are drawn, Words of the interface, The app's language, Placeholders of a cue
+- Depends on: Where a practice is, A movement goes as a breath goes, How full the lungs are, The body between two poses, The landmarks of a pose, The legs in front and behind, When the landmarks are drawn, Words of the interface, The app's language, A text in the app's language, Placeholders of a cue
 
 ### Play a practice
 
 Function · `PlayPractice` · **held**
 
 - Owner: ghalaax
-- Parameters: { screen: architecture.Screen, frames: std/platform.AnimationFrames, voice: std/platform.SpeechVoice, awake: std/platform.ScreenAwake, bowl: architecture.Bowl, choice: settings.VoiceChoice, marking: settings.MarksChoice, practiceOf: practice.PracticeOf, momentOf: practice.MomentOf, words: language.InterfaceWords, language: language.AppLanguage, counts: std/algebra.Counts, stageViews: stage.StageViews }
+- Parameters: { screen: architecture.Screen, frames: std/platform.AnimationFrames, voice: std/platform.SpeechVoice, awake: std/platform.ScreenAwake, bowl: architecture.Bowl, choice: settings.VoiceChoice, marking: settings.MarksChoice, practiceOf: practice.PracticeOf, momentOf: practice.MomentOf, words: language.InterfaceWords, language: language.AppLanguage, text: language.TextInTheLanguage, counts: std/algebra.Counts, stageViews: stage.StageViews }
 - Serves: Practise yoga on one's own, guided
-- Depends on: Screen, Bowl, The voice the person chose, The landmarks the person chose, A practice, The moment of a practice, Words of the interface, The app's language, Views of the stage
+- Depends on: Screen, Bowl, The voice the person chose, The landmarks the person chose, A practice, The moment of a practice, Words of the interface, The app's language, A text in the app's language, Views of the stage
 
 ### A practice
 
@@ -1183,6 +1192,13 @@ Acceptance criteria · `ChosenLanguageCriteria` · **held**
 
 ## Poselia · Scenarios
 
+### Cases at the edges
+
+Decision · `EdgeCases`
+
+- Decided by: ghalaax
+- Value: { noBreath: { inhale: 0, holdTop: 0, exhale: 0, holdBottom: 0 } }
+
 ### Moments of the poses held
 
 Decision · `HoldMoments`
@@ -1234,6 +1250,13 @@ Function · `RecordedScreen` · **held**
 - Owner: ghalaax
 - Implements: Screen, Views shown
 
+### What the scenarios check at the edges
+
+Message catalog · `EdgeChecks`
+
+- Owner: ghalaax
+- Written in: English
+
 ### What the scenarios check
 
 Message catalog · `ScenarioChecks`
@@ -1251,6 +1274,16 @@ Technical choice · `InMemory` · **held**
 - Chooses: A screen that records, A bowl that counts, The device's languages, given
 - In: Test
 
+### At the edges
+
+Scenario · `AtTheEdges` · **held**
+
+- Owner: ghalaax
+- Parameters: { homeOf: app.HomeViewOf, text: language.TextInTheLanguage, interfaceWords: language.InterfaceWords, g: body.MatSpace, composerOf: composing.ComposerViewOf, practiceOf: practice.PracticeOf, momentOf: practice.MomentOf, composed: composing.ComposedSequence, choice: settings.VoiceChoice, settingsOf: settings.SettingsViewOf, sense: (rule), poses: content.Poses, rows: content.Sequences, defaults: composing.HoldingDefaults, cases: scenarios.EdgeCases, placeholders: content.CuePlaceholders, french: language.French, words: language.WordsEn, wordsFr: language.WordsFr, say: scenarios.EdgeChecks, counts: std/algebra.Counts }
+- Verifies: The home view, A text in the app's language, Words of the interface, The composer, A practice, The moment of a practice, A sequence composed, The voice the person chose, The settings view, The space of the mat
+- In: Test
+- Depends on: The home view, A text in the app's language, Words of the interface, The space of the mat, The composer, A practice, The moment of a practice, A sequence composed, The voice the person chose, The settings view, A sequence that makes sense, Poses, Sequences, What a composed practice holds, Cases at the edges, Placeholders of a cue, French, Words in English, Words in French, What the scenarios check at the edges
+
 ### The body stays on the floor
 
 Scenario · `BodyStaysOnTheFloor` · **held**
@@ -1260,6 +1293,16 @@ Scenario · `BodyStaysOnTheFloor` · **held**
 - Verifies: A practice, The moment of a practice, Play a practice, The body between two poses, The heights of the body's surface, A leg that steps, A leg on its foot, A hand on its way, A foot on its way, The space of the mat, A pose ready to move, The trunk from its angles, A limb reaches its end, A foot from its angles
 - In: Test
 - Depends on: Show the home page, Views shown, Moments a scenario looks at, The heights of the body's surface, Touching the floor, How a body moves, Words in English, What the scenarios check
+
+### What was composed stays
+
+Scenario · `ComposedStays` · **held**
+
+- Owner: ghalaax
+- Parameters: { home: app.ShowHome, shown: architecture.ViewsShown, moments: scenarios.HoldMoments, say: scenarios.EdgeChecks }
+- Verifies: Show the composer, Show the home page
+- In: Test
+- Depends on: Show the home page, Views shown, Moments of the poses held, What the scenarios check at the edges
 
 ### Sequences drawn by lot
 
@@ -1549,6 +1592,13 @@ Message catalog · `SdlcChecks`
 - Owner: ghalaax
 - Written in: English
 
+### What the scenarios of the SDLC check at the edges
+
+Message catalog · `SdlcEdgeChecks`
+
+- Owner: ghalaax
+- Written in: English
+
 ### What the programs of the SDLC say
 
 Message catalog · `SdlcWords`
@@ -1608,10 +1658,10 @@ Environment · `Machine`
 Scenario · `OpeningThePage` · **held**
 
 - Owner: ghalaax
-- Parameters: { open: sdlc.OpenThePage, script: std/tooling.BrowserScripted, files: std/tooling.Files, page: sdlc.PageFile, selectors: sdlc.PageSelectors, exit: std/system.ExitStatus, say: sdlc.SdlcWords, offered: content.Languages, data: sdlc.SdlcScenarioData, checks: sdlc.SdlcChecks, counts: std/algebra.Counts }
+- Parameters: { open: sdlc.OpenThePage, script: std/tooling.BrowserScripted, files: std/tooling.Files, page: sdlc.PageFile, selectors: sdlc.PageSelectors, exit: std/system.ExitStatus, say: sdlc.SdlcWords, offered: content.Languages, data: sdlc.SdlcScenarioData, checks: sdlc.SdlcChecks, edges: sdlc.SdlcEdgeChecks, counts: std/algebra.Counts }
 - Verifies: Open the page, What the page is asked
 - In: Test
-- Depends on: Open the page, Poselia's page, What the page is asked, What the programs of the SDLC say, Languages offered, What the scenarios of the SDLC write, What the scenarios of the SDLC check
+- Depends on: Open the page, Poselia's page, What the page is asked, What the programs of the SDLC say, Languages offered, What the scenarios of the SDLC write, What the scenarios of the SDLC check, What the scenarios of the SDLC check at the edges
 
 ### The page is placed where it is served
 
@@ -1628,10 +1678,10 @@ Scenario · `PlacingThePage` · **held**
 Scenario · `SettingThePublicEnvironment` · **held**
 
 - Owner: ghalaax
-- Parameters: { read: sdlc.ReadThePublicEnvironment, set: sdlc.SetThePublicEnvironment, decided: sdlc.EnvironmentDecided, environment: sdlc.PublicEnvironment, exit: std/system.ExitStatus, say: sdlc.EnvironmentWords, checks: sdlc.EnvironmentChecks, counts: std/algebra.Counts }
+- Parameters: { read: sdlc.ReadThePublicEnvironment, set: sdlc.SetThePublicEnvironment, decided: sdlc.EnvironmentDecided, environment: sdlc.PublicEnvironment, exit: std/system.ExitStatus, say: sdlc.EnvironmentWords, checks: sdlc.EnvironmentChecks, edges: sdlc.SdlcEdgeChecks, counts: std/algebra.Counts }
 - Verifies: Read the public environment, Set the public environment, The environment, as decided
 - In: Test
-- Depends on: Read the public environment, Set the public environment, The environment, as decided, Where the public version is shipped from on GitHub, What the environment's programs say, What the environment's scenario checks
+- Depends on: Read the public environment, Set the public environment, The environment, as decided, Where the public version is shipped from on GitHub, What the environment's programs say, What the environment's scenario checks, What the scenarios of the SDLC check at the edges
 
 ### People who try it on a phone
 

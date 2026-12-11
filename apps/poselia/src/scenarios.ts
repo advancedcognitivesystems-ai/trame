@@ -17,11 +17,12 @@ import { PlayPractice, PracticeOf, MomentOf, HoldPhases, BreathsToSay } from "./
 import { FigureDrawing, PoseBody } from "./drawing"
 import { BodyAt, SurfaceHeights, Touching, Movement, SteppingLeg, PlantedLeg, HandOnItsWay, FootOnItsWay, MatSpace, KeyOf, TrunkOf, TwoBones, FootOf } from "./body"
 import { ShowSettings, SettingsViewOf, PersonBreath, VoiceChoice, MeasuredBreath, AdjustedBreath, MarksChoice } from "./settings"
-import { AppLanguage, InterfaceWords, PreferenceNames, French, English, WordsFr, WordsEn } from "./language"
-import { Poses, Sequences as SequenceRows, MakesSense, LeadingLegOf } from "./content"
+import { AppLanguage, InterfaceWords, TextInTheLanguage, PreferenceNames, French, English, WordsFr, WordsEn } from "./language"
+import { Poses, Sequences as SequenceRows, MakesSense, LeadingLegOf, CuePlaceholders } from "./content"
 import { MarksOn, MarkOnBody } from "./marks"
 import { ShowComposer, ComposerViewOf, DrawnSequence, ComposedSequence, BreathOfMove, HoldingDefaults } from "./composing"
 import { Leg } from "./body"
+import type { BreathPattern } from "./product"
 
 // The app runs in memory and its graph checks what it does: the language it speaks first, the leg its cues name, the
 // language the person chooses and that it keeps; the practice that follows the breath, the body that stays on the floor;
@@ -483,5 +484,103 @@ export const DrawnSequencesMakeSense = scenario({
       return found
     })
     check(say.drawnOnFloor(), lows.length > counts.zero && lows.every((low) => low <= touching.within && low >= -movement.stepSink))
+  },
+})
+
+/**
+ * What the scenarios check at the edges
+ */
+export const EdgeChecks = catalog({
+  owner: "ghalaax",
+  language: English,
+  messages: () => ({
+    textWithoutLanguage: () => "A text the content does not have in the app's language is the app's name",
+    wordsOfAnotherLanguage: () => "A language the app has no words for is given French's",
+    homeWithoutContent: () => "Without its poses, the home page names each step after the app and draws none; without rounds, a cue names no leg",
+    composerEmpty: () => "Nothing composed, the composer says what to do, and nothing can be practised",
+    composerNotBegins: () => "A sequence whose first pose cannot begin it is said so",
+    practiceWithoutPoses: () => "A sequence whose poses are unknown makes a practice of nothing",
+    practiceOfNoLength: () => "A practice of no length is done at once, its progress nothing",
+    unknownVoicePart: () => "A part of the voice nobody knows changes nothing",
+    settingsWithoutVoice: () => "Where the device cannot speak, the settings say what to do to hear the voice",
+    notPractised: () => "A sequence that does not make sense is not practised",
+    composedKept: () => "Opened again, the composer shows what was composed",
+    arcInLine: () => "Between two directions in line, an arc turns across the mat, to the right",
+  }),
+})
+
+/**
+ * Cases at the edges
+ * A breath of no length at all, which the person cannot set, and which a practice that follows it still plays.
+ */
+export const EdgeCases = decision<{ noBreath: BreathPattern }>({
+  owner: "ghalaax",
+  value: { noBreath: { inhale: 0, holdTop: 0, exhale: 0, holdBottom: 0 } },
+})
+
+/**
+ * At the edges
+ * The views and the practice given what the app never shows: a text missing in the app's language or a language
+ * without its words, content without its poses or a sequence without rounds, nothing composed or a composition that
+ * cannot begin, a practice of no length; a part of the voice nobody knows, a device that cannot speak; an arc between two
+ * directions in line.
+ */
+export const AtTheEdges = scenario({
+  owner: "ghalaax",
+  verifies: [HomeViewOf, TextInTheLanguage, InterfaceWords, ComposerViewOf, PracticeOf, MomentOf, ComposedSequence, VoiceChoice, SettingsViewOf, MatSpace],
+  env: Test,
+  deps: {
+    homeOf: HomeViewOf, text: TextInTheLanguage, interfaceWords: InterfaceWords, g: MatSpace, composerOf: ComposerViewOf, practiceOf: PracticeOf, momentOf: MomentOf, composed: ComposedSequence,
+    choice: VoiceChoice, settingsOf: SettingsViewOf, sense: MakesSense, poses: Poses, rows: SequenceRows, defaults: HoldingDefaults, cases: EdgeCases,
+    placeholders: CuePlaceholders, french: French, words: WordsEn, wordsFr: WordsFr, say: EdgeChecks, counts: Counts,
+  },
+  body: ({ homeOf, text, interfaceWords, g, composerOf, practiceOf, momentOf, composed, choice, settingsOf, sense, poses, rows, defaults, cases, placeholders, french, words, wordsFr, say, counts }) =>
+    async (check) => {
+      check(say.textWithoutLanguage(), text({ [french.tag]: wordsFr.line() }) === words.appName())
+      check(say.wordsOfAnotherLanguage(), interfaceWords.of(words.appName()).languageName() === wordsFr.languageName())
+      const steps = homeOf([], rows.map((q) => ({ ...q, rounds: [] }))).sequences.flatMap((q) => q.steps)
+      check(say.homeWithoutContent(), counts.any(steps) && steps.every((s) => s.pose === words.appName() && s.drawing === undefined && !s.cue.includes(placeholders.leg))
+        && steps.some((s) => s.cue.includes(words.appName())))
+      const empty = composerOf({ poses, chosen: [], count: defaults.count, breaths: defaults.breaths })
+      check(say.composerEmpty(), !empty.practisable && JSON.stringify(empty.problems) === JSON.stringify([words.nothing()]))
+      const late = composerOf({ poses, chosen: poses.filter((p) => !sense([p]).begins).slice(counts.zero, counts.one), count: defaults.count, breaths: defaults.breaths })
+      check(say.composerNotBegins(), late.chosen.length === counts.one && !late.practisable && late.problems.includes(words.notBegins()))
+      const [sequence] = rows
+      const nothing = practiceOf(sequence, [])
+      check(say.practiceWithoutPoses(), nothing.moves.length === counts.zero && nothing.total === counts.zero)
+      const still = practiceOf(composed(poses.filter((p) => p.breathing === undefined).slice(counts.zero, counts.one)), poses, cases.noBreath)
+      const moment = momentOf(still, counts.zero, true, false, false)
+      check(say.practiceOfNoLength(), still.moves.length === counts.one && still.total === counts.zero && moment.done && moment.progress === counts.zero)
+      const parts = JSON.stringify(choice.parts())
+      choice.set(words.appName(), false)
+      check(say.unknownVoicePart(), JSON.stringify(choice.parts()) === parts)
+      check(say.settingsWithoutVoice(), settingsOf(cases.noBreath, choice.parts(), counts.zero, false).noVoice === words.noVoice())
+      const [, middle] = g.arc(g.origin, g.down, g.sub(g.origin, g.down), counts.one, counts.next(counts.one))
+      check(say.arcInLine(), middle !== undefined && g.across(middle) > counts.zero)
+    },
+})
+
+/**
+ * What was composed stays
+ * A sequence that does not make sense is not practised; back home and the composer opened again, it shows what was
+ * composed.
+ */
+export const ComposedStays = scenario({
+  owner: "ghalaax",
+  verifies: [ShowComposer, ShowHome],
+  env: Test,
+  deps: { home: ShowHome, shown: ViewsShown, moments: HoldMoments, say: EdgeChecks },
+  body: ({ home, shown, moments, say }) => async (check) => {
+    await home({ params: {} })
+    shown.last()?.actions.compose()
+    shown.composerShown()?.actions.add(moments.far)
+    const composed = shown.composerShown()?.view
+    shown.composerShown()?.actions.practise()
+    check(say.notPractised(), composed?.practisable === false && shown.player() === undefined)
+    shown.composerShown()?.actions.back()
+    shown.last()?.actions.compose()
+    const again = shown.composerShown()?.view
+    const names = (v: ComposerView | undefined) => JSON.stringify(v?.chosen.map((c) => c.name))
+    check(say.composedKept(), again !== composed && names(again) === names(composed))
   },
 })

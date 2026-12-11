@@ -393,6 +393,9 @@
       "range": "6a09e667",
       "rejected": "6a09e667"
     },
+    "language.TextInTheLanguage": {
+      "constants": "6a09e667"
+    },
     "language.WordsEn": {
       "messages": "6542a033"
     },
@@ -584,6 +587,16 @@
     "product.PractiseGuided": {
       "statement": "5b56bdd4"
     },
+    "scenarios.EdgeCases": {
+      "statement": "d723e758",
+      "value": "5aef04e6",
+      "review": "6a09e667",
+      "range": "6a09e667",
+      "rejected": "6a09e667"
+    },
+    "scenarios.EdgeChecks": {
+      "messages": "f43588b0"
+    },
     "scenarios.GivenLanguages": {
       "constants": "6a09e667"
     },
@@ -732,6 +745,9 @@
     },
     "sdlc.SdlcChecks": {
       "messages": "8ddc6190"
+    },
+    "sdlc.SdlcEdgeChecks": {
+      "messages": "6a036b89"
     },
     "sdlc.SdlcInTheGraph": {
       "statement": "f74bcecf",

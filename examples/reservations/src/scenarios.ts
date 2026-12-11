@@ -4,7 +4,7 @@ import { Time } from "#std/measures"
 import { decision } from "#trame/kinds/decision"
 import { scenario } from "#trame/kinds/scenario"
 import { FreeCancellationPeriod, Refund } from "./cancellation"
-import { PaymentLog } from "./architecture"
+import { PaymentLog, Payment } from "./architecture"
 import { Test, TestInstant, ReservationRecords, CancellationRecords, SimulatedPayment, StoppedClock, CancelledStatus } from "./infra"
 import { KeptReservation, KeptRefund } from "./data"
 import { Commands } from "#judgment/effects"
@@ -15,7 +15,7 @@ import { Conforms } from "#data/documents"
 import { ReadReservation, CancelReservation, FreeCancellationEnd, LeadTime } from "./api"
 import { PrepareStorage } from "./sdlc"
 import { Http } from "#std/web"
-import { ScenarioChecks, AccessChecks, RuleChecks, AdministrationChecks } from "./messages"
+import { ScenarioChecks, AccessChecks, RuleChecks, AdministrationChecks, RefusalChecks } from "./messages"
 import { ReadAnyReservation, SignUp, SignIn, ReadStationReservation, CancelForADriver, GrantByAnAdministrator, ChangePassword } from "./api"
 import { ManagerOfItsStation, NotStartedYet, OnAnUltraCharger, OurModel, AboveTheirLimit, LimitOfAnAgent } from "./rules"
 import { RelationsHere } from "#access/relations"
@@ -24,6 +24,7 @@ import { GuardEffect } from "#trame/kernel"
 import { GrantRole, Relate, SetLimit, PrepareRoot, FirstAdministrator, OurRoot } from "./sdlc"
 import { Drivers, SupportAgents, StationManagers, Administrators, PeopleSignedIn } from "./access"
 import { CallerAdmission, AdmittedByRoles } from "#access/admission"
+import { SubjectAttributes } from "#access/attributes"
 import { AccountsAsRecords, BySession, ScryptPasswords, RandomTokens, RootAccount, SecretsKept, SecretsInMemory } from "#access/accounts"
 import { BearerToken } from "#access/identification"
 import { CallerInMemory } from "#std/access"
@@ -73,8 +74,11 @@ export const RepeatedCancellationScenario = scenario({
   owner: "karim",
   verifies: [CancelReservation, LeadTime, CancellationRecords, SimulatedPayment, StoppedClock],
   env: Test,
-  deps: { cancel: CancelReservation, log: PaymentLog, refund: Refund, kept: KeptReservation, instant: TestInstant, http: Http, time: Time, says: ScenarioChecks },
-  body: ({ cancel, log, refund, kept, instant, http, time, says }) => async (check) => {
+  deps: {
+    cancel: CancelReservation, log: PaymentLog, payment: Payment, refund: Refund, kept: KeptReservation, instant: TestInstant, unknown: UnknownReservation,
+    http: Http, time: Time, counts: Counts, says: ScenarioChecks, refused: RefusalChecks,
+  },
+  body: ({ cancel, log, payment, refund, kept, instant, unknown, http, time, counts, says, refused }) => async (check) => {
     const [r1] = kept.seed ?? []
     const leadTime = time.millisecond(Date.parse(r1.start) - Date.parse(instant))
     const first = await cancel({ params: { id: r1.id } })
@@ -85,6 +89,11 @@ export const RepeatedCancellationScenario = scenario({
     check(says.secondSameRefund(), second.status === http.ok && b.reference === a.reference)
     const [call, ...others] = log.calls()
     check(says.providerCalledOnce(), !!call && !others.length)
+    check(refused.cancelUnknown(), (await cancel({ params: { id: unknown } })).status === http.notFound)
+    const before = log.calls().length
+    const once = await payment.refund(r1.id, a.amount)
+    const twice = await payment.refund(r1.id, a.amount)
+    check(refused.paymentKeySeen(), once.reference === twice.reference && log.calls().length === counts.next(before))
   },
 })
 
@@ -165,9 +174,9 @@ export const SignedInDrivers = scenario({
   env: Test,
   deps: {
     signUp: SignUp, signIn: SignIn, read: ReadReservation, readAny: ReadAnyReservation, grant: GrantRole, admission: CallerAdmission, drivers: Drivers,
-    support: SupportAgents, kept: KeptReservation, given: ScenarioAccounts, http: Http, says: AccessChecks,
+    support: SupportAgents, kept: KeptReservation, given: ScenarioAccounts, http: Http, says: AccessChecks, refusals: RefusalChecks,
   },
-  body: ({ signUp, signIn, read, readAny, grant, admission, drivers, support, kept, given, http, says }) => async (check) => {
+  body: ({ signUp, signIn, read, readAny, grant, admission, drivers, support, kept, given, http, says, refusals }) => async (check) => {
     const [r1, r2] = kept.seed ?? []
     const { password, wrong, role } = given
     const credentials = (person: string, typed: string) => ({ params: {}, body: { person, password: typed } })
@@ -175,6 +184,8 @@ export const SignedInDrivers = scenario({
     const again = await signUp(credentials(r1.driver, wrong))
     await signUp(credentials(r2.driver, password))
     check(says.signedUpOnce(), created.status === http.created && again.status === http.conflict)
+    check(refusals.signUpWithoutCredentials(), (await signUp({ params: {} })).status === http.badRequest)
+    check(refusals.signInWithoutCredentials(), (await signIn({ params: {} })).status === http.unauthorized)
     const refused = await signIn(credentials(r1.driver, wrong))
     const opened = await signIn(credentials(r1.driver, password))
     const { token } = opened.body as { token: string }
@@ -232,8 +243,9 @@ export const GuardedByRules = scenario({
   deps: {
     signUp: SignUp, signIn: SignIn, grant: GrantRole, relate: Relate, admission: CallerAdmission, managers: StationManagers, support: SupportAgents,
     readAtStation: ReadStationReservation, cancelFor: CancelForADriver, managerOf: ManagerOfItsStation, notStarted: NotStartedYet, ultra: OnAnUltraCharger,
-    above: AboveTheirLimit, setLimit: SetLimit, limit: ScenarioLimit, administration: AdministrationChecks,
-    kept: KeptReservation, accounts: ScenarioAccounts, given: ScenarioRelations, http: Http, says: RuleChecks,
+    above: AboveTheirLimit, setLimit: SetLimit, limit: ScenarioLimit, administration: AdministrationChecks, attributes: SubjectAttributes,
+    kept: KeptReservation, accounts: ScenarioAccounts, given: ScenarioRelations, unknown: UnknownReservation, http: Http, exit: ExitStatus, counts: Counts,
+    says: RuleChecks, refused: RefusalChecks,
   },
   body: (d) => async (check) => {
     const { http, says, given } = d
@@ -262,6 +274,18 @@ export const GuardedByRules = scenario({
     check(says.neverAnUltraCharger(), onUltra.status === http.forbidden)
     const tooDear = await d.admission.admit(bearing(agent, r2.id), d.support, d.cancelFor, cancelling)
     check(d.administration.onlyUpToTheirLimit(), tooDear.status === http.forbidden)
+    const nobodys = await d.admission.admit(bearing(agent, d.unknown), d.support, d.cancelFor, cancelling)
+    check(d.refused.unknownNotStarted(), nobodys.status === http.forbidden)
+    check(d.refused.cancelUnknown(), (await d.cancelFor({ params: { id: d.unknown } })).status === http.notFound)
+    const anonymous = { roles: [] }
+    const manages = await d.managerOf({ caller: anonymous, request: { params: { id: r1.id } } })
+    const carried = await Promise.all(d.attributes.map((addOn) => addOn.of(anonymous)))
+    check(d.refused.callerWithoutAPerson(), !manages && d.counts.any(carried) && carried.every((given) => d.counts.isEmpty(Object.keys(given))))
+    const bare = { params: {}, body: { args: [] } }
+    const lines = [await d.grant(bare), await d.relate(bare), await d.setLimit(bare)]
+    check(d.refused.linesWithoutArguments(), lines.every((answered) => answered.status === d.exit.failure))
+    const again = await d.setLimit({ params: {}, body: { args: [], arguments: { person: given.agent, amount: String(d.limit.agent) } } })
+    check(d.refused.limitSetAgain(), again.status === d.exit.success)
   },
 })
 
@@ -287,7 +311,7 @@ export const AdministeredThroughTheApi = scenario({
   deps: {
     prepare: PrepareRoot, secrets: SecretsKept, first: FirstAdministrator, sample: ScenarioRoot, accounts: ScenarioAccounts, signUp: SignUp, signIn: SignIn,
     grant: GrantByAnAdministrator, change: ChangePassword, admission: CallerAdmission, administrators: Administrators, signedIn: PeopleSignedIn,
-    exit: ExitStatus, http: Http, says: AdministrationChecks,
+    exit: ExitStatus, http: Http, says: AdministrationChecks, refused: RefusalChecks,
   },
   body: (d) => async (check) => {
     const { http, says, first, sample, exit } = d
@@ -304,6 +328,8 @@ export const AdministeredThroughTheApi = scenario({
     check(says.administratorGrants(), granted.status === http.ok)
     const unknown = await d.admission.admit(bearing(root, { person: sample.granted, role: sample.next }), d.administrators, d.grant)
     check(says.unknownRoleRefused(), unknown.status === http.badRequest)
+    check(d.refused.grantWithoutBody(), (await d.admission.admit(bearing(root, undefined), d.administrators, d.grant)).status === http.badRequest)
+    check(d.refused.changeWithoutBody(), (await d.admission.admit(bearing(root, undefined), d.signedIn, d.change)).status === http.forbidden)
     const driver = { params: {}, body: { person: sample.driver, password: d.accounts.password } }
     await d.signUp(driver)
     const driverToken = (await signedIn(sample.driver, d.accounts.password)).token ?? String()

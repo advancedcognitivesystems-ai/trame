@@ -97,9 +97,8 @@
         "deps": {
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "offered": "content.Languages",
-          "fr": "language.WordsFr",
-          "en": "language.WordsEn",
           "placeholders": "content.CuePlaceholders",
           "counts": "std/algebra.Counts",
           "draw": "drawing.FigureDrawing",
@@ -110,9 +109,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/home-view.ts:31, never the way at line 31), catalogs[l] (src/code/home-view.ts:38, never the way at line 38), pose?.name (src/code/home-view.ts:54, never the way at line 54), leading === undefined (src/code/home-view.ts:56, never the way at line 56), pose (src/code/home-view.ts:57, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "app.InTheBrowser",
@@ -806,9 +803,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: v.length(across) < v.tolerance.length (src/code/mat-space.ts:67, never the way at line 67)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "body.Movement",
@@ -1390,6 +1385,7 @@
         "deps": {
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "draw": "drawing.FigureDrawing",
           "pose": "drawing.PoseBody",
           "sense": "(function)",
@@ -1401,9 +1397,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/composer-view.ts:27, never the way at line 27), counts.isEmpty(chosen) (src/code/composer-view.ts:31, never the way at line 32), judged.begins (src/code/composer-view.ts:34, never the way at line 34)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "composing.DrawnSequence",
@@ -1438,9 +1432,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios do not run each way: play the case that takes the way left: ways[l] (src/code/drawn-sequence.ts:35, never the way at line 35), distance.get(l) (src/code/drawn-sequence.ts:37, never the way at line 37), pick === undefined (src/code/drawn-sequence.ts:56, never the way at line 56)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "composing.HoldingDefaults",
@@ -1486,9 +1478,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 5 branches the scenarios do not run each way: play the case that takes the way left: ids === undefined (src/code/show-composer.ts:29, never the way not written), ids (src/code/show-composer.ts:30, never the way at line 30), ids (src/code/show-composer.ts:57, never the way at line 57), ids (src/code/show-composer.ts:61, never the way at line 61), view(state()).practisable (src/code/show-composer.ts:69, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "content.CuePlaceholders",
@@ -4232,7 +4222,7 @@
       "id": "language.InterfaceWords",
       "kind": "function",
       "title": "Words of the interface",
-      "source": "src/language.ts:215",
+      "source": "src/language.ts:216",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -4256,6 +4246,22 @@
           "language": "poselia.language",
           "marks": "poselia.marks"
         }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "language.TextInTheLanguage",
+      "kind": "function",
+      "title": "A text in the app's language",
+      "source": "src/language.ts:232",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "words": "language.InterfaceWords",
+          "language": "language.AppLanguage"
+        },
+        "body": "(function)"
       },
       "diagnostics": []
     },
@@ -4362,7 +4368,7 @@
         "deps": {
           "draw": "(function)",
           "words": "language.InterfaceWords",
-          "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "counts": "std/algebra.Counts"
         },
         "body": {
@@ -4370,9 +4376,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/marks-on.ts:24, never the way at line 24)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "marks.MarksWhen",
@@ -4760,6 +4764,7 @@
           "when": "marks.MarksWhen",
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "inLanguage": "language.TextInTheLanguage",
           "placeholders": "content.CuePlaceholders",
           "counts": "std/algebra.Counts",
           "texts": "std/algebra.Texts"
@@ -4770,14 +4775,14 @@
         }
       },
       "diagnostics": [
-        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/moment-of.ts:56, never the way at line 56), practice.total > counts.zero (src/code/moment-of.ts:89, never the way at line 89), when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving || !playing (src/code/moment-of.ts:95, never the way at line 95)"
+        "warning: 2 branches the scenarios do not run each way: play the case that takes the way left: when.still (src/code/moment-of.ts:95, never the way at line 95), when.moving || !playing (src/code/moment-of.ts:95, never the way at line 95)"
       ]
     },
     {
       "id": "practice.PlayerNames",
       "kind": "decision",
       "title": "Names of the player",
-      "source": "src/practice.ts:281",
+      "source": "src/practice.ts:282",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -4820,6 +4825,7 @@
           "momentOf": "practice.MomentOf",
           "words": "language.InterfaceWords",
           "language": "language.AppLanguage",
+          "text": "language.TextInTheLanguage",
           "counts": "std/algebra.Counts",
           "stageViews": "stage.StageViews"
         },
@@ -4828,9 +4834,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: t[tag] (src/code/play-practice.ts:39, never the way at line 39)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "practice.PracticeOf",
@@ -4852,9 +4856,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !pose (src/code/practice-of.ts:25, never the way at line 25)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "principles.BreathIsTheClock",
@@ -5139,10 +5141,87 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.AtTheEdges",
+      "kind": "scenario",
+      "title": "At the edges",
+      "source": "src/scenarios.ts:528",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "homeOf": "app.HomeViewOf",
+          "text": "language.TextInTheLanguage",
+          "interfaceWords": "language.InterfaceWords",
+          "g": "body.MatSpace",
+          "composerOf": "composing.ComposerViewOf",
+          "practiceOf": "practice.PracticeOf",
+          "momentOf": "practice.MomentOf",
+          "composed": "composing.ComposedSequence",
+          "choice": "settings.VoiceChoice",
+          "settingsOf": "settings.SettingsViewOf",
+          "sense": "(function)",
+          "poses": "content.Poses",
+          "rows": "content.Sequences",
+          "defaults": "composing.HoldingDefaults",
+          "cases": "scenarios.EdgeCases",
+          "placeholders": "content.CuePlaceholders",
+          "french": "language.French",
+          "words": "language.WordsEn",
+          "wordsFr": "language.WordsFr",
+          "say": "scenarios.EdgeChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A text the content does not have in the app's language is the app's name",
+          "status": "passed"
+        },
+        {
+          "name": "A language the app has no words for is given French's",
+          "status": "passed"
+        },
+        {
+          "name": "Without its poses, the home page names each step after the app and draws none; without rounds, a cue names no leg",
+          "status": "passed"
+        },
+        {
+          "name": "Nothing composed, the composer says what to do, and nothing can be practised",
+          "status": "passed"
+        },
+        {
+          "name": "A sequence whose first pose cannot begin it is said so",
+          "status": "passed"
+        },
+        {
+          "name": "A sequence whose poses are unknown makes a practice of nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A practice of no length is done at once, its progress nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A part of the voice nobody knows changes nothing",
+          "status": "passed"
+        },
+        {
+          "name": "Where the device cannot speak, the settings say what to do to hear the voice",
+          "status": "passed"
+        },
+        {
+          "name": "Between two directions in line, an arc turns across the mat, to the right",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.BodyStaysOnTheFloor",
       "kind": "scenario",
       "title": "The body stays on the floor",
-      "source": "src/scenarios.ts:313",
+      "source": "src/scenarios.ts:314",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5181,10 +5260,38 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ComposedStays",
+      "kind": "scenario",
+      "title": "What was composed stays",
+      "source": "src/scenarios.ts:568",
+      "status": "held",
+      "fields": {
+        "owner": "ghalaax",
+        "deps": {
+          "home": "app.ShowHome",
+          "shown": "architecture.ViewsShown",
+          "moments": "scenarios.HoldMoments",
+          "say": "scenarios.EdgeChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A sequence that does not make sense is not practised",
+          "status": "passed"
+        },
+        {
+          "name": "Opened again, the composer shows what was composed",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.DrawnSequencesMakeSense",
       "kind": "scenario",
       "title": "Sequences drawn by lot",
-      "source": "src/scenarios.ts:460",
+      "source": "src/scenarios.ts:461",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5229,10 +5336,39 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.EdgeCases",
+      "kind": "decision",
+      "title": "Cases at the edges",
+      "source": "src/scenarios.ts:516",
+      "fields": {
+        "owner": "ghalaax",
+        "value": {
+          "noBreath": {
+            "inhale": 0,
+            "holdTop": 0,
+            "exhale": 0,
+            "holdBottom": 0
+          }
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.EdgeChecks",
+      "kind": "catalog",
+      "title": "What the scenarios check at the edges",
+      "source": "src/scenarios.ts:493",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.GivenLanguages",
       "kind": "function",
       "title": "The device's languages, given",
-      "source": "src/scenarios.ts:40",
+      "source": "src/scenarios.ts:41",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5247,7 +5383,7 @@
       "id": "scenarios.HoldMoments",
       "kind": "decision",
       "title": "Moments of the poses held",
-      "source": "src/scenarios.ts:347",
+      "source": "src/scenarios.ts:348",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -5288,7 +5424,7 @@
       "id": "scenarios.HoldThePoses",
       "kind": "scenario",
       "title": "Holding the poses",
-      "source": "src/scenarios.ts:365",
+      "source": "src/scenarios.ts:366",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5356,7 +5492,7 @@
       "id": "scenarios.HomeLanguage",
       "kind": "scenario",
       "title": "The language of the home page",
-      "source": "src/scenarios.ts:186",
+      "source": "src/scenarios.ts:187",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5408,7 +5544,7 @@
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "The app in memory",
-      "source": "src/scenarios.ts:109",
+      "source": "src/scenarios.ts:110",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5421,7 +5557,7 @@
       "id": "scenarios.LearnTheSequence",
       "kind": "scenario",
       "title": "Learning a sequence",
-      "source": "src/scenarios.ts:424",
+      "source": "src/scenarios.ts:425",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5461,7 +5597,7 @@
       "id": "scenarios.PersonSettings",
       "kind": "scenario",
       "title": "The person's breath and voice",
-      "source": "src/scenarios.ts:272",
+      "source": "src/scenarios.ts:273",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5507,7 +5643,7 @@
       "id": "scenarios.PracticeFollowsTheBreath",
       "kind": "scenario",
       "title": "A practice follows the breath",
-      "source": "src/scenarios.ts:214",
+      "source": "src/scenarios.ts:215",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5570,7 +5706,7 @@
       "id": "scenarios.RecordedBowl",
       "kind": "function",
       "title": "A bowl that counts",
-      "source": "src/scenarios.ts:88",
+      "source": "src/scenarios.ts:89",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5585,7 +5721,7 @@
       "id": "scenarios.RecordedScreen",
       "kind": "function",
       "title": "A screen that records",
-      "source": "src/scenarios.ts:52",
+      "source": "src/scenarios.ts:53",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -5597,7 +5733,7 @@
       "id": "scenarios.ScenarioChecks",
       "kind": "catalog",
       "title": "What the scenarios check",
-      "source": "src/scenarios.ts:121",
+      "source": "src/scenarios.ts:122",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -5608,7 +5744,7 @@
       "id": "scenarios.ScenarioDevice",
       "kind": "decision",
       "title": "The device of the scenarios",
-      "source": "src/scenarios.ts:34",
+      "source": "src/scenarios.ts:35",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -5623,7 +5759,7 @@
       "id": "scenarios.ScenarioMoments",
       "kind": "decision",
       "title": "Moments a scenario looks at",
-      "source": "src/scenarios.ts:176",
+      "source": "src/scenarios.ts:177",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -5643,7 +5779,7 @@
       "id": "scenarios.SettingsMoments",
       "kind": "decision",
       "title": "Moments of the settings a scenario looks at",
-      "source": "src/scenarios.ts:262",
+      "source": "src/scenarios.ts:263",
       "fields": {
         "owner": "ghalaax",
         "value": {
@@ -6044,6 +6180,7 @@
           "language.French",
           "language.InterfaceWords",
           "language.PreferenceNames",
+          "language.TextInTheLanguage",
           "language.WordsEn",
           "language.WordsFr",
           "marks.MarkLook",
@@ -6091,8 +6228,12 @@
           "product.InTheirLanguage",
           "product.PhoneOnTheMat",
           "product.PractiseGuided",
+          "scenarios.AtTheEdges",
           "scenarios.BodyStaysOnTheFloor",
+          "scenarios.ComposedStays",
           "scenarios.DrawnSequencesMakeSense",
+          "scenarios.EdgeCases",
+          "scenarios.EdgeChecks",
           "scenarios.GivenLanguages",
           "scenarios.HoldMoments",
           "scenarios.HoldThePoses",
@@ -6171,6 +6312,7 @@
           "sdlc.RunnersWritten",
           "sdlc.RunsComeBack",
           "sdlc.SdlcChecks",
+          "sdlc.SdlcEdgeChecks",
           "sdlc.SdlcInMemory",
           "sdlc.SdlcInTheGraph",
           "sdlc.SdlcScenarioData",
@@ -6387,6 +6529,7 @@
           "language.PreferenceNames",
           "language.AppLanguage",
           "language.InterfaceWords",
+          "language.TextInTheLanguage",
           "content.CuePlaceholders",
           "body.BodyMeasures",
           "drawing.DrawingFrame",
@@ -6481,7 +6624,7 @@
       "id": "sdlc.OpeningThePage",
       "kind": "scenario",
       "title": "The page is opened as a person would",
-      "source": "src/sdlc.ts:887",
+      "source": "src/sdlc.ts:899",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6496,6 +6639,7 @@
           "offered": "content.Languages",
           "data": "sdlc.SdlcScenarioData",
           "checks": "sdlc.SdlcChecks",
+          "edges": "sdlc.SdlcEdgeChecks",
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
@@ -6511,6 +6655,10 @@
         },
         {
           "name": "A page without landmarks, raising an error, fails and says why in each language",
+          "status": "passed"
+        },
+        {
+          "name": "A page that shows nothing fails, saying in each language that its poses, sequences and player are missing, and plays nothing",
           "status": "passed"
         }
       ],
@@ -6544,9 +6692,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios do not run each way: play the case that takes the way left: await none(selectors.poses) (src/code/open-the-page.ts:15, never the way at line 15), await none(selectors.sequences) (src/code/open-the-page.ts:16, never the way at line 16), !(await none(selectors.play)) (src/code/open-the-page.ts:17, never the way not written), await none(selectors.player) (src/code/open-the-page.ts:21, never the way at line 21)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.OurBringingBack",
@@ -6632,7 +6778,7 @@
       },
       "result": {
         "path": "dist/poselia.html",
-        "code": "50b4d2b8"
+        "code": "80ad3037"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -6727,7 +6873,7 @@
       "id": "sdlc.PlacingThePage",
       "kind": "scenario",
       "title": "The page is placed where it is served",
-      "source": "src/sdlc.ts:939",
+      "source": "src/sdlc.ts:959",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -6805,6 +6951,11 @@
             "obligation": "sdlc.CodeVerifiedSaid"
           },
           {
+            "node": "scenarios.AtTheEdges",
+            "via": "language.InterfaceWords",
+            "obligation": "sdlc.CodeVerifiedSaid"
+          },
+          {
             "node": "scenarios.BodyStaysOnTheFloor",
             "via": "body.MatSpace",
             "obligation": "sdlc.CodeVerifiedSaid"
@@ -6832,6 +6983,11 @@
           {
             "node": "scenarios.PracticeFollowsTheBreath",
             "via": "practice.PracticeOf",
+            "obligation": "sdlc.CodeVerifiedSaid"
+          },
+          {
+            "node": "scenarios.ComposedStays",
+            "via": "composing.ShowComposer",
             "obligation": "sdlc.CodeVerifiedSaid"
           },
           {
@@ -6902,6 +7058,7 @@
           "language.PreferenceNames",
           "language.AppLanguage",
           "language.InterfaceWords",
+          "language.TextInTheLanguage",
           "content.CuePlaceholders",
           "body.BodyMeasures",
           "drawing.DrawingFrame",
@@ -7060,7 +7217,7 @@
       "id": "sdlc.PreviewOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
-      "source": "src/sdlc.ts:956",
+      "source": "src/sdlc.ts:976",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it ships as itself, for the person who started the workflow; GitHub attests what a job made; the public version is a stage after the preview, waiting behind its environment for one of the people who publish Poselia",
@@ -7226,6 +7383,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "scenarios.AtTheEdges",
+            "via": "language.InterfaceWords",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "scenarios.BodyStaysOnTheFloor",
             "via": "body.MatSpace",
             "obligation": "sdlc.CodeVerified"
@@ -7253,6 +7415,11 @@
           {
             "node": "scenarios.PracticeFollowsTheBreath",
             "via": "practice.PracticeOf",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "scenarios.ComposedStays",
+            "via": "composing.ShowComposer",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -7514,6 +7681,7 @@
           "language.PreferenceNames",
           "language.AppLanguage",
           "language.InterfaceWords",
+          "language.TextInTheLanguage",
           "content.CuePlaceholders",
           "body.BodyMeasures",
           "drawing.DrawingFrame",
@@ -7686,7 +7854,7 @@
       "id": "sdlc.PullRequestsOnGitHubAmendment",
       "kind": "amendment",
       "title": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
-      "source": "src/sdlc.ts:969",
+      "source": "src/sdlc.ts:989",
       "fields": {
         "owner": "claude",
         "why": "D2, decided on 4 December: the runner records what it checks as itself, for the person who opened the pull request, never in their name",
@@ -7743,9 +7911,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: differs.length (src/sdlc.ts:333, never the way at line 333)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "sdlc.RulesHeld",
@@ -7804,6 +7970,17 @@
       "kind": "catalog",
       "title": "What the scenarios of the SDLC check",
       "source": "src/sdlc.ts:869",
+      "fields": {
+        "owner": "ghalaax",
+        "messages": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "sdlc.SdlcEdgeChecks",
+      "kind": "catalog",
+      "title": "What the scenarios of the SDLC check at the edges",
+      "source": "src/sdlc.ts:884",
       "fields": {
         "owner": "ghalaax",
         "messages": "(function)"
@@ -7920,7 +8097,7 @@
       "id": "sdlc.SettingThePublicEnvironment",
       "kind": "scenario",
       "title": "The public environment is set as decided",
-      "source": "src/sdlc.ts:918",
+      "source": "src/sdlc.ts:936",
       "status": "held",
       "fields": {
         "owner": "ghalaax",
@@ -7932,6 +8109,7 @@
           "exit": "std/system.ExitStatus",
           "say": "sdlc.EnvironmentWords",
           "checks": "sdlc.EnvironmentChecks",
+          "edges": "sdlc.SdlcEdgeChecks",
           "counts": "std/algebra.Counts"
         },
         "body": "(function)"
@@ -7943,6 +8121,10 @@
         },
         {
           "name": "Set, the environment holds what Poselia decides: the logins of the people who publish it, the one branch",
+          "status": "passed"
+        },
+        {
+          "name": "Set, the environment read again holds what Poselia decides",
           "status": "passed"
         }
       ],
@@ -7985,7 +8167,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ee90d535"
+        "code": "17eec2a4"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -8288,9 +8470,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: speaks (src/code/settings-view.ts:37, never the way at line 37)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "settings.ShowSettings",
@@ -8354,9 +8534,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios do not run each way: play the case that takes the way left: !found (src/settings.ts:207, never the way at line 207)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "settings.VoiceParts",
@@ -8958,17 +9136,12 @@
     },
     {
       "from": "app.HomeViewOf",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "app.HomeViewOf",
       "to": "content.Languages",
-      "kind": "deps"
-    },
-    {
-      "from": "app.HomeViewOf",
-      "to": "language.WordsFr",
-      "kind": "deps"
-    },
-    {
-      "from": "app.HomeViewOf",
-      "to": "language.WordsEn",
       "kind": "deps"
     },
     {
@@ -9738,6 +9911,11 @@
     },
     {
       "from": "composing.ComposerViewOf",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "composing.ComposerViewOf",
       "to": "drawing.FigureDrawing",
       "kind": "deps"
     },
@@ -9997,6 +10175,21 @@
       "kind": "deps"
     },
     {
+      "from": "language.TextInTheLanguage",
+      "to": "product.InTheirLanguage",
+      "kind": "serves"
+    },
+    {
+      "from": "language.TextInTheLanguage",
+      "to": "language.InterfaceWords",
+      "kind": "deps"
+    },
+    {
+      "from": "language.TextInTheLanguage",
+      "to": "language.AppLanguage",
+      "kind": "deps"
+    },
+    {
       "from": "language.WordsEn",
       "to": "language.English",
       "kind": "language"
@@ -10068,7 +10261,7 @@
     },
     {
       "from": "marks.MarksOn",
-      "to": "language.AppLanguage",
+      "to": "language.TextInTheLanguage",
       "kind": "deps"
     },
     {
@@ -10258,6 +10451,11 @@
     },
     {
       "from": "practice.MomentOf",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "practice.MomentOf",
       "to": "content.CuePlaceholders",
       "kind": "deps"
     },
@@ -10329,6 +10527,11 @@
     {
       "from": "practice.PlayPractice",
       "to": "language.AppLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "practice.PlayPractice",
+      "to": "language.TextInTheLanguage",
       "kind": "deps"
     },
     {
@@ -10557,6 +10760,166 @@
       "kind": "accepts"
     },
     {
+      "from": "scenarios.AtTheEdges",
+      "to": "app.HomeViewOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.TextInTheLanguage",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.InterfaceWords",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposerViewOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.PracticeOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.MomentOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposedSequence",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.VoiceChoice",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.SettingsViewOf",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "body.MatSpace",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "app.HomeViewOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.TextInTheLanguage",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.InterfaceWords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "body.MatSpace",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposerViewOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.PracticeOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "practice.MomentOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.ComposedSequence",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.VoiceChoice",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "settings.SettingsViewOf",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.MakesSense",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.Poses",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.Sequences",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "composing.HoldingDefaults",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "scenarios.EdgeCases",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "content.CuePlaceholders",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.French",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.WordsEn",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "language.WordsFr",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "scenarios.EdgeChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AtTheEdges",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.BodyStaysOnTheFloor",
       "to": "practice.PracticeOf",
       "kind": "verifies"
@@ -10682,6 +11045,41 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.ComposedStays",
+      "to": "composing.ShowComposer",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "app.ShowHome",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "architecture.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "app.ShowHome",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "architecture.ViewsShown",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "scenarios.HoldMoments",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ComposedStays",
+      "to": "scenarios.EdgeChecks",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.DrawnSequencesMakeSense",
       "to": "composing.DrawnSequence",
       "kind": "verifies"
@@ -10780,6 +11178,11 @@
       "from": "scenarios.DrawnSequencesMakeSense",
       "to": "std/algebra.Counts",
       "kind": "deps"
+    },
+    {
+      "from": "scenarios.EdgeChecks",
+      "to": "language.English",
+      "kind": "language"
     },
     {
       "from": "scenarios.GivenLanguages",
@@ -11798,6 +12201,11 @@
     },
     {
       "from": "sdlc.OpeningThePage",
+      "to": "sdlc.SdlcEdgeChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.OpeningThePage",
       "to": "std/algebra.Counts",
       "kind": "deps"
     },
@@ -12417,6 +12825,11 @@
       "kind": "language"
     },
     {
+      "from": "sdlc.SdlcEdgeChecks",
+      "to": "language.English",
+      "kind": "language"
+    },
+    {
       "from": "sdlc.SdlcInMemory",
       "to": "std/tooling.FilesInMemory",
       "kind": "chooses"
@@ -12634,6 +13047,11 @@
     {
       "from": "sdlc.SettingThePublicEnvironment",
       "to": "sdlc.EnvironmentChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "sdlc.SettingThePublicEnvironment",
+      "to": "sdlc.SdlcEdgeChecks",
       "kind": "deps"
     },
     {

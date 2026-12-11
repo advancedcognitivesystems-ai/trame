@@ -11,7 +11,7 @@ import { PractiseGuided, BreathPhase } from "./product"
 import { KeyOf, BodyAt, LegsApart, MatSpace, type Shape } from "./body"
 import { LevelWays, MakesSense, LeadingLegOf } from "./content"
 import { Screen } from "./architecture"
-import { InterfaceWords, AppLanguage, WordsFr, WordsEn } from "./language"
+import { InterfaceWords, AppLanguage, TextInTheLanguage, WordsFr, WordsEn } from "./language"
 import { FigureDrawing, PoseBody } from "./drawing"
 import { PlayPractice } from "./practice"
 
@@ -113,7 +113,7 @@ export const ComposedSequence = fn({
 export const ComposerViewOf = fn({
   owner: "ghalaax",
   serves: [PractiseGuided],
-  deps: { words: InterfaceWords, language: AppLanguage, draw: FigureDrawing, pose: PoseBody, sense: MakesSense, leading: LeadingLegOf, counts: Counts },
+  deps: { words: InterfaceWords, language: AppLanguage, text: TextInTheLanguage, draw: FigureDrawing, pose: PoseBody, sense: MakesSense, leading: LeadingLegOf, counts: Counts },
   body: code.file<typeof import("./code/composer-view").default>("./code/composer-view.ts"),
 })
 

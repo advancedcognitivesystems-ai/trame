@@ -17,7 +17,7 @@
 | tag | en |
 
 - Decided by: ghalaax
-- Language of: [Words in English](#WordsEn), [What the scenarios check](scenarios.md#ScenarioChecks), [What the environment's scenario checks](sdlc.md#EnvironmentChecks), [What the environment's programs say](sdlc.md#EnvironmentWords), [What the scenarios of the SDLC check](sdlc.md#SdlcChecks), [What the programs of the SDLC say](sdlc.md#SdlcWords)
+- Language of: [Words in English](#WordsEn), [What the scenarios check at the edges](scenarios.md#EdgeChecks), [What the scenarios check](scenarios.md#ScenarioChecks), [What the environment's scenario checks](sdlc.md#EnvironmentChecks), [What the environment's programs say](sdlc.md#EnvironmentWords), [What the scenarios of the SDLC check](sdlc.md#SdlcChecks), [What the scenarios of the SDLC check at the edges](sdlc.md#SdlcEdgeChecks), [What the programs of the SDLC say](sdlc.md#SdlcWords)
 - Used by: [The language of the home page](scenarios.md#HomeLanguage), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 
 <a id="French"></a>
@@ -33,7 +33,7 @@
 - Decided by: ghalaax
 - Language of the delivery: [Poselia's page](app.md#PoseliaPage)
 - Language of: [Words in French](#WordsFr)
-- Used by: [The language of the home page](scenarios.md#HomeLanguage)
+- Used by: [At the edges](scenarios.md#AtTheEdges), [The language of the home page](scenarios.md#HomeLanguage)
 
 <a id="PreferenceNames"></a>
 
@@ -66,30 +66,52 @@ The language the app speaks now, and the person's choice of another one, kept on
 - Body: inline, in the declaration
 - Effects: read, write
 - Serves: [In the person's language](product.md#InTheirLanguage)
-- Used by: [The home view](app.md#HomeViewOf), [Show the home page](app.md#ShowHome), [The composer](composing.md#ComposerViewOf), [Words of the interface](#InterfaceWords), [The landmarks of a pose](marks.md#MarksOn), [The moment of a practice](practice.md#MomentOf), [Play a practice](practice.md#PlayPractice), [The settings view](settings.md#SettingsViewOf)
+- Used by: [The home view](app.md#HomeViewOf), [Show the home page](app.md#ShowHome), [The composer](composing.md#ComposerViewOf), [Words of the interface](#InterfaceWords), [A text in the app's language](#TextInTheLanguage), [The moment of a practice](practice.md#MomentOf), [Play a practice](practice.md#PlayPractice), [The settings view](settings.md#SettingsViewOf)
 - Verified by: [The language of the home page](scenarios.md#HomeLanguage)
 
 <a id="InterfaceWords"></a>
 
 ### Words of the interface
 
-`InterfaceWords` · `src/language.ts:215` · status: **held** · published
+`InterfaceWords` · `src/language.ts:216` · status: **held** · published
 
-The catalog of the language the app speaks now: each catalog under the tag of its language.
+The catalog of the language the app speaks now, or of another by its tag: each catalog under the tag of its language, French's for a language without one.
 
 1 branch:
 
-- Own workings: 1
+- Data: 1
 
-The scenarios run 0 of the 1 branch they measure each way.
+The scenarios run 1 of the 1 branch they measure each way.
 
 - Owner: ghalaax
 - Parameters: `fr` ← [Words in French](#WordsFr) · `en` ← [Words in English](#WordsEn) · `language` ← [The app's language](#AppLanguage)
 - Body: inline, in the declaration
 - Effects: read, write
 - Serves: [In the person's language](product.md#InTheirLanguage)
-- Used by: [The home view](app.md#HomeViewOf), [The composer](composing.md#ComposerViewOf), [The landmarks of a pose](marks.md#MarksOn), [The moment of a practice](practice.md#MomentOf), [Play a practice](practice.md#PlayPractice), [The settings view](settings.md#SettingsViewOf)
-- Verified by: [The language of the home page](scenarios.md#HomeLanguage)
+- Used by: [The home view](app.md#HomeViewOf), [The composer](composing.md#ComposerViewOf), [A text in the app's language](#TextInTheLanguage), [The landmarks of a pose](marks.md#MarksOn), [The moment of a practice](practice.md#MomentOf), [Play a practice](practice.md#PlayPractice), [At the edges](scenarios.md#AtTheEdges), [The settings view](settings.md#SettingsViewOf)
+- Verified by: [At the edges](scenarios.md#AtTheEdges), [The language of the home page](scenarios.md#HomeLanguage)
+
+<a id="TextInTheLanguage"></a>
+
+### A text in the app's language
+
+`TextInTheLanguage` · `src/language.ts:232` · status: **held** · published
+
+A text of the content in the language the app speaks now; the app's name where the content has none in that language, which the reviews of each language keep from happening.
+
+1 branch:
+
+- Data: 1
+
+The scenarios run 1 of the 1 branch they measure each way.
+
+- Owner: ghalaax
+- Parameters: `words` ← [Words of the interface](#InterfaceWords) · `language` ← [The app's language](#AppLanguage)
+- Body: inline, in the declaration
+- Effects: read, write
+- Serves: [In the person's language](product.md#InTheirLanguage)
+- Used by: [The home view](app.md#HomeViewOf), [The composer](composing.md#ComposerViewOf), [The landmarks of a pose](marks.md#MarksOn), [The moment of a practice](practice.md#MomentOf), [Play a practice](practice.md#PlayPractice), [At the edges](scenarios.md#AtTheEdges)
+- Verified by: [At the edges](scenarios.md#AtTheEdges)
 
 ## Message catalogs
 
@@ -183,7 +205,7 @@ What the interface says, in English.
 - Owner: ghalaax
 - Written in: [English](#English)
 - Translates: [Words in French](#WordsFr)
-- Used by: [The home view](app.md#HomeViewOf), [A sequence composed](composing.md#ComposedSequence), [Words of the interface](#InterfaceWords), [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
+- Used by: [A sequence composed](composing.md#ComposedSequence), [Words of the interface](#InterfaceWords), [At the edges](scenarios.md#AtTheEdges), [The body stays on the floor](scenarios.md#BodyStaysOnTheFloor), [Holding the poses](scenarios.md#HoldThePoses), [The language of the home page](scenarios.md#HomeLanguage), [Learning a sequence](scenarios.md#LearnTheSequence), [The person's breath and voice](scenarios.md#PersonSettings), [A practice follows the breath](scenarios.md#PracticeFollowsTheBreath)
 
 <a id="WordsFr"></a>
 
@@ -274,5 +296,5 @@ What the interface says, in French.
 
 - Owner: ghalaax
 - Written in: [French](#French)
-- Used by: [The home view](app.md#HomeViewOf), [A sequence composed](composing.md#ComposedSequence), [Words of the interface](#InterfaceWords), [The language of the home page](scenarios.md#HomeLanguage)
+- Used by: [A sequence composed](composing.md#ComposedSequence), [Words of the interface](#InterfaceWords), [At the edges](scenarios.md#AtTheEdges), [The language of the home page](scenarios.md#HomeLanguage)
 - Translated as: [Words in English](#WordsEn)

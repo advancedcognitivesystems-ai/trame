@@ -126,6 +126,28 @@ export const AdministrationMessages = catalog({
 })
 
 /**
+ * Checks of what is refused
+ * What the scenarios check of the requests and the lines the service refuses, and of the doubles they play on: each
+ * branch of the code run both ways (g156).
+ */
+export const RefusalChecks = catalog({
+  owner: "lea",
+  language: Language,
+  messages: () => ({
+    cancelUnknown: () => "Cancelling a reservation nobody made is refused (404), by the driver as by support",
+    paymentKeySeen: () => "The provider (simulated) given a key it has seen answers the same reference, and is not called again",
+    signUpWithoutCredentials: () => "Signing up without a person and a password is refused (400)",
+    signInWithoutCredentials: () => "Signing in without a person and a password opens nothing (401)",
+    grantWithoutBody: () => "A grant that names no person and no role is refused (400)",
+    changeWithoutBody: () => "A password change that gives neither the password nor the next one changes nothing (403)",
+    unknownNotStarted: () => "Support cancels nothing for a reservation nobody made: it has not started, since it is not there (403)",
+    callerWithoutAPerson: () => "A caller no person identifies manages no station and carries no limit",
+    linesWithoutArguments: () => "The operators' commands refuse a line without what they need: grant, relate, set-limit",
+    limitSetAgain: () => "A limit set again replaces the one before",
+  }),
+})
+
+/**
  * Checks of the administration
  * What the scenario of the root account and of the administrators checks, as its report says it.
  */
