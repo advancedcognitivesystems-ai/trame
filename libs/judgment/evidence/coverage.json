@@ -4,48 +4,44 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "ef4009cb",
+    "fingerprint": "34f8ad56",
     "scenarios": [
       "obligations.CheckedCriteria"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 138,
         "column": 21,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "9c830e776cd1c44ecc8d9774262cefbb8a2bbfb30fe62c2e6915627c3d1f32d2"
+    "seal": "b2ec8a124f913970a6917322673007d564b9f055a1f3c79f0062628fb3ea24dd"
   },
   {
     "node": "obligations.Identified",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "e99475b3",
+    "fingerprint": "55b063cb",
     "scenarios": [
       "obligations.IdentifiedCriteria"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 182,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          183
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 184,
         "column": 55,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 188,
@@ -55,7 +51,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f99f15d078d7335ac79ea50e5d9b675c8b175aa64684cf3f6cba6bfd58bb33f2"
+    "seal": "2dc9a8da081830e34ca0462752457a8435b9847354ff29e7da16374965ea79f8"
   },
   {
     "node": "obligations.Published",
@@ -104,31 +100,27 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c386d1fb",
+    "fingerprint": "21a81ee4",
     "scenarios": [
       "obligations.ServedCriteria"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 55,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          56
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 63,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          64
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "81ae9decebf72ae894c3ab5c2ac8a77d32390fc248160cfaa4244b8fcdef1503"
+    "seal": "0289c9e602ee2d024cb9640e50ce35a0d2f377530e8b8458a226b7dbdcf4b3ac"
   },
   {
     "node": "obligations.Verified",
@@ -156,11 +148,11 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f8338ce9",
+    "fingerprint": "bef5b921",
     "scenarios": [
       "rules.LinkedCriteria"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 133,
@@ -171,9 +163,8 @@
       {
         "line": 135,
         "column": 23,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 135,
@@ -201,25 +192,24 @@
       }
     ],
     "signature": "attribution",
-    "seal": "40065d112163b9e127ecfba4ec8a2e6a69f462dc420e5562ab262fca827b6831"
+    "seal": "d35148a783e511988119c416455ff1a34a653249707284f790cf8a058fe4be67"
   },
   {
     "node": "rules.NeverReaches",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "93ba0b0d",
+    "fingerprint": "43bfa40f",
     "scenarios": [
       "rules.NeverReachesCriteria"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 115,
         "column": 56,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 116,
@@ -229,85 +219,78 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6352c39045ad0d9c9579d92ceae16fa4b78fde560661afbe2672480fc3a1b1bb"
+    "seal": "6f4eb8d360ae8a07d727b87a8effa3a6451e05aad3e92568d43e809c42646151"
   },
   {
     "node": "rules.Reaches",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1cfb616e",
+    "fingerprint": "b9a4bc4c",
     "scenarios": [
       "rules.ReachesCriteria"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 98,
         "column": 60,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "be71ba7701440ac0a9f3a82ab061f6f5ecca24ed4fda49d79c4b3be1eaaeecee"
+    "seal": "7658b8ad32e8136637f215dba021d0280cb1e5f03ca329e767d9591ab7d90bec"
   },
   {
     "node": "rules.WithoutEffects",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "48b8cfa9",
+    "fingerprint": "120a0f22",
     "scenarios": [
       "rules.WithoutEffectsCriteria"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 155,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          156
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 158,
         "column": 23,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 160,
         "column": 40,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "ca297cf6197b40a0f8005c362293fb7f6ec6afd90644af6e7329940e878f2281"
+    "seal": "08ea0b5960da2a19b6d0bdce93f72d8e213d5ed6634830a840ba7af6990fe296"
   },
   {
     "node": "rules.WordsOf",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3582487d",
+    "fingerprint": "ad2c22ff",
     "scenarios": [
       "rules.WordsOfCriteria"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 176,
         "column": 42,
-        "run": "one-way",
-        "left": [
-          177
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 176,
@@ -324,18 +307,14 @@
       {
         "line": 179,
         "column": 29,
-        "run": "one-way",
-        "left": [
-          180
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 179,
         "column": 84,
-        "run": "one-way",
-        "left": [
-          180
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 182,
@@ -345,7 +324,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b9fd84cff80673f2c211e6b609d3705c7f35390fe50eceb83789d8ab2ec22896"
+    "seal": "9e6a9eddcb17694947e51d9cb8d3e2416ac3b0d6cb49b83e38ead5a6921af2f8"
   },
   {
     "node": "seals.Attribution",

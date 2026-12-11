@@ -207,6 +207,9 @@ export const ReachesCriteria = acceptance({
     criterion("An ADR that serves a goal, directly or through a requirement, reaches it; one that serves nothing does not", () => refs(Reaches(g, p)) === "adr3")
     criterion("A library's nodes are not judged unless asked", () =>
       Reaches(graph([node("lib", "adr", { library: "std" })], []), p).length === 0)
+    criterion("Followed the other way, a goal is reached by what serves it", () =>
+      refs(Reaches(g, { nodes: { kinds: ["goal"] }, through: ["serves"], to: { kinds: ["adr"] }, way: "in" })) === "" &&
+      refs(Reaches(g, { nodes: { kinds: ["goal"] }, through: ["serves"], to: { kinds: ["adr"] } })) === "goal")
   },
 })
 
@@ -222,6 +225,8 @@ export const NeverReachesCriteria = acceptance({
     const found = NeverReaches(g, { nodes: { kinds: ["function"], modules: ["rendering"] }, through: ["deps"], to: { nodes: [g.nodes[2]] } })
     criterion("A renderer that reaches the prelude from afar is found, with what it reaches; one that does not is not", () =>
       refs(found) === "render" && found[0].nodes?.join() === "prelude")
+    const reachedBy = NeverReaches(g, { nodes: { modules: ["kernel"] }, through: ["deps"], to: { modules: ["rendering"] }, way: "in" })
+    criterion("Followed the other way, the prelude is found reached by a renderer", () => refs(reachedBy) === "prelude" && reachedBy[0].nodes?.join() === "render")
   },
 })
 
@@ -238,6 +243,8 @@ export const LinkedCriteria = acceptance({
       refs(Linked(g, { nodes: { kinds: ["entry"], effects: ["third-party"] }, edge: "verifies", way: "in", atLeast: 1 })) === "book")
     criterion("At most one: two are too many", () =>
       refs(Linked(graph([node("a", "x"), node("b", "y"), node("c", "y")], [["a", "e", "b"], ["a", "e", "c"]]), { nodes: { kinds: ["x"] }, edge: "e", atMost: 1 })) === "a")
+    criterion("An edge of another name is not counted", () =>
+      refs(Linked(graph([node("a", "x"), node("b", "y")], [["a", "e", "b"], ["a", "f", "b"]]), { nodes: { kinds: ["x"] }, edge: "e", atMost: 1 })) === "")
   },
 })
 
@@ -248,11 +255,11 @@ export const WithoutEffectsCriteria = acceptance({
   criteria: (criterion) => {
     const g = graph(
       [node("get", "entry", { effects: ["read", "write"], fields: { trigger: { type: "http", method: "GET" } } }), node("post", "entry", { effects: ["write"], fields: { trigger: { type: "http", method: "POST" } } }),
-        node("db", "function", { effects: ["write"] })],
-      [["get", "deps", "db"]],
+        node("db", "function", { effects: ["write"] }), node("list", "entry", { effects: ["read"], fields: { trigger: { type: "http", method: "GET" } } })],
+      [["get", "deps", "db"], ["post", "deps", "db"], ["get", "deps", "cache"]],
     )
     const found = WithoutEffects(g, { nodes: { kinds: ["entry"], where: [{ path: "trigger.type", equals: "http" }, { path: "trigger.method", equals: "GET" }] }, effects: ["write", "third-party"] })
-    criterion("A read that writes is found, with the effect and the dependency that brings it; a write that writes is not judged", () =>
+    criterion("A read that writes is found, with the effect and the dependency that brings it (none the graph does not hold); a read that only reads is not; a write that writes is not judged", () =>
       refs(found) === "get" && found[0].words?.join() === "write" && found[0].nodes?.join() === "db")
   },
 })
@@ -271,5 +278,8 @@ export const WordsOfCriteria = acceptance({
     const inMethods = WordsOf(byMethod, { nodes: { kinds: ["port"] }, field: "declaredEffects", vocabulary: effects })
     criterion("The words of a port that says its effects method by method are read too", () =>
       refs(inMethods) === "p3" && inMethods[0].words?.join() === "teleport")
+    const bare = graph([node("silent", "vocabulary"), node("p4", "port"), node("p5", "port", { fields: { declaredEffects: { find: "read" } } })], [])
+    criterion("A vocabulary without words knows only those given besides; a field missing, or a method's words that are no list, list none", () =>
+      WordsOf(bare, { nodes: { kinds: ["port"] }, field: "declaredEffects", vocabulary: bare.nodes[0], also: ["read"] }).length === 0)
   },
 })

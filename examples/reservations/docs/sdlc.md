@@ -211,8 +211,6 @@ Triggered by `command grant`
 
 - Data: 2
 
-The scenarios run 2 of the 2 branches they measure each way.
-
 - Owner: karim
 - Parameters: `accounts` ← [The accounts a product keeps](../../../libs/access/docs/accounts.md#Accounts) · `roles` ← [Roles](access.md#Roles) · `say` ← [Messages of access](messages.md#AccessMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
@@ -236,8 +234,6 @@ Triggered by `command prepare-root`
 1 branch:
 
 - Own workings: 1
-
-The scenarios run 0 of the 1 branch they measure each way.
 
 - Owner: karim
 - Parameters: `root` ← [The root account](../../../libs/access/docs/accounts.md#RootAccount) · `first` ← [The service's first administrator](#FirstAdministrator) · `say` ← [Messages of the administration](messages.md#AdministrationMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
@@ -291,8 +287,6 @@ Triggered by `command relate`
 
 - Data: 2
 
-The scenarios run 2 of the 2 branches they measure each way.
-
 - Owner: karim
 - Parameters: `relations` ← [Relations](../../../libs/access/docs/relations.md#Relations) · `say` ← [Messages of the rules](messages.md#RuleMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
 - Body: inline, in the declaration
@@ -321,8 +315,6 @@ Triggered by `command set-limit`
 3 branches:
 
 - Data: 3
-
-The scenarios run 3 of the 3 branches they measure each way.
 
 - Owner: karim
 - Parameters: `records` ← [Records](../../../libs/data/docs/records.md#Records) · `limits` ← [A support agent's limit](data.md#AgentLimit) · `values` ← [Types of values](../../../std/docs/algebra.md#ValueTypes) · `say` ← [Messages of the administration](messages.md#AdministrationMessages) · `exit` ← [Exit status](../../../std/docs/system.md#ExitStatus)
@@ -630,6 +622,7 @@ The service on a developer's machine, the way of this machine: the program for a
 | [A provider identifies its people](../../../libs/access/docs/scenarios.md#ProviderIdentifiesItsPeople) | **held** | [The code is verified](#CodeVerified), for [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) |
 | [Who signs in, and what they may read](scenarios.md#SignedInDrivers) | **held** | [The code is verified](#CodeVerified), for [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) |
 | [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | **held** | [The code is verified](#CodeVerified), for [Commands](../../../libs/judgment/docs/effects.md#Commands) |
+| [Every kind of field](../../../libs/data/docs/scenarios.md#EveryKindKept) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
 | [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | **held** | [The code is verified](#CodeVerified), for [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) |
@@ -639,6 +632,7 @@ The service on a developer's machine, the way of this machine: the program for a
 | [What guards a reservation](scenarios.md#GuardedByRules) | **held** | [The code is verified](#CodeVerified), for [An agent's limit, carried](rules.md#LimitOfAnAgent) |
 | [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
 | [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
+| [A provider identifies its people alone](../../../libs/access/docs/scenarios.md#ProviderGivesThePersonAlone) | **held** | [The code is verified](#CodeVerified), for [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | **held** | [The code is verified](#CodeVerified), for [Cancellations as records](infra.md#CancellationRecords) |
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | **held** | [The code is verified](#CodeVerified), for [Refund on cancellation](cancellation.md#Refund) |
 | [The root account made at a deployment](../../../libs/access/docs/scenarios.md#RootAccountPrepared) | **held** | [The code is verified](#CodeVerified), for [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) |
@@ -649,6 +643,7 @@ The service on a developer's machine, the way of this machine: the program for a
 | [The documents, rendered](../../../libs/documents/docs/scenarios.md#DocumentsRendered) | **held** | [The code is verified](#CodeVerified), for [Common rendering](../../../libs/documents/docs/rendering.md#Common) |
 | [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | **held** | [The code is verified](#CodeVerified), for [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) |
 | [The storage is prepared](scenarios.md#StoragePrepared) | **held** | [The code is verified](#CodeVerified), for [Prepare the storage](#PrepareStorage) |
+| [Relations of a model read from its JSON](../../../libs/access/docs/scenarios.md#ModelWithoutItsParts) | **held** | [The code is verified](#CodeVerified), for [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) |
 | [Relations follow the model](../../../libs/access/docs/scenarios.md#RelationsFollowTheModel) | **held** | [The code is verified](#CodeVerified), for [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) |
 | [An account](../../../libs/access/docs/accounts.md#Account) | **held** | [What the service keeps, migrated](#KeptMigrates) |
 | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | **held** | [What the service keeps, migrated](#KeptMigrates) |
@@ -690,12 +685,14 @@ The service for its users, the way of a release: the program for production, and
 | [PostgreSQL's statements](../../../libs/data/docs/scenarios.md#PostgresStatements) | **held** | [The code is verified](#CodeVerified), for [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) |
 | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | **held** | [The code is verified](#CodeVerified), for [No records to start with](../../../libs/data/docs/records.md#StartEmpty) |
 | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
+| [Every kind of field](../../../libs/data/docs/scenarios.md#EveryKindKept) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
 | [Read a reservation](scenarios.md#ReadScenario) | **held** | [The code is verified](#CodeVerified), for [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) |
 | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | **held** | [The code is verified](#CodeVerified), for [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) |
 | [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | **held** | [The code is verified](#CodeVerified), for [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) |
 | [What guards a reservation](scenarios.md#GuardedByRules) | **held** | [The code is verified](#CodeVerified), for [An agent's limit, carried](rules.md#LimitOfAnAgent) |
 | [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
 | [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | **held** | [The code is verified](#CodeVerified), for [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) |
+| [A provider identifies its people alone](../../../libs/access/docs/scenarios.md#ProviderGivesThePersonAlone) | **held** | [The code is verified](#CodeVerified), for [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) |
 | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | **held** | [The code is verified](#CodeVerified), for [Cancellations as records](infra.md#CancellationRecords) |
 | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | **held** | [The code is verified](#CodeVerified), for [Refund on cancellation](cancellation.md#Refund) |
 | [The root account made at a deployment](../../../libs/access/docs/scenarios.md#RootAccountPrepared) | **held** | [The code is verified](#CodeVerified), for [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) |

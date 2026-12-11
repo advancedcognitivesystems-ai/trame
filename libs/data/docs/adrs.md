@@ -65,7 +65,7 @@ Consequences: RecordsInSql reads the scope: within a person's, a record of someo
 
 ### The library's scenarios keep what they write as a product would
 
-`KeptAsAProductWould` · `src/scenarios.ts:323` · status: **held**
+`KeptAsAProductWould` · `src/scenarios.ts:371` · status: **held**
 
 Documents in a device's preferences kept in memory, records in an SQLite database in memory, its tables started with what the entity declares, PostgreSQL's statements read through its dialect's port: the library's code runs against real engines of storage, and leaves nothing behind.
 

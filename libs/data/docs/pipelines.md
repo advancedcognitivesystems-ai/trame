@@ -6,7 +6,7 @@
 
 ## The next version
 
-> **The next version does not ship yet: 13 of 14 obligations hold.**
+> **The next version does not ship yet: 14 of 15 obligations hold.**
 
 For the target version.
 
@@ -21,15 +21,16 @@ flowchart TB
   n4["What people decided is merged by a person<br/><small>Architecture decision</small>"]:::held
   n5["Taken from the libraries<br/><small>Architecture decision</small>"]:::held
   n6["Documents kept in the preferences<br/><small>Scenario</small>"]:::held
-  n7["Records kept in SQL<br/><small>Scenario</small>"]:::held
-  n8["PostgreSQL's statements<br/><small>Scenario</small>"]:::held
-  n9["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
-  n10["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
-  n11["Records seeded<br/><small>Scenario</small>"]:::held
-  n12["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
-  n13["The next version<br/><small>Shipment</small>"]:::unknown
-  n1 -->|Applied by| n12
-  n13 -->|Ships| n0
+  n7["Every kind of field<br/><small>Scenario</small>"]:::held
+  n8["Records kept in SQL<br/><small>Scenario</small>"]:::held
+  n9["PostgreSQL's statements<br/><small>Scenario</small>"]:::held
+  n10["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
+  n11["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
+  n12["Records seeded<br/><small>Scenario</small>"]:::held
+  n13["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
+  n14["The next version<br/><small>Shipment</small>"]:::unknown
+  n1 -->|Applied by| n13
+  n14 -->|Ships| n0
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -50,13 +51,14 @@ flowchart TB
 | 7 | prove | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) | **held** |  |
 | 8 | prove | [Taken from the libraries](taken.md#TakenFromTheLibraries) | — | [Its decisions applied](sdlc.md#DecisionsApplied) via [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken) | **held** | 30 November 2026 by claude  |
 | 9 | prove | [Documents kept in the preferences](scenarios.md#DocumentsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 10 | prove | [Records kept in SQL](scenarios.md#RecordsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 11 | prove | [PostgreSQL's statements](scenarios.md#PostgresStatements) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [PostgreSQL's tables](records.md#PostgresTables) | **held** |  |
-| 12 | prove | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
-| 13 | prove | [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
-| 14 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
-| 15 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
-| 16 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-f3e9e767.json` |
+| 10 | prove | [Every kind of field](scenarios.md#EveryKindKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 11 | prove | [Records kept in SQL](scenarios.md#RecordsKept) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 12 | prove | [PostgreSQL's statements](scenarios.md#PostgresStatements) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [PostgreSQL's tables](records.md#PostgresTables) | **held** |  |
+| 13 | prove | [Each caller kept to their own records](scenarios.md#RecordsKeptToTheirOwner) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
+| 14 | prove | [Records read by their fields, and removed](scenarios.md#RecordsReadByFields) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [Records in SQL](records.md#RecordsInSql) | **held** |  |
+| 15 | prove | [Records seeded](scenarios.md#RecordsSeeded) | — | [Its functions verified](sdlc.md#FunctionsVerified) via [The records its entity starts with](records.md#SeedOfTheEntity) | **held** |  |
+| 16 | prove | [What a shipment stores migrates](obligations.md#Migrated) | — | [Its requirements held](sdlc.md#RequirementsServed) via [A value of the description it is of](documents.md#Conforms) | **held** |  |
+| 17 | record | [The next version](sdlc.md#NextVersion) | — | — | **unknown** | 7 December 2026 by claude `evidence/shipments/NextVersion-2026-12-07-f3e9e767.json` |
 
 `trame ship NextVersion --by <name>`
 

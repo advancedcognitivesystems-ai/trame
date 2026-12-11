@@ -109,9 +109,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:46, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:50, never the way not written), had (src/code/accounts-as-records.ts:50, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:54, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "accounts.BySession",
@@ -362,7 +360,7 @@
         }
       },
       "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name || salt === undefined || hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12)"
       ]
     },
     {
@@ -516,9 +514,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "admission.AttributesOfTheCaller",
@@ -661,9 +657,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "combining.DenyUnlessPermit",
@@ -708,9 +702,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) || (errorP && (errorD || denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "combining.PermitUnlessDeny",
@@ -920,9 +912,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:17, never the way at line 17), !header || !claims || header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:30, never the way at line 30), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:36, never the way at line 36), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:36, never run), (starts !== undefined && starts > now) || !values.isText(person) (src/code/by-provider.ts:42, never the way at line 42), settings.roles === undefined (src/code/by-provider.ts:43, never the way at line 43), settings.attributes (src/code/by-provider.ts:47, never the way at line 47), Array.isArray(roles) (src/code/by-provider.ts:51, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "provider.JsonWebTokens",
@@ -1170,9 +1160,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset || !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "relations.Relationship",
@@ -1311,7 +1299,7 @@
       "id": "scenarios.AccessChecks",
       "kind": "catalog",
       "title": "What the library's scenarios check",
-      "source": "src/scenarios.ts:258",
+      "source": "src/scenarios.ts:331",
       "fields": {
         "owner": "trame",
         "messages": "(function)"
@@ -1322,7 +1310,7 @@
       "id": "scenarios.AccessData",
       "kind": "decision",
       "title": "What the scenarios give",
-      "source": "src/scenarios.ts:89",
+      "source": "src/scenarios.ts:102",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1341,7 +1329,11 @@
             "secret": "ACCESS_ROOT_PASSWORD",
             "password": "a first password, given once",
             "next": "the root's own password"
-          }
+          },
+          "stranger": "grace",
+          "foreign": "bcrypt$12$x$y",
+          "corrupted": "scrypt$3$8$1$00$00",
+          "unknownToken": "a token nobody drew"
         }
       },
       "diagnostics": []
@@ -1350,7 +1342,7 @@
       "id": "scenarios.AccountsIdentifyTheirPeople",
       "kind": "scenario",
       "title": "Accounts identify their people",
-      "source": "src/scenarios.ts:301",
+      "source": "src/scenarios.ts:386",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1358,6 +1350,7 @@
           "accounts": "accounts.Accounts",
           "admission": "admission.CallerAdmission",
           "scope": "std/access.TheCaller",
+          "passwords": "accounts.Passwords",
           "data": "scenarios.AccessData",
           "http": "std/web.Http",
           "checks": "scenarios.AccessChecks"
@@ -1386,11 +1379,27 @@
           "status": "passed"
         },
         {
+          "name": "A role granted again, or taken back from someone who does not hold it, changes nothing",
+          "status": "passed"
+        },
+        {
           "name": "A role the caller does not hold, or no longer, is refused before the body (403)",
           "status": "passed"
         },
         {
           "name": "A session closed identifies nobody any more",
+          "status": "passed"
+        },
+        {
+          "name": "Closing a session nobody opened changes nothing",
+          "status": "passed"
+        },
+        {
+          "name": "Someone the add-on keeps nothing of carries no attributes",
+          "status": "passed"
+        },
+        {
+          "name": "A password kept by another algorithm verifies nothing; one kept with parameters scrypt refuses fails",
           "status": "passed"
         }
       ],
@@ -1400,7 +1409,7 @@
       "id": "scenarios.AccountsInMemory",
       "kind": "binding",
       "title": "Accounts on a database in memory",
-      "source": "src/scenarios.ts:63",
+      "source": "src/scenarios.ts:76",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1412,7 +1421,7 @@
       "id": "scenarios.AttributesOfTheScenarios",
       "kind": "binding",
       "title": "The attributes the scenarios keep",
-      "source": "src/scenarios.ts:250",
+      "source": "src/scenarios.ts:323",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1421,10 +1430,46 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.BareProvider",
+      "kind": "function",
+      "title": "The provider of the scenarios, for its people alone",
+      "source": "src/scenarios.ts:195",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "sample": "scenarios.ProviderSample"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.BrokenModel",
+      "kind": "decision",
+      "title": "A model as a product might read it",
+      "source": "src/scenarios.ts:289",
+      "fields": {
+        "owner": "trame",
+        "value": {
+          "json": "{\"schema_version\":\"1.1\",\"type_definitions\":[{\"type\":\"probe\",\"relations\":{\"nothing\":{},\"childless\":{\"union\":{}},\"tupleless\":{\"tupleToUserset\":{\"computedUserset\":{\"relation\":\"nothing\"}}},\"baseless\":{\"difference\":{\"subtract\":{\"this\":{}}}}}}]}",
+          "user": "person:ada",
+          "object": "probe:one",
+          "relations": [
+            "nothing",
+            "childless",
+            "tupleless",
+            "baseless"
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.CombinedDenyOverrides",
       "kind": "scenario",
       "title": "Deny overrides, played",
-      "source": "src/scenarios.ts:528",
+      "source": "src/scenarios.ts:701",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1447,7 +1492,7 @@
       "id": "scenarios.CombinedDenyUnlessPermit",
       "kind": "scenario",
       "title": "Deny unless permit, played",
-      "source": "src/scenarios.ts:600",
+      "source": "src/scenarios.ts:773",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1470,7 +1515,7 @@
       "id": "scenarios.CombinedFirstApplicable",
       "kind": "scenario",
       "title": "First applicable, played",
-      "source": "src/scenarios.ts:588",
+      "source": "src/scenarios.ts:761",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1493,7 +1538,7 @@
       "id": "scenarios.CombinedPermitOverrides",
       "kind": "scenario",
       "title": "Permit overrides, played",
-      "source": "src/scenarios.ts:576",
+      "source": "src/scenarios.ts:749",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1516,7 +1561,7 @@
       "id": "scenarios.CombinedPermitUnlessDeny",
       "kind": "scenario",
       "title": "Permit unless deny, played",
-      "source": "src/scenarios.ts:612",
+      "source": "src/scenarios.ts:785",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1539,7 +1584,7 @@
       "id": "scenarios.CombiningSamples",
       "kind": "decision",
       "title": "Decisions to combine",
-      "source": "src/scenarios.ts:511",
+      "source": "src/scenarios.ts:681",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1560,7 +1605,20 @@
               "Indeterminate{P}",
               "NotApplicable"
             ],
-            []
+            [],
+            [
+              "Indeterminate{D}"
+            ],
+            [
+              "Deny"
+            ],
+            [
+              "Indeterminate{DP}"
+            ],
+            [
+              "Indeterminate{P}",
+              "Deny"
+            ]
           ],
           "expected": {
             "denyOverrides": [
@@ -1568,26 +1626,42 @@
               "Permit",
               "Indeterminate{DP}",
               "Indeterminate{P}",
-              "NotApplicable"
+              "NotApplicable",
+              "Indeterminate{D}",
+              "Deny",
+              "Indeterminate{DP}",
+              "Deny"
             ],
             "permitOverrides": [
               "Permit",
               "Permit",
               "Permit",
               "Indeterminate{P}",
-              "NotApplicable"
+              "NotApplicable",
+              "Indeterminate{D}",
+              "Deny",
+              "Indeterminate{DP}",
+              "Indeterminate{DP}"
             ],
             "firstApplicable": [
               "Permit",
               "Permit",
               "Indeterminate{D}",
               "Indeterminate{P}",
-              "NotApplicable"
+              "NotApplicable",
+              "Indeterminate{D}",
+              "Deny",
+              "Indeterminate{DP}",
+              "Indeterminate{P}"
             ],
             "denyUnlessPermit": [
               "Permit",
               "Permit",
               "Permit",
+              "Deny",
+              "Deny",
+              "Deny",
+              "Deny",
               "Deny",
               "Deny"
             ],
@@ -1596,7 +1670,11 @@
               "Permit",
               "Permit",
               "Permit",
-              "Permit"
+              "Permit",
+              "Permit",
+              "Deny",
+              "Permit",
+              "Deny"
             ]
           }
         }
@@ -1607,7 +1685,7 @@
       "id": "scenarios.DeniedUnlessPermitted",
       "kind": "environment",
       "title": "Deny unless permit",
-      "source": "src/scenarios.ts:553",
+      "source": "src/scenarios.ts:726",
       "fields": {
         "owner": "trame"
       },
@@ -1617,7 +1695,7 @@
       "id": "scenarios.DenyUnlessPermitPlayed",
       "kind": "binding",
       "title": "Deny unless permit, where it is played",
-      "source": "src/scenarios.ts:569",
+      "source": "src/scenarios.ts:742",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1628,7 +1706,7 @@
       "id": "scenarios.EachAlgorithmPlayed",
       "kind": "adr",
       "title": "Every algorithm is played",
-      "source": "src/scenarios.ts:626",
+      "source": "src/scenarios.ts:799",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1644,7 +1722,7 @@
       "id": "scenarios.FirstApplicablePlayed",
       "kind": "binding",
       "title": "First applicable, where it is played",
-      "source": "src/scenarios.ts:567",
+      "source": "src/scenarios.ts:740",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1655,7 +1733,7 @@
       "id": "scenarios.FirstOne",
       "kind": "environment",
       "title": "First applicable",
-      "source": "src/scenarios.ts:547",
+      "source": "src/scenarios.ts:720",
       "fields": {
         "owner": "trame"
       },
@@ -1665,7 +1743,7 @@
       "id": "scenarios.GuardsDecideTheCall",
       "kind": "scenario",
       "title": "Rules that guard a call",
-      "source": "src/scenarios.ts:411",
+      "source": "src/scenarios.ts:548",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1682,6 +1760,14 @@
         {
           "name": "A call a rule permits runs the body; a denying rule that applies, a rule that does not apply or one that fails refuses it (403)",
           "status": "passed"
+        },
+        {
+          "name": "A denying rule that fails refuses the call too (403)",
+          "status": "passed"
+        },
+        {
+          "name": "An audience that carries an identity the caller lacks is refused before the body (403)",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -1690,7 +1776,7 @@
       "id": "scenarios.HashedForReal",
       "kind": "binding",
       "title": "Hashed and drawn for real",
-      "source": "src/scenarios.ts:76",
+      "source": "src/scenarios.ts:89",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1702,7 +1788,7 @@
       "id": "scenarios.KeysInMemory",
       "kind": "function",
       "title": "The provider's keys, in memory",
-      "source": "src/scenarios.ts:167",
+      "source": "src/scenarios.ts:213",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1717,7 +1803,7 @@
       "id": "scenarios.LanguageJudgment",
       "kind": "binding",
       "title": "Judged as the language says",
-      "source": "src/scenarios.ts:53",
+      "source": "src/scenarios.ts:66",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1726,10 +1812,69 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.ModelFromJson",
+      "kind": "environment",
+      "title": "A model read from its JSON",
+      "source": "src/scenarios.ts:60",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ModelOfItsJson",
+      "kind": "function",
+      "title": "The model read from its JSON",
+      "source": "src/scenarios.ts:301",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "broken": "scenarios.BrokenModel"
+        },
+        "body": "(function)"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ModelReadFromJson",
+      "kind": "binding",
+      "title": "The model read from its JSON, where it is played",
+      "source": "src/scenarios.ts:308",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ModelWithoutItsParts",
+      "kind": "scenario",
+      "title": "Relations of a model read from its JSON",
+      "source": "src/scenarios.ts:666",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "relations": "relations.Relations",
+          "broken": "scenarios.BrokenModel",
+          "checks": "scenarios.AccessChecks"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "Relations whose parts are missing, read from a model's JSON, relate nobody",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.PermitFirst",
       "kind": "environment",
       "title": "Permit overrides",
-      "source": "src/scenarios.ts:541",
+      "source": "src/scenarios.ts:714",
       "fields": {
         "owner": "trame"
       },
@@ -1739,7 +1884,7 @@
       "id": "scenarios.PermitOverridesPlayed",
       "kind": "binding",
       "title": "Each algorithm where it is played",
-      "source": "src/scenarios.ts:565",
+      "source": "src/scenarios.ts:738",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1750,7 +1895,7 @@
       "id": "scenarios.PermittedUnlessDenied",
       "kind": "environment",
       "title": "Permit unless deny",
-      "source": "src/scenarios.ts:559",
+      "source": "src/scenarios.ts:732",
       "fields": {
         "owner": "trame"
       },
@@ -1760,7 +1905,7 @@
       "id": "scenarios.PermitUnlessDenyPlayed",
       "kind": "binding",
       "title": "Permit unless deny, where it is played",
-      "source": "src/scenarios.ts:571",
+      "source": "src/scenarios.ts:744",
       "status": "held",
       "fields": {
         "owner": "trame"
@@ -1771,7 +1916,7 @@
       "id": "scenarios.PlayedAsAProductRuns",
       "kind": "adr",
       "title": "Played on what a product runs",
-      "source": "src/scenarios.ts:370",
+      "source": "src/scenarios.ts:503",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1784,10 +1929,32 @@
       "diagnostics": []
     },
     {
-      "id": "scenarios.ProviderIdentifiesItsPeople",
+      "id": "scenarios.ProviderAsSampled",
+      "kind": "binding",
+      "title": "Each way of trusting the provider where it is played",
+      "source": "src/scenarios.ts:205",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ProviderForItsPeople",
+      "kind": "binding",
+      "title": "The provider for its people alone, where it is played",
+      "source": "src/scenarios.ts:207",
+      "status": "held",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ProviderGivesThePersonAlone",
       "kind": "scenario",
-      "title": "A provider identifies its people",
-      "source": "src/scenarios.ts:346",
+      "title": "A provider identifies its people alone",
+      "source": "src/scenarios.ts:483",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1795,7 +1962,33 @@
           "admission": "admission.CallerAdmission",
           "sample": "scenarios.ProviderSample",
           "http": "std/web.Http",
-          "checks": "scenarios.AccessChecks"
+          "checks": "scenarios.AccessChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A provider trusted without roles nor attributes gives the person alone",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ProviderIdentifiesItsPeople",
+      "kind": "scenario",
+      "title": "A provider identifies its people",
+      "source": "src/scenarios.ts:448",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "admission": "admission.CallerAdmission",
+          "sample": "scenarios.ProviderSample",
+          "http": "std/web.Http",
+          "checks": "scenarios.AccessChecks",
+          "counts": "std/algebra.Counts"
         },
         "body": "(function)"
       },
@@ -1807,6 +2000,14 @@
         {
           "name": "A token for another client, ended, or whose signature was changed, identifies nobody (401)",
           "status": "passed"
+        },
+        {
+          "name": "A token for several clients, the product among them, runs the body: roles that are no list give none, a claim neither a text nor a number is left",
+          "status": "passed"
+        },
+        {
+          "name": "A token not yet valid, for nobody, for no client, of no algorithm, or that cannot be read, identifies nobody (401)",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -1815,7 +2016,7 @@
       "id": "scenarios.ProviderInMemory",
       "kind": "binding",
       "title": "A provider in memory",
-      "source": "src/scenarios.ts:177",
+      "source": "src/scenarios.ts:223",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1827,7 +2028,7 @@
       "id": "scenarios.ProviderSample",
       "kind": "decision",
       "title": "A provider's sample",
-      "source": "src/scenarios.ts:137",
+      "source": "src/scenarios.ts:155",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1849,6 +2050,14 @@
               "kid": "sample-1",
               "use": "sig",
               "alg": "RS256"
+            },
+            {
+              "kty": "RSA",
+              "n": "o-e_0T79Z9iYYgmL5XJzYnOKkbUfiax2azdcs72YQEJZ0VEfb_F5zwg7IRE5o3L0TCADksHU1K66Xq85zSO6qgTtgmCoGohKvhlYhITiSqx-69x9Fz0NYmgzCQLZPjflljhHQS1tjCueXT6i-QQnnvSwvOjkkAyT12430Jt1IrnPAo90FiqRxjVdTVjZeKBwQ0oiGgTbX7peaIq-WuyK39soeqVHV2-7MeWsQfrMl1TkwVtAkf2y0N_naG8As1Toos0Gp4bHnN7XomUOxhuIbhfRouh0r-dffGw9xl93WutRb5s6PcEy79uES2YmJas0DXoRWzzSMKr4YfjfnDysJw",
+              "e": "AQAB",
+              "kid": "sample-2",
+              "use": "sig",
+              "alg": "RS256"
             }
           ],
           "valid": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ",
@@ -1860,6 +2069,17 @@
           "attributes": {
             "department": "geneva",
             "level": 2
+          },
+          "audiences": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6WyJhbm90aGVyLWNsaWVudCIsInJlc2VydmF0aW9ucyJdLCJyb2xlcyI6InN1cHBvcnQiLCJkZXBhcnRtZW50Ijp7ImNpdHkiOiJnZW5ldmEifX0.m84ypGtzsCa_92KquDucoTZNkWESayiwtV3Ay9kYHtrUwzfhdF2j7MSRNsVJXb3vvQ1js26SvpeP1tGgslFfpz5I9hbW8DOQ011NlBMFDzci5No_iFQZqQY0zJBsta87kQ2MiTrA_0VvedUUJqYLgjVgD3HccGptkA_3SXJ-G6HzlgGPh07kBttJVW6mkY-YKrmkxpn7hUMgo5V9pL8js0CeC6UG1WNQ-1h8ndxJ5ToH2Zz8DLuD9riQZfBSocf8jmHGZIjx070OcvGNWMJNIfkl0H7ua2yPBd5YOfoFVpZWAhoUj5XtWetvd4RiIYbyGcKObIN1avt46jckadbytA",
+          "notYet": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyIsIm5iZiI6MTg5MzAwMDAwMH0.E_VEkviqDuMzVBtxQZzg9oA7g-zVRwCB3aTmEZxpIYEOuHmGjbIeSiTFG--da3CcWNanl6hkWU5A5j0cgfFE-RD-8KAy8IeesP9JjYbPQaXtz2U-iKKx2lAJjpatopA7_pppUow0tq048rDxb9SAJnovLgorCUAwc3Xld7eZ2CZPrV_R051_48_d0mGrcvQuDSsahLbxQCPndqm-FQJCRc0YwKgPStvftxRv925JFkZIzVRuzz2xM3iNo2OzZR5PsAMRXapa4QS6-nNHv0kos3Z6nECZIAu0At9nZNu6caR0ZqdW8iDYXkVO7TP50CaLPH04-2M8uexvvvJO3lU4Aw",
+          "nobody": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.TIEdUch8SenEexUqN5AJDoBb8cp_0X3IybXK-EFzG7kD_XU4_EKqAbfR3yh-MbpMJQi36xn0DH9Sn-e0IlAQXV-zh5Bqqq0vVqj-464Oxdb1AC_eu0U-BznfIovdlaOBIz0xTXb0fUgoDGWz8vuxqHZa-xhJ08aXgdKh3-i2PLCiEygBBXfRHUz6c9Pd7rFCZtlCU5FUBG2yZ0CiOrMTDiM8lf7qgaL-yWRjj2Mhm3m4LwhwXpEnNgT-6v3l3i9uq2QcLgivjdqSn4-fxjKGVgmKAvVcDSF7fxOOjh9BYuu-em7U5GMj1qR1vPZFtiqLJSN3PEX2erTmHguaRrJHlw",
+          "forNobody": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.MCmlUj-j9YZDuia9GSahSY4iF96WKhCibZ2QVD0PuGzcNyxhToykRZFzYzrfZVVXfH3yRJQlH9KHNf0MQAzjpf-1oFu-m9dBWI0CELkKSr2MUYY3pVyI1Zk-P4zg9OyO87YaMxcyawGiGQnwJy0vplKHF-6-g-bBJRIX59I8KNytXOqpFdenpGKybloKVL5bL3AR_mN1RVPh32FwieFsjmZWIQHYDtDe-4t6Fln-AjxGdpSdQyzLVmdTn6FGrL3fxB-OJYNiFas2QdN6qcNfPYZeF1FUE9BaZChhFABPFDQoLiJ4Zyvx85DAkUZJOnRDLr-BovHbtL_gQmQ29pfByw",
+          "unsigned": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyJ9.x",
+          "unread": "e30.bm90IGpzb24.x",
+          "notAnObject": "MQ.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyJ9.x",
+          "bare": {
+            "issuer": "https://id.example.org",
+            "audience": "reservations"
           }
         }
       },
@@ -1869,7 +2089,17 @@
       "id": "scenarios.ProviderTest",
       "kind": "environment",
       "title": "A provider",
-      "source": "src/scenarios.ts:47",
+      "source": "src/scenarios.ts:48",
+      "fields": {
+        "owner": "trame"
+      },
+      "diagnostics": []
+    },
+    {
+      "id": "scenarios.ProviderUnroled",
+      "kind": "environment",
+      "title": "A provider trusted for its people alone",
+      "source": "src/scenarios.ts:54",
       "fields": {
         "owner": "trame"
       },
@@ -1879,7 +2109,7 @@
       "id": "scenarios.RelationSamples",
       "kind": "decision",
       "title": "Relations of the scenarios",
-      "source": "src/scenarios.ts:444",
+      "source": "src/scenarios.ts:584",
       "fields": {
         "owner": "trame",
         "value": {
@@ -1985,12 +2215,24 @@
               "relation": "editor",
               "object": "reservation:R1",
               "holds": false
+            },
+            {
+              "user": "person:frank",
+              "relation": "reader",
+              "object": "reservation:R1",
+              "holds": false
             }
           ],
           "removed": {
             "object": "station:geneva",
             "relation": "manager",
             "user": "person:carol"
+          },
+          "undefinedRelation": "owner",
+          "loop": {
+            "user": "person:carol",
+            "relation": "loop",
+            "object": "probe:one"
           }
         }
       },
@@ -2000,7 +2242,7 @@
       "id": "scenarios.RelationsFollowTheModel",
       "kind": "scenario",
       "title": "Relations follow the model",
-      "source": "src/scenarios.ts:487",
+      "source": "src/scenarios.ts:631",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2027,6 +2269,14 @@
         {
           "name": "A link removed relates nobody any more",
           "status": "passed"
+        },
+        {
+          "name": "A relation no type defines relates nobody; a link written twice is kept once",
+          "status": "passed"
+        },
+        {
+          "name": "A relation that follows itself past the depth allowed fails rather than answer",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -2035,7 +2285,7 @@
       "id": "scenarios.RootAccountPrepared",
       "kind": "scenario",
       "title": "The root account made at a deployment",
-      "source": "src/scenarios.ts:384",
+      "source": "src/scenarios.ts:520",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2077,7 +2327,7 @@
       "id": "scenarios.SampleModel",
       "kind": "decision",
       "title": "The model of the scenarios",
-      "source": "src/scenarios.ts:205",
+      "source": "src/scenarios.ts:251",
       "fields": {
         "owner": "trame",
         "value": {
@@ -2085,6 +2335,16 @@
           "type_definitions": [
             {
               "type": "person"
+            },
+            {
+              "type": "probe",
+              "relations": {
+                "loop": {
+                  "computedUserset": {
+                    "relation": "loop"
+                  }
+                }
+              }
             },
             {
               "type": "team",
@@ -2176,7 +2436,7 @@
       "id": "scenarios.ScenarioAttributes",
       "kind": "function",
       "title": "What the scenarios keep of their people",
-      "source": "src/scenarios.ts:105",
+      "source": "src/scenarios.ts:120",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2185,15 +2445,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "scenarios.ScenarioModel",
       "kind": "function",
       "title": "The model the scenarios follow",
-      "source": "src/scenarios.ts:231",
+      "source": "src/scenarios.ts:278",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2208,7 +2466,7 @@
       "id": "scenarios.ScenarioProvider",
       "kind": "function",
       "title": "The provider of the scenarios",
-      "source": "src/scenarios.ts:157",
+      "source": "src/scenarios.ts:185",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2223,7 +2481,7 @@
       "id": "scenarios.ScenarioRoot",
       "kind": "function",
       "title": "The scenarios' first administrator",
-      "source": "src/scenarios.ts:115",
+      "source": "src/scenarios.ts:130",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2238,7 +2496,7 @@
       "id": "scenarios.ScenarioSessions",
       "kind": "function",
       "title": "Sessions of the scenarios",
-      "source": "src/scenarios.ts:125",
+      "source": "src/scenarios.ts:140",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2253,7 +2511,7 @@
       "id": "scenarios.ScenarioSettings",
       "kind": "binding",
       "title": "The scenarios' settings",
-      "source": "src/scenarios.ts:241",
+      "source": "src/scenarios.ts:314",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2265,7 +2523,7 @@
       "id": "scenarios.SignaturesForReal",
       "kind": "binding",
       "title": "Signatures checked for real",
-      "source": "src/scenarios.ts:190",
+      "source": "src/scenarios.ts:236",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -2277,7 +2535,7 @@
       "id": "scenarios.Test",
       "kind": "environment",
       "title": "Test",
-      "source": "src/scenarios.ts:41",
+      "source": "src/scenarios.ts:42",
       "fields": {
         "owner": "trame",
         "evaluates": true
@@ -2400,6 +2658,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "scenarios.ProviderGivesThePersonAlone",
+            "via": "admission.AdmittedByRoles",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "scenarios.ProviderIdentifiesItsPeople",
             "via": "admission.AdmittedByRoles",
             "obligation": "sdlc.FunctionsVerified"
@@ -2427,6 +2690,11 @@
           {
             "node": "scenarios.CombinedPermitUnlessDeny",
             "via": "combining.PermitUnlessDeny",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
+            "node": "scenarios.ModelWithoutItsParts",
+            "via": "relations.RelationsHere",
             "obligation": "sdlc.FunctionsVerified"
           },
           {
@@ -2501,6 +2769,8 @@
           "scenarios.AccountsIdentifyTheirPeople",
           "scenarios.AccountsInMemory",
           "scenarios.AttributesOfTheScenarios",
+          "scenarios.BareProvider",
+          "scenarios.BrokenModel",
           "scenarios.CombinedDenyOverrides",
           "scenarios.CombinedDenyUnlessPermit",
           "scenarios.CombinedFirstApplicable",
@@ -2516,15 +2786,23 @@
           "scenarios.HashedForReal",
           "scenarios.KeysInMemory",
           "scenarios.LanguageJudgment",
+          "scenarios.ModelFromJson",
+          "scenarios.ModelOfItsJson",
+          "scenarios.ModelReadFromJson",
+          "scenarios.ModelWithoutItsParts",
           "scenarios.PermitFirst",
           "scenarios.PermitOverridesPlayed",
           "scenarios.PermittedUnlessDenied",
           "scenarios.PermitUnlessDenyPlayed",
           "scenarios.PlayedAsAProductRuns",
+          "scenarios.ProviderAsSampled",
+          "scenarios.ProviderForItsPeople",
+          "scenarios.ProviderGivesThePersonAlone",
           "scenarios.ProviderIdentifiesItsPeople",
           "scenarios.ProviderInMemory",
           "scenarios.ProviderSample",
           "scenarios.ProviderTest",
+          "scenarios.ProviderUnroled",
           "scenarios.RelationSamples",
           "scenarios.RelationsFollowTheModel",
           "scenarios.RootAccountPrepared",
@@ -2675,7 +2953,7 @@
       },
       "result": {
         "path": "src",
-        "code": "9398eb70"
+        "code": "32c393f5"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -3522,6 +3800,11 @@
     },
     {
       "from": "scenarios.AccountsIdentifyTheirPeople",
+      "to": "accounts.Passwords",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.AccountsIdentifyTheirPeople",
       "to": "scenarios.AccessData",
       "kind": "deps"
     },
@@ -3592,6 +3875,11 @@
     },
     {
       "from": "scenarios.AccountsInMemory",
+      "to": "scenarios.ModelFromJson",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.AccountsInMemory",
       "to": "std/patterns.Strategy",
       "kind": "follows"
     },
@@ -3619,6 +3907,21 @@
       "from": "scenarios.AttributesOfTheScenarios",
       "to": "product.CallersKnown",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.BareProvider",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.BareProvider",
+      "to": "provider.ProviderSettings",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.BareProvider",
+      "to": "scenarios.ProviderSample",
+      "kind": "deps"
     },
     {
       "from": "scenarios.CombinedDenyOverrides",
@@ -3872,6 +4175,11 @@
     },
     {
       "from": "scenarios.HashedForReal",
+      "to": "scenarios.ModelFromJson",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.HashedForReal",
       "to": "std/patterns.Adapter",
       "kind": "follows"
     },
@@ -3914,6 +4222,71 @@
       "from": "scenarios.LanguageJudgment",
       "to": "product.CallersKnown",
       "kind": "serves"
+    },
+    {
+      "from": "scenarios.ModelOfItsJson",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ModelOfItsJson",
+      "to": "relations.RelationsModel",
+      "kind": "implements"
+    },
+    {
+      "from": "scenarios.ModelOfItsJson",
+      "to": "scenarios.BrokenModel",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ModelReadFromJson",
+      "to": "scenarios.ModelOfItsJson",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ModelReadFromJson",
+      "to": "scenarios.ModelFromJson",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ModelReadFromJson",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.ModelReadFromJson",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ModelWithoutItsParts",
+      "to": "relations.RelationsHere",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ModelWithoutItsParts",
+      "to": "scenarios.ModelOfItsJson",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ModelWithoutItsParts",
+      "to": "scenarios.ModelFromJson",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ModelWithoutItsParts",
+      "to": "relations.Relations",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ModelWithoutItsParts",
+      "to": "scenarios.BrokenModel",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ModelWithoutItsParts",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
     },
     {
       "from": "scenarios.PermitOverridesPlayed",
@@ -3996,6 +4369,106 @@
       "kind": "appliedBy"
     },
     {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.ProviderAsSampled",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.ProviderForItsPeople",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.PlayedAsAProductRuns",
+      "to": "scenarios.ModelReadFromJson",
+      "kind": "appliedBy"
+    },
+    {
+      "from": "scenarios.ProviderAsSampled",
+      "to": "scenarios.ScenarioProvider",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ProviderAsSampled",
+      "to": "scenarios.ProviderTest",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ProviderAsSampled",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.ProviderAsSampled",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ProviderForItsPeople",
+      "to": "scenarios.BareProvider",
+      "kind": "chooses"
+    },
+    {
+      "from": "scenarios.ProviderForItsPeople",
+      "to": "scenarios.ProviderUnroled",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ProviderForItsPeople",
+      "to": "std/patterns.Strategy",
+      "kind": "follows"
+    },
+    {
+      "from": "scenarios.ProviderForItsPeople",
+      "to": "product.CallersKnown",
+      "kind": "serves"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "provider.ByProvider",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "scenarios.BareProvider",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "admission.AdmittedByRoles",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "scenarios.ProviderUnroled",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "admission.CallerAdmission",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "scenarios.ProviderSample",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "std/web.Http",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "scenarios.AccessChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.ProviderGivesThePersonAlone",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.ProviderIdentifiesItsPeople",
       "to": "provider.ByProvider",
       "kind": "verifies"
@@ -4046,13 +4519,13 @@
       "kind": "deps"
     },
     {
-      "from": "scenarios.ProviderInMemory",
-      "to": "scenarios.KeysInMemory",
-      "kind": "chooses"
+      "from": "scenarios.ProviderIdentifiesItsPeople",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
     },
     {
       "from": "scenarios.ProviderInMemory",
-      "to": "scenarios.ScenarioProvider",
+      "to": "scenarios.KeysInMemory",
       "kind": "chooses"
     },
     {
@@ -4078,6 +4551,11 @@
     {
       "from": "scenarios.ProviderInMemory",
       "to": "scenarios.ProviderTest",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.ProviderInMemory",
+      "to": "scenarios.ProviderUnroled",
       "kind": "environments"
     },
     {
@@ -4293,6 +4771,11 @@
     {
       "from": "scenarios.SignaturesForReal",
       "to": "scenarios.ProviderTest",
+      "kind": "environments"
+    },
+    {
+      "from": "scenarios.SignaturesForReal",
+      "to": "scenarios.ProviderUnroled",
       "kind": "environments"
     },
     {

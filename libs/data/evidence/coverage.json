@@ -4,15 +4,16 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "88c4e83d",
+    "fingerprint": "4f246fde",
     "scenarios": [
       "scenarios.DocumentsKept",
+      "scenarios.EveryKindKept",
       "scenarios.RecordsKept",
       "scenarios.RecordsKeptToTheirOwner",
       "scenarios.RecordsReadByFields",
       "scenarios.RecordsSeeded"
     ],
-    "value": 9,
+    "value": 0,
     "ran": [
       {
         "line": 71,
@@ -23,10 +24,8 @@
       {
         "line": 71,
         "column": 46,
-        "run": "one-way",
-        "left": [
-          72
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 72,
@@ -49,67 +48,50 @@
       {
         "line": 74,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          75
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 75,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          76
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 75,
         "column": 42,
-        "run": "never",
-        "left": [
-          76
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 76,
         "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 76,
         "column": 42,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 76,
         "column": 63,
-        "run": "one-way",
-        "left": [
-          77
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 77,
         "column": 12,
-        "run": "never",
-        "left": [
-          78
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 77,
         "column": 42,
-        "run": "never",
-        "left": [
-          78
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 81,
@@ -119,18 +101,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2c21f2c4f7aceca948e40945386adfe1251d1156017c65f0a327eb235bbc2e96"
+    "seal": "7b205a2e8d6817435fccd5ddf3bc7c7540c01c38d56cdd7e43de4fc26493036a"
   },
   {
     "node": "documents.DocumentsInPreferences",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3170bd7f",
+    "fingerprint": "58b1421b",
     "scenarios": [
-      "scenarios.DocumentsKept"
+      "scenarios.DocumentsKept",
+      "scenarios.EveryKindKept"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 131,
@@ -141,10 +124,8 @@
       {
         "line": 134,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          135
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 136,
@@ -167,10 +148,8 @@
       {
         "line": 139,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          140
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 141,
@@ -188,18 +167,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3d248168c8573058735aa7908587dde67255f62be8c16b0f7638b1d12315f1c7"
+    "seal": "8a2132e281a7939ecb938096e2cdf0656898a91fe436c5d22ab4744b236a4cfd"
   },
   {
     "node": "documents.Migrate",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "723aaead",
+    "fingerprint": "80fe3d69",
     "scenarios": [
-      "scenarios.DocumentsKept"
+      "scenarios.DocumentsKept",
+      "scenarios.EveryKindKept"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 98,
@@ -222,23 +202,18 @@
       {
         "line": 107,
         "column": 17,
-        "run": "one-way",
-        "left": [
-          110
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 109,
         "column": 17,
-        "run": "never",
-        "left": [
-          111
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "09f0bb1974cb5d73bd232ed33d95b0904b185c84853ee70375d3b2a5f2f1b8eb"
+    "seal": "1b29d08b947deceb0b4001a5f6c38e120639b842ab6d46c842725f716bb43d1c"
   },
   {
     "node": "obligations.Migrated",
@@ -266,15 +241,16 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1cc2a50b",
+    "fingerprint": "a241f31e",
     "scenarios": [
+      "scenarios.EveryKindKept",
       "scenarios.PostgresStatements",
       "scenarios.RecordsKept",
       "scenarios.RecordsKeptToTheirOwner",
       "scenarios.RecordsReadByFields",
       "scenarios.RecordsSeeded"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 17,
@@ -297,44 +273,39 @@
       {
         "line": 21,
         "column": 23,
-        "run": "one-way",
-        "left": [
-          22
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 26,
         "column": 34,
-        "run": "one-way",
-        "left": [
-          27
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 50,
         "column": 25,
-        "run": "one-way",
-        "left": [
-          51
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "dffd9091db0273e614a6b20616fe5906f4fe2281965f2f7fc90a59c75f8051f2"
+    "seal": "27ab05ea3b9ea327f466ac1f33b843b2beeef85aa9bcade6eb601387a9741461"
   },
   {
     "node": "records.RecordsInSql",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "bae36860",
+    "fingerprint": "2ad10642",
     "scenarios": [
+      "scenarios.EveryKindKept",
       "scenarios.RecordsKept",
       "scenarios.RecordsKeptToTheirOwner",
       "scenarios.RecordsReadByFields",
       "scenarios.RecordsSeeded"
     ],
-    "value": 20,
+    "value": 1,
     "ran": [
       {
         "line": 186,
@@ -363,35 +334,26 @@
       {
         "line": 207,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          208
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 208,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          209
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 208,
         "column": 41,
-        "run": "never",
-        "left": [
-          209,
-          209
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 209,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          210
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 214,
@@ -402,27 +364,20 @@
       {
         "line": 216,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          217
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 217,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          218
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 217,
         "column": 52,
-        "run": "never",
-        "left": [
-          218
-        ],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 227,
@@ -433,18 +388,14 @@
       {
         "line": 229,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          230
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 232,
         "column": 29,
-        "run": "one-way",
-        "left": [
-          233
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 236,
@@ -467,10 +418,8 @@
       {
         "line": 247,
         "column": 106,
-        "run": "one-way",
-        "left": [
-          248
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 248,
@@ -481,17 +430,14 @@
       {
         "line": 251,
         "column": 19,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 253,
         "column": 14,
-        "run": "one-way",
-        "left": [
-          254
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 255,
@@ -508,24 +454,20 @@
       {
         "line": 257,
         "column": 21,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 258,
         "column": 16,
-        "run": "one-way",
-        "left": [
-          260
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 263,
         "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 269,
@@ -566,16 +508,14 @@
       {
         "line": 293,
         "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 301,
         "column": 69,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 306,
@@ -586,17 +526,14 @@
       {
         "line": 308,
         "column": 14,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 315,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          316
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 316,
@@ -614,38 +551,37 @@
       }
     ],
     "signature": "attribution",
-    "seal": "576e7264742fe4b26e4ab79937afef5a957625f8c118ccade1589b7607d63add"
+    "seal": "09f803a2ac326fdd25c3af32a1cb4e5858e1fd9f342ad4a4f0b7f67480fc672c"
   },
   {
     "node": "records.SeedOfTheEntity",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "ac03f08c",
+    "fingerprint": "12ed0354",
     "scenarios": [
       "scenarios.RecordsSeeded"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 118,
         "column": 41,
-        "run": "one-way",
-        "left": [
-          119
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "321a2abaaaaa714ff678e4ea06d6241e1f6cf5bf3a9eec1ed32a161f3703284a"
+    "seal": "63bf3c17af476d339fced87f954c05a3a73dc1fc10557677d1734ac5f3b7ce5e"
   },
   {
     "node": "records.SqliteInMemory",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "539700a9",
+    "fingerprint": "d5054dbb",
     "scenarios": [
+      "scenarios.EveryKindKept",
       "scenarios.RecordsKept",
       "scenarios.RecordsKeptToTheirOwner",
       "scenarios.RecordsReadByFields",
@@ -661,22 +597,23 @@
       }
     ],
     "signature": "attribution",
-    "seal": "670e2366209f97e1c89c5abaa5ac801e786cb068fb13aa1c4c89469972651337"
+    "seal": "de51c19df095aaa008ecb6df1bc7ceed8c147a53297d684c4bfb060283c22322"
   },
   {
     "node": "records.SqliteTables",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "aa2f644f",
+    "fingerprint": "2e0c0a9a",
     "scenarios": [
+      "scenarios.EveryKindKept",
       "scenarios.PostgresStatements",
       "scenarios.RecordsKept",
       "scenarios.RecordsKeptToTheirOwner",
       "scenarios.RecordsReadByFields",
       "scenarios.RecordsSeeded"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 17,
@@ -699,29 +636,23 @@
       {
         "line": 21,
         "column": 23,
-        "run": "one-way",
-        "left": [
-          22
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 26,
         "column": 34,
-        "run": "one-way",
-        "left": [
-          27
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 50,
         "column": 25,
-        "run": "one-way",
-        "left": [
-          51
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "88722f74dca22646045239f592ced89f3d3dfbba6711c76d3d200e46e785c719"
+    "seal": "6a20236095cb03a714629a7bf8510e15dee13b36f325ac99daccd6c8db89a232"
   }
 ]

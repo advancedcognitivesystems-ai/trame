@@ -567,7 +567,7 @@
       "id": "obligations.AppliedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the decisions applied",
-      "source": "src/obligations.ts:357",
+      "source": "src/obligations.ts:366",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -600,15 +600,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: kindOf(sketch, c) === KindName.check (src/obligations.ts:139, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "obligations.CheckedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the artefacts checked",
-      "source": "src/obligations.ts:376",
+      "source": "src/obligations.ts:385",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -621,6 +619,10 @@
         },
         {
           "name": "Checked by all takes the checks by hand too",
+          "status": "passed"
+        },
+        {
+          "name": "What is on an artefact without being a check is not to prove",
           "status": "passed"
         }
       ],
@@ -650,15 +652,13 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: sketch.nodes.find((n) => n.ref === component)?.field(FieldType.deps) (src/obligations.ts:183, never the way at line 183), kindOf(sketch, r) === KindName.entry (src/obligations.ts:185, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "obligations.IdentifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of who calls",
-      "source": "src/obligations.ts:270",
+      "source": "src/obligations.ts:272",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -680,6 +680,10 @@
         {
           "name": "An audience reached through an entry point whose component asks an admission is no gap",
           "status": "passed"
+        },
+        {
+          "name": "One reached through an entry point whose component depends on nothing it says is a gap; what is not an entry point names no audience",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -700,7 +704,7 @@
       "id": "obligations.PrecededCriteria",
       "kind": "acceptance",
       "title": "Criteria of the stages",
-      "source": "src/obligations.ts:308",
+      "source": "src/obligations.ts:312",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -738,7 +742,7 @@
       "id": "obligations.PublishedCriteria",
       "kind": "acceptance",
       "title": "Criteria of what is published",
-      "source": "src/obligations.ts:294",
+      "source": "src/obligations.ts:298",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -783,7 +787,7 @@
       "id": "obligations.ReviewedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the data reviewed",
-      "source": "src/obligations.ts:366",
+      "source": "src/obligations.ts:375",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -817,7 +821,7 @@
       "id": "obligations.RuledCriteria",
       "kind": "acceptance",
       "title": "Criteria of the rules held",
-      "source": "src/obligations.ts:386",
+      "source": "src/obligations.ts:399",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -847,7 +851,7 @@
       "id": "obligations.SafeCriteria",
       "kind": "acceptance",
       "title": "Criteria of the packages safe",
-      "source": "src/obligations.ts:395",
+      "source": "src/obligations.ts:408",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -871,15 +875,13 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: seen.has(to) (src/obligations.ts:56, never the way at line 56), seen.has(from) (src/obligations.ts:64, never the way at line 64)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "obligations.ServedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the product served",
-      "source": "src/obligations.ts:347",
+      "source": "src/obligations.ts:351",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -892,6 +894,10 @@
         },
         {
           "name": "Code that serves nothing obliges nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A requirement met twice, going up or down, is to prove once",
           "status": "passed"
         }
       ],
@@ -916,7 +922,7 @@
       "id": "obligations.VerifiedCriteria",
       "kind": "acceptance",
       "title": "Criteria of the code verified",
-      "source": "src/obligations.ts:322",
+      "source": "src/obligations.ts:326",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1184,15 +1190,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: e.name === p.edge (src/rules.ts:136, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.LinkedCriteria",
       "kind": "acceptance",
       "title": "Criteria of as many links as asked",
-      "source": "src/rules.ts:229",
+      "source": "src/rules.ts:234",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1205,6 +1209,10 @@
         },
         {
           "name": "At most one: two are too many",
+          "status": "passed"
+        },
+        {
+          "name": "An edge of another name is not counted",
           "status": "passed"
         }
       ],
@@ -1224,7 +1232,6 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way (src/rules.ts:116, never the way not written)",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node reaches what it must” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1232,7 +1239,7 @@
       "id": "rules.NeverReachesCriteria",
       "kind": "acceptance",
       "title": "Criteria of a node that never reaches what it must not",
-      "source": "src/rules.ts:214",
+      "source": "src/rules.ts:217",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1241,6 +1248,10 @@
       "result": [
         {
           "name": "A renderer that reaches the prelude from afar is found, with what it reaches; one that does not is not",
+          "status": "passed"
+        },
+        {
+          "name": "Followed the other way, the prelude is found reached by a renderer",
           "status": "passed"
         }
       ],
@@ -1257,7 +1268,6 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: p.way (src/rules.ts:99, never the way not written)",
         "warning: Computes the same kind of answer from the same kind of arguments as “A node never reaches what it must not” (trame), for the same need: if they can disagree, one amends or constrains the other; if they answer different questions, a more precise type says so"
       ]
     },
@@ -1279,6 +1289,10 @@
         {
           "name": "A library's nodes are not judged unless asked",
           "status": "passed"
+        },
+        {
+          "name": "Followed the other way, a goal is reached by what serves it",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -1296,15 +1310,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: counts.isEmpty(bad) (src/rules.ts:156, never the way at line 156), e.from === n.ref (src/rules.ts:159, never the way not written), d !== undefined (src/rules.ts:161, never the way not written)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.WithoutEffectsCriteria",
       "kind": "acceptance",
       "title": "Criteria of effects a node may not have",
-      "source": "src/rules.ts:245",
+      "source": "src/rules.ts:252",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1312,7 +1324,7 @@
       },
       "result": [
         {
-          "name": "A read that writes is found, with the effect and the dependency that brings it; a write that writes is not judged",
+          "name": "A read that writes is found, with the effect and the dependency that brings it (none the graph does not hold); a read that only reads is not; a write that writes is not judged",
           "status": "passed"
         }
       ],
@@ -1331,15 +1343,13 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (p.vocabulary.field(VocabularyField.words) as Record<string, unknown> | undefined) (src/rules.ts:177, never the way at line 177), v instanceof Object (src/rules.ts:180, never the way at line 180), Array.isArray(x) (src/rules.ts:180, never the way at line 180)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "rules.WordsOfCriteria",
       "kind": "acceptance",
       "title": "Criteria of words of a vocabulary",
-      "source": "src/rules.ts:261",
+      "source": "src/rules.ts:268",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1352,6 +1362,10 @@
         },
         {
           "name": "The words of a port that says its effects method by method are read too",
+          "status": "passed"
+        },
+        {
+          "name": "A vocabulary without words knows only those given besides; a field missing, or a method's words that are no list, list none",
           "status": "passed"
         }
       ],
@@ -1898,7 +1912,7 @@
       },
       "result": {
         "path": "src",
-        "code": "ebc20789"
+        "code": "faf6a758"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"

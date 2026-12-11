@@ -399,7 +399,7 @@ Release · `R0_8_0`
 Decision · `DataGiven`
 
 - Decided by: trame
-- Value: { book: { title: Middlemarch, pages: 880, shelf: reading }, older: { version: an older version, value: { heading: Middlemarch, pages: 880, shelf: reading, mood: patient }, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood } }, wrong: { title: Middlemarch, pages: eight hundred, shelf: reading }, { title: Middlemarch, pages: 880, shelf: lost }, unknown: a version nobody deployed, table: { version: an older version, fields: { heading: { type: text }, pages: { type: number }, shelf: { type: text }, mood: { type: text } }, key: heading, row: Middlemarch, 880, reading, patient, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood }, { op: add, field: lent }, other: { title: Persuasion, pages: 249, shelf: read }, pages: 250, count: 2, wrong: { title: Lost Illusions, row: Lost Illusions, 780, lost, none }, another: lent_books }, shelved: { reading: Villette, Shirley, read: Cranford }, loans: { reader: ada, other: grace, mine: Middlemarch, theirs: Persuasion, another: Emma }, postgres: { create: CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER), find: SELECT title, pages, shelf, lent FROM books WHERE title = $1, update: UPDATE books SET pages = $1 WHERE title = $2, add: ALTER TABLE books ADD COLUMN lent INTEGER, exists: SELECT table_name FROM information_schema.tables WHERE table_name = $1, field: pages } }
+- Value: { book: { title: Middlemarch, pages: 880, shelf: reading }, older: { version: an older version, value: { heading: Middlemarch, pages: 880, shelf: reading, mood: patient }, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood } }, wrong: { title: Middlemarch, pages: eight hundred, shelf: reading }, { title: Middlemarch, pages: 880, shelf: lost }, unknown: a version nobody deployed, table: { version: an older version, fields: { heading: { type: text }, pages: { type: number }, shelf: { type: text }, mood: { type: text } }, key: heading, row: Middlemarch, 880, reading, patient, steps: { op: rename, field: title, from: heading }, { op: drop, field: mood }, { op: add, field: lent }, { op: fill, field: pages, value: 1 }, other: { title: Persuasion, pages: 249, shelf: read }, pages: 250, count: 2, wrong: { title: Lost Illusions, row: Lost Illusions, 780, lost, none }, another: lent_books }, shelved: { reading: Villette, Shirley, read: Cranford }, loans: { reader: ada, other: grace, mine: Middlemarch, theirs: Persuasion, another: Emma }, postgres: { create: CREATE TABLE IF NOT EXISTS books (title TEXT PRIMARY KEY, pages DOUBLE PRECISION NOT NULL, shelf TEXT NOT NULL, lent INTEGER), find: SELECT title, pages, shelf, lent FROM books WHERE title = $1, update: UPDATE books SET pages = $1 WHERE title = $2, add: ALTER TABLE books ADD COLUMN lent INTEGER, exists: SELECT table_name FROM information_schema.tables WHERE table_name = $1, field: pages }, catalogued: { entry: { book: Middlemarch, since: 2026-10-30, tags: novel, english, shown: true }, hidden: Persuasion, wrong: { book: Middlemarch, since: 30, tags: , shown: true }, { book: Middlemarch, since: the thirtieth, tags: , shown: true }, { book: Middlemarch, since: 2026-10-30, tags: novel, shown: true }, { book: Middlemarch, since: 2026-10-30, tags: , shown: yes }, badly: { word: shelf, list: tags, unknown: anything } }, preferences: { kept: null, [1], values: none, 1 }, filled: { version: a version without pages, value: { title: Middlemarch, shelf: read }, steps: { op: add, field: lent, value: false }, { op: fill, field: pages, value: 1 }, { op: fill, field: shelf, value: reading }, result: { title: Middlemarch, shelf: read, pages: 1, lent: false } }, tables: { before: books_before, unknown: books_unknown, version: a version nobody deployed, nobody: a caller without a person } }
 
 ### The library's scenarios keep what they write as a product would
 
@@ -487,15 +487,25 @@ Scenario · `DocumentsKept` · **held**
 - In: Test
 - Depends on: Documents, A book, How a document is stored, What the library's scenarios are given, What the library's scenarios check
 
+### Every kind of field
+
+Scenario · `EveryKindKept` · **held**
+
+- Owner: trame
+- Parameters: { conforms: documents.Conforms, documents: documents.Documents, preferences: std/platform.PreferencesStore, form: documents.DocumentForm, records: records.Records, database: records.SqlDatabase, dialect: records.TableDialect, versions: records.VersionsTable, catalogued: shelves.Catalogued, book: shelves.Book, given: scenarios.DataGiven, checks: scenarios.DataChecks, counts: std/algebra.Counts }
+- Verifies: A value of the description it is of, A value migrated, Documents kept in the preferences, Records in SQL, SQLite's tables
+- In: Test
+- Depends on: A value of the description it is of, Documents, How a document is stored, Records, A database of SQL, A dialect of SQL, for tables, The table of versions, A book catalogued, A book, What the library's scenarios are given, What the library's scenarios check
+
 ### PostgreSQL's statements
 
 Scenario · `PostgresStatements` · **held**
 
 - Owner: trame
-- Parameters: { postgres: records.TableDialect, book: shelves.Book, given: scenarios.DataGiven, checks: scenarios.DataChecks }
+- Parameters: { postgres: records.TableDialect, book: shelves.Book, catalogued: shelves.Catalogued, given: scenarios.DataGiven, checks: scenarios.DataChecks }
 - Verifies: PostgreSQL's tables
 - In: PostgreSQL's statements
-- Depends on: A dialect of SQL, for tables, A book, What the library's scenarios are given, What the library's scenarios check
+- Depends on: A dialect of SQL, for tables, A book, A book catalogued, What the library's scenarios are given, What the library's scenarios check
 
 ### Records kept in SQL
 
@@ -532,10 +542,10 @@ Scenario · `RecordsReadByFields` · **held**
 Scenario · `RecordsSeeded` · **held**
 
 - Owner: trame
-- Parameters: { records: records.Records, book: shelves.Book, checks: scenarios.DataChecks }
+- Parameters: { records: records.Records, book: shelves.Book, catalogued: shelves.Catalogued, checks: scenarios.DataChecks, counts: std/algebra.Counts }
 - Verifies: The records its entity starts with
 - In: Seeded tables
-- Depends on: Records, A book, What the library's scenarios check
+- Depends on: Records, A book, A book catalogued, What the library's scenarios check
 
 ## Data · SDLC
 
@@ -657,6 +667,17 @@ Entity · `Book` · **held**
 - Starts with: { title: Bleak House, pages: 1017, shelf: reading }
 - Serves: Data described once
 - Depends on: Shelves
+
+### A book catalogued
+
+Entity · `Catalogued` · **held**
+
+- Owner: trame
+- Fields: { book: { type: reference, entity: shelves.Book }, since: { type: date }, tags: { type: list, of: { type: text } }, shown: { type: flag }, note: { type: optional, of: { type: text } } }
+- Key: book
+- Kept as: catalogued
+- Serves: Data described once
+- Depends on: A book
 
 ### A loan
 

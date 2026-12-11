@@ -4,13 +4,13 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "efed3c02",
+    "fingerprint": "7b96af15",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
       "scenarios.RootAccountPrepared"
     ],
-    "value": 4,
+    "value": 0,
     "ran": [
       {
         "line": 27,
@@ -33,30 +33,26 @@
       {
         "line": 45,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 49,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 49,
         "column": 59,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 53,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 58,
@@ -66,14 +62,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f00c80fed97f06591d037e8e92a833313c4e8b3ea2d116251916cbbaa482a79d"
+    "seal": "df6465108a992885efa8dd134799a63589ab56c6c5ee0ba1ffa8e5d37aabb9a2"
   },
   {
     "node": "accounts.BySession",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3ad54111",
+    "fingerprint": "3ca9d99a",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall"
@@ -100,14 +96,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4795265b100100af7b5eae37451cd7e815d13440b861651eee863a2e18a17a19"
+    "seal": "07dae927078cafecdc825e8ee3546c53976e09e775fa395fddb539f17ca23dc0"
   },
   {
     "node": "accounts.RootAccount",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c9fdf887",
+    "fingerprint": "d479316b",
     "scenarios": [
       "scenarios.RootAccountPrepared"
     ],
@@ -133,20 +129,20 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9d7f0277e19e0afd497ae60e3b2e518d685598f7764b79bad1a0557744d45946"
+    "seal": "741aec88a030b2546ad6b98221902dfc970b3998375aa78bdc034666d9cf0e16"
   },
   {
     "node": "accounts.ScryptPasswords",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "9f713f66",
+    "fingerprint": "f1307d74",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
       "scenarios.RootAccountPrepared"
     ],
-    "value": 3,
+    "value": 1,
     "ran": [
       {
         "line": 11,
@@ -159,34 +155,26 @@
       {
         "line": 20,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          21
-        ]
-      },
-      {
-        "line": 23,
-        "column": 13,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "bdf68ecb6f63f49c8c2abb973cbe285067782d0881d0cb01acb7341bbf95782f"
+    "seal": "00189f86b6258f39a68c7e692d7279a525511fb5c0eb2e0b112575847a0cdf7b"
   },
   {
     "node": "admission.AdmittedByRoles",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "16e4b853",
+    "fingerprint": "4221e51c",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
+      "scenarios.ProviderGivesThePersonAlone",
       "scenarios.ProviderIdentifiesItsPeople"
     ],
-    "value": 2,
+    "value": 0,
     "ran": [
       {
         "line": 57,
@@ -209,10 +197,8 @@
       {
         "line": 59,
         "column": 15,
-        "run": "one-way",
-        "left": [
-          60
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 65,
@@ -223,10 +209,8 @@
       {
         "line": 69,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          70
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 70,
@@ -248,19 +232,19 @@
       }
     ],
     "signature": "attribution",
-    "seal": "1a727c7ce17211822b155b3b017d4f8575452bdc24fc2e79211104f4bc38184c"
+    "seal": "e97e92e409879735e54d730df515d47ae3ea51742043a1a09ba4e8767b4be71b"
   },
   {
     "node": "combining.DenyOverrides",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "538e59e1",
+    "fingerprint": "a22db124",
     "scenarios": [
       "scenarios.CombinedDenyOverrides",
       "scenarios.GuardsDecideTheCall"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
         "line": 58,
@@ -277,10 +261,8 @@
       {
         "line": 63,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          64
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 64,
@@ -296,14 +278,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "120d199ddace48c05500a12c4862af350d8d0c48850de00537952597ae955ba1"
+    "seal": "be84155678554efe5f06abc1f22a9ea11d717ccd337cc49bcf371ae08eb4ad70"
   },
   {
     "node": "combining.DenyUnlessPermit",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "be7ec658",
+    "fingerprint": "aa2cb0af",
     "scenarios": [
       "scenarios.CombinedDenyUnlessPermit"
     ],
@@ -317,14 +299,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5017a9e93f7c609af9508b0a5a8e2c7f46102d1c864972a024a28dc589dd578b"
+    "seal": "0e8ae5238bc7b3ca5594e6a69167200220d6bcc1942d496434d75292250c1563"
   },
   {
     "node": "combining.FirstApplicable",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f9d08f0a",
+    "fingerprint": "10e327a4",
     "scenarios": [
       "scenarios.CombinedFirstApplicable"
     ],
@@ -338,18 +320,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "91d86dd8fa9328d181c04ca15dee444e6c13a567ef7e680967dd072e4f843bdd"
+    "seal": "38e07401096edb59786b6ec368ca0af90fa78305972a7149d0c5c5e181a8684f"
   },
   {
     "node": "combining.PermitOverrides",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1fdc534b",
+    "fingerprint": "d49d25d0",
     "scenarios": [
       "scenarios.CombinedPermitOverrides"
     ],
-    "value": 3,
+    "value": 0,
     "ran": [
       {
         "line": 80,
@@ -360,10 +342,8 @@
       {
         "line": 84,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          85
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 85,
@@ -374,29 +354,25 @@
       {
         "line": 86,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          87
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 87,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          88
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "2c73986f327cf09aa7109793265cc0a353889e3bcff1e5fb8ceaadf1e9cb7368"
+    "seal": "740c39e9604836f422d07a8e79f06c73da9cd168cece6a1d83e7539b0e02c78a"
   },
   {
     "node": "combining.PermitUnlessDeny",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4f52abf8",
+    "fingerprint": "b85e71be",
     "scenarios": [
       "scenarios.CombinedPermitUnlessDeny"
     ],
@@ -410,17 +386,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "54208cc683458a865bca5e6473e24d555bc9a8701e33a42ad5281e7c1874f741"
+    "seal": "5d3186bd0ffa8e33164fb97c450da4ff320b1fefcc5ed152337f342a5fbef60e"
   },
   {
     "node": "identification.BearerToken",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4c02a8ba",
+    "fingerprint": "17c4e505",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall",
+      "scenarios.ProviderGivesThePersonAlone",
       "scenarios.ProviderIdentifiesItsPeople"
     ],
     "value": 0,
@@ -433,34 +410,31 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9f468b9bbb788e9ede8ba08e3ffeb9f9345729a5401feb3ea5e643fdb94fdbb1"
+    "seal": "69110a6050ccb59587a9cc991bb5b3a131cba6078d449e59ec27f522c14c8909"
   },
   {
     "node": "provider.ByProvider",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f0dcc592",
+    "fingerprint": "b67d8146",
     "scenarios": [
+      "scenarios.ProviderGivesThePersonAlone",
       "scenarios.ProviderIdentifiesItsPeople"
     ],
-    "value": 8,
+    "value": 0,
     "ran": [
       {
         "line": 16,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          17
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 15,
         "column": 6,
-        "run": "one-way",
-        "left": [
-          19
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 21,
@@ -483,10 +457,8 @@
       {
         "line": 29,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          30
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 31,
@@ -507,19 +479,14 @@
       {
         "line": 35,
         "column": 24,
-        "run": "one-way",
-        "left": [
-          36
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 35,
         "column": 87,
-        "run": "never",
-        "left": [
-          36,
-          36
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 40,
@@ -530,18 +497,14 @@
       {
         "line": 41,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          42
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 42,
         "column": 20,
-        "run": "one-way",
-        "left": [
-          43
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 45,
@@ -552,10 +515,8 @@
       {
         "line": 46,
         "column": 45,
-        "run": "one-way",
-        "left": [
-          47
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 48,
@@ -566,33 +527,30 @@
       {
         "line": 50,
         "column": 30,
-        "run": "one-way",
-        "left": [
-          51
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "f79cdb2cfd805fdc1ad8f80d4b1b4cc596a22d3fcaa42357e0e4bd2fb52c73eb"
+    "seal": "da21f68cb91c8447842a4a4fe672c50ae8a4d2a3cdb4246e5227f96c3008a1c8"
   },
   {
     "node": "relations.RelationsHere",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "53a8c8c4",
+    "fingerprint": "650075de",
     "scenarios": [
+      "scenarios.ModelWithoutItsParts",
       "scenarios.RelationsFollowTheModel"
     ],
-    "value": 8,
+    "value": 0,
     "ran": [
       {
         "line": 139,
         "column": 19,
-        "run": "one-way",
-        "left": [
-          140
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 140,
@@ -609,26 +567,20 @@
       {
         "line": 148,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          149
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 152,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          153
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 154,
         "column": 13,
-        "run": "one-way",
-        "left": [
-          155
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 159,
@@ -663,10 +615,8 @@
       {
         "line": 174,
         "column": 12,
-        "run": "one-way",
-        "left": [
-          175
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 175,
@@ -701,50 +651,45 @@
       {
         "line": 189,
         "column": 10,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 190,
         "column": 15,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       },
       {
         "line": 198,
         "column": 12,
-        "run": "one-way",
-        "left": [],
-        "unwrittenLeft": true
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "6d96cd2e4ddf69a89d7f9ff6c0256c6a8b614601555971057b8da4e94e3686d6"
+    "seal": "30e52ba055c37737201a3661b27163f011b85f4fb888bb1042f584f30c8e85d0"
   },
   {
     "node": "scenarios.ScenarioAttributes",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "95976a2f",
+    "fingerprint": "ffa7ec64",
     "scenarios": [
       "scenarios.AccountsIdentifyTheirPeople",
       "scenarios.GuardsDecideTheCall"
     ],
-    "value": 1,
+    "value": 0,
     "ran": [
       {
-        "line": 107,
+        "line": 122,
         "column": 83,
-        "run": "one-way",
-        "left": [
-          108
-        ]
+        "run": "both",
+        "left": []
       }
     ],
     "signature": "attribution",
-    "seal": "e8149fcf6e27d79378742e8c47c83eb70bffdc39837cd2d00535db68f9b6800f"
+    "seal": "99f4d755beb5089ba1f01a727bd72eb7fe03bbb4a16fb351323d7c8d3addb089"
   }
 ]

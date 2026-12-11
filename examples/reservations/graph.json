@@ -3284,7 +3284,7 @@
       },
       "result": {
         "path": "out/local/reservations-api.ts",
-        "code": "a910b4c5"
+        "code": "d31830f9"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -3394,6 +3394,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "data/scenarios.EveryKindKept",
+            "via": "data/records.SqliteTables",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "data/scenarios.RecordsKept",
             "via": "data/records.SqliteTables",
             "obligation": "sdlc.CodeVerified"
@@ -3436,6 +3441,11 @@
           {
             "node": "access/scenarios.GuardsDecideTheCall",
             "via": "access/combining.DenyOverrides",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "access/scenarios.ProviderGivesThePersonAlone",
+            "via": "access/admission.AdmittedByRoles",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -3486,6 +3496,11 @@
           {
             "node": "scenarios.StoragePrepared",
             "via": "sdlc.PrepareStorage",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "access/scenarios.ModelWithoutItsParts",
+            "via": "access/relations.RelationsHere",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -3892,7 +3907,7 @@
       },
       "result": {
         "path": "out/production/reservations-api.ts",
-        "code": "bad13d9d"
+        "code": "b35ca281"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -4075,6 +4090,11 @@
             "obligation": "sdlc.CodeVerified"
           },
           {
+            "node": "data/scenarios.EveryKindKept",
+            "via": "data/documents.Conforms",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
             "node": "scenarios.ReadScenario",
             "via": "data/documents.Conforms",
             "obligation": "sdlc.CodeVerified"
@@ -4102,6 +4122,11 @@
           {
             "node": "access/scenarios.GuardsDecideTheCall",
             "via": "access/combining.DenyOverrides",
+            "obligation": "sdlc.CodeVerified"
+          },
+          {
+            "node": "access/scenarios.ProviderGivesThePersonAlone",
+            "via": "access/admission.AdmittedByRoles",
             "obligation": "sdlc.CodeVerified"
           },
           {
@@ -8066,5 +8091,16 @@
       ]
     }
   ],
-  "diagnostics": []
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "17 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    },
+    {
+      "severity": "warning",
+      "where": "evidence",
+      "what": "1 node of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+    }
+  ]
 }

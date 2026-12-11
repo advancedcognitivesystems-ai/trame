@@ -11,7 +11,7 @@
 | [Who calls carries their attributes](admission.md#AttributesOfTheCaller) | **held** | [Admitted by identity and roles](admission.md#AdmittedByRoles), [The attributes of who calls](attributes.md#SubjectAttributes) |
 | [How rules combine is the product's strategy](combining.md#CombiningChosenByTheProduct) | **held** | [How rules combine](combining.md#Combining), [Deny overrides](combining.md#DenyOverrides), [Deny unless permit](combining.md#DenyUnlessPermit), [First applicable](combining.md#FirstApplicable), [Permit overrides](combining.md#PermitOverrides), [Permit unless deny](combining.md#PermitUnlessDeny) |
 | [Relations as Zanzibar keeps them](relations.md#RelationsAsZanzibar) | **held** | [Relations](relations.md#Relations), [Relations checked here](relations.md#RelationsHere), [A relationship](relations.md#Relationship) |
-| [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | **held** | [Accounts on a database in memory](scenarios.md#AccountsInMemory), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios), [Hashed and drawn for real](scenarios.md#HashedForReal), [Judged as the language says](scenarios.md#LanguageJudgment), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Signatures checked for real](scenarios.md#SignaturesForReal) |
+| [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | **held** | [Accounts on a database in memory](scenarios.md#AccountsInMemory), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios), [Hashed and drawn for real](scenarios.md#HashedForReal), [Judged as the language says](scenarios.md#LanguageJudgment), [The model read from its JSON, where it is played](scenarios.md#ModelReadFromJson), [Each way of trusting the provider where it is played](scenarios.md#ProviderAsSampled), [The provider for its people alone, where it is played](scenarios.md#ProviderForItsPeople), [A provider in memory](scenarios.md#ProviderInMemory), [The scenarios' settings](scenarios.md#ScenarioSettings), [Signatures checked for real](scenarios.md#SignaturesForReal) |
 | [Every algorithm is played](scenarios.md#EachAlgorithmPlayed) | **held** | [Deny unless permit, where it is played](scenarios.md#DenyUnlessPermitPlayed), [First applicable, where it is played](scenarios.md#FirstApplicablePlayed), [Each algorithm where it is played](scenarios.md#PermitOverridesPlayed), [Permit unless deny, where it is played](scenarios.md#PermitUnlessDenyPlayed) |
 | [What people decided is merged by a person](sdlc.md#MergedByPeopleWhenTheyDecided) | **held** | [Merged once it holds, unless people decided](sdlc.md#OurWayOfMerging) |
 | [Taken from the libraries](taken.md#TakenFromTheLibraries) | **held** | [What the libraries offer, taken: CommandsOnAMachine](taken.md#CommandsTaken), [What the libraries offer, taken: ThePageInABrowser](taken.md#PageTaken) |
@@ -136,7 +136,7 @@ Consequences: A product decides its model in OpenFGA's JSON (schema 1.1) and ans
 
 ### Played on what a product runs
 
-`PlayedAsAProductRuns` · `src/scenarios.ts:370` · status: **held**
+`PlayedAsAProductRuns` · `src/scenarios.ts:503` · status: **held**
 
 The library's scenarios play the accounts and the provider on Node.js's hashing, tokens and signatures: only the database, the clock, the caller and the provider's keys are in memory.
 
@@ -150,13 +150,13 @@ Consequences: The scenarios run the real hashing, tokens and signatures; a provi
 
 - Decided by: trame
 - Serves: [Callers known](product.md#CallersKnown)
-- Applied by: [Accounts on a database in memory](scenarios.md#AccountsInMemory), [Hashed and drawn for real](scenarios.md#HashedForReal), [A provider in memory](scenarios.md#ProviderInMemory), [Signatures checked for real](scenarios.md#SignaturesForReal), [The scenarios' settings](scenarios.md#ScenarioSettings), [Judged as the language says](scenarios.md#LanguageJudgment), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios)
+- Applied by: [Accounts on a database in memory](scenarios.md#AccountsInMemory), [Hashed and drawn for real](scenarios.md#HashedForReal), [A provider in memory](scenarios.md#ProviderInMemory), [Signatures checked for real](scenarios.md#SignaturesForReal), [The scenarios' settings](scenarios.md#ScenarioSettings), [Judged as the language says](scenarios.md#LanguageJudgment), [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios), [Each way of trusting the provider where it is played](scenarios.md#ProviderAsSampled), [The provider for its people alone, where it is played](scenarios.md#ProviderForItsPeople), [The model read from its JSON, where it is played](scenarios.md#ModelReadFromJson)
 
 <a id="EachAlgorithmPlayed"></a>
 
 ### Every algorithm is played
 
-`EachAlgorithmPlayed` · `src/scenarios.ts:626` · status: **held**
+`EachAlgorithmPlayed` · `src/scenarios.ts:799` · status: **held**
 
 Each strategy of Combining runs where a binding of the library's own chooses it: a product that chooses one reads it through its port, as these scenarios do.
 

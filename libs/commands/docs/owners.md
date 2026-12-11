@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 93 |
+| trame | 0 | 0 | 3 | 95 |
 
 <a id="trame"></a>
 
@@ -63,12 +63,14 @@
 | [Version 0.8.1](releases.md#R0_8_1) | Release |  |
 | [Version 0.9.0](releases.md#R0_9_0) | Release |  |
 | [A build writes the documents and the graph](scenarios.md#BuildWritesTheDocuments) | Scenario | **held** |
+| [Compared and differed by hand](scenarios.md#ComparedByHand) | Scenario | **held** |
 | [Compiled by the engine that plays them](scenarios.md#CompiledByTheEngine) | Technical choice | **held** |
 | [What the scenarios run, measured](scenarios.md#CoverageOfTheSmallProject) | Scenario | **held** |
 | [trame dev serves the page](scenarios.md#DevServesThePage) | Scenario | **held** |
 | [Files in Markdown, the terminal in text](scenarios.md#DocumentsAsFiles) | Technical choice | **held** |
 | [In the language libs/documents decided](scenarios.md#DocumentsLanguage) | Technical choice | **held** |
 | [Figures in Mermaid and in text](scenarios.md#FiguresOfTheDocuments) | Technical choice | **held** |
+| [Builds and payloads written by hand](scenarios.md#HandWritten) | Decision |  |
 | [The small project's history, on GitHub](scenarios.md#HistoryOfTheSmallProject) | Technical choice | **held** |
 | [The page, as a project makes it](scenarios.md#PageAsAProjectMakesIt) | Technical choice | **held** |
 | [A page exported](scenarios.md#PageExported) | Scenario | **held** |
@@ -118,11 +120,5 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 12 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (n.result as { derived?: { node: string }[] } \| undefined)?.derived (src/code/comparison.ts:53, never run), e.from === n.id (src/code/comparison.ts:54, never run), n.diagnostics (src/code/comparison.ts:60, never the way at line 60), b.diagnostics (src/code/comparison.ts:61, never the way at line 61), x.fields \|\| x.result (src/code/comparison.ts:80, never the way not written), !hasIssue.has(key(i)) (src/code/comparison.ts:86, never the way at line 86), i.node === undefined (src/code/comparison.ts:89, never run), touched.has(s) (src/code/comparison.ts:93, never run), o.get(s) (src/code/comparison.ts:93, never run), nodes.get(id)?.title (src/code/comparison.ts:101, never the way at line 101), i.node === undefined (src/code/comparison.ts:103, never run), nodes.get(id)?.title (src/code/comparison.ts:117, never run) | [Two builds compared](commands.md#BuildComparison) | to be assigned |  |
 | warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: b.asked (src/code/coverage.ts:21, never run) | [Coverage](commands.md#Coverage) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/dev.ts:20, never the way at line 20), asked === undefined \|\| asked === true (src/code/dev.ts:22, never the way at line 22), url === service.events (src/code/dev.ts:113, never the way not written) | [Dev](commands.md#Dev) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body (src/code/export.ts:12, never the way at line 12), given?.file (src/code/export.ts:16, never the way not written) | [Export](commands.md#Export) | to be assigned |  |
 | warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: doc.id !== DocumentName.snapshot (src/code/payload.ts:24, never run), historyOnly (src/code/payload.ts:25, never the way at line 25) | [Payload](commands.md#Payload) | to be assigned |  |
-| warning | `branch-untested` | 11 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: next.nodes.find((n) => n.ref === ref)?.title ?? prev.nodes.find((n) => n.ref === ref)?.title (src/code/differences.ts:19, never the way at line 19), !before.has(r) (src/code/differences.ts:25, never the way at line 25), r in prev.state.statuses && old !== s (src/code/differences.ts:30, never the way at line 31), old (src/code/differences.ts:32, never run), s (src/code/differences.ts:33, never run), !oldIssues.has(i.key) (src/code/differences.ts:40, never the way at line 40), i.owner (src/code/differences.ts:40, never run), !newIssues.has(i.key) (src/code/differences.ts:43, never the way at line 43), !o (src/code/differences.ts:49, never run), o.outcome !== r.outcome \|\| o.applied.join() !== r.applied.join() (src/code/differences.ts:50, never run), r.outcome === ResolutionOutcome.contested (src/code/differences.ts:53, never run) | [What the last change changed](commands.md#PayloadDifferences) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: (req as CommandRequest).body?.arguments (src/code/view.ts:10, never the way at line 10), view (src/code/view.ts:12, never the way at line 12) | [View](commands.md#View) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: a.refused (src/code/view-refused.ts:15, never the way at line 18, 19, never the way not written), a.view (src/code/view-refused.ts:18, never run), a.asked (src/code/view-refused.ts:18, never run) | [Why a view gives no document, said](commands.md#ViewRefused) | to be assigned |  |

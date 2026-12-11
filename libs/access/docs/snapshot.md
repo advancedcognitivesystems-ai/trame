@@ -586,35 +586,42 @@ Release · `R0_3_0`
 Decision · `AccessData`
 
 - Decided by: trame
-- Value: { person: ada, password: correct horse battery staple, wrong: correct horse, role: support, other: operator, lasts: 8 h, attributes: { limit: 25 s }, root: { person: root, role: admin, secret: ACCESS_ROOT_PASSWORD, password: a first password, given once, next: the root's own password } }
+- Value: { person: ada, password: correct horse battery staple, wrong: correct horse, role: support, other: operator, lasts: 8 h, attributes: { limit: 25 s }, root: { person: root, role: admin, secret: ACCESS_ROOT_PASSWORD, password: a first password, given once, next: the root's own password }, stranger: grace, foreign: bcrypt$12$x$y, corrupted: scrypt$3$8$1$00$00, unknownToken: a token nobody drew }
+
+### A model as a product might read it
+
+Decision · `BrokenModel`
+
+- Decided by: trame
+- Value: { json: {"schema_version":"1.1","type_definitions":[{"type":"probe","relations":{"nothing":{},"childless":{"union":{}},"tupleless":{"tupleToUserset":{"computedUserset":{"relation":"nothing"}}},"baseless":{"difference":{"subtract":{"this":{}}}}}}]}, user: person:ada, object: probe:one, relations: nothing, childless, tupleless, baseless }
 
 ### Decisions to combine
 
 Decision · `CombiningSamples`
 
 - Decided by: trame
-- Value: { sequences: Permit, Deny, NotApplicable, Permit, Indeterminate{D}, Permit, Indeterminate{P}, NotApplicable, , expected: { denyOverrides: Deny, Permit, Indeterminate{DP}, Indeterminate{P}, NotApplicable, permitOverrides: Permit, Permit, Permit, Indeterminate{P}, NotApplicable, firstApplicable: Permit, Permit, Indeterminate{D}, Indeterminate{P}, NotApplicable, denyUnlessPermit: Permit, Permit, Permit, Deny, Deny, permitUnlessDeny: Deny, Permit, Permit, Permit, Permit } }
+- Value: { sequences: Permit, Deny, NotApplicable, Permit, Indeterminate{D}, Permit, Indeterminate{P}, NotApplicable, , Indeterminate{D}, Deny, Indeterminate{DP}, Indeterminate{P}, Deny, expected: { denyOverrides: Deny, Permit, Indeterminate{DP}, Indeterminate{P}, NotApplicable, Indeterminate{D}, Deny, Indeterminate{DP}, Deny, permitOverrides: Permit, Permit, Permit, Indeterminate{P}, NotApplicable, Indeterminate{D}, Deny, Indeterminate{DP}, Indeterminate{DP}, firstApplicable: Permit, Permit, Indeterminate{D}, Indeterminate{P}, NotApplicable, Indeterminate{D}, Deny, Indeterminate{DP}, Indeterminate{P}, denyUnlessPermit: Permit, Permit, Permit, Deny, Deny, Deny, Deny, Deny, Deny, permitUnlessDeny: Deny, Permit, Permit, Permit, Permit, Permit, Deny, Permit, Deny } }
 
 ### A provider's sample
 
 Decision · `ProviderSample`
 
 - Decided by: trame
-- Value: { provider: { issuer: https://id.example.org, audience: reservations, roles: roles, attributes: department, level, groups }, jwks: { kty: RSA, n: xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ, e: AQAB, kid: sample-1, use: sig, alg: RS256 }, valid: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ, otherAudience: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ, expired: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw, forged: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ, person: ada, role: support, attributes: { department: geneva, level: 2 } }
+- Value: { provider: { issuer: https://id.example.org, audience: reservations, roles: roles, attributes: department, level, groups }, jwks: { kty: RSA, n: xQvyVn_8CFVKKJRK4glAffFxC4IAZkgt5SZ6daJcWPY6LYGH7--PQaIbRu32tvri-1Ik_WP4nflzPgSJ97s_vFcd0a_099nXpxqFiXLeL5WwDBRw6ZmxrxPsLjAkUwBfcZlrbDVoCyK46UXDAMi4IEgtxudQVnD5xDvBqk109VU6KBKIZxdAozyK-QYYr6yVI9j1Qo-4-SuWCe6uvqaqa5nGvi5g7NB7aj1sk1VZpSYizGGsNCFQpAzhRTtU0kKIyiwcplyvCD5odozpcgSjhtfnEiK2H3xfJ6t7AgDwO_WB6j0AmvlbWpyNux19HJdvOQvkBsnEkRCNjGPkvE5HyQ, e: AQAB, kid: sample-1, use: sig, alg: RS256 }, { kty: RSA, n: o-e_0T79Z9iYYgmL5XJzYnOKkbUfiax2azdcs72YQEJZ0VEfb_F5zwg7IRE5o3L0TCADksHU1K66Xq85zSO6qgTtgmCoGohKvhlYhITiSqx-69x9Fz0NYmgzCQLZPjflljhHQS1tjCueXT6i-QQnnvSwvOjkkAyT12430Jt1IrnPAo90FiqRxjVdTVjZeKBwQ0oiGgTbX7peaIq-WuyK39soeqVHV2-7MeWsQfrMl1TkwVtAkf2y0N_naG8As1Toos0Gp4bHnN7XomUOxhuIbhfRouh0r-dffGw9xl93WutRb5s6PcEy79uES2YmJas0DXoRWzzSMKr4YfjfnDysJw, e: AQAB, kid: sample-2, use: sig, alg: RS256 }, valid: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.KKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ, otherAudience: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoiYW5vdGhlci1jbGllbnQiLCJzdWIiOiJhZGEiLCJyb2xlcyI6WyJzdXBwb3J0Il0sImRlcGFydG1lbnQiOiJnZW5ldmEiLCJsZXZlbCI6MiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.bRTkT-s06Q6wwMx1yftAK175Homlrd63EJu1szXuaOiShojgTT8jLhaDtPwA0MpgVb1ZbDCxcU-xP-Lf5AWPqUBaGuYkgXJwVEM693bi_MeXBpiKnlf1v2nBBC8y7ai5trdajLzd16oXLxBgdH81kzEGk53PFPQcoWN0jXxj-hI2444o3cYCF1D_XQNgTmB5GXnDJEWgDV3vbwsYyOwSykLIemTFFDkbZ-1QlYlWQzIxcg5gmHdGSRCnDz2hScMmsVonGVeOvxttR1o4cYQ0bBJtkXsRp8AgoYNEE57_coyiWgajNvuvPufqDgNtQCP5mK0Szu_N8y9p-Uwv4Ly3YQ, expired: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxNzY3MjI1NjAwfQ.reFJ9JmrgyLhqwI1oV8-SASp40OPmuutk-a_YNAUAne2T6AbSTcBwMs-6nHhDyIjVtc6y7qzMbiLfiL1rQbS_i_u510gHGKLxU1gV-_7eyoC04vlMmJnT335jbM5x_NNDOAxRHcluE8IY4NV8zLjwxaXkWf63Zc8v9u8uYOV2bvwyLgohyVbAKkIE6Cps2n3CDnkClfkDoLh0-agPIoJtExOcb1ww4AH6_l5DvMHxJkLdDyUGDlsLv-Ek9YvtEn2mKweDrRVMam8vn5eYlxi5poi4vA8gpdCCL8JjoqtKBZOwYD2qGYJoLEMeeERp-Q2PViqswnNKZjBo60orhD2cw, forged: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0xIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwic3ViIjoiYWRhIiwicm9sZXMiOlsic3VwcG9ydCJdLCJkZXBhcnRtZW50IjoiZ2VuZXZhIiwibGV2ZWwiOjIsImlhdCI6MTc5MDgxMjgwMCwiZXhwIjoxODkzNDU2MDAwfQ.AKkWQE0nHDqbBi5FGtaROB1KMy1zMjh2rD1xGhdkW6ub_iZn9kzZ5dep3Vwd-8z1gNbyV_0NFDeW4shZJn7lDJUN4c90QrC-5kK-rekQ78Ye7iqmvwenf_Ly-7-vwptpfe_Kg55ocjlrhqeC-p7TwwlDKYma-ngd23OPK4rON_SeMdiz2KIDllfnmAO1m1fUFEFX7SsFNLD0N9q74bpUBl4ZW8dsHOgXsjC2jiGPPByUHbri1SUbBJ8krxTyKhKHQ5MLRoCSwZuxKB1xu_qx4_JppcACAMtiW82HfDkxdmtjmNAZSwBtrV3bEL9sChNvZtyjgwLkCjr4LGTGcuNXUQ, person: ada, role: support, attributes: { department: geneva, level: 2 }, audiences: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6WyJhbm90aGVyLWNsaWVudCIsInJlc2VydmF0aW9ucyJdLCJyb2xlcyI6InN1cHBvcnQiLCJkZXBhcnRtZW50Ijp7ImNpdHkiOiJnZW5ldmEifX0.m84ypGtzsCa_92KquDucoTZNkWESayiwtV3Ay9kYHtrUwzfhdF2j7MSRNsVJXb3vvQ1js26SvpeP1tGgslFfpz5I9hbW8DOQ011NlBMFDzci5No_iFQZqQY0zJBsta87kQ2MiTrA_0VvedUUJqYLgjVgD3HccGptkA_3SXJ-G6HzlgGPh07kBttJVW6mkY-YKrmkxpn7hUMgo5V9pL8js0CeC6UG1WNQ-1h8ndxJ5ToH2Zz8DLuD9riQZfBSocf8jmHGZIjx070OcvGNWMJNIfkl0H7ua2yPBd5YOfoFVpZWAhoUj5XtWetvd4RiIYbyGcKObIN1avt46jckadbytA, notYet: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyIsIm5iZiI6MTg5MzAwMDAwMH0.E_VEkviqDuMzVBtxQZzg9oA7g-zVRwCB3aTmEZxpIYEOuHmGjbIeSiTFG--da3CcWNanl6hkWU5A5j0cgfFE-RD-8KAy8IeesP9JjYbPQaXtz2U-iKKx2lAJjpatopA7_pppUow0tq048rDxb9SAJnovLgorCUAwc3Xld7eZ2CZPrV_R051_48_d0mGrcvQuDSsahLbxQCPndqm-FQJCRc0YwKgPStvftxRv925JFkZIzVRuzz2xM3iNo2OzZR5PsAMRXapa4QS6-nNHv0kos3Z6nECZIAu0At9nZNu6caR0ZqdW8iDYXkVO7TP50CaLPH04-2M8uexvvvJO3lU4Aw, nobody: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwiYXVkIjoicmVzZXJ2YXRpb25zIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.TIEdUch8SenEexUqN5AJDoBb8cp_0X3IybXK-EFzG7kD_XU4_EKqAbfR3yh-MbpMJQi36xn0DH9Sn-e0IlAQXV-zh5Bqqq0vVqj-464Oxdb1AC_eu0U-BznfIovdlaOBIz0xTXb0fUgoDGWz8vuxqHZa-xhJ08aXgdKh3-i2PLCiEygBBXfRHUz6c9Pd7rFCZtlCU5FUBG2yZ0CiOrMTDiM8lf7qgaL-yWRjj2Mhm3m4LwhwXpEnNgT-6v3l3i9uq2QcLgivjdqSn4-fxjKGVgmKAvVcDSF7fxOOjh9BYuu-em7U5GMj1qR1vPZFtiqLJSN3PEX2erTmHguaRrJHlw, forNobody: eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InNhbXBsZS0yIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDB9.MCmlUj-j9YZDuia9GSahSY4iF96WKhCibZ2QVD0PuGzcNyxhToykRZFzYzrfZVVXfH3yRJQlH9KHNf0MQAzjpf-1oFu-m9dBWI0CELkKSr2MUYY3pVyI1Zk-P4zg9OyO87YaMxcyawGiGQnwJy0vplKHF-6-g-bBJRIX59I8KNytXOqpFdenpGKybloKVL5bL3AR_mN1RVPh32FwieFsjmZWIQHYDtDe-4t6Fln-AjxGdpSdQyzLVmdTn6FGrL3fxB-OJYNiFas2QdN6qcNfPYZeF1FUE9BaZChhFABPFDQoLiJ4Zyvx85DAkUZJOnRDLr-BovHbtL_gQmQ29pfByw, unsigned: eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyJ9.x, unread: e30.bm90IGpzb24.x, notAnObject: MQ.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUub3JnIiwic3ViIjoiYWRhIiwiaWF0IjoxNzkwODEyODAwLCJleHAiOjE4OTM0NTYwMDAsImF1ZCI6InJlc2VydmF0aW9ucyJ9.x, bare: { issuer: https://id.example.org, audience: reservations } }
 
 ### Relations of the scenarios
 
 Decision · `RelationSamples`
 
 - Decided by: trame
-- Value: { links: { object: station:geneva, relation: manager, user: person:carol }, { object: station:geneva, relation: manager, user: team:night#member }, { object: team:night, relation: member, user: person:dan }, { object: reservation:R1, relation: station, user: station:geneva }, { object: reservation:R1, relation: viewer, user: person:erin }, { object: reservation:R1, relation: blocked, user: person:dan }, direct: { user: person:carol, relation: manager, object: station:geneva, holds: true }, { user: person:dan, relation: manager, object: station:geneva, holds: true }, { user: person:erin, relation: manager, object: station:geneva, holds: false }, through: { user: person:carol, relation: manager, object: reservation:R1, holds: true }, { user: person:dan, relation: manager, object: reservation:R1, holds: true }, { user: person:erin, relation: manager, object: reservation:R1, holds: false }, parts: { user: person:erin, relation: viewer, object: reservation:R1, holds: true }, { user: person:carol, relation: reader, object: reservation:R1, holds: true }, { user: person:dan, relation: reader, object: reservation:R1, holds: false }, { user: person:carol, relation: editor, object: reservation:R1, holds: true }, { user: person:erin, relation: editor, object: reservation:R1, holds: false }, removed: { object: station:geneva, relation: manager, user: person:carol } }
+- Value: { links: { object: station:geneva, relation: manager, user: person:carol }, { object: station:geneva, relation: manager, user: team:night#member }, { object: team:night, relation: member, user: person:dan }, { object: reservation:R1, relation: station, user: station:geneva }, { object: reservation:R1, relation: viewer, user: person:erin }, { object: reservation:R1, relation: blocked, user: person:dan }, direct: { user: person:carol, relation: manager, object: station:geneva, holds: true }, { user: person:dan, relation: manager, object: station:geneva, holds: true }, { user: person:erin, relation: manager, object: station:geneva, holds: false }, through: { user: person:carol, relation: manager, object: reservation:R1, holds: true }, { user: person:dan, relation: manager, object: reservation:R1, holds: true }, { user: person:erin, relation: manager, object: reservation:R1, holds: false }, parts: { user: person:erin, relation: viewer, object: reservation:R1, holds: true }, { user: person:carol, relation: reader, object: reservation:R1, holds: true }, { user: person:dan, relation: reader, object: reservation:R1, holds: false }, { user: person:carol, relation: editor, object: reservation:R1, holds: true }, { user: person:erin, relation: editor, object: reservation:R1, holds: false }, { user: person:frank, relation: reader, object: reservation:R1, holds: false }, removed: { object: station:geneva, relation: manager, user: person:carol }, undefinedRelation: owner, loop: { user: person:carol, relation: loop, object: probe:one } }
 
 ### The model of the scenarios
 
 Decision · `SampleModel`
 
 - Decided by: trame
-- Value: { schema_version: 1.1, type_definitions: { type: person }, { type: team, relations: { member: { this: {  } } } }, { type: station, relations: { manager: { this: {  } } } }, { type: reservation, relations: { station: { this: {  } }, manager: { tupleToUserset: { tupleset: { relation: station }, computedUserset: { relation: manager } } }, viewer: { union: { child: { this: {  } }, { computedUserset: { relation: manager } } } }, blocked: { this: {  } }, reader: { difference: { base: { computedUserset: { relation: viewer } }, subtract: { computedUserset: { relation: blocked } } } }, editor: { intersection: { child: { computedUserset: { relation: manager } }, { computedUserset: { relation: viewer } } } } } } }
+- Value: { schema_version: 1.1, type_definitions: { type: person }, { type: probe, relations: { loop: { computedUserset: { relation: loop } } } }, { type: team, relations: { member: { this: {  } } } }, { type: station, relations: { manager: { this: {  } } } }, { type: reservation, relations: { station: { this: {  } }, manager: { tupleToUserset: { tupleset: { relation: station }, computedUserset: { relation: manager } } }, viewer: { union: { child: { this: {  } }, { computedUserset: { relation: manager } } } }, blocked: { this: {  } }, reader: { difference: { base: { computedUserset: { relation: viewer } }, subtract: { computedUserset: { relation: blocked } } } }, editor: { intersection: { child: { computedUserset: { relation: manager } }, { computedUserset: { relation: viewer } } } } } } }
 
 ### Every algorithm is played
 
@@ -636,7 +643,17 @@ Architecture decision · `PlayedAsAProductRuns` · **held**
 - Consequences: The scenarios run the real hashing, tokens and signatures; a provider's tokens are a sample it signed once, the scenarios sign nothing.
 - Rejected: Doubles of the hashing and the signatures, they would agree with the scenarios, whatever Node.js does
 - Serves: Callers known
-- Applied by: Accounts on a database in memory, Hashed and drawn for real, A provider in memory, Signatures checked for real, The scenarios' settings, Judged as the language says, The attributes the scenarios keep
+- Applied by: Accounts on a database in memory, Hashed and drawn for real, A provider in memory, Signatures checked for real, The scenarios' settings, Judged as the language says, The attributes the scenarios keep, Each way of trusting the provider where it is played, The provider for its people alone, where it is played, The model read from its JSON, where it is played
+
+### The provider of the scenarios, for its people alone
+
+Function · `BareProvider` · **held**
+
+- Owner: trame
+- Parameters: { sample: scenarios.ProviderSample }
+- Serves: Callers known
+- Implements: The provider a product trusts
+- Depends on: A provider's sample
 
 ### The provider's keys, in memory
 
@@ -647,6 +664,16 @@ Function · `KeysInMemory` · **held**
 - Serves: Callers known
 - Implements: The provider's keys
 - Depends on: A provider's sample
+
+### The model read from its JSON
+
+Function · `ModelOfItsJson` · **held**
+
+- Owner: trame
+- Parameters: { broken: scenarios.BrokenModel }
+- Serves: Callers known
+- Implements: The product's model of relations
+- Depends on: A model as a product might read it
 
 ### What the scenarios keep of their people
 
@@ -712,7 +739,7 @@ Technical choice · `AccountsInMemory` · **held**
 - Decided by: trame
 - Context: What identifies a caller is played as a product keeps it: only the clock and the caller are kept in memory.
 - Chooses: Accounts as records, Identified by a session, Admitted by identity and roles, Deny overrides, Relations checked here
-- In: Test
+- In: Test, A model read from its JSON
 - Serves: Callers known
 
 ### The attributes the scenarios keep
@@ -750,7 +777,7 @@ Technical choice · `HashedForReal` · **held**
 - Decided by: trame
 - Context: A double of the hashing would agree with the scenarios whatever Node.js does: the passwords are hashed and the tokens drawn for real.
 - Chooses: Scrypt in Node.js, Tokens drawn by Node.js
-- In: Test
+- In: Test, A model read from its JSON
 - Serves: Callers known
 
 ### Judged as the language says
@@ -760,6 +787,15 @@ Technical choice · `LanguageJudgment` · **held**
 - Decided by: trame
 - Context: The library raises nothing the language does not.
 - In: Test
+- Serves: Callers known
+
+### The model read from its JSON, where it is played
+
+Technical choice · `ModelReadFromJson` · **held**
+
+- Decided by: trame
+- Chooses: The model read from its JSON
+- In: A model read from its JSON
 - Serves: Callers known
 
 ### Each algorithm where it is played
@@ -780,14 +816,32 @@ Technical choice · `PermitUnlessDenyPlayed` · **held**
 - In: Permit unless deny
 - Serves: Callers known
 
+### Each way of trusting the provider where it is played
+
+Technical choice · `ProviderAsSampled` · **held**
+
+- Decided by: trame
+- Chooses: The provider of the scenarios
+- In: A provider
+- Serves: Callers known
+
+### The provider for its people alone, where it is played
+
+Technical choice · `ProviderForItsPeople` · **held**
+
+- Decided by: trame
+- Chooses: The provider of the scenarios, for its people alone
+- In: A provider trusted for its people alone
+- Serves: Callers known
+
 ### A provider in memory
 
 Technical choice · `ProviderInMemory` · **held**
 
 - Decided by: trame
 - Context: A provider's tokens are checked as a product checks them: only its keys are given.
-- Chooses: The provider's keys, in memory, The provider of the scenarios, Admitted by identity and roles, Deny overrides
-- In: A provider
+- Chooses: The provider's keys, in memory, Admitted by identity and roles, Deny overrides
+- In: A provider, A provider trusted for its people alone
 - Serves: Callers known
 
 ### The scenarios' settings
@@ -807,7 +861,7 @@ Technical choice · `SignaturesForReal` · **held**
 - Decided by: trame
 - Context: A double of the verification would agree with the scenarios whatever Node.js does: the signatures are checked for real.
 - Chooses: Identified by the provider
-- In: A provider
+- In: A provider, A provider trusted for its people alone
 - Serves: Callers known
 
 ### Deny unless permit
@@ -819,6 +873,12 @@ Environment · `DeniedUnlessPermitted`
 ### First applicable
 
 Environment · `FirstOne`
+
+- Owner: trame
+
+### A model read from its JSON
+
+Environment · `ModelFromJson`
 
 - Owner: trame
 
@@ -840,6 +900,12 @@ Environment · `ProviderTest`
 
 - Owner: trame
 
+### A provider trusted for its people alone
+
+Environment · `ProviderUnroled`
+
+- Owner: trame
+
 ### Test
 
 Environment · `Test`
@@ -852,10 +918,10 @@ Environment · `Test`
 Scenario · `AccountsIdentifyTheirPeople` · **held**
 
 - Owner: trame
-- Parameters: { accounts: accounts.Accounts, admission: admission.CallerAdmission, scope: std/access.TheCaller, data: scenarios.AccessData, http: std/web.Http, checks: scenarios.AccessChecks }
+- Parameters: { accounts: accounts.Accounts, admission: admission.CallerAdmission, scope: std/access.TheCaller, passwords: accounts.Passwords, data: scenarios.AccessData, http: std/web.Http, checks: scenarios.AccessChecks }
 - Verifies: Accounts as records, Identified by a session, The token a request carries, Scrypt in Node.js, Tokens drawn by Node.js, Admitted by identity and roles, Sessions of the scenarios, What the scenarios keep of their people
 - In: Test
-- Depends on: The accounts a product keeps, The admission, What the scenarios give, What the library's scenarios check
+- Depends on: The accounts a product keeps, The admission, Passwords, What the scenarios give, What the library's scenarios check
 
 ### Deny overrides, played
 
@@ -917,12 +983,32 @@ Scenario · `GuardsDecideTheCall` · **held**
 - In: Test
 - Depends on: The accounts a product keeps, The admission, What the scenarios give, What the library's scenarios check
 
+### Relations of a model read from its JSON
+
+Scenario · `ModelWithoutItsParts` · **held**
+
+- Owner: trame
+- Parameters: { relations: relations.Relations, broken: scenarios.BrokenModel, checks: scenarios.AccessChecks }
+- Verifies: Relations checked here, The model read from its JSON
+- In: A model read from its JSON
+- Depends on: Relations, A model as a product might read it, What the library's scenarios check
+
+### A provider identifies its people alone
+
+Scenario · `ProviderGivesThePersonAlone` · **held**
+
+- Owner: trame
+- Parameters: { admission: admission.CallerAdmission, sample: scenarios.ProviderSample, http: std/web.Http, checks: scenarios.AccessChecks, counts: std/algebra.Counts }
+- Verifies: Identified by the provider, The provider of the scenarios, for its people alone, Admitted by identity and roles
+- In: A provider trusted for its people alone
+- Depends on: The admission, A provider's sample, What the library's scenarios check
+
 ### A provider identifies its people
 
 Scenario · `ProviderIdentifiesItsPeople` · **held**
 
 - Owner: trame
-- Parameters: { admission: admission.CallerAdmission, sample: scenarios.ProviderSample, http: std/web.Http, checks: scenarios.AccessChecks }
+- Parameters: { admission: admission.CallerAdmission, sample: scenarios.ProviderSample, http: std/web.Http, checks: scenarios.AccessChecks, counts: std/algebra.Counts }
 - Verifies: Identified by the provider, The token a request carries, The provider's keys, in memory, The provider of the scenarios, Admitted by identity and roles
 - In: A provider
 - Depends on: The admission, A provider's sample, What the library's scenarios check

@@ -39,7 +39,7 @@ flowchart TB
 
 ## On this machine
 
-> **On this machine does not ship yet: 34 of 36 obligations hold.**
+> **On this machine does not ship yet: 37 of 39 obligations hold.**
 
 For the target local; its programs are assembled for [Local](infra.md#Local).
 
@@ -51,62 +51,65 @@ flowchart TB
   n3["A provider identifies its people<br/><small>Scenario</small>"]:::held
   n4["Who signs in, and what they may read<br/><small>Scenario</small>"]:::held
   n5["Commands are made for each effect<br/><small>Scenario</small>"]:::held
-  n6["Records kept in SQL<br/><small>Scenario</small>"]:::held
-  n7["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
-  n8["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
-  n9["Read a reservation<br/><small>Scenario</small>"]:::held
-  n10["Records seeded<br/><small>Scenario</small>"]:::held
-  n11["Documents kept in the preferences<br/><small>Scenario</small>"]:::held
-  n12["What guards a reservation<br/><small>Scenario</small>"]:::held
-  n13["Deny overrides, played<br/><small>Scenario</small>"]:::held
-  n14["Rules that guard a call<br/><small>Scenario</small>"]:::held
-  n15["Cancelling twice refunds only once<br/><small>Scenario</small>"]:::held
-  n16["Every reservation is refunded according to the rule<br/><small>Scenario</small>"]:::held
-  n17["The root account made at a deployment<br/><small>Scenario</small>"]:::held
-  n18["Administered through the API<br/><small>Scenario</small>"]:::held
-  n19["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
-  n20["Documents without a format<br/><small>Scenario</small>"]:::held
-  n21["The language of the documents, written<br/><small>Scenario</small>"]:::held
-  n22["The documents, rendered<br/><small>Scenario</small>"]:::held
-  n23["Answers written in their formats<br/><small>Scenario</small>"]:::held
-  n24["The storage is prepared<br/><small>Scenario</small>"]:::held
-  n25["Relations follow the model<br/><small>Scenario</small>"]:::held
-  n26["An account<br/><small>Entity</small>"]:::held
-  n27["The roles a person holds<br/><small>Entity</small>"]:::held
-  n28["A session<br/><small>Entity</small>"]:::held
-  n29["A relationship<br/><small>Entity</small>"]:::held
-  n30["A support agent's limit<br/><small>Entity</small>"]:::held
-  n31["The refund of a cancelled reservation<br/><small>Entity</small>"]:::held
-  n32["A reservation<br/><small>Entity</small>"]:::held
-  n33["A read writes nothing<br/><small>Architecture rule</small>"]:::held
-  n34["Every call to a third party is verified<br/><small>Architecture rule</small>"]:::held
-  n35["Utilities do not touch the world<br/><small>Architecture rule</small>"]:::held
-  n36["Prepare the root account<br/><small>Entry point</small>"]:::held
-  n37["Prepare the storage<br/><small>Entry point</small>"]:::held
-  n38["On this machine<br/><small>Shipment</small>"]:::unknown
-  n18 -->|Verifies| n36
-  n18 -->|Depends on| n36
-  n16 -->|Depends on| n32
-  n12 -->|Depends on| n32
-  n9 -->|Depends on| n32
-  n15 -->|Depends on| n32
-  n4 -->|Depends on| n32
-  n24 -->|Verifies| n37
-  n24 -->|Depends on| n37
-  n24 -->|Depends on| n32
-  n24 -->|Depends on| n31
+  n6["Every kind of field<br/><small>Scenario</small>"]:::held
+  n7["Records kept in SQL<br/><small>Scenario</small>"]:::held
+  n8["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
+  n9["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
+  n10["Read a reservation<br/><small>Scenario</small>"]:::held
+  n11["Records seeded<br/><small>Scenario</small>"]:::held
+  n12["Documents kept in the preferences<br/><small>Scenario</small>"]:::held
+  n13["What guards a reservation<br/><small>Scenario</small>"]:::held
+  n14["Deny overrides, played<br/><small>Scenario</small>"]:::held
+  n15["Rules that guard a call<br/><small>Scenario</small>"]:::held
+  n16["A provider identifies its people alone<br/><small>Scenario</small>"]:::held
+  n17["Cancelling twice refunds only once<br/><small>Scenario</small>"]:::held
+  n18["Every reservation is refunded according to the rule<br/><small>Scenario</small>"]:::held
+  n19["The root account made at a deployment<br/><small>Scenario</small>"]:::held
+  n20["Administered through the API<br/><small>Scenario</small>"]:::held
+  n21["A command's line read, its answer written<br/><small>Scenario</small>"]:::held
+  n22["Documents without a format<br/><small>Scenario</small>"]:::held
+  n23["The language of the documents, written<br/><small>Scenario</small>"]:::held
+  n24["The documents, rendered<br/><small>Scenario</small>"]:::held
+  n25["Answers written in their formats<br/><small>Scenario</small>"]:::held
+  n26["The storage is prepared<br/><small>Scenario</small>"]:::held
+  n27["Relations of a model read from its JSON<br/><small>Scenario</small>"]:::held
+  n28["Relations follow the model<br/><small>Scenario</small>"]:::held
+  n29["An account<br/><small>Entity</small>"]:::held
+  n30["The roles a person holds<br/><small>Entity</small>"]:::held
+  n31["A session<br/><small>Entity</small>"]:::held
+  n32["A relationship<br/><small>Entity</small>"]:::held
+  n33["A support agent's limit<br/><small>Entity</small>"]:::held
+  n34["The refund of a cancelled reservation<br/><small>Entity</small>"]:::held
+  n35["A reservation<br/><small>Entity</small>"]:::held
+  n36["A read writes nothing<br/><small>Architecture rule</small>"]:::held
+  n37["Every call to a third party is verified<br/><small>Architecture rule</small>"]:::held
+  n38["Utilities do not touch the world<br/><small>Architecture rule</small>"]:::held
+  n39["Prepare the root account<br/><small>Entry point</small>"]:::held
+  n40["Prepare the storage<br/><small>Entry point</small>"]:::held
+  n41["On this machine<br/><small>Shipment</small>"]:::unknown
+  n20 -->|Verifies| n39
+  n20 -->|Depends on| n39
+  n18 -->|Depends on| n35
+  n13 -->|Depends on| n35
+  n10 -->|Depends on| n35
+  n17 -->|Depends on| n35
+  n4 -->|Depends on| n35
+  n26 -->|Verifies| n40
+  n26 -->|Depends on| n40
+  n26 -->|Depends on| n35
+  n26 -->|Depends on| n34
   n0 -->|Produced by| n1
-  n38 -->|Ships| n0
-  n38 -->|Deployed by| n37
-  n38 -->|Deployed by| n36
-  n37 -->|Depends on| n32
-  n37 -->|Depends on| n31
-  n37 -->|Depends on| n26
-  n37 -->|Depends on| n28
-  n37 -->|Depends on| n27
-  n37 -->|Depends on| n29
-  n37 -->|Depends on| n30
-  n31 -.->|Depends on| n32
+  n41 -->|Ships| n0
+  n41 -->|Deployed by| n40
+  n41 -->|Deployed by| n39
+  n40 -->|Depends on| n35
+  n40 -->|Depends on| n34
+  n40 -->|Depends on| n29
+  n40 -->|Depends on| n31
+  n40 -->|Depends on| n30
+  n40 -->|Depends on| n32
+  n40 -->|Depends on| n33
+  n34 -.->|Depends on| n35
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -125,39 +128,42 @@ flowchart TB
 | 5 | prove | [A provider identifies its people](../../../libs/access/docs/scenarios.md#ProviderIdentifiesItsPeople) | — | [The code is verified](sdlc.md#CodeVerified) via [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) | **held** |  |
 | 6 | prove | [Who signs in, and what they may read](scenarios.md#SignedInDrivers) | — | [The code is verified](sdlc.md#CodeVerified) via [The token a request carries](../../../libs/access/docs/identification.md#BearerToken) | **held** |  |
 | 7 | prove | [Commands are made for each effect](../../../libs/judgment/docs/scenarios.md#CommandsMade) | — | [The code is verified](sdlc.md#CodeVerified) via [Commands](../../../libs/judgment/docs/effects.md#Commands) | **held** |  |
-| 8 | prove | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
-| 9 | prove | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
-| 10 | prove | [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
-| 11 | prove | [Read a reservation](scenarios.md#ReadScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
-| 12 | prove | [Records seeded](../../../libs/data/docs/scenarios.md#RecordsSeeded) | — | [The code is verified](sdlc.md#CodeVerified) via [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | **held** |  |
-| 13 | prove | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
-| 14 | prove | [What guards a reservation](scenarios.md#GuardedByRules) | — | [The code is verified](sdlc.md#CodeVerified) via [An agent's limit, carried](rules.md#LimitOfAnAgent) | **held** |  |
-| 15 | prove | [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
-| 16 | prove | [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
-| 17 | prove | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Cancellations as records](infra.md#CancellationRecords) | **held** |  |
-| 18 | prove | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Refund on cancellation](cancellation.md#Refund) | **held** |  |
-| 19 | prove | [The root account made at a deployment](../../../libs/access/docs/scenarios.md#RootAccountPrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | **held** |  |
-| 20 | prove | [Administered through the API](scenarios.md#AdministeredThroughTheApi) | — | [The code is verified](sdlc.md#CodeVerified) via [Change one's password](api.md#ChangePassword) | **held** |  |
-| 21 | prove | [A command's line read, its answer written](../../../std/docs/scenarios.md#LinesReadAnswersWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [A command's line, read](../../../std/docs/tooling.md#CommandLineRead) | **held** |  |
-| 22 | prove | [Documents without a format](../../../std/docs/scenarios.md#NoFormatChosen) | — | [The code is verified](sdlc.md#CodeVerified) via [A command's line, read](../../../std/docs/tooling.md#CommandLineRead) | **held** |  |
-| 23 | prove | [The language of the documents, written](../../../libs/documents/docs/scenarios.md#LanguageWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | **held** |  |
-| 24 | prove | [The documents, rendered](../../../libs/documents/docs/scenarios.md#DocumentsRendered) | — | [The code is verified](sdlc.md#CodeVerified) via [Common rendering](../../../libs/documents/docs/rendering.md#Common) | **held** |  |
-| 25 | prove | [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) | **held** |  |
-| 26 | prove | [The storage is prepared](scenarios.md#StoragePrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Prepare the storage](sdlc.md#PrepareStorage) | **held** |  |
-| 27 | prove | [Relations follow the model](../../../libs/access/docs/scenarios.md#RelationsFollowTheModel) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
-| 28 | prove | [An account](../../../libs/access/docs/accounts.md#Account) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 29 | prove | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 30 | prove | [A session](../../../libs/access/docs/accounts.md#Session) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 31 | prove | [A relationship](../../../libs/access/docs/relations.md#Relationship) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 32 | prove | [A support agent's limit](data.md#AgentLimit) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 33 | prove | [The refund of a cancelled reservation](data.md#KeptRefund) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 34 | prove | [A reservation](data.md#KeptReservation) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 35 | prove | [A read writes nothing](architecture.md#ReadWithoutWrite) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 36 | prove | [Every call to a third party is verified](architecture.md#ThirdPartiesVerified) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 37 | prove | [Utilities do not touch the world](architecture.md#UtilitiesWithoutWorld) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 38 | deploy | [Prepare the root account](sdlc.md#PrepareRoot) | itself | — | **held** |  |
-| 39 | deploy | [Prepare the storage](sdlc.md#PrepareStorage) | itself | — | **held** |  |
-| 40 | record | [On this machine](sdlc.md#OnThisMachine) | — | — | **unknown** |  |
+| 8 | prove | [Every kind of field](../../../libs/data/docs/scenarios.md#EveryKindKept) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
+| 9 | prove | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
+| 10 | prove | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
+| 11 | prove | [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
+| 12 | prove | [Read a reservation](scenarios.md#ReadScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [SQLite's tables](../../../libs/data/docs/records.md#SqliteTables) | **held** |  |
+| 13 | prove | [Records seeded](../../../libs/data/docs/scenarios.md#RecordsSeeded) | — | [The code is verified](sdlc.md#CodeVerified) via [The records its entity starts with](../../../libs/data/docs/records.md#SeedOfTheEntity) | **held** |  |
+| 14 | prove | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
+| 15 | prove | [What guards a reservation](scenarios.md#GuardedByRules) | — | [The code is verified](sdlc.md#CodeVerified) via [An agent's limit, carried](rules.md#LimitOfAnAgent) | **held** |  |
+| 16 | prove | [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
+| 17 | prove | [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
+| 18 | prove | [A provider identifies its people alone](../../../libs/access/docs/scenarios.md#ProviderGivesThePersonAlone) | — | [The code is verified](sdlc.md#CodeVerified) via [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | **held** |  |
+| 19 | prove | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Cancellations as records](infra.md#CancellationRecords) | **held** |  |
+| 20 | prove | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Refund on cancellation](cancellation.md#Refund) | **held** |  |
+| 21 | prove | [The root account made at a deployment](../../../libs/access/docs/scenarios.md#RootAccountPrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | **held** |  |
+| 22 | prove | [Administered through the API](scenarios.md#AdministeredThroughTheApi) | — | [The code is verified](sdlc.md#CodeVerified) via [Change one's password](api.md#ChangePassword) | **held** |  |
+| 23 | prove | [A command's line read, its answer written](../../../std/docs/scenarios.md#LinesReadAnswersWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [A command's line, read](../../../std/docs/tooling.md#CommandLineRead) | **held** |  |
+| 24 | prove | [Documents without a format](../../../std/docs/scenarios.md#NoFormatChosen) | — | [The code is verified](sdlc.md#CodeVerified) via [A command's line, read](../../../std/docs/tooling.md#CommandLineRead) | **held** |  |
+| 25 | prove | [The language of the documents, written](../../../libs/documents/docs/scenarios.md#LanguageWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [In the language decided](../../../libs/documents/docs/language.md#InTheDecidedLanguage) | **held** |  |
+| 26 | prove | [The documents, rendered](../../../libs/documents/docs/scenarios.md#DocumentsRendered) | — | [The code is verified](sdlc.md#CodeVerified) via [Common rendering](../../../libs/documents/docs/rendering.md#Common) | **held** |  |
+| 27 | prove | [Answers written in their formats](../../../libs/documents/docs/scenarios.md#AnswersWritten) | — | [The code is verified](sdlc.md#CodeVerified) via [Documents at a terminal](../../../libs/documents/docs/rendering.md#AnswersAtATerminal) | **held** |  |
+| 28 | prove | [The storage is prepared](scenarios.md#StoragePrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Prepare the storage](sdlc.md#PrepareStorage) | **held** |  |
+| 29 | prove | [Relations of a model read from its JSON](../../../libs/access/docs/scenarios.md#ModelWithoutItsParts) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
+| 30 | prove | [Relations follow the model](../../../libs/access/docs/scenarios.md#RelationsFollowTheModel) | — | [The code is verified](sdlc.md#CodeVerified) via [Relations checked here](../../../libs/access/docs/relations.md#RelationsHere) | **held** |  |
+| 31 | prove | [An account](../../../libs/access/docs/accounts.md#Account) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 32 | prove | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 33 | prove | [A session](../../../libs/access/docs/accounts.md#Session) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 34 | prove | [A relationship](../../../libs/access/docs/relations.md#Relationship) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 35 | prove | [A support agent's limit](data.md#AgentLimit) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 36 | prove | [The refund of a cancelled reservation](data.md#KeptRefund) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 37 | prove | [A reservation](data.md#KeptReservation) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 38 | prove | [A read writes nothing](architecture.md#ReadWithoutWrite) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 39 | prove | [Every call to a third party is verified](architecture.md#ThirdPartiesVerified) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 40 | prove | [Utilities do not touch the world](architecture.md#UtilitiesWithoutWorld) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 41 | deploy | [Prepare the root account](sdlc.md#PrepareRoot) | itself | — | **held** |  |
+| 42 | deploy | [Prepare the storage](sdlc.md#PrepareStorage) | itself | — | **held** |  |
+| 43 | record | [On this machine](sdlc.md#OnThisMachine) | — | — | **unknown** |  |
 
 `trame ship OnThisMachine --by <name>`
 
@@ -165,7 +171,7 @@ flowchart TB
 
 ## A release
 
-> **A release does not ship yet: 35 of 43 obligations hold.**
+> **A release does not ship yet: 37 of 45 obligations hold.**
 
 For the target production; its programs are assembled for [Production](infra.md#Production).
 
@@ -181,57 +187,59 @@ flowchart TB
   n7["PostgreSQL's statements<br/><small>Scenario</small>"]:::held
   n8["Records kept in SQL<br/><small>Scenario</small>"]:::held
   n9["Documents kept in the preferences<br/><small>Scenario</small>"]:::held
-  n10["Read a reservation<br/><small>Scenario</small>"]:::held
-  n11["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
-  n12["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
-  n13["What guards a reservation<br/><small>Scenario</small>"]:::held
-  n14["Deny overrides, played<br/><small>Scenario</small>"]:::held
-  n15["Rules that guard a call<br/><small>Scenario</small>"]:::held
-  n16["Cancelling twice refunds only once<br/><small>Scenario</small>"]:::held
-  n17["Every reservation is refunded according to the rule<br/><small>Scenario</small>"]:::held
-  n18["The root account made at a deployment<br/><small>Scenario</small>"]:::held
-  n19["Administered through the API<br/><small>Scenario</small>"]:::held
-  n20["An entity is described once<br/><small>Architecture decision</small>"]:::held
-  n21["Each caller is kept to their own records<br/><small>Architecture decision</small>"]:::unknown
-  n22["The store keeps each caller to their own records<br/><small>Architecture decision</small>"]:::held
-  n23["A command that keeps running asks the machine through ports<br/><small>Architecture decision</small>"]:::unknown
-  n24["Who calls carries their attributes<br/><small>Architecture decision</small>"]:::held
-  n25["How rules combine is the product's strategy<br/><small>Architecture decision</small>"]:::held
-  n26["Who calls is checked before the body<br/><small>Architecture decision</small>"]:::held
-  n27["Secrets stay out of the graph<br/><small>Architecture decision</small>"]:::unknown
-  n28["A cancellation refunds once<br/><small>Architecture decision</small>"]:::held
-  n29["On a laptop<br/><small>Check</small>"]:::unknown
-  n30["On staging<br/><small>Check</small>"]:::unknown
-  n31["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
-  n32["Refund on cancellation<br/><small>Requirement</small>"]:::held
-  n33["A day ahead, a full refund<br/><small>Requirement</small>"]:::held
-  n34["An account<br/><small>Entity</small>"]:::held
-  n35["The roles a person holds<br/><small>Entity</small>"]:::held
-  n36["A session<br/><small>Entity</small>"]:::held
-  n37["A support agent's limit<br/><small>Entity</small>"]:::held
-  n38["The refund of a cancelled reservation<br/><small>Entity</small>"]:::held
-  n39["A reservation<br/><small>Entity</small>"]:::held
-  n40["A read writes nothing<br/><small>Architecture rule</small>"]:::held
-  n41["Every call to a third party is verified<br/><small>Architecture rule</small>"]:::held
-  n42["Utilities do not touch the world<br/><small>Architecture rule</small>"]:::held
-  n43["A release<br/><small>Shipment</small>"]:::unknown
-  n33 -->|Constrains| n32
-  n28 -->|Applied by| n16
-  n17 -->|Verifies| n32
-  n17 -->|Depends on| n32
-  n17 -->|Depends on| n39
-  n13 -->|Depends on| n39
-  n10 -->|Depends on| n39
-  n16 -->|Depends on| n32
-  n16 -->|Depends on| n39
-  n5 -->|Depends on| n39
+  n10["Every kind of field<br/><small>Scenario</small>"]:::held
+  n11["Read a reservation<br/><small>Scenario</small>"]:::held
+  n12["Each caller kept to their own records<br/><small>Scenario</small>"]:::held
+  n13["Records read by their fields, and removed<br/><small>Scenario</small>"]:::held
+  n14["What guards a reservation<br/><small>Scenario</small>"]:::held
+  n15["Deny overrides, played<br/><small>Scenario</small>"]:::held
+  n16["Rules that guard a call<br/><small>Scenario</small>"]:::held
+  n17["A provider identifies its people alone<br/><small>Scenario</small>"]:::held
+  n18["Cancelling twice refunds only once<br/><small>Scenario</small>"]:::held
+  n19["Every reservation is refunded according to the rule<br/><small>Scenario</small>"]:::held
+  n20["The root account made at a deployment<br/><small>Scenario</small>"]:::held
+  n21["Administered through the API<br/><small>Scenario</small>"]:::held
+  n22["An entity is described once<br/><small>Architecture decision</small>"]:::held
+  n23["Each caller is kept to their own records<br/><small>Architecture decision</small>"]:::unknown
+  n24["The store keeps each caller to their own records<br/><small>Architecture decision</small>"]:::held
+  n25["A command that keeps running asks the machine through ports<br/><small>Architecture decision</small>"]:::unknown
+  n26["Who calls carries their attributes<br/><small>Architecture decision</small>"]:::held
+  n27["How rules combine is the product's strategy<br/><small>Architecture decision</small>"]:::held
+  n28["Who calls is checked before the body<br/><small>Architecture decision</small>"]:::held
+  n29["Secrets stay out of the graph<br/><small>Architecture decision</small>"]:::unknown
+  n30["A cancellation refunds once<br/><small>Architecture decision</small>"]:::held
+  n31["On a laptop<br/><small>Check</small>"]:::unknown
+  n32["On staging<br/><small>Check</small>"]:::unknown
+  n33["What a shipment stores migrates<br/><small>Requirement</small>"]:::held
+  n34["Refund on cancellation<br/><small>Requirement</small>"]:::held
+  n35["A day ahead, a full refund<br/><small>Requirement</small>"]:::held
+  n36["An account<br/><small>Entity</small>"]:::held
+  n37["The roles a person holds<br/><small>Entity</small>"]:::held
+  n38["A session<br/><small>Entity</small>"]:::held
+  n39["A support agent's limit<br/><small>Entity</small>"]:::held
+  n40["The refund of a cancelled reservation<br/><small>Entity</small>"]:::held
+  n41["A reservation<br/><small>Entity</small>"]:::held
+  n42["A read writes nothing<br/><small>Architecture rule</small>"]:::held
+  n43["Every call to a third party is verified<br/><small>Architecture rule</small>"]:::held
+  n44["Utilities do not touch the world<br/><small>Architecture rule</small>"]:::held
+  n45["A release<br/><small>Shipment</small>"]:::unknown
+  n35 -->|Constrains| n34
+  n30 -->|Applied by| n18
+  n19 -->|Verifies| n34
+  n19 -->|Depends on| n34
+  n19 -->|Depends on| n41
+  n14 -->|Depends on| n41
+  n11 -->|Depends on| n41
+  n18 -->|Depends on| n34
+  n18 -->|Depends on| n41
+  n5 -->|Depends on| n41
   n0 -->|Produced by| n1
-  n29 -->|Checks| n0
-  n30 -->|Checks| n2
+  n31 -->|Checks| n0
+  n32 -->|Checks| n2
   n2 -->|Produced by| n1
-  n43 -->|Ships| n2
-  n43 -->|Ships| n0
-  n38 -.->|Depends on| n39
+  n45 -->|Ships| n2
+  n45 -->|Ships| n0
+  n40 -.->|Depends on| n41
   classDef held fill:#e1f1e7,stroke:#26734a,color:#17202a
   classDef blocked fill:#fbf0d9,stroke:#9a6200,color:#17202a
   classDef violated fill:#f9e3e1,stroke:#ad2a22,color:#17202a
@@ -255,40 +263,42 @@ flowchart TB
 | 10 | prove | [PostgreSQL's statements](../../../libs/data/docs/scenarios.md#PostgresStatements) | — | [The code is verified](sdlc.md#CodeVerified) via [PostgreSQL's tables](../../../libs/data/docs/records.md#PostgresTables) | **held** |  |
 | 11 | prove | [Records kept in SQL](../../../libs/data/docs/scenarios.md#RecordsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [No records to start with](../../../libs/data/docs/records.md#StartEmpty) | **held** |  |
 | 12 | prove | [Documents kept in the preferences](../../../libs/data/docs/scenarios.md#DocumentsKept) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
-| 13 | prove | [Read a reservation](scenarios.md#ReadScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
-| 14 | prove | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | — | [The code is verified](sdlc.md#CodeVerified) via [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | **held** |  |
-| 15 | prove | [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | — | [The code is verified](sdlc.md#CodeVerified) via [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | **held** |  |
-| 16 | prove | [What guards a reservation](scenarios.md#GuardedByRules) | — | [The code is verified](sdlc.md#CodeVerified) via [An agent's limit, carried](rules.md#LimitOfAnAgent) | **held** |  |
-| 17 | prove | [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
-| 18 | prove | [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
-| 19 | prove | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Cancellations as records](infra.md#CancellationRecords) | **held** |  |
-| 20 | prove | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Refund on cancellation](cancellation.md#Refund) | **held** |  |
-| 21 | prove | [The root account made at a deployment](../../../libs/access/docs/scenarios.md#RootAccountPrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | **held** |  |
-| 22 | prove | [Administered through the API](scenarios.md#AdministeredThroughTheApi) | — | [The code is verified](sdlc.md#CodeVerified) via [Change one's password](api.md#ChangePassword) | **held** |  |
-| 23 | prove | [An entity is described once](../../../libs/data/docs/principles.md#DescribedOnce) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
-| 24 | prove | [Each caller is kept to their own records](../../../std/docs/access.md#KeptToTheirOwn) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) | **unknown** |  |
-| 25 | prove | [The store keeps each caller to their own records](../../../libs/data/docs/records.md#KeptByTheStore) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | **held** |  |
-| 26 | prove | [A command that keeps running asks the machine through ports](../../../std/docs/running.md#RunningThroughPorts) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The machine's clock](../../../std/docs/running.md#MachineClock) | **unknown** |  |
-| 27 | prove | [Who calls carries their attributes](../../../libs/access/docs/admission.md#AttributesOfTheCaller) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The attributes of who calls](../../../libs/access/docs/attributes.md#SubjectAttributes) | **held** |  |
-| 28 | prove | [How rules combine is the product's strategy](../../../libs/access/docs/combining.md#CombiningChosenByTheProduct) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
-| 29 | prove | [Who calls is checked before the body](../../../libs/access/docs/admission.md#CheckedBeforeTheBody) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | **held** |  |
-| 30 | prove | [Secrets stay out of the graph](principles.md#SecretsOutOfTheGraph) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Real payment provider](infra.md#HttpPayment) | **unknown** |  |
-| 31 | prove | [A cancellation refunds once](principles.md#RefundOnce) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Key of a cancellation's refund](architecture.md#CancellationKey) | **held** |  |
-| 32 | prove | [On a laptop](sdlc.md#OnALaptop) | by hand, signed by [The operators](sdlc.md#Operators) | [Every check is signed](sdlc.md#EveryCheck) via [The program for a laptop](sdlc.md#LocalProgram) | **unknown** |  |
-| 33 | prove | [On staging](sdlc.md#OnStaging) | by hand, signed by [The operators](sdlc.md#Operators) | [Every check is signed](sdlc.md#EveryCheck) via [The program for production](sdlc.md#ProductionProgram) | **unknown** |  |
-| 34 | prove | [What a shipment stores migrates](../../../libs/data/docs/obligations.md#Migrated) | — | [The requirements of the goal hold](sdlc.md#GoalServed) via [PostgreSQL's dialect](../../../libs/data/docs/sql.md#PostgresSql) | **held** |  |
-| 35 | prove | [Refund on cancellation](cancellation.md#Refund) | — | [The requirements of the goal hold](sdlc.md#GoalServed) via [A support agent's limit](data.md#AgentLimit) | **held** |  |
-| 36 | prove | [A day ahead, a full refund](consumer.md#FullRefundAhead) | — | [The requirements of the goal hold](sdlc.md#GoalServed) via [A support agent's limit](data.md#AgentLimit) | **held** |  |
-| 37 | prove | [An account](../../../libs/access/docs/accounts.md#Account) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 38 | prove | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 39 | prove | [A session](../../../libs/access/docs/accounts.md#Session) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 40 | prove | [A support agent's limit](data.md#AgentLimit) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 41 | prove | [The refund of a cancelled reservation](data.md#KeptRefund) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 42 | prove | [A reservation](data.md#KeptReservation) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
-| 43 | prove | [A read writes nothing](architecture.md#ReadWithoutWrite) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 44 | prove | [Every call to a third party is verified](architecture.md#ThirdPartiesVerified) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 45 | prove | [Utilities do not touch the world](architecture.md#UtilitiesWithoutWorld) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
-| 46 | record | [A release](sdlc.md#Release) | — | — | **unknown** |  |
+| 13 | prove | [Every kind of field](../../../libs/data/docs/scenarios.md#EveryKindKept) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
+| 14 | prove | [Read a reservation](scenarios.md#ReadScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
+| 15 | prove | [Each caller kept to their own records](../../../libs/data/docs/scenarios.md#RecordsKeptToTheirOwner) | — | [The code is verified](sdlc.md#CodeVerified) via [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | **held** |  |
+| 16 | prove | [Records read by their fields, and removed](../../../libs/data/docs/scenarios.md#RecordsReadByFields) | — | [The code is verified](sdlc.md#CodeVerified) via [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | **held** |  |
+| 17 | prove | [What guards a reservation](scenarios.md#GuardedByRules) | — | [The code is verified](sdlc.md#CodeVerified) via [An agent's limit, carried](rules.md#LimitOfAnAgent) | **held** |  |
+| 18 | prove | [Deny overrides, played](../../../libs/access/docs/scenarios.md#CombinedDenyOverrides) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
+| 19 | prove | [Rules that guard a call](../../../libs/access/docs/scenarios.md#GuardsDecideTheCall) | — | [The code is verified](sdlc.md#CodeVerified) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
+| 20 | prove | [A provider identifies its people alone](../../../libs/access/docs/scenarios.md#ProviderGivesThePersonAlone) | — | [The code is verified](sdlc.md#CodeVerified) via [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | **held** |  |
+| 21 | prove | [Cancelling twice refunds only once](scenarios.md#RepeatedCancellationScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Cancellations as records](infra.md#CancellationRecords) | **held** |  |
+| 22 | prove | [Every reservation is refunded according to the rule](scenarios.md#ComplianceScenario) | — | [The code is verified](sdlc.md#CodeVerified) via [Refund on cancellation](cancellation.md#Refund) | **held** |  |
+| 23 | prove | [The root account made at a deployment](../../../libs/access/docs/scenarios.md#RootAccountPrepared) | — | [The code is verified](sdlc.md#CodeVerified) via [Accounts as records](../../../libs/access/docs/accounts.md#AccountsAsRecords) | **held** |  |
+| 24 | prove | [Administered through the API](scenarios.md#AdministeredThroughTheApi) | — | [The code is verified](sdlc.md#CodeVerified) via [Change one's password](api.md#ChangePassword) | **held** |  |
+| 25 | prove | [An entity is described once](../../../libs/data/docs/principles.md#DescribedOnce) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [A value of the description it is of](../../../libs/data/docs/documents.md#Conforms) | **held** |  |
+| 26 | prove | [Each caller is kept to their own records](../../../std/docs/access.md#KeptToTheirOwn) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The caller of the request](../../../std/docs/access.md#CallerOfTheRequest) | **unknown** |  |
+| 27 | prove | [The store keeps each caller to their own records](../../../libs/data/docs/records.md#KeptByTheStore) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Records in SQL](../../../libs/data/docs/records.md#RecordsInSql) | **held** |  |
+| 28 | prove | [A command that keeps running asks the machine through ports](../../../std/docs/running.md#RunningThroughPorts) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The machine's clock](../../../std/docs/running.md#MachineClock) | **unknown** |  |
+| 29 | prove | [Who calls carries their attributes](../../../libs/access/docs/admission.md#AttributesOfTheCaller) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [The attributes of who calls](../../../libs/access/docs/attributes.md#SubjectAttributes) | **held** |  |
+| 30 | prove | [How rules combine is the product's strategy](../../../libs/access/docs/combining.md#CombiningChosenByTheProduct) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Deny overrides](../../../libs/access/docs/combining.md#DenyOverrides) | **held** |  |
+| 31 | prove | [Who calls is checked before the body](../../../libs/access/docs/admission.md#CheckedBeforeTheBody) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Admitted by identity and roles](../../../libs/access/docs/admission.md#AdmittedByRoles) | **held** |  |
+| 32 | prove | [Secrets stay out of the graph](principles.md#SecretsOutOfTheGraph) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Real payment provider](infra.md#HttpPayment) | **unknown** |  |
+| 33 | prove | [A cancellation refunds once](principles.md#RefundOnce) | — | [The decisions hold](sdlc.md#DecisionsApplied) via [Key of a cancellation's refund](architecture.md#CancellationKey) | **held** |  |
+| 34 | prove | [On a laptop](sdlc.md#OnALaptop) | by hand, signed by [The operators](sdlc.md#Operators) | [Every check is signed](sdlc.md#EveryCheck) via [The program for a laptop](sdlc.md#LocalProgram) | **unknown** |  |
+| 35 | prove | [On staging](sdlc.md#OnStaging) | by hand, signed by [The operators](sdlc.md#Operators) | [Every check is signed](sdlc.md#EveryCheck) via [The program for production](sdlc.md#ProductionProgram) | **unknown** |  |
+| 36 | prove | [What a shipment stores migrates](../../../libs/data/docs/obligations.md#Migrated) | — | [The requirements of the goal hold](sdlc.md#GoalServed) via [PostgreSQL's dialect](../../../libs/data/docs/sql.md#PostgresSql) | **held** |  |
+| 37 | prove | [Refund on cancellation](cancellation.md#Refund) | — | [The requirements of the goal hold](sdlc.md#GoalServed) via [A support agent's limit](data.md#AgentLimit) | **held** |  |
+| 38 | prove | [A day ahead, a full refund](consumer.md#FullRefundAhead) | — | [The requirements of the goal hold](sdlc.md#GoalServed) via [A support agent's limit](data.md#AgentLimit) | **held** |  |
+| 39 | prove | [An account](../../../libs/access/docs/accounts.md#Account) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 40 | prove | [The roles a person holds](../../../libs/access/docs/accounts.md#Holder) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 41 | prove | [A session](../../../libs/access/docs/accounts.md#Session) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 42 | prove | [A support agent's limit](data.md#AgentLimit) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 43 | prove | [The refund of a cancelled reservation](data.md#KeptRefund) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 44 | prove | [A reservation](data.md#KeptReservation) | — | [What the service keeps, migrated](sdlc.md#KeptMigrates) | **held** |  |
+| 45 | prove | [A read writes nothing](architecture.md#ReadWithoutWrite) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 46 | prove | [Every call to a third party is verified](architecture.md#ThirdPartiesVerified) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 47 | prove | [Utilities do not touch the world](architecture.md#UtilitiesWithoutWorld) | — | [The rules hold](sdlc.md#RulesHeld) | **held** |  |
+| 48 | record | [A release](sdlc.md#Release) | — | — | **unknown** |  |
 
 `trame ship Release --by <name>`
 

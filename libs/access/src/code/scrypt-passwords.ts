@@ -21,7 +21,7 @@ const body: BodyOf<typeof ScryptPasswords> = ({ scrypt: s, encodings }) => {
       if (name !== s.name || salt === undefined || hash === undefined) return false
       const expected = Buffer.from(hash, encodings.hex as "hex")
       const key = await derive(password, Buffer.from(salt, encodings.hex as "hex"), Number(cost), Number(blockSize), Number(parallelization), expected.length)
-      return key.length === expected.length && timingSafeEqual(key, expected)
+      return timingSafeEqual(key, expected)
     },
   }
 }

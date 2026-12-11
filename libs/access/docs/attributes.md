@@ -57,9 +57,11 @@ An extension point: every realization chosen in an environment answers it, in th
 | [Local](../.trame/judgment/docs/taken.md#Local) | none | — |
 | [Deny unless permit](scenarios.md#DeniedUnlessPermitted) | none | — |
 | [First applicable](scenarios.md#FirstOne) | none | — |
+| [A model read from its JSON](scenarios.md#ModelFromJson) | none | — |
 | [Permit overrides](scenarios.md#PermitFirst) | none | — |
 | [Permit unless deny](scenarios.md#PermittedUnlessDenied) | none | — |
 | [A provider](scenarios.md#ProviderTest) | none | — |
+| [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | none | — |
 | [Test](scenarios.md#Test) | [What the scenarios keep of their people](scenarios.md#ScenarioAttributes) | [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios) |
 | [Merged by a person](../.trame/std/docs/scenarios.md#MergingByAPerson) | none | — |
 | [Test](../.trame/std/docs/scenarios.md#Test) | none | — |

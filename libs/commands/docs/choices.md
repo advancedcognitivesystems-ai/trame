@@ -165,7 +165,7 @@ Context: The library's own project is the one being compiled when its scenarios 
 
 ### Files in Markdown, the terminal in text
 
-`DocumentsAsFiles` · `src/scenarios.ts:224` · status: **held**
+`DocumentsAsFiles` · `src/scenarios.ts:230` · status: **held**
 
 In the library's scenarios, the documents a command writes as files are in Markdown with Mermaid figures, and what it prints is plain text with figures as text, as libs/documents plays them.
 
@@ -189,7 +189,7 @@ Context: A command writes its documents with the renderers of libs/documents, in
 
 ### Figures in Mermaid and in text
 
-`FiguresOfTheDocuments` · `src/scenarios.ts:237` · status: **held**
+`FiguresOfTheDocuments` · `src/scenarios.ts:243` · status: **held**
 
 In the library's scenarios, the figures of the files are Mermaid diagrams, those of the terminal lines of text.
 
@@ -213,7 +213,7 @@ Context: Each syntax reaches its figures through a port of its own, chosen apart
 
 ### In the language libs/documents decided
 
-`DocumentsLanguage` · `src/scenarios.ts:250` · status: **held**
+`DocumentsLanguage` · `src/scenarios.ts:256` · status: **held**
 
 In the library's scenarios, the documents are written in the language libs/documents decides, as in every project.
 
@@ -236,7 +236,7 @@ Context: The documents speak the views' language, which libs/documents decides (
 
 ### The page, as a project makes it
 
-`PageAsAProjectMakesIt` · `src/scenarios.ts:268` · status: **held**
+`PageAsAProjectMakesIt` · `src/scenarios.ts:274` · status: **held**
 
 In the library's scenarios, a document in the page is written in HTML with its figures in SVG; the page's style sheets are read beside libs/documents, the graph it carries packed with gzip, what it writes read back by the engine that plays the scenarios; the server, the clock and the lines a command prints as it goes are kept in memory, a wait is the machine's.
 
@@ -263,7 +263,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### The page's files and its reading, as on a machine
 
-`PageFilesAsOnAMachine` · `src/scenarios.ts:282` · status: **held**
+`PageFilesAsOnAMachine` · `src/scenarios.ts:288` · status: **held**
 
 In the library's scenarios, the page's style sheets are read beside libs/documents, the graph it carries is packed with gzip, and what it writes is read back by the engine that plays the scenarios.
 
@@ -288,7 +288,7 @@ Context: The page's commands write with libs/documents' page, and run with what 
 
 ### Waiting as a person would
 
-`WaitingOnTheMachine` · `src/scenarios.ts:295` · status: **held**
+`WaitingOnTheMachine` · `src/scenarios.ts:301` · status: **held**
 
 In the library's scenarios, a wait is the machine's: trame dev waits before it compiles again.
 
@@ -311,7 +311,7 @@ Context: A wait kept in memory would call at once what trame dev waits for.
 
 ### The small project's history, on GitHub
 
-`HistoryOfTheSmallProject` · `src/scenarios.ts:348` · status: **held**
+`HistoryOfTheSmallProject` · `src/scenarios.ts:354` · status: **held**
 
 In the scenarios of the page's commands, the small project's earlier days and versions are read on GitHub, where the sample says it is.
 
@@ -334,7 +334,7 @@ Context: An exported page links to where its earlier days are read: the scenario
 
 ### Where the small project is, on GitHub
 
-`TheSmallProjectPlaced` · `src/scenarios.ts:361` · status: **held**
+`TheSmallProjectPlaced` · `src/scenarios.ts:367` · status: **held**
 
 In the scenarios of the page's commands, the place the small project's history is read at is the sample's.
 
@@ -357,7 +357,7 @@ Context:
 
 ### The small project, served
 
-`ServedFromTheSmallProject` · `src/scenarios.ts:373` · status: **held**
+`ServedFromTheSmallProject` · `src/scenarios.ts:379` · status: **held**
 
 In the scenarios of the page's commands, the project at hand is the small project made for a page.
 

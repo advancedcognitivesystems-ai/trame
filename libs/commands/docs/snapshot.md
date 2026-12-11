@@ -461,6 +461,13 @@ Release · `R0_9_0`
 
 ## Commands · Scenarios
 
+### Builds and payloads written by hand
+
+Decision · `HandWritten`
+
+- Decided by: trame
+- Value: { before: { generated: 2026-11-25, nodes: { id: m.Ship, kind: shipment, title: Ship, status: held, result: { derived: { node: m.Code } } }, { id: m.Old, kind: shipment, status: held }, { id: m.Code, kind: function, title: Code, status: held, fields: { a: 1 } }, { id: m.Gone, kind: function, title: Gone, status: held, diagnostics: a gap }, { id: m.Kept, kind: function, title: Kept, status: held, diagnostics: an old issue }, edges: { from: m.Ship, to: m.Code, kind: ships }, { from: m.Code, to: m.Kept, kind: deps }, diagnostics: { severity: warning, what: a graph's issue } }, now: { generated: 2026-11-26, nodes: { id: m.Ship, kind: shipment, title: Ship, status: held, result: { derived: { node: m.Code } } }, { id: m.Code, kind: function, title: Code, status: held, fields: { a: 2 } }, { id: m.Kept, kind: function, title: Kept, status: held }, { id: m.New, kind: function, status: held }, edges: { from: m.Ship, to: m.Code, kind: ships }, { from: m.Code, to: m.Kept, kind: deps } }, prev: { nodes: { ref: m.A, title: A }, { ref: m.B, title: B }, state: { statuses: { m.A: held, m.B: none, m.C: held }, issues: { key: k1, severity: warning, what: resolved }, { key: k4, severity: warning, what: stays }, resolutions: { key: r1, target: m.A, paths: value, outcome: applied, applied: m.X }, { key: r2, target: m.A, paths: until, outcome: applied, applied: m.X }, { key: r4, target: m.A, paths: from, outcome: applied, applied: m.X } } }, next: { nodes: { ref: m.A, title: A }, { ref: m.C, title: C }, state: { statuses: { m.A: none, m.B: held, m.C: held, m.D: held }, issues: { key: k2, severity: error, what: raised, owner: ada }, { key: k3, severity: warning, what: raised too }, { key: k4, severity: warning, what: stays }, resolutions: { key: r1, target: m.A, paths: value, outcome: contested, applied:  }, { key: r2, target: m.A, paths: until, outcome: applied, applied: m.X }, { key: r3, target: m.Z, paths: value, outcome: applied, applied: m.Y }, { key: r4, target: m.A, paths: from, outcome: applied, applied: m.Y } } }, items: 10, refusals: { refused: unknown node, asked: m.Nothing, known:  }, { refused: not applicable, known:  }, { refused: not applicable, view: impact, asked: m.A, known:  }, { refused: unknown module, asked: nowhere, known: m }, file: elsewhere.html, unknownPath: /nothing-served-here }
+
 ### The small project's page
 
 Decision · `PageSample`
@@ -668,6 +675,16 @@ Scenario · `BuildWritesTheDocuments` · **held**
 - In: Test
 - Depends on: Build, What the commands say, What the scenarios check
 
+### Compared and differed by hand
+
+Scenario · `ComparedByHand` · **held**
+
+- Owner: trame
+- Parameters: { comparison: commands.BuildComparison, differences: commands.PayloadDifferences, refused: commands.ViewRefused, written: scenarios.HandWritten, counts: std/algebra.Counts, checks: scenarios.ScenarioWords }
+- Verifies: Two builds compared, What the last change changed, Why a view gives no document, said
+- In: Test
+- Depends on: Two builds compared, What the last change changed, Why a view gives no document, said, Builds and payloads written by hand, What the scenarios check
+
 ### What the scenarios run, measured
 
 Scenario · `CoverageOfTheSmallProject` · **held**
@@ -683,20 +700,20 @@ Scenario · `CoverageOfTheSmallProject` · **held**
 Scenario · `DevServesThePage` · **held**
 
 - Owner: trame
-- Parameters: { dev: commands.Dev, project: std/engine.TheProject, server: std/running.ServerKept, printed: std/running.LinesKept, service: documents/page.DevService, sample: scenarios.PageSample, words: documents/page.PageWords, say: commands.CommandWords, http: std/web.Http, exit: std/system.ExitStatus, counts: std/algebra.Counts, checks: scenarios.ScenarioWords }
+- Parameters: { dev: commands.Dev, project: std/engine.TheProject, server: std/running.ServerKept, printed: std/running.LinesKept, service: documents/page.DevService, sample: scenarios.PageSample, words: documents/page.PageWords, say: commands.CommandWords, http: std/web.Http, exit: std/system.ExitStatus, counts: std/algebra.Counts, checks: scenarios.ScenarioWords, written: scenarios.HandWritten, devPort: commands.DevPort }
 - Verifies: Dev, The small project, served, Which project the scenarios compile
 - In: Served
-- Depends on: Dev, The small project's page, What the commands say, What the scenarios check
+- Depends on: Dev, The small project's page, What the commands say, What the scenarios check, Builds and payloads written by hand, The port of trame dev
 
 ### A page exported
 
 Scenario · `PageExported` · **held**
 
 - Owner: trame
-- Parameters: { exported: commands.Export, project: std/engine.TheProject, kept: std/tooling.FilesKept, words: documents/page.PageWords, sample: scenarios.PageSample, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords }
+- Parameters: { exported: commands.Export, project: std/engine.TheProject, kept: std/tooling.FilesKept, words: documents/page.PageWords, sample: scenarios.PageSample, say: commands.CommandWords, exit: std/system.ExitStatus, checks: scenarios.ScenarioWords, written: scenarios.HandWritten }
 - Verifies: Export, The graph rendered for a page, The small project, served, Which project the scenarios compile, Where the small project is on GitHub
 - In: Served
-- Depends on: Export, The small project's page, What the commands say, What the scenarios check
+- Depends on: Export, The small project's page, What the commands say, What the scenarios check, Builds and payloads written by hand
 
 ### A payload of the graph
 

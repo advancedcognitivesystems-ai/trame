@@ -50,13 +50,40 @@ A new place of it starts with 1 record, where a binding seeds it.
 - Kept as: books
 - Serves: [Data described once](product.md#DataDescribedOnce)
 - Depends on: [Shelves](#Shelves)
-- Used by: [Documents kept in the preferences](scenarios.md#DocumentsKept), [PostgreSQL's statements](scenarios.md#PostgresStatements), [Records kept in SQL](scenarios.md#RecordsKept), [Records read by their fields, and removed](scenarios.md#RecordsReadByFields), [Records seeded](scenarios.md#RecordsSeeded)
+- Used by: [Documents kept in the preferences](scenarios.md#DocumentsKept), [Every kind of field](scenarios.md#EveryKindKept), [PostgreSQL's statements](scenarios.md#PostgresStatements), [Records kept in SQL](scenarios.md#RecordsKept), [Records read by their fields, and removed](scenarios.md#RecordsReadByFields), [Records seeded](scenarios.md#RecordsSeeded)
+- Used by: [A book catalogued](#Catalogued)
+
+<a id="Catalogued"></a>
+
+### A book catalogued
+
+`Catalogued` · `src/shelves.ts:35` · status: **held**
+
+An entity of the library's scenarios that holds a field of each kind: the book it is (a reference), since when, its tags, whether it is shown, a note it may have (data 0.9.0).
+
+5 fields, found by `book`.
+
+| Field | Type |
+|---|---|
+| `book` | the key of another entity in [A book](#Book) |
+| `since` | a calendar date |
+| `tags` | a list of a text |
+| `shown` | yes or no |
+| `note` | a text, optional |
+
+Version `2d9ed40f`; never deployed.
+
+- Owner: trame
+- Kept as: catalogued
+- Serves: [Data described once](product.md#DataDescribedOnce)
+- Depends on: [A book](#Book)
+- Used by: [Every kind of field](scenarios.md#EveryKindKept), [PostgreSQL's statements](scenarios.md#PostgresStatements), [Records seeded](scenarios.md#RecordsSeeded)
 
 <a id="Loan"></a>
 
 ### A loan
 
-`Loan` · `src/shelves.ts:35` · status: **held**
+`Loan` · `src/shelves.ts:48` · status: **held**
 
 An entity of the library's scenarios whose records are someone's: a book lent, and the reader it was lent to, who owns the loan (data 0.7.0).
 

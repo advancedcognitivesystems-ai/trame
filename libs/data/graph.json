@@ -15,9 +15,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 9 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: v === undefined (src/documents.ts:72, never the way at line 72), s.type === types.flag (src/documents.ts:75, never the way at line 75), s.type === types.date (src/documents.ts:76, never the way at line 76), values.isText(v) (src/documents.ts:76, never run), s.type === types.word (src/documents.ts:77, never the way not written), values.isText(v) (src/documents.ts:77, never the way not written), s.words (src/documents.ts:77, never the way at line 77), s.type === types.list (src/documents.ts:78, never run), Array.isArray(v) && s.of !== undefined (src/documents.ts:78, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "documents.DocumentForm",
@@ -72,9 +70,7 @@
         },
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: parsed === null || !values.isObject(parsed) || Array.isArray(parsed) (src/documents.ts:135, never the way at line 135), value === null || !values.isObject(value) || Array.isArray(value) (src/documents.ts:140, never the way at line 140)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "documents.Json",
@@ -104,9 +100,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: step.op === ops.drop (src/documents.ts:108, never the way at line 110), step.op === ops.add || (step.op === ops.fill && out[step.field] === undefined) (src/documents.ts:110, never run)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "obligations.DataKinds",
@@ -321,9 +315,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:22, never the way at line 22), model.key (src/code/tables.ts:27, never the way at line 27), s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:51, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "records.Records",
@@ -383,7 +375,7 @@
         "body": "(function)"
       },
       "diagnostics": [
-        "warning: 20 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: t === model.types.list (src/records.ts:208, never the way at line 208), t === model.types.flag (src/records.ts:209, never the way at line 209), v (src/records.ts:209, never run), values.isNumber(v) || values.isText(v) (src/records.ts:210, never the way at line 210), t === model.types.list && values.isText(v) (src/records.ts:217, never the way at line 217), t === model.types.flag (src/records.ts:218, never the way at line 218), v === counts.one (src/records.ts:218, never run), !owning (src/records.ts:230, never the way at line 230), values.isText(value) (src/records.ts:233, never the way at line 233), there (src/records.ts:248, never the way at line 248), held !== model.version (src/records.ts:252, never the way not written), !migration (src/records.ts:254, never the way at line 254), step.op === model.ops.add (src/records.ts:258, never the way not written), (step.op === model.ops.add || step.op === model.ops.fill) && step.value !== undefined (src/records.ts:259, never the way at line 260), held !== model.version (src/records.ts:264, never the way not written), !theirs(model, { ...read(model, row), ...(fields as Record<string, unknown>) }) (src/records.ts:294, never the way not written), conforms(model, value) (src/records.ts:302, never the way not written), !row || !theirs(model, read(model, row)) (src/records.ts:309, never the way not written), owner && owner.value === undefined (src/records.ts:316, never the way at line 316), values.isNumber(n) (src/records.ts:321, never the way at line 321)"
+        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isNumber(n) (src/records.ts:321, never the way at line 321)"
       ]
     },
     {
@@ -407,9 +399,7 @@
         "owner": "trame",
         "body": "(function)"
       },
-      "diagnostics": [
-        "warning: 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: model.seed (src/records.ts:119, never the way at line 119)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "records.SqlDatabase",
@@ -484,9 +474,7 @@
           "language": "typescript"
         }
       },
-      "diagnostics": [
-        "warning: 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:22, never the way at line 22), model.key (src/code/tables.ts:27, never the way at line 27), s.keptAs !== undefined && s.key !== undefined (src/code/tables.ts:51, never the way at line 51)"
-      ]
+      "diagnostics": []
     },
     {
       "id": "records.StartEmpty",
@@ -695,7 +683,7 @@
       "id": "scenarios.DataGiven",
       "kind": "decision",
       "title": "What the library's scenarios are given",
-      "source": "src/scenarios.ts:129",
+      "source": "src/scenarios.ts:143",
       "fields": {
         "owner": "trame",
         "value": {
@@ -773,6 +761,11 @@
               {
                 "op": "add",
                 "field": "lent"
+              },
+              {
+                "op": "fill",
+                "field": "pages",
+                "value": 1
               }
             ],
             "other": {
@@ -814,6 +807,97 @@
             "add": "ALTER TABLE books ADD COLUMN lent INTEGER",
             "exists": "SELECT table_name FROM information_schema.tables WHERE table_name = $1",
             "field": "pages"
+          },
+          "catalogued": {
+            "entry": {
+              "book": "Middlemarch",
+              "since": "2026-10-30",
+              "tags": [
+                "novel",
+                "english"
+              ],
+              "shown": true
+            },
+            "hidden": "Persuasion",
+            "wrong": [
+              {
+                "book": "Middlemarch",
+                "since": 30,
+                "tags": [],
+                "shown": true
+              },
+              {
+                "book": "Middlemarch",
+                "since": "the thirtieth",
+                "tags": [],
+                "shown": true
+              },
+              {
+                "book": "Middlemarch",
+                "since": "2026-10-30",
+                "tags": "novel",
+                "shown": true
+              },
+              {
+                "book": "Middlemarch",
+                "since": "2026-10-30",
+                "tags": [],
+                "shown": "yes"
+              }
+            ],
+            "badly": {
+              "word": "shelf",
+              "list": "tags",
+              "unknown": "anything"
+            }
+          },
+          "preferences": {
+            "kept": [
+              "null",
+              "[1]"
+            ],
+            "values": [
+              null,
+              [
+                1
+              ]
+            ]
+          },
+          "filled": {
+            "version": "a version without pages",
+            "value": {
+              "title": "Middlemarch",
+              "shelf": "read"
+            },
+            "steps": [
+              {
+                "op": "add",
+                "field": "lent",
+                "value": false
+              },
+              {
+                "op": "fill",
+                "field": "pages",
+                "value": 1
+              },
+              {
+                "op": "fill",
+                "field": "shelf",
+                "value": "reading"
+              }
+            ],
+            "result": {
+              "title": "Middlemarch",
+              "shelf": "read",
+              "pages": 1,
+              "lent": false
+            }
+          },
+          "tables": {
+            "before": "books_before",
+            "unknown": "books_unknown",
+            "version": "a version nobody deployed",
+            "nobody": "a caller without a person"
           }
         }
       },
@@ -823,7 +907,7 @@
       "id": "scenarios.DocumentsKept",
       "kind": "scenario",
       "title": "Documents kept in the preferences",
-      "source": "src/scenarios.ts:198",
+      "source": "src/scenarios.ts:241",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -866,6 +950,71 @@
       "diagnostics": []
     },
     {
+      "id": "scenarios.EveryKindKept",
+      "kind": "scenario",
+      "title": "Every kind of field",
+      "source": "src/scenarios.ts:459",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "deps": {
+          "conforms": "documents.Conforms",
+          "documents": "documents.Documents",
+          "preferences": "std/platform.PreferencesStore",
+          "form": "documents.DocumentForm",
+          "records": "records.Records",
+          "database": "records.SqlDatabase",
+          "dialect": "records.TableDialect",
+          "versions": "records.VersionsTable",
+          "catalogued": "shelves.Catalogued",
+          "book": "shelves.Book",
+          "given": "scenarios.DataGiven",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
+        },
+        "body": "(function)"
+      },
+      "result": [
+        {
+          "name": "A value with a reference, a date, a list of texts, a flag and no note keeps its description",
+          "status": "passed"
+        },
+        {
+          "name": "A date that is no text or no calendar date, a list that is no list, a flag that is no flag, a word that is no text, is refused",
+          "status": "passed"
+        },
+        {
+          "name": "A field described without its words, a list without what it holds, or a type nobody knows, keeps nothing",
+          "status": "passed"
+        },
+        {
+          "name": "Preferences that hold no document, or a document whose value is no object, are nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A field added takes its value; one filled takes it only where it has none",
+          "status": "passed"
+        },
+        {
+          "name": "A record of every kind of field is found as it was inserted: its list, its flag either way",
+          "status": "passed"
+        },
+        {
+          "name": "A record written with a value of no kind it keeps is found by nothing",
+          "status": "passed"
+        },
+        {
+          "name": "A table made before versions were kept is read as the first version, and left as it is when that is the version",
+          "status": "passed"
+        },
+        {
+          "name": "A table of a version nothing migrates from is not made ready",
+          "status": "passed"
+        }
+      ],
+      "diagnostics": []
+    },
+    {
       "id": "scenarios.InMemory",
       "kind": "binding",
       "title": "Documents, in memory",
@@ -881,7 +1030,7 @@
       "id": "scenarios.KeptAsAProductWould",
       "kind": "adr",
       "title": "The library's scenarios keep what they write as a product would",
-      "source": "src/scenarios.ts:323",
+      "source": "src/scenarios.ts:371",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -910,13 +1059,14 @@
       "id": "scenarios.PostgresStatements",
       "kind": "scenario",
       "title": "PostgreSQL's statements",
-      "source": "src/scenarios.ts:285",
+      "source": "src/scenarios.ts:328",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "postgres": "records.TableDialect",
           "book": "shelves.Book",
+          "catalogued": "shelves.Catalogued",
           "given": "scenarios.DataGiven",
           "checks": "scenarios.DataChecks"
         },
@@ -925,6 +1075,10 @@
       "result": [
         {
           "name": "PostgreSQL's statements name their parameters by position, type a number as double precision, and ask the information schema whether a table exists",
+          "status": "passed"
+        },
+        {
+          "name": "PostgreSQL's tables name what a reference refers to, and a record of an entity without a key is found by nothing it has",
           "status": "passed"
         }
       ],
@@ -944,7 +1098,7 @@
       "id": "scenarios.RecordsKept",
       "kind": "scenario",
       "title": "Records kept in SQL",
-      "source": "src/scenarios.ts:235",
+      "source": "src/scenarios.ts:278",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -992,7 +1146,7 @@
       "id": "scenarios.RecordsKeptToTheirOwner",
       "kind": "scenario",
       "title": "Each caller kept to their own records",
-      "source": "src/scenarios.ts:341",
+      "source": "src/scenarios.ts:389",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1014,6 +1168,18 @@
         {
           "name": "Within a scope that reaches every owner's records, and outside any scope, each record is found and counted",
           "status": "passed"
+        },
+        {
+          "name": "Within the scope of a caller without the identity an entity is owned by, nothing of it is found nor counted",
+          "status": "passed"
+        },
+        {
+          "name": "Within their scope, a person changes and removes their own records",
+          "status": "passed"
+        },
+        {
+          "name": "An entity that names no field its records are owned by is anyone's",
+          "status": "passed"
         }
       ],
       "diagnostics": []
@@ -1022,7 +1188,7 @@
       "id": "scenarios.RecordsReadByFields",
       "kind": "scenario",
       "title": "Records read by their fields, and removed",
-      "source": "src/scenarios.ts:375",
+      "source": "src/scenarios.ts:434",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -1051,20 +1217,26 @@
       "id": "scenarios.RecordsSeeded",
       "kind": "scenario",
       "title": "Records seeded",
-      "source": "src/scenarios.ts:305",
+      "source": "src/scenarios.ts:352",
       "status": "held",
       "fields": {
         "owner": "trame",
         "deps": {
           "records": "records.Records",
           "book": "shelves.Book",
-          "checks": "scenarios.DataChecks"
+          "catalogued": "shelves.Catalogued",
+          "checks": "scenarios.DataChecks",
+          "counts": "std/algebra.Counts"
         },
         "body": "(function)"
       },
       "result": [
         {
           "name": "Where a binding seeds it, a table created starts with the records its entity declares: each found, and counted",
+          "status": "passed"
+        },
+        {
+          "name": "An entity that declares no seed starts empty, even where tables are seeded",
           "status": "passed"
         }
       ],
@@ -1201,6 +1373,11 @@
             "obligation": "sdlc.FunctionsVerified"
           },
           {
+            "node": "scenarios.EveryKindKept",
+            "via": "documents.Conforms",
+            "obligation": "sdlc.FunctionsVerified"
+          },
+          {
             "node": "scenarios.RecordsKept",
             "via": "documents.Conforms",
             "obligation": "sdlc.FunctionsVerified"
@@ -1267,6 +1444,7 @@
           "scenarios.DataChecks",
           "scenarios.DataGiven",
           "scenarios.DocumentsKept",
+          "scenarios.EveryKindKept",
           "scenarios.InMemory",
           "scenarios.KeptAsAProductWould",
           "scenarios.PostgresForScenarios",
@@ -1292,6 +1470,7 @@
           "sdlc.RunnersWritten",
           "sdlc.VersionMode",
           "shelves.Book",
+          "shelves.Catalogued",
           "shelves.Loan",
           "shelves.Shelves",
           "sql.AddColumn",
@@ -1441,7 +1620,7 @@
       },
       "result": {
         "path": "src",
-        "code": "25af9624"
+        "code": "3841e04b"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -1529,10 +1708,83 @@
       "diagnostics": []
     },
     {
+      "id": "shelves.Catalogued",
+      "kind": "entity",
+      "title": "A book catalogued",
+      "source": "src/shelves.ts:35",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "fields": {
+          "book": {
+            "type": "reference",
+            "entity": "shelves.Book"
+          },
+          "since": {
+            "type": "date"
+          },
+          "tags": {
+            "type": "list",
+            "of": {
+              "type": "text"
+            }
+          },
+          "shown": {
+            "type": "flag"
+          },
+          "note": {
+            "type": "optional",
+            "of": {
+              "type": "text"
+            }
+          }
+        },
+        "key": "book",
+        "keptAs": "catalogued"
+      },
+      "result": {
+        "deployed": {
+          "fields": {
+            "book": {
+              "type": "reference",
+              "entity": "shelves.Book",
+              "keptAs": "books",
+              "key": "title"
+            },
+            "since": {
+              "type": "date"
+            },
+            "tags": {
+              "type": "list",
+              "of": {
+                "type": "text"
+              }
+            },
+            "shown": {
+              "type": "flag"
+            },
+            "note": {
+              "type": "optional",
+              "of": {
+                "type": "text"
+              }
+            }
+          },
+          "key": "book"
+        },
+        "version": "2d9ed40f",
+        "first": "2d9ed40f",
+        "migrations": [],
+        "undecided": [],
+        "kept": []
+      },
+      "diagnostics": []
+    },
+    {
       "id": "shelves.Loan",
       "kind": "entity",
       "title": "A loan",
-      "source": "src/shelves.ts:35",
+      "source": "src/shelves.ts:48",
       "status": "held",
       "fields": {
         "owner": "trame",
@@ -3279,6 +3531,101 @@
       "kind": "deps"
     },
     {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Conforms",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Migrate",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.DocumentsInPreferences",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.RecordsInSql",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.SqliteTables",
+      "kind": "verifies"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "scenarios.Test",
+      "kind": "env"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Conforms",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.Documents",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "std/platform.PreferencesStore",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "documents.DocumentForm",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.Records",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.SqlDatabase",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.TableDialect",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "records.VersionsTable",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "shelves.Catalogued",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "shelves.Book",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "scenarios.DataGiven",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "scenarios.DataChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.EveryKindKept",
+      "to": "std/algebra.Counts",
+      "kind": "deps"
+    },
+    {
       "from": "scenarios.InMemory",
       "to": "std/platform.MemoryPreferences",
       "kind": "chooses"
@@ -3386,6 +3733,11 @@
     {
       "from": "scenarios.PostgresStatements",
       "to": "shelves.Book",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.PostgresStatements",
+      "to": "shelves.Catalogued",
       "kind": "deps"
     },
     {
@@ -3580,7 +3932,17 @@
     },
     {
       "from": "scenarios.RecordsSeeded",
+      "to": "shelves.Catalogued",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsSeeded",
       "to": "scenarios.DataChecks",
+      "kind": "deps"
+    },
+    {
+      "from": "scenarios.RecordsSeeded",
+      "to": "std/algebra.Counts",
       "kind": "deps"
     },
     {
@@ -3760,6 +4122,11 @@
     },
     {
       "from": "shelves.Book",
+      "to": "product.DataDescribedOnce",
+      "kind": "serves"
+    },
+    {
+      "from": "shelves.Catalogued",
       "to": "product.DataDescribedOnce",
       "kind": "serves"
     },
@@ -4226,6 +4593,12 @@
     {
       "from": "shelves.Book",
       "to": "shelves.Shelves",
+      "kind": "uses",
+      "inferred": true
+    },
+    {
+      "from": "shelves.Catalogued",
+      "to": "shelves.Book",
       "kind": "uses",
       "inferred": true
     }

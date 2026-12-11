@@ -4,7 +4,7 @@
 
 | Owner | To decide or settle | Errors | To watch | Owns |
 |---|---|---|---|---|
-| trame | 0 | 0 | 3 | 122 |
+| trame | 0 | 0 | 3 | 132 |
 
 <a id="trame"></a>
 
@@ -85,6 +85,8 @@
 | [Accounts identify their people](scenarios.md#AccountsIdentifyTheirPeople) | Scenario | **held** |
 | [Accounts on a database in memory](scenarios.md#AccountsInMemory) | Technical choice | **held** |
 | [The attributes the scenarios keep](scenarios.md#AttributesOfTheScenarios) | Technical choice | **held** |
+| [The provider of the scenarios, for its people alone](scenarios.md#BareProvider) | Function | **held** |
+| [A model as a product might read it](scenarios.md#BrokenModel) | Decision |  |
 | [Deny overrides, played](scenarios.md#CombinedDenyOverrides) | Scenario | **held** |
 | [Deny unless permit, played](scenarios.md#CombinedDenyUnlessPermit) | Scenario | **held** |
 | [First applicable, played](scenarios.md#CombinedFirstApplicable) | Scenario | **held** |
@@ -100,15 +102,23 @@
 | [Hashed and drawn for real](scenarios.md#HashedForReal) | Technical choice | **held** |
 | [The provider's keys, in memory](scenarios.md#KeysInMemory) | Function | **held** |
 | [Judged as the language says](scenarios.md#LanguageJudgment) | Technical choice | **held** |
+| [A model read from its JSON](scenarios.md#ModelFromJson) | Environment |  |
+| [The model read from its JSON](scenarios.md#ModelOfItsJson) | Function | **held** |
+| [The model read from its JSON, where it is played](scenarios.md#ModelReadFromJson) | Technical choice | **held** |
+| [Relations of a model read from its JSON](scenarios.md#ModelWithoutItsParts) | Scenario | **held** |
 | [Permit overrides](scenarios.md#PermitFirst) | Environment |  |
 | [Each algorithm where it is played](scenarios.md#PermitOverridesPlayed) | Technical choice | **held** |
 | [Permit unless deny](scenarios.md#PermittedUnlessDenied) | Environment |  |
 | [Permit unless deny, where it is played](scenarios.md#PermitUnlessDenyPlayed) | Technical choice | **held** |
 | [Played on what a product runs](scenarios.md#PlayedAsAProductRuns) | Architecture decision | **held** |
+| [Each way of trusting the provider where it is played](scenarios.md#ProviderAsSampled) | Technical choice | **held** |
+| [The provider for its people alone, where it is played](scenarios.md#ProviderForItsPeople) | Technical choice | **held** |
+| [A provider identifies its people alone](scenarios.md#ProviderGivesThePersonAlone) | Scenario | **held** |
 | [A provider identifies its people](scenarios.md#ProviderIdentifiesItsPeople) | Scenario | **held** |
 | [A provider in memory](scenarios.md#ProviderInMemory) | Technical choice | **held** |
 | [A provider's sample](scenarios.md#ProviderSample) | Decision |  |
 | [A provider](scenarios.md#ProviderTest) | Environment |  |
+| [A provider trusted for its people alone](scenarios.md#ProviderUnroled) | Environment |  |
 | [Relations of the scenarios](scenarios.md#RelationSamples) | Decision |  |
 | [Relations follow the model](scenarios.md#RelationsFollowTheModel) | Scenario | **held** |
 | [The root account made at a deployment](scenarios.md#RootAccountPrepared) | Scenario | **held** |
@@ -147,11 +157,4 @@
 
 | Severity | Code | What | Where | Owner | Consequence |
 |---|---|---|---|---|---|
-| warning | `branch-untested` | 4 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: session (src/code/accounts-as-records.ts:46, never the way not written), !had?.includes(role) (src/code/accounts-as-records.ts:50, never the way not written), had (src/code/accounts-as-records.ts:50, never the way not written), had?.includes(role) (src/code/accounts-as-records.ts:54, never the way not written) | [Accounts as records](accounts.md#AccountsAsRecords) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12), name !== s.name \|\| salt === undefined \|\| hash === undefined (src/code/scrypt-passwords.ts:21, never the way at line 21), key.length === expected.length (src/code/scrypt-passwords.ts:24, never the way not written) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | to be assigned |  |
-| warning | `branch-untested` | 2 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: permits (src/admission.ts:60, never the way at line 60), !asked.carries.every((identity) => caller[identity] !== undefined) (src/admission.ts:70, never the way at line 70) | [Admitted by identity and roles](admission.md#AdmittedByRoles) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: errorD (src/combining.ts:64, never the way at line 64) | [Deny overrides](combining.md#DenyOverrides) | to be assigned |  |
-| warning | `branch-untested` | 3 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: decisions.includes(xacml.indeterminateDP) \|\| (errorP && (errorD \|\| denied)) (src/combining.ts:85, never the way at line 85), denied (src/combining.ts:87, never the way at line 87), errorD (src/combining.ts:88, never the way at line 88) | [Permit overrides](combining.md#PermitOverrides) | to be assigned |  |
-| warning | `branch-untested` | 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(said) (src/code/by-provider.ts:17, never the way at line 17), !header \|\| !claims \|\| header[jwt.algorithm] !== jwt.rs256 (src/code/by-provider.ts:30, never the way at line 30), values.isText(claims[jwt.audience]) (src/code/by-provider.ts:36, never the way at line 36), Array.isArray(claims[jwt.audience]) (src/code/by-provider.ts:36, never run), (starts !== undefined && starts > now) \|\| !values.isText(person) (src/code/by-provider.ts:42, never the way at line 42), settings.roles === undefined (src/code/by-provider.ts:43, never the way at line 43), settings.attributes (src/code/by-provider.ts:47, never the way at line 47), Array.isArray(roles) (src/code/by-provider.ts:51, never the way at line 51) | [Identified by the provider](provider.md#ByProvider) | to be assigned |  |
-| warning | `branch-untested` | 8 branches the scenarios and the rules' cases do not run each way: play the case that takes the way left: values.isObject(part) (src/relations.ts:140, never the way at line 140), Array.isArray(listed) (src/relations.ts:149, never the way at line 149), depth > fga.depth (src/relations.ts:153, never the way at line 153), made (src/relations.ts:155, never the way at line 155), !tupleset \|\| !then (src/relations.ts:175, never the way at line 175), difference (src/relations.ts:190, never the way not written), (await holds(difference[fga.base], user, relation, object, next)) (src/relations.ts:191, never the way not written), !(await records.find(relationships, tuple)) (src/relations.ts:199, never the way not written) | [Relations checked here](relations.md#RelationsHere) | to be assigned |  |
-| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: caller.person === data.person (src/scenarios.ts:108, never the way at line 108) | [What the scenarios keep of their people](scenarios.md#ScenarioAttributes) | to be assigned |  |
+| warning | `branch-untested` | 1 branch the scenarios and the rules' cases do not run each way: play the case that takes the way left: error (src/code/scrypt-passwords.ts:12, never the way at line 12) | [Scrypt in Node.js](accounts.md#ScryptPasswords) | to be assigned |  |
