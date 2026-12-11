@@ -101,6 +101,13 @@ Requirement · `Identified` · **held**
 - Owner: trame
 - Refines: Rules applied, not written again
 
+### Whether a project publishes a part
+
+Requirement · `PartPublished` · **held**
+
+- Owner: trame
+- Refines: Rules applied, not written again
+
 ### The artefacts a shipment ships were shipped first by those that precede it
 
 Requirement · `Preceded` · **held**
@@ -113,7 +120,9 @@ Requirement · `Preceded` · **held**
 Requirement · `Published` · **held**
 
 - Owner: trame
+- Parameters: { publishes: (rule) }
 - Refines: Rules applied, not written again
+- Depends on: Whether a project publishes a part
 
 ### The data a shipment carries is reviewed
 
@@ -180,6 +189,13 @@ Acceptance criteria · `IdentifiedCriteria` · **held**
 
 - Owner: trame
 - Accepts: Who calls a shipment's programs is identified
+
+### Criteria of the parts a project publishes
+
+Acceptance criteria · `PartPublishedCriteria` · **held**
+
+- Owner: trame
+- Accepts: Whether a project publishes a part
 
 ### Criteria of the stages
 

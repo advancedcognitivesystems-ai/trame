@@ -70,3 +70,16 @@ export const R0_5_0 = release({
   language: "shared",
   serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
 })
+
+/**
+ * Version 0.6.0
+ */
+export const R0_6_0 = release({
+  owner: "trame",
+  version: "0.6.0",
+  date: "2026-12-11",
+  what: "A project chooses the parts it publishes: Published takes them by kind, PartPublished says whether a part is one",
+  fingerprint: "311a800b523f10f5",
+  language: "shared",
+  serves: [EffectsSaidOnce, EvidenceHolds, JudgedAsAProjectWants, SharedRules, VersionsThatHold],
+})

@@ -175,6 +175,7 @@ A version of the judgment, for the projects that import it: shipped by trame rel
 | [The decisions a shipment applies hold](obligations.md#Applied) | **held** | [Its requirements held](#RequirementsServed) |
 | [The artefacts a shipment ships are checked](obligations.md#Checked) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [Who calls a shipment's programs is identified](obligations.md#Identified) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
+| [Whether a project publishes a part](obligations.md#PartPublished) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [The artefacts a shipment ships were shipped first by those that precede it](obligations.md#Preceded) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [What people decided is published](obligations.md#Published) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |
 | [The data a shipment carries is reviewed](obligations.md#Reviewed) | **held** | [Its requirements held](#RequirementsServed), for [The decisions a shipment applies hold](obligations.md#Applied) |

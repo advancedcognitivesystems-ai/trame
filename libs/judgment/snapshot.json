@@ -593,6 +593,26 @@
       }
     },
     {
+      "id": "obligations.PartPublished",
+      "kind": "requirement",
+      "title": "Whether a project publishes a part",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "body": "(function)"
+      }
+    },
+    {
+      "id": "obligations.PartPublishedCriteria",
+      "kind": "acceptance",
+      "title": "Criteria of the parts a project publishes",
+      "status": "held",
+      "fields": {
+        "owner": "trame",
+        "criteria": "(function)"
+      }
+    },
+    {
       "id": "obligations.Preceded",
       "kind": "requirement",
       "title": "The artefacts a shipment ships were shipped first by those that precede it",
@@ -619,6 +639,9 @@
       "status": "held",
       "fields": {
         "owner": "trame",
+        "deps": {
+          "publishes": "(function)"
+        },
         "body": "(function)"
       }
     },
@@ -1472,6 +1495,16 @@
       "kind": "accepts"
     },
     {
+      "from": "obligations.PartPublished",
+      "to": "product.SharedRules",
+      "kind": "refines"
+    },
+    {
+      "from": "obligations.PartPublishedCriteria",
+      "to": "obligations.PartPublished",
+      "kind": "accepts"
+    },
+    {
       "from": "obligations.Preceded",
       "to": "product.SharedRules",
       "kind": "refines"
@@ -1485,6 +1518,11 @@
       "from": "obligations.Published",
       "to": "product.SharedRules",
       "kind": "refines"
+    },
+    {
+      "from": "obligations.Published",
+      "to": "obligations.PartPublished",
+      "kind": "deps"
     },
     {
       "from": "obligations.PublishedCriteria",
