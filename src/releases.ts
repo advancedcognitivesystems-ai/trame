@@ -2436,3 +2436,19 @@ export const G163 = release({
   archive: "21c2da2863f33039",
   assembledBy: G162,
 })
+
+/**
+ * Generation 164
+ */
+export const G164 = release({
+  owner: "trame",
+  component: TrameCli,
+  version: "g164",
+  date: "2026-12-11",
+  what: "a rule's cases measured, a scenario that decides for itself",
+  fingerprint: "3e5ae527f4ae0460",
+  language: "shared",
+  archive: "b942966070e3c109",
+  differences: "differences.diff",
+  assembledBy: G163,
+})

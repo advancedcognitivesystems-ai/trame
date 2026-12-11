@@ -4,7 +4,7 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3f1dabfc",
+    "fingerprint": "08bb201b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -236,7 +236,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0cac7ccc40d937607fdd0a7e725496eb766a9455153075747a54586623663b2b"
+    "seal": "2c2e446ad35dd77cc1fd0d1526fd76ea94b8426527606c8a2a87f3c8cb123f4d"
   },
   {
     "node": "branches.TwoWays",
@@ -265,22 +265,20 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "92883629",
+    "fingerprint": "3881bc6b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.DoctorAsks",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.LibraryReleased",
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 5,
     "ran": [
@@ -368,14 +366,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ab67693e1d8ddf5417d00396aa8b6b95cdde469073defd0f4006d98d62624415"
+    "seal": "da19b5ff9b672d9bcb4c8b636aef7034f24ae253678e4da361ad1889c538b7b6"
   },
   {
     "node": "commands.Advance",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "144eae7d",
+    "fingerprint": "2d561c06",
     "scenarios": [
       "command-scenarios.AdvanceInMemory"
     ],
@@ -809,38 +807,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "95424d7d2c95fb73462f503cda81a20b273308f7cb6f9ccb94b28bd7a906eed5"
+    "seal": "36ef05127ed563ad31d535c0b36c88fdc6ca398d9b40d4962a452dc8aad651cf"
   },
   {
     "node": "commands.Amend",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "6ca5fa3c",
+    "fingerprint": "322db0ba",
     "scenarios": [
-      "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "command-scenarios.ValueAmended"
     ],
     "value": 7,
     "ran": [
@@ -895,38 +871,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3aaab78a0682b3bba55249c7693829c93ad65d235e47af1b279b3e3057ccee58"
+    "seal": "bd56631ef06043295af43b52b85c56c19cccd20c77247971147fcfccbed7b364"
   },
   {
     "node": "commands.Amending",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "86506ac0",
+    "fingerprint": "b617d7c6",
     "scenarios": [
-      "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "command-scenarios.ValueAmended"
     ],
     "value": 16,
     "ran": [
@@ -1094,14 +1048,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "31f75439d3edee50528a2e56cd0852431c4e3b1ba12b46fb56aaa39f82751b8e"
+    "seal": "c46ad1f22263b1cb3aad1f487601c25051672cf20c7ad3e7eb70086123cb108a"
   },
   {
     "node": "commands.Assembler",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "5ec8f78b",
+    "fingerprint": "79601fc3",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -1111,10 +1065,10 @@
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 4,
     "ran": [
@@ -1232,14 +1186,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "17ebc6ceb279a4c9e6ce7ce9fd0aaafd6862485bb6d1393636b656f1fd47b7d6"
+    "seal": "05245bcc2811bdfb18b29396760a62adc4e50b55196169d55d3e59b4b2ad293d"
   },
   {
     "node": "commands.Audit",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "64caa8a0",
+    "fingerprint": "04fa594e",
     "scenarios": [
       "command-scenarios.PackagesAudited",
       "command-scenarios.PackagesUpgraded",
@@ -1332,19 +1286,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9ef98fb8837b38d94b437546892be9aab0f2236880c5d6adf3fc6fb5c604bb1a"
+    "seal": "1ae18ea222baac6eaa80e8ad97eec540f06d11f6d8bb6263185815e24e9d1dfd"
   },
   {
     "node": "commands.CommandOrView",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "47fb0068",
+    "fingerprint": "0e980576",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun",
-      "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectRepaired"
     ],
     "value": 6,
     "ran": [
@@ -1456,20 +1409,21 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0cb99ebe050816fa0a139a9d56ef59fee920b59ebd224df35f8243c54b6f8f9c"
+    "seal": "5049482b6a42ac520c3cc930d9adcd6afc3ff5b1e14a9ecc3268722c08b6afef"
   },
   {
     "node": "commands.Deliver",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f459ad1f",
+    "fingerprint": "d7e0cea1",
     "scenarios": [
       "command-scenarios.PageDelivered",
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 8,
     "ran": [
@@ -1558,14 +1512,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e08205c3d8a332b871b5566db56f9a909c2c6a8fe5d0d12d23eea81d7b617f9d"
+    "seal": "11bffedb059435bda3339cba71eca4237ba652b0edb3172088c69e029230ba78"
   },
   {
     "node": "commands.Doctor",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f5d6a70f",
+    "fingerprint": "ba9c6786",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -1608,7 +1562,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "2184d507d08ee062b1c4641923d361fbd964539a9566098bf55588edafad4c02"
+    "seal": "0ce5be2f2e70f7e0ac956f65074f698dba6bf54f8a2746f12274d2453b83eb9e"
   },
   {
     "node": "commands.EvidenceBringing",
@@ -1677,13 +1631,14 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d76a608a",
+    "fingerprint": "665dde6b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 14,
     "ran": [
@@ -1923,42 +1878,43 @@
       }
     ],
     "signature": "attribution",
-    "seal": "42ad4de022787241503494be1c528b056ab717fa06a8d9d1d731c82efa0d7f54"
+    "seal": "8d88f4b7accb02e4e06118877bc301c66f63ed75b30e74a2e4b087f883c0b362"
   },
   {
     "node": "commands.EvidenceSealing",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "6f5a40e2",
+    "fingerprint": "f5ad6d21",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.LibraryReleased",
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
-    "value": 1,
+    "value": 3,
     "ran": [
       {
         "line": 33,
         "column": 13,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          34
+        ]
       },
       {
         "line": 33,
         "column": 47,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          34
+        ]
       },
       {
         "line": 38,
@@ -1993,7 +1949,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "af045ed9b28d7c09a89eaf65fd7e197aea375a9e7e89c1e4349b7946428a0e06"
+    "seal": "8f68f6d10a42042d9f97dcef39d1c6de382f189355e9b87e822ac4b24205310d"
   },
   {
     "node": "commands.ExampleRewriting",
@@ -2078,7 +2034,7 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "0f3e11fc",
+    "fingerprint": "833941c4",
     "scenarios": [
       "command-scenarios.ExamplesMet"
     ],
@@ -2156,19 +2112,18 @@
       }
     ],
     "signature": "attribution",
-    "seal": "f5c2c5990e5428d12539e79744c50072d58eba5409414bc4f0be0bc6b0698459"
+    "seal": "66b212a95beb67ab6335a2dbc81f89a1efedbbf8c7c6c7c5847e8dd88b3f946a"
   },
   {
     "node": "commands.Help",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "15d703ae",
+    "fingerprint": "ca956ef0",
     "scenarios": [
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.ProjectCommandRun",
-      "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectRepaired"
     ],
     "value": 6,
     "ran": [
@@ -2222,14 +2177,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "392337837a7ae9e9fae0df497f36da4ab023d1dd1f8fc5afcb8d83e896b53b09"
+    "seal": "1d179776ab9033ca794cb914eff7b5c96c008c32335ebddb9605438a7b8b0a4a"
   },
   {
     "node": "commands.Init",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "487a882b",
+    "fingerprint": "e4cde5de",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -2392,19 +2347,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9d6bf0e2706555ab755f63f77f88d1a17aba1ff4e05efd4a3e6417cc6bacfb32"
+    "seal": "531298cfed9cf30a27b171a7d2284d63ac48d0bfd8f3b115a418e94af7ff0a76"
   },
   {
     "node": "commands.Measure",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "68e64cb6",
+    "fingerprint": "8066e478",
     "scenarios": [
-      "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt"
+      "command-scenarios.MeasuredOnDemand"
     ],
     "value": 0,
     "ran": [
@@ -2416,14 +2368,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "462658b0647ceadea2cd677ac99ceaa8aed12220b40eeecc5eae88a28bb562e3"
+    "seal": "d6e9ea9c2a5282b3d0dcfbaead07db9efe34265a59317400ae0b55ff76314c6a"
   },
   {
     "node": "commands.Preparation",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "db0193c7",
+    "fingerprint": "a250f3e6",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -2453,28 +2405,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -2488,7 +2418,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 14,
     "ran": [
@@ -2837,19 +2786,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7a3073d0e83d0b4191b2874273db7ea255efe84b61879bcfa693909e9a8b561e"
+    "seal": "13ac0adc111b7a7edcff42f0ec9fc930b8646e19d2591e4dec2a614d9d13b47a"
   },
   {
     "node": "commands.ProjectActs",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3aa9fc1c",
+    "fingerprint": "70de91d2",
     "scenarios": [
-      "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt"
+      "command-scenarios.MeasuredOnDemand"
     ],
     "value": 4,
     "ran": [
@@ -2889,14 +2835,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "baf60ec160d9b9117f81c0aa0f7568616559f57c73f0d040e116c5a445ddb48c"
+    "seal": "13377aba143b90d8ee72a30d56d8921af907bf1ee2f11fcee114a4d18c4125b2"
   },
   {
     "node": "commands.ProjectCommands",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "8ba36a95",
+    "fingerprint": "41e3eb5d",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -2910,13 +2856,13 @@
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.LibraryReleased",
       "command-scenarios.ManifestWritten",
+      "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
       "command-scenarios.PackagesUpgraded",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.ShipmentsRun",
-      "command-scenarios.StagesShipped",
       "scenarios.GraphLikeBefore"
     ],
     "value": 1,
@@ -2996,22 +2942,22 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4865dbc37e77cd8dc77904ccb5881c85f0ad4a31eefccc858466845b7fc86170"
+    "seal": "eea9dfa4813102174fdefd75628e5601ba09c0d4872c15bc175d9fd2157f5ad3"
   },
   {
     "node": "commands.ProjectPage",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "bea210aa",
+    "fingerprint": "aa31e853",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 7,
     "ran": [
@@ -3080,14 +3026,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "994011e33d34036fee1a0b3fd073e886dcd60079a8b6b7c63ff502aab608a1ce"
+    "seal": "3aa1f6b3b91328ef3a11ec95bef6e5c5f661e4c056119eeb55dc5b2d5c2ef0c1"
   },
   {
     "node": "commands.Publish",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "69feed86",
+    "fingerprint": "b6a980c0",
     "scenarios": [
       "command-scenarios.DeclarationsPublished",
       "command-scenarios.PublishedValueChanged",
@@ -3128,20 +3074,21 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8561e266f57678c74e52d6a7077f547240915c41a487ff597b630f87cbb7a38f"
+    "seal": "de399aa4f97e09e01170ddf63b538f9f09de813d1235839cdf087983c3572e05"
   },
   {
     "node": "commands.RecordEvidence",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "fb2ffcba",
+    "fingerprint": "24c8eb5b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceForSomeone",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 0,
     "ran": [
@@ -3195,14 +3142,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "18d800219d2623fe8bbfde3e25df1052d385900ffcc1088055b1ff40d53e0b1e"
+    "seal": "4dfc15366e96c3ee43766f68285f898ea2000139a4045a17c8ea4e71b2cd03c0"
   },
   {
     "node": "commands.ReferencesModule",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "df5a58be",
+    "fingerprint": "e11adce0",
     "scenarios": [
       "command-scenarios.ProjectStarted"
     ],
@@ -3243,14 +3190,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3dad422757004b5129ddc3957965776b19ad4f75b4451a150be45c5255ed9714"
+    "seal": "e15b7b3162bcdfccbfa85351eaa9b57d171288a9c3833b8db5b8151871d72bd4"
   },
   {
     "node": "commands.Registry",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "9439ce75",
+    "fingerprint": "3f33f5d4",
     "scenarios": [
       "command-scenarios.RegistryFilled"
     ],
@@ -3292,14 +3239,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a6d75599b25d10801a9d8387b6aed3a401612a35a14b88833be749c4da5d72b5"
+    "seal": "f6a645fb34986226b0239ddd63189e8d32ef8739b07d1808002f23acdb040c8d"
   },
   {
     "node": "commands.Release",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c2526bbb",
+    "fingerprint": "1515f1bc",
     "scenarios": [
       "command-scenarios.LibraryReleased"
     ],
@@ -3415,18 +3362,17 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fddd4e050af0ab3a4b15ab121c6441e780782c233560f4b3724e8d501ee96cba"
+    "seal": "be8c8b72a55f58c687156d16ae9729139d184bb2a98a3a31c3c03ad8bf4f38ab"
   },
   {
     "node": "commands.RenderView",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "97303477",
+    "fingerprint": "6899d49c",
     "scenarios": [
       "command-scenarios.ProjectCommandRun",
-      "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted"
+      "command-scenarios.ProjectRepaired"
     ],
     "value": 3,
     "ran": [
@@ -3465,14 +3411,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a267d9d44737d567c22256f0568ae6109eb04679220ffc6c08065a5a7464910a"
+    "seal": "119be8316239803ec0b4631bc8c1fad917478adebf4a03be5fa768e6f8a7b57e"
   },
   {
     "node": "commands.Run",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "164cc0a1",
+    "fingerprint": "1af7ad6e",
     "scenarios": [
       "command-scenarios.ComponentRun"
     ],
@@ -3488,21 +3434,22 @@
       }
     ],
     "signature": "attribution",
-    "seal": "fca017ebd2ef592c716f5b7a9f74a429433b7be2e02782574a8809b46a708b73"
+    "seal": "b45b6a762f77ecd3fbca9275cd9acb2431329dace215dacbec0baf221fdc6d54"
   },
   {
     "node": "commands.Ship",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "68f12a48",
+    "fingerprint": "7ff09562",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
-    "value": 27,
+    "value": 28,
     "ran": [
       {
         "line": 93,
@@ -3513,8 +3460,10 @@
       {
         "line": 96,
         "column": 46,
-        "run": "both",
-        "left": []
+        "run": "one-way",
+        "left": [
+          97
+        ]
       },
       {
         "line": 97,
@@ -3923,14 +3872,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3c9dc90e78e2eae988cccc7a39504cbe1c0d6811f929509084188eb45e15627d"
+    "seal": "6577be97726cbce40901d43da2f47adda6bef52984fe00488a43b54a294cf609"
   },
   {
     "node": "commands.Taking",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "63e8f6bf",
+    "fingerprint": "cda51c6a",
     "scenarios": [
       "command-scenarios.ProjectRepaired",
       "command-scenarios.ProjectStarted"
@@ -4138,14 +4087,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ed41022e6a19a553d4b2039becf87a9ffe69ad4c5cab0d3de196b5dd491fc3af"
+    "seal": "cff65a5ce51a74f671729fa1c00aad96f6c8282c513307d4cab5dd2f12764a30"
   },
   {
     "node": "commands.TestKinds",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "15a7bc1a",
+    "fingerprint": "c32dfb6f",
     "scenarios": [
       "command-scenarios.LawsTested"
     ],
@@ -4177,14 +4126,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "dfae40b9b3de64d6f344ec7c706a671e210f67de9b9cacec3c79fc7ddf49c348"
+    "seal": "2b49b45d82c599090222c409ecfb8d5879fe19580bff19302570cf57e341e0f3"
   },
   {
     "node": "commands.Upgrade",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "6f8a1d06",
+    "fingerprint": "362fd656",
     "scenarios": [
       "command-scenarios.PackagesUpgraded",
       "command-scenarios.PageAsTheProjectAssemblesIt"
@@ -4279,14 +4228,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "10b7adc97c74f480bf88fee1c21c59b8286ef72dfcb4051e0f85fced9efd54be"
+    "seal": "2b13545a9e89a867326094266e9cf39dd639ae1b7177cf83a7917a7d73732234"
   },
   {
     "node": "commands.WriteManifest",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "27b59836",
+    "fingerprint": "aa9d4afc",
     "scenarios": [
       "command-scenarios.ManifestWritten"
     ],
@@ -4479,21 +4428,22 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5abcb0a0082b1f817705f4c74b6ecfe22c6d3547d4742f213a26c9ae1f09f68b"
+    "seal": "d4589519df9c1d346ad9e26ebf9709cf7bb039a43ecba9c7207829103a2bd830"
   },
   {
     "node": "delivery.NamesLed",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "69456704",
+    "fingerprint": "a3c9d955",
     "scenarios": [
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.PageDelivered",
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 0,
     "ran": [
@@ -4505,14 +4455,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "64dad118964b33bd2c9cb568b0221d6ec452eb2bdb7905ab2451df2907a9c72b"
+    "seal": "4276c88988e02ca59a2824fa5110de3799026462f576d9122bfbf052f6db4010"
   },
   {
     "node": "doctor.Asking",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1f791885",
+    "fingerprint": "decdf58c",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4528,14 +4478,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "bd41f0556e16ecae231d897b4c7011695cb1f20c5143a7659cd7acc999d2ac66"
+    "seal": "408a8995d38a843a74d0839c89b7c78a60fab1c94a205987aedf2c5fb795549e"
   },
   {
     "node": "doctor.InstallerAnswers",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "80ea8301",
+    "fingerprint": "0c772888",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4550,14 +4500,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "4cfc34862a288df9d76e43ade163a98f1b891a1430cf75f8dff631007c117a7a"
+    "seal": "455699e6c37cfd65a886322aed444f18afd8c6c8c33cbc86f5ff7b6e12e044e2"
   },
   {
     "node": "doctor.ProgramsAnswer",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "79728729",
+    "fingerprint": "5d608aa0",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4571,14 +4521,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "193fd4280b161abcbb2444103c0ff5e097248683a98767edb255e94ce055292c"
+    "seal": "27f3b95f6f32702f854283474e89cafd7b05786d8a46da55a10dba2f5c192fcf"
   },
   {
     "node": "doctor.RunsAnswer",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "e8de8ef3",
+    "fingerprint": "1182b75a",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4593,14 +4543,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8de7aefe84fb4165a17193b50a03d195a7aeb119440bf4dbf8cb799f49215317"
+    "seal": "6a4b5191fdef84d522a4526df30a014f90ee476e9a0c1b3e1bd5e937c57d085c"
   },
   {
     "node": "doctor.TreesAnswer",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a6897315",
+    "fingerprint": "a09d787c",
     "scenarios": [
       "command-scenarios.DoctorAsks"
     ],
@@ -4615,14 +4565,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ca1d875f84664f5f11a9ebf87046c0cda495d33b7d2ddbaf9d191ef581970e67"
+    "seal": "9c01706abf84489e66867e021126da2c489323f49e9ced3631657c5719c94183"
   },
   {
     "node": "documents.VisibleText",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "599464dc",
+    "fingerprint": "d93248ab",
     "scenarios": [
       "scenarios.DocumentWords",
       "scenarios.EngineReckons",
@@ -4676,14 +4626,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "68aafc40c72ff85071f3d2bf6d9bdc8d356104bf15cf3e98298291ce6ac3175a"
+    "seal": "a49372230655600b386f20da1f407735b7ee693fe4383b3831d9042eb0647d4c"
   },
   {
     "node": "engine.Assembly",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d7d881fa",
+    "fingerprint": "a6ffd8fd",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -4693,10 +4643,10 @@
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
       "scenarios.GuardsBuiltWithTheEntry",
@@ -4711,7 +4661,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 10,
     "ran": [
@@ -5053,14 +5022,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6be9077faaf93e35e846d552c33113cae97225bb28933ce3db57131e24bf1452"
+    "seal": "933cc1514e028100889978419634883ac83312b713ce2d9a9411c46128a09a75"
   },
   {
     "node": "engine.CompilationApi",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "2679f0a5",
+    "fingerprint": "3047704f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -5089,28 +5058,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -5124,7 +5071,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 33,
     "ran": [
@@ -5870,14 +5836,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "38273b3f3a8cf0212c25149dca6675342309396d60a184c8b941cca74cf88b89"
+    "seal": "e8b46e4efdffbc8a6df8a46e8c19621120789d742084bc75cb68805e22e805f7"
   },
   {
     "node": "engine.Compiler",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "785fc282",
+    "fingerprint": "1fb77a05",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8042,14 +8008,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "8a2856e8a2c82bf969f4e92da7ea7c2bb19a6cae5dd3a34a87adc10d5b48899c"
+    "seal": "fd812e80121eb7301f635bc9da4a9b330bae7ca533ec5f63252246d3c5518c4b"
   },
   {
     "node": "engine.Cycles",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "2d35929f",
+    "fingerprint": "80e06131",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8088,7 +8054,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cebd3e8b0c603fad766c479baa67d36cade0d0ba0ba4ddf5a5bb96d17af5c35a"
+    "seal": "e8f84c1b37009fd134b3ab11bfc3951f42d01918a46cdba9fa830622dfb4233d"
   },
   {
     "node": "engine.DateBundle",
@@ -8153,7 +8119,7 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c0bad2ec",
+    "fingerprint": "f52c7c80",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -8305,14 +8271,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "33ff9ba11c8c3ece822924ebe13b9df9b6ac172f679379dd6e3f4d5bd9d097ac"
+    "seal": "a49f4579ae4e37ff404cb19cdbc115b04bf39e29deb304e7b655f95ebaaadb5e"
   },
   {
     "node": "engine.Fingerprints",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "22769fa6",
+    "fingerprint": "dc703d7f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -8384,14 +8350,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c48ce2032d606e2a8108e872364fbdbe0bf17a5c12e3bacaf35761e5681eb02b"
+    "seal": "856cbd24c070b4afeb4660c9b1eda2dbbc4ed0b992f0ac216216c025860f2d6d"
   },
   {
     "node": "engine.FreshMeasure",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "7c873fc8",
+    "fingerprint": "b48dc470",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
@@ -8408,28 +8374,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -8443,7 +8387,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 3,
     "ran": [
@@ -8477,14 +8440,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "cf55d5e25a54320b5128ac8e41d850bc5c96750c7b239cc98d0e2d714531df6d"
+    "seal": "1370dad1d93b0f3fc4c3df7ea19e1202f22884866ff5a811c0e5e41579abdb48"
   },
   {
     "node": "engine.GraphApi",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "3fd9e1f5",
+    "fingerprint": "9bbe93f2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9122,14 +9085,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "535da3a3d72fd2e96d7e0866e2ace08402a20fb248ccef5127f738b55b4c4045"
+    "seal": "06ad455df3f09e79c573cd5796c0c41e3aa14b16b3fa9eded0e9f99888d3df06"
   },
   {
     "node": "engine.JudgedHarder",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "e51ab9de",
+    "fingerprint": "24e4e38f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9255,14 +9218,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "899ff79080ad4c94fbde80583f9806d06633f753d57355013064d76b6dc55d0f"
+    "seal": "0bf8b5fa38293461c26f8eb2a6245d7dbd32ce5d0257827c452a63b59a48d5bc"
   },
   {
     "node": "engine.Laws",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4bae8302",
+    "fingerprint": "ed6d51e8",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9291,28 +9254,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -9326,7 +9267,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 25,
     "ran": [
@@ -9847,14 +9807,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "320f21860ade58f9885b89acf2530effd13973120a01824fb4485a2a905c49f2"
+    "seal": "2d9ab59cdae501aa808fda6687bcdff2cb447ac578a97b69cecbe3c3bd1cff46"
   },
   {
     "node": "engine.Lock",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "11d54c19",
+    "fingerprint": "c9a614b3",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -9883,28 +9843,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -9918,7 +9856,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 10,
     "ran": [
@@ -10074,14 +10031,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "d1e1f2fde46dcbdf998d6cc4510ff04f0cf62674fc843032baf351610fafab8c"
+    "seal": "0ae698a0abee9d15eba5fc72154edefcf9557be58b0eb8a8e531021434aaef07"
   },
   {
     "node": "engine.MachineOutputs",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "25d35700",
+    "fingerprint": "55725544",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10095,28 +10052,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -10130,7 +10065,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 0,
     "ran": [
@@ -10244,14 +10198,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "66253f887b5292120c43ff73d85545f2f37123340dc8e27a0e5ef86aa95f049e"
+    "seal": "d6dda8bc87c64a2a5f2694cf6249a53c3bf31805f083d461131dddc75cc1d3a9"
   },
   {
     "node": "engine.PayloadBuilder",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "4da25332",
+    "fingerprint": "c55be3ba",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EngineApiGiven",
@@ -10264,29 +10218,7 @@
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
-      "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "command-scenarios.ValueAmended"
     ],
     "value": 3,
     "ran": [
@@ -10341,14 +10273,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a80c131fd5d1eb2739872b1bcd8c4f2ed0b455d7b75ef7b1d65b922137e0ca4e"
+    "seal": "5a2ca30a79b223a3d8c1dcb83bd1b0d0b95a9ce902733b546f41187d4e6af2ac"
   },
   {
     "node": "engine.Project",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "80303ce5",
+    "fingerprint": "4dba9449",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -10521,14 +10453,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "56e2a5513387bfc6a021e2383dff0b0c17d1dc6ff8bf22795972f8a5675e22da"
+    "seal": "39e15104a9f3bbcd1b46c2cc033f53ae1048f3d0a960ee4f6e6f14aa29cf70dd"
   },
   {
     "node": "engine.ProjectRuns",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1b63ad4d",
+    "fingerprint": "350aa207",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10543,13 +10475,9 @@
       "command-scenarios.LibraryCommandRun",
       "command-scenarios.LibraryReleased",
       "command-scenarios.ManifestWritten",
-      "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
       "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.PublishedValueChanged",
       "command-scenarios.RegistryFilled",
       "command-scenarios.ShipmentsRun",
@@ -10654,14 +10582,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7c0917e0e846f24715c7ad5d163a646227cfa4c96cb4b462c49129f4601fc27c"
+    "seal": "f88188d8783a059f0073381bb651d440813da7d7deeaf525f997975ee43685fe"
   },
   {
     "node": "engine.References",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a73fdbb5",
+    "fingerprint": "75dbdf2e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -10804,14 +10732,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "e239f4eba75d2c659d84eddc31fa79f63f0b6cd98e99c9ae3b8d1752e553e6cf"
+    "seal": "58987f6550e40fb4d7c7a4c60e1b3d910973e3dc2f475bd2cf4c6361b95bb35a"
   },
   {
     "node": "engine.ShipmentPipeline",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "087fd8e7",
+    "fingerprint": "903dcda3",
     "scenarios": [
       "command-scenarios.EngineApiGiven",
       "command-scenarios.LawsTested",
@@ -10819,29 +10747,7 @@
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
-      "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "command-scenarios.ValueAmended"
     ],
     "value": 0,
     "ran": [
@@ -10949,14 +10855,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "262a983fb68c4db5b1088100168dba04cba22d588c76f43bc7cf31934e94dc9c"
+    "seal": "5f0b42617ace37d7642a23aa9d41d312f51e943c32845ddc96ec9cbbcdd7f25e"
   },
   {
     "node": "engine.StaticAnalysis",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "d4543838",
+    "fingerprint": "76525bdf",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -11044,7 +10950,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 31,
+    "value": 28,
     "ran": [
       {
         "line": 167,
@@ -11299,10 +11205,8 @@
       {
         "line": 318,
         "column": 10,
-        "run": "one-way",
-        "left": [
-          319
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 319,
@@ -11769,10 +11673,8 @@
       {
         "line": 554,
         "column": 38,
-        "run": "one-way",
-        "left": [
-          555
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 554,
@@ -12124,10 +12026,8 @@
       {
         "line": 702,
         "column": 24,
-        "run": "one-way",
-        "left": [
-          703
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 723,
@@ -12547,14 +12447,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "320841fdb1107fcf35089e4f589a0ced21e4c26d486829a588821539e1c2ec45"
+    "seal": "9ce56193be1ce53b1b3a50ab2c8a6119629026db1991c1a32c6f46b875fbea84"
   },
   {
     "node": "engine.Views",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "98a45303",
+    "fingerprint": "c2727c69",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -12583,28 +12483,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun",
       "scenarios.GraphLikeBefore",
       "scenarios.GuardsBuiltWithTheEntry",
       "scenarios.JudgingHarder",
@@ -12618,7 +12496,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 4,
     "ran": [
@@ -12825,14 +12722,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6553e283151192576639b151a85f5e60c4ce890b9dab10bd11d0fbfc1f1d206e"
+    "seal": "30478145b8af4030305f281bbaba5af692ec0b2f4eef2930a85d8f4939dc8cfb"
   },
   {
     "node": "engine.Watching",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f9982616",
+    "fingerprint": "4146ac80",
     "scenarios": [
       "command-scenarios.EngineApiGiven"
     ],
@@ -12864,14 +12761,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ec2886853c9427bbcedb57ddb84ea70db469bea85d00bf440b34b63d34beac74"
+    "seal": "3eb6cec91e154ad4730f6a92fc23e8601fac260e10fa301a7c65493779d6f80b"
   },
   {
     "node": "engine.Wiring",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "530b27c5",
+    "fingerprint": "26aecca9",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -13227,14 +13124,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "599c3dd6783997bdc72842a28dbfd569e23be7a5f769a189b02c662c3cb3c80f"
+    "seal": "bbfb5f6207527d9cf61e718f2cb40e9b6cbe329ace66451772c9c36d05c045d3"
   },
   {
     "node": "generations.ReleaseRecords",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a9bb3d50",
+    "fingerprint": "7ee80d9c",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased"
@@ -13305,14 +13202,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "77207c6ede4d43f57f141a5666d0e5c17eee92547a19d4cad54df6c558aebe82"
+    "seal": "1ef9e2f5655bfd6645438c58c45f93adbf99b25409889a43edd08186b47a7334"
   },
   {
     "node": "languages.Drivers",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "74da8bf5",
+    "fingerprint": "d0bf3df2",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13534,14 +13431,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "a9e85041fa04fff05df107cd2904e8737a30ce90b9e9c6ff147a414bba031a38"
+    "seal": "7113c89b9fbfa7b3e3ae0d54b2cda9b67526d8b69e991281391d7630da4e09ca"
   },
   {
     "node": "packages.VersionOrder",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "89b98a32",
+    "fingerprint": "3ce8e6f5",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -13665,14 +13562,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b11be27e1fd55c71d1fea45b6ff3b137bc5be2a31816bf9183ba6b354def076f"
+    "seal": "7565a223becf75ac9c66f419a24b7cdfffcbe6b61d987b9974428ff98a255134"
   },
   {
     "node": "platform.CheckedByTypeScriptSeven",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "7f931242",
+    "fingerprint": "18b85011",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.KindsCarried",
@@ -13770,7 +13667,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9290fe36afe0746b21c3808a93a7f7b8c6395be1e8eaaba030d0b2433486d629"
+    "seal": "6b3a2f2357cd23c28e4b853a6ffedc88844793b52e5b46853778c2be9ba69e36"
   },
   {
     "node": "platform.CheckedByTypeScriptSix",
@@ -13798,7 +13695,7 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "37cf6e0d",
+    "fingerprint": "0d28936f",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.ComponentRun",
@@ -13819,26 +13716,6 @@
       "command-scenarios.StagesShipped",
       "command-scenarios.TerraformModulesChecked",
       "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
       "scenarios.AdmissionWrittenBeforeTheBody",
       "scenarios.AmendedBodiesRun",
       "scenarios.BranchesClassed",
@@ -13851,7 +13728,26 @@
       "signatures/keys.KeysAsTheirPeoplePublish",
       "signatures/keys.KeysNotAsPublished",
       "signatures/scenarios.GitsKeyAsTheMachineHasIt",
-      "signatures/scenarios.SealedInTheProjectsOrder"
+      "signatures/scenarios.SealedInTheProjectsOrder",
+      "signatures/scenarios.SignaturesChecked",
+      "std/scenarios.CallerKeptInMemory",
+      "std/scenarios.DeviceInMemory",
+      "std/scenarios.DrawsKeepTheirPromise",
+      "std/scenarios.EnvironmentInMemoryKeeps",
+      "std/scenarios.HistoryOnGitHubPlayed",
+      "std/scenarios.LanguagesRead",
+      "std/scenarios.LinesReadAnswersWritten",
+      "std/scenarios.MergedByAPersonPlayed",
+      "std/scenarios.MergedOnceItHolds",
+      "std/scenarios.MergedUnlessDecidedPlayed",
+      "std/scenarios.MergedWhenItHoldsPlayed",
+      "std/scenarios.PropagatedInOrder",
+      "std/scenarios.PullRequestOpened",
+      "std/scenarios.RepositoryInMemoryKeeps",
+      "std/scenarios.RunningInMemory",
+      "std/scenarios.RunsBroughtBackWhenAttested",
+      "std/scenarios.SiteMadeFromItsProjects",
+      "std/scenarios.ToolingInMemory"
     ],
     "value": 1,
     "ran": [
@@ -13876,38 +13772,16 @@
       }
     ],
     "signature": "attribution",
-    "seal": "3cce1911ba42cc365ff80ff2c80f1b5057cd507bc7100891967306de714ca7fb"
+    "seal": "661cb1114cd2f1527f8003fbb23557e01104b3c3e153a5afe82cf8653b0f4eb9"
   },
   {
     "node": "platform.InPlaceSources",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "89f8e559",
+    "fingerprint": "69d7f52f",
     "scenarios": [
-      "command-scenarios.ValueAmended",
-      "commands/scenarios.BuildWritesTheDocuments",
-      "commands/scenarios.CoverageOfTheSmallProject",
-      "commands/scenarios.DevServesThePage",
-      "commands/scenarios.PageExported",
-      "commands/scenarios.PayloadOfTheSmallProject",
-      "commands/scenarios.PlanAfterTheSameBuild",
-      "commands/scenarios.PlanSaysWhatChanges",
-      "commands/scenarios.PlanWithoutABuild",
-      "commands/scenarios.SnapshotTaken",
-      "commands/scenarios.ViewAnswersItsDocument",
-      "documents/scenarios.AnswersWritten",
-      "documents/scenarios.DocumentsInThePage",
-      "documents/scenarios.DocumentsRendered",
-      "documents/scenarios.LanguageWritten",
-      "documents/scenarios.TheExplorerDraws",
-      "documents/scenarios.ThePageIsMade",
-      "judgment/scenarios.CommandsMade",
-      "judgment/scenarios.JudgedAsTheLanguage",
-      "judgment/scenarios.JudgedStrictly",
-      "scenarios.AddOnsInOrder",
-      "scenarios.AdmissionWrittenBeforeTheBody",
-      "scenarios.AmendedBodiesRun"
+      "command-scenarios.ValueAmended"
     ],
     "value": 1,
     "ran": [
@@ -13962,14 +13836,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6d094ed2c5929e09f2a29e75bdbf516675a232b3d663cf5915727e61ff2fcb71"
+    "seal": "44e8cdef0597974c5ef33e393b82338328e8e0d11e8bd0b64d38c7672dfd3aa9"
   },
   {
     "node": "platform.LocalPaths",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "707bae88",
+    "fingerprint": "1a380ea4",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14100,14 +13974,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "ab00b509ef2c9fbd5b069ba7ae45fad1c9c1e2c3e9967f1b9bd9bfb0b3facfe1"
+    "seal": "e84dd08b5be8d2fd4f44f6a2d380a797696655cdbd384b2ab6d1ea8ec6d31cb6"
   },
   {
     "node": "platform.LocalRegistry",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "f513f822",
+    "fingerprint": "4ba1f835",
     "scenarios": [
       "command-scenarios.AdvanceInMemory",
       "command-scenarios.LibraryReleased",
@@ -14180,14 +14054,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "63d39663aab6193963a30e81e3555ec59fa681a972b7642a4238ba32b0b4e933"
+    "seal": "2bd57f61c701722e4b5ff415d451593167d5b033db02f4af292f667c1c6f7df8"
   },
   {
     "node": "platform.MemoryFiles",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "c0806177",
+    "fingerprint": "7250154b",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14277,7 +14151,7 @@
       "std/scenarios.SiteMadeFromItsProjects",
       "std/scenarios.ToolingInMemory"
     ],
-    "value": 9,
+    "value": 8,
     "ran": [
       {
         "line": 23,
@@ -14344,10 +14218,8 @@
       {
         "line": 66,
         "column": 44,
-        "run": "one-way",
-        "left": [
-          67
-        ]
+        "run": "both",
+        "left": []
       },
       {
         "line": 67,
@@ -14471,7 +14343,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "48082916faa3f8ffdf89cd9a2c401914d87172cbd408320c41fd070e7f5defde"
+    "seal": "43e19f5d75cdcdbd7d696496b8ab24cef4f3654e28eeabf3d6760160ff82efa6"
   },
   {
     "node": "platform.NodeCommandLine",
@@ -14566,7 +14438,7 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "1e7b4a89",
+    "fingerprint": "d6a2b065",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14677,14 +14549,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "0c903a60cb47b51a80cd6648a3467286b9c8ef9e97f92b5b60423c02b977efca"
+    "seal": "b7af7ee92519e7e36b7a27ba727273870d88e2c3507fec93b56c62dc157365a3"
   },
   {
     "node": "platform.TsxLoader",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "eef5568d",
+    "fingerprint": "5441d93f",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -14878,14 +14750,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "968313f76331487fbc03299de27e5bba3385d55d0e21f06232edd91d3c4b7608"
+    "seal": "eeae5cfd756d86810f8091c1a304899b9d7976d6265b5d800a67008ec54d66e0"
   },
   {
     "node": "platform.V8Coverage",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "df57041b",
+    "fingerprint": "d3881592",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
       "command-scenarios.PackagesAudited",
@@ -15106,14 +14978,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "7d557a015ec9eeba44369937e1866538e79b6a0404ec5cfa4fa9ee3f337714c5"
+    "seal": "ad7d89c7e8bf38bf71248c38f067520d2dbbc6efce0e7e23300a8193640b3c58"
   },
   {
     "node": "platform.WebTreeSitter",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "7bfafd35",
+    "fingerprint": "6b331879",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -15256,7 +15128,7 @@
       }
     ],
     "signature": "attribution",
-    "seal": "19885db10759bd2de70c63ca2bddbc56b531c687ebe75f1b42d6cf53aca8a928"
+    "seal": "99ded7ea9890ec292e5a677cd44991839ee64a57ed7eedaeef715db2ad7ebb68"
   },
   {
     "node": "sdlc.AdvanceAGeneration",
@@ -15548,18 +15420,15 @@
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "7cc359b1",
+    "fingerprint": "6a84ffb9",
     "scenarios": [
       "command-scenarios.MeasuredOnDemand",
-      "command-scenarios.PackagesAudited",
-      "command-scenarios.PackagesUpgraded",
-      "command-scenarios.PageAsTheProjectAssemblesIt",
       "command-scenarios.ProjectCommandRun",
       "command-scenarios.ProjectRepaired",
-      "command-scenarios.ProjectStarted",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 4,
     "ran": [
@@ -15603,19 +15472,20 @@
       }
     ],
     "signature": "attribution",
-    "seal": "eeec052b151f535b97e2bff0b66b64848df168b32c93fad5c71f7a56a556c5d8"
+    "seal": "dec03b129863450f2868c558de1da731f6e027161b00fd93115dc993d0631dec"
   },
   {
     "node": "shipping.ProgramPerson",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "ba252df5",
+    "fingerprint": "0b8e0118",
     "scenarios": [
       "command-scenarios.ProgramsGivenThePerson",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 1,
     "ran": [
@@ -15646,14 +15516,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "b81f1cbefe63278d760d97a960977e7351c37f55e8c0a3073b0a4e596e88276e"
+    "seal": "c9dc957a7a76c0e38735e66f359a181a82c9695e5ce24c3c2be7c843afd5e0dd"
   },
   {
     "node": "shipping.SdlcEvidence",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "0a60a0d4",
+    "fingerprint": "41cbf47e",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.EvidenceBroughtBack",
@@ -15662,7 +15532,8 @@
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
       "command-scenarios.StagesShipped",
-      "command-scenarios.TerraformModulesChecked"
+      "command-scenarios.TerraformModulesChecked",
+      "command-scenarios.ValueAmended"
     ],
     "value": 0,
     "ran": [
@@ -15704,14 +15575,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c4789a48c5f7debb2deae0cc46ce40844729e7cba14fe64b4c78b91e48a84ebb"
+    "seal": "589c94c47d1fc21bea67bd6bf64545e967c0461001950c2db57847447a8f6383"
   },
   {
     "node": "shipping.ShipmentRunPlan",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "df23fcc9",
+    "fingerprint": "f1e126c4",
     "scenarios": [
       "command-scenarios.LibraryReleased",
       "command-scenarios.ShipmentsRun",
@@ -15869,14 +15740,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "c7b00e72f4a40bb81b2db3165487faf98e73ad8db7b910251d6f0a389f945843"
+    "seal": "1ad43f7ab1f35979b470e8315391b26819773816eed697232744994e92e912b0"
   },
   {
     "node": "syntax.BodyChecks",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "cf71003b",
+    "fingerprint": "9ebe897c",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.BodiesReadAndChecked",
@@ -16017,14 +15888,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "9bbb38c4c5a3bb731a2e7e3e0dca72b8a211f09e61ff7eed8dee774896161265"
+    "seal": "828159304f90df9906c0aa2d6f16f1415c539e774fd78b9c17989c67700e7167"
   },
   {
     "node": "syntax.SyntaxReader",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "b66d4f58",
+    "fingerprint": "f254f854",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.AdvanceInMemory",
@@ -16507,14 +16378,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "6d5e062f10c9033bd190c338aaa10a0aa0c9636f3752582db236c17ea9f196ca"
+    "seal": "371c434eaac481842857fd2936708d1abd7b07bd661158284d10a3e59fe7b8c6"
   },
   {
     "node": "terraform.TerraformChecks",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "8894af40",
+    "fingerprint": "20ddba51",
     "scenarios": [
       "command-scenarios.AdoptionRecorded",
       "command-scenarios.ComponentAssembled",
@@ -16806,14 +16677,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "5661c80a6151b79020d90e390f4635c5b85eb0e092655a81893a120a5920d32a"
+    "seal": "39b22ba1cde82ac1f728d9a0ea4577362fbbbd0a63b4a13405afbc7c854e08fb"
   },
   {
     "node": "terraform.TerraformWriter",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "a8a875fe",
+    "fingerprint": "93f7c5c6",
     "scenarios": [
       "command-scenarios.ComponentAssembled"
     ],
@@ -16845,14 +16716,14 @@
       }
     ],
     "signature": "attribution",
-    "seal": "436fa1b4863d2fd46f251af9c63532c6ca53309850a55d4dd3579030a05278b4"
+    "seal": "b4a196877ed55b158c021e23dd72f473136af4c42bec48c018e4e80af9c3a1fc"
   },
   {
     "node": "typescript.TypeScriptWriter",
     "source": "measured",
     "at": "2026-12-11",
     "by": "claude",
-    "fingerprint": "b91c8047",
+    "fingerprint": "71f8dde0",
     "scenarios": [
       "command-scenarios.ComponentAssembled",
       "command-scenarios.ComponentRun",
@@ -17135,6 +17006,6 @@
       }
     ],
     "signature": "attribution",
-    "seal": "71ddd6ec071466d181f8a3cc69a45d1bc75b46e00ccd69f93d5c94e48dfff09e"
+    "seal": "2c84247f5a3a5a028b83e6810938ec712a7b66ec8ee236b9b91ff3836ead1c86"
   }
 ]

@@ -12803,7 +12803,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "7e98fad0"
+        "code": "1dd54f0e"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -12819,7 +12819,7 @@
         "owner": "trame"
       },
       "result": {
-        "code": "3799c1c9"
+        "code": "3b33b357"
       },
       "diagnostics": [
         "warning: Checked on another build of its artefacts, by another version of its program or another engine: to check again"
@@ -12892,7 +12892,7 @@
       },
       "result": {
         "path": "out/local/trame-cli.ts",
-        "code": "f90f88e1"
+        "code": "e7353dff"
       },
       "diagnostics": [
         "warning: Built from code that has changed since, or by another engine than the one pinned: trame ship builds it again"
@@ -16157,7 +16157,7 @@
       },
       "result": {
         "path": "src",
-        "code": "fbcbc8d6"
+        "code": "5134d8a8"
       },
       "diagnostics": [
         "warning: Not built yet: trame ship builds it"
@@ -34286,7 +34286,7 @@
     {
       "severity": "warning",
       "where": "evidence",
-      "what": "102 nodes of code a scenario verifies with branches the scenarios must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
+      "what": "102 nodes of code a scenario or a rule's cases check, with branches they must run each way, and no measure of what they run that speaks of the code as it is: trame coverage measures it"
     }
   ]
 }
