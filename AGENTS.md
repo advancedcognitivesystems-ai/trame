@@ -535,7 +535,14 @@ std's (`ReferenceSyntax` in `#std/engine`, std 0.30.0). libs/commands writes its
   Coverage`): Trame's `NextGeneration` requires `CoverageMeasured`, so a generation ships measured; since g159 `trame
   ship` gives a check's program that runs in the engine the acts a command of the project has (`ProjectActs`: amend,
   evidence, bring back, record a measure), so the measure it makes is recorded. The view
-  `switches` says how the scenarios ran each branch; a code node's card, how many of its branches run both ways.
+  `switches` says how the scenarios ran each branch; a code node's card, how many of its branches run both ways. Since
+  g164 a rule's cases are measured too (ADR `RulesCasesMeasured`): its acceptance criteria and the examples of a rule
+  that constrains another are played inside the measure (the graph's `measured`, never kept: they run at every build),
+  and a rule they play is judged as code a scenario verifies. A scenario may decide a value for itself (ADR
+  `ScenariosDecideForThemselves`): `given: [decides(MarksWhen, { still: false, moving: false })]` (`decides` from
+  `#trame/kinds/scenario`, typed as the decision's value) wires it so in its run only, whatever depends on it receiving
+  that value, to play the way a decided flag or threshold is not set to; a decision given that nothing it runs reads is
+  warned (`given-unread`).
 - **Words are in catalogs**, in the language they are written in; a count uses `plurals(language)` with each form
   written; lists use `Lists`; dates use `Dates` (`#documents/language`, since g129). A product in several languages has
   one catalog per language, each translating the first (`translates`), and chooses the catalog of the language it
@@ -726,8 +733,11 @@ What the laws refuse is the floor; this is how to write so they never have to.
   branch. Read `docs/switches.md` after a change: a new rule or a new data branch is code the scenarios must run both
   ways.
 - **Scenarios run both ways.** For each rule, each data branch and each decided flag, play the case that takes it and
-  the one that does not, then measure (`trame coverage --by <name>`): a way none takes is warned (`branch-untested`),
-  and code changed since the last measure awaits the next (`coverage-awaited`).
+  the one that does not: a rule's limits in its acceptance criteria, a decided flag's other way in a scenario that
+  decides it for itself (`given`, g164). Then measure (`trame coverage --by <name>`): a way none takes is warned
+  (`branch-untested`), and code changed since the last measure awaits the next (`coverage-awaited`). A guard nothing
+  can reach (`xs.at(i) ?? x` on an index always in range, `ways[l] ?? []` on a record whose every key is decided) is
+  code nobody runs: write it so it has no other way rather than a case for it.
 
 ## 6. Writing kinds and views
 
@@ -1077,6 +1087,10 @@ elements), a port answered differently in several environments is answered as in
 - A project's decision that adopts a library's names it by its package (`import { CommandsOfALibrary } from
   "#std/commands"`) and still applies its own bindings: adopting alone backs no choice of the project.
 
+- A published catalog's messages and a published acceptance's criteria are chosen: changed, they are an error of
+  `trame.lock`. A new check of a scenario goes in a new catalog (the example's `RefusalChecks`, Poselia's `EdgeChecks`),
+  a new case of a published rule in a new acceptance of it (several may accept one rule); before the pull request is
+  merged, a publication is still the branch's: `git checkout -- trame.lock`, change, and publish again.
 - `npx tsc` runs TypeScript 7.1's compiler since g163: the package installed as `typescript7` owns the bin `tsc`; the
   engine reads the declarations with TypeScript 6's API (`import ts from "typescript"`), which keeps its own.
 - A package installed under another name (`installedAs`) is declared only once the generation in place writes npm's
